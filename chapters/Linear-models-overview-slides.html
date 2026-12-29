@@ -2793,21 +2793,89 @@ Table&nbsp;15: Distinct <a href="https://morrison-lab.github.io/lads/linear-alge
 </div>
 </figure>
 </div>
-<p>This format is called a “corner point parametrization” (e.g., in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>) or “treatment coding” (e.g., in <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>).</p>
+</section><section class="slide level2"><div id="def-corner-point-parametrization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Corner-point parametrization)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: corner-point parametrization -->
+<p>The <strong>corner-point parametrization</strong>, also called <strong>treatment coding</strong>, of a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical predictor</a> <span class="math inline">\(X\)</span> with levels <span class="math inline">\(1, \ldots, K\)</span> has an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> and one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for each level except the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>. With level 1 as the reference level <span class="citation" data-cites="dobson4e dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 43]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, p. 11]</a></span>:</p>
+<p><span id="eq-corner-point-parametrization"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
+= \beta_{0} + \sum_{j=2}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
+\tag{45}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-corner-point-parametrization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Corner-point parametrization of diabetes treatment)</strong></span> The model in <a href="#/tbl-hers-dm-factor" class="quarto-xref">Table&nbsp;13</a> uses the <a href="#/def-corner-point-parametrization">corner-point parametrization</a>, and its <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a> is “none” (<span class="math inline">\(X= 1\)</span>). For “insulin” (<span class="math inline">\(X= 2\)</span>), the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean glucose is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>:</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>corner_coefs <span class="ot">&lt;-</span> <span class="fu">coef</span>(hers_dm_lm2)</span>
+<span id="cb38-2"><a aria-label="2"></a>glucose_none <span class="ot">&lt;-</span> corner_coefs[[<span class="st">"(Intercept)"</span>]]</span>
+<span id="cb38-3"><a aria-label="3"></a>extra_insulin <span class="ot">&lt;-</span> corner_coefs[[<span class="st">"treatmentinsulin"</span>]]</span>
+<span id="cb38-4"><a aria-label="4"></a>glucose_insulin <span class="ot">&lt;-</span> glucose_none <span class="sc">+</span> extra_insulin</span>
+<span id="cb38-5"><a aria-label="5"></a>glucose_pills <span class="ot">&lt;-</span> glucose_none <span class="sc">+</span> corner_coefs[[<span class="st">"treatmentpills"</span>]]</span>
+<span id="cb38-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">none =</span> glucose_none, <span class="at">extra =</span> extra_insulin, <span class="at">insulin =</span> glucose_insulin)</span>
+<span id="cb38-7"><a aria-label="7"></a><span class="co">#&gt;     none    extra  insulin </span></span>
+<span id="cb38-8"><a aria-label="8"></a><span class="co">#&gt; 138.9823  28.5049 167.4872</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><span id="eq-exm-corner-point"><span class="math display">\[
+\begin{aligned}
+\hat{\beta}_{0} + \hat{\beta}_{2}
+&amp;\approx 139.0 + 28.5
+\\ &amp;\approx 167.5 \text{ mg/dL}
+\end{aligned}
+\tag{46}\]</span></span></p>
+<p><a href="#/fig-corner-point-coefs" class="quarto-xref">Figure&nbsp;11</a> shows the three <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>treatment_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"none"</span>, <span class="st">"insulin"</span>, <span class="st">"pills"</span>)</span>
+<span id="cb39-2"><a aria-label="2"></a>treatment_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(treatment_levels, <span class="at">levels =</span> treatment_levels)</span>
+<span id="cb39-3"><a aria-label="3"></a>glucose_means <span class="ot">&lt;-</span> <span class="fu">c</span>(glucose_none, glucose_insulin, glucose_pills)</span>
+<span id="cb39-4"><a aria-label="4"></a>corner_steps <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb39-5"><a aria-label="5"></a>  <span class="at">treatment =</span> treatment_factor,</span>
+<span id="cb39-6"><a aria-label="6"></a>  <span class="at">start =</span> glucose_none,</span>
+<span id="cb39-7"><a aria-label="7"></a>  <span class="at">end =</span> glucose_means</span>
+<span id="cb39-8"><a aria-label="8"></a>)</span>
+<span id="cb39-9"><a aria-label="9"></a>corner_arrows <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(corner_steps, treatment <span class="sc">!=</span> <span class="st">"none"</span>)</span>
+<span id="cb39-10"><a aria-label="10"></a>corner_bar <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(corner_steps, treatment <span class="sc">==</span> <span class="st">"none"</span>)</span>
+<span id="cb39-11"><a aria-label="11"></a>arrow_head <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.1</span>, <span class="st">"inches"</span>) <span class="sc">|&gt;</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> _)</span>
+<span id="cb39-12"><a aria-label="12"></a></span>
+<span id="cb39-13"><a aria-label="13"></a>corner_steps <span class="sc">|&gt;</span></span>
+<span id="cb39-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb39-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> treatment) <span class="sc">+</span></span>
+<span id="cb39-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> end), <span class="at">data =</span> corner_bar, <span class="at">fill =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb39-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> glucose_none, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb39-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb39-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> treatment, <span class="at">y =</span> start, <span class="at">yend =</span> end),</span>
+<span id="cb39-20"><a aria-label="20"></a>    <span class="at">data =</span> corner_arrows, <span class="at">arrow =</span> arrow_head, <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb39-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_discrete</span>(<span class="at">limits =</span> treatment_levels) <span class="sc">+</span></span>
+<span id="cb39-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Diabetes treatment"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-corner-point-coefs" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-corner-point-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: How the <a href="#/def-corner-point-parametrization">corner-point parametrization</a> builds each <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean glucose value. The gray bar and the dashed line show the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>, and each arrow shows one of the other <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>.
+</figcaption><div aria-describedby="fig-corner-point-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/corner-point-coefs-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: How the corner-point parametrization builds each estimated mean glucose value. The gray bar and the dashed line show the intercept term, and each arrow shows one of the other coefficients."><img data-src="Linear-models-overview_files/figure-revealjs/corner-point-coefs-plot-1.png" alt="Estimated mean fasting glucose for none, insulin, and pills. A gray bar for none rises to a dashed line at about 139. One arrow goes up from that line to about 167 for insulin, and a shorter arrow goes up to about 157 for pills." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 <p>The default contrasts are controlled by <code>options("contrasts")</code>:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="st">"contrasts"</span>)</span>
-<span id="cb38-2"><a aria-label="2"></a><span class="co">#&gt; $contrasts</span></span>
-<span id="cb38-3"><a aria-label="3"></a><span class="co">#&gt;         unordered           ordered </span></span>
-<span id="cb38-4"><a aria-label="4"></a><span class="co">#&gt; "contr.treatment"      "contr.poly"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="st">"contrasts"</span>)</span>
+<span id="cb40-2"><a aria-label="2"></a><span class="co">#&gt; $contrasts</span></span>
+<span id="cb40-3"><a aria-label="3"></a><span class="co">#&gt;         unordered           ordered </span></span>
+<span id="cb40-4"><a aria-label="4"></a><span class="co">#&gt; "contr.treatment"      "contr.poly"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>See <code><a href="https://rdrr.io/r/base/options.html">?options</a></code> for more details.</p>
-</section><section class="slide level2"><details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">formula</span>(hers_dm_lm2_no_int)</span>
-<span id="cb39-2"><a aria-label="2"></a><span class="co">#&gt; glucose ~ treatment - 1</span></span>
-<span id="cb39-3"><a aria-label="3"></a><span class="fu">model.matrix</span>(hers_dm_lm2_no_int) <span class="sc">|&gt;</span></span>
-<span id="cb39-4"><a aria-label="4"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb39-5"><a aria-label="5"></a>  <span class="fu">unique</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">formula</span>(hers_dm_lm2_no_int)</span>
+<span id="cb41-2"><a aria-label="2"></a><span class="co">#&gt; glucose ~ treatment - 1</span></span>
+<span id="cb41-3"><a aria-label="3"></a><span class="fu">model.matrix</span>(hers_dm_lm2_no_int) <span class="sc">|&gt;</span></span>
+<span id="cb41-4"><a aria-label="4"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb41-5"><a aria-label="5"></a>  <span class="fu">unique</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-dm-group-point" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-dm-group-point-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;16: Distinct <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> without an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>
@@ -2824,8 +2892,57 @@ Table&nbsp;16: Distinct <a href="https://morrison-lab.github.io/lads/linear-alge
 </div>
 </figure>
 </div>
-<p>This format is called a “group point parametrization” (e.g., in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>).</p>
-<p>There are more options; see <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> §6.4.1 and the <a href="https://CRAN.R-project.org/package=codingMatrices"><code>codingMatrices</code> package</a> <a href="https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf">vignette</a> (<span class="citation" data-cites="venablescodingMatrices">Venables <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>).</p>
+</section><section class="slide level2"><div id="def-cell-means-parametrization" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Cell means parametrization)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: cell means parametrization -->
+<p>The <strong>cell means parametrization</strong> of a <a href="https://morrison-lab.github.io/sds/data.html#def-categorical-var" class="cross-site-xref">categorical predictor</a> <span class="math inline">\(X\)</span> with levels <span class="math inline">\(1, \ldots, K\)</span> has no <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>, and one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> for each level <span class="citation" data-cites="wikipedia_design_matrix dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 42]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
+<p><span id="eq-cell-means-parametrization"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
+= \sum_{j=1}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
+\tag{47}\]</span></span></p>
+<p>So <span class="math inline">\(\beta_{k}\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> at level <span class="math inline">\(k\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-cell-means-parametrization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Cell means parametrization of diabetes treatment)</strong></span> The model in <a href="#/tbl-hers-dm-no-intcpt" class="quarto-xref">Table&nbsp;14</a> uses the <a href="#/def-cell-means-parametrization">cell means parametrization</a>. Its three <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> are the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> glucose values of the three groups, so we read the mean for “insulin” (<span class="math inline">\(X= 2\)</span>) from one coefficient:</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>cell_coefs <span class="ot">&lt;-</span> <span class="fu">coef</span>(hers_dm_lm2_no_int)</span>
+<span id="cb42-2"><a aria-label="2"></a>cell_insulin <span class="ot">&lt;-</span> cell_coefs[[<span class="st">"treatmentinsulin"</span>]]</span>
+<span id="cb42-3"><a aria-label="3"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(cell_insulin <span class="sc">-</span> glucose_insulin) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span>
+<span id="cb42-4"><a aria-label="4"></a>cell_coefs</span>
+<span id="cb42-5"><a aria-label="5"></a><span class="co">#&gt;    treatmentnone   treatmentpills treatmentinsulin </span></span>
+<span id="cb42-6"><a aria-label="6"></a><span class="co">#&gt;          138.982          156.582          167.487</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><span id="eq-exm-cell-means"><span class="math display">\[
+\hat{\beta}_{2} \approx 167.5 \text{ mg/dL}
+\tag{48}\]</span></span></p>
+<p>This value is the same mean that <a href="#/exm-corner-point-parametrization" class="quarto-xref">Example&nbsp;4</a> found by adding two coefficients. <a href="#/fig-cell-means-coefs" class="quarto-xref">Figure&nbsp;12</a> shows all three.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>cell_heights <span class="ot">&lt;-</span> cell_coefs[<span class="fu">paste0</span>(<span class="st">"treatment"</span>, treatment_levels)]</span>
+<span id="cb43-2"><a aria-label="2"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb43-3"><a aria-label="3"></a>  <span class="at">treatment =</span> treatment_factor,</span>
+<span id="cb43-4"><a aria-label="4"></a>  <span class="at">glucose =</span> cell_heights</span>
+<span id="cb43-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb43-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb43-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> treatment, <span class="at">y =</span> glucose) <span class="sc">+</span></span>
+<span id="cb43-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb43-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Diabetes treatment"</span>, <span class="at">y =</span> <span class="st">"Fasting glucose (mg/dL)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-cell-means-coefs" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cell-means-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: The three <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of the <a href="#/def-cell-means-parametrization">cell means parametrization</a>. Each bar is one coefficient, and it is also one <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> mean glucose value.
+</figcaption><div aria-describedby="fig-cell-means-coefs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/cell-means-coefs-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: The three coefficients of the cell means parametrization. Each bar is one coefficient, and it is also one estimated mean glucose value."><img data-src="Linear-models-overview_files/figure-revealjs/cell-means-coefs-plot-1.png" alt="Three bars from zero: about 139 for none, 167 for insulin, and 157 for pills. Each bar stands for one coefficient." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>There are more options; see <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> §6.4.1 and the <a href="https://CRAN.R-project.org/package=codingMatrices"><code>codingMatrices</code> package</a> <a href="https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf">vignette</a> (<span class="citation" data-cites="venablescodingMatrices">Venables <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>).</p>
 </section><section id="ordinal-covariates" class="slide level2" data-number="2.10"><h2>
 <span class="header-section-number">2.10</span> Ordinal covariates</h2>
 <p>(c.f. <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> §2.4.4)</p>
@@ -2841,12 +2958,12 @@ Table&nbsp;16: Distinct <a href="https://morrison-lab.github.io/lads/linear-alge
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div id="exm-ordinal-variable" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4</strong></span> The <code>hers</code> data <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is available in the <code>rmb</code> package:</p>
+<p><span class="theorem-title"><strong>Example 6</strong></span> The <code>hers</code> data <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is available in the <code>rmb</code> package:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>hers <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>hers <span class="ot">&lt;-</span> rmb<span class="sc">::</span>hers <span class="sc">|&gt;</span> haven<span class="sc">::</span><span class="fu">zap_labels</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>hers <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>hers <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ordinal" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ordinal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;17: HERS data
@@ -2865,15 +2982,15 @@ Table&nbsp;17: HERS data
 </div>
 <p>The <code>physact</code> variable records each participant’s self-reported physical activity, relative to other women her age, on an ordered five-level scale (1 = much less active, …, 5 = much more active). We make it an ordered factor so that <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> uses polynomial contrasts, which respect the ordering, instead of the default treatment contrasts:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>hers <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
-<span id="cb42-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">physact_ord =</span> <span class="fu">ordered</span>(physact))</span>
-<span id="cb42-3"><a aria-label="3"></a></span>
-<span id="cb42-4"><a aria-label="4"></a>lm_physact <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> physact_ord, <span class="at">data =</span> hers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>hers <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
+<span id="cb46-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">physact_ord =</span> <span class="fu">ordered</span>(physact))</span>
+<span id="cb46-3"><a aria-label="3"></a></span>
+<span id="cb46-4"><a aria-label="4"></a>lm_physact <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> physact_ord, <span class="at">data =</span> hers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>lm_physact <span class="sc">|&gt;</span></span>
-<span id="cb43-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">model_parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb43-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>lm_physact <span class="sc">|&gt;</span></span>
+<span id="cb47-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">model_parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-hers-ordinal-fit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hers-ordinal-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
@@ -2988,10 +3105,10 @@ Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 \frac{d }{d a}\delta(a)
 = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 = \beta_{AM}
-\tag{45}\]</span></span></p>
+\tag{49}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#/def-coef-interp-procedure">difference</a> is the <a href="#/def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;45</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of a <a href="#/def-coef-interp-procedure">difference</a> is the <a href="#/def-coef-interp-procedure">difference of</a> the derivatives, which gives the first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;49</a>:</p>
 <p><span id="eq-intxn-swap"><span class="math display">\[
 \begin{aligned}
 \frac{d }{d a}\delta(a)
@@ -3001,7 +3118,7 @@ Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 &amp;&amp; \text{(linearity)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>To show the second equality, we first simplify <span class="math inline">\(\delta(a)\)</span>:</p>
 <p><span id="eq-intxn-gap"><span class="math display">\[
 \begin{aligned}
@@ -3020,7 +3137,7 @@ Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \beta_M + \beta_{AM} a
 &amp;&amp; \text{(cancel)}
 \end{aligned}
-\tag{47}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>Then we <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">differentiate</a>:</p>
 <p><span id="eq-intxn-gap-slope"><span class="math display">\[
 \begin{aligned}
@@ -3036,87 +3153,87 @@ Table&nbsp;18: Mean LDL by physical-activity level, using polynomial contrasts
 \\
 &amp;= \beta_{AM}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-intxn-two-readings" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Two readings of the birthweight interaction)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Two readings of the birthweight interaction)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>b2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm2)</span>
-<span id="cb44-2"><a aria-label="2"></a>slope_f <span class="ot">&lt;-</span> <span class="fu">round</span>(b2[[<span class="st">"age"</span>]], <span class="dv">1</span>)</span>
-<span id="cb44-3"><a aria-label="3"></a>slope_m <span class="ot">&lt;-</span> <span class="fu">round</span>(b2[[<span class="st">"age"</span>]] <span class="sc">+</span> b2[[<span class="st">"sexmale:age"</span>]], <span class="dv">1</span>)</span>
-<span id="cb44-4"><a aria-label="4"></a>gap_at <span class="ot">&lt;-</span> <span class="cf">function</span>(age) b2[[<span class="st">"sexmale"</span>]] <span class="sc">+</span> b2[[<span class="st">"sexmale:age"</span>]] <span class="sc">*</span> age</span>
-<span id="cb44-5"><a aria-label="5"></a>gap_36 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">gap_at</span>(<span class="dv">36</span>), <span class="dv">1</span>)</span>
-<span id="cb44-6"><a aria-label="6"></a>gap_40 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">gap_at</span>(<span class="dv">40</span>), <span class="dv">1</span>)</span>
-<span id="cb44-7"><a aria-label="7"></a>ci <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">confint</span>(bw_lm2)[<span class="st">"sexmale:age"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>b2 <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm2)</span>
+<span id="cb48-2"><a aria-label="2"></a>slope_f <span class="ot">&lt;-</span> <span class="fu">round</span>(b2[[<span class="st">"age"</span>]], <span class="dv">1</span>)</span>
+<span id="cb48-3"><a aria-label="3"></a>slope_m <span class="ot">&lt;-</span> <span class="fu">round</span>(b2[[<span class="st">"age"</span>]] <span class="sc">+</span> b2[[<span class="st">"sexmale:age"</span>]], <span class="dv">1</span>)</span>
+<span id="cb48-4"><a aria-label="4"></a>gap_at <span class="ot">&lt;-</span> <span class="cf">function</span>(age) b2[[<span class="st">"sexmale"</span>]] <span class="sc">+</span> b2[[<span class="st">"sexmale:age"</span>]] <span class="sc">*</span> age</span>
+<span id="cb48-5"><a aria-label="5"></a>gap_36 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">gap_at</span>(<span class="dv">36</span>), <span class="dv">1</span>)</span>
+<span id="cb48-6"><a aria-label="6"></a>gap_40 <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">gap_at</span>(<span class="dv">40</span>), <span class="dv">1</span>)</span>
+<span id="cb48-7"><a aria-label="7"></a>ci <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">confint</span>(bw_lm2)[<span class="st">"sexmale:age"</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-intxn-two-readings" class="quarto-xref">Figure&nbsp;11</a> shows both readings of <span class="math inline">\(\hat{\beta}_{AM}\)</span> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> (<a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>).</p>
+<p><a href="#/fig-intxn-two-readings" class="quarto-xref">Figure&nbsp;13</a> shows both readings of <span class="math inline">\(\hat{\beta}_{AM}\)</span> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> (<a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a>).</p>
 <p><em><a href="#/def-coef-interp-procedure">Difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a></em> (left panel): mean birthweight rises by 112 grams per week among males and by 130.4 grams per week among females. The <a href="#/def-coef-interp-procedure">difference</a> is</p>
 <p><span id="eq-bw-diff-of-slopes"><span class="math display">\[
 \hat{\beta}_{AM} = 112 - 130.4 = -18.4
 \text{ grams per week.}
-\tag{49}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p><em><a href="#/def-coef-interp-procedure">Slope of differences</a></em> (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> of</p>
 <p><span id="eq-bw-slope-of-diffs"><span class="math display">\[
 \hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 \text{ grams per week.}
-\tag{50}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p>In this model, males are heavier than females on average at both ages, and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> gap narrows by about 18 grams with each extra week. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> don’t settle the direction of this change: the 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> for <span class="math inline">\(\beta_{AM}\)</span> runs from -106 to 69 grams per week, which includes 0 (parallel lines).</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mean birthweight"</span>, <span class="st">"Gap: male minus female"</span>)</span>
-<span id="cb45-2"><a aria-label="2"></a>ages <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(bw<span class="sc">$</span>age), <span class="fu">max</span>(bw<span class="sc">$</span>age), <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb45-3"><a aria-label="3"></a>lines_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">age =</span> ages, <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>))</span>
-<span id="cb45-4"><a aria-label="4"></a>lines_df<span class="sc">$</span>grams <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm2, <span class="at">newdata =</span> lines_df)</span>
-<span id="cb45-5"><a aria-label="5"></a>lines_df<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels)</span>
-<span id="cb45-6"><a aria-label="6"></a></span>
-<span id="cb45-7"><a aria-label="7"></a>gap_rows <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, ages)</span>
-<span id="cb45-8"><a aria-label="8"></a><span class="fu">colnames</span>(gap_rows) <span class="ot">&lt;-</span> <span class="fu">names</span>(b2)</span>
-<span id="cb45-9"><a aria-label="9"></a>gap_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">rowSums</span>((gap_rows <span class="sc">%*%</span> <span class="fu">vcov</span>(bw_lm2)) <span class="sc">*</span> gap_rows))</span>
-<span id="cb45-10"><a aria-label="10"></a>t_crit <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">df.residual</span>(bw_lm2))</span>
-<span id="cb45-11"><a aria-label="11"></a>gap_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb45-12"><a aria-label="12"></a>  <span class="at">age =</span> ages,</span>
-<span id="cb45-13"><a aria-label="13"></a>  <span class="at">grams =</span> <span class="fu">gap_at</span>(ages),</span>
-<span id="cb45-14"><a aria-label="14"></a>  <span class="at">lower =</span> <span class="fu">gap_at</span>(ages) <span class="sc">-</span> t_crit <span class="sc">*</span> gap_se,</span>
-<span id="cb45-15"><a aria-label="15"></a>  <span class="at">upper =</span> <span class="fu">gap_at</span>(ages) <span class="sc">+</span> t_crit <span class="sc">*</span> gap_se,</span>
-<span id="cb45-16"><a aria-label="16"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels)</span>
-<span id="cb45-17"><a aria-label="17"></a>)</span>
-<span id="cb45-18"><a aria-label="18"></a></span>
-<span id="cb45-19"><a aria-label="19"></a>marks <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">age =</span> <span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">38</span>, <span class="dv">40</span>))</span>
-<span id="cb45-20"><a aria-label="20"></a>marks<span class="sc">$</span>gap <span class="ot">&lt;-</span> <span class="fu">gap_at</span>(marks<span class="sc">$</span>age)</span>
-<span id="cb45-21"><a aria-label="21"></a>marks<span class="sc">$</span>female <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm2, <span class="at">newdata =</span> <span class="fu">data.frame</span>(marks, <span class="at">sex =</span> <span class="st">"female"</span>))</span>
-<span id="cb45-22"><a aria-label="22"></a>marks_left <span class="ot">&lt;-</span> <span class="fu">cbind</span>(marks, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels))</span>
-<span id="cb45-23"><a aria-label="23"></a>marks_right <span class="ot">&lt;-</span> <span class="fu">cbind</span>(marks, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels))</span>
-<span id="cb45-24"><a aria-label="24"></a></span>
-<span id="cb45-25"><a aria-label="25"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb45-26"><a aria-label="26"></a>  <span class="fu">geom_ribbon</span>(</span>
-<span id="cb45-27"><a aria-label="27"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
-<span id="cb45-28"><a aria-label="28"></a>    <span class="at">data =</span> gap_df,</span>
-<span id="cb45-29"><a aria-label="29"></a>    <span class="at">alpha =</span> <span class="fl">0.2</span></span>
-<span id="cb45-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-31"><a aria-label="31"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> grams), <span class="at">data =</span> gap_df) <span class="sc">+</span></span>
-<span id="cb45-32"><a aria-label="32"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb45-33"><a aria-label="33"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">xend =</span> age, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> gap),</span>
-<span id="cb45-34"><a aria-label="34"></a>    <span class="at">data =</span> marks_right,</span>
-<span id="cb45-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb45-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-37"><a aria-label="37"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> gap), <span class="at">data =</span> marks_right) <span class="sc">+</span></span>
-<span id="cb45-38"><a aria-label="38"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> grams, <span class="at">colour =</span> sex), <span class="at">data =</span> lines_df) <span class="sc">+</span></span>
-<span id="cb45-39"><a aria-label="39"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb45-40"><a aria-label="40"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">xend =</span> age, <span class="at">y =</span> female, <span class="at">yend =</span> female <span class="sc">+</span> gap),</span>
-<span id="cb45-41"><a aria-label="41"></a>    <span class="at">data =</span> marks_left,</span>
-<span id="cb45-42"><a aria-label="42"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb45-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-44"><a aria-label="44"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb45-45"><a aria-label="45"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>, <span class="at">y =</span> <span class="st">"Grams"</span>, <span class="at">colour =</span> <span class="st">"Sex"</span>) <span class="sc">+</span></span>
-<span id="cb45-46"><a aria-label="46"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb45-47"><a aria-label="47"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>panels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mean birthweight"</span>, <span class="st">"Gap: male minus female"</span>)</span>
+<span id="cb49-2"><a aria-label="2"></a>ages <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fu">min</span>(bw<span class="sc">$</span>age), <span class="fu">max</span>(bw<span class="sc">$</span>age), <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb49-3"><a aria-label="3"></a>lines_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">age =</span> ages, <span class="at">sex =</span> <span class="fu">c</span>(<span class="st">"female"</span>, <span class="st">"male"</span>))</span>
+<span id="cb49-4"><a aria-label="4"></a>lines_df<span class="sc">$</span>grams <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm2, <span class="at">newdata =</span> lines_df)</span>
+<span id="cb49-5"><a aria-label="5"></a>lines_df<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels)</span>
+<span id="cb49-6"><a aria-label="6"></a></span>
+<span id="cb49-7"><a aria-label="7"></a>gap_rows <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, ages)</span>
+<span id="cb49-8"><a aria-label="8"></a><span class="fu">colnames</span>(gap_rows) <span class="ot">&lt;-</span> <span class="fu">names</span>(b2)</span>
+<span id="cb49-9"><a aria-label="9"></a>gap_se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">rowSums</span>((gap_rows <span class="sc">%*%</span> <span class="fu">vcov</span>(bw_lm2)) <span class="sc">*</span> gap_rows))</span>
+<span id="cb49-10"><a aria-label="10"></a>t_crit <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="fu">df.residual</span>(bw_lm2))</span>
+<span id="cb49-11"><a aria-label="11"></a>gap_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb49-12"><a aria-label="12"></a>  <span class="at">age =</span> ages,</span>
+<span id="cb49-13"><a aria-label="13"></a>  <span class="at">grams =</span> <span class="fu">gap_at</span>(ages),</span>
+<span id="cb49-14"><a aria-label="14"></a>  <span class="at">lower =</span> <span class="fu">gap_at</span>(ages) <span class="sc">-</span> t_crit <span class="sc">*</span> gap_se,</span>
+<span id="cb49-15"><a aria-label="15"></a>  <span class="at">upper =</span> <span class="fu">gap_at</span>(ages) <span class="sc">+</span> t_crit <span class="sc">*</span> gap_se,</span>
+<span id="cb49-16"><a aria-label="16"></a>  <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels)</span>
+<span id="cb49-17"><a aria-label="17"></a>)</span>
+<span id="cb49-18"><a aria-label="18"></a></span>
+<span id="cb49-19"><a aria-label="19"></a>marks <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">age =</span> <span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">38</span>, <span class="dv">40</span>))</span>
+<span id="cb49-20"><a aria-label="20"></a>marks<span class="sc">$</span>gap <span class="ot">&lt;-</span> <span class="fu">gap_at</span>(marks<span class="sc">$</span>age)</span>
+<span id="cb49-21"><a aria-label="21"></a>marks<span class="sc">$</span>female <span class="ot">&lt;-</span> <span class="fu">predict</span>(bw_lm2, <span class="at">newdata =</span> <span class="fu">data.frame</span>(marks, <span class="at">sex =</span> <span class="st">"female"</span>))</span>
+<span id="cb49-22"><a aria-label="22"></a>marks_left <span class="ot">&lt;-</span> <span class="fu">cbind</span>(marks, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">1</span>], <span class="at">levels =</span> panels))</span>
+<span id="cb49-23"><a aria-label="23"></a>marks_right <span class="ot">&lt;-</span> <span class="fu">cbind</span>(marks, <span class="at">panel =</span> <span class="fu">factor</span>(panels[<span class="dv">2</span>], <span class="at">levels =</span> panels))</span>
+<span id="cb49-24"><a aria-label="24"></a></span>
+<span id="cb49-25"><a aria-label="25"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb49-26"><a aria-label="26"></a>  <span class="fu">geom_ribbon</span>(</span>
+<span id="cb49-27"><a aria-label="27"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb49-28"><a aria-label="28"></a>    <span class="at">data =</span> gap_df,</span>
+<span id="cb49-29"><a aria-label="29"></a>    <span class="at">alpha =</span> <span class="fl">0.2</span></span>
+<span id="cb49-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb49-31"><a aria-label="31"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> grams), <span class="at">data =</span> gap_df) <span class="sc">+</span></span>
+<span id="cb49-32"><a aria-label="32"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb49-33"><a aria-label="33"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">xend =</span> age, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> gap),</span>
+<span id="cb49-34"><a aria-label="34"></a>    <span class="at">data =</span> marks_right,</span>
+<span id="cb49-35"><a aria-label="35"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb49-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb49-37"><a aria-label="37"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> gap), <span class="at">data =</span> marks_right) <span class="sc">+</span></span>
+<span id="cb49-38"><a aria-label="38"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> grams, <span class="at">colour =</span> sex), <span class="at">data =</span> lines_df) <span class="sc">+</span></span>
+<span id="cb49-39"><a aria-label="39"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb49-40"><a aria-label="40"></a>    <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">xend =</span> age, <span class="at">y =</span> female, <span class="at">yend =</span> female <span class="sc">+</span> gap),</span>
+<span id="cb49-41"><a aria-label="41"></a>    <span class="at">data =</span> marks_left,</span>
+<span id="cb49-42"><a aria-label="42"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb49-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
+<span id="cb49-44"><a aria-label="44"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb49-45"><a aria-label="45"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gestational age (weeks)"</span>, <span class="at">y =</span> <span class="st">"Grams"</span>, <span class="at">colour =</span> <span class="st">"Sex"</span>) <span class="sc">+</span></span>
+<span id="cb49-46"><a aria-label="46"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb49-47"><a aria-label="47"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-intxn-two-readings" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
+Figure&nbsp;13: Mean birthweight by sex, and the gap between the sexes, in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model. Left: the two lines from <a href="#/eq-BW-lm-interact" class="quarto-xref">Model&nbsp;19</a>. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a>.
 </figcaption><div aria-describedby="fig-intxn-two-readings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model&nbsp;19. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band."><img data-src="Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png" alt="Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages." width="672"></a></p>
+<figure><p><a href="Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model&nbsp;19. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band."><img data-src="Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png" alt="Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3127,7 +3244,7 @@ Figure&nbsp;11: Mean birthweight by sex, and the gap between the sexes, in the <
 </div>
 </section><section class="slide level2"><div id="rem-intxn-two-readings" class="proof remark">
 <p><span class="proof-title"><em>Remark 7</em> (Choosing a reading). </span><a href="#/thm-intxn-two-readings" class="quarto-xref">Theorem&nbsp;1</a> gives two readings of one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, and they answer different questions. The <a href="#/def-coef-interp-procedure">difference of</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> compares the association between age and birthweight across the sexes. The <a href="#/def-coef-interp-procedure">slope of differences</a> describes how the <a href="#/def-coef-interp-procedure">difference</a> between the sexes depends on age. Choose the reading that matches the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> you are studying.</p>
-<p>The first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;45</a> doesn’t use the straight lines in the model, as <a href="#/eq-intxn-swap" class="quarto-xref">Equation&nbsp;46</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
+<p>The first equality in <a href="#/eq-intxn-two-readings" class="quarto-xref">Equation&nbsp;49</a> doesn’t use the straight lines in the model, as <a href="#/eq-intxn-swap" class="quarto-xref">Equation&nbsp;50</a> shows. It holds for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-mean-function" class="cross-site-xref">mean function</a> <span class="math inline">\(\mu(m,a)\)</span> that has a slope with respect to <span class="math inline">\(a\)</span>. The straight lines are what make the common value a single number, <span class="math inline">\(\beta_{AM}\)</span>, instead of a function of <span class="math inline">\(a\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-intxn-zero-gap" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16 (Finding the age with no estimated gap)</strong></span> <a href="#/tbl-bw-model-coefs-interact" class="quarto-xref">Table&nbsp;4</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimates</a> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted model</a>.</p>
@@ -3136,10 +3253,10 @@ Figure&nbsp;11: Mean birthweight by sex, and the gap between the sexes, in the <
 </section><section class="slide level2"><div id="sol-intxn-zero-gap" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em> (Finding the age with no estimated gap). </span></p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>zero_age <span class="ot">&lt;-</span> <span class="sc">-</span>b2[[<span class="st">"sexmale"</span>]] <span class="sc">/</span> b2[[<span class="st">"sexmale:age"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>zero_age <span class="ot">&lt;-</span> <span class="sc">-</span>b2[[<span class="st">"sexmale"</span>]] <span class="sc">/</span> b2[[<span class="st">"sexmale:age"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>By <a href="#/eq-intxn-gap" class="quarto-xref">Equation&nbsp;47</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
+<p>By <a href="#/eq-intxn-gap" class="quarto-xref">Equation&nbsp;51</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimated</a> gap is <span class="math inline">\(\hat{\beta}_M + \hat{\beta}_{AM} a\)</span>. We set it to 0 and solve for <span class="math inline">\(a\)</span>:</p>
 <p><span id="eq-intxn-zero-gap"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_M + \hat{\beta}_{AM} a &amp;= 0
@@ -3155,7 +3272,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 &amp;= 47.4
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{55}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted lines</a> cross at 47.4 weeks. This age is an extrapolation: the gestational ages in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> run from 35 to 42 weeks.</p>
 </div>
 </section></section><section><section id="sec-est-LMs" class="title-slide slide level1 center" data-number="4"><h1>
@@ -3170,7 +3287,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><strong>Video tutorial</strong></p>
 </div>
 <div class="callout-content">
-<p>Josh Starmer’s StatQuest video <a href="https://www.youtube.com/watch?v=nk2CQITm_eo"><em>Linear Regression, Clearly Explained!!!</em></a> explains fitting a line by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a>, <span class="math inline">\(R^2\)</span>, and the <span class="math inline">\(p\)</span>-value for <span class="math inline">\(R^2\)</span> <span class="citation" data-cites="starmer-statquest"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>Josh Starmer’s StatQuest video <a href="https://www.youtube.com/watch?v=nk2CQITm_eo"><em>Linear Regression, Clearly Explained!!!</em></a> explains fitting a line by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a>, <span class="math inline">\(R^2\)</span>, and the <span class="math inline">\(p\)</span>-value for <span class="math inline">\(R^2\)</span> <span class="citation" data-cites="starmer-statquest"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -3221,7 +3338,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \prod_{i=1}^n\mathcal{L}_i
 &amp;&amp; \text{(product over independent observations)}
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{56}\]</span></span></p>
 </section><section id="log-likelihood" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Log-likelihood</h2>
 <p><span id="eqn-a902631c" class="equation-anchor-auto"><span class="math display">\[
@@ -3273,21 +3390,21 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
 &amp;&amp; \text{(return to scalar summation form)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{57}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-loglik" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Log-likelihood of the birthweight model)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (Log-likelihood of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one number from the data. -->
 <p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, we evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> at the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> and at <span class="math inline">\(\sigma^2= 27184\)</span> g<span class="math inline">\(^2\)</span>, the average of <span class="math inline">\(\varepsilon_i^2\)</span> at those coefficients, which is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\(\sigma^2\)</span>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>ll_eps <span class="ot">&lt;-</span> bw<span class="sc">$</span>weight <span class="sc">-</span> <span class="fu">fitted</span>(bw_lm2)</span>
-<span id="cb47-2"><a aria-label="2"></a>ll_var <span class="ot">&lt;-</span> <span class="fu">mean</span>(ll_eps<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb47-3"><a aria-label="3"></a>ll_i <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> ll_var) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">-</span> ll_eps<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> ll_var)</span>
-<span id="cb47-4"><a aria-label="4"></a>ll_i[[<span class="dv">1</span>]]</span>
-<span id="cb47-5"><a aria-label="5"></a><span class="co">#&gt; [1] -6.5956</span></span>
-<span id="cb47-6"><a aria-label="6"></a><span class="fu">sum</span>(ll_i)</span>
-<span id="cb47-7"><a aria-label="7"></a><span class="co">#&gt; [1] -156.579</span></span>
-<span id="cb47-8"><a aria-label="8"></a><span class="fu">logLik</span>(bw_lm2)</span>
-<span id="cb47-9"><a aria-label="9"></a><span class="co">#&gt; 'log Lik.' -156.579 (df=5)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a>ll_eps <span class="ot">&lt;-</span> bw<span class="sc">$</span>weight <span class="sc">-</span> <span class="fu">fitted</span>(bw_lm2)</span>
+<span id="cb51-2"><a aria-label="2"></a>ll_var <span class="ot">&lt;-</span> <span class="fu">mean</span>(ll_eps<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb51-3"><a aria-label="3"></a>ll_i <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi <span class="sc">*</span> ll_var) <span class="sc">/</span> <span class="dv">2</span> <span class="sc">-</span> ll_eps<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> ll_var)</span>
+<span id="cb51-4"><a aria-label="4"></a>ll_i[[<span class="dv">1</span>]]</span>
+<span id="cb51-5"><a aria-label="5"></a><span class="co">#&gt; [1] -6.5956</span></span>
+<span id="cb51-6"><a aria-label="6"></a><span class="fu">sum</span>(ll_i)</span>
+<span id="cb51-7"><a aria-label="7"></a><span class="co">#&gt; [1] -156.579</span></span>
+<span id="cb51-8"><a aria-label="8"></a><span class="fu">logLik</span>(bw_lm2)</span>
+<span id="cb51-9"><a aria-label="9"></a><span class="co">#&gt; 'log Lik.' -156.579 (df=5)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>At these values, the girl born at 36 weeks who weighed 2729 g has <span class="math inline">\(\varepsilon_1 = 176.3\)</span> g, so she contributes <span class="math inline">\(\ell_1 = -6.60\)</span>. The 24 contributions add up to <span class="math inline">\(\ell= -156.58\)</span>, which is the value that <code><a href="https://rdrr.io/r/stats/logLik.html">logLik()</a></code> reports.</p>
@@ -3383,25 +3500,25 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-score" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Score of the birthweight model at two sets of coefficients)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (Score of the birthweight model at two sets of coefficients)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates two vectors from the data. -->
-<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, with the same <span class="math inline">\(\sigma^2= 27184\)</span> g<span class="math inline">\(^2\)</span> as in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;6</a>, we evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> at the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, and again after adding 100 g to the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>:</p>
+<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, with the same <span class="math inline">\(\sigma^2= 27184\)</span> g<span class="math inline">\(^2\)</span> as in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>, we evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> at the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, and again after adding 100 g to the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>score_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
-<span id="cb48-2"><a aria-label="2"></a>score_var <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">resid</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb48-3"><a aria-label="3"></a>score_at <span class="ot">&lt;-</span> <span class="cf">function</span>(beta) {</span>
-<span id="cb48-4"><a aria-label="4"></a>  <span class="fu">drop</span>(<span class="fu">crossprod</span>(score_x, bw<span class="sc">$</span>weight <span class="sc">-</span> score_x <span class="sc">%*%</span> beta)) <span class="sc">/</span> score_var</span>
-<span id="cb48-5"><a aria-label="5"></a>}</span>
-<span id="cb48-6"><a aria-label="6"></a>score_shifted <span class="ot">&lt;-</span> <span class="fu">score_at</span>(<span class="fu">coef</span>(bw_lm2) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb48-7"><a aria-label="7"></a><span class="fu">cbind</span>(</span>
-<span id="cb48-8"><a aria-label="8"></a>  <span class="at">fitted =</span> <span class="fu">round</span>(<span class="fu">score_at</span>(<span class="fu">coef</span>(bw_lm2)), <span class="dv">6</span>),</span>
-<span id="cb48-9"><a aria-label="9"></a>  <span class="at">intercept_plus_100 =</span> score_shifted</span>
-<span id="cb48-10"><a aria-label="10"></a>)</span>
-<span id="cb48-11"><a aria-label="11"></a><span class="co">#&gt;             fitted intercept_plus_100</span></span>
-<span id="cb48-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)      0         -0.0882861</span></span>
-<span id="cb48-13"><a aria-label="13"></a><span class="co">#&gt; sexmale          0         -0.0441430</span></span>
-<span id="cb48-14"><a aria-label="14"></a><span class="co">#&gt; age              0         -3.4026925</span></span>
-<span id="cb48-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age      0         -1.6921498</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>score_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
+<span id="cb52-2"><a aria-label="2"></a>score_var <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">resid</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb52-3"><a aria-label="3"></a>score_at <span class="ot">&lt;-</span> <span class="cf">function</span>(beta) {</span>
+<span id="cb52-4"><a aria-label="4"></a>  <span class="fu">drop</span>(<span class="fu">crossprod</span>(score_x, bw<span class="sc">$</span>weight <span class="sc">-</span> score_x <span class="sc">%*%</span> beta)) <span class="sc">/</span> score_var</span>
+<span id="cb52-5"><a aria-label="5"></a>}</span>
+<span id="cb52-6"><a aria-label="6"></a>score_shifted <span class="ot">&lt;-</span> <span class="fu">score_at</span>(<span class="fu">coef</span>(bw_lm2) <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb52-7"><a aria-label="7"></a><span class="fu">cbind</span>(</span>
+<span id="cb52-8"><a aria-label="8"></a>  <span class="at">fitted =</span> <span class="fu">round</span>(<span class="fu">score_at</span>(<span class="fu">coef</span>(bw_lm2)), <span class="dv">6</span>),</span>
+<span id="cb52-9"><a aria-label="9"></a>  <span class="at">intercept_plus_100 =</span> score_shifted</span>
+<span id="cb52-10"><a aria-label="10"></a>)</span>
+<span id="cb52-11"><a aria-label="11"></a><span class="co">#&gt;             fitted intercept_plus_100</span></span>
+<span id="cb52-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)      0         -0.0882861</span></span>
+<span id="cb52-13"><a aria-label="13"></a><span class="co">#&gt; sexmale          0         -0.0441430</span></span>
+<span id="cb52-14"><a aria-label="14"></a><span class="co">#&gt; age              0         -3.4026925</span></span>
+<span id="cb52-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age      0         -1.6921498</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>At the fitted coefficients, every entry rounds to zero. After the shift, every predicted mean is 100 g higher, so the first entry is <span class="math inline">\(24 \times (-100) / 27184 = -0.088\)</span>. It is negative, so lowering the intercept term would raise the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>.</p>
@@ -3431,7 +3548,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><span id="eqn-64b97300" class="equation-anchor-auto"><span class="math display">\[
 \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
 \]</span></span></p>
-<p>Assume the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank">full column rank</a> <span class="math inline">\(p+1\)</span>. This rank condition implies that <span class="math inline">\(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}\)</span> is an <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-invertible-matrix">invertible</a> <span class="math inline">\((p+1) \times (p+1)\)</span> matrix. To solve for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, use the identity <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
+<p>Assume the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a> <span class="math inline">\(p+1\)</span>. This rank condition <a href="https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible" class="cross-site-xref">implies</a> that <span class="math inline">\(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}\)</span> is an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a> <span class="math inline">\((p+1) \times (p+1)\)</span> matrix. To solve for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, use the identity <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
 <p><span id="eqn-55942727" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
@@ -3449,18 +3566,18 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-ols-by-hand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Solving the score equation for the birthweight model)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Solving the score equation for the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example solves one linear system. -->
 <p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, <span class="math inline">\({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> gives the same <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> as <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a>ols_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
-<span id="cb49-2"><a aria-label="2"></a>ols_by_hand <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(ols_x), <span class="fu">crossprod</span>(ols_x, bw<span class="sc">$</span>weight)))</span>
-<span id="cb49-3"><a aria-label="3"></a><span class="fu">cbind</span>(<span class="at">by_hand =</span> ols_by_hand, <span class="at">lm =</span> <span class="fu">coef</span>(bw_lm2))</span>
-<span id="cb49-4"><a aria-label="4"></a><span class="co">#&gt;                by_hand         lm</span></span>
-<span id="cb49-5"><a aria-label="5"></a><span class="co">#&gt; (Intercept) -2141.6667 -2141.6667</span></span>
-<span id="cb49-6"><a aria-label="6"></a><span class="co">#&gt; sexmale       872.9943   872.9943</span></span>
-<span id="cb49-7"><a aria-label="7"></a><span class="co">#&gt; age           130.4000   130.4000</span></span>
-<span id="cb49-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age   -18.4172   -18.4172</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>ols_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
+<span id="cb53-2"><a aria-label="2"></a>ols_by_hand <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(ols_x), <span class="fu">crossprod</span>(ols_x, bw<span class="sc">$</span>weight)))</span>
+<span id="cb53-3"><a aria-label="3"></a><span class="fu">cbind</span>(<span class="at">by_hand =</span> ols_by_hand, <span class="at">lm =</span> <span class="fu">coef</span>(bw_lm2))</span>
+<span id="cb53-4"><a aria-label="4"></a><span class="co">#&gt;                by_hand         lm</span></span>
+<span id="cb53-5"><a aria-label="5"></a><span class="co">#&gt; (Intercept) -2141.6667 -2141.6667</span></span>
+<span id="cb53-6"><a aria-label="6"></a><span class="co">#&gt; sexmale       872.9943   872.9943</span></span>
+<span id="cb53-7"><a aria-label="7"></a><span class="co">#&gt; age           130.4000   130.4000</span></span>
+<span id="cb53-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age   -18.4172   -18.4172</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>For example, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for girls is 130.4 g per week either way.</p>
@@ -3518,25 +3635,25 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 <p>Expressed as a summation, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a> is given by:</p>
-<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{54}\]</span></span></p>
+<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{58}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-hessian" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one matrix from the data. -->
-<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, we replace <span class="math inline">\(\sigma^2\)</span> in the <a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian" class="cross-site-xref">Hessian</a> by <span class="math inline">\(\hat{\sigma}^2 = 32621\)</span> g<span class="math inline">\(^2\)</span>. This <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> divides the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <span class="math inline">\(\varepsilon_i^2\)</span> by <span class="math inline">\(24 - 4 = 20\)</span>, not by 24 as in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;6</a>, because R uses it for <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a>:</p>
+<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, we replace <span class="math inline">\(\sigma^2\)</span> in the <a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian" class="cross-site-xref">Hessian</a> by <span class="math inline">\(\hat{\sigma}^2 = 32621\)</span> g<span class="math inline">\(^2\)</span>. This <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> divides the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <span class="math inline">\(\varepsilon_i^2\)</span> by <span class="math inline">\(24 - 4 = 20\)</span>, not by 24 as in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>, because R uses it for <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-label="1"></a>hess_bw <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">crossprod</span>(<span class="fu">model.matrix</span>(bw_lm2)) <span class="sc">/</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb50-2"><a aria-label="2"></a>hess_bw</span>
-<span id="cb50-3"><a aria-label="3"></a><span class="co">#&gt;              (Intercept)      sexmale        age sexmale:age</span></span>
-<span id="cb50-4"><a aria-label="4"></a><span class="co">#&gt; (Intercept) -0.000735717 -0.000367859 -0.0283558  -0.0141012</span></span>
-<span id="cb50-5"><a aria-label="5"></a><span class="co">#&gt; sexmale     -0.000367859 -0.000367859 -0.0141012  -0.0141012</span></span>
-<span id="cb50-6"><a aria-label="6"></a><span class="co">#&gt; age         -0.028355770 -0.014101248 -1.0952071  -0.5417332</span></span>
-<span id="cb50-7"><a aria-label="7"></a><span class="co">#&gt; sexmale:age -0.014101248 -0.014101248 -0.5417332  -0.5417332</span></span>
-<span id="cb50-8"><a aria-label="8"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">solve</span>(<span class="sc">-</span>hess_bw)))</span>
-<span id="cb50-9"><a aria-label="9"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
-<span id="cb50-10"><a aria-label="10"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span>
-<span id="cb50-11"><a aria-label="11"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(bw_lm2)))</span>
-<span id="cb50-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
-<span id="cb50-13"><a aria-label="13"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>hess_bw <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">crossprod</span>(<span class="fu">model.matrix</span>(bw_lm2)) <span class="sc">/</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb54-2"><a aria-label="2"></a>hess_bw</span>
+<span id="cb54-3"><a aria-label="3"></a><span class="co">#&gt;              (Intercept)      sexmale        age sexmale:age</span></span>
+<span id="cb54-4"><a aria-label="4"></a><span class="co">#&gt; (Intercept) -0.000735717 -0.000367859 -0.0283558  -0.0141012</span></span>
+<span id="cb54-5"><a aria-label="5"></a><span class="co">#&gt; sexmale     -0.000367859 -0.000367859 -0.0141012  -0.0141012</span></span>
+<span id="cb54-6"><a aria-label="6"></a><span class="co">#&gt; age         -0.028355770 -0.014101248 -1.0952071  -0.5417332</span></span>
+<span id="cb54-7"><a aria-label="7"></a><span class="co">#&gt; sexmale:age -0.014101248 -0.014101248 -0.5417332  -0.5417332</span></span>
+<span id="cb54-8"><a aria-label="8"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">solve</span>(<span class="sc">-</span>hess_bw)))</span>
+<span id="cb54-9"><a aria-label="9"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
+<span id="cb54-10"><a aria-label="10"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span>
+<span id="cb54-11"><a aria-label="11"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(bw_lm2)))</span>
+<span id="cb54-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
+<span id="cb54-13"><a aria-label="13"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The entry for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> is <span class="math inline">\(-24 / 32621 = -0.000736\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> of the diagonal of <span class="math inline">\({\mathopen{}\left(-\ell''\right)\mathclose{}}^{-1}\)</span> are the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a> that R reports: for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for girls, both are 30 g per week.</p>
@@ -3554,7 +3671,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
 &amp;&amp; \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{55}\]</span></span></p>
+\tag{59}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Let’s switch to matrix-vector notation:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3617,7 +3734,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <p>Multiplying the sum-of-squared-deviations gradient by the scalar factor <span class="math inline">\(-\frac{1}{2\sigma^2}\)</span> yields the full log-likelihood score vector <span class="math inline">\(\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
 <p><span id="eqn-e380c724" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -3670,7 +3787,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><span id="eqn-3f52efb5" class="equation-anchor-auto"><span class="math display">\[
 \hat{\sigma}^2_{\text{ML}} = \frac{1}{n} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
 \]</span></span></p>
-<p>For the birthweight <a href="#/eq-BW-lm-interact">model with interactions</a>, this <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> is 27184 g<span class="math inline">\(^2\)</span> (<a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;6</a>).</p>
+<p>For the birthweight <a href="#/eq-BW-lm-interact">model with interactions</a>, this <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> is 27184 g<span class="math inline">\(^2\)</span> (<a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>).</p>
 </section><section id="residual-standard-deviation" class="slide level2" data-number="4.7"><h2>
 <span class="header-section-number">4.7</span> Residual Standard Deviation</h2>
 <aside class="notes"><p><span class="math inline">\(\hat{\sigma}\)</span> represents an <em>estimate</em> of the <em>Residual Standard Deviation</em> parameter, <span class="math inline">\(\sigma\)</span>. We can extract <span class="math inline">\(\hat{\sigma}\)</span> from the fitted model, using the <code><a href="https://rdrr.io/r/stats/sigma.html">sigma()</a></code> function:</p>
@@ -3685,8 +3802,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">sigma</span>(bw_lm2)</span>
-<span id="cb51-2"><a aria-label="2"></a><span class="co">#&gt; [1] 180.613</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">sigma</span>(bw_lm2)</span>
+<span id="cb55-2"><a aria-label="2"></a><span class="co">#&gt; [1] 180.613</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><h3 id="sigma-is-not-residual-standard-error">
@@ -3703,27 +3820,27 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a><span class="fu">summary</span>(bw_lm2)</span>
-<span id="cb52-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
-<span id="cb52-3"><a aria-label="3"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb52-4"><a aria-label="4"></a><span class="co">#&gt; lm(formula = weight ~ sex + age + sex:age, data = bw)</span></span>
-<span id="cb52-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
-<span id="cb52-6"><a aria-label="6"></a><span class="co">#&gt; Residuals:</span></span>
-<span id="cb52-7"><a aria-label="7"></a><span class="co">#&gt;    Min     1Q Median     3Q    Max </span></span>
-<span id="cb52-8"><a aria-label="8"></a><span class="co">#&gt; -246.7 -138.1  -39.1  176.6  274.3 </span></span>
-<span id="cb52-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
-<span id="cb52-10"><a aria-label="10"></a><span class="co">#&gt; Coefficients:</span></span>
-<span id="cb52-11"><a aria-label="11"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
-<span id="cb52-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)  -2141.7     1163.6   -1.84  0.08057 .  </span></span>
-<span id="cb52-13"><a aria-label="13"></a><span class="co">#&gt; sexmale        873.0     1611.3    0.54  0.59395    </span></span>
-<span id="cb52-14"><a aria-label="14"></a><span class="co">#&gt; age            130.4       30.0    4.35  0.00031 ***</span></span>
-<span id="cb52-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age    -18.4       41.8   -0.44  0.66389    </span></span>
-<span id="cb52-16"><a aria-label="16"></a><span class="co">#&gt; ---</span></span>
-<span id="cb52-17"><a aria-label="17"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
-<span id="cb52-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
-<span id="cb52-19"><a aria-label="19"></a><span class="co">#&gt; Residual standard error: 181 on 20 degrees of freedom</span></span>
-<span id="cb52-20"><a aria-label="20"></a><span class="co">#&gt; Multiple R-squared:  0.643,  Adjusted R-squared:  0.59 </span></span>
-<span id="cb52-21"><a aria-label="21"></a><span class="co">#&gt; F-statistic:   12 on 3 and 20 DF,  p-value: 0.000101</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="fu">summary</span>(bw_lm2)</span>
+<span id="cb56-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
+<span id="cb56-3"><a aria-label="3"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb56-4"><a aria-label="4"></a><span class="co">#&gt; lm(formula = weight ~ sex + age + sex:age, data = bw)</span></span>
+<span id="cb56-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
+<span id="cb56-6"><a aria-label="6"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb56-7"><a aria-label="7"></a><span class="co">#&gt;    Min     1Q Median     3Q    Max </span></span>
+<span id="cb56-8"><a aria-label="8"></a><span class="co">#&gt; -246.7 -138.1  -39.1  176.6  274.3 </span></span>
+<span id="cb56-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
+<span id="cb56-10"><a aria-label="10"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb56-11"><a aria-label="11"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb56-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)  -2141.7     1163.6   -1.84  0.08057 .  </span></span>
+<span id="cb56-13"><a aria-label="13"></a><span class="co">#&gt; sexmale        873.0     1611.3    0.54  0.59395    </span></span>
+<span id="cb56-14"><a aria-label="14"></a><span class="co">#&gt; age            130.4       30.0    4.35  0.00031 ***</span></span>
+<span id="cb56-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age    -18.4       41.8   -0.44  0.66389    </span></span>
+<span id="cb56-16"><a aria-label="16"></a><span class="co">#&gt; ---</span></span>
+<span id="cb56-17"><a aria-label="17"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span id="cb56-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
+<span id="cb56-19"><a aria-label="19"></a><span class="co">#&gt; Residual standard error: 181 on 20 degrees of freedom</span></span>
+<span id="cb56-20"><a aria-label="20"></a><span class="co">#&gt; Multiple R-squared:  0.643,  Adjusted R-squared:  0.59 </span></span>
+<span id="cb56-21"><a aria-label="21"></a><span class="co">#&gt; F-statistic:   12 on 3 and 20 DF,  p-value: 0.000101</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <aside class="notes"><p>However, this label is a misnomer: see note in <code><a href="https://rdrr.io/r/stats/sigma.html">?stats::sigma</a></code></p>
@@ -3740,7 +3857,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
       }</style></aside></section><section id="sec-fitted-values" class="slide level2" data-number="4.8"><h2>
 <span class="header-section-number">4.8</span> Predicted and fitted values</h2>
 <div id="def-predicted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Predicted value)</strong></span> In a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <span class="math inline">\(\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, the <strong>predicted value</strong> of <span class="math inline">\(y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the estimated mean of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 5 (Predicted value)</strong></span> In a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <span class="math inline">\(\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, the <strong>predicted value</strong> of <span class="math inline">\(y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the estimated mean of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eqn-5c52db5c" class="equation-anchor-auto"><span class="math display">\[\hat y \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}\]</span></span></p>
 </div>
 </section><section class="slide level2"><p>For linear models, the <a href="#/def-predicted-value">predicted value</a> can be straightforwardly calculated by multiplying each predictor value <span class="math inline">\(x_j\)</span> by its corresponding coefficient <span class="math inline">\(\beta_j\)</span> and adding up the results:</p>
@@ -3752,14 +3869,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \end{aligned}
 \]</span></span></p>
 </section><section class="slide level2"><div id="exm-predicted-value-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Predicted birthweight of a boy born at 40 weeks)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 12 (Predicted birthweight of a boy born at 40 weeks)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one linear predictor -->
 <p><a href="#/eq-lm-parallel" class="quarto-xref">Model&nbsp;3</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> birthweight from sex and gestational age. A boy born at 40 weeks has <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(a = 40\)</span>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">40</span>)</span>
-<span id="cb53-2"><a aria-label="2"></a>b_hat <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)</span>
-<span id="cb53-3"><a aria-label="3"></a><span class="fu">sum</span>(x <span class="sc">*</span> b_hat)</span>
-<span id="cb53-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">40</span>)</span>
+<span id="cb57-2"><a aria-label="2"></a>b_hat <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)</span>
+<span id="cb57-3"><a aria-label="3"></a><span class="fu">sum</span>(x <span class="sc">*</span> b_hat)</span>
+<span id="cb57-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>With the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> rounded to one decimal place, the <a href="#/def-predicted-value">predicted value</a> is:</p>
@@ -3775,44 +3892,44 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>new_boy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">40</span>, <span class="at">sex =</span> <span class="st">"male"</span>)</span>
-<span id="cb54-2"><a aria-label="2"></a>bw_lm1 <span class="sc">|&gt;</span> <span class="fu">predict</span>(<span class="at">newdata =</span> new_boy)</span>
-<span id="cb54-3"><a aria-label="3"></a><span class="co">#&gt;       1 </span></span>
-<span id="cb54-4"><a aria-label="4"></a><span class="co">#&gt; 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>new_boy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">40</span>, <span class="at">sex =</span> <span class="st">"male"</span>)</span>
+<span id="cb58-2"><a aria-label="2"></a>bw_lm1 <span class="sc">|&gt;</span> <span class="fu">predict</span>(<span class="at">newdata =</span> new_boy)</span>
+<span id="cb58-3"><a aria-label="3"></a><span class="co">#&gt;       1 </span></span>
+<span id="cb58-4"><a aria-label="4"></a><span class="co">#&gt; 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-fitted-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Fitted value)</strong></span> For a given dataset <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})\)</span> and corresponding fitted model <span class="math inline">\(\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})\)</span>, the <strong>fitted value</strong> of <span class="math inline">\(y_i\)</span> is the predicted value (see <a href="#/def-predicted-value" class="quarto-xref">Definition&nbsp;3</a>) of <span class="math inline">\(y\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> using the estimated parameters <span class="math inline">\(\hat{\beta}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 6 (Fitted value)</strong></span> For a given dataset <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})\)</span> and corresponding fitted model <span class="math inline">\(\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})\)</span>, the <strong>fitted value</strong> of <span class="math inline">\(y_i\)</span> is the predicted value (see <a href="#/def-predicted-value" class="quarto-xref">Definition&nbsp;5</a>) of <span class="math inline">\(y\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> using the estimated parameters <span class="math inline">\(\hat{\beta}\)</span>:</p>
 <p><span id="eqn-da8242d1" class="equation-anchor-auto"><span class="math display">\[\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-values-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Fitted values for the birthweight data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Fitted values for the birthweight data)</strong></span> &nbsp;</p>
 <!-- no-figure: the fitted values lie on the lines in the graph of this model -->
 <p>If we do not give <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> any <code>newdata</code>, R uses the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> values from the original dataset, so the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> are the <a href="#/def-fitted-value">fitted values</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">predict</span>(bw_lm1)</span>
-<span id="cb55-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
-<span id="cb55-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
-<span id="cb55-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
-<span id="cb55-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
-<span id="cb55-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
-<span id="cb55-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a><span class="fu">predict</span>(bw_lm1)</span>
+<span id="cb59-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
+<span id="cb59-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
+<span id="cb59-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
+<span id="cb59-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
+<span id="cb59-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
+<span id="cb59-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>R also has a function that returns the fitted values directly:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="fu">fitted</span>(bw_lm1)</span>
-<span id="cb56-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
-<span id="cb56-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
-<span id="cb56-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
-<span id="cb56-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
-<span id="cb56-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
-<span id="cb56-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="fu">fitted</span>(bw_lm1)</span>
+<span id="cb60-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
+<span id="cb60-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
+<span id="cb60-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
+<span id="cb60-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
+<span id="cb60-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
+<span id="cb60-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -3827,15 +3944,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> <!-- check-forward-crossrefs: allow: the Diagnostics for Linear Models chapter defines this term --> tend to understate how far off the model’s predictions will be for new data.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-vs-predicted-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Fitted versus predicted value for one <code>birthweight</code> observation)</strong></span> Take the first observation in the <code>birthweight</code> data. Its fitted value comes from <code>bw_lm1</code>, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:</p>
+<p><span class="theorem-title"><strong>Example 14 (Fitted versus predicted value for one <code>birthweight</code> observation)</strong></span> Take the first observation in the <code>birthweight</code> data. Its fitted value comes from <code>bw_lm1</code>, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>bw_lm1_data <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(bw_lm1)</span>
-<span id="cb57-2"><a aria-label="2"></a>bw_lm1_drop1 <span class="ot">&lt;-</span> <span class="fu">update</span>(bw_lm1, <span class="at">data =</span> bw_lm1_data[<span class="sc">-</span><span class="dv">1</span>, ])</span>
-<span id="cb57-3"><a aria-label="3"></a><span class="fu">tibble</span>(</span>
-<span id="cb57-4"><a aria-label="4"></a>  <span class="at">observed =</span> bw_lm1_data<span class="sc">$</span>weight[<span class="dv">1</span>],</span>
-<span id="cb57-5"><a aria-label="5"></a>  <span class="at">fitted =</span> <span class="fu">fitted</span>(bw_lm1)[[<span class="dv">1</span>]],</span>
-<span id="cb57-6"><a aria-label="6"></a>  <span class="at">predicted_without_obs =</span> <span class="fu">predict</span>(bw_lm1_drop1, <span class="at">newdata =</span> bw_lm1_data[<span class="dv">1</span>, ])</span>
-<span id="cb57-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>bw_lm1_data <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(bw_lm1)</span>
+<span id="cb61-2"><a aria-label="2"></a>bw_lm1_drop1 <span class="ot">&lt;-</span> <span class="fu">update</span>(bw_lm1, <span class="at">data =</span> bw_lm1_data[<span class="sc">-</span><span class="dv">1</span>, ])</span>
+<span id="cb61-3"><a aria-label="3"></a><span class="fu">tibble</span>(</span>
+<span id="cb61-4"><a aria-label="4"></a>  <span class="at">observed =</span> bw_lm1_data<span class="sc">$</span>weight[<span class="dv">1</span>],</span>
+<span id="cb61-5"><a aria-label="5"></a>  <span class="at">fitted =</span> <span class="fu">fitted</span>(bw_lm1)[[<span class="dv">1</span>]],</span>
+<span id="cb61-6"><a aria-label="6"></a>  <span class="at">predicted_without_obs =</span> <span class="fu">predict</span>(bw_lm1_drop1, <span class="at">newdata =</span> bw_lm1_data[<span class="dv">1</span>, ])</span>
+<span id="cb61-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3858,7 +3975,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{58}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-log" class="theorem exercise">
@@ -3867,8 +3984,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{59}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;59</a>.</p>
+\tag{63}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;63</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
@@ -3882,7 +3999,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{60}\]</span></span></p>
+\tag{64}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-ols" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 19 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
@@ -3902,14 +4019,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 \sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 \end{aligned}
-\tag{61}\]</span></span></p>
+\tag{65}\]</span></span></p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
 <p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-\tag{62}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
 \begin{aligned}
@@ -3923,7 +4040,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{67}\]</span></span></p>
 <p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
 <p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
 \begin{aligned}
@@ -3939,7 +4056,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{64}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
 \begin{aligned}
@@ -3953,7 +4070,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{65}\]</span></span></p>
+\tag{69}\]</span></span></p>
 <p>Setting this score to zero gives the second normal equation:</p>
 <p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
 \begin{aligned}
@@ -3969,7 +4086,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{70}\]</span></span></p>
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
@@ -3989,7 +4106,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{67}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4003,20 +4120,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{68}\]</span></span></p>
+\tag{72}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{69}\]</span></span></p>
+\tag{73}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{70}\]</span></span></p>
+\tag{74}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4064,7 +4181,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{71}\]</span></span></p>
+\tag{75}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>
@@ -4142,13 +4259,18 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">S. Hulley <em>et al.</em>, <span>“Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,”</span> <em>JAMA : the journal of the American Medical Association</em>, vol. 280, no. 7, pp. 605–613, 1998.</div>
 </div>
-<div id="ref-venablescodingMatrices" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_design_matrix" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Design matrix — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Design_matrix">https://en.wikipedia.org/wiki/Design_matrix</a>
+</div>
+</div>
+<div id="ref-venablescodingMatrices" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">B. Venables, <em>codingMatrices: Alternative factor coding matrices for linear model formulae</em>. 2023. Available: <a href="https://CRAN.R-project.org/package=codingMatrices">https://CRAN.R-project.org/package=codingMatrices</a>
 </div>
 </div>
 <div id="ref-starmer-statquest" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">J. Starmer, <span>“<span>StatQuest</span> with <span>Josh</span> <span>Starmer</span>.”</span> YouTube channel. Available: <a href="https://statquest.org/">https://statquest.org/</a>
 </div>
 </div>

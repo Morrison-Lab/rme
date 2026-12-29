@@ -1956,33 +1956,37 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </blockquote>
 </section><section class="slide level2 scrollable"><div id="exm-chronic-eda" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Exploring the chronic medical conditions data)</strong></span> Table 2.1 of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a></span> reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.</p>
+<p><a href="#/tbl-chronic-variables" class="quarto-xref">Table&nbsp;5</a> lists the variables.</p>
+<div id="tbl-chronic-variables" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chronic-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Variables in the chronic medical conditions <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+</figcaption><div aria-describedby="tbl-chronic-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 23%">
-<col style="width: 55%">
-</colgroup>
 <thead><tr class="header">
-<th>Symbol</th>
-<th>Meaning</th>
-<th>Column in <code><a href="https://rdrr.io/pkg/dobson/man/chronic.html">dobson::chronic</a></code>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Column in <code><a href="https://rdrr.io/pkg/dobson/man/chronic.html">dobson::chronic</a></code>
 </th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">\(Y_i\)</span></td>
-<td>number of chronic medical conditions reported by woman <span class="math inline">\(i\)</span>
+<td style="text-align: left;"><span class="math inline">\(Y_i\)</span></td>
+<td style="text-align: left;">number of chronic medical conditions reported by woman <span class="math inline">\(i\)</span>
 </td>
-<td>
+<td style="text-align: left;">
 <code>number</code> (copied to <code>conditions</code>)</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(x_i\)</span></td>
-<td>indicator that woman <span class="math inline">\(i\)</span> lives in the country (<span class="math inline">\(1\)</span>) rather than the town (<span class="math inline">\(0\)</span>)</td>
-<td>derived from <code>place</code> (stored as <code>country</code>)</td>
+<td style="text-align: left;"><span class="math inline">\(x_{i}\)</span></td>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> that woman <span class="math inline">\(i\)</span> lives in the country (<span class="math inline">\(1\)</span>) rather than the town (<span class="math inline">\(0\)</span>)</td>
+<td style="text-align: left;">derived from <code>place</code> (stored as <code>country</code>)</td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">data</span>(chronic, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
 <span id="cb25-2"><a aria-label="2"></a>chronic<span class="sc">$</span>conditions <span class="ot">&lt;-</span> chronic<span class="sc">$</span>number</span>
@@ -1992,8 +1996,8 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </div>
 <p>Following the three questions of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.1]</a></span>:</p>
 <ol type="1">
-<li><p>The outcome <span class="math inline">\(Y\)</span> is a count, so its scale of measurement is discrete and non-negative; the predictor <span class="math inline">\(x\)</span> is a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary</a> (<a href="https://morrison-lab.github.io/sds/data.html#def-nominal-var">nominal</a>) <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable">indicator</a>.</p></li>
-<li><p><a href="#/tbl-chronic-counts" class="quarto-xref">Table&nbsp;5</a> and <a href="#/fig-chronic-counts" class="quarto-xref">Figure&nbsp;19</a> show the frequency <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(Y\)</span> within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.</p></li>
+<li><p>The <a href="#/def-outcome">outcome</a> <span class="math inline">\(Y\)</span> is a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a>, so it is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete</a> and non-negative. The <a href="#/def-predictors">predictor</a> <span class="math inline">\(x\)</span> is an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a>, which is a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a> and <a href="https://morrison-lab.github.io/sds/data.html#def-nominal-var" class="cross-site-xref">nominal variable</a>.</p></li>
+<li><p><a href="#/tbl-chronic-counts" class="quarto-xref">Table&nbsp;6</a> and <a href="#/fig-chronic-counts" class="quarto-xref">Figure&nbsp;19</a> show the frequency <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(Y\)</span> within each group. Both distributions are right-skewed, with most women reporting zero, one, or two conditions.</p></li>
 <li><p>The mean number of conditions among all women might differ between town and country. In these data, the town women report more conditions on average (<a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean">sample mean</a> 1.423) than the country women (sample mean 0.913), so residence might be associated with the outcome.</p></li>
 </ol>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>chronic <span class="sc">|&gt;</span></span>
@@ -2007,7 +2011,7 @@ Figure&nbsp;18: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 <span id="cb26-9"><a aria-label="9"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-chronic-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chronic-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5: Frequency distribution of the number of chronic medical conditions, by residence. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> are Table 2.1 of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a></span>.
+Table&nbsp;6: Frequency distribution of the number of chronic medical conditions, by residence. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> are Table 2.1 of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a></span>.
 </figcaption><div aria-describedby="tbl-chronic-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -2471,10 +2475,10 @@ Figure&nbsp;21: Pearson residuals from the Poisson model for the chronic medical
 </div>
 </section><section id="sec-analysis-parts" class="slide level2" data-number="9.6"><h2>
 <span class="header-section-number">9.6</span> The parts of an analysis</h2>
-<p>Every statistical analysis combines several separate choices. <a href="#/tbl-analysis-parts" class="quarto-xref">Table&nbsp;6</a> lists the main ones, from the scientific question down to the arithmetic.</p>
+<p>Every statistical analysis combines several separate choices. <a href="#/tbl-analysis-parts" class="quarto-xref">Table&nbsp;7</a> lists the main ones, from the scientific question down to the arithmetic.</p>
 <div id="tbl-analysis-parts" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[22,36,42]">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-analysis-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6: The parts of a statistical analysis
+Table&nbsp;7: The parts of a statistical analysis
 </figcaption><div aria-describedby="tbl-analysis-parts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
@@ -2637,7 +2641,7 @@ Table&nbsp;6: The parts of a statistical analysis
 </div>
 <div id="tbl-change-analysis-part" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[30,45,25]">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-change-analysis-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">Estimated</a> lethal dose for the beetles after changing one part of the analysis
+Table&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">Estimated</a> lethal dose for the beetles after changing one part of the analysis
 </figcaption><div aria-describedby="tbl-change-analysis-part-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
@@ -2677,7 +2681,7 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">probability model</a></td>
-<td style="text-align: left;">complementary log-log <a href="#/def-link-function">link</a> (<a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a>)</td>
+<td style="text-align: left;">complementary log-log <a href="#/def-link-function">link</a> (<a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a>)</td>
 <td style="text-align: right;">60.08 <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account -->
 </td>
 </tr>
@@ -2691,7 +2695,7 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 </div>
 </figure>
 </div>
-<p>In <a href="#/tbl-change-analysis-part" class="quarto-xref">Table&nbsp;7</a>, changing how we compute the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> does not change its first two decimal places. Changing the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimation</a> framework or the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">probability model</a> does. Changing the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a> answers a different question.</p>
+<p>In <a href="#/tbl-change-analysis-part" class="quarto-xref">Table&nbsp;8</a>, changing how we compute the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> does not change its first two decimal places. Changing the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimation</a> framework or the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">probability model</a> does. Changing the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand">estimand</a> answers a different question.</p>
 </div>
 </section></section><section><section id="sec-choosing-glm" class="title-slide slide level1 center" data-number="10"><h1>
 <span class="header-section-number">10</span> Choosing a model</h1>
@@ -2712,10 +2716,10 @@ Table&nbsp;7: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <li><p>Standard linear regression uses the identity link function <span class="math inline">\(g(\mu) \stackrel{\text{def}}{=}\mu\)</span> and assumes a Gaussian response distribution.</p></li>
 <li><p>When predicting an inherently positive outcome, a log link function <span class="math inline">\(g(\mu) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span> is often appropriate, since <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} &gt; 0\)</span> for all real <span class="math inline">\(\eta\)</span>.</p></li>
 <li><p>An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.</p></li>
-</ul></section><section class="slide level2"><p><a href="#/tbl-glm-families" class="quarto-xref">Table&nbsp;8</a> lists the outcome families available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> function, together with the link functions each family accepts (the default link for each family is in bold), and <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a> defines each link function.</p>
+</ul></section><section class="slide level2"><p><a href="#/tbl-glm-families" class="quarto-xref">Table&nbsp;9</a> lists the outcome families available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> function, together with the link functions each family accepts (the default link for each family is in bold), and <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a> defines each link function.</p>
 <div id="tbl-glm-families" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-glm-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8: Families and link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>
+Table&nbsp;9: Families and link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>
 </figcaption><div aria-describedby="tbl-glm-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
@@ -2774,7 +2778,7 @@ Table&nbsp;8: Families and link functions available in R’s <code><a href="http
 </div>
 </section><section class="slide level2"><div id="tbl-glm-links" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, where <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)\)</span>
+Table&nbsp;10: Link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, where <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)\)</span>
 </figcaption><div aria-describedby="tbl-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
@@ -2854,7 +2858,13 @@ Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r
 </figure>
 </div>
 </section><section class="slide level2"><div id="exm-choose-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Matching outcomes to families and links)</strong></span> Each of the following outcomes calls for a different choice of family and link:</p>
+<p><span class="theorem-title"><strong>Example 30 (Matching outcomes to families and links)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a lookup from the type of outcome to a family, with no numbers to draw -->
+<p>Each <a href="#/def-outcome">outcome</a> in <a href="#/tbl-choose-family" class="quarto-xref">Table&nbsp;11</a> calls for a different choice of family and <a href="#/def-link-function">link</a>.</p>
+<div id="tbl-choose-family" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-choose-family-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11: Four <a href="#/def-outcome">outcomes</a>, with a suitable family and <a href="#/def-link-function">link</a> for each.
+</figcaption><div aria-describedby="tbl-choose-family-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
 <col style="width: 26%">
@@ -2863,39 +2873,42 @@ Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r
 <col style="width: 17%">
 </colgroup>
 <thead><tr class="header">
-<th>Outcome</th>
-<th>Data type</th>
-<th>Family</th>
-<th>Link</th>
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Data type</th>
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;">Link</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>systolic blood pressure (mmHg)</td>
-<td>continuous, unbounded in practice</td>
-<td>Gaussian</td>
-<td>identity</td>
+<td style="text-align: left;">systolic blood pressure (mmHg)</td>
+<td style="text-align: left;">continuous, unbounded in practice</td>
+<td style="text-align: left;">Gaussian</td>
+<td style="text-align: left;">identity</td>
 </tr>
 <tr class="even">
-<td>whether a participant develops diabetes during follow-up</td>
-<td>binary</td>
-<td>binomial</td>
-<td>logit</td>
+<td style="text-align: left;">whether a participant develops diabetes during follow-up</td>
+<td style="text-align: left;">binary</td>
+<td style="text-align: left;">binomial</td>
+<td style="text-align: left;">logit</td>
 </tr>
 <tr class="odd">
-<td>number of chronic medical conditions (<a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>)</td>
-<td>count</td>
-<td>Poisson</td>
-<td>log</td>
+<td style="text-align: left;">number of chronic medical conditions (<a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>)</td>
+<td style="text-align: left;">count</td>
+<td style="text-align: left;">Poisson</td>
+<td style="text-align: left;">log</td>
 </tr>
 <tr class="even">
-<td>hospital length of stay (days), measured continuously</td>
-<td>positive and right-skewed</td>
-<td>gamma</td>
-<td>log</td>
+<td style="text-align: left;">hospital length of stay (days), measured continuously</td>
+<td style="text-align: left;">positive and right-skewed</td>
+<td style="text-align: left;">gamma</td>
+<td style="text-align: left;">log</td>
 </tr>
 </tbody>
 </table>
-<p>For the last outcome, the canonical inverse link of the gamma family would also be allowed, but the log link keeps the fitted means positive for every value of the linear predictor and makes <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> a ratio of means, just as in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>.</p>
+</div>
+</figure>
+</div>
+<p>For the last outcome, <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> also accepts the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> <a href="#/def-link-function">link</a>, <code>"inverse"</code>, which is the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> family. <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> But the <a href="#/def-link-function">log link</a> keeps the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> positive <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> for every value of the <a href="#/def-linear-predictor">linear predictor</a> and makes <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>, as in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;23</a>.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="co"># the inverse link: from the linear predictor eta to the mean mu</span></span>
@@ -2928,14 +2941,14 @@ Table&nbsp;9: Link functions available in R’s <code><a href="https://rdrr.io/r
 <span id="cb34-28"><a aria-label="28"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;22</a> draws the <a href="#/def-inverse-link">inverse link</a> for each <a href="#/def-link-function">link</a> in <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a>. The curves turn a <a href="#/def-linear-predictor">linear predictor</a> into a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>:</p>
+<p><a href="#/fig-glm-links" class="quarto-xref">Figure&nbsp;22</a> draws the <a href="#/def-inverse-link">inverse link</a> for each <a href="#/def-link-function">link</a> in <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a>. The curves turn a <a href="#/def-linear-predictor">linear predictor</a> into a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a>:</p>
 <ul>
 <li>
 <em>Any mean.</em> The <code>identity</code> link leaves the linear predictor unchanged, so the mean can be negative.</li>
 <li>
 <em>A mean between 0 and 1.</em> All three curves stay between 0 and 1. The <code>logit</code> and <code>probit</code> curves have the same shape on both sides of their middle, where the linear predictor is 0 and the mean is 0.5. The <code>cloglog</code> curve does not: its mean at <span class="math inline">\(\eta = 0\)</span> is 0.63, and it approaches 1 faster than it approaches 0.</li>
 <li>
-<em>A positive mean.</em> The <code>log</code> link allows every value of <span class="math inline">\(\eta\)</span>, including negative ones. The other three curves are drawn only for <span class="math inline">\(\eta &gt; 0\)</span>, as <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;9</a> requires. The <code>inverse</code> and <code>1/mu^2</code> curves fall as <span class="math inline">\(\eta\)</span> increases, so a larger linear predictor gives a smaller mean.</li>
+<em>A positive mean.</em> The <code>log</code> link allows every value of <span class="math inline">\(\eta\)</span>, including negative ones. The other three curves are drawn only for <span class="math inline">\(\eta &gt; 0\)</span>, as <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a> requires. The <code>inverse</code> and <code>1/mu^2</code> curves fall as <span class="math inline">\(\eta\)</span> increases, so a larger linear predictor gives a smaller mean.</li>
 </ul>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>glm_links <span class="sc">|&gt;</span></span>
 <span id="cb35-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(panel <span class="sc">!=</span> panels[<span class="dv">3</span>] <span class="sc">|</span> mu <span class="sc">&lt;=</span> <span class="dv">4</span>) <span class="sc">|&gt;</span></span>

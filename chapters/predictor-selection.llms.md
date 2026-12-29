@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-29: 2:27:41 (UTC)
+Last modified: 2026-12-29: 3:28:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -689,8 +689,153 @@ For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-con
 
 For **[binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary)**, common measures include **balanced accuracy** and the **C-statistic**.
 
-**Balanced accuracy**: $$\text{BA} = \frac{\text{Sensitivity} + \text{Specificity}}{2}$$ where $$\text{Sensitivity} = \Pr(\hat Y = 1 \mid Y = 1), \quad
-\text{Specificity} = \Pr(\hat Y = 0 \mid Y = 0).$$ If $J$ is **Youden’s** $J$ statistic, $$J = \text{Sensitivity} + \text{Specificity} - 1,$$ then $$\text{BA} = \frac{J + 1}{2}.$$ So BA is a linear transformation of $J$, and BA and $J$ are equivalent for comparing models.
+[Balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity):
+
+$$\text{BA} = \frac{\mathrm{sens}+ \mathrm{spec}}{2}
+\tag{16}$$
+
+For a model that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a binary outcome $Y$ by $\hat{Y}$, the sensitivity and specificity are:
+
+$$\begin{aligned}
+\mathrm{sens}&= {\Pr\mathopen{}\left(\hat{Y} = 1 \mid Y= 1\right)\mathclose{}}
+\\
+\mathrm{spec}&= {\Pr\mathopen{}\left(\hat{Y} = 0 \mid Y= 0\right)\mathclose{}}
+\end{aligned}
+\tag{17}$$
+
+> **NOTE:**
+>
+> **Definition 3 (Youden’s J statistic)**
+>
+> **Youden’s** $J$ statistic, also called **Youden’s index**, is the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) plus the [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), minus 1 [\[12\]](#ref-wikipedia_youden_j):
+>
+> $$J \stackrel{\text{def}}{=}\mathrm{sens}+ \mathrm{spec}- 1
+> \tag{18}$$
+
+> **NOTE:**
+>
+> **Example 8 (Predicting coronary heart disease from age alone)**
+>
+> Show R code
+>
+> ``` downlit
+> chd_age <- rmb::wcgs |>
+>   dplyr::transmute(
+>     chd = chd69 == 1,
+>     predicted_chd = age >= 50
+>   )
+> sens_age <- mean(chd_age$predicted_chd[chd_age$chd])
+> spec_age <- mean(!chd_age$predicted_chd[!chd_age$chd])
+> youden_age <- sens_age + spec_age - 1
+> rule_age <- c(sensitivity = sens_age, specificity = spec_age)
+> round(rule_age, 3)
+> #> sensitivity specificity 
+> #>       0.436       0.726
+> ```
+>
+> In the Western Collaborative Group Study (WCGS), [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) that a man will have a coronary heart disease (CHD) [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) if he is at least 50 years old at the start. This rule:
+>
+> - predicts CHD for 43.6% of the men who had an event, which [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) its [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity);
+> - predicts no CHD for 72.6% of the men who did not, which estimates its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity).
+>
+> So the estimate of [Youden’s](#def-youden-j) $J$ is:
+>
+> $$0.436 + 0.726 - 1 = 0.162
+> \tag{19}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (Balanced accuracy is a rescaled Youden’s J)** The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\text{BA}$ is an [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) of [Youden’s](#def-youden-j) $J$:
+>
+> $$\text{BA} = \frac{J + 1}{2}
+> \tag{20}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \text{BA}
+> &= \frac{\mathrm{sens}+ \mathrm{spec}}{2}
+> && \text{(definition of balanced accuracy)}
+> \\
+> &= \frac{\mathopen{}\left(\mathrm{sens}+ \mathrm{spec}- 1\right)\mathclose{} + 1}{2}
+> && \text{(subtract 1 and add 1)}
+> \\
+> &= \frac{J + 1}{2}
+> && \text{(definition of $J$)}
+> \end{aligned}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> **Example 9 (Two age cutoffs for predicting coronary heart disease)**
+>
+> [Table 3](#tbl-balanced-accuracy-youden) compares two versions of the rule in [Example 8](#exm-youden-j). They [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease (CHD) for men who are at least 45, or at least 50, years old.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > cutoffs <- c(45, 50)
+> > chd_rules <- tibble::tibble(cutoff = cutoffs) |>
+> >   tidyr::crossing(rmb::wcgs) |>
+> >   dplyr::summarize(
+> >     .by = cutoff,
+> >     sens = mean(age[chd69 == 1] >= cutoff[chd69 == 1]),
+> >     spec = mean(age[chd69 == 0] < cutoff[chd69 == 0])
+> >   ) |>
+> >   dplyr::mutate(
+> >     youden = sens + spec - 1,
+> >     balanced_accuracy = (sens + spec) / 2,
+> >     rescaled = (youden + 1) / 2
+> >   )
+> > rule_columns <- c(
+> >   "Age cutoff", "Sensitivity", "Specificity",
+> >   "$J$", "Balanced accuracy", "$(J + 1)/2$"
+> > )
+> > knitr::kable(chd_rules, digits = 3, col.names = rule_columns)
+> > ```
+> >
+> > | Age cutoff | Sensitivity | Specificity |   $J$ | Balanced accuracy | $(J + 1)/2$ |
+> > |-----------:|------------:|------------:|------:|------------------:|------------:|
+> > |         45 |       0.712 |       0.474 | 0.186 |             0.593 |       0.593 |
+> > |         50 |       0.436 |       0.726 | 0.162 |             0.581 |       0.581 |
+> >
+> > Table 3: [Youden’s](#def-youden-j) $J$ and [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of two rules that [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease from age, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+>
+> The last two columns agree, as [Theorem 2](#thm-balanced-accuracy-youden) says.
+
+> **NOTE:**
+>
+> **Corollary 1 (The model with the larger Youden’s J has the larger balanced accuracy)** One model has a larger [Youden’s](#def-youden-j) $J$ than another exactly when it has a larger [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy):
+>
+> $$\mathopen{}\left(J_1 > J_2\right)\mathclose{} \iff \mathopen{}\left(\text{BA}_1 > \text{BA}_2\right)\mathclose{}
+> \tag{22}$$
+
+> **NOTE:**
+>
+> *Proof*. [Theorem 2](#thm-balanced-accuracy-youden) gives the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two values of [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy):
+>
+> $$\begin{aligned}
+> \text{BA}_1 - \text{BA}_2
+> &= \frac{J_1 + 1}{2} - \frac{J_2 + 1}{2}
+> && \text{(BA is a rescaled $J$)}
+> \\
+> &= \frac{\mathopen{}\left(J_1 + 1\right)\mathclose{} - \mathopen{}\left(J_2 + 1\right)\mathclose{}}{2}
+> && \text{(combine the fractions)}
+> \\
+> &= \frac{J_1 - J_2}{2}
+> && \text{(the 1s cancel)}
+> \end{aligned}
+> \tag{23}$$
+>
+> So $\text{BA}_1 - \text{BA}_2$ is positive exactly when $J_1 - J_2$ is positive.
+
+> **NOTE:**
+>
+> **Example 10 (The better of two age rules)**
+>
+> In [Table 3](#tbl-balanced-accuracy-youden), [Youden’s](#def-youden-j) $J$ is larger for the rule “at least 45 years old”. The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) is larger for the rule “at least 45 years old”. So both choose the same rule.
 
 **C-statistic** (area under the ROC curve, AUC): $$\begin{aligned}
 C \stackrel{\text{def}}{=}{} & \Pr(\hat{\pi}_i > \hat{\pi}_j \mid Y_i = 1, Y_j = 0) \\
@@ -704,13 +849,113 @@ I(\hat{\pi}_i > \hat{\pi}_j)
 + \frac{1}{2}I(\hat{\pi}_i = \hat{\pi}_j)
 \right]\mathclose{}.$$ It measures discrimination: the model’s ability to rank events above non-events.
 
-For **survival outcomes**, the analogous measure is the **C-index**, defined as $$\hat C_{\text{index}}
-= \frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
-{N_{\text{comparable}}},$$ where pairs are comparable when one subject is observed to fail before the other is known to fail or be [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), and concordance means the subject with earlier failure has the higher predicted [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score).
+For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), the analogous measure compares two people at a time [\[1, p. 397\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Definition 4 (Comparable pair)**
+>
+> A **comparable pair** is two people with different times, the earlier of which is the time of an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), not of [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [\[13, vignette “Concordance”\]](#ref-therneau2026survival).
+
+> **NOTE:**
+>
+> **Example 11 (Six patients with lung cancer)**
+>
+> [Table 4](#tbl-comparable-pair) shows the first six patients in the `lung` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the `survival` package [\[13\]](#ref-therneau2026survival).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > six_patients <- survival::lung[1:6, c("time", "status", "age")] |>
+> >   tibble::as_tibble() |>
+> >   dplyr::arrange(time) |>
+> >   dplyr::mutate(
+> >     patient = dplyr::row_number(),
+> >     died = status == 2,
+> >     ending = ifelse(died, "died", "censored")
+> >   )
+> > patient_columns <- c("Patient", "Days", "What happened", "Age")
+> > six_patients |>
+> >   dplyr::select(patient, time, ending, age) |>
+> >   knitr::kable(col.names = patient_columns)
+> > ```
+> >
+> > | Patient | Days | What happened | Age |
+> > |--------:|-----:|:--------------|----:|
+> > |       1 |  210 | died          |  57 |
+> > |       2 |  306 | died          |  74 |
+> > |       3 |  455 | died          |  68 |
+> > |       4 |  883 | died          |  60 |
+> > |       5 | 1010 | censored      |  56 |
+> > |       6 | 1022 | censored      |  74 |
+> >
+> > Table 4: [Follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) of six patients with lung cancer, in order of time
+>
+> There are 15 ways to choose two of the patients. Patients 5 and 6 are both [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), so we don’t know who lived longer. The other 14 choices are [comparable pairs](#def-comparable-pair).
+
+> **NOTE:**
+>
+> **Definition 5 (Concordant pair)**
+>
+> A **concordant pair** is a [comparable pair](#def-comparable-pair) in which the person with the earlier [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has the higher [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) [\[13, vignette “Concordance”\]](#ref-therneau2026survival), [\[14\]](#ref-wikipedia_concordant_pair).
+
+> **NOTE:**
+>
+> **Example 12 (Age as the risk score)**
+>
+> Suppose that a model gives older patients a higher [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score). In [Table 4](#tbl-comparable-pair):
+>
+> - Patients 2 and 3 are a [concordant pair](#def-concordant-pair): patient 2 was older (74 and 68 years) and died first.
+> - Patients 1 and 2 are not: patient 1 was younger (57 and 74 years) and died first.
+
+> **NOTE:**
+>
+> **Definition 6 (C-index)**
+>
+> The **C-index**, also called the **concordance index**, of a model for a [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair), where a pair with equal [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) adds one half [\[13, vignette “Concordance”\]](#ref-therneau2026survival):
+>
+> $$\hat{C}_{\text{index}}
+> \stackrel{\text{def}}{=}\frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
+> {N_{\text{comparable}}}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 13 (The C-index of age for six patients)**
+>
+> Show R code
+>
+> ``` downlit
+> comparable_pairs <- dplyr::filter(patient_pairs, comparable)
+> n_concordant <- sum(comparable_pairs$age_gap > 0)
+> n_tied <- sum(comparable_pairs$age_gap == 0)
+> c_index <- (n_concordant + 0.5 * n_tied) / n_comparable
+>
+> # the survival package gives the same value
+> check_c_index <- survival::concordance(
+>   survival::Surv(time, died) ~ age,
+>   data = six_patients,
+>   reverse = TRUE
+> )
+> package_gap <- abs(check_c_index$concordance - c_index)
+> stopifnot(package_gap < 1e-8)
+> check_c_index$count
+> #> concordant discordant     tied.x     tied.y    tied.xy 
+> #>          7          6          1          0          0
+> ```
+>
+> Among the 14 [comparable pairs](#def-comparable-pair) in [Example 11](#exm-comparable-pair), 7 are [concordant](#def-concordant-pair) when age is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), and 1 has two patients of the same age. So the [C-index](#def-c-index) is:
+>
+> $$\frac{7 + 0.5 \cdot 1}{14} \approx 0.536
+> \tag{25}$$
+>
+> Guessing by coin flips gives a C-index of about 0.5 [\[13, vignette “Concordance”\]](#ref-therneau2026survival). So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.
 
 ## 3.4 Optimism and cross-validation
 
-Naive estimates of PE evaluated on the same data used to fit the model are **optimistic**: they overstate the model’s ability to predict new data. For example, $R^2$ always increases when a predictor is added, even if the predictor is pure noise.
+Naive estimates of PE evaluated on the same data used to fit the model are **optimistic**: they overstate the model’s ability to predict new data. For example, $R^2$ [never decreases](../chapters/linear-models-fit-and-selection.llms.md#cor-r2-added-predictors) when a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is added, even if the predictor is pure noise.
 
 **Cross-validation** provides a less optimistic estimate of PE by evaluating predictions on observations not used to estimate the model.
 
@@ -794,108 +1039,172 @@ A practical approach is **backward selection with a liberal criterion**:
 
 The liberal threshold ($p > 0.2$ rather than $p > 0.05$) is important for confounding control: in small samples, even important confounders may have large p-values, and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
-An alternative retention criterion is the **10% change-in-estimate rule** [\[12, Ch. 8\]](#ref-kleinbaum2010logistic), pp. 194–212, [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 257–275, [\[13, p. 125\]](#ref-MickeyGreenland1989), [\[14, p. 340\]](#ref-Greenland1989Modeling):
-
-Retain a candidate confounder $C$ in the model if dropping it changes the estimated coefficient for the primary predictor by more than 10–15%.
-
-More precisely, let $\hat\beta$ be the estimated coefficient for the exposure from the **full model** (including $C$), and let $\hat\beta_0$ be the estimate from the **reduced model** (dropping $C$). Then $C$ is judged a meaningful confounder if:
-
-$$\mathopen{}\left| \frac{\hat\beta - \hat\beta_0}{\hat\beta} \right|\mathclose{} > 0.10$$
-
-The threshold is often taken as 10–20%, depending on the context. A smaller threshold (e.g., 10%) retains more variables; a larger threshold (e.g., 20%) allows more aggressive pruning.
+Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[15, Ch. 8\]](#ref-kleinbaum2010logistic), pp. 194–212, [\[1, p. 409\]](#ref-vittinghoff2e), [\[16, p. 125\]](#ref-MickeyGreenland1989), [\[17, p. 340\]](#ref-Greenland1989Modeling).
 
 > **NOTE:**
 >
-> The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**. A variable can be a meaningful confounder even if it is not statistically significant (because of small sample size or measurement error), and conversely, a statistically significant variable may cause negligible confounding. The p-value criterion and the change-in-estimate rule can disagree, and Vittinghoff et al. [\[1\]](#ref-vittinghoff2e) recommends using both as complementary checks.
+> **Definition 7 (Change in estimate)**
+>
+> The **change in estimate** from dropping one or more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the size of the change in the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure)’s [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}$, relative to its value in the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) [\[1, p. 409\]](#ref-vittinghoff2e):
+>
+> $$\text{change in estimate}
+> \stackrel{\text{def}}{=}\mathopen{}\left|\frac{\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}}{\hat{\beta}_{\text{full}}}\right|\mathclose{}
+> \tag{26}$$
+>
+> - $\hat{\beta}_{\text{full}}$ is the exposure’s estimated coefficient in the full model, with every candidate [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> - $\hat{\beta}_{\text{reduced}}$ is the exposure’s estimated coefficient in the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model), without the dropped covariates.
+
+> **NOTE:**
+>
+> **Example 14 (Dropping age from a model for CHD)**
+>
+> In the Western Collaborative Group Study (WCGS), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is coronary heart disease (CHD), and the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is Type A behavior. We fit a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with five candidate [confounders](../chapters/causal-inference.llms.md#def-confounder), and refit it without age. Both fits use the men with a cholesterol measurement.
+>
+> Show R code
+>
+> ``` downlit
+> wcgs <- rmb::wcgs |>
+>   haven::as_factor() |>
+>   dplyr::filter(!is.na(chol)) |>
+>   dplyr::mutate(dibpat = stats::relevel(dibpat, ref = "Type B"))
+>
+> confounders <- c("age", "chol", "sbp", "smoke", "bmi")
+> m_full <- glm(
+>   I(chd69 == "Yes") ~ dibpat + age + chol + sbp + smoke + bmi,
+>   data = wcgs,
+>   family = binomial
+> )
+> m_no_age <- update(m_full, . ~ . - age)
+> stopifnot(m_full$converged, m_no_age$converged)
+>
+> type_a_full <- coef(m_full)[["dibpatType A"]]
+> type_a_no_age <- coef(m_no_age)[["dibpatType A"]]
+> change_age <- abs((type_a_full - type_a_no_age) / type_a_full)
+> c(full = type_a_full, no_age = type_a_no_age, change = change_age)
+> #>      full    no_age    change 
+> #> 0.6971797 0.7420249 0.0643236
+> ```
+>
+> The [change in estimate](#def-change-in-estimate) from dropping age is:
+>
+> $$\mathopen{}\left|\frac{0.697 - 0.742}{0.697}\right|\mathclose{}
+> \approx 0.064
+> \tag{27}$$
+>
+> So dropping age changes the Type A [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) by about 6.4%.
+
+> **NOTE:**
+>
+> **Definition 8 (Change-in-estimate rule)**
+>
+> The **change-in-estimate rule** keeps a candidate [confounder](../chapters/causal-inference.llms.md#def-confounder) in the model when the [change in estimate](#def-change-in-estimate) $\mathopen{}\left|\mathopen{}\left(\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}\right)\mathclose{} / \hat{\beta}_{\text{full}}\right|\mathclose{}$ from dropping it is larger than a chosen threshold, usually 10% or 15% [\[1, p. 409\]](#ref-vittinghoff2e). With a threshold of 10%, it is called the **10% rule**.
+
+> **NOTE:**
+>
+> **Example 15 (The 10% rule for five candidate confounders of Type A behavior)** [Figure 4](#fig-change-in-estimate-rule) applies the [10% rule](#def-change-in-estimate-rule) to the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) of [Example 14](#exm-change-in-estimate).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > drop_formulas <- list(
+> >   age = . ~ . - age,
+> >   chol = . ~ . - chol,
+> >   sbp = . ~ . - sbp,
+> >   smoke = . ~ . - smoke,
+> >   bmi = . ~ . - bmi,
+> >   all = . ~ dibpat
+> > )
+> > type_a_reduced <- purrr::map_dbl(drop_formulas, function(new_formula) {
+> >   m_reduced <- update(m_full, new_formula)
+> >   stopifnot(m_reduced$converged)
+> >   coef(m_reduced)[["dibpatType A"]]
+> > })
+> > percent_change <- 100 * abs((type_a_full - type_a_reduced) / type_a_full)
+> > largest_single <- max(percent_change[confounders])
+> > change_all <- percent_change[["all"]]
+> > stopifnot(largest_single < 10, change_all > 10)
+> >
+> > drop_names <- c(
+> >   "Age", "Cholesterol", "Systolic blood pressure", "Smoking", "BMI", "All five"
+> > )
+> > changes <- tibble::tibble(dropped = drop_names, percent = percent_change) |>
+> >   dplyr::mutate(dropped = factor(dropped, levels = rev(drop_names)))
+> >
+> > changes |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = percent, y = dropped) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_vline(xintercept = 10, linetype = "dashed") +
+> >   ggplot2::labs(
+> >     x = "Change in the Type A coefficient (%)",
+> >     y = "Dropped from the full model"
+> >   )
+> > ```
+> >
+> > [![Six horizontal bars showing the percent change in the Type A coefficient. Dropping age, cholesterol, systolic blood pressure, smoking or BMI alone gives a bar that stays left of a dashed line at 10%. Dropping all five gives a bar that ends far to the right of the line.](predictor-selection_files/figure-revealjs/change-in-estimate-rule-1.png)](predictor-selection_files/figure-revealjs/change-in-estimate-rule-1.png "Figure 4: Change in estimate from dropping each candidate confounder, or all five, from the WCGS model for CHD. The dashed line is the 10% threshold.")
+> >
+> > Figure 4: [Change in estimate](#def-change-in-estimate) from dropping each candidate [confounder](../chapters/causal-inference.llms.md#def-confounder), or all five, from the WCGS model for CHD. The dashed line is the 10% threshold.
+>
+> No single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) reaches the threshold: the largest single change is 6.4%. So the rule would let us drop any one of them. But dropping all five changes the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by 24%. Small changes can add up, so compare each [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) with the full model, not with the model from the step before.
+
+A smaller threshold (such as 10%) keeps more variables. A larger threshold (such as 15%) drops more of them.
+
+> **NOTE:**
+>
+> The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**. A variable can be a meaningful confounder even if it is not statistically significant (because of small sample size or measurement error), and conversely, a statistically significant variable may cause negligible confounding. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) criterion and the change-in-estimate rule can disagree. Vittinghoff et al. [\[1, p. 409\]](#ref-vittinghoff2e) calls the rule “a comparably effective alternative” to removing only variables with p-values above 0.2.
 
 ### 4.3.1 Numerical example: 10% rule in WCGS
 
 The WCGS (Western Collaborative Group Study) is an observational prospective cohort of 3,154 men followed for CHD events. Unlike HERS (a randomized trial), the WCGS exposure — Type A behavior pattern — was not randomly assigned, so [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is a genuine concern.
 
+Adapted from Kleinbaum and Klein [\[15, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
+
 In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`), and the outcome is CHD incidence (`chd69`). We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) models and apply the 10% change-in-estimate rule to assess whether age, cholesterol, SBP, and BMI are meaningful confounders of the Type A → CHD relationship, while also examining smoking as an additional covariate.
-
-Adapted from Kleinbaum and Klein [\[12, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
-
-Show R code
-
-``` downlit
-wcgs <- rmb::wcgs |> haven::as_factor()
-wcgs$dibpat <- stats::relevel(wcgs$dibpat, ref = "Type B")
-```
-
-Show R code
-
-``` downlit
-# Full model (all candidate confounders)
-m_full <- glm(
-  I(chd69 == "Yes") ~ dibpat + age + chol + sbp + smoke + bmi,
-  data = wcgs,
-  family = binomial
-)
-
-# Unadjusted model (Type A only)
-m_unadj <- glm(
-  I(chd69 == "Yes") ~ dibpat,
-  data = wcgs,
-  family = binomial
-)
-
-# Estimate of Type A effect from full model
-beta_full <- coef(m_full)["dibpatType A"]
-beta_unadj <- coef(m_unadj)["dibpatType A"]
-
-# Models dropping one confounder at a time
-confounders <- c("age", "chol", "sbp", "smoke", "bmi")
-
-results <- lapply(confounders, function(v) {
-  f <- as.formula(
-    paste("I(chd69 == \"Yes\") ~ dibpat +",
-          paste(setdiff(confounders, v), collapse = " + "))
-  )
-  m_red <- glm(f, data = wcgs, family = binomial)
-  beta_red <- coef(m_red)["dibpatType A"]
-  pct_change <- abs((beta_full - beta_red) / beta_full) * 100
-  data.frame(
-    Confounder = v,
-    Beta_full = round(beta_full, 4),
-    Beta_reduced = round(beta_red, 4),
-    Pct_change = round(pct_change, 1),
-    Meaningful = ifelse(pct_change > 10, "Yes (>10%)", "No (<=10%)")
-  )
-})
-
-results_df <- do.call(rbind, results)
-rownames(results_df) <- NULL
-```
 
 > **NOTE:**
 >
 > Show R code
 >
 > ``` downlit
-> knitr::kable(
->   results_df,
->   col.names = c(
->     "Dropped variable",
->     "β (full model)",
->     "β (reduced model)",
->     "% change",
->     "Meaningful confounder?"
->   )
+> table_headings <- c(
+>   "Dropped variable", "β (full model)", "β (reduced model)",
+>   "% change", "Meaningful confounder?"
 > )
+> column_digits <- c(0, 4, 4, 1, 0)
+> reduced_single <- type_a_reduced[confounders]
+> percent_single <- percent_change[confounders]
+> tibble::tibble(
+>   dropped = confounders,
+>   full = type_a_full,
+>   reduced = reduced_single,
+>   percent = percent_single
+> ) |>
+>   dplyr::mutate(
+>     keep = dplyr::if_else(percent > 10, "Yes (>10%)", "No (<=10%)")
+>   ) |>
+>   knitr::kable(
+>     digits = column_digits,
+>     col.names = table_headings
+>   )
 > ```
 >
 > | Dropped variable | β (full model) | β (reduced model) | % change | Meaningful confounder? |
 > |:---|---:|---:|---:|:---|
 > | age | 0.6972 | 0.7420 | 6.4 | No (\<=10%) |
-> | chol | 0.6972 | 0.7183 | 3.0 | No (\<=10%) |
+> | chol | 0.6972 | 0.7160 | 2.7 | No (\<=10%) |
 > | sbp | 0.6972 | 0.7303 | 4.8 | No (\<=10%) |
 > | smoke | 0.6972 | 0.7242 | 3.9 | No (\<=10%) |
 > | bmi | 0.6972 | 0.7031 | 0.8 | No (\<=10%) |
 >
-> Table 3: 10% change-in-estimate rule applied to the WCGS data. The Type A coefficient from the full model is compared with coefficients from models that drop one confounder at a time. A percentage change exceeding 10% indicates meaningful confounding.
+> Table 5: 10% change-in-estimate rule applied to the WCGS data. The Type A coefficient from the full model is compared with coefficients from models that drop one confounder at a time. A percentage change exceeding 10% indicates meaningful confounding.
 
-In this example, none of the individual confounders causes a \>10% change when dropped, suggesting they are not individually strong confounders of the Type A → CHD relationship in WCGS. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows that the overall set of covariates provides modest adjustment. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
+In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
+
+For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[15, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[18, Ch. 21\]](#ref-me4), section “Model Selection”.
+
+### 4.3.2 Backward elimination with the 10% rule
 
 When multiple covariates are candidates for removal, checking all possible subsets is often impractical. A practical alternative is a backward-elimination procedure guided jointly by the 10% rule and precision.
 
@@ -1009,12 +1318,10 @@ retained_covars <- current_covars
 >
 > | Step | Dropped covariate | % change from full model | SE before drop | SE after drop | SE reduction |
 > |---:|:---|---:|---:|---:|---:|
-> | 1 | chol | 3.0 | 0.1444 | 0.1430 | 0.0013 |
-> | 2 | sbp | 8.4 | 0.1430 | 0.1422 | 0.0008 |
+> | 1 | chol | 2.7 | 0.1444 | 0.1431 | 0.0013 |
+> | 2 | sbp | 8.2 | 0.1431 | 0.1422 | 0.0009 |
 >
-> Table 4: Backward elimination under the 10% change-in-estimate rule, with standard-error reduction used to choose among eligible drops. The reference for the percent-change criterion is always the Type A coefficient in the original full model.
-
-For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 257–275, Kleinbaum and Klein [\[12, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[15, Ch. 21\]](#ref-me4), section “Model Selection”.
+> Table 6: Backward elimination under the 10% change-in-estimate rule, with standard-error reduction used to choose among eligible drops. The reference for the percent-change criterion is always the Type A coefficient in the original full model.
 
 > **NOTE:**
 >
@@ -1092,23 +1399,23 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Definition 3 (Instrumental variable)**
+> **Definition 9 (Instrumental variable)**
 >
-> An **instrumental variable** for the relationship between an exposure and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is a variable that causes the exposure and that has no relationship with the outcome except through the exposure [\[16\]](#ref-vanderweele2019principles), [\[17\]](#ref-wikipedia_instrumental_variable).
+> An **instrumental variable** for the relationship between an exposure and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is a variable that causes the exposure and that has no relationship with the outcome except through the exposure [\[19\]](#ref-vanderweele2019principles), [\[20\]](#ref-wikipedia_instrumental_variable).
 
 > **NOTE:**
 >
-> **Example 8 (Treatment assignment in HERS)**
+> **Example 16 (Treatment assignment in HERS)**
 >
-> In HERS, some women in the hormone therapy group stopped taking the treatment [\[18\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
+> In HERS, some women in the hormone therapy group stopped taking the treatment [\[21\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
 >
 > Assignment causes the exposure, because only the women in the hormone therapy group were given the hormones. Chance decided the assignment, and the placebo pills hid it from the women, so it should affect their heart disease only through the hormones that they took. Assignment is therefore an [instrumental variable](#def-instrumental-variable) for taking hormone therapy.
 
 > **NOTE:**
 >
-> **Definition 4 (Modified disjunctive cause criterion)**
+> **Definition 10 (Modified disjunctive cause criterion)**
 >
-> The **modified disjunctive cause criterion** chooses the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to adjust for from what we know about causes, in three steps [\[16\]](#ref-vanderweele2019principles), [\[19\]](#ref-wiktionary_modified), [\[20\]](#ref-wiktionary_disjunctive), [\[21\]](#ref-wiktionary_cause), [\[22\]](#ref-wiktionary_criterion):
+> The **modified disjunctive cause criterion** chooses the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to adjust for from what we know about causes, in three steps [\[19\]](#ref-vanderweele2019principles), [\[22\]](#ref-wiktionary_modified), [\[23\]](#ref-wiktionary_disjunctive), [\[24\]](#ref-wiktionary_cause), [\[25\]](#ref-wiktionary_criterion):
 >
 > 1.  Include each covariate that causes the exposure, the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), or both.
 > 2.  Leave out any variable that we know is an [instrumental variable](#def-instrumental-variable).
@@ -1118,7 +1425,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Example 9 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
+> **Example 17 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 10](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
 >
 > > **NOTE:**
 > >
@@ -1130,11 +1437,11 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 > > | systolic blood pressure | causes the outcome | yes |
 > > | smoking | the exposure causes it | no: it comes after the exposure |
 > >
-> > Table 5: Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)
+> > Table 7: Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)
 >
 > In the diagram, smoking is a [mediator](../chapters/causal-inference.llms.md#def-mediator). Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
-> [Figure 4](#fig-wcgs-disjunctive) compares three [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the men with a cholesterol measurement.
+> [Figure 5](#fig-wcgs-disjunctive) compares three [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the men with a cholesterol measurement.
 >
 > > **NOTE:**
 > >
@@ -1177,15 +1484,15 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 > >   )
 > > ```
 > >
-> > [![Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1.](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png)](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png "Figure 4: Odds ratios for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets")
+> > [![Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1.](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png)](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png "Figure 5: Odds ratios for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets")
 > >
-> > Figure 4: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
+> > Figure 5: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
 >
 > Adjusting for the four [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the criterion includes moves the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.06. Also adjusting for smoking moves it to 2.01.
 
 > **NOTE:**
 >
-> *Remark 3* (Limits of choosing confounders from the data alone). In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 10% rule in [Table 3](#tbl-wcgs-10pct) calls no single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a meaningful [confounder](../chapters/causal-inference.llms.md#def-confounder), while the criterion in [Definition 4](#def-modified-disjunctive-cause) includes four of them. VanderWeele [\[16\]](#ref-vanderweele2019principles) gives several reasons not to rely on the data alone:
+> *Remark 3* (Limits of choosing confounders from the data alone). In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 10% rule in [Table 5](#tbl-wcgs-10pct) calls no single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a meaningful [confounder](../chapters/causal-inference.llms.md#def-confounder), while the criterion in [Definition 10](#def-modified-disjunctive-cause) includes four of them. VanderWeele [\[19\]](#ref-vanderweele2019principles) gives several reasons not to rely on the data alone:
 >
 > - A [mediator](../chapters/causal-inference.llms.md#def-mediator) can change the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) just as a [confounder](../chapters/causal-inference.llms.md#def-confounder) does, and the data alone cannot tell them apart.
 > - An estimate can change by 10% by chance.
@@ -1208,7 +1515,7 @@ The same strategies recommended for Goal 2 (face validity, backward selection wi
 
 ## 5.2 Allen–Cady modified backward selection
 
-A modified backward selection procedure due to Allen and Cady [\[23\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
+A modified backward selection procedure due to Allen and Cady [\[26\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
 
 The procedure works as follows:
 
@@ -1232,7 +1539,7 @@ Instead, the recommended approach is:
 
 ## 5.4 Example: risk factors for CHD in HERS
 
-Vittinghoff et al. [\[24\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
+Vittinghoff et al. [\[27\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
 
 Among 11 predictors retained as important on both substantive and statistical grounds were: ethnicity, exercise habits, diabetes, angina, congestive heart failure, prior heart attacks, blood pressure, LDL, HDL, Lp(a), and creatinine clearance.
 
@@ -1244,7 +1551,7 @@ The model also controlled for age, smoking, alcohol use, and obesity (not statis
 
 > **NOTE:**
 >
-> **Definition 5 (Collinearity)** **Collinearity** refers to high [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between predictors, sufficient to substantially degrade the precision of one or more regression coefficient estimates.
+> **Definition 11 (Collinearity)** **Collinearity** refers to high [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between predictors, sufficient to substantially degrade the precision of one or more regression coefficient estimates.
 
 When two predictors are highly correlated, each appears unimportant in the model adjusting for the other, even if both are [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in simpler models. The joint [F-test](../chapters/linear-models-fit-and-selection.llms.md#sec-partial-F-test) for both predictors may be highly significant, while the individual t-tests are not.
 
@@ -1259,16 +1566,16 @@ How we handle collinearity depends on the inferential goal:
 
 > **NOTE:**
 >
-> **Definition 6 (Variance inflation factor, VIF)**
+> **Definition 12 (Variance inflation factor, VIF)**
 >
-> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[25\]](#ref-wikipedia_variance_inflation_factor):
+> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[28\]](#ref-wikipedia_variance_inflation_factor):
 >
 > $$\text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}
-> \tag{16}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
-> **Example 10 (Body mass index and waist circumference)** Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) using body mass index (BMI), waist circumference, and age. In [Figure 5](#fig-vif-hers), women with a larger waist circumference tend to have a higher BMI.
+> **Example 18 (Body mass index and waist circumference)** Suppose we model LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) using body mass index (BMI), waist circumference, and age. In [Figure 6](#fig-vif-hers), women with a larger waist circumference tend to have a higher BMI.
 >
 > Show R code
 >
@@ -1283,7 +1590,7 @@ How we handle collinearity depends on the inferential goal:
 > stopifnot(all.equal(car::vif(ldl_waist)[["BMI"]], bmi_vif))
 > ```
 >
-> The regression of BMI on the other two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) has $R^2 = 0.7072$. By [Equation 16](#eq-vif), the [variance inflation factor](#def-vif) of BMI is $1 / (1 - 0.7072) = 3.42$. The [`car::vif()`](https://rdrr.io/pkg/car/man/vif.html) function computes the same number.
+> The regression of BMI on the other two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) has $R^2 = 0.7072$. By [Equation 28](#eq-vif), the [variance inflation factor](#def-vif) of BMI is $1 / (1 - 0.7072) = 3.42$. The [`car::vif()`](https://rdrr.io/pkg/car/man/vif.html) function computes the same number.
 >
 > > **NOTE:**
 > >
@@ -1300,15 +1607,15 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of body mass index against waist circumference. The cloud rises steadily from about 22 kilograms per square meter at 75 centimeters to about 38 at 120 centimeters.](predictor-selection_files/figure-revealjs/vif-hers-scatter-1.png)](predictor-selection_files/figure-revealjs/vif-hers-scatter-1.png "Figure 5: Body mass index increases with waist circumference in the HERS data.")
+> > [![Scatterplot of body mass index against waist circumference. The cloud rises steadily from about 22 kilograms per square meter at 75 centimeters to about 38 at 120 centimeters.](predictor-selection_files/figure-revealjs/vif-hers-scatter-1.png)](predictor-selection_files/figure-revealjs/vif-hers-scatter-1.png "Figure 6: Body mass index increases with waist circumference in the HERS data.")
 > >
-> > Figure 5: Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Figure 6: Body mass index increases with waist circumference in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 > **NOTE:**
 >
-> **Example 11 (Seven predictors with little collinearity)**
+> **Example 19 (Seven predictors with little collinearity)**
 >
-> Consider a linear model for LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors): hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The [stepwise regression](../chapters/automated-predictor-selection.llms.md#stepwise-regression) example starts from the same model. [Table 6](#tbl-vif-low) lists their [variance inflation factors](#def-vif).
+> Consider a linear model for LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors): hormone therapy, age, body mass index, diabetes, smoking, statins, and systolic blood pressure. The [stepwise regression](../chapters/automated-predictor-selection.llms.md#stepwise-regression) example starts from the same model. [Table 8](#tbl-vif-low) lists their [variance inflation factors](#def-vif).
 >
 > > **NOTE:**
 > >
@@ -1335,13 +1642,13 @@ How we handle collinearity depends on the inferential goal:
 > > | statins   | 1.01 |
 > > | HT        | 1.00 |
 > >
-> > Table 6: All seven [variance inflation factors](#def-vif) are close to 1.
+> > Table 8: All seven [variance inflation factors](#def-vif) are close to 1.
 >
 > The largest is 1.13. None of these predictors can be predicted well from the other six.
 
 > **NOTE:**
 >
-> *Remark 4* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[26, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[27, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
+> *Remark 4* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[29, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[30, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
 
 > **NOTE:**
 >
@@ -1360,14 +1667,14 @@ How we handle collinearity depends on the inferential goal:
 > \\
 > &= 4 && \text{(divide)}
 > \end{aligned}
-> \tag{17}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
-> **Theorem 2 (Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor)** Fit a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). Suppose its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Let $S_j \stackrel{\text{def}}{=}\sum_{i=1}^n(x_{ij} - {{\bar{x}}_{j}})^2$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ is the variance that it would have if $R_j^2$ were 0, multiplied by the [variance inflation factor](#def-vif):
+> **Theorem 3 (Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor)** Fit a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). Suppose its [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Let $S_j \stackrel{\text{def}}{=}\sum_{i=1}^n(x_{ij} - {{\bar{x}}_{j}})^2$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ is the variance that it would have if $R_j^2$ were 0, multiplied by the [variance inflation factor](#def-vif):
 >
 > $${{\operatorname{Var}\mathopen{}\left(\hat{\beta}_j \mid\mathbf{X}\right)\mathclose{}}} = \frac{\sigma^2}{S_j} \cdot \text{VIF}_j
-> \tag{18}$$
+> \tag{30}$$
 >
 > [\[1, Sec. 4.2.2\]](#ref-vittinghoff2e), p. 74
 
@@ -1380,7 +1687,7 @@ How we handle collinearity depends on the inferential goal:
 > \sum_{i=1}^nu_{ij} x_{ik} = 0,
 > \qquad
 > \sum_{i=1}^nu_{ij} \hat{x}_{ij} = 0
-> \tag{19}$$
+> \tag{31}$$
 >
 > We use the third equation to simplify the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of products with predictor $j$ itself:
 >
@@ -1392,12 +1699,12 @@ How we handle collinearity depends on the inferential goal:
 > \\
 > &= \sum_{i=1}^nu_{ij}^2 && \text{(third equation)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{32}$$
 >
 > Now let $\hat{\varepsilon}_i \stackrel{\text{def}}{=}y_i - \hat{y}_i$ be the residuals of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) model. They are orthogonal to all of the [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in $\mathbf{X}$. The $u_{ij}$ are a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of those columns, so:
 >
 > $$\sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
-> \tag{21}$$
+> \tag{33}$$
 >
 > Let $p$ be the number of predictors in the outcome model. Next, we multiply the outcomes by the $u_{ij}$ and add them up:
 >
@@ -1411,7 +1718,7 @@ How we handle collinearity depends on the inferential goal:
 > \\
 > &= \hat{\beta}_j \sum_{i=1}^nu_{ij}^2 && \text{(first result)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{34}$$
 >
 > Divide both sides by $\sum_{i=1}^nu_{ij}^2$ to solve for $\hat{\beta}_j$. The $u_{ij}$ depend only on $\mathbf{X}$, and the outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, so:
 >
@@ -1429,11 +1736,11 @@ How we handle collinearity depends on the inferential goal:
 > \\
 > &= \frac{\sigma^2}{S_j} \cdot \text{VIF}_j && \text{(definition of VIF)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
-> **Example 12 (Variance inflation and standard error inflation)** Suppose a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), $x_1$ and $x_2$, with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$. Regressing $x_1$ on $x_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$. The [variance inflation factor](#def-vif) of $x_1$ is:
+> **Example 20 (Variance inflation and standard error inflation)** Suppose a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), $x_1$ and $x_2$, with [sample correlation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r) $r = 0.95$. Regressing $x_1$ on $x_2$ gives $R_1^2 = r^2 = 0.95^2 = 0.9025$. The [variance inflation factor](#def-vif) of $x_1$ is:
 >
 > $$\begin{aligned}
 > \text{VIF}_1
@@ -1442,9 +1749,9 @@ How we handle collinearity depends on the inferential goal:
 > \\ &= \frac{1}{0.0975} && \text{(subtract)}
 > \\ &\approx 10.26 && \text{(divide)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{36}$$
 >
-> By [Theorem 2](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 6](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is near 1.
+> By [Theorem 3](#thm-vif-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_1$ is 10.26 times what it would be if the two predictors were [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), so that $R_1^2 = 0$. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{\beta}_1$ is $\sqrt{10.26} \approx 3.20$ times as large. [Figure 7](#fig-vif-curve) shows that the standard error increases slowly at first, and steeply when the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is near 1.
 >
 > > **NOTE:**
 > >
@@ -1467,13 +1774,13 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-revealjs/vif-curve-1.png)](predictor-selection_files/figure-revealjs/vif-curve-1.png "Figure 6: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
+> > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-revealjs/vif-curve-1.png)](predictor-selection_files/figure-revealjs/vif-curve-1.png "Figure 7: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
 > >
-> > Figure 6: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
+> > Figure 7: The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) grows with the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dot marks a correlation of 0.95.
 
 > **NOTE:**
 >
-> **Example 13 (Standard error of the BMI coefficient, with and without waist circumference)** We continue [Example 10](#exm-vif-hers). We fit the model for LDL cholesterol again, without waist circumference. Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in each model from [Theorem 2](#thm-vif-variance).
+> **Example 21 (Standard error of the BMI coefficient, with and without waist circumference)** We continue [Example 18](#exm-vif-hers). We fit the model for LDL cholesterol again, without waist circumference. Then we compute the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in each model from [Theorem 3](#thm-vif-variance).
 >
 > Show R code
 >
@@ -1491,7 +1798,7 @@ How we handle collinearity depends on the inferential goal:
 > )
 > ```
 >
-> Both standard errors match those from [`lm()`](https://rdrr.io/r/stats/lm.html). Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. [Figure 7](#fig-vif-se-hers) shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> Both standard errors match those from [`lm()`](https://rdrr.io/r/stats/lm.html). Without waist circumference, the standard error is 0.132. With it, the standard error is 0.241, which is 1.82 times as large. [Figure 8](#fig-vif-se-hers) shows the wider [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
 > > **NOTE:**
 > >
@@ -1517,9 +1824,9 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Estimates and 95 percent confidence intervals for the BMI coefficient. Without waist circumference, the estimate is about 0.35 and the interval runs from about 0.1 to 0.6. With waist circumference, the estimate is about 0.59 and the interval runs from about 0.1 to 1.1.](predictor-selection_files/figure-revealjs/vif-se-hers-intervals-1.png)](predictor-selection_files/figure-revealjs/vif-se-hers-intervals-1.png "Figure 7: The confidence interval for the BMI coefficient is wider when waist circumference is in the model.")
+> > [![Estimates and 95 percent confidence intervals for the BMI coefficient. Without waist circumference, the estimate is about 0.35 and the interval runs from about 0.1 to 0.6. With waist circumference, the estimate is about 0.59 and the interval runs from about 0.1 to 1.1.](predictor-selection_files/figure-revealjs/vif-se-hers-intervals-1.png)](predictor-selection_files/figure-revealjs/vif-se-hers-intervals-1.png "Figure 8: The confidence interval for the BMI coefficient is wider when waist circumference is in the model.")
 > >
-> > Figure 7: The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is wider when waist circumference is in the model.
+> > Figure 8: The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is wider when waist circumference is in the model.
 
 ## 6.3 Number of predictors
 
@@ -1669,65 +1976,77 @@ D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California,
 
 \[12\]
 
-D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
+Wikipedia contributors, “Youden’s J statistic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Youden%27s_J_statistic>
 
 \[13\]
 
-R. M. Mickey and S. Greenland, “The impact of confounder selection criteria on effect estimation,” *American Journal of Epidemiology*, vol. 129, no. 1, pp. 125–137, Jan. 1989, doi: [10.1093/oxfordjournals.aje.a115101](https://doi.org/10.1093/oxfordjournals.aje.a115101).
+T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
 
 \[14\]
 
-S. Greenland, “Modeling and variable selection in epidemiologic analysis,” *American Journal of Public Health*, vol. 79, no. 3, pp. 340–349, Mar. 1989, doi: [10.2105/AJPH.79.3.340](https://doi.org/10.2105/AJPH.79.3.340).
+Wikipedia contributors, “Concordant pair — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Concordant_pair>
 
 \[15\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 \[16\]
 
-T. J. VanderWeele, “Principles of confounder selection,” *European Journal of Epidemiology*, vol. 34, no. 3, pp. 211–219, 2019, doi: [10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6).
+R. M. Mickey and S. Greenland, “The impact of confounder selection criteria on effect estimation,” *American Journal of Epidemiology*, vol. 129, no. 1, pp. 125–137, Jan. 1989, doi: [10.1093/oxfordjournals.aje.a115101](https://doi.org/10.1093/oxfordjournals.aje.a115101).
 
 \[17\]
 
-Wikipedia contributors, “Instrumental variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variable>
+S. Greenland, “Modeling and variable selection in epidemiologic analysis,” *American Journal of Public Health*, vol. 79, no. 3, pp. 340–349, Mar. 1989, doi: [10.2105/AJPH.79.3.340](https://doi.org/10.2105/AJPH.79.3.340).
 
 \[18\]
 
-S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[19\]
 
-Wiktionary contributors, “Modified — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/modified>
+T. J. VanderWeele, “Principles of confounder selection,” *European Journal of Epidemiology*, vol. 34, no. 3, pp. 211–219, 2019, doi: [10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6).
 
 \[20\]
 
-Wiktionary contributors, “Disjunctive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/disjunctive>
+Wikipedia contributors, “Instrumental variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variable>
 
 \[21\]
 
-Wiktionary contributors, “Cause — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cause>
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[22\]
 
-Wiktionary contributors, “Criterion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/criterion>
+Wiktionary contributors, “Modified — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/modified>
 
 \[23\]
 
-D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
+Wiktionary contributors, “Disjunctive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/disjunctive>
 
 \[24\]
 
-E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
+Wiktionary contributors, “Cause — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cause>
 
 \[25\]
 
-Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
+Wiktionary contributors, “Criterion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/criterion>
 
 \[26\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
 
 \[27\]
+
+E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
+
+\[28\]
+
+Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
+
+\[29\]
+
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[30\]
 
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 

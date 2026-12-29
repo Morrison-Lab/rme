@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 2:27:41 (UTC)
+Last modified: 2026-12-29: 3:28:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1829,7 +1829,75 @@ In [Figure 10](#fig-hers-dm-no-intcpt), the red line connects the three [estima
 >
 > Table 15: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
-This format is called a “corner point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)) or “treatment coding” (e.g., in Dunn and Smyth [\[2\]](#ref-dunn2018generalized)).
+> **NOTE:**
+>
+> **Definition 3 (Corner-point parametrization)**
+>
+> The **corner-point parametrization**, also called **treatment coding**, of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level except the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). With level 1 as the reference level [\[1, p. 43\]](#ref-dobson4e), [\[2, p. 11\]](#ref-dunn2018generalized):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
+> = \beta_{0} + \sum_{j=2}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
+> \tag{45}$$
+
+> **NOTE:**
+>
+> **Example 4 (Corner-point parametrization of diabetes treatment)** The model in [Table 13](#tbl-hers-dm-factor) uses the [corner-point parametrization](#def-corner-point-parametrization), and its [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) is “none” ($X= 1$). For “insulin” ($X= 2$), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+>
+> Show R code
+>
+> ``` downlit
+> corner_coefs <- coef(hers_dm_lm2)
+> glucose_none <- corner_coefs[["(Intercept)"]]
+> extra_insulin <- corner_coefs[["treatmentinsulin"]]
+> glucose_insulin <- glucose_none + extra_insulin
+> glucose_pills <- glucose_none + corner_coefs[["treatmentpills"]]
+> c(none = glucose_none, extra = extra_insulin, insulin = glucose_insulin)
+> #>     none    extra  insulin 
+> #> 138.9823  28.5049 167.4872
+> ```
+>
+> $$\begin{aligned}
+> \hat{\beta}_{0} + \hat{\beta}_{2}
+> &\approx 139.0 + 28.5
+> \\ &\approx 167.5 \text{ mg/dL}
+> \end{aligned}
+> \tag{46}$$
+>
+> [Figure 11](#fig-corner-point-coefs) shows the three [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > treatment_levels <- c("none", "insulin", "pills")
+> > treatment_factor <- factor(treatment_levels, levels = treatment_levels)
+> > glucose_means <- c(glucose_none, glucose_insulin, glucose_pills)
+> > corner_steps <- tibble::tibble(
+> >   treatment = treatment_factor,
+> >   start = glucose_none,
+> >   end = glucose_means
+> > )
+> > corner_arrows <- dplyr::filter(corner_steps, treatment != "none")
+> > corner_bar <- dplyr::filter(corner_steps, treatment == "none")
+> > arrow_head <- grid::unit(0.1, "inches") |> grid::arrow(length = _)
+> >
+> > corner_steps |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = treatment) +
+> >   ggplot2::geom_col(ggplot2::aes(y = end), data = corner_bar, fill = "gray60") +
+> >   ggplot2::geom_hline(yintercept = glucose_none, linetype = "dashed") +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(xend = treatment, y = start, yend = end),
+> >     data = corner_arrows, arrow = arrow_head, linewidth = 1
+> >   ) +
+> >   ggplot2::scale_x_discrete(limits = treatment_levels) +
+> >   ggplot2::labs(x = "Diabetes treatment", y = "Fasting glucose (mg/dL)")
+> > ```
+> >
+> > [![Estimated mean fasting glucose for none, insulin, and pills. A gray bar for none rises to a dashed line at about 139. One arrow goes up from that line to about 167 for insulin, and a shorter arrow goes up to about 157 for pills.](Linear-models-overview_files/figure-revealjs/corner-point-coefs-plot-1.png)](Linear-models-overview_files/figure-revealjs/corner-point-coefs-plot-1.png "Figure 11: How the corner-point parametrization builds each estimated mean glucose value. The gray bar and the dashed line show the intercept term, and each arrow shows one of the other coefficients.")
+> >
+> > Figure 11: How the [corner-point parametrization](#def-corner-point-parametrization) builds each [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose value. The gray bar and the dashed line show the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and each arrow shows one of the other [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
 The default contrasts are controlled by `options("contrasts")`:
 
@@ -1858,9 +1926,59 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >
 > Table 16: Distinct [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) without an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
 
-This format is called a “group point parametrization” (e.g., in Dobson and Barnett [\[1\]](#ref-dobson4e)).
+> **NOTE:**
+>
+> **Definition 4 (Cell means parametrization)**
+>
+> The **cell means parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level [\[1, p. 42\]](#ref-dobson4e), [\[15\]](#ref-wikipedia_design_matrix):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
+> = \sum_{j=1}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
+> \tag{47}$$
+>
+> So $\beta_{k}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) at level $k$.
 
-There are more options; see Dobson and Barnett [\[1\]](#ref-dobson4e) §6.4.1 and the [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) [vignette](https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf) (Venables [\[15\]](#ref-venablescodingMatrices)).
+> **NOTE:**
+>
+> **Example 5 (Cell means parametrization of diabetes treatment)** The model in [Table 14](#tbl-hers-dm-no-intcpt) uses the [cell means parametrization](#def-cell-means-parametrization). Its three [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) glucose values of the three groups, so we read the mean for “insulin” ($X= 2$) from one coefficient:
+>
+> Show R code
+>
+> ``` downlit
+> cell_coefs <- coef(hers_dm_lm2_no_int)
+> cell_insulin <- cell_coefs[["treatmentinsulin"]]
+> stopifnot(abs(cell_insulin - glucose_insulin) < 1e-8)
+> cell_coefs
+> #>    treatmentnone   treatmentpills treatmentinsulin 
+> #>          138.982          156.582          167.487
+> ```
+>
+> $$\hat{\beta}_{2} \approx 167.5 \text{ mg/dL}
+> \tag{48}$$
+>
+> This value is the same mean that [Example 4](#exm-corner-point-parametrization) found by adding two coefficients. [Figure 12](#fig-cell-means-coefs) shows all three.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > cell_heights <- cell_coefs[paste0("treatment", treatment_levels)]
+> > tibble::tibble(
+> >   treatment = treatment_factor,
+> >   glucose = cell_heights
+> > ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = treatment, y = glucose) +
+> >   ggplot2::geom_col(fill = "gray60") +
+> >   ggplot2::labs(x = "Diabetes treatment", y = "Fasting glucose (mg/dL)")
+> > ```
+> >
+> > [![Three bars from zero: about 139 for none, 167 for insulin, and 157 for pills. Each bar stands for one coefficient.](Linear-models-overview_files/figure-revealjs/cell-means-coefs-plot-1.png)](Linear-models-overview_files/figure-revealjs/cell-means-coefs-plot-1.png "Figure 12: The three coefficients of the cell means parametrization. Each bar is one coefficient, and it is also one estimated mean glucose value.")
+> >
+> > Figure 12: The three [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [cell means parametrization](#def-cell-means-parametrization). Each bar is one coefficient, and it is also one [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean glucose value.
+
+There are more options; see Dobson and Barnett [\[1\]](#ref-dobson4e) §6.4.1 and the [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) [vignette](https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf) (Venables [\[16\]](#ref-venablescodingMatrices)).
 
 ## 2.10 Ordinal covariates
 
@@ -1872,7 +1990,7 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 
 > **NOTE:**
 >
-> **Example 4** The `hers` data [\[3\]](#ref-vittinghoff2e) is available in the `rmb` package:
+> **Example 6** The `hers` data [\[3\]](#ref-vittinghoff2e) is available in the `rmb` package:
 >
 > Show R code
 >
@@ -1949,11 +2067,11 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > $$\frac{d }{d a}\delta(a)
 > = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 > = \beta_{AM}
-> \tag{45}$$
+> \tag{49}$$
 
 > **NOTE:**
 >
-> *Proof*. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a [difference](#def-coef-interp-procedure) is the [difference of](#def-coef-interp-procedure) the derivatives, which gives the first equality in [Equation 45](#eq-intxn-two-readings):
+> *Proof*. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a [difference](#def-coef-interp-procedure) is the [difference of](#def-coef-interp-procedure) the derivatives, which gives the first equality in [Equation 49](#eq-intxn-two-readings):
 >
 > $$\begin{aligned}
 > \frac{d }{d a}\delta(a)
@@ -1963,7 +2081,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > &= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
 > && \text{(linearity)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{50}$$
 >
 > To show the second equality, we first simplify $\delta(a)$:
 >
@@ -1983,7 +2101,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > &= \beta_M + \beta_{AM} a
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{51}$$
 >
 > Then we [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
@@ -2000,11 +2118,11 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > \\
 > &= \beta_{AM}
 > \end{aligned}
-> \tag{48}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
-> **Example 5 (Two readings of the birthweight interaction)**
+> **Example 7 (Two readings of the birthweight interaction)**
 >
 > Show R code
 >
@@ -2018,19 +2136,19 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > ci <- round(confint(bw_lm2)["sexmale:age", ])
 > ```
 >
-> [Figure 11](#fig-intxn-two-readings) shows both readings of $\hat{\beta}_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) ([Table 4](#tbl-bw-model-coefs-interact)).
+> [Figure 13](#fig-intxn-two-readings) shows both readings of $\hat{\beta}_{AM}$ in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) ([Table 4](#tbl-bw-model-coefs-interact)).
 >
 > *[Difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope)* (left panel): mean birthweight rises by 112 grams per week among males and by 130.4 grams per week among females. The [difference](#def-coef-interp-procedure) is
 >
 > $$\hat{\beta}_{AM} = 112 - 130.4 = -18.4
 > \text{ grams per week.}
-> \tag{49}$$
+> \tag{53}$$
 >
 > *[Slope of differences](#def-coef-interp-procedure)* (right panel): the gap between the lines is 210 grams at 36 weeks and 136.3 grams at 40 weeks. The gap changes at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of
 >
 > $$\hat{\beta}_{AM} = \frac{136.3 - 210}{40 - 36} = -18.4
 > \text{ grams per week.}
-> \tag{50}$$
+> \tag{54}$$
 >
 > In this model, males are heavier than females on average at both ages, and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap narrows by about 18 grams with each extra week. The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) don’t settle the direction of this change: the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\beta_{AM}$ runs from -106 to 69 grams per week, which includes 0 (parallel lines).
 >
@@ -2088,15 +2206,15 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png "Figure 11: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 19. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
+> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png "Figure 13: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 19. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
 > >
-> > Figure 11: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 19](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 13: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 19](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
 > *Remark 7* (Choosing a reading). [Theorem 1](#thm-intxn-two-readings) gives two readings of one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and they answer different questions. The [difference of](#def-coef-interp-procedure) [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) compares the association between age and birthweight across the sexes. The [slope of differences](#def-coef-interp-procedure) describes how the [difference](#def-coef-interp-procedure) between the sexes depends on age. Choose the reading that matches the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) you are studying.
 >
-> The first equality in [Equation 45](#eq-intxn-two-readings) doesn’t use the straight lines in the model, as [Equation 46](#eq-intxn-swap) shows. It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$. The straight lines are what make the common value a single number, $\beta_{AM}$, instead of a function of $a$.
+> The first equality in [Equation 49](#eq-intxn-two-readings) doesn’t use the straight lines in the model, as [Equation 50](#eq-intxn-swap) shows. It holds for every [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) $\mu(m,a)$ that has a slope with respect to $a$. The straight lines are what make the common value a single number, $\beta_{AM}$, instead of a function of $a$.
 
 > **NOTE:**
 >
@@ -2114,7 +2232,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > zero_age <- -b2[["sexmale"]] / b2[["sexmale:age"]]
 > ```
 >
-> By [Equation 47](#eq-intxn-gap), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\hat{\beta}_M + \hat{\beta}_{AM} a$. We set it to 0 and solve for $a$:
+> By [Equation 51](#eq-intxn-gap), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\hat{\beta}_M + \hat{\beta}_{AM} a$. We set it to 0 and solve for $a$:
 >
 > $$\begin{aligned}
 > \hat{\beta}_M + \hat{\beta}_{AM} a &= 0
@@ -2130,7 +2248,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 > \\
 > &= 47.4
 > \end{aligned}
-> \tag{51}$$
+> \tag{55}$$
 >
 > The [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) cross at 47.4 weeks. This age is an extrapolation: the gestational ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from 35 to 42 weeks.
 
@@ -2138,7 +2256,7 @@ The solution to [Exercise 11](#exr-interaction-coef) reads the [interaction coe
 
 > **TIP:**
 >
-> Josh Starmer’s StatQuest video [*Linear Regression, Clearly Explained!!!*](https://www.youtube.com/watch?v=nk2CQITm_eo) explains fitting a line by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), $R^2$, and the $p$-value for $R^2$ [\[16\]](#ref-starmer-statquest).
+> Josh Starmer’s StatQuest video [*Linear Regression, Clearly Explained!!!*](https://www.youtube.com/watch?v=nk2CQITm_eo) explains fitting a line by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), $R^2$, and the $p$-value for $R^2$ [\[17\]](#ref-starmer-statquest).
 
 In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), we learned how to fit outcome-only models of the form $p(X=x|\theta)$ to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
@@ -2181,7 +2299,7 @@ $$\begin{aligned}
 &= \prod_{i=1}^n\mathcal{L}_i
 && \text{(product over independent observations)}
 \end{aligned}
-\tag{52}$$
+\tag{56}$$
 
 ------------------------------------------------------------------------
 
@@ -2236,11 +2354,11 @@ $$\begin{aligned}
 &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2
 && \text{(return to scalar summation form)}
 \end{aligned}
-\tag{53}$$
+\tag{57}$$
 
 > **NOTE:**
 >
-> **Example 6 (Log-likelihood of the birthweight model)**
+> **Example 8 (Log-likelihood of the birthweight model)**
 >
 > For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we evaluate the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and at $\sigma^2= 27184$ g$^2$, the average of $\varepsilon_i^2$ at those coefficients, which is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\sigma^2$:
 >
@@ -2354,9 +2472,9 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 7 (Score of the birthweight model at two sets of coefficients)**
+> **Example 9 (Score of the birthweight model at two sets of coefficients)**
 >
-> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), with the same $\sigma^2= 27184$ g$^2$ as in [Example 6](#exm-linreg-loglik), we evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and again after adding 100 g to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept):
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), with the same $\sigma^2= 27184$ g$^2$ as in [Example 8](#exm-linreg-loglik), we evaluate the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) at the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), and again after adding 100 g to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept):
 >
 > Show R code
 >
@@ -2405,7 +2523,7 @@ So the vector score equation becomes:
 
 $$\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i$$
 
-Assume the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank) $p+1$. This rank condition implies that $\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}$ is an [invertible](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-invertible-matrix) $(p+1) \times (p+1)$ matrix. To solve for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, use the identity $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+Assume the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank) $p+1$. This rank condition [implies](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) that $\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}$ is an [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix) $(p+1) \times (p+1)$ matrix. To solve for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, use the identity $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 
 $$\begin{aligned}
 \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
@@ -2424,7 +2542,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 8 (Solving the score equation for the birthweight model)**
+> **Example 10 (Solving the score equation for the birthweight model)**
 >
 > For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), ${\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ gives the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) as [`lm()`](https://rdrr.io/r/stats/lm.html):
 >
@@ -2499,13 +2617,13 @@ $$\begin{aligned}
 
 Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is given by:
 
-$$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{54}$$
+$$\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{58}$$
 
 > **NOTE:**
 >
-> **Example 9 (Hessian of the birthweight model)**
+> **Example 11 (Hessian of the birthweight model)**
 >
-> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we replace $\sigma^2$ in the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) by $\hat{\sigma}^2 = 32621$ g$^2$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ by $24 - 4 = 20$, not by 24 as in [Example 6](#exm-linreg-loglik), because R uses it for [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
+> For the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), we replace $\sigma^2$ in the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) by $\hat{\sigma}^2 = 32621$ g$^2$. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ by $24 - 4 = 20$, not by 24 as in [Example 8](#exm-linreg-loglik), because R uses it for [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
 >
 > Show R code
 >
@@ -2543,7 +2661,7 @@ $$\begin{aligned}
 &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}^2\right)\mathclose{}
 && \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{55}$$
+\tag{59}$$
 
 ------------------------------------------------------------------------
 
@@ -2595,7 +2713,7 @@ $$\begin{aligned}
 &= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 && \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{56}$$
+\tag{60}$$
 
 Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{1}{2\sigma^2}$ yields the full log-likelihood score vector $\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 
@@ -2657,7 +2775,7 @@ Similarly (not shown):
 
 $$\hat{\sigma}^2_{\text{ML}} = \frac{1}{n} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})$$
 
-For the birthweight [model with interactions](#eq-BW-lm-interact), this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 27184 g$^2$ ([Example 6](#exm-linreg-loglik)).
+For the birthweight [model with interactions](#eq-BW-lm-interact), this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 27184 g$^2$ ([Example 8](#exm-linreg-loglik)).
 
 ------------------------------------------------------------------------
 
@@ -2712,7 +2830,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> **Definition 3 (Predicted value)** In a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) $\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, the **predicted value** of $y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the estimated mean of $Y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Definition 5 (Predicted value)** In a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) $\mathbb{p}(y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, the **predicted value** of $y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the estimated mean of $Y$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $$\hat y \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$$
 
@@ -2728,7 +2846,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 10 (Predicted birthweight of a boy born at 40 weeks)**
+> **Example 12 (Predicted birthweight of a boy born at 40 weeks)**
 >
 > [Model 3](#eq-lm-parallel) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) birthweight from sex and gestational age. A boy born at 40 weeks has $m = 1$ and $a = 40$.
 >
@@ -2754,7 +2872,7 @@ $$\begin{aligned}
 > &= 3225.7
 > && \text{(add)}
 > \end{aligned}
-> \tag{57}$$
+> \tag{61}$$
 >
 > Without rounding the coefficients, the answer is 3225.5 grams.
 >
@@ -2771,13 +2889,13 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 4 (Fitted value)** For a given dataset $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})$ and corresponding fitted model $\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})$, the **fitted value** of $y_i$ is the predicted value (see [Definition 3](#def-predicted-value)) of $y$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ using the estimated parameters $\hat{\beta}$:
+> **Definition 6 (Fitted value)** For a given dataset $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}, \mathbf{X})$ and corresponding fitted model $\mathbb{p}_{\hat{\beta}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}|\mathbf{x})$, the **fitted value** of $y_i$ is the predicted value (see [Definition 5](#def-predicted-value)) of $y$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ using the estimated parameters $\hat{\beta}$:
 >
 > $$\hat y_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\beta}$$
 
 > **NOTE:**
 >
-> **Example 11 (Fitted values for the birthweight data)**
+> **Example 13 (Fitted values for the birthweight data)**
 >
 > If we do not give [`predict()`](https://rdrr.io/r/stats/predict.html) any `newdata`, R uses the [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) values from the original dataset, so the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) are the [fitted values](#def-fitted-value):
 >
@@ -2820,7 +2938,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 12 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
+> **Example 14 (Fitted versus predicted value for one `birthweight` observation)** Take the first observation in the `birthweight` data. Its fitted value comes from `bw_lm1`, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:
 >
 > ``` downlit
 > bw_lm1_data <- model.frame(bw_lm1)
@@ -2849,7 +2967,7 @@ $$\begin{aligned}
 > *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-> \tag{58}$$
+> \tag{62}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
 
@@ -2860,9 +2978,9 @@ $$\begin{aligned}
 > $$\ell
 > = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-> \tag{59}$$
+> \tag{63}$$
 >
-> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 59](#eq-prac-linreg-lik-simplified).
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 63](#eq-prac-linreg-lik-simplified).
 
 > **NOTE:**
 >
@@ -2876,7 +2994,7 @@ $$\begin{aligned}
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{\operatorname{RSS}}{2\sigma^2}
 > \end{aligned}
-> \tag{60}$$
+> \tag{64}$$
 
 > **NOTE:**
 >
@@ -2905,7 +3023,7 @@ $$\begin{aligned}
 > \\
 > \sum_{i=1}^nx_i y_i &= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 > \end{aligned}
-> \tag{61}$$
+> \tag{65}$$
 
 > **NOTE:**
 >
@@ -2913,7 +3031,7 @@ $$\begin{aligned}
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> \tag{62}$$
+> \tag{66}$$
 >
 > **Score with respect to** $\beta_0$:
 >
@@ -2928,7 +3046,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{63}$$
+> \tag{67}$$
 >
 > Setting this score to zero gives the first [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
@@ -2945,7 +3063,7 @@ $$\begin{aligned}
 > \sum_{i=1}^ny_i &= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{68}$$
 >
 > **Score with respect to** $\beta_1$:
 >
@@ -2960,7 +3078,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{65}$$
+> \tag{69}$$
 >
 > Setting this score to zero gives the second normal equation:
 >
@@ -2977,7 +3095,7 @@ $$\begin{aligned}
 > \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{66}$$
+> \tag{70}$$
 >
 > Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
@@ -3001,7 +3119,7 @@ $$\begin{aligned}
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{67}$$
+> \tag{71}$$
 >
 > Substituting into the second normal equation:
 >
@@ -3016,14 +3134,14 @@ $$\begin{aligned}
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{68}$$
+> \tag{72}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{69}$$
+> \tag{73}$$
 
 ------------------------------------------------------------------------
 
@@ -3034,7 +3152,7 @@ $$\begin{aligned}
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{70}$$
+> \tag{74}$$
 >
 > where:
 >
@@ -3089,7 +3207,7 @@ $$\begin{aligned}
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{71}$$
+> \tag{75}$$
 
 > **NOTE:**
 >
@@ -3161,9 +3279,13 @@ S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary
 
 \[15\]
 
-B. Venables, *codingMatrices: Alternative factor coding matrices for linear model formulae*. 2023. Available: <https://CRAN.R-project.org/package=codingMatrices>
+Wikipedia contributors, “Design matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Design_matrix>
 
 \[16\]
+
+B. Venables, *codingMatrices: Alternative factor coding matrices for linear model formulae*. 2023. Available: <https://CRAN.R-project.org/package=codingMatrices>
+
+\[17\]
 
 J. Starmer, “StatQuest with Josh Starmer.” YouTube channel. Available: <https://statquest.org/>
 

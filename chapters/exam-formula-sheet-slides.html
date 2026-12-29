@@ -696,10 +696,11 @@ Figure&nbsp;1: Diagram of <a href="../chapters/logistic-regression.html#def-logi
 </section><section id="survival-analysis" class="slide level2 smaller scrollable" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Survival analysis</h2>
 <h3 id="probability-distribution-functions">Probability distribution functions</h3>
-<div id="tbl-prob-dist-fns" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prob-dist-fns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Probability distribution functions
-</figcaption><div aria-describedby="tbl-prob-dist-fns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><a href="#/tbl-surv-dist-fns" class="quarto-xref">Table&nbsp;1</a> lists the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> and their symbols.</p>
+<div id="tbl-surv-dist-fns" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-surv-dist-fns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Functions</a> that describe the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of a <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival time</a> <span class="math inline">\(T\)</span>.
+</figcaption><div aria-describedby="tbl-surv-dist-fns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Name</th>
@@ -780,6 +781,11 @@ Table&nbsp;1: Probability distribution functions
 <p><span id="eqn-aa706302" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i\]</span></span></p>
 <p><span id="eq-NA-cuhaz-est"><span class="math display">\[\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{16}\]</span></span></p>
 <h3 id="proportional-hazards-model-structure">Proportional hazards model structure</h3>
+<p><a href="#/tbl-ph-model-formulas" class="quarto-xref">Table&nbsp;2</a> lists the parts of the model.</p>
+<div id="tbl-ph-model-formulas" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ph-model-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Formulas of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>.
+</figcaption><div aria-describedby="tbl-ph-model-formulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: left;">Formula</th>
@@ -787,35 +793,47 @@ Table&nbsp;1: Probability distribution functions
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\({\mathbb{h}}(t\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{h}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-pha">Proportional hazards assumption</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\({\mathbb{H}}(t\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{H}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\({\mathbb{H}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathbb{H}}_0(t)\cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#thm-ph-cuhaz">Cumulative hazard factorization</a></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\eta(t\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\eta(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \eta_0(t) + \Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#thm-loghaz-decomp">Log-hazard decomposition</a></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} = \beta_1 x_1 + \cdots + \beta_p x_p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span></td>
 <td style="text-align: left;"><a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Linear predictor</a></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} = \beta_1 x_1 + \cdots + \beta_p x_p\)</span></td>
+<td style="text-align: left;">The same <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a>, written out</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#def-risk-score">Hazard multiplier</a></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}\)</span></td>
 <td style="text-align: left;"><a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratio definition</a></td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \Delta\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}\)</span></td>
+<td style="text-align: left;">
+<a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">Hazard ratio</a> from two linear predictors</td>
+</tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}:\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \Delta\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}-\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}-\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span></td>
 <td style="text-align: left;"><a href="../chapters/proportional-hazards-models.html#thm-hazard-ratio-ph">Hazard ratio formula</a></td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <h3 id="proportional-hazards-model-partial-likelihood-formula">Proportional hazards model partial likelihood formula:</h3>
 <div id="def-ph-partial-lik-contribution" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Partial likelihood contribution)</strong></span> &nbsp;</p>

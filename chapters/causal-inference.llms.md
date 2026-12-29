@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-29: 2:27:41 (UTC)
+Last modified: 2026-12-29: 3:28:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -148,61 +148,99 @@ The same distinction arises with binary outcomes, where the descriptive summary 
 
 > **NOTE:**
 >
-> **Example 1 (A crude risk difference that reverses within age groups)** Consider a hypothetical population of 1000 adults, with a binary treatment $A$ ($A = 1$ for treated), a binary outcome $Y$ ($Y = 1$ for death within a year), and a binary covariate $L$ ($L = 1$ for age 65 or older). Older adults are more likely to be treated, and older adults are also more likely to die, whether or not they are treated:
+> **Example 1 (A crude risk difference that reverses within age groups)** Consider a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of 1000 adults, with a binary [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ ($A= 1$ for treated), a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ ($Y= 1$ for death within a year), and a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $L$ ($L = 1$ for age 65 or older). Older adults are more likely to be treated, and older adults are also more likely to die, whether or not they are treated. [Table 1](#tbl-crude-vs-stratified-rd) has the numbers.
 >
-> | $L$ | treated | untreated | ${\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1, L\right)\mathclose{}}$ | ${\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0, L\right)\mathclose{}}$ |
-> |:--:|:--:|:--:|:--:|:--:|
-> | 0 (younger) | 100 | 500 | 0.05 | 0.10 |
-> | 1 (older) | 300 | 100 | 0.30 | 0.40 |
+> > **NOTE:**
+> >
+> > | $L$ | treated | untreated | ${{\Pr\mathopen{}\left(Y= 1 \mid A= 1, L\right)\mathclose{}}}$ | ${{\Pr\mathopen{}\left(Y= 1 \mid A= 0, L\right)\mathclose{}}}$ |
+> > |:--:|:--:|:--:|:--:|:--:|
+> > | 0 (younger) | 100 | 500 | 0.05 | 0.10 |
+> > | 1 (older) | 300 | 100 | 0.30 | 0.40 |
+> >
+> > Table 1: Numbers of treated and untreated adults in a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of 1000, and their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of death within a year, by age group.
 >
-> Within each age group, the treated have lower risk than the untreated:
+> Within each age group, the treated have less [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) than the untreated, as the age-specific [risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) show:
 >
 > $$\begin{aligned}
-> \text{RD}_{L = 0}
-> &\stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1, L = 0\right)\mathclose{}} - {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0, L = 0\right)\mathclose{}}
-> && \text{(define the age-specific risk difference)} \\
+> \operatorname{RD}_{L = 0}
+> &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= 1, L = 0\right)\mathclose{}}} - {{\Pr\mathopen{}\left(Y= 1 \mid A= 0, L = 0\right)\mathclose{}}}
+> && \text{(define)} \\
 > &= 0.05 - 0.10
-> && \text{(substitute from the table)} \\
+> && \text{(substitute)} \\
 > &= -0.05
 > && \text{(subtract)} \\
-> \text{RD}_{L = 1}
-> &\stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1, L = 1\right)\mathclose{}} - {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0, L = 1\right)\mathclose{}}
-> && \text{(define the age-specific risk difference)} \\
+> \operatorname{RD}_{L = 1}
+> &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= 1, L = 1\right)\mathclose{}}} - {{\Pr\mathopen{}\left(Y= 1 \mid A= 0, L = 1\right)\mathclose{}}}
+> && \text{(define)} \\
 > &= 0.30 - 0.40
-> && \text{(substitute from the table)} \\
+> && \text{(substitute)} \\
 > &= -0.10
 > && \text{(subtract)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
-> Ignoring age, the risk in each treatment group averages the age-specific risks in proportion to that group’s own age distribution:
+> Ignoring age, the risk in each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) averages the age-specific risks in proportion to that group’s own age distribution:
 >
 > $$\begin{aligned}
-> {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1\right)\mathclose{}}
+> {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}}
 > &= \frac{100 \cdot 0.05 + 300 \cdot 0.30}{400}
-> && \text{(average over the 400 treated)} \\
+> && \text{(average)} \\
 > &= \frac{5 + 90}{400}
 > && \text{(multiply)} \\
 > &= \frac{95}{400}
 > && \text{(add)} \\
 > &= 0.2375
 > && \text{(divide)} \\
-> {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0\right)\mathclose{}}
+> {{\Pr\mathopen{}\left(Y= 1 \mid A= 0\right)\mathclose{}}}
 > &= \frac{500 \cdot 0.10 + 100 \cdot 0.40}{600}
-> && \text{(average over the 600 untreated)} \\
+> && \text{(average)} \\
 > &= \frac{50 + 40}{600}
 > && \text{(multiply)} \\
 > &= \frac{90}{600}
 > && \text{(add)} \\
 > &= 0.15
 > && \text{(divide)} \\
-> \text{RD}_{\text{crude}}
-> &\stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1\right)\mathclose{}} - {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0\right)\mathclose{}}
-> && \text{(define the crude risk difference)} \\
+> \operatorname{RD}_{\text{crude}}
+> &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}} - {{\Pr\mathopen{}\left(Y= 1 \mid A= 0\right)\mathclose{}}}
+> && \text{(define)} \\
 > &= 0.2375 - 0.15
 > && \text{(substitute)} \\
 > &= 0.0875
 > && \text{(subtract)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
+>
+> [Figure 1](#fig-crude-vs-stratified-rd) shows the reversal.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > age_levels <- c("Younger", "Older", "Everyone")
+> > death_risks <- tibble::tribble(
+> >   ~age,       ~group,      ~people, ~deaths,
+> >   "Younger",  "Treated",   100,     5,
+> >   "Younger",  "Untreated", 500,     50,
+> >   "Older",    "Treated",   300,     90,
+> >   "Older",    "Untreated", 100,     40,
+> >   "Everyone", "Treated",   400,     95,
+> >   "Everyone", "Untreated", 600,     90
+> > ) |>
+> >   dplyr::mutate(risk = deaths / people, age = factor(age, age_levels))
+> > ggplot2::ggplot(death_risks) +
+> >   ggplot2::aes(x = group, y = risk) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
+> >   ggplot2::facet_wrap(ggplot2::vars(age)) +
+> >   ggplot2::expand_limits(y = 0.45) +
+> >   ggplot2::labs(x = "", y = "Risk of death within a year") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bar chart of the risk of death for treated and untreated adults in three panels. The bar for the treated is lower among younger adults, 0.05 against 0.10, and among older adults, 0.30 against 0.40. For everyone together, the bar for the treated is higher, 0.2375 against 0.15.](causal-inference_files/figure-revealjs/crude-vs-stratified-rd-plot-1.png)](causal-inference_files/figure-revealjs/crude-vs-stratified-rd-plot-1.png "Figure 1: Risk of death by treatment in the population of Example 1. The treated have less risk within each age group and more risk when the two groups are combined.")
+> >
+> > Figure 1: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of death by [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 1](#exm-crude-vs-stratified-rd). The treated have less risk within each age group and more risk when the two groups are combined.
 >
 > The crude risk difference of $+0.0875$ is a correct *descriptive* answer: in this population, treated adults really did die more often than untreated adults. It is a misleading answer to the *causal* question “would treating someone raise or lower their risk?”, because 75% of the treated group is older, compared with about 17% of the untreated group. If age were the only factor that influenced both who was treated and who died, the age-specific risk differences ($-0.05$ and $-0.10$) would compare like with like, and they say that treatment lowers risk. The rest of this chapter makes precise when a comparison of this kind has a causal interpretation.
 
@@ -241,7 +279,7 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > **Example 2 (The potential outcomes that HERS could not record)**
 >
-> In the Heart and Estrogen/progestin Replacement Study (HERS), each woman was assigned to hormone therapy or to placebo, and her low-density lipoprotein (LDL) cholesterol was measured one year later [\[8\]](#ref-HulleyStephen1998RToE). [Table 1](#tbl-fundamental-problem) shows six of the women. Each woman was assigned only one [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), so by the [fundamental problem of causal inference](#def-fundamental-problem), one of her two LDL values was not [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+> In the Heart and Estrogen/progestin Replacement Study (HERS), each woman was assigned to hormone therapy or to placebo, and her low-density lipoprotein (LDL) cholesterol was measured one year later [\[8\]](#ref-HulleyStephen1998RToE). [Table 2](#tbl-fundamental-problem) shows six of the women. Each woman was assigned only one [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), so by the [fundamental problem of causal inference](#def-fundamental-problem), one of her two LDL values was not [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 >
 > > **NOTE:**
 > >
@@ -282,7 +320,7 @@ Causal inference is about estimating the effect of interventions — what would 
 > > | 5 | Placebo | not observed | 172 |
 > > | 6 | Hormone therapy | 127 | not observed |
 > >
-> > Table 1: LDL cholesterol after one year with each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), for the first six women in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) who have a year 1 value.
+> > Table 2: LDL cholesterol after one year with each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), for the first six women in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) who have a year 1 value.
 
 > **NOTE:**
 >
@@ -290,19 +328,61 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > The **individual causal effect** $\tau_i$ for unit $i$ is that unit’s [potential outcome](#def-potential-outcomes) with the treatment minus its potential outcome without the treatment:
 >
-> $$\tau_i \stackrel{\text{def}}{=}Y_i(1) - Y_i(0) \tag{1}$$
+> $$\tau_i \stackrel{\text{def}}{=}Y_i(1) - Y_i(0) \tag{3}$$
 
 > **NOTE:**
 >
-> **Example 3 (Potential outcomes and observed outcomes in a toy sample)** Consider a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of three individuals being evaluated for a medication ($A \in \{0, 1\}$) where the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ is blood pressure reduction (mmHg):
+> **Example 3 (Potential outcomes and observed outcomes in a toy sample)** Consider a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of three individuals being evaluated for a medication ($A\in \{0, 1\}$) where the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ is blood pressure reduction (mmHg). [Table 3](#tbl-potential-outcomes-toy) has both [potential outcomes](#def-potential-outcomes) and the [individual causal effect](#def-individual-causal-effect) for each person.
 >
-> | Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | Observed $A_i$ | Observed $Y_i$ |
-> |:--:|:--:|:--:|:--:|:--:|:--:|
-> | 1 | 5 | 15 | +10 | 1 | 15 |
-> | 2 | 2 | 8 | +6 | 0 | 2 |
-> | 3 | 10 | 12 | +2 | 1 | 12 |
+> > **NOTE:**
+> >
+> > | Unit $i$ | $Y_i(0)$ | $Y_i(1)$ | $\tau_i = Y_i(1) - Y_i(0)$ | [Observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $A_i$ | Observed $Y_i$ |
+> > |:--:|:--:|:--:|:--:|:--:|:--:|
+> > | 1 | 5 | 15 | +10 | 1 | 15 |
+> > | 2 | 2 | 8 | +6 | 0 | 2 |
+> > | 3 | 10 | 12 | +2 | 1 | 12 |
+> >
+> > Table 3: [Potential outcomes](#def-potential-outcomes), [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), and [observed outcome](#def-observed-outcome) for three hypothetical people. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the reduction in blood pressure (mmHg).
 >
-> For unit 1 ($A_1 = 1$), we observe $Y_1 = Y_1(1) = 15$, while $Y_1(0) = 5$ is unobserved (counterfactual). For unit 2 ($A_2 = 0$), we observe $Y_2 = Y_2(0) = 2$, while $Y_2(1) = 8$ is counterfactual. Because only one potential outcome is observed per unit, we cannot directly calculate $\tau_i$ for any individual in real data.
+> Unit 1 took the medication ($A_1 = 1$), so we observe $Y_1(1) = 15$, while $Y_1(0) = 5$ is unobserved (counterfactual). Unit 2 did not ($A_2 = 0$), so we observe $Y_2(0) = 2$, while $Y_2(1) = 8$ is counterfactual. [Figure 2](#fig-potential-outcomes-toy) marks which one we observe. Because only one potential outcome is observed per unit, we cannot directly calculate $\tau_i$ for any individual in real data.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > toy_outcomes <- tibble::tribble(
+> >   ~unit,    ~medication, ~reduction, ~status,
+> >   "Unit 1", "No",        5,          "Counterfactual",
+> >   "Unit 1", "Yes",       15,         "Observed",
+> >   "Unit 2", "No",        2,          "Observed",
+> >   "Unit 2", "Yes",       8,          "Counterfactual",
+> >   "Unit 3", "No",        10,         "Counterfactual",
+> >   "Unit 3", "Yes",       12,         "Observed"
+> > )
+> > status_shapes <- c(Counterfactual = 1, Observed = 16)
+> > ggplot2::ggplot(toy_outcomes) +
+> >   ggplot2::aes(x = reduction, y = unit) +
+> >   ggplot2::geom_line(ggplot2::aes(group = unit), colour = "grey60") +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(shape = status, colour = medication),
+> >     size = 3
+> >   ) +
+> >   ggplot2::scale_shape_manual(values = status_shapes) +
+> >   ggplot2::scale_colour_viridis_d(end = 0.7) +
+> >   ggplot2::labs(
+> >     x = "Reduction in blood pressure (mmHg)",
+> >     y = "",
+> >     shape = "",
+> >     colour = "Medication"
+> >   ) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two dots for each of three people, joined by a line. The dots are at 5 and 15 for unit 1, at 2 and 8 for unit 2, and at 10 and 12 for unit 3. The observed dot is the one with the medication for units 1 and 3 and the one without it for unit 2.](causal-inference_files/figure-revealjs/potential-outcomes-toy-plot-1.png)](causal-inference_files/figure-revealjs/potential-outcomes-toy-plot-1.png "Figure 2: The two potential outcomes of each person in Example 3. The length of each line is the size of the individual causal effect.")
+> >
+> > Figure 2: The two [potential outcomes](#def-potential-outcomes) of each person in [Example 3](#exm-potential-outcomes-toy). The length of each line is the size of the [individual causal effect](#def-individual-causal-effect).
 
 > **NOTE:**
 >
@@ -314,14 +394,14 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > **Example 4 (One identified potential outcome in HERS)**
 >
-> Assume that the LDL recorded for each woman in [Table 1](#tbl-fundamental-problem) is her [potential outcome](#def-potential-outcomes) with the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that she was assigned. Woman 1 was assigned placebo, and her recorded LDL was 138 mg/dL.
+> Assume that the LDL recorded for each woman in [Table 2](#tbl-fundamental-problem) is her [potential outcome](#def-potential-outcomes) with the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that she was assigned. Woman 1 was assigned placebo, and her recorded LDL was 138 mg/dL.
 >
 > - Her LDL with placebo is [identified](#def-identified): only 138 mg/dL is compatible with her record.
 > - Her LDL with hormone therapy is not identified: her record is compatible with 100 mg/dL, and it is also compatible with 150 mg/dL.
 
 > **NOTE:**
 >
-> **Theorem 1 (A unit’s observed outcome is compatible with every individual causal effect)** Suppose that the only assumption about unit $i$ is that its [observed outcome](#def-observed-outcome) equals its [potential outcome](#def-potential-outcomes) under the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that it received. Suppose also that potential outcomes can be any [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then for every real number $d$, the observed outcome of unit $i$ is compatible with an [individual causal effect](#def-individual-causal-effect) equal to $d$: $$\tau_i = d \tag{2}$$
+> **Theorem 1 (A unit’s observed outcome is compatible with every individual causal effect)** Suppose that the only assumption about unit $i$ is that its [observed outcome](#def-observed-outcome) equals its [potential outcome](#def-potential-outcomes) under the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that it received. Suppose also that potential outcomes can be any [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then for every real number $d$, the observed outcome of unit $i$ is compatible with an [individual causal effect](#def-individual-causal-effect) equal to $d$: $$\tau_i = d \tag{4}$$
 >
 > In particular, $\tau_i$ is not [identified](#def-identified) [\[2, p. 4\]](#ref-hernan2020causal).
 
@@ -342,7 +422,7 @@ Causal inference is about estimating the effect of interventions — what would 
 > &= d
 > && \text{(cancel } Y_i \text{)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{5}$$
 >
 > **Unit** $i$ was not treated. Then $Y_i(0) = Y_i$, and nothing restricts $Y_i(1)$. One possible value is $Y_i(1) = Y_i + d$, which gives: $$\begin{aligned}
 > \tau_i
@@ -355,13 +435,13 @@ Causal inference is about estimating the effect of interventions — what would 
 > &= d
 > && \text{(cancel } Y_i \text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 >
 > Whether or not unit $i$ was treated, its [observed outcome](#def-observed-outcome) is compatible with $\tau_i = d$. The number $d$ was arbitrary, so more than one value of $\tau_i$ is possible, and $\tau_i$ is not [identified](#def-identified).
 
 > **NOTE:**
 >
-> **Example 5 (Three effects that fit the same recorded outcome)** Unit 1 in [Example 3](#exm-potential-outcomes-toy) received the medication, and the recorded blood pressure reduction was 15 mmHg. Outside a made-up [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), $Y_1(0)$ would be unknown, and only this relationship would be known: $$\tau_1 = 15 - Y_1(0) \tag{5}$$
+> **Example 5 (Three effects that fit the same recorded outcome)** Unit 1 in [Example 3](#exm-potential-outcomes-toy) received the medication, and the recorded blood pressure reduction was 15 mmHg. Outside a made-up [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), $Y_1(0)$ would be unknown, and only this relationship would be known: $$\tau_1 = 15 - Y_1(0) \tag{7}$$
 >
 > [Theorem 1](#thm-individual-effect-not-identified) says that the record then fits every [individual causal effect](#def-individual-causal-effect), such as these three:
 >
@@ -369,7 +449,7 @@ Causal inference is about estimating the effect of interventions — what would 
 > - If $Y_1(0) = 15$, then $\tau_1 = 0$ mmHg.
 > - If $Y_1(0) = 20$, then $\tau_1 = -5$ mmHg.
 >
-> [Figure 1](#fig-individual-effect-not-identified) shows these three effects among the others that fit the record.
+> [Figure 3](#fig-individual-effect-not-identified) shows these three effects among the others that fit the record.
 >
 > > **NOTE:**
 > >
@@ -397,9 +477,9 @@ Causal inference is about estimating the effect of interventions — what would 
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Line graph of the individual causal effect of unit 1 against its unknown reduction without medication. The line falls from 15 to minus 10 as the unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and minus 5.](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png)](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png "Figure 1: Individual causal effect of unit 1 in Example 3, for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.")
+> > [![Line graph of the individual causal effect of unit 1 against its unknown reduction without medication. The line falls from 15 to minus 10 as the unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and minus 5.](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png)](causal-inference_files/figure-revealjs/individual-effect-not-identified-plot-1.png "Figure 3: Individual causal effect of unit 1 in Example 3, for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.")
 > >
-> > Figure 1: [Individual causal effect](#def-individual-causal-effect) of unit 1 in [Example 3](#exm-potential-outcomes-toy), for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.
+> > Figure 3: [Individual causal effect](#def-individual-causal-effect) of unit 1 in [Example 3](#exm-potential-outcomes-toy), for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.
 
 Counterparts in the lab’s other notes:
 
@@ -419,7 +499,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 >
 > **Definition 6 (Average Treatment Effect (ATE))** The **Average Treatment Effect** $\operatorname{ATE}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [individual causal effects](#def-individual-causal-effect) in the study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[10\]](#ref-wikipedia_average_treatment_effect):
 >
-> $$\operatorname{ATE}\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}} \tag{6}$$
+> $$\operatorname{ATE}\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}} \tag{8}$$
 
 > **NOTE:**
 >
@@ -431,7 +511,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 >
 > The **Average Treatment Effect on the Treated** $\operatorname{ATT}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [individual causal effects](#def-individual-causal-effect) among the units that received the treatment, $A= 1$:
 >
-> $$\operatorname{ATT}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 1\right]\mathclose{}}} \tag{7}$$
+> $$\operatorname{ATT}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 1\right]\mathclose{}}} \tag{9}$$
 
 > **NOTE:**
 >
@@ -443,7 +523,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 >
 > The **Average Treatment Effect on the Untreated** $\operatorname{ATU}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [individual causal effects](#def-individual-causal-effect) among the units that did not receive the treatment, $A= 0$:
 >
-> $$\operatorname{ATU}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 0\right]\mathclose{}}} \tag{8}$$
+> $$\operatorname{ATU}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 0\right]\mathclose{}}} \tag{10}$$
 
 > **NOTE:**
 >
@@ -471,7 +551,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 >
 > $${{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid B\right]\mathclose{}}}
 > = {{\mathbb{E}\mathopen{}\left[Y(1) \mid B\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y(0) \mid B\right]\mathclose{}}}
-> \tag{9}$$
+> \tag{11}$$
 >
 > The group $B$ is everyone for the [ATE](#def-ate), the treated units for the [ATT](#def-att), and the untreated units for the [ATU](#def-atu).
 
@@ -486,7 +566,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > \\ &= {{\mathbb{E}\mathopen{}\left[Y(1) \mid B\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y(0) \mid B\right]\mathclose{}}}
 > && \text{(multiplication by } -1 \text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{12}$$
 >
 > The second step is the [linearity of conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#thm-cond-linearity).
 
@@ -498,7 +578,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 
 > **NOTE:**
 >
-> **Theorem 3 (The ATE is a weighted average of the ATT and the ATU)** If the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of treatment ${\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}}$ is strictly between 0 and 1, then the [ATE](#def-ate) is the average of the [ATT](#def-att) and the [ATU](#def-atu), weighted by the shares of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that are treated and untreated: $$\operatorname{ATE}= {\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \cdot \operatorname{ATT}+ {\mathbb{P}\mathopen{}\left(A= 0\right)\mathclose{}} \cdot \operatorname{ATU} \tag{11}$$
+> **Theorem 3 (The ATE is a weighted average of the ATT and the ATU)** If the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of treatment ${\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}}$ is strictly between 0 and 1, then the [ATE](#def-ate) is the average of the [ATT](#def-att) and the [ATU](#def-atu), weighted by the shares of the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) that are treated and untreated: $$\operatorname{ATE}= {\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \cdot \operatorname{ATT}+ {\mathbb{P}\mathopen{}\left(A= 0\right)\mathclose{}} \cdot \operatorname{ATU} \tag{13}$$
 
 > **NOTE:**
 >
@@ -512,7 +592,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > &= {\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \cdot \operatorname{ATT}+ {\mathbb{P}\mathopen{}\left(A= 0\right)\mathclose{}} \cdot \operatorname{ATU}
 > && \text{(definitions of ATT and ATU)}
 > \end{aligned}
-> \tag{12}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
@@ -553,7 +633,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > share_treated <- with(estimand_groups, sum(treated) / sum(people))
 > ```
 >
-> Each causal [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is a different [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two effects, as [Figure 2](#fig-estimands-differ) shows:
+> Each causal [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is a different [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the two effects, as [Figure 4](#fig-estimands-differ) shows:
 >
 > - The [ATE](#def-ate) is over all patients: $(600 \cdot 4 + 400 \cdot 12) / 1000 = 7.2$ mmHg.
 > - The [ATT](#def-att) is over the treated patients: $(120 \cdot 4 + 280 \cdot 12) / 400 = 9.6$ mmHg.
@@ -585,9 +665,9 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Dot plot of three average effects between dashed lines at 4 mmHg for mild and 12 mmHg for severe hypertension. The effect on the untreated is 5.6, the effect on everyone is 7.2, and the effect on the treated is 9.6 mmHg.](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png)](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png "Figure 2: Average effect of the medication in three groups of patients, in Example 8. Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.")
+> > [![Dot plot of three average effects between dashed lines at 4 mmHg for mild and 12 mmHg for severe hypertension. The effect on the untreated is 5.6, the effect on everyone is 7.2, and the effect on the treated is 9.6 mmHg.](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png)](causal-inference_files/figure-revealjs/estimands-differ-plot-1.png "Figure 4: Average effect of the medication in three groups of patients, in Example 8. Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.")
 > >
-> > Figure 2: Average effect of the medication in three groups of patients, in [Example 8](#exm-estimands-differ). Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.
+> > Figure 4: Average effect of the medication in three groups of patients, in [Example 8](#exm-estimands-differ). Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.
 
 > **NOTE:**
 >
@@ -597,7 +677,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > \operatorname{ATE}&= \operatorname{ATT}\\
 > \operatorname{ATT}&= \operatorname{ATU}
 > \end{aligned}
-> \tag{13}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -610,7 +690,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > &= \operatorname{ATE}
 > && \text{(definition of ATE)}
 > \end{aligned}
-> \tag{14}$$
+> \tag{16}$$
 >
 > For the [ATU](#def-atu): $$\begin{aligned}
 > \operatorname{ATU}
@@ -621,7 +701,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > &= \operatorname{ATE}
 > && \text{(definition of ATE)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -654,7 +734,7 @@ The examples in this section compare observed [risks](../chapters/binary-outcome
 > **Effect measure modification**, also called **effect modification**, by $Z$ is present when two values $z$ and $z'$ of the covariate have different values of $\theta$ [\[11\]](#ref-wiktionary_effect), [\[12\]](#ref-wiktionary_measure), [\[13\]](#ref-wiktionary_modification):
 >
 > $$\theta(z) \ne \theta(z')
-> \tag{16}$$
+> \tag{18}$$
 
 Counterpart in the lab’s other notes: [effect modifier in win](https://morrison-lab.github.io/win/chapters/04-effect-modification.html#def-effect-modification), which compares average causal effects instead of [observed outcomes](#def-observed-outcome).
 
@@ -707,7 +787,7 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > > | Under 45    |   0.068 |      0.036 |           0.032 |       1.88 |
 > > | 45 or older |   0.137 |      0.080 |           0.057 |       1.72 |
 > >
-> > Table 2: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD by age and smoking in the WCGS.
+> > Table 4: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD by age and smoking in the WCGS.
 >
 > The [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) for smoking is 0.032 in the younger men and 0.057 in the older men, so age modifies the risk difference in this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). Age also modifies the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR), but in the opposite direction: the risk ratio is 1.88 in the younger men and 1.72 in the older men.
 
@@ -741,7 +821,7 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > **Theorem 5 (A constant nonzero risk difference implies that the risk ratio varies with the baseline risk)** Let $\pi(a, z)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among people with $A = a$ and $Z = z$. Suppose that the untreated risks $\pi(0, z)$ and $\pi(0, z')$ are positive and different, and that both groups have the same nonzero [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) $d$. Then the two groups have different [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR):
 >
 > $$\frac{\pi(1, z)}{\pi(0, z)} \ne \frac{\pi(1, z')}{\pi(0, z')}
-> \tag{17}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
@@ -755,7 +835,7 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > \\
 > &= 1 + \frac{d}{\pi(0, z)} && \text{(cancel)}
 > \end{aligned}
-> \tag{18}$$
+> \tag{20}$$
 >
 > Subtracting one [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) from the other gives:
 >
@@ -767,7 +847,7 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > \\
 > &= d \cdot \mathopen{}\left(\frac{1}{\pi(0, z)} - \frac{1}{\pi(0, z')}\right)\mathclose{} && \text{(factor out } d \text{)}
 > \end{aligned}
-> \tag{19}$$
+> \tag{21}$$
 >
 > The first factor is not 0 by assumption. The second factor is not 0, because the untreated [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) differ. So the product is not 0, and the risk ratios differ.
 
@@ -800,7 +880,7 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > emm_grid$upper <- plogis(emm_link$fit + emm_margin)
 > ```
 >
-> In this model, smoking multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age, 1.89. So age does not modify the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) behave differently. Between ages 39 and 59, the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) rises from 0.027 to 0.091, and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) falls from 1.84 to 1.69. [Figure 3](#fig-emm-logistic) shows the widening gap.
+> In this model, smoking multiplies the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of CHD by the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor at every age, 1.89. So age does not modify the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) behave differently. Between ages 39 and 59, the [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) rises from 0.027 to 0.091, and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) falls from 1.84 to 1.69. [Figure 5](#fig-emm-logistic) shows the widening gap.
 >
 > > **NOTE:**
 > >
@@ -824,9 +904,9 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age.](causal-inference_files/figure-revealjs/emm-logistic-plot-1.png)](causal-inference_files/figure-revealjs/emm-logistic-plot-1.png "Figure 3: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands.")
+> > [![Fitted risk of coronary heart disease against age, from 39 to 59 years. Both curves rise with age, and the curve for smokers rises faster: the gap between the curves is about 0.03 at age 39 and about 0.09 at age 59. Each curve has a shaded confidence band that widens with age.](causal-inference_files/figure-revealjs/emm-logistic-plot-1.png)](causal-inference_files/figure-revealjs/emm-logistic-plot-1.png "Figure 5: The fitted risks for smokers and nonsmokers move apart as age increases, although the logistic model has no interaction term. The shaded regions are pointwise 95% confidence bands.")
 > >
-> > Figure 3: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). The shaded regions are [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 5: The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) for smokers and nonsmokers move apart as age increases, although the [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term). The shaded regions are [pointwise 95% confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 1.5 Confounding
 
@@ -854,45 +934,49 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 
 > **NOTE:**
 >
-> **Example 13 (Confounding of coffee and lung cancer by smoking)** Consider a hypothetical cohort of 1000 adults, with coffee drinking $A$ ($A = 1$ for daily coffee), lung cancer $Y$ ($Y = 1$ for diagnosis during follow-up), and smoking $L$ ($L = 1$ for smokers). Suppose coffee has **no** effect on lung cancer, so that $Y_i(1) = Y_i(0)$ for every individual, but smokers are both more likely to drink coffee and more likely to develop lung cancer:
+> **Example 13 (Confounding of coffee and lung cancer by smoking)** Consider a hypothetical cohort of 1000 adults, with coffee drinking $A$ ($A= 1$ for daily coffee), lung cancer $Y$ ($Y= 1$ for diagnosis during [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up)), and smoking $L$ ($L = 1$ for smokers). Suppose coffee has **no** effect on lung cancer, so that $Y_i(1) = Y_i(0)$ for every individual $i$, but smokers are both more likely to drink coffee and more likely to develop lung cancer. [Table 5](#tbl-confounding-coffee) has the numbers.
 >
-> | $L$ | coffee | no coffee | ${\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1, L\right)\mathclose{}}$ | ${\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0, L\right)\mathclose{}}$ |
-> |:--:|:--:|:--:|:--:|:--:|
-> | 0 (nonsmokers) | 200 | 500 | 0.01 | 0.01 |
-> | 1 (smokers) | 200 | 100 | 0.10 | 0.10 |
+> > **NOTE:**
+> >
+> > | $L$ | coffee | no coffee | ${{\Pr\mathopen{}\left(Y= 1 \mid A= 1, L\right)\mathclose{}}}$ | ${{\Pr\mathopen{}\left(Y= 1 \mid A= 0, L\right)\mathclose{}}}$ |
+> > |:--:|:--:|:--:|:--:|:--:|
+> > | 0 (nonsmokers) | 200 | 500 | 0.01 | 0.01 |
+> > | 1 (smokers) | 200 | 100 | 0.10 | 0.10 |
+> >
+> > Table 5: Numbers of coffee drinkers and non-drinkers in a hypothetical cohort of 1000 adults, and their [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of lung cancer, by smoking status.
 >
 > Within each smoking stratum, the risk difference is $0$, matching the true (null) causal effect. Ignoring smoking:
 >
 > $$\begin{aligned}
-> {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1\right)\mathclose{}}
+> {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}}
 > &= \frac{200 \cdot 0.01 + 200 \cdot 0.10}{400}
-> && \text{(average over all 400)} \\
+> && \text{(average)} \\
 > &= \frac{2 + 20}{400}
 > && \text{(multiply)} \\
 > &= \frac{22}{400}
 > && \text{(add)} \\
 > &= 0.055
 > && \text{(divide)} \\
-> {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0\right)\mathclose{}}
+> {{\Pr\mathopen{}\left(Y= 1 \mid A= 0\right)\mathclose{}}}
 > &= \frac{500 \cdot 0.01 + 100 \cdot 0.10}{600}
-> && \text{(average over all 600)} \\
+> && \text{(average)} \\
 > &= \frac{5 + 10}{600}
 > && \text{(multiply)} \\
 > &= \frac{15}{600}
 > && \text{(add)} \\
 > &= 0.025
 > && \text{(divide)} \\
-> {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 1\right)\mathclose{}} - {\mathbb{P}\mathopen{}\left(Y = 1 \mid A = 0\right)\mathclose{}}
+> {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}} - {{\Pr\mathopen{}\left(Y= 1 \mid A= 0\right)\mathclose{}}}
 > &= 0.055 - 0.025
 > && \text{(substitute)} \\
 > &= 0.03
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{20}$$
+> \tag{22}$$
 >
-> The crude risk difference of $0.03$ suggests that coffee is harmful, even though coffee has no effect in this cohort. Because $Y_i(0) = Y_i(1) = Y_i$ for everyone here, the crude risks are also the mean [potential outcomes](#def-potential-outcomes) under no coffee in each group: ${\mathbb{E}\mathopen{}\left[Y(0) \mid A = 1\right]\mathclose{}} = 0.055 \neq 0.025 = {\mathbb{E}\mathopen{}\left[Y(0) \mid A = 0\right]\mathclose{}}$. So $A \not\perp\!\!\!\perp Y(0)$, which is the dependence described in [Remark 6](#rem-confounding-potential-outcomes). Smoking $L$ is a [confounder](#def-confounder): it is a common cause of $A$ and $Y$.
+> The crude risk difference of $0.03$ suggests that coffee is harmful, even though coffee has no effect in this cohort. Coffee changes nobody’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) here, so the crude [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are also the [mean potential outcomes](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) under no coffee in each group: ${{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 1\right]\mathclose{}}} = 0.055$ and ${{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 0\right]\mathclose{}}} = 0.025$. So $A\not\perp\!\!\!\perp Y(0)$, which is the dependence described in [Remark 6](#rem-confounding-potential-outcomes). Smoking $L$ is a [confounder](#def-confounder): it is a common cause of $A$ and $Y$.
 >
-> [Figure 4](#fig-confounding-coffee) shows the risks within each smoking group and for everyone together.
+> [Figure 6](#fig-confounding-coffee) shows the risks within each smoking group and for everyone together.
 >
 > > **NOTE:**
 > >
@@ -922,9 +1006,9 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Bar chart of lung cancer risk for coffee drinkers and non-drinkers in three panels. The two bars are equal among nonsmokers, at 0.01, and among smokers, at 0.10. For everyone together, the bar for coffee drinkers is 0.055 and the bar for non-drinkers is 0.025.](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png)](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png "Figure 4: Risk of lung cancer by coffee drinking in the cohort of Example 13. Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.")
+> > [![Bar chart of lung cancer risk for coffee drinkers and non-drinkers in three panels. The two bars are equal among nonsmokers, at 0.01, and among smokers, at 0.10. For everyone together, the bar for coffee drinkers is 0.055 and the bar for non-drinkers is 0.025.](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png)](causal-inference_files/figure-revealjs/confounding-coffee-plot-1.png "Figure 6: Risk of lung cancer by coffee drinking in the cohort of Example 13. Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.")
 > >
-> > Figure 4: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of lung cancer by coffee drinking in the cohort of [Example 13](#exm-confounding-coffee). Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.
+> > Figure 6: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of lung cancer by coffee drinking in the cohort of [Example 13](#exm-confounding-coffee). Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.
 
 # 2 Causal Assumptions
 
@@ -936,13 +1020,13 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > **Definition 12 (Consistency)**
 >
-> The **consistency** assumption states that the [observed outcome](#def-observed-outcome) for a treated unit equals that unit’s [potential outcome](#def-potential-outcomes) under treatment, and similarly for control: $$Y_i = Y_i(A_i) \tag{21}$$
+> The **consistency** assumption states that the [observed outcome](#def-observed-outcome) for a treated unit equals that unit’s [potential outcome](#def-potential-outcomes) under treatment, and similarly for control: $$Y_i = Y_i(A_i) \tag{23}$$
 
-[Equation 21](#eq-consistency) has a plain equals sign because it is an assumption, not a definition. It can be false, as [Example 15](#exm-consistency-violation) shows.
+[Equation 23](#eq-consistency) has a plain equals sign because it is an assumption, not a definition. It can be false, as [Example 15](#exm-consistency-violation) shows.
 
 > **NOTE:**
 >
-> **Theorem 6 (The observed outcome is the potential outcome that the treatment selects)** If [consistency](#def-consistency) holds and $A_i \in \{0, 1\}$, then the treatment that unit $i$ receives selects which of its two [potential outcomes](#def-potential-outcomes) is observed: $$Y_i = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0) \tag{22}$$
+> **Theorem 6 (The observed outcome is the potential outcome that the treatment selects)** If [consistency](#def-consistency) holds and $A_i \in \{0, 1\}$, then the treatment that unit $i$ receives selects which of its two [potential outcomes](#def-potential-outcomes) is observed: $$Y_i = A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0) \tag{24}$$
 
 > **NOTE:**
 >
@@ -961,7 +1045,7 @@ Three key assumptions are required to identify causal effects from observed data
 > &= Y_i
 > && \text{(consistency)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{25}$$
 >
 > If $A_i = 0$, then: $$\begin{aligned}
 > A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)
@@ -978,13 +1062,13 @@ Three key assumptions are required to identify causal effects from observed data
 > &= Y_i
 > && \text{(consistency)}
 > \end{aligned}
-> \tag{24}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 14 (Consistency in the toy sample)** In [Example 3](#exm-potential-outcomes-toy), each unit’s recorded blood pressure reduction equals its [potential outcome](#def-potential-outcomes) under the treatment that it received, as [Figure 5](#fig-consistency) shows. So [consistency](#def-consistency) holds there.
+> **Example 14 (Consistency in the toy sample)** In [Example 3](#exm-potential-outcomes-toy), each unit’s recorded blood pressure reduction equals its [potential outcome](#def-potential-outcomes) under the treatment that it received, as [Figure 7](#fig-consistency) shows. So [consistency](#def-consistency) holds there.
 >
-> For unit 1, which received the medication, [Equation 22](#eq-consistency-binary) gives $Y_1 = 1 \cdot 15 + (1 - 1) \cdot 5 = 15$ mmHg. For unit 2, which did not, it gives $Y_2 = 0 \cdot 8 + (1 - 0) \cdot 2 = 2$ mmHg.
+> For unit 1, which received the medication, [Equation 24](#eq-consistency-binary) gives $Y_1 = 1 \cdot 15 + (1 - 1) \cdot 5 = 15$ mmHg. For unit 2, which did not, it gives $Y_2 = 0 \cdot 8 + (1 - 0) \cdot 2 = 2$ mmHg.
 >
 > > **NOTE:**
 > >
@@ -1014,9 +1098,9 @@ Three key assumptions are required to identify causal effects from observed data
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Dot plot of two potential outcomes for each of three units. The recorded value, drawn as a ring, surrounds the outcome with medication for units 1 and 3 and the outcome without medication for unit 2.](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png)](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png "Figure 5: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in Example 3.")
+> > [![Dot plot of two potential outcomes for each of three units. The recorded value, drawn as a ring, surrounds the outcome with medication for units 1 and 3 and the outcome without medication for unit 2.](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png)](causal-inference_files/figure-revealjs/consistency-toy-plot-1.png "Figure 7: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in Example 3.")
 > >
-> > Figure 5: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in [Example 3](#exm-potential-outcomes-toy).
+> > Figure 7: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in [Example 3](#exm-potential-outcomes-toy).
 
 > **NOTE:**
 >
@@ -1041,7 +1125,7 @@ Three key assumptions are required to identify causal effects from observed data
 > |    3    |         14         |   10 mg    |         9          |
 > |    4    |         10         |   10 mg    |         6          |
 >
-> For patients 3 and 4, the [observed outcome](#def-observed-outcome) is not $Y_i(1)$, as [Figure 6](#fig-consistency-violation) shows, so [consistency](#def-consistency) fails. The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) observed outcome of the treated patients is 10.25 mmHg, which is smaller than the mean of their $Y_i(1)$, 12.5 mmHg.
+> For patients 3 and 4, the [observed outcome](#def-observed-outcome) is not $Y_i(1)$, as [Figure 8](#fig-consistency-violation) shows, so [consistency](#def-consistency) fails. The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) observed outcome of the treated patients is 10.25 mmHg, which is smaller than the mean of their $Y_i(1)$, 12.5 mmHg.
 >
 > > **NOTE:**
 > >
@@ -1069,9 +1153,9 @@ Three key assumptions are required to identify causal effects from observed data
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Dot plot for four treated patients. The recorded reduction, drawn as a ring, surrounds the reduction on 20 mg for patients 1 and 2. It is 5 mmHg smaller for patient 3 and 4 mmHg smaller for patient 4, who both took 10 mg. Dashed lines join the two values.](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png)](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png "Figure 6: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in Example 15. Dashed lines join the two values.")
+> > [![Dot plot for four treated patients. The recorded reduction, drawn as a ring, surrounds the reduction on 20 mg for patients 1 and 2. It is 5 mmHg smaller for patient 3 and 4 mmHg smaller for patient 4, who both took 10 mg. Dashed lines join the two values.](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png)](causal-inference_files/figure-revealjs/consistency-doses-plot-1.png "Figure 8: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in Example 15. Dashed lines join the two values.")
 > >
-> > Figure 6: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in [Example 15](#exm-consistency-violation). Dashed lines join the two values.
+> > Figure 8: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in [Example 15](#exm-consistency-violation). Dashed lines join the two values.
 
 > **NOTE:**
 >
@@ -1085,7 +1169,7 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > **Exchangeability**, also called **no unmeasured [confounding](#def-confounding-obs)** or **ignorability**, says that the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the [potential outcomes](#def-potential-outcomes), given the measured [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ [\[2, Sec. 3.2\]](#ref-hernan2020causal), [\[2, Sec. 8.2\]](#ref-hernan2020causal):
 >
-> $$A\perp\!\!\!\perp\mathopen{}\left(Y(0), Y(1)\right)\mathclose{} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \tag{25}$$
+> $$A\perp\!\!\!\perp\mathopen{}\left(Y(0), Y(1)\right)\mathclose{} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \tag{27}$$
 
 > **NOTE:**
 >
@@ -1097,41 +1181,80 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > **Unconditional exchangeability** says that the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [potential outcomes](#def-potential-outcomes), without conditioning on any [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, Sec. 2.1\]](#ref-hernan2020causal):
 >
-> $$A\perp\!\!\!\perp\mathopen{}\left(Y(0), Y(1)\right)\mathclose{} \tag{26}$$
+> $$A\perp\!\!\!\perp\mathopen{}\left(Y(0), Y(1)\right)\mathclose{} \tag{28}$$
 >
 > It holds in perfectly [randomized trials](#sec-causal-rct). [Exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ requires adjusting for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ instead.
 
 > **NOTE:**
 >
-> **Example 16 (A population where exchangeability holds only within strata)** Consider a large population of 1000 patients, with a binary covariate $L$ (disease severity: $L = 1$ for severe) and treatment $A$. Severe patients are more likely to be treated, and both potential outcomes are higher for severe patients (treating proportions as probabilities):
+> **Example 16 (A population where exchangeability holds only within strata)** Consider a large [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of 1000 patients, with a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) $L$ (disease severity: $L = 1$ for severe) and [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$. Severe patients are more likely to be treated, and both [potential outcomes](#def-potential-outcomes) are higher for severe patients. [Table 6](#tbl-exchangeability-strata) treats [proportions](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) as [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 >
-> | $L$ | patients | ${\mathbb{P}\mathopen{}\left(A = 1 \mid L\right)\mathclose{}}$ | treated | untreated | ${\mathbb{E}\mathopen{}\left[Y(1) \mid L\right]\mathclose{}}$ | ${\mathbb{E}\mathopen{}\left[Y(0) \mid L\right]\mathclose{}}$ |
-> |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-> | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
-> | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
+> > **NOTE:**
+> >
+> > | $L$ | patients | ${{\Pr\mathopen{}\left(A= 1 \mid L\right)\mathclose{}}}$ | treated | untreated | ${{\mathbb{E}\mathopen{}\left[Y(1) \mid L\right]\mathclose{}}}$ | ${{\mathbb{E}\mathopen{}\left[Y(0) \mid L\right]\mathclose{}}}$ |
+> > |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+> > | 0 | 600 | 0.2 | 120 | 480 | 10 | 8 |
+> > | 1 | 400 | 0.7 | 280 | 120 | 20 | 18 |
+> >
+> > Table 6: [Treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and [mean potential outcomes](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) in a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of 1000 patients, by disease severity ($L = 1$ for severe).
 >
-> Within each severity stratum, suppose treatment was assigned as if at random, so that $A \perp\!\!\!\perp(Y(0), Y(1)) \mid L$: conditional exchangeability ([Definition 13](#def-exchangeability)) holds with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = L$.
+> Within each severity [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), suppose treatment was assigned as if at random, so that $A\perp\!\!\!\perp\mathopen{}\left(Y(0), Y(1)\right)\mathclose{} \mid L$: [conditional exchangeability](#def-exchangeability) holds with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = L$.
 >
-> Unconditional exchangeability ([Definition 14](#def-unconditional-exchangeability)) fails, though. Averaging $Y(0)$ over the strata in proportion to each treatment group’s members:
+> [Unconditional exchangeability](#def-unconditional-exchangeability) fails, though. We average $Y(0)$ over the strata in proportion to the members of each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group):
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y(0) \mid A = 1\right]\mathclose{}}
+> {{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 1\right]\mathclose{}}}
 > &= \frac{120 \cdot 8 + 280 \cdot 18}{400}
 > && \text{(average over the 400 treated)} \\
 > &= \frac{960 + 5040}{400}
 > && \text{(multiply)} \\
+> &= \frac{6000}{400}
+> && \text{(add)} \\
 > &= 15
-> && \text{(add and divide)} \\
-> {\mathbb{E}\mathopen{}\left[Y(0) \mid A = 0\right]\mathclose{}}
+> && \text{(divide)} \\
+> {{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 0\right]\mathclose{}}}
 > &= \frac{480 \cdot 8 + 120 \cdot 18}{600}
 > && \text{(average over the 600 untreated)} \\
 > &= \frac{3840 + 2160}{600}
 > && \text{(multiply)} \\
+> &= \frac{6000}{600}
+> && \text{(add)} \\
 > &= 10
-> && \text{(add and divide)}
-> \end{aligned}$$
+> && \text{(divide)}
+> \end{aligned}
+> \tag{29}$$
 >
-> The treated group would have had a higher mean outcome even without treatment, because it contains more severe patients, so $A$ is not independent of $Y(0)$.
+> The treated group would have had a higher mean outcome even without treatment, because it contains more severe patients, so $A$ is not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $Y(0)$. [Figure 9](#fig-exchangeability-strata) shows both comparisons.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > severity_levels <- c("Non-severe", "Severe", "Everyone")
+> > untreated_means <- tibble::tribble(
+> >   ~severity,    ~group,      ~mean_untreated,
+> >   "Non-severe", "Treated",   8,
+> >   "Non-severe", "Untreated", 8,
+> >   "Severe",     "Treated",   18,
+> >   "Severe",     "Untreated", 18,
+> >   "Everyone",   "Treated",   15,
+> >   "Everyone",   "Untreated", 10
+> > ) |>
+> >   dplyr::mutate(severity = factor(severity, severity_levels))
+> > ggplot2::ggplot(untreated_means) +
+> >   ggplot2::aes(x = group, y = mean_untreated) +
+> >   ggplot2::geom_col(width = 0.6) +
+> >   ggplot2::geom_text(ggplot2::aes(label = mean_untreated), vjust = -0.4) +
+> >   ggplot2::facet_wrap(ggplot2::vars(severity)) +
+> >   ggplot2::expand_limits(y = 20) +
+> >   ggplot2::labs(x = "", y = "Mean outcome without treatment") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Bar chart of the mean outcome without treatment, for treated and untreated patients, in three panels. The two bars are equal among non-severe patients, at 8, and among severe patients, at 18. For everyone together, the bar for treated patients is 15 and the bar for untreated patients is 10.](causal-inference_files/figure-revealjs/exchangeability-strata-plot-1.png)](causal-inference_files/figure-revealjs/exchangeability-strata-plot-1.png "Figure 9: Mean outcome that the patients of Example 16 would have without treatment. The treated and the untreated patients have the same mean within each severity stratum, but not when the strata are combined.")
+> >
+> > Figure 9: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) that the patients of [Example 16](#exm-exchangeability-strata) would have without [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure). The treated and the untreated patients have the same mean within each severity [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), but not when the strata are combined.
 
 ## 2.3 Positivity
 
@@ -1141,7 +1264,7 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > The **positivity** assumption says that at every value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, some people receive the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) and some do not [\[2, Sec. 3.3\]](#ref-hernan2020causal):
 >
-> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{27}$$
+> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left(0, 1\right)\mathclose{} \tag{30}$$
 >
 > So at every such value, a person can receive the treatment or go without it.
 
@@ -1155,7 +1278,7 @@ Three key assumptions are required to identify causal effects from observed data
 >
 > A **positivity violation** is a failure of [positivity](#def-positivity): at some value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, either nobody or everybody receives the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure):
 >
-> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{28}$$
+> $${{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}} \in \mathopen{}\left\{0, 1\right\}\mathclose{} \tag{31}$$
 
 > **NOTE:**
 >
@@ -1184,7 +1307,7 @@ Three key assumptions are required to identify causal effects from observed data
 > \\ &\approx 0.668
 > && \text{(power)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{32}$$
 >
 > So about two samples in three would hold no treated person in this stratum, which is a [practical positivity violation](#def-practical-positivity-violation).
 
@@ -1200,7 +1323,7 @@ Writing a [potential outcome](#def-potential-outcomes) as $Y_i(a)$ already assum
 
 > **NOTE:**
 >
-> **Example 19 (Vaccination in a household)** Suppose that two people share a home, and that vaccinating one of them against influenza makes the other less likely to be exposed to the virus. Each person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) can then depend on both people’s vaccination, as the crossing arrows in [Figure 7](#fig-interference) show, so there is [interference](#def-interference). “Person 2’s outcome without a vaccine” is not a single value here, because it can differ according to whether person 1 is vaccinated.
+> **Example 19 (Vaccination in a household)** Suppose that two people share a home, and that vaccinating one of them against influenza makes the other less likely to be exposed to the virus. Each person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) can then depend on both people’s vaccination, as the crossing arrows in [Figure 10](#fig-interference) show, so there is [interference](#def-interference). “Person 2’s outcome without a vaccine” is not a single value here, because it can differ according to whether person 1 is vaccinated.
 >
 > > **NOTE:**
 > >
@@ -1223,9 +1346,9 @@ Writing a [potential outcome](#def-potential-outcomes) as $Y_i(a)$ already assum
 > > plot(household_dag)
 > > ```
 > >
-> > [![Diagram with two vaccination nodes on the left and two influenza nodes on the right. An arrow goes from each person's vaccination to that person's influenza and to the other person's influenza.](causal-inference_files/figure-revealjs/interference-dag-1.png)](causal-inference_files/figure-revealjs/interference-dag-1.png "Figure 7: Effects of vaccination on influenza for the two people in Example 19.")
+> > [![Diagram with two vaccination nodes on the left and two influenza nodes on the right. An arrow goes from each person's vaccination to that person's influenza and to the other person's influenza.](causal-inference_files/figure-revealjs/interference-dag-1.png)](causal-inference_files/figure-revealjs/interference-dag-1.png "Figure 10: Effects of vaccination on influenza for the two people in Example 19.")
 > >
-> > Figure 7: Effects of vaccination on influenza for the two people in [Example 19](#exm-interference).
+> > Figure 10: Effects of vaccination on influenza for the two people in [Example 19](#exm-interference).
 
 These three assumptions — consistency, exchangeability, and positivity — are collectively sufficient to identify causal effects from observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), when there is no [interference](#def-interference).
 
@@ -1253,15 +1376,15 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 >
 > **Theorem 7 (Identification of the ATE under randomization)** Suppose that [consistency](#def-consistency) and [unconditional exchangeability](#def-unconditional-exchangeability) hold, and that both treatment levels can [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs):
 >
-> $${\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \in (0, 1) \tag{30}$$
+> $${\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \in (0, 1) \tag{33}$$
 >
 > Then for each treatment level $a\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the participants who had that treatment level:
 >
-> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid A= a\right]\mathclose{}}} \tag{31}$$
+> $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {{\mathbb{E}\mathopen{}\left[Y \mid A= a\right]\mathclose{}}} \tag{34}$$
 >
 > The [ATE](#def-ate) is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two groups’ mean outcomes:
 >
-> $$\operatorname{ATE}= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}} \tag{32}$$
+> $$\operatorname{ATE}= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}} \tag{35}$$
 
 > **NOTE:**
 >
@@ -1274,9 +1397,9 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > &= {{\mathbb{E}\mathopen{}\left[Y \mid A= a\right]\mathclose{}}}
 > && \text{(consistency: } Y= Y(a) \text{ when } A= a\text{)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{36}$$
 >
-> where [Equation 30](#eq-rct-positive) makes both conditioning [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\mathopen{}\left\{A= 1\right\}\mathclose{}$ and $\mathopen{}\left\{A= 0\right\}\mathclose{}$ have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Substituting into the [ATE](#def-ate):
+> where [Equation 33](#eq-rct-positive) makes both conditioning [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\mathopen{}\left\{A= 1\right\}\mathclose{}$ and $\mathopen{}\left\{A= 0\right\}\mathclose{}$ have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). Substituting into the [ATE](#def-ate):
 >
 > $$\begin{aligned}
 > \operatorname{ATE}
@@ -1285,7 +1408,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > &= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}}
 > && \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{37}$$
 
 > **NOTE:**
 >
@@ -1303,9 +1426,9 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > &= 12
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{38}$$
 >
-> By [Equation 32](#eq-rct-ate), the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in [Equation 35](#eq-rct-severity-means) is the [ATE](#def-ate). It is also the treatment’s effect in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum):
+> By [Equation 35](#eq-rct-ate), the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in [Equation 38](#eq-rct-severity-means) is the [ATE](#def-ate). It is also the treatment’s effect in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum):
 >
 > $$\begin{aligned}
 > \operatorname{ATE}
@@ -1314,9 +1437,9 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > &= 2
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{36}$$
+> \tag{39}$$
 >
-> [Figure 8](#fig-rct-severity-mix) compares the two populations.
+> [Figure 11](#fig-rct-severity-mix) compares the two populations.
 >
 > > **NOTE:**
 > >
@@ -1353,9 +1476,9 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two panels of stacked bars that show the severity mix of the untreated and the treated patients. In the panel without randomization, 20% of the untreated and 70% of the treated patients are severe. In the panel with randomization, 40% of both groups are severe.](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png)](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png "Figure 8: Severity mix of the treatment group and the control group, in the population of Example 16 and after randomization. Randomization gives both groups the same mix.")
+> > [![Two panels of stacked bars that show the severity mix of the untreated and the treated patients. In the panel without randomization, 20% of the untreated and 70% of the treated patients are severe. In the panel with randomization, 40% of both groups are severe.](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png)](causal-inference_files/figure-revealjs/rct-severity-mix-plot-1.png "Figure 11: Severity mix of the treatment group and the control group, in the population of Example 16 and after randomization. Randomization gives both groups the same mix.")
 > >
-> > Figure 8: Severity mix of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group), in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata) and after randomization. Randomization gives both groups the same mix.
+> > Figure 11: Severity mix of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group), in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata) and after randomization. Randomization gives both groups the same mix.
 
 > **NOTE:**
 >
@@ -1374,11 +1497,11 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > && \text{(consistency; } {\mathbb{E}\mathopen{}\left[Y(0) \mid A = 0\right]\mathclose{}} = 10 \text{ in that population)}
 > \end{aligned}$$
 >
-> so the naive contrast [Equation 32](#eq-rct-ate) would give $17 - 10 = 7$. But the treatment raises each patient’s mean outcome by exactly 2 in both strata ($10 - 8 = 20 - 18 = 2$), so the true ATE is 2. The extra 5 units come from the severe patients’ over-representation among the treated: [confounding](#def-confounding-obs) by $L$.
+> so the naive contrast [Equation 35](#eq-rct-ate) would give $17 - 10 = 7$. But the treatment raises each patient’s mean outcome by exactly 2 in both strata ($10 - 8 = 20 - 18 = 2$), so the true ATE is 2. The extra 5 units come from the severe patients’ over-representation among the treated: [confounding](#def-confounding-obs) by $L$.
 
 In a randomized trial, therefore, the observed mean difference between treatment groups is an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate of the [ATE](#def-ate):
 
-$$\widehat{\operatorname{ATE}}= {{\bar{Y}}_{A= 1}} - {{\bar{Y}}_{A= 0}} \tag{37}$$
+$$\widehat{\operatorname{ATE}}= {{\bar{Y}}_{A= 1}} - {{\bar{Y}}_{A= 0}} \tag{40}$$
 
 Randomization achieves unconditional exchangeability: $A \perp\!\!\!\perp (Y(0), Y(1))$. Because there are no common causes of treatment assignment and the outcome, there is no [confounding](#def-confounding-obs). The observed association between $A$ and $Y$ in the data is a direct measure of the causal effect.
 
@@ -1401,7 +1524,7 @@ A key finding was that HT significantly altered lipid profiles:
 - LDL cholesterol: 11% lower in the HT group [\[8\]](#ref-HulleyStephen1998RToE).
 - HDL cholesterol: 10% higher in the HT group [\[8\]](#ref-HulleyStephen1998RToE).
 
-Yet these favorable lipid changes did not translate into fewer CHD events overall. One explanation consistent with the DAG in [Figure 13](#fig-hers-dag) is that the effects of HT on lipids (a [mediator](#def-mediator) pathway) were offset by other, harmful pathways — possibly thrombotic — that are not captured in the lipid mediators.
+Yet these favorable lipid changes did not translate into fewer CHD events overall. One explanation consistent with the DAG in [Figure 16](#fig-hers-dag) is that the effects of HT on lipids (a [mediator](#def-mediator) pathway) were offset by other, harmful pathways — possibly thrombotic — that are not captured in the lipid mediators.
 
 Hulley et al. [\[8\]](#ref-HulleyStephen1998RToE) also noted that HT increased the rate of venous thromboembolic events (relative hazard 2.89; 95% CI: 1.50–5.58) and gallbladder disease (relative hazard 1.38; 95% CI: 1.00–1.92).
 
@@ -1446,7 +1569,7 @@ Two complications can remain even when we adjust for the variables that affect b
 > | No      | Yes       |    100 |        50 |
 > | No      | No        |    100 |        10 |
 >
-> Suppose that losing 5 kg reduces a person’s blood pressure by 5 mmHg, that exercise reduces it by another 10 mmHg, and that the program does nothing else. The program then has no direct effect. It acts only by helping people lose 5 kg. [Figure 9](#fig-rct-mediator) compares the mean reductions:
+> Suppose that losing 5 kg reduces a person’s blood pressure by 5 mmHg, that exercise reduces it by another 10 mmHg, and that the program does nothing else. The program then has no direct effect. It acts only by helping people lose 5 kg. [Figure 12](#fig-rct-mediator) compares the mean reductions:
 >
 > > **NOTE:**
 > >
@@ -1487,9 +1610,9 @@ Two complications can remain even when we adjust for the variables that affect b
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Bar charts of the mean blood pressure reduction by group, in three panels. Among everyone, the program group has the larger reduction, 8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people who did not, the program group has the smaller reduction: 11.4 against 13.3 mmHg, and 1.7 against 3.6 mmHg.](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png)](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png "Figure 9: Mean blood pressure reduction with and without the diet program in Example 22, among everyone, among people who lost 5 kg, and among people who did not.")
+> > [![Bar charts of the mean blood pressure reduction by group, in three panels. Among everyone, the program group has the larger reduction, 8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people who did not, the program group has the smaller reduction: 11.4 against 13.3 mmHg, and 1.7 against 3.6 mmHg.](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png)](causal-inference_files/figure-revealjs/rct-mediator-plot-1.png "Figure 12: Mean blood pressure reduction with and without the diet program in Example 22, among everyone, among people who lost 5 kg, and among people who did not.")
 > >
-> > Figure 9: Mean blood pressure reduction with and without the diet program in [Example 22](#exm-rct-mediator), among everyone, among people who lost 5 kg, and among people who did not.
+> > Figure 12: Mean blood pressure reduction with and without the diet program in [Example 22](#exm-rct-mediator), among everyone, among people who lost 5 kg, and among people who did not.
 >
 > - Among everyone, the program group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) reduction is 2 mmHg larger. That benefit is the whole effect of the program.
 > - Among the people who lost 5 kg, the program group’s mean reduction is 1.9 mmHg *smaller*.
@@ -1553,7 +1676,7 @@ DAGs are used in causal inference to:
 >
 > A **mediator** $M$ is a variable that lies on a [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ [\[21\]](#ref-wikipedia_mediation_statistics):
 >
-> $$X\to M \to Y \tag{38}$$
+> $$X\to M \to Y \tag{41}$$
 
 > **NOTE:**
 >
@@ -1572,11 +1695,11 @@ DAGs are used in causal inference to:
 >
 > A **collider** $L$ on a [path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-path) is a variable that two arrows of the path lead into, so two variables on the path cause it [\[22\]](#ref-wiktionary_collider). On the shortest such path from the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $X$ to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, it is the only variable between them:
 >
-> $$X\to L \leftarrow Y \tag{39}$$
+> $$X\to L \leftarrow Y \tag{42}$$
 
 > **NOTE:**
 >
-> **Example 23 (Hospital admission as a collider)** Locomotor disease and respiratory disease both send people to the hospital. If neither disease causes the other, hospital admission is a [collider](#def-collider) on the path between them, as [Figure 10](#fig-collider-admission) shows.
+> **Example 23 (Hospital admission as a collider)** Locomotor disease and respiratory disease both send people to the hospital. If neither disease causes the other, hospital admission is a [collider](#def-collider) on the path between them, as [Figure 13](#fig-collider-admission) shows.
 >
 > > **NOTE:**
 > >
@@ -1602,9 +1725,9 @@ DAGs are used in causal inference to:
 > >   ggplot2::theme_void()
 > > ```
 > >
-> > [![Diagram with three nodes. One arrow goes from locomotor disease to hospital admission, and one arrow goes from respiratory disease to hospital admission. No arrow joins the two diseases.](causal-inference_files/figure-revealjs/collider-admission-dag-1.png)](causal-inference_files/figure-revealjs/collider-admission-dag-1.png "Figure 10: DAG for two diseases that each lead to hospital admission. The two arrows meet at hospital admission.")
+> > [![Diagram with three nodes. One arrow goes from locomotor disease to hospital admission, and one arrow goes from respiratory disease to hospital admission. No arrow joins the two diseases.](causal-inference_files/figure-revealjs/collider-admission-dag-1.png)](causal-inference_files/figure-revealjs/collider-admission-dag-1.png "Figure 13: DAG for two diseases that each lead to hospital admission. The two arrows meet at hospital admission.")
 > >
-> > Figure 10: [DAG](#sec-pred-sel-dag) for two diseases that each lead to hospital admission. The two arrows meet at hospital admission.
+> > Figure 13: [DAG](#sec-pred-sel-dag) for two diseases that each lead to hospital admission. The two arrows meet at hospital admission.
 
 > **NOTE:**
 >
@@ -1637,11 +1760,11 @@ DAGs are used in causal inference to:
 > &= -\frac{1}{2} x+ \frac{1}{2} l
 > && \text{(distribute)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{43}$$
 >
 > The symmetry step holds because $Y$ and $\varepsilon$ are independent with the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so they have the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) given their sum. Those two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) add up to the sum, so each is half of it.
 >
-> In the adjusted regression, the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of $X$ is therefore $-1/2$ ([Equation 40](#eq-collider-bias-slope)), although $X$ has no effect on $Y$. All of that coefficient is [collider bias](#def-collider-bias). [Figure 11](#fig-collider-bias) shows both regressions in a simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+> In the adjusted regression, the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of $X$ is therefore $-1/2$ ([Equation 43](#eq-collider-bias-slope)), although $X$ has no effect on $Y$. All of that coefficient is [collider bias](#def-collider-bias). [Figure 14](#fig-collider-bias) shows both regressions in a simulated [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
 >
 > > **NOTE:**
 > >
@@ -1684,9 +1807,9 @@ DAGs are used in causal inference to:
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Scatterplot of the outcome against the exposure for 1,500 simulated people, colored by the value of the collider, which rises from the lower left corner to the upper right corner. A dashed line for the regression without the collider is nearly flat. Three parallel solid lines slope down, for collider values of -2, 0, and 2 from lowest to highest.](causal-inference_files/figure-revealjs/collider-bias-plot-1.png)](causal-inference_files/figure-revealjs/collider-bias-plot-1.png "Figure 11: Simulated values of the exposure and the outcome, which are independent. The dashed line is the least squares fit without the collider. The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2 from the bottom line to the top line.")
+> > [![Scatterplot of the outcome against the exposure for 1,500 simulated people, colored by the value of the collider, which rises from the lower left corner to the upper right corner. A dashed line for the regression without the collider is nearly flat. Three parallel solid lines slope down, for collider values of -2, 0, and 2 from lowest to highest.](causal-inference_files/figure-revealjs/collider-bias-plot-1.png)](causal-inference_files/figure-revealjs/collider-bias-plot-1.png "Figure 14: Simulated values of the exposure and the outcome, which are independent. The dashed line is the least squares fit without the collider. The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2 from the bottom line to the top line.")
 > >
-> > Figure 11: Simulated values of the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), which are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). The dashed line is the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit without the [collider](#def-collider). The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2 from the bottom line to the top line.
+> > Figure 14: Simulated values of the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), which are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). The dashed line is the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) fit without the [collider](#def-collider). The solid lines are the fit that adjusts for it, at collider values of -2, 0, and 2 from the bottom line to the top line.
 >
 > In this sample, the coefficient of $X$ is 0.01 without the collider in the model and -0.55 with it.
 
@@ -1696,7 +1819,7 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> **Example 25 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[23\]](#ref-catalogofbias_collider). [Figure 12](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
+> **Example 25 (Two diseases among hospitalized people)** Sackett compared locomotor and respiratory disease in two groups of people [\[23\]](#ref-catalogofbias_collider). [Figure 15](#fig-collider-selection) shows the published [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for the two diseases.
 >
 > > **NOTE:**
 > >
@@ -1723,9 +1846,9 @@ DAGs are used in causal inference to:
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-revealjs/collider-selection-plot-1.png)](causal-inference_files/figure-revealjs/collider-selection-plot-1.png "Figure 12: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
+> > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-revealjs/collider-selection-plot-1.png)](causal-inference_files/figure-revealjs/collider-selection-plot-1.png "Figure 15: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
 > >
-> > Figure 12: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[23\]](#ref-catalogofbias_collider). The dashed line marks no association.
+> > Figure 15: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for the association between locomotor disease and respiratory disease, among hospitalized people and in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[23\]](#ref-catalogofbias_collider). The dashed line marks no association.
 >
 > The odds ratio was 4.06 among the hospitalized people and 1.06 in the general [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). The first group holds only people with one value of a [collider](#def-collider), hospital admission ([Example 23](#exm-collider)). [Collider bias](#def-collider-bias) can create an association like the one in that group. Its direction and size depend on how the two diseases combine to affect admission, so in other settings it can make an association weaker or negative, as in [Example 24](#exm-collider-bias).
 
@@ -1752,7 +1875,7 @@ The primary outcome was nonfatal myocardial infarction or CHD death [\[8\]](#ref
 
 We now examine the assumed causal structure among key baseline variables, treatment, and recurrent CHD events.
 
-[Figure 13](#fig-hers-dag) shows a DAG for the HERS study, representing the assumed causal structure among key variables.
+[Figure 16](#fig-hers-dag) shows a DAG for the HERS study, representing the assumed causal structure among key variables.
 
 The main goal of the HERS study was to estimate the causal effect of hormone therapy (HT) on recurrent CHD event [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi).
 
@@ -1773,7 +1896,7 @@ The main goal of the HERS study was to estimate the causal effect of hormone the
 > | `statins` | Baseline statin use | Binary categorical |
 > | `SBP` | Systolic blood pressure | Continuous |
 >
-> Table 3
+> Table 7
 
 > **NOTE:**
 >
@@ -1817,11 +1940,11 @@ The main goal of the HERS study was to estimate the causal effect of hormone the
 > plot(hers_dag)
 > ```
 >
-> [![Causal diagram with ten variables. Hormone therapy is at the left and CHD at the right. Arrows into CHD come from hormone therapy, age, smoking, BMI, diabetes, LDL, HDL, and systolic blood pressure. Statins has one arrow, to LDL. Hormone therapy also has arrows to HDL and LDL. BMI also has arrows to diabetes, systolic blood pressure, and LDL. Diabetes also has an arrow to LDL, and smoking has one to HDL.](causal-inference_files/figure-revealjs/unnamed-chunk-1-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 13: Directed Acyclic Graph (DAG) for the HERS study. HT = hormone therapy (exposure); CHD = recurrent coronary heart disease events (outcome); HDL = high-density lipoprotein; LDL = low-density lipoprotein; SBP = systolic blood pressure.")
+> [![Causal diagram with ten variables. Hormone therapy is at the left and CHD at the right. Arrows into CHD come from hormone therapy, age, smoking, BMI, diabetes, LDL, HDL, and systolic blood pressure. Statins has one arrow, to LDL. Hormone therapy also has arrows to HDL and LDL. BMI also has arrows to diabetes, systolic blood pressure, and LDL. Diabetes also has an arrow to LDL, and smoking has one to HDL.](causal-inference_files/figure-revealjs/unnamed-chunk-1-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 16: Directed Acyclic Graph (DAG) for the HERS study. HT = hormone therapy (exposure); CHD = recurrent coronary heart disease events (outcome); HDL = high-density lipoprotein; LDL = low-density lipoprotein; SBP = systolic blood pressure.")
 >
-> Figure 13: Directed Acyclic Graph (DAG) for the HERS study. `HT` = hormone therapy (exposure); `CHD` = recurrent coronary heart disease events (outcome); `HDL` = high-density lipoprotein; `LDL` = low-density lipoprotein; `SBP` = systolic blood pressure.
+> Figure 16: Directed Acyclic Graph (DAG) for the HERS study. `HT` = hormone therapy (exposure); `CHD` = recurrent coronary heart disease events (outcome); `HDL` = high-density lipoprotein; `LDL` = low-density lipoprotein; `SBP` = systolic blood pressure.
 
-In [Figure 13](#fig-hers-dag):
+In [Figure 16](#fig-hers-dag):
 
 - **`age`** is prognostic for CHD: older women are at higher risk of CHD events. Since HT was randomized in HERS, age is not a confounder of the HT → CHD relationship, but adjusting for age can improve precision.
 - **`LDL`** and **`HDL`** are *mediators*: hormone therapy affects lipid levels, which in turn affect CHD risk.
@@ -1853,7 +1976,7 @@ Including `LDL` and `HDL` in the model would block a part of the causal effect o
 
 ## 4.6 Example: hormone therapy and LDL in HERS
 
-The [mediator](#def-mediator) `LDL` in [Figure 13](#fig-hers-dag) is a woman’s low-density lipoprotein (LDL) cholesterol during the trial. HERS measured LDL twice:
+The [mediator](#def-mediator) `LDL` in [Figure 16](#fig-hers-dag) is a woman’s low-density lipoprotein (LDL) cholesterol during the trial. HERS measured LDL twice:
 
 - `LDL` in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is the baseline value, measured before treatment started;
 - `LDL1` is the value after one year of treatment.
@@ -1878,7 +2001,7 @@ hers_ldl <-
   )
 ```
 
-[Table 4](#tbl-hers-ldl-full) shows that the two groups were alike before treatment.
+[Table 8](#tbl-hers-ldl-full) shows that the two groups were alike before treatment.
 
 > **NOTE:**
 >
@@ -1899,9 +2022,9 @@ hers_ldl <-
 >
 > [TABLE]
 >
-> Table 4: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
+> Table 8: Baseline variables and year 1 LDL in HERS, for each assigned treatment.
 
-In [Figure 14](#fig-hers-ldl-change), the two groups start with nearly the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL, and after one year the women on hormone therapy have less LDL than the women on placebo.
+In [Figure 17](#fig-hers-ldl-change), the two groups start with nearly the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL, and after one year the women on hormone therapy have less LDL than the women on placebo.
 
 > **NOTE:**
 >
@@ -1930,9 +2053,9 @@ In [Figure 14](#fig-hers-ldl-change), the two groups start with nearly the same
 >   ggplot2::theme_bw()
 > ```
 >
-> [![Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125.](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png)](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png "Figure 14: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment.")
+> [![Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125.](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png)](causal-inference_files/figure-revealjs/hers-ldl-change-plot-1.png "Figure 17: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment.")
 >
-> Figure 14: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The two groups were alike at baseline and differed after a year of treatment.
+> Figure 17: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL in HERS at baseline and after one year, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The two groups were alike at baseline and differed after a year of treatment.
 
 155 of the 2,763 women have no year 1 value: 65 on placebo and 90 on hormone therapy. This analysis leaves them out, and also the 15 women who have a year 1 value but no baseline LDL or BMI. Randomization made the two whole groups [exchangeable](#def-exchangeability). It does not guarantee that the women with a year 1 value are exchangeable too.
 
@@ -1953,9 +2076,9 @@ In [Figure 14](#fig-hers-ldl-change), the two groups start with nearly the same
 >
 > [TABLE]
 >
-> Table 5: Unadjusted [linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS.
+> Table 9: Unadjusted [linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS.
 
-In [Table 5](#tbl-hers-ldl-unadj), [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported [\[8\]](#ref-HulleyStephen1998RToE).
+In [Table 9](#tbl-hers-ldl-unadj), [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL after one year is 15.4 mg/dL less on hormone therapy than on placebo. This gap is 11% of the placebo mean. It agrees with the 11% that the HERS investigators reported [\[8\]](#ref-HulleyStephen1998RToE).
 
 ### 4.6.2 Adjusted model
 
@@ -1976,9 +2099,9 @@ In a [randomized trial](#sec-causal-rct), treatment assignment is [independent](
 >
 > [TABLE]
 >
-> Table 6: [Linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
+> Table 10: [Linear regression](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for year 1 LDL in HERS, adjusted for baseline variables.
 
-In [Table 6](#tbl-hers-ldl-adj), the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is 20% narrower.
+In [Table 10](#tbl-hers-ldl-adj), the gap is 15.6 mg/dL, close to the unadjusted one, as we expect in a randomized trial. Its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is 20% narrower.
 
 ## 4.7 An observational study example: WCGS
 
@@ -2000,7 +2123,7 @@ The WCGS was a prospective cohort study of 3,154 men employed by California comp
 > | `sbp` | Systolic blood pressure | Continuous |
 > | `bmi` | Body mass index | Continuous |
 >
-> Table 7
+> Table 11
 
 > **NOTE:**
 >
@@ -2036,11 +2159,11 @@ The WCGS was a prospective cohort study of 3,154 men employed by California comp
 > plot(wcgs_dag)
 > ```
 >
-> [![Causal diagram with seven variables. Personality type is at the left and CHD at the right. Arrows into CHD come from all six other variables: personality type, age, smoking, cholesterol, systolic blood pressure, and BMI. Age also has arrows to personality type, BMI, cholesterol, and systolic blood pressure. BMI also has arrows to cholesterol and systolic blood pressure. Personality type also has an arrow to smoking.](causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 15: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure.")
+> [![Causal diagram with seven variables. Personality type is at the left and CHD at the right. Arrows into CHD come from all six other variables: personality type, age, smoking, cholesterol, systolic blood pressure, and BMI. Age also has arrows to personality type, BMI, cholesterol, and systolic blood pressure. BMI also has arrows to cholesterol and systolic blood pressure. Personality type also has an arrow to smoking.](causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 18: Directed Acyclic Graph (DAG) for the WCGS study. personality_type = personality type (exposure; Type A vs Type B); CHD = coronary heart disease events (outcome); chol = serum cholesterol; sbp = systolic blood pressure.")
 >
-> Figure 15: Directed Acyclic Graph (DAG) for the WCGS study. `personality_type` = personality type (exposure; Type A vs Type B); `CHD` = coronary heart disease events (outcome); `chol` = serum cholesterol; `sbp` = systolic blood pressure.
+> Figure 18: Directed Acyclic Graph (DAG) for the WCGS study. `personality_type` = personality type (exposure; Type A vs Type B); `CHD` = coronary heart disease events (outcome); `chol` = serum cholesterol; `sbp` = systolic blood pressure.
 
-In [Figure 15](#fig-wcgs-dag), `age` is a **confounder**: it has direct causal arrows to both the exposure (`personality_type`) and the outcome (`CHD`). We assume `personality_type -> smoking` rather than `smoking -> personality_type` as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, `smoking` is a [mediator](#def-mediator) on the path `personality_type -> smoking -> CHD`, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.
+In [Figure 18](#fig-wcgs-dag), `age` is a **confounder**: it has direct causal arrows to both the exposure (`personality_type`) and the outcome (`CHD`). We assume `personality_type -> smoking` rather than `smoking -> personality_type` as an explicit modeling assumption for this teaching example: we treat Type A behavior pattern as a relatively stable trait that can influence smoking behavior. Under that assumption, `smoking` is a [mediator](#def-mediator) on the path `personality_type -> smoking -> CHD`, not a confounder. BMI is causally affected by age. Cholesterol and SBP are causally affected by both age and BMI. All three have direct effects on CHD. Unlike in HERS, where HT was randomized to estimate its causal effect on CHD event risk, we cannot assume the exposure is unconfounded here.
 
 Show R code
 
@@ -2080,7 +2203,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 > **Theorem 8 (Identification by standardization)** Suppose $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is discrete, and that [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each treatment level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$,
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {\mathbb{E}\mathopen{}\left[Y \mid A = a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}} {\mathbb{P}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-> \tag{41}$$
+> \tag{44}$$
 >
 > where the sum runs over the support of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$.
 
@@ -2125,9 +2248,9 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 > &= 2
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{42}$$
+> \tag{45}$$
 >
-> Standardization recovers the true ATE of 2, whereas the naive contrast in [Example 21](#exm-rct-identification-fails) gave 7. Standardization weights both treatment groups’ stratum means by the same distribution of $L$, the whole population’s, instead of each group’s own distribution of $L$. [Figure 16](#fig-standardization) shows both contrasts.
+> Standardization recovers the true ATE of 2, whereas the naive contrast in [Example 21](#exm-rct-identification-fails) gave 7. Standardization weights both treatment groups’ stratum means by the same distribution of $L$, the whole population’s, instead of each group’s own distribution of $L$. [Figure 19](#fig-standardization) shows both contrasts.
 >
 > > **NOTE:**
 > >
@@ -2165,9 +2288,9 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Mean outcome of the treated and the untreated patients under two sets of weights. With each group's own severity mix, the means are 17 and 10, a gap of 7. With the whole population's mix, they are 14 and 12, a gap of 2.](causal-inference_files/figure-revealjs/standardization-plot-1.png)](causal-inference_files/figure-revealjs/standardization-plot-1.png "Figure 16: Mean outcome of the treatment group and the control group in Example 26, weighted by each group’s own severity mix and by the whole population’s. The gap shrinks from 7 to the true ATE of 2.")
+> > [![Mean outcome of the treated and the untreated patients under two sets of weights. With each group's own severity mix, the means are 17 and 10, a gap of 7. With the whole population's mix, they are 14 and 12, a gap of 2.](causal-inference_files/figure-revealjs/standardization-plot-1.png)](causal-inference_files/figure-revealjs/standardization-plot-1.png "Figure 19: Mean outcome of the treatment group and the control group in Example 26, weighted by each group’s own severity mix and by the whole population’s. The gap shrinks from 7 to the true ATE of 2.")
 > >
-> > Figure 16: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group) in [Example 26](#exm-standardization), weighted by each group’s own severity mix and by the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)’s. The gap shrinks from 7 to the true [ATE](#def-ate) of 2.
+> > Figure 19: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) and the [control group](../chapters/binary-outcome-associations.llms.md#def-control-group) in [Example 26](#exm-standardization), weighted by each group’s own severity mix and by the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)’s. The gap shrinks from 7 to the true [ATE](#def-ate) of 2.
 
 ## 5.1 Direct standardization (G-computation)
 
@@ -2179,7 +2302,7 @@ The **G-computation** estimator (also called **direct standardization** or **sta
 
 3.  Averaging over the study [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population): $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n \hat{Y}_i(a)$$
 
-4.  Estimating the ATE as the contrast: $$\widehat{\operatorname{ATE}}\stackrel{\text{def}}{=}\widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}} - \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}} \tag{43}$$
+4.  Estimating the ATE as the contrast: $$\widehat{\operatorname{ATE}}\stackrel{\text{def}}{=}\widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}} - \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}} \tag{46}$$
 
 G-computation is model-based: it relies on the regression model being correctly specified. A misspecified model will produce [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) causal estimates even if [confounders](#def-confounder) are included.
 
@@ -2199,11 +2322,11 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}
 > = \beta_0 + \beta_A a+ \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
-> \tag{44}$$
+> \tag{47}$$
 >
 > Then the [ATE](#def-ate) is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ of the treatment:
 >
-> $$\operatorname{ATE}= \beta_A \tag{45}$$
+> $$\operatorname{ATE}= \beta_A \tag{48}$$
 
 > **NOTE:**
 >
@@ -2228,7 +2351,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= \beta_A
 > && \text{(subtract the shared terms)}
 > \end{aligned}
-> \tag{46}$$
+> \tag{49}$$
 >
 > [Positivity](#def-positivity) makes both [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in the fourth line defined.
 
@@ -2236,9 +2359,9 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > **Example 27 (Reading the average effect from one coefficient)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata), the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of the untreated patients are 8 (mild) and 18 (severe). Those of the treated patients are 10 (mild) and 20 (severe). One linear model with no [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) gives all four [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean):
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l \tag{47}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l \tag{50}$$
 >
-> By [Theorem 9](#thm-linear-adjustment), the [ATE](#def-ate) is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the treatment, 2. It is the constant gap between the two lines in [Figure 17](#fig-linear-adjustment). [Example 26](#exm-standardization) finds the same value by standardizing.
+> By [Theorem 9](#thm-linear-adjustment), the [ATE](#def-ate) is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the treatment, 2. It is the constant gap between the two lines in [Figure 20](#fig-linear-adjustment). [Example 26](#exm-standardization) finds the same value by standardizing.
 >
 > > **NOTE:**
 > >
@@ -2266,9 +2389,9 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > > plot_severity_lines(c(8, 18, 10, 20))
 > > ```
 > >
-> > [![Two parallel rising lines of mean outcome against severity, from 0 for mild to 1 for severe. The untreated line goes from 8 to 18, and the treated line, 2 higher throughout, goes from 10 to 20.](causal-inference_files/figure-revealjs/linear-adjustment-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-plot-1.png "Figure 17: Mean outcome by severity and treatment in Example 27. The treated line is 2 higher than the untreated line at both severities.")
+> > [![Two parallel rising lines of mean outcome against severity, from 0 for mild to 1 for severe. The untreated line goes from 8 to 18, and the treated line, 2 higher throughout, goes from 10 to 20.](causal-inference_files/figure-revealjs/linear-adjustment-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-plot-1.png "Figure 20: Mean outcome by severity and treatment in Example 27. The treated line is 2 higher than the untreated line at both severities.")
 > >
-> > Figure 17: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by severity and treatment in [Example 27](#exm-linear-adjustment). The treated line is 2 higher than the untreated line at both severities.
+> > Figure 20: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by severity and treatment in [Example 27](#exm-linear-adjustment). The treated line is 2 higher than the untreated line at both severities.
 
 > **NOTE:**
 >
@@ -2278,17 +2401,17 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > = \beta_0 + \beta_A a
 > + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
 > + a\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top}}_{1 \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}}_{p \times 1}
-> \tag{48}$$
+> \tag{51}$$
 >
 > Then the [ATE](#def-ate) is the treatment effect at the covariates’ [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}$:
 >
 > $$\operatorname{ATE}
 > = \beta_A + \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top}}_{1 \times p} \underbrace{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}_{p \times 1}
-> \tag{49}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
-> *Proof*. The steps before the model for the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) are the same as in [Equation 46](#eq-linear-adjustment-steps):
+> *Proof*. The steps before the model for the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) are the same as in [Equation 49](#eq-linear-adjustment-steps):
 >
 > $$\begin{aligned}
 > \operatorname{ATE}
@@ -2312,7 +2435,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
 > && \text{(subtract the shared terms)}
 > \end{aligned}
-> \tag{50}$$
+> \tag{53}$$
 >
 > [Positivity](#def-positivity) makes both [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in the fourth line defined.
 
@@ -2320,7 +2443,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 >
 > **Example 28 (A treatment with a larger effect in severe patients)** Change the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata) in one way: suppose that the severe patients would have a [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of 30 with treatment, instead of 20. The treatment now adds 2 in mild patients and 12 in severe patients. The model needs an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) between treatment and severity:
 >
-> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l + 10 al \tag{51}$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A= a, L = l\right]\mathclose{}}} = 8 + 2 a+ 10 l + 10 al \tag{54}$$
 >
 > The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the treatment, 2, is now the effect in mild patients only. A [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) 0.4 of the patients are severe, so ${\mathbb{E}\mathopen{}\left[L\right]\mathclose{}} = 0.4$. By [Theorem 10](#thm-linear-adjustment-interaction):
 >
@@ -2333,9 +2456,9 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > \\&= 6
 > && \text{(add)}
 > \end{aligned}
-> \tag{52}$$
+> \tag{55}$$
 >
-> [Figure 18](#fig-linear-adjustment-interaction) shows this effect as the gap between the two lines at the mean severity.
+> [Figure 21](#fig-linear-adjustment-interaction) shows this effect as the gap between the two lines at the mean severity.
 >
 > > **NOTE:**
 > >
@@ -2347,13 +2470,13 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > >   ggplot2::annotate("text", x = 0.42, y = 15, label = "ATE = 6", hjust = 0)
 > > ```
 > >
-> > [![Two rising lines of mean outcome against severity, from 0 for mild to 1 for severe. The untreated line goes from 8 to 18 and the treated line from 10 to 30. A vertical segment at severity 0.4 joins the lines, from 12 to 18, and is labeled as an average treatment effect of 6.](causal-inference_files/figure-revealjs/linear-adjustment-interaction-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-interaction-plot-1.png "Figure 18: Mean outcome by severity and treatment in Example 28. The average treatment effect is the gap between the lines at the mean severity, 0.4.")
+> > [![Two rising lines of mean outcome against severity, from 0 for mild to 1 for severe. The untreated line goes from 8 to 18 and the treated line from 10 to 30. A vertical segment at severity 0.4 joins the lines, from 12 to 18, and is labeled as an average treatment effect of 6.](causal-inference_files/figure-revealjs/linear-adjustment-interaction-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-interaction-plot-1.png "Figure 21: Mean outcome by severity and treatment in Example 28. The average treatment effect is the gap between the lines at the mean severity, 0.4.")
 > >
-> > Figure 18: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by severity and treatment in [Example 28](#exm-linear-adjustment-interaction). The [average treatment effect](#def-ate) is the gap between the lines at the mean severity, 0.4.
+> > Figure 21: Mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by severity and treatment in [Example 28](#exm-linear-adjustment-interaction). The [average treatment effect](#def-ate) is the gap between the lines at the mean severity, 0.4.
 
 > **NOTE:**
 >
-> **Example 29 (Leaving out an interaction that the model needs)** Suppose that we fit the model in [Equation 44](#eq-linear-adjustment) to the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 28](#exm-linear-adjustment-interaction), where the treatment has an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with severity. We compare its treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with the result of [G-computation](#sec-causal-g-computation):
+> **Example 29 (Leaving out an interaction that the model needs)** Suppose that we fit the model in [Equation 47](#eq-linear-adjustment) to the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 28](#exm-linear-adjustment-interaction), where the treatment has an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with severity. We compare its treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) with the result of [G-computation](#sec-causal-g-computation):
 >
 > Show R code
 >
@@ -2400,7 +2523,7 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > | Without interaction |                   6.7 |           6.7 |
 > | With interaction    |                   2.0 |           6.0 |
 >
-> In this table, only G-computation with the interaction in the model gives the [ATE](#def-ate), 6. Without the interaction, the treatment coefficient and G-computation agree with each other, but both are wrong. The model without the interaction makes the lines parallel, as [Figure 19](#fig-linear-adjustment-omitted) shows, so it cannot fit all four [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+> In this table, only G-computation with the interaction in the model gives the [ATE](#def-ate), 6. Without the interaction, the treatment coefficient and G-computation agree with each other, but both are wrong. The model without the interaction makes the lines parallel, as [Figure 22](#fig-linear-adjustment-omitted) shows, so it cannot fit all four [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
 >
 > > **NOTE:**
 > >
@@ -2416,17 +2539,17 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > >   )
 > > ```
 > >
-> > [![Two parallel rising fitted lines of mean outcome against severity, 6.7 apart, with open circles at the four true means. The treated line is too high for mild patients and too low for severe patients, and the untreated line is too low for mild patients and too high for severe patients.](causal-inference_files/figure-revealjs/linear-adjustment-omitted-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-omitted-plot-1.png "Figure 19: Fitted means without the interaction (lines) and true means (rings) in Example 29.")
+> > [![Two parallel rising fitted lines of mean outcome against severity, 6.7 apart, with open circles at the four true means. The treated line is too high for mild patients and too low for severe patients, and the untreated line is too low for mild patients and too high for severe patients.](causal-inference_files/figure-revealjs/linear-adjustment-omitted-plot-1.png)](causal-inference_files/figure-revealjs/linear-adjustment-omitted-plot-1.png "Figure 22: Fitted means without the interaction (lines) and true means (rings) in Example 29.")
 > >
-> > Figure 19: [Fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) without the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) (lines) and true [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (rings) in [Example 29](#exm-linear-adjustment-omitted).
+> > Figure 22: [Fitted means](../chapters/Linear-models-overview.llms.md#def-fitted-value) without the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) (lines) and true [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) (rings) in [Example 29](#exm-linear-adjustment-omitted).
 
 The regression adjustment estimator for the [ATE](#def-ate) is equivalent to [G-computation](#sec-causal-g-computation) when the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) model is linear and has no treatment-covariate [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction). When there are interactions, G-computation and the treatment [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) alone can give different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate). G-computation is preferred in that case.
 
 ## 5.3 Example: regression adjustment for LDL in HERS
 
-The HERS diagram in [Figure 13](#fig-hers-dag) shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway. We should not adjust for them when we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect of HT on CHD through all pathways.
+The HERS diagram in [Figure 16](#fig-hers-dag) shows that `LDL` and `HDL` during the trial are [mediators](#def-mediator) of the HT → CHD pathway. We should not adjust for them when we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect of HT on CHD through all pathways.
 
-To estimate the effect of HT on LDL itself, we use a separate [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with year 1 LDL as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in [Table 6](#tbl-hers-ldl-adj). [G-computation](#sec-causal-g-computation) uses that model to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) each woman’s year 1 LDL twice, once with HT and once with placebo:
+To estimate the effect of HT on LDL itself, we use a separate [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with year 1 LDL as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), as in [Table 10](#tbl-hers-ldl-adj). [G-computation](#sec-causal-g-computation) uses that model to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) each woman’s year 1 LDL twice, once with HT and once with placebo:
 
 Show R code
 
@@ -2445,7 +2568,7 @@ ldl_gcomp
 #> 124.470 140.027
 ```
 
-Subtracting the second [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from the first gives -15.56 mg/dL. The HT [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 6](#tbl-hers-ldl-adj) is the same number, -15.56 mg/dL, because the model is linear and has no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) with treatment.
+Subtracting the second [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from the first gives -15.56 mg/dL. The HT [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Table 10](#tbl-hers-ldl-adj) is the same number, -15.56 mg/dL, because the model is linear and has no [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) with treatment.
 
 ## 5.4 Measurement error
 
@@ -2457,7 +2580,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Definition 23 (Population least squares slope)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **population least squares slope** of $Y$ on $X$ is the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $X$ and $Y$ divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $X$ [\[27\]](#ref-wiktionary_population), [\[28\]](#ref-wiktionary_least_squares), [\[29\]](#ref-wiktionary_slope):
 >
-> $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{53}$$
+> $$\beta_X\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} \tag{56}$$
 
 > **NOTE:**
 >
@@ -2477,7 +2600,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > We treat the 2,030 women in HERS who did not have diabetes as a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), with fasting glucose (mg/dL) as the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) and body mass index (BMI, kg/m²) as the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 >
-> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43, so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m². [Figure 20](#fig-population-slope) shows the line with that slope.
+> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 12.89 and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of BMI is 26.43, so the [slope](#def-population-slope) is $12.89 / 26.43 = 0.488$ mg/dL per kg/m². [Figure 23](#fig-population-slope) shows the line with that slope.
 >
 > > **NOTE:**
 > >
@@ -2493,15 +2616,15 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI.](causal-inference_files/figure-revealjs/population-slope-plot-1.png)](causal-inference_files/figure-revealjs/population-slope-plot-1.png "Figure 20: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line.")
+> > [![Scatterplot of fasting glucose, mostly 75 to 125 mg/dL, against BMI, about 15 to 55, for 2,030 women. The points are widely scattered around a line that rises gently, by about 5 mg/dL for every 10 units of BMI.](causal-inference_files/figure-revealjs/population-slope-plot-1.png)](causal-inference_files/figure-revealjs/population-slope-plot-1.png "Figure 23: Fasting glucose and BMI for the HERS women without diabetes, with the least squares line.")
 > >
-> > Figure 20: Fasting glucose and BMI for the HERS women without diabetes, with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
+> > Figure 23: Fasting glucose and BMI for the HERS women without diabetes, with the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) line.
 
 > **NOTE:**
 >
 > **Definition 24 (Classical measurement error)** Let $X$ be the true value of a variable and let $W$ be its measured value. The measurement has **classical measurement error** if there is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $U$, with mean 0 and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$, such that:
 >
-> $$W = X+ U \tag{54}$$
+> $$W = X+ U \tag{57}$$
 >
 > [\[30\]](#ref-berglund2012regression), [\[31\]](#ref-wiktionary_classical), [\[32\]](#ref-wiktionary_measurement_error).
 
@@ -2523,7 +2646,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > first_bmi_noisy <- round(hers_me$BMI_noisy[1], 1)
 > ```
 >
-> The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is $21.8 - 23.7 = -1.9$. [Figure 21](#fig-classical-error) shows that the errors are centered at 0 for every true BMI.
+> The first woman has a true BMI of 23.7 and a measured BMI of 21.8, so her error is $21.8 - 23.7 = -1.9$. [Figure 24](#fig-classical-error) shows that the errors are centered at 0 for every true BMI.
 >
 > > **NOTE:**
 > >
@@ -2539,15 +2662,15 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI.](causal-inference_files/figure-revealjs/classical-error-plot-1.png)](causal-inference_files/figure-revealjs/classical-error-plot-1.png "Figure 21: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same.")
+> > [![Scatterplot of measured BMI against true BMI. The points form a band about 20 units tall around the line where the two are equal, and the band has the same height at every common value of true BMI.](causal-inference_files/figure-revealjs/classical-error-plot-1.png)](causal-inference_files/figure-revealjs/classical-error-plot-1.png "Figure 24: Measured BMI against true BMI, with simulated classical measurement error. On the line, the measured value and the true value are the same.")
 > >
-> > Figure 21: Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error). On the line, the measured value and the true value are the same.
+> > Figure 24: Measured BMI against true BMI, with simulated [classical measurement error](#def-classical-error). On the line, the measured value and the true value are the same.
 
 > **NOTE:**
 >
 > **Definition 25 (Regression dilution bias)** Let $\beta_X$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [population least squares slope](#def-population-slope) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ on a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $\beta_W$ denote the [slope of](#def-population-slope) $Y$ on a measured value $W$ of $X$. The **regression dilution bias** (also called **attenuation bias**) of $W$ is the [slope](#def-population-slope) for the measured value minus the slope for the true value [\[33\]](#ref-wikipedia_regression_dilution), [\[34\]](#ref-wiktionary_bias):
 >
-> $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{55}$$
+> $$\delta \stackrel{\text{def}}{=}\beta_W - \beta_X \tag{58}$$
 >
 > [\[30\]](#ref-berglund2012regression).
 
@@ -2562,7 +2685,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >   var(hers_me$BMI_noisy)
 > ```
 >
-> The [slope of](#def-population-slope) glucose on true BMI is 0.488 mg/dL per kg/m² ([Example 30](#exm-population-slope)). The slope of glucose on the measured BMI from [Example 31](#exm-classical-error) is 0.260, so the [regression dilution bias](#def-regression-dilution) is $0.260 - 0.488 = -0.228$. [Figure 22](#fig-regression-dilution) shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.
+> The [slope of](#def-population-slope) glucose on true BMI is 0.488 mg/dL per kg/m² ([Example 30](#exm-population-slope)). The slope of glucose on the measured BMI from [Example 31](#exm-classical-error) is 0.260, so the [regression dilution bias](#def-regression-dilution) is $0.260 - 0.488 = -0.228$. [Figure 25](#fig-regression-dilution) shows why the line becomes flatter: the errors spread the dots sideways, while each woman’s glucose stays the same.
 >
 > > **NOTE:**
 > >
@@ -2584,9 +2707,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep.](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png "Figure 22: Fasting glucose against true BMI and against measured BMI, with least squares lines.")
+> > [![Two scatterplots of fasting glucose, against true BMI and against measured BMI. The points in the measured panel spread over a wider range of BMI, and the line in that panel is about half as steep.](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-plot-1.png "Figure 25: Fasting glucose against true BMI and against measured BMI, with least squares lines.")
 > >
-> > Figure 22: Fasting glucose against true BMI and against measured BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+> > Figure 25: Fasting glucose against true BMI and against measured BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
 
 > **NOTE:**
 >
@@ -2594,7 +2717,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > Let $W$ be a measured value of a variable $X$. The **reliability ratio** of $W$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the true value divided by the variance of the measured value [\[35\]](#ref-wiktionary_reliability), [\[36\]](#ref-wiktionary_ratio):
 >
-> $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{56}$$
+> $$\lambda \stackrel{\text{def}}{=}\frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} \tag{59}$$
 >
 > [\[30\]](#ref-berglund2012regression).
 
@@ -2602,7 +2725,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Lemma 1 (The reliability ratio is at most 1)** Suppose that a measured value $W = X+ U$ has [classical measurement error](#def-classical-error). Then its [reliability ratio](#def-reliability-ratio) is:
 >
-> $$\lambda = \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} \tag{57}$$
+> $$\lambda = \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} \tag{60}$$
 >
 > This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is at most 1. It equals 1 when there is no error, and it gets closer to 0 as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the error, ${\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}$, grows.
 
@@ -2614,7 +2737,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X+ U\right)\mathclose{}}} && \text{(classical error)}
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(U\right)\mathclose{}}} && \text{(independence)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{61}$$
 >
 > The last step uses the fact that $X$ and $U$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). A [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is never negative, so the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is at least as large as the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator).
 
@@ -2629,7 +2752,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > bmi_reliability <- bmi_var / bmi_noisy_var
 > ```
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 31](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 23](#fig-reliability-ratio) shows [Equation 57](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 31](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 26](#fig-reliability-ratio) shows [Equation 60](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
 >
 > > **NOTE:**
 > >
@@ -2651,15 +2774,15 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15.](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png)](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png "Figure 23: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43.")
+> > [![Curve of the reliability ratio against the standard deviation of the error, from 0 to 15 kg/m². It starts at 1, falls through about 0.5 at a standard deviation of 5, and reaches about 0.1 at 15.](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png)](causal-inference_files/figure-revealjs/reliability-ratio-plot-1.png "Figure 26: Reliability ratio of measured BMI against the standard deviation of the error, when the variance of true BMI is 26.43.")
 > >
-> > Figure 23: [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error, when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
+> > Figure 26: [Reliability ratio](#def-reliability-ratio) of measured BMI against the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the error, when the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43.
 
 > **NOTE:**
 >
 > **Theorem 11 (Classical error multiplies the slope by the reliability ratio)** Let $W$ be a measured value of $X$ with [classical measurement error](#def-classical-error) $U$ and [reliability ratio](#def-reliability-ratio) $\lambda$. If $U$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, then the [population least squares slope](#def-population-slope) of $Y$ on $W$ is the reliability ratio times the [slope of](#def-population-slope) $Y$ on $X$:
 >
-> $$\beta_W = \lambda \beta_X \tag{59}$$
+> $$\beta_W = \lambda \beta_X \tag{62}$$
 
 > **NOTE:**
 >
@@ -2672,7 +2795,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} + 0 && \text{(independence)}
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} && \text{(adding 0)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{63}$$
 >
 > Adding $U$ to $X$ does change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), which is the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [slope](#def-population-slope):
 >
@@ -2684,7 +2807,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \lambda \cdot \frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} && \text{(definition of $\lambda$)}
 > \\&= \lambda \beta_X&& \text{(definition of $\beta_X$)}
 > \end{aligned}
-> \tag{61}$$
+> \tag{64}$$
 
 > **NOTE:**
 >
@@ -2692,7 +2815,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > The reliability ratio of measured BMI is 0.541 ([Example 33](#exm-reliability-ratio)), so [Theorem 11](#thm-regression-dilution) gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI. The simulated [slope](#def-population-slope) is 0.260, which differs slightly because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
 >
-> A study that knew only the measured values and the reliability ratio could correct its slope by dividing: $0.260 / 0.541 = 0.481$, close to the slope of 0.488 for true BMI. [Figure 24](#fig-regression-dilution-factor) repeats the comparison with new simulated errors of different sizes.
+> A study that knew only the measured values and the reliability ratio could correct its slope by dividing: $0.260 / 0.541 = 0.481$, close to the slope of 0.488 for true BMI. [Figure 27](#fig-regression-dilution-factor) repeats the comparison with new simulated errors of different sizes.
 >
 > > **NOTE:**
 > >
@@ -2734,9 +2857,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it.](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png "Figure 24: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem 11.")
+> > [![Slope of glucose on measured BMI against the standard deviation of the error, from 0 to 15 kg/m². A curve falls from 0.49 to about 0.05, and sixteen simulated points lie close to it.](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png)](causal-inference_files/figure-revealjs/regression-dilution-factor-plot-1.png "Figure 27: Slope of glucose on measured BMI for errors of different sizes. Dots are simulated slopes, one for each size of error. The curve is the slope from Theorem 11.")
 > >
-> > Figure 24: [Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes. Dots are simulated [slopes](#def-population-slope), one for each size of error. The curve is the slope from [Theorem 11](#thm-regression-dilution).
+> > Figure 27: [Slope of](#def-population-slope) glucose on measured BMI for errors of different sizes. Dots are simulated [slopes](#def-population-slope), one for each size of error. The curve is the slope from [Theorem 11](#thm-regression-dilution).
 
 ### 5.4.2 Error in the outcome
 
@@ -2744,7 +2867,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 12 (The slope does not change when the outcome has classical error)** Let $X$ be a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $Y^* = Y+ V$ be a measured value of $Y$ with [classical measurement error](#def-classical-error) $V$. If $V$ is also [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $X$, then the [population least squares slope](#def-population-slope) of $Y^*$ on $X$ is equal to the [slope of](#def-population-slope) $Y$ on $X$:
 >
-> $$\frac{{\operatorname{Cov}\mathopen{}\left(X, Y^*\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \beta_X \tag{62}$$
+> $$\frac{{\operatorname{Cov}\mathopen{}\left(X, Y^*\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \beta_X \tag{65}$$
 
 > **NOTE:**
 >
@@ -2756,7 +2879,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} && \text{(adding 0)}
 > \\&= \beta_X&& \text{(definition of $\beta_X$)}
 > \end{aligned}
-> \tag{63}$$
+> \tag{66}$$
 
 > **NOTE:**
 >
@@ -2771,7 +2894,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >   coef(summary(lm(glucose_noisy ~ BMI, data = hers_me)))["BMI", ]
 > ```
 >
-> We now leave BMI alone, and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value. The [slope of](#def-population-slope) measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the [slope](#def-population-slope) less precise: its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041. [Figure 25](#fig-outcome-error) shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.
+> We now leave BMI alone, and add an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error with [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 10 mg/dL to each glucose value. The [slope of](#def-population-slope) measured glucose on BMI is 0.504, close to the slope of 0.488 for true glucose. The errors make the [slope](#def-population-slope) less precise: its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is 0.059 instead of 0.041. [Figure 28](#fig-outcome-error) shows that the errors spread the dots up and down, which leaves the steepness of the line almost unchanged.
 >
 > > **NOTE:**
 > >
@@ -2797,9 +2920,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope.](causal-inference_files/figure-revealjs/outcome-error-plot-1.png)](causal-inference_files/figure-revealjs/outcome-error-plot-1.png "Figure 25: True glucose and measured glucose against BMI, with least squares lines.")
+> > [![Two scatterplots against BMI, of true glucose and of measured glucose. The points in the measured panel spread over a wider range of glucose, and the lines in the two panels have almost the same slope.](causal-inference_files/figure-revealjs/outcome-error-plot-1.png)](causal-inference_files/figure-revealjs/outcome-error-plot-1.png "Figure 28: True glucose and measured glucose against BMI, with least squares lines.")
 > >
-> > Figure 25: True glucose and measured glucose against BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+> > Figure 28: True glucose and measured glucose against BMI, with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
 
 ### 5.4.3 Repeated measurements
 
@@ -2807,7 +2930,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 13 (The correlation between repeated measurements equals the reliability ratio)** Let $W_1 = X+ U_1$ and $W_2 = X+ U_2$ be two measurements of the same variable $X$ with [classical measurement error](#def-classical-error). If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), then the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one:
 >
-> $${\operatorname{Cor}\mathopen{}\left(W_1, W_2\right)\mathclose{}} = \lambda \tag{64}$$
+> $${\operatorname{Cor}\mathopen{}\left(W_1, W_2\right)\mathclose{}} = \lambda \tag{67}$$
 
 > **NOTE:**
 >
@@ -2821,7 +2944,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= {\operatorname{Cov}\mathopen{}\left(X, X\right)\mathclose{}} + 0 + 0 + 0 && \text{(independence)}
 > \\&= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} && \text{(covariance with itself)}
 > \end{aligned}
-> \tag{65}$$
+> \tag{68}$$
 >
 > The errors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), so $W_1$ and $W_2$ also have the same variance, which we [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}$:
 >
@@ -2833,7 +2956,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > \\&= \frac{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(W\right)\mathclose{}}} && \text{(square root of a square)}
 > \\&= \lambda && \text{(definition of $\lambda$)}
 > \end{aligned}
-> \tag{66}$$
+> \tag{69}$$
 
 > **NOTE:**
 >
@@ -2851,7 +2974,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > HERS measured HDL cholesterol at baseline and again after one year. We use the 1,314 women in the placebo group who had both measurements, because hormone therapy could have changed HDL in the other group.
 >
-> The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (13.2 and 13.1 mg/dL), as [Theorem 13](#thm-reliability-correlation) requires. The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the visits is 0.75 ([Figure 26](#fig-reliability-correlation)), so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is 0.75. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). By [Theorem 11](#thm-regression-dilution), if the errors are also independent of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL. Dividing by 0.75 would correct it.
+> The [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at the two visits are almost equal (13.2 and 13.1 mg/dL), as [Theorem 13](#thm-reliability-correlation) requires. The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the visits is 0.75 ([Figure 29](#fig-reliability-correlation)), so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [reliability ratio](#def-reliability-ratio) of one HDL measurement is 0.75. This [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) assumes that each woman’s usual HDL did not change during the year, and that the errors at the two visits are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). By [Theorem 11](#thm-regression-dilution), if the errors are also independent of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), then the [slope of](#def-population-slope) that outcome on a single HDL measurement would be about three quarters of the [slope](#def-population-slope) on usual HDL. Dividing by 0.75 would correct it.
 >
 > > **NOTE:**
 > >
@@ -2867,9 +2990,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more.](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png)](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png "Figure 26: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.")
+> > [![Scatterplot of HDL at year 1 against HDL at baseline for 1,314 women. Most values are between 25 and 90 mg/dL. The points form an upward-sloping cloud around the line where the two are equal, with many differences of 10 mg/dL or more.](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png)](causal-inference_files/figure-revealjs/reliability-correlation-plot-1.png "Figure 29: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.")
 > >
-> > Figure 26: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
+> > Figure 29: HDL cholesterol at baseline and after one year in the HERS placebo group. On the line, the two measurements are equal.
 
 > **NOTE:**
 >
@@ -2904,7 +3027,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > | Severe   | Under 65   |      200 |     100 |              0.5 |
 > | Severe   | 65 or over |      200 |     160 |              0.8 |
 >
-> Mild patients aged 65 or over and severe patients under 65 both have a [propensity score](#def-propensity-score) of 0.5. Among the patients with that score, 60% of the treated are mild, and so are 60% of the untreated, as the right panel of [Figure 27](#fig-balancing-score) shows. Each of the other two scores belongs to a single [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), so the treated and the untreated patients with that score are alike too. The propensity score is therefore a [balancing score](#def-balancing-score) in this population.
+> Mild patients aged 65 or over and severe patients under 65 both have a [propensity score](#def-propensity-score) of 0.5. Among the patients with that score, 60% of the treated are mild, and so are 60% of the untreated, as the right panel of [Figure 30](#fig-balancing-score) shows. Each of the other two scores belongs to a single [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), so the treated and the untreated patients with that score are alike too. The propensity score is therefore a [balancing score](#def-balancing-score) in this population.
 >
 > > **NOTE:**
 > >
@@ -2933,13 +3056,13 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Stacked bars of the mix of covariate patterns among treated and untreated patients, in two panels. Among all patients, the two bars differ. Among patients with a propensity score of 0.5, the two bars are the same.](causal-inference_files/figure-revealjs/balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/balancing-score-plot-1.png "Figure 27: Mix of severity and age among treated and untreated patients in Example 38. The two bars match in the right panel only.")
+> > [![Stacked bars of the mix of covariate patterns among treated and untreated patients, in two panels. Among all patients, the two bars differ. Among patients with a propensity score of 0.5, the two bars are the same.](causal-inference_files/figure-revealjs/balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/balancing-score-plot-1.png "Figure 30: Mix of severity and age among treated and untreated patients in Example 38. The two bars match in the right panel only.")
 > >
-> > Figure 27: Mix of severity and age among treated and untreated patients in [Example 38](#exm-balancing-score). The two bars match in the right panel only.
+> > Figure 30: Mix of severity and age among treated and untreated patients in [Example 38](#exm-balancing-score). The two bars match in the right panel only.
 
 > **NOTE:**
 >
-> **Example 39 (Severity alone is not a balancing score)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 38](#exm-balancing-score), severity is also a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Among the mild patients in [Figure 28](#fig-not-balancing-score), though, 71% of the treated are 65 or over, compared with 38% of the untreated. Age still depends on the treatment given severity, so severity is not a [balancing score](#def-balancing-score).
+> **Example 39 (Severity alone is not a balancing score)** In the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 38](#exm-balancing-score), severity is also a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Among the mild patients in [Figure 31](#fig-not-balancing-score), though, 71% of the treated are 65 or over, compared with 38% of the untreated. Age still depends on the treatment given severity, so severity is not a [balancing score](#def-balancing-score).
 >
 > > **NOTE:**
 > >
@@ -2956,15 +3079,15 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Bars of the share of mild patients who are 65 or over. The bar for treated patients is near 70 percent, and the bar for untreated patients is near 40 percent.](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png "Figure 28: Age of the mild patients in Example 38, by treatment. Knowing that a patient is mild does not make age independent of treatment.")
+> > [![Bars of the share of mild patients who are 65 or over. The bar for treated patients is near 70 percent, and the bar for untreated patients is near 40 percent.](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png)](causal-inference_files/figure-revealjs/not-balancing-score-plot-1.png "Figure 31: Age of the mild patients in Example 38, by treatment. Knowing that a patient is mild does not make age independent of treatment.")
 > >
-> > Figure 28: Age of the mild patients in [Example 38](#exm-balancing-score), by treatment. Knowing that a patient is mild does not make age [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of treatment.
+> > Figure 31: Age of the mild patients in [Example 38](#exm-balancing-score), by treatment. Knowing that a patient is mild does not make age [independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of treatment.
 
 > **NOTE:**
 >
 > **Theorem 14 (The propensity score is a balancing score)** The [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a [balancing score](#def-balancing-score) [\[39\]](#ref-rosenbaum1983central):
 >
-> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{67}$$
+> $$A\perp\!\!\!\perp\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{70}$$
 
 > **NOTE:**
 >
@@ -2977,7 +3100,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{(definition of the propensity score)}
 > \end{aligned}
-> \tag{68}$$
+> \tag{71}$$
 >
 > The second is:
 >
@@ -2990,7 +3113,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
-> \tag{69}$$
+> \tag{72}$$
 >
 > The two are equal.
 
@@ -2998,7 +3121,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Theorem 15 (Exchangeability holds given the propensity score)** If the treated and the untreated are [exchangeable](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, then they are also exchangeable given the [propensity score](#def-propensity-score) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ [\[39\]](#ref-rosenbaum1983central):
 >
-> $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{70}$$
+> $$A\perp\!\!\!\perp(Y(0), Y(1)) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \tag{73}$$
 
 > **NOTE:**
 >
@@ -3015,9 +3138,9 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
 > && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
-> \tag{71}$$
+> \tag{74}$$
 >
-> By [Equation 69](#eq-ps-given-score), the probability of treatment given the score alone is also $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$, so the two are equal.
+> By [Equation 72](#eq-ps-given-score), the probability of treatment given the score alone is also $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$, so the two are equal.
 
 > **NOTE:**
 >
@@ -3067,7 +3190,7 @@ There are four main ways to use the propensity score:
 > **Theorem 16 (Identification by inverse probability weighting)** For $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, write $\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}) \stackrel{\text{def}}{=}{\mathbb{P}\mathopen{}\left(A = a \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}$, so that $\pi_1 = e$ and $\pi_0 = 1 - e$. If [consistency](#def-consistency), conditional [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold, then
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A = a\right)\mathclose{}} \, Y}{\pi_a(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})}\right]\mathclose{}}
-> \tag{72}$$
+> \tag{75}$$
 
 > **NOTE:**
 >
@@ -3091,16 +3214,58 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Example 41 (The pseudo-population in the severity example)** In the population of [Example 16](#exm-exchangeability-strata), with the propensity scores of [Example 37](#exm-propensity-score), the weights of [Definition 29](#def-ipw) are:
+> **Example 41 (The pseudo-population in the severity example)** [Table 12](#tbl-ipw-weights) has the weights of [Definition 29](#def-ipw) for the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata), with the [propensity scores](#def-propensity-score) of [Example 37](#exm-propensity-score).
 >
-> | Group              | patients |     weight $w_i$     | weighted count |
-> |:-------------------|:--------:|:--------------------:|:--------------:|
-> | treated, $L = 0$   |   120    |     $1/0.2 = 5$      |      600       |
-> | treated, $L = 1$   |   280    | $1/0.7 \approx 1.43$ |      400       |
-> | untreated, $L = 0$ |   480    |    $1/0.8 = 1.25$    |      600       |
-> | untreated, $L = 1$ |   120    | $1/0.3 \approx 3.33$ |      400       |
+> > **NOTE:**
+> >
+> > | Group              | patients |     weight $w_i$     | weighted count |
+> > |:-------------------|:--------:|:--------------------:|:--------------:|
+> > | treated, $L = 0$   |   120    |     $1/0.2 = 5$      |      600       |
+> > | treated, $L = 1$   |   280    | $1/0.7 \approx 1.43$ |      400       |
+> > | untreated, $L = 0$ |   480    |    $1/0.8 = 1.25$    |      600       |
+> > | untreated, $L = 1$ |   120    | $1/0.3 \approx 3.33$ |      400       |
+> >
+> > Table 12: [Inverse probability weights](#def-ipw) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata). The weighted count is the number of patients times their weight.
 >
-> In the [pseudo-population](#def-pseudo-population), each treatment group has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer predicts treatment. The weighted means are:
+> In the [pseudo-population](#def-pseudo-population), each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) has 1000 members, 600 non-severe and 400 severe: the same severity mix as the whole population, so $L$ no longer predicts treatment. [Figure 32](#fig-ipw-pseudo-population) shows the change.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > weighting_levels <- c("Population", "Pseudo-population")
+> > severity_counts <- tibble::tribble(
+> >   ~group,      ~severity,    ~patients, ~propensity,
+> >   "Treated",   "Non-severe", 120,       0.2,
+> >   "Treated",   "Severe",     280,       0.7,
+> >   "Untreated", "Non-severe", 480,       0.8,
+> >   "Untreated", "Severe",     120,       0.3
+> > ) |>
+> >   dplyr::mutate(
+> >     Population = patients,
+> >     `Pseudo-population` = patients / propensity
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = tidyselect::all_of(weighting_levels),
+> >     names_to = "weighting",
+> >     values_to = "count"
+> >   )
+> > ggplot2::ggplot(severity_counts) +
+> >   ggplot2::aes(x = group, y = count, fill = severity) +
+> >   ggplot2::geom_col(position = "fill", width = 0.6) +
+> >   ggplot2::facet_wrap(ggplot2::vars(weighting)) +
+> >   ggplot2::scale_fill_viridis_d(end = 0.8) +
+> >   ggplot2::labs(x = "", y = "Proportion of the group", fill = "") +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Stacked bars of the severity mix of treated and untreated patients, in two panels. Before weighting, 70 percent of the treated patients and 20 percent of the untreated patients are severe. After weighting, 40 percent of each group is severe.](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png)](causal-inference_files/figure-revealjs/ipw-pseudo-population-plot-1.png "Figure 32: Severity mix of each treatment group in the population of Example 16 and in the pseudo-population that the weights of Example 41 create.")
+> >
+> > Figure 32: Severity mix of each [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of [Example 16](#exm-exchangeability-strata) and in the [pseudo-population](#def-pseudo-population) that the weights of [Example 41](#exm-ipw) create.
+>
+> The [weighted means](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) are:
 >
 > $$\begin{aligned}
 > \widehat{{\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}}}_{\text{IPW}}
@@ -3108,18 +3273,23 @@ There are four main ways to use the propensity score:
 > && \text{(IPW estimator, treated)} \\
 > &= \frac{6000 + 8000}{1000}
 > && \text{(multiply)} \\
+> &= \frac{14000}{1000}
+> && \text{(add)} \\
 > &= 14
-> && \text{(add and divide)} \\
+> && \text{(divide)} \\
 > \widehat{{\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}}_{\text{IPW}}
 > &= \frac{600 \cdot 8 + 400 \cdot 18}{600 + 400}
 > && \text{(IPW estimator, untreated)} \\
 > &= \frac{4800 + 7200}{1000}
 > && \text{(multiply)} \\
+> &= \frac{12000}{1000}
+> && \text{(add)} \\
 > &= 12
-> && \text{(add and divide)}
-> \end{aligned}$$
+> && \text{(divide)}
+> \end{aligned}
+> \tag{76}$$
 >
-> These weighted means match [Example 26](#exm-standardization), as [Theorem 16](#thm-ipw-identification) says they should, and their difference recovers the ATE of 2.
+> These weighted means match [Example 26](#exm-standardization), as [Theorem 16](#thm-ipw-identification) says they should, and their difference recovers the [ATE](#def-ate) of 2.
 
 ## 6.3 Propensity score example: WCGS
 
@@ -3127,7 +3297,7 @@ In the WCGS study, we can use [propensity scores](#def-propensity-score) to [est
 
 ### 6.3.1 Choose the covariates
 
-[Figure 15](#fig-wcgs-dag) says which [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) belong in the [propensity score](#def-propensity-score) model:
+[Figure 18](#fig-wcgs-dag) says which [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) belong in the [propensity score](#def-propensity-score) model:
 
 - Age is a [confounder](#def-confounder), so the model needs it.
 - Smoking is a [mediator](#def-mediator): Type A behavior affects smoking, and smoking affects CHD. Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), so the model leaves it out.
@@ -3168,7 +3338,7 @@ wcgs_ps <- wcgs_ps |>
   )
 ```
 
-In [Figure 29](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
+In [Figure 33](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) of the two behavior types overlap almost completely.
 
 > **NOTE:**
 >
@@ -3188,13 +3358,13 @@ In [Figure 29](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) of
 >   theme_bw()
 > ```
 >
-> [![Two overlapping histograms of estimated propensity scores, for Type A and Type B men. Both cover about the same range, from below 0.4 to about 0.7, and the Type A histogram sits a little further right.](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 29: Estimated propensity scores by behavior type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
+> [![Two overlapping histograms of estimated propensity scores, for Type A and Type B men. Both cover about the same range, from below 0.4 to about 0.7, and the Type A histogram sits a little further right.](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png)](causal-inference_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 33: Estimated propensity scores by behavior type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
 >
-> Figure 29: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
+> Figure 33: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [propensity scores](#def-propensity-score) by behavior type in the WCGS study. Good overlap between the two groups (the **overlap** or **common support** assumption) supports [positivity](#def-positivity).
 
 ### 6.3.3 Check the balance
 
-If the model is right, the weighted groups have about the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in it. In [Figure 30](#fig-ps-wcgs-balance), Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting. After weighting, those gaps almost disappear. The gap in smoking stays, because we did not adjust for smoking.
+If the model is right, the weighted groups have about the same [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in it. In [Figure 34](#fig-ps-wcgs-balance), Type A men are older and have a slightly higher BMI, higher blood pressure, and higher cholesterol before weighting. After weighting, those gaps almost disappear. The gap in smoking stays, because we did not adjust for smoking.
 
 > **NOTE:**
 >
@@ -3233,9 +3403,9 @@ If the model is right, the weighted groups have about the same [mean](https://mo
 >   theme_bw()
 > ```
 >
-> [![Dot plot of the gap between Type A and Type B men in five covariates. Before weighting, all five gaps are between about 0.05 and 0.2 standard deviations. After weighting, the gaps in age, BMI, blood pressure and cholesterol are at 0, and the gap in smoking is about 0.1.](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png)](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png "Figure 30: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in standard deviations of each covariate.")
+> [![Dot plot of the gap between Type A and Type B men in five covariates. Before weighting, all five gaps are between about 0.05 and 0.2 standard deviations. After weighting, the gaps in age, BMI, blood pressure and cholesterol are at 0, and the gap in smoking is about 0.1.](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png)](causal-inference_files/figure-revealjs/ps-wcgs-balance-1.png "Figure 34: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in standard deviations of each covariate.")
 >
-> Figure 30: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> Figure 34: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in [standard deviations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of each [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
 ### 6.3.4 Estimate the effect
 
@@ -3286,17 +3456,17 @@ If the model is right, the weighted groups have about the same [mean](https://mo
 > | Age, BMI, blood pressure, cholesterol | 2.00       | 1.52, 2.64 |
 > | The same, and smoking                 | 1.93       | 1.46, 2.55 |
 >
-> Table 8: [Inverse probability weighted](#def-ipw) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD and Type A behavior in WCGS, with four choices of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
+> Table 13: [Inverse probability weighted](#def-ipw) [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) for CHD and Type A behavior in WCGS, with four choices of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors).
 
-In [Table 8](#tbl-ps-wcgs-ipw):
+In [Table 13](#tbl-ps-wcgs-ipw):
 
-- Weighting by age, the only [confounder](#def-confounder) in [Figure 15](#fig-wcgs-dag), moves the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.21.
+- Weighting by age, the only [confounder](#def-confounder) in [Figure 18](#fig-wcgs-dag), moves the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.21.
 - Adding BMI, blood pressure, and cholesterol moves it to 2.00. If the diagram is right, this number and the one for age alone both [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the effect through all pathways.
 - Adding smoking moves it to 1.93. If smoking is a [mediator](#def-mediator), that number leaves out the part of the effect that works through smoking.
 
 ### 6.3.5 Question the diagram
 
-In [Figure 15](#fig-wcgs-dag), age is the only common cause that Type A behavior shares with BMI, blood pressure, or cholesterol, and Type A behavior does not affect the three or depend on them. So among men of the same age, Type A and Type B men should not differ in those three. We can check that claim by adding the three to a model that has only age:
+In [Figure 18](#fig-wcgs-dag), age is the only common cause that Type A behavior shares with BMI, blood pressure, or cholesterol, and Type A behavior does not affect the three or depend on them. So among men of the same age, Type A and Type B men should not differ in those three. We can check that claim by adding the three to a model that has only age:
 
 Show R code
 
@@ -3313,7 +3483,7 @@ The [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def
 
 This check cannot tell us which one is right. That choice needs knowledge about the subject, so a report should show the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) with and without blood pressure.
 
-The [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) in [Table 8](#tbl-ps-wcgs-ipw) use robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), which allow for the [weights](#def-ipw) [\[2, Ch. 12\]](#ref-hernan2020causal). The standard errors that a weighted [`glm()`](https://rdrr.io/r/stats/glm.html) prints are for a different kind of weight, such as the number of people who share the same values.
+The [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) in [Table 13](#tbl-ps-wcgs-ipw) use robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE), which allow for the [weights](#def-ipw) [\[2, Ch. 12\]](#ref-hernan2020causal). The standard errors that a weighted [`glm()`](https://rdrr.io/r/stats/glm.html) prints are for a different kind of weight, such as the number of people who share the same values.
 
 Counterparts in the lab’s other notes:
 

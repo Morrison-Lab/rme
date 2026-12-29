@@ -412,7 +412,7 @@ text-align: center;
 </div>
 </section><section id="sec-psm-exp-dist" class="slide level2" data-number="1.1"><h2>
 <span class="header-section-number">1.1</span> Exponential Distribution</h2>
-<p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> is the baseline parametric model in survival analysis. It assumes a constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard rate</a> <span class="math inline">\(\lambda &gt; 0\)</span> over time. This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (the memoryless property).</p>
+<p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> is the baseline parametric model in survival analysis. It assumes a constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard rate</a> <span class="math inline">\(\lambda &gt; 0\)</span> over time. This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time (<a href="#/thm-exp-memoryless">the memoryless property</a>).</p>
 <p><a href="#/tbl-exp-functions" class="quarto-xref">Table&nbsp;1</a> summarizes the exponential distribution.</p>
 <div id="tbl-exp-functions" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-exp-functions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2142,7 +2142,7 @@ Figure&nbsp;18: <a href="#/def-acceleration-factor">Acceleration factor</a> of a
 </div>
 </div>
 </section><section class="slide level2"><div id="def-std-extreme-value" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Standard extreme value distribution)</strong></span> The <strong>standard extreme value distribution</strong> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> <span class="math inline">\(W\)</span> that exceeds each <a href="https://morrison-lab.github.io/mcs/#def-real-number" class="cross-site-xref">real number</a> <span class="math inline">\(w\)</span> with this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="citation" data-cites="klein2003survival wikipedia_gumbel"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 396]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 4 (Standard extreme value distribution)</strong></span> The <strong>standard extreme value distribution</strong> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> <span class="math inline">\(W\)</span> that exceeds each <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(w\)</span> with this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="citation" data-cites="klein2003survival wikipedia_gumbel"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 396]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>:</p>
 <p><span id="eq-std-extreme-value"><span class="math display">\[
 {\Pr\mathopen{}\left(W &gt; w\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
 \tag{58}\]</span></span></p>
@@ -2210,7 +2210,7 @@ Figure&nbsp;19: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 \tag{60}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For any <a href="https://morrison-lab.github.io/mcs/#def-real-number" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>For any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(y\)</span>:</p>
 <p><span id="eq-prf-weibull-log-linear"><span class="math display">\[
 \begin{aligned}
 {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} &gt; y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}

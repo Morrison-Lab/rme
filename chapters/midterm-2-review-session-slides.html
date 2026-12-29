@@ -530,7 +530,11 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>The number at risk <span class="math inline">\(n_j\)</span> is the number of subjects still under observation <em>just before</em> time <span class="math inline">\(t_j\)</span> — that is, everyone who has neither had the event nor been censored yet.</p>
-<p>Track the cohort of 7:</p>
+<p><a href="#/tbl-midterm-2-risk-sets" class="quarto-xref">Table&nbsp;2</a> tracks the cohort of 7.</p>
+<div id="tbl-midterm-2-risk-sets" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-midterm-2-risk-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">Number at risk</a> just before each time in the exam’s cohort of 7.
+</figcaption><div aria-describedby="tbl-midterm-2-risk-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
 <th style="text-align: center;">time</th>
@@ -570,6 +574,9 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>At <span class="math inline">\(t = 14\)</span>, one subject dies <em>and</em> a different subject is censored (the <code>14+</code>), so <strong>two</strong> subjects leave the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a>; the count drops from 6 to 4, not from 6 to 5. Every subject who has an event <strong>or</strong> is censored is removed from all later risk sets.</p>
 </div>
 </section><section id="sec-na-exp" class="slide level2 scrollable" data-number="2.2"><h2>
@@ -690,11 +697,11 @@ Table&nbsp;1: Kaplan-Meier and Nelson-Aalen calculations for the Part 1 data
 </section></section><section><section id="sec-part2" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Part 2: Cox proportional hazards models</h1>
 
-</section><section class="slide level2"><p>For reference, here is the fitted model from the exam. The primary exposure is baseline smoking category (nonsmoker = reference, light smoker <span class="math inline">\(L=1\)</span>, heavy smoker <span class="math inline">\(H=1\)</span>), adjusting for age in decades (<span class="math inline">\(A\)</span>), behavior pattern (<span class="math inline">\(P\)</span>), overweight (<span class="math inline">\(B\)</span>), and high cholesterol (<span class="math inline">\(C\)</span>).</p>
-<div id="tbl-wcgs" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Cox PH regression for the WCGS CHD data
-</figcaption><div aria-describedby="tbl-wcgs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</section><section class="slide level2"><p><a href="#/tbl-midterm-2-cox" class="quarto-xref">Table&nbsp;3</a> has the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> from the exam. The primary <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> is baseline smoking category (nonsmoker = reference, light smoker <span class="math inline">\(L=1\)</span>, heavy smoker <span class="math inline">\(H=1\)</span>), adjusting for age in decades (<span class="math inline">\(A\)</span>), behavior pattern (<span class="math inline">\(P\)</span>), overweight (<span class="math inline">\(B\)</span>), and high cholesterol (<span class="math inline">\(C\)</span>).</p>
+<div id="tbl-midterm-2-cox" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-midterm-2-cox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards regression</a> for the WCGS CHD <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+</figcaption><div aria-describedby="tbl-midterm-2-cox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
 <col style="width: 27%">
@@ -840,7 +847,7 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>A complete interpretation has four parts: magnitude, <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference group</a>, adjustment, and significance. For the smoking effect in <a href="../chapters/multiple-logistic-regression.html#tbl-wcgs">Table</a>:</p>
+<p><span class="proof-title"><em>Solution</em>. </span>A complete interpretation has four parts: magnitude, <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference group</a>, adjustment, and significance. For the smoking effect in <a href="#/tbl-midterm-2-cox" class="quarto-xref">Table&nbsp;3</a>:</p>
 <blockquote>
 <p>Adjusting for age, behavior pattern, overweight, and cholesterol, <strong>light smokers</strong> had an estimated hazard of incident CHD about <strong>43% higher</strong> than <strong>nonsmokers</strong> (<span class="math inline">\(\widehat{HR} = 1.43\)</span>); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI <span class="math inline">\((1.05, 1.95)\)</span> excludes 1 (<span class="math inline">\(p = 0.023\)</span>).</p>
 <p><strong>Heavy smokers</strong> had an estimated hazard about <strong>118% higher</strong> (roughly double; <span class="math inline">\(\widehat{HR} = 2.18\)</span>) than nonsmokers, also adjusting for the other covariates; this hazard ratio is highly significant (<span class="math inline">\(p &lt; 0.001\)</span>, CI <span class="math inline">\((1.63, 2.91)\)</span>).</p>
@@ -973,10 +980,10 @@ Table&nbsp;2: Cox PH regression for the WCGS CHD data
 </section></section><section><section id="summary-of-the-most-common-errors" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Summary of the most common errors</h1>
 
-</section><section class="slide level2"><p><a href="#/tbl-midterm-2-errors" class="quarto-xref">Table&nbsp;3</a> lists each mistake with its fix.</p>
+</section><section class="slide level2"><p><a href="#/tbl-midterm-2-errors" class="quarto-xref">Table&nbsp;4</a> lists each mistake with its fix.</p>
 <div id="tbl-midterm-2-errors" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-midterm-2-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: The most common mistakes on the exam, with the question each one came from.
+Table&nbsp;4: The most common mistakes on the exam, with the question each one came from.
 </figcaption><div aria-describedby="tbl-midterm-2-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">

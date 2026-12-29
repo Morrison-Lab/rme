@@ -757,6 +757,12 @@ Figure&nbsp;4: <a href="#/def-surv-fn">Survival functions</a> <span class="math 
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Adapted from the StatProofBook proof “Mean of non-negative random variable” <span class="citation" data-cites="statproofbook"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> at <a href="https://statproofbook.github.io/P/mean-nnrvar.html" class="uri">https://statproofbook.github.io/P/mean-nnrvar.html</a>.</p>
+<div id="fig-surv-and-mean-integration-bounds" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-and-mean-integration-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The same triangular region in the <span class="math inline">\((t, u)\)</span>-plane, described in two orders: <span class="math inline">\(t\)</span> inside <span class="math inline">\(u\)</span> (<a href="#/fig-integration-before" class="quarto-xref">Figure&nbsp;5 (a)</a>) and <span class="math inline">\(u\)</span> inside <span class="math inline">\(t\)</span> (<a href="#/fig-integration-after" class="quarto-xref">Figure&nbsp;5 (b)</a>).
+</figcaption><div aria-describedby="fig-surv-and-mean-integration-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-surv-and-mean-integration-bounds" style="flex-basis: 50.0%;justify-content: flex-start;">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb5-2"><a aria-label="2"></a>u_max <span class="ot">&lt;-</span> <span class="dv">6</span></span>
 <span id="cb5-3"><a aria-label="3"></a>t_corners <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, <span class="dv">0</span>)</span>
@@ -779,57 +785,61 @@ Figure&nbsp;4: <a href="#/def-surv-fn">Survival functions</a> <span class="math 
 <span id="cb5-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
 <span id="cb5-21"><a aria-label="21"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
 <span id="cb5-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb5-23"><a aria-label="23"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Integration variable, u"</span>)</span>
-<span id="cb5-24"><a aria-label="24"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-25"><a aria-label="25"></a>u_max <span class="ot">&lt;-</span> <span class="dv">6</span></span>
-<span id="cb5-26"><a aria-label="26"></a>t_corners <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, <span class="dv">0</span>)</span>
-<span id="cb5-27"><a aria-label="27"></a>u_corners <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, u_max)</span>
-<span id="cb5-28"><a aria-label="28"></a>tri_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> t_corners, <span class="at">u =</span> u_corners)</span>
-<span id="cb5-29"><a aria-label="29"></a><span class="fu">ggplot</span>(tri_df, <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> u)) <span class="sc">+</span></span>
-<span id="cb5-30"><a aria-label="30"></a>  <span class="fu">geom_polygon</span>(<span class="at">fill =</span> <span class="st">"tomato"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb5-31"><a aria-label="31"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb5-32"><a aria-label="32"></a>  <span class="fu">annotate</span>(</span>
-<span id="cb5-33"><a aria-label="33"></a>    <span class="st">"text"</span>,</span>
-<span id="cb5-34"><a aria-label="34"></a>    <span class="at">x =</span> <span class="fl">0.15</span> <span class="sc">*</span> u_max,</span>
-<span id="cb5-35"><a aria-label="35"></a>    <span class="at">y =</span> <span class="fl">0.9</span> <span class="sc">*</span> u_max,</span>
-<span id="cb5-36"><a aria-label="36"></a>    <span class="at">label =</span> <span class="st">"0 ≤ t &lt; ∞"</span></span>
-<span id="cb5-37"><a aria-label="37"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-38"><a aria-label="38"></a>  <span class="fu">annotate</span>(</span>
-<span id="cb5-39"><a aria-label="39"></a>    <span class="st">"text"</span>,</span>
-<span id="cb5-40"><a aria-label="40"></a>    <span class="at">x =</span> <span class="fl">0.65</span> <span class="sc">*</span> u_max,</span>
-<span id="cb5-41"><a aria-label="41"></a>    <span class="at">y =</span> <span class="fl">0.15</span> <span class="sc">*</span> u_max,</span>
-<span id="cb5-42"><a aria-label="42"></a>    <span class="at">label =</span> <span class="st">"t ≤ u &lt; ∞"</span></span>
-<span id="cb5-43"><a aria-label="43"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-44"><a aria-label="44"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
-<span id="cb5-45"><a aria-label="45"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb5-46"><a aria-label="46"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Integration variable, u"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div id="fig-surv-and-mean-integration-bounds" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-and-mean-integration-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The same triangular region in the <span class="math inline">\((t, u)\)</span>-plane, described in two orders: <span class="math inline">\(t\)</span> inside <span class="math inline">\(u\)</span> (<a href="#/fig-integration-before" class="quarto-xref">Figure&nbsp;5 (a)</a>) and <span class="math inline">\(u\)</span> inside <span class="math inline">\(t\)</span> (<a href="#/fig-integration-after" class="quarto-xref">Figure&nbsp;5 (b)</a>).
-</figcaption><div aria-describedby="fig-surv-and-mean-integration-bounds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="quarto-layout-row">
-<div class="cell quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-surv-and-mean-integration-bounds" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-surv-and-mean-integration-bounds">
-<div id="fig-integration-before" class="quarto-float quarto-figure quarto-figure-center" alt="The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. ">
+<span id="cb5-23"><a aria-label="23"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Integration variable, u"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-integration-before" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-integration-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Original order: for each <span class="math inline">\(u\)</span>, <span class="math inline">\(t\)</span> ranges over <span class="math inline">\([0, u]\)</span>.
+(a) Original order: for each <span class="math inline">\(u\)</span>, <span class="math inline">\(t\)</span> goes from 0 to <span class="math inline">\(u\)</span>.
 </figcaption><div aria-describedby="fig-integration-before-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="intro-to-survival-analysis_files/figure-revealjs/fig-integration-before-1.png" class="lightbox" data-gallery="fig-surv-and-mean-integration-bounds" title="Figure&nbsp;5&nbsp;(a): Original order: for each u, t ranges over [0, u]."><img data-src="intro-to-survival-analysis_files/figure-revealjs/fig-integration-before-1.png" data-ref-parent="fig-surv-and-mean-integration-bounds" alt="The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. " width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/integration-before-1.png" class="lightbox" data-gallery="fig-surv-and-mean-integration-bounds" title="Figure&nbsp;5&nbsp;(a): Original order: for each u, t goes from 0 to u."><img data-src="intro-to-survival-analysis_files/figure-revealjs/integration-before-1.png" data-ref-parent="fig-surv-and-mean-integration-bounds" alt="The region above the diagonal line u = t, with t on the horizontal axis and u on the vertical axis. Labels say that u runs from 0 to infinity and t runs from 0 to u. " width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="cell quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-surv-and-mean-integration-bounds" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display quarto-layout-cell-subref" data-ref-parent="fig-surv-and-mean-integration-bounds">
-<div id="fig-integration-after" class="quarto-float quarto-figure quarto-figure-center" alt="The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. ">
+</div>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-surv-and-mean-integration-bounds" style="flex-basis: 50.0%;justify-content: flex-start;">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb6-2"><a aria-label="2"></a>u_max <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb6-3"><a aria-label="3"></a>t_corners <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, <span class="dv">0</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>u_corners <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, u_max, u_max)</span>
+<span id="cb6-5"><a aria-label="5"></a>tri_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">t =</span> t_corners, <span class="at">u =</span> u_corners)</span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">ggplot</span>(tri_df, <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> u)) <span class="sc">+</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  <span class="fu">geom_polygon</span>(<span class="at">fill =</span> <span class="st">"tomato"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb6-9"><a aria-label="9"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="st">"text"</span>,</span>
+<span id="cb6-11"><a aria-label="11"></a>    <span class="at">x =</span> <span class="fl">0.15</span> <span class="sc">*</span> u_max,</span>
+<span id="cb6-12"><a aria-label="12"></a>    <span class="at">y =</span> <span class="fl">0.9</span> <span class="sc">*</span> u_max,</span>
+<span id="cb6-13"><a aria-label="13"></a>    <span class="at">label =</span> <span class="st">"0 ≤ t &lt; ∞"</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-15"><a aria-label="15"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb6-16"><a aria-label="16"></a>    <span class="st">"text"</span>,</span>
+<span id="cb6-17"><a aria-label="17"></a>    <span class="at">x =</span> <span class="fl">0.65</span> <span class="sc">*</span> u_max,</span>
+<span id="cb6-18"><a aria-label="18"></a>    <span class="at">y =</span> <span class="fl">0.15</span> <span class="sc">*</span> u_max,</span>
+<span id="cb6-19"><a aria-label="19"></a>    <span class="at">label =</span> <span class="st">"t ≤ u &lt; ∞"</span></span>
+<span id="cb6-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-21"><a aria-label="21"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb6-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb6-23"><a aria-label="23"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t"</span>, <span class="at">y =</span> <span class="st">"Integration variable, u"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-integration-after" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-integration-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Reversed order: for each <span class="math inline">\(t\)</span>, <span class="math inline">\(u\)</span> ranges over <span class="math inline">\([t, \infty)\)</span>.
+(b) Reversed order: for each <span class="math inline">\(t\)</span>, <span class="math inline">\(u\)</span> goes from <span class="math inline">\(t\)</span> to infinity.
 </figcaption><div aria-describedby="fig-integration-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="intro-to-survival-analysis_files/figure-revealjs/fig-integration-after-1.png" class="lightbox" data-gallery="fig-surv-and-mean-integration-bounds" title="Figure&nbsp;5&nbsp;(b): Reversed order: for each t, u ranges over [t, \infty)."><img data-src="intro-to-survival-analysis_files/figure-revealjs/fig-integration-after-1.png" data-ref-parent="fig-surv-and-mean-integration-bounds" alt="The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. " width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/integration-after-1.png" class="lightbox" data-gallery="fig-surv-and-mean-integration-bounds" title="Figure&nbsp;5&nbsp;(b): Reversed order: for each t, u goes from t to infinity."><img data-src="intro-to-survival-analysis_files/figure-revealjs/integration-after-1.png" data-ref-parent="fig-surv-and-mean-integration-bounds" alt="The same region above the diagonal line u = t, in another color. Labels say that t runs from 0 to infinity and u runs from t to infinity. " width="672"></a></p>
 </figure>
 </div>
+</div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </div>
@@ -869,30 +879,30 @@ t &amp;= \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\l
 <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 <p><span id="eq-exp-inv-surv"><span class="math display">\[\mathbb{S}^{-1}(p) = \frac{-{\operatorname{log}\mathopen{}\left\{p\right\}\mathclose{}}}{{\lambda}}. \tag{13}\]</span></span></p>
 <p><a href="#/fig-isf-exp-rates" class="quarto-xref">Figure&nbsp;6</a> plots this function for four rates. A larger rate gives an earlier time at every <span class="math inline">\(p\)</span>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb6-5"><a aria-label="5"></a></span>
-<span id="cb6-6"><a aria-label="6"></a>df_isf <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(rates, <span class="cf">function</span>(lam) {</span>
-<span id="cb6-7"><a aria-label="7"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb6-8"><a aria-label="8"></a>    <span class="at">p =</span> p_seq,</span>
-<span id="cb6-9"><a aria-label="9"></a>    <span class="at">isf =</span> <span class="sc">-</span><span class="fu">log</span>(p_seq) <span class="sc">/</span> lam,</span>
-<span id="cb6-10"><a aria-label="10"></a>    <span class="at">lambda =</span> <span class="fu">factor</span>(</span>
-<span id="cb6-11"><a aria-label="11"></a>      <span class="fu">paste0</span>(<span class="st">"λ = "</span>, lam),</span>
-<span id="cb6-12"><a aria-label="12"></a>      <span class="at">levels =</span> <span class="fu">paste0</span>(<span class="st">"λ = "</span>, rates)</span>
-<span id="cb6-13"><a aria-label="13"></a>    )</span>
-<span id="cb6-14"><a aria-label="14"></a>  )</span>
-<span id="cb6-15"><a aria-label="15"></a>}))</span>
-<span id="cb6-16"><a aria-label="16"></a></span>
-<span id="cb6-17"><a aria-label="17"></a><span class="fu">ggplot</span>(df_isf, <span class="fu">aes</span>(<span class="at">x =</span> p, <span class="at">y =</span> isf, <span class="at">color =</span> lambda)) <span class="sc">+</span></span>
-<span id="cb6-18"><a aria-label="18"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb6-19"><a aria-label="19"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Probability, "</span> <span class="sc">*</span> p),</span>
-<span id="cb6-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival time, "</span> <span class="sc">*</span> S<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> (p)),</span>
-<span id="cb6-22"><a aria-label="22"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
-<span id="cb6-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-24"><a aria-label="24"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a></span>
+<span id="cb7-6"><a aria-label="6"></a>df_isf <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(rates, <span class="cf">function</span>(lam) {</span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">p =</span> p_seq,</span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="at">isf =</span> <span class="sc">-</span><span class="fu">log</span>(p_seq) <span class="sc">/</span> lam,</span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="at">lambda =</span> <span class="fu">factor</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>      <span class="fu">paste0</span>(<span class="st">"λ = "</span>, lam),</span>
+<span id="cb7-12"><a aria-label="12"></a>      <span class="at">levels =</span> <span class="fu">paste0</span>(<span class="st">"λ = "</span>, rates)</span>
+<span id="cb7-13"><a aria-label="13"></a>    )</span>
+<span id="cb7-14"><a aria-label="14"></a>  )</span>
+<span id="cb7-15"><a aria-label="15"></a>}))</span>
+<span id="cb7-16"><a aria-label="16"></a></span>
+<span id="cb7-17"><a aria-label="17"></a><span class="fu">ggplot</span>(df_isf, <span class="fu">aes</span>(<span class="at">x =</span> p, <span class="at">y =</span> isf, <span class="at">color =</span> lambda)) <span class="sc">+</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="fu">expression</span>(<span class="st">"Probability, "</span> <span class="sc">*</span> p),</span>
+<span id="cb7-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival time, "</span> <span class="sc">*</span> S<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> (p)),</span>
+<span id="cb7-22"><a aria-label="22"></a>    <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-isf-exp-rates" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-isf-exp-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">Exponential</a> <a href="#/def-inv-surv-fn">inverse survival function</a> <span class="math inline">\(\mathbb{S}^{-1}(p) = -\log(p)/{\lambda}\)</span> for various <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate parameters</a> <span class="math inline">\({\lambda}\)</span>.
@@ -955,32 +965,32 @@ Figure&nbsp;7: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 </figcaption><div aria-describedby="fig-isf-exp-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-isf-exp-median" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-2"><a aria-label="2"></a></span>
-<span id="cb7-3"><a aria-label="3"></a>lam <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb7-4"><a aria-label="4"></a>t_med <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> lam</span>
-<span id="cb7-5"><a aria-label="5"></a>t_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="fu">ggplot</span>(</span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> t_seq, <span class="at">s =</span> <span class="fu">exp</span>(<span class="sc">-</span>lam <span class="sc">*</span> t_seq)),</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> s)</span>
-<span id="cb7-11"><a aria-label="11"></a>) <span class="sc">+</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb7-13"><a aria-label="13"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb7-14"><a aria-label="14"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> t_med, <span class="at">y =</span> <span class="fl">0.5</span>, <span class="at">yend =</span> <span class="fl">0.5</span>),</span>
-<span id="cb7-15"><a aria-label="15"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
-<span id="cb7-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb7-18"><a aria-label="18"></a>    <span class="fu">aes</span>(<span class="at">x =</span> t_med, <span class="at">xend =</span> t_med, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="fl">0.5</span>),</span>
-<span id="cb7-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-21"><a aria-label="21"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> t_med, <span class="at">y =</span> <span class="fl">0.5</span>), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb7-22"><a aria-label="22"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-23"><a aria-label="23"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
-<span id="cb7-24"><a aria-label="24"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival probability, "</span> <span class="sc">*</span> <span class="fu">S</span>(t))</span>
-<span id="cb7-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-26"><a aria-label="26"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a>lam <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb8-4"><a aria-label="4"></a>t_med <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> lam</span>
+<span id="cb8-5"><a aria-label="5"></a>t_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>p_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.001</span>, <span class="fl">0.999</span>, <span class="at">length.out =</span> <span class="dv">500</span>)</span>
+<span id="cb8-7"><a aria-label="7"></a></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="fu">ggplot</span>(</span>
+<span id="cb8-9"><a aria-label="9"></a>  <span class="fu">data.frame</span>(<span class="at">t =</span> t_seq, <span class="at">s =</span> <span class="fu">exp</span>(<span class="sc">-</span>lam <span class="sc">*</span> t_seq)),</span>
+<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> t, <span class="at">y =</span> s)</span>
+<span id="cb8-11"><a aria-label="11"></a>) <span class="sc">+</span></span>
+<span id="cb8-12"><a aria-label="12"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-13"><a aria-label="13"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> t_med, <span class="at">y =</span> <span class="fl">0.5</span>, <span class="at">yend =</span> <span class="fl">0.5</span>),</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
+<span id="cb8-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb8-18"><a aria-label="18"></a>    <span class="fu">aes</span>(<span class="at">x =</span> t_med, <span class="at">xend =</span> t_med, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> <span class="fl">0.5</span>),</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
+<span id="cb8-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-21"><a aria-label="21"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> t_med, <span class="at">y =</span> <span class="fl">0.5</span>), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb8-22"><a aria-label="22"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-23"><a aria-label="23"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
+<span id="cb8-24"><a aria-label="24"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival probability, "</span> <span class="sc">*</span> <span class="fu">S</span>(t))</span>
+<span id="cb8-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-26"><a aria-label="26"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-isf-surv-exp-median" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-isf-surv-exp-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Survival function <span class="math inline">\(\mathbb{S}(t)\)</span>.
@@ -998,25 +1008,25 @@ Figure&nbsp;7: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-isf-exp-median" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(<span class="at">p =</span> p_seq, <span class="at">isf =</span> <span class="sc">-</span><span class="fu">log</span>(p_seq) <span class="sc">/</span> lam),</span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">aes</span>(<span class="at">x =</span> p, <span class="at">y =</span> isf)</span>
-<span id="cb8-4"><a aria-label="4"></a>) <span class="sc">+</span></span>
-<span id="cb8-5"><a aria-label="5"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">xend =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> t_med),</span>
-<span id="cb8-8"><a aria-label="8"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
-<span id="cb8-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-10"><a aria-label="10"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb8-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="fl">0.5</span>, <span class="at">y =</span> t_med, <span class="at">yend =</span> t_med),</span>
-<span id="cb8-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
-<span id="cb8-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-14"><a aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> t_med), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb8-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
-<span id="cb8-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Probability, p"</span>,</span>
-<span id="cb8-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival time, "</span> <span class="sc">*</span> S<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> (p))</span>
-<span id="cb8-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
-<span id="cb8-19"><a aria-label="19"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(<span class="at">p =</span> p_seq, <span class="at">isf =</span> <span class="sc">-</span><span class="fu">log</span>(p_seq) <span class="sc">/</span> lam),</span>
+<span id="cb9-3"><a aria-label="3"></a>  <span class="fu">aes</span>(<span class="at">x =</span> p, <span class="at">y =</span> isf)</span>
+<span id="cb9-4"><a aria-label="4"></a>) <span class="sc">+</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-6"><a aria-label="6"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">xend =</span> <span class="fl">0.5</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">yend =</span> t_med),</span>
+<span id="cb9-8"><a aria-label="8"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb9-11"><a aria-label="11"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="fl">0.5</span>, <span class="at">y =</span> t_med, <span class="at">yend =</span> t_med),</span>
+<span id="cb9-12"><a aria-label="12"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"red"</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">0.5</span>, <span class="at">y =</span> t_med), <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Probability, p"</span>,</span>
+<span id="cb9-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="fu">expression</span>(<span class="st">"Survival time, "</span> <span class="sc">*</span> S<span class="sc">^-</span><span class="dv">1</span> <span class="sc">*</span> (p))</span>
+<span id="cb9-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-isf-isf-exp-median" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-isf-isf-exp-median-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Inverse survival function <span class="math inline">\(\mathbb{S}^{-1}(p)\)</span>.
@@ -1039,8 +1049,8 @@ Figure&nbsp;7: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 </div>
 <p>In R:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">qexp</span>(<span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">rate =</span> <span class="dv">2</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="co">#&gt; [1] 0.346574</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">qexp</span>(<span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">rate =</span> <span class="dv">2</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">#&gt; [1] 0.346574</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1060,15 +1070,15 @@ Figure&nbsp;7: For <span class="math inline">\({\lambda}= 2\)</span>, the <a hre
 \end{aligned}
 \]</span></span></p>
 <p>No <span class="math inline">\(t\)</span> satisfies <span class="math inline">\(\text{e}^{-t} \le -0.25\)</span>, because <span class="math inline">\(\text{e}^{-t} &gt; 0\)</span> for every <span class="math inline">\(t\)</span>. The set <span class="math inline">\(\mathopen{}\left\{t \ge 0 : \mathbb{S}(t) \le 0.5\right\}\mathclose{}\)</span> is empty, so this population has no finite <a href="#/def-median-survival">median survival time</a> (by the convention <span class="math inline">\(\inf \emptyset = \infty\)</span>, <span class="math inline">\(t_{\text{med}} = \infty\)</span>). <a href="#/fig-surv-cure" class="quarto-xref">Figure&nbsp;8</a> shows that the curve levels off above the line at 0.5.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
-<span id="cb10-3"><a aria-label="3"></a>    <span class="at">fun =</span> \(t) <span class="fl">0.6</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>t),</span>
-<span id="cb10-4"><a aria-label="4"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>)</span>
-<span id="cb10-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb10-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>) <span class="sc">+</span></span>
-<span id="cb10-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(</span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="at">fun =</span> \(t) <span class="fl">0.6</span> <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>t),</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>)</span>
+<span id="cb11-5"><a aria-label="5"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb11-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb11-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Survival probability, S(t)"</span>) <span class="sc">+</span></span>
+<span id="cb11-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-cure" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-cure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: <a href="#/def-surv-fn">Survival function</a> of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> in <a href="#/exm-median-survival-cure" class="quarto-xref">Example&nbsp;10</a>, where 60% of patients are cured. The dashed line marks a <a href="#/def-surv-fn">survival probability</a> of 0.5.
@@ -1160,34 +1170,34 @@ Figure&nbsp;8: <a href="#/def-surv-fn">Survival function</a> of the <a href="htt
 \tag{17}\]</span></span></p>
 <p>The approximation needs a small <span class="math inline">\(\Delta t\)</span>: for half a year, <span class="math inline">\({\mathbb{h}}(t)\,\Delta t = 3 \times 0.5 = 1.5\)</span>, which cannot be a probability.</p>
 <p><a href="#/fig-hazard-larger-than-one" class="quarto-xref">Figure&nbsp;9</a> compares the approximation with the exact probability, <!-- check-term-links: allow: "exact" here means "not approximate", not an exact test or an exact sequence --> for a hazard that stays at 3 per year.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>hazard_per_year <span class="ot">&lt;-</span> <span class="dv">3</span></span>
-<span id="cb11-2"><a aria-label="2"></a>width_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb11-3"><a aria-label="3"></a>hazard_width_curves <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb11-4"><a aria-label="4"></a>  <span class="at">width =</span> <span class="fu">rep</span>(width_grid, <span class="at">times =</span> <span class="dv">2</span>),</span>
-<span id="cb11-5"><a aria-label="5"></a>  <span class="at">value =</span> <span class="fu">c</span>(</span>
-<span id="cb11-6"><a aria-label="6"></a>    hazard_per_year <span class="sc">*</span> width_grid,</span>
-<span id="cb11-7"><a aria-label="7"></a>    <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>hazard_per_year <span class="sc">*</span> width_grid)</span>
-<span id="cb11-8"><a aria-label="8"></a>  ),</span>
-<span id="cb11-9"><a aria-label="9"></a>  <span class="at">curve =</span> <span class="fu">rep</span>(</span>
-<span id="cb11-10"><a aria-label="10"></a>    <span class="fu">c</span>(<span class="st">"Approximation: hazard times width"</span>, <span class="st">"Exact probability"</span>),</span>
-<span id="cb11-11"><a aria-label="11"></a>    <span class="at">each =</span> <span class="fu">length</span>(width_grid)</span>
-<span id="cb11-12"><a aria-label="12"></a>  )</span>
-<span id="cb11-13"><a aria-label="13"></a>)</span>
-<span id="cb11-14"><a aria-label="14"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hazard_width_curves) <span class="sc">+</span></span>
-<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> width, <span class="at">y =</span> value, <span class="at">color =</span> curve, <span class="at">linetype =</span> curve) <span class="sc">+</span></span>
-<span id="cb11-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
-<span id="cb11-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
-<span id="cb11-19"><a aria-label="19"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
-<span id="cb11-20"><a aria-label="20"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
-<span id="cb11-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"dashed"</span>, <span class="st">"solid"</span>)) <span class="sc">+</span></span>
-<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb11-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Interval width (years)"</span>,</span>
-<span id="cb11-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Probability, exact or approximate"</span></span>
-<span id="cb11-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>hazard_per_year <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb12-2"><a aria-label="2"></a>width_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb12-3"><a aria-label="3"></a>hazard_width_curves <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="at">width =</span> <span class="fu">rep</span>(width_grid, <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="at">value =</span> <span class="fu">c</span>(</span>
+<span id="cb12-6"><a aria-label="6"></a>    hazard_per_year <span class="sc">*</span> width_grid,</span>
+<span id="cb12-7"><a aria-label="7"></a>    <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>hazard_per_year <span class="sc">*</span> width_grid)</span>
+<span id="cb12-8"><a aria-label="8"></a>  ),</span>
+<span id="cb12-9"><a aria-label="9"></a>  <span class="at">curve =</span> <span class="fu">rep</span>(</span>
+<span id="cb12-10"><a aria-label="10"></a>    <span class="fu">c</span>(<span class="st">"Approximation: hazard times width"</span>, <span class="st">"Exact probability"</span>),</span>
+<span id="cb12-11"><a aria-label="11"></a>    <span class="at">each =</span> <span class="fu">length</span>(width_grid)</span>
+<span id="cb12-12"><a aria-label="12"></a>  )</span>
+<span id="cb12-13"><a aria-label="13"></a>)</span>
+<span id="cb12-14"><a aria-label="14"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hazard_width_curves) <span class="sc">+</span></span>
+<span id="cb12-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> width, <span class="at">y =</span> value, <span class="at">color =</span> curve, <span class="at">linetype =</span> curve) <span class="sc">+</span></span>
+<span id="cb12-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb12-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb12-19"><a aria-label="19"></a>    <span class="at">name =</span> <span class="cn">NULL</span>,</span>
+<span id="cb12-20"><a aria-label="20"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb12-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"dashed"</span>, <span class="st">"solid"</span>)) <span class="sc">+</span></span>
+<span id="cb12-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb12-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Interval width (years)"</span>,</span>
+<span id="cb12-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Probability, exact or approximate"</span></span>
+<span id="cb12-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb12-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb12-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hazard-larger-than-one" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hazard-larger-than-one-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">Probability</a> of catching a first cold within an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a>, by interval width, when the <a href="#/def-hazard">hazard</a> is 3 per year throughout. The two curves nearly agree for small widths. The approximation passes 1 (gray line) at a width of one third of a year.
@@ -1323,17 +1333,17 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p>The first step uses <a href="#/thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;6</a>. The <a href="#/def-hazard">hazard</a> is the same at every time <span class="math inline">\(t \ge 0\)</span>. <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;10</a> shows some examples of exponential hazard functions.</p>
 </div>
 </section><section class="slide level2"><p>In <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;10</a>, each line is horizontal, because the <a href="#/def-hazard">hazard</a> is the same at every time.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb12-2"><a aria-label="2"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">5</span>)</span>
-<span id="cb12-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb12-4"><a aria-label="4"></a>rate_symbol <span class="ot">&lt;-</span> <span class="fu">expression</span>(lambda)</span>
-<span id="cb12-5"><a aria-label="5"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">rate =</span> rates, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
-<span id="cb12-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">hazard =</span> rate, <span class="at">rate =</span> <span class="fu">factor</span>(rate)) <span class="sc">|&gt;</span></span>
-<span id="cb12-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb12-8"><a aria-label="8"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> rate) <span class="sc">+</span></span>
-<span id="cb12-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb12-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Hazard, h(t)"</span>, <span class="at">color =</span> rate_symbol) <span class="sc">+</span></span>
-<span id="cb12-11"><a aria-label="11"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb13-2"><a aria-label="2"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">5</span>)</span>
+<span id="cb13-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb13-4"><a aria-label="4"></a>rate_symbol <span class="ot">&lt;-</span> <span class="fu">expression</span>(lambda)</span>
+<span id="cb13-5"><a aria-label="5"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">rate =</span> rates, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">hazard =</span> rate, <span class="at">rate =</span> <span class="fu">factor</span>(rate)) <span class="sc">|&gt;</span></span>
+<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> rate) <span class="sc">+</span></span>
+<span id="cb13-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb13-10"><a aria-label="10"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Hazard, h(t)"</span>, <span class="at">color =</span> rate_symbol) <span class="sc">+</span></span>
+<span id="cb13-11"><a aria-label="11"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exp-hazard" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exp-hazard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math inline">\({\mathbb{h}}(t) = {\lambda}\)</span> of four <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distributions</a>, with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> <span class="math inline">\({\lambda}\)</span> of 0.5, 1, 1.5, and 5.
@@ -1390,14 +1400,14 @@ Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math in
 </section><section class="slide level2"><div id="exm-hazard-ratio-us-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (Hazard ratio of death for US males versus females)</strong></span> Let <span class="math inline">\(T\)</span> be age at death, and let the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> be sex. The <code>survexp.us</code> table in the <a href="https://cran.r-project.org/package=survival"><code>survival</code> package</a> gives US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> by age, sex, and calendar year. We use the 2004 rates as the <a href="#/def-hazard">hazards</a> of death for a hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> that has the 2004 rates at every age. Death rates change from year to year, so people born in the same year do not have exactly these hazards over their lives.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">load</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"survexp.rda"</span>))</span>
-<span id="cb13-2"><a aria-label="2"></a><span class="co"># the table holds deaths per person-day</span></span>
-<span id="cb13-3"><a aria-label="3"></a>us_death_rates <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">*</span> <span class="fl">1e5</span> <span class="sc">*</span></span>
-<span id="cb13-4"><a aria-label="4"></a>  survexp.us[<span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">109</span>), <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>), <span class="st">"2004"</span>]</span>
-<span id="cb13-5"><a aria-label="5"></a>us_hazard_ratios <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb13-6"><a aria-label="6"></a>  <span class="at">age =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span>,</span>
-<span id="cb13-7"><a aria-label="7"></a>  <span class="at">hazard_ratio =</span> us_death_rates[, <span class="st">"male"</span>] <span class="sc">/</span> us_death_rates[, <span class="st">"female"</span>]</span>
-<span id="cb13-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">load</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"survexp.rda"</span>))</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co"># the table holds deaths per person-day</span></span>
+<span id="cb14-3"><a aria-label="3"></a>us_death_rates <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">*</span> <span class="fl">1e5</span> <span class="sc">*</span></span>
+<span id="cb14-4"><a aria-label="4"></a>  survexp.us[<span class="fu">as.character</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">109</span>), <span class="fu">c</span>(<span class="st">"male"</span>, <span class="st">"female"</span>), <span class="st">"2004"</span>]</span>
+<span id="cb14-5"><a aria-label="5"></a>us_hazard_ratios <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-6"><a aria-label="6"></a>  <span class="at">age =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span>,</span>
+<span id="cb14-7"><a aria-label="7"></a>  <span class="at">hazard_ratio =</span> us_death_rates[, <span class="st">"male"</span>] <span class="sc">/</span> us_death_rates[, <span class="st">"female"</span>]</span>
+<span id="cb14-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>At age 22, the hazard of death is 142.1 per 100,000 <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> for males and 47.0 per 100,000 person-years for females. The <a href="#/def-hazard-ratio">hazard ratio</a> at age 22, comparing males to females, is:</p>
@@ -1416,15 +1426,15 @@ Figure&nbsp;10: <a href="#/def-hazard">Hazard functions</a> <span class="math in
 \tag{27}\]</span></span></p>
 <p>Among people who reach age 22 in this population, males die at about 3 times the rate of females at that age.</p>
 <p><a href="#/fig-hazard-ratio-us-sex" class="quarto-xref">Figure&nbsp;11</a> shows that this hazard ratio changes with age. Between ages 1 and 109, it is largest at age 22, and it falls to 1.45 at age 80. At age 10 it is 0.91, so the hazard is slightly lower for males than for females at that age. <!-- check-term-links: allow: "lower" here is an ordinary comparison of two numbers --></p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(us_hazard_ratios) <span class="sc">+</span></span>
-<span id="cb14-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> hazard_ratio) <span class="sc">+</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
-<span id="cb14-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb14-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb14-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
-<span id="cb14-7"><a aria-label="7"></a>    <span class="at">y =</span> <span class="st">"Hazard ratio, males to females"</span></span>
-<span id="cb14-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
-<span id="cb14-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(us_hazard_ratios) <span class="sc">+</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> hazard_ratio) <span class="sc">+</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb15-6"><a aria-label="6"></a>    <span class="at">x =</span> <span class="st">"Age (years)"</span>,</span>
+<span id="cb15-7"><a aria-label="7"></a>    <span class="at">y =</span> <span class="st">"Hazard ratio, males to females"</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hazard-ratio-us-sex" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hazard-ratio-us-sex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: <a href="#/def-hazard-ratio">Hazard ratio</a> of death by age, comparing males to females at 2004 US death <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a>. The gray line marks a hazard ratio of 1, where the two <a href="#/def-hazard">hazards</a> are equal.
@@ -1443,35 +1453,35 @@ Figure&nbsp;11: <a href="#/def-hazard-ratio">Hazard ratio</a> of death by age, c
 </div>
 </section><section class="slide level2"><div id="exm-us-time-to-death-2004" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Time to death in the US in 2004)</strong></span> The first day is the most dangerous:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="co"># survexp.rda is stored locally in Data/survexp.rda</span></span>
-<span id="cb15-2"><a aria-label="2"></a><span class="co"># newer versions of survival dropped the first-year age breakdown</span></span>
-<span id="cb15-3"><a aria-label="3"></a></span>
-<span id="cb15-4"><a aria-label="4"></a>here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"survexp.rda"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-5"><a aria-label="5"></a>  <span class="fu">load</span>() <span class="sc">|&gt;</span></span>
-<span id="cb15-6"><a aria-label="6"></a>  <span class="fu">invisible</span>()</span>
-<span id="cb15-7"><a aria-label="7"></a>s1 <span class="ot">&lt;-</span> survexp.us[, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
-<span id="cb15-8"><a aria-label="8"></a>age1 <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb15-9"><a aria-label="9"></a>  <span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
-<span id="cb15-10"><a aria-label="10"></a>  <span class="dv">4</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
-<span id="cb15-11"><a aria-label="11"></a>  <span class="fl">17.5</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
-<span id="cb15-12"><a aria-label="12"></a>  <span class="fl">196.6</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
-<span id="cb15-13"><a aria-label="13"></a>  <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span> <span class="sc">+</span> <span class="fl">0.5</span></span>
-<span id="cb15-14"><a aria-label="14"></a>)</span>
-<span id="cb15-15"><a aria-label="15"></a>cols <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">113</span>)</span>
-<span id="cb15-16"><a aria-label="16"></a>cols[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb15-17"><a aria-label="17"></a>cols[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">3</span></span>
-<span id="cb15-18"><a aria-label="18"></a>cols[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb15-19"><a aria-label="19"></a></span>
-<span id="cb15-20"><a aria-label="20"></a><span class="fu">plot</span>(</span>
-<span id="cb15-21"><a aria-label="21"></a>  age1, s1,</span>
-<span id="cb15-22"><a aria-label="22"></a>  <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb15-23"><a aria-label="23"></a>  <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Daily Hazard Rate"</span>,</span>
-<span id="cb15-24"><a aria-label="24"></a>  <span class="at">col =</span> cols</span>
-<span id="cb15-25"><a aria-label="25"></a>)</span>
-<span id="cb15-26"><a aria-label="26"></a></span>
-<span id="cb15-27"><a aria-label="27"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">003</span>, <span class="st">"First Day"</span>, <span class="at">col =</span> <span class="dv">2</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span>
-<span id="cb15-28"><a aria-label="28"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">00030</span>, <span class="st">"Rest of First Week"</span>, <span class="at">col =</span> <span class="dv">3</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span>
-<span id="cb15-29"><a aria-label="29"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">00015</span>, <span class="st">"Rest of First Month"</span>, <span class="at">col =</span> <span class="dv">4</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="co"># survexp.rda is stored locally in Data/survexp.rda</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="co"># newer versions of survival dropped the first-year age breakdown</span></span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a>here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"Data"</span>, <span class="st">"survexp.rda"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a aria-label="5"></a>  <span class="fu">load</span>() <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a aria-label="6"></a>  <span class="fu">invisible</span>()</span>
+<span id="cb16-7"><a aria-label="7"></a>s1 <span class="ot">&lt;-</span> survexp.us[, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
+<span id="cb16-8"><a aria-label="8"></a>age1 <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb16-9"><a aria-label="9"></a>  <span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb16-10"><a aria-label="10"></a>  <span class="dv">4</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb16-11"><a aria-label="11"></a>  <span class="fl">17.5</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb16-12"><a aria-label="12"></a>  <span class="fl">196.6</span> <span class="sc">/</span> <span class="fl">365.25</span>,</span>
+<span id="cb16-13"><a aria-label="13"></a>  <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span> <span class="sc">+</span> <span class="fl">0.5</span></span>
+<span id="cb16-14"><a aria-label="14"></a>)</span>
+<span id="cb16-15"><a aria-label="15"></a>cols <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">113</span>)</span>
+<span id="cb16-16"><a aria-label="16"></a>cols[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb16-17"><a aria-label="17"></a>cols[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb16-18"><a aria-label="18"></a>cols[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb16-19"><a aria-label="19"></a></span>
+<span id="cb16-20"><a aria-label="20"></a><span class="fu">plot</span>(</span>
+<span id="cb16-21"><a aria-label="21"></a>  age1, s1,</span>
+<span id="cb16-22"><a aria-label="22"></a>  <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb16-23"><a aria-label="23"></a>  <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Daily Hazard Rate"</span>,</span>
+<span id="cb16-24"><a aria-label="24"></a>  <span class="at">col =</span> cols</span>
+<span id="cb16-25"><a aria-label="25"></a>)</span>
+<span id="cb16-26"><a aria-label="26"></a></span>
+<span id="cb16-27"><a aria-label="27"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">003</span>, <span class="st">"First Day"</span>, <span class="at">col =</span> <span class="dv">2</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span>
+<span id="cb16-28"><a aria-label="28"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">00030</span>, <span class="st">"Rest of First Week"</span>, <span class="at">col =</span> <span class="dv">3</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span>
+<span id="cb16-29"><a aria-label="29"></a><span class="fu">text</span>(<span class="dv">3</span>, .<span class="dv">00015</span>, <span class="st">"Rest of First Month"</span>, <span class="at">col =</span> <span class="dv">4</span>, <span class="at">adj =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-haz-female-US" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-haz-female-US-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: Daily <a href="#/def-hazard">hazard rates</a> by age for US females in 2004. The colored marks are the first day, the rest of the first week, and the rest of the first month of life.
@@ -1488,21 +1498,21 @@ Figure&nbsp;12: Daily <a href="#/def-hazard">hazard rates</a> by age for US fema
 </figure>
 </div>
 <hr>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="co"># `_fig-haz-female-US.qmd` loads `survexp.us`</span></span>
-<span id="cb16-2"><a aria-label="2"></a>yrs <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span></span>
-<span id="cb16-3"><a aria-label="3"></a>s1 <span class="ot">&lt;-</span> survexp.us[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>, <span class="st">"male"</span>, <span class="st">"2004"</span>]</span>
-<span id="cb16-4"><a aria-label="4"></a>s2 <span class="ot">&lt;-</span> survexp.us[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
-<span id="cb16-5"><a aria-label="5"></a></span>
-<span id="cb16-6"><a aria-label="6"></a>age1 <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span></span>
-<span id="cb16-7"><a aria-label="7"></a></span>
-<span id="cb16-8"><a aria-label="8"></a><span class="fu">plot</span>(</span>
-<span id="cb16-9"><a aria-label="9"></a>  age1[yrs], s1[yrs],</span>
-<span id="cb16-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
-<span id="cb16-11"><a aria-label="11"></a>  <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Daily Hazard Rate"</span></span>
-<span id="cb16-12"><a aria-label="12"></a>)</span>
-<span id="cb16-13"><a aria-label="13"></a><span class="fu">lines</span>(age1[yrs], s2[yrs], <span class="at">col =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb16-14"><a aria-label="14"></a>sexes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Males"</span>, <span class="st">"Females"</span>)</span>
-<span id="cb16-15"><a aria-label="15"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, sexes, <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># `_fig-haz-female-US.qmd` loads `survexp.us`</span></span>
+<span id="cb17-2"><a aria-label="2"></a>yrs <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">40</span></span>
+<span id="cb17-3"><a aria-label="3"></a>s1 <span class="ot">&lt;-</span> survexp.us[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>, <span class="st">"male"</span>, <span class="st">"2004"</span>]</span>
+<span id="cb17-4"><a aria-label="4"></a>s2 <span class="ot">&lt;-</span> survexp.us[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
+<span id="cb17-5"><a aria-label="5"></a></span>
+<span id="cb17-6"><a aria-label="6"></a>age1 <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">109</span></span>
+<span id="cb17-7"><a aria-label="7"></a></span>
+<span id="cb17-8"><a aria-label="8"></a><span class="fu">plot</span>(</span>
+<span id="cb17-9"><a aria-label="9"></a>  age1[yrs], s1[yrs],</span>
+<span id="cb17-10"><a aria-label="10"></a>  <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb17-11"><a aria-label="11"></a>  <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Daily Hazard Rate"</span></span>
+<span id="cb17-12"><a aria-label="12"></a>)</span>
+<span id="cb17-13"><a aria-label="13"></a><span class="fu">lines</span>(age1[yrs], s2[yrs], <span class="at">col =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb17-14"><a aria-label="14"></a>sexes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Males"</span>, <span class="st">"Females"</span>)</span>
+<span id="cb17-15"><a aria-label="15"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, sexes, <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-haz-mf" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-haz-mf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Daily <a href="#/def-hazard">hazard rates</a> by age for US males and females aged 1 to 40 in 2004.
@@ -1519,14 +1529,14 @@ Figure&nbsp;13: Daily <a href="#/def-hazard">hazard rates</a> by age for US male
 </figure>
 </div>
 <hr>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="co"># `_fig-haz-female-US.qmd` loads `survexp.us`</span></span>
-<span id="cb17-2"><a aria-label="2"></a>s1 <span class="ot">&lt;-</span> survexp.us[, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
-<span id="cb17-3"><a aria-label="3"></a></span>
-<span id="cb17-4"><a aria-label="4"></a>s2 <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">*</span> s1[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>]</span>
-<span id="cb17-5"><a aria-label="5"></a>s2 <span class="ot">&lt;-</span> <span class="fu">c</span>(s1[<span class="dv">1</span>], <span class="dv">6</span> <span class="sc">*</span> s1[<span class="dv">2</span>], <span class="dv">21</span> <span class="sc">*</span> s1[<span class="dv">3</span>], <span class="fl">337.25</span> <span class="sc">*</span> s1[<span class="dv">4</span>], s2)</span>
-<span id="cb17-6"><a aria-label="6"></a>surv <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">cumsum</span>(s2))</span>
-<span id="cb17-7"><a aria-label="7"></a>age2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">7</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">28</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">110</span>)</span>
-<span id="cb17-8"><a aria-label="8"></a><span class="fu">plot</span>(age2, surv, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Survival"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="co"># `_fig-haz-female-US.qmd` loads `survexp.us`</span></span>
+<span id="cb18-2"><a aria-label="2"></a>s1 <span class="ot">&lt;-</span> survexp.us[, <span class="st">"female"</span>, <span class="st">"2004"</span>]</span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a>s2 <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">*</span> s1[<span class="dv">5</span><span class="sc">:</span><span class="dv">113</span>]</span>
+<span id="cb18-5"><a aria-label="5"></a>s2 <span class="ot">&lt;-</span> <span class="fu">c</span>(s1[<span class="dv">1</span>], <span class="dv">6</span> <span class="sc">*</span> s1[<span class="dv">2</span>], <span class="dv">21</span> <span class="sc">*</span> s1[<span class="dv">3</span>], <span class="fl">337.25</span> <span class="sc">*</span> s1[<span class="dv">4</span>], s2)</span>
+<span id="cb18-6"><a aria-label="6"></a>surv <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">cumsum</span>(s2))</span>
+<span id="cb18-7"><a aria-label="7"></a>age2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">7</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">28</span> <span class="sc">/</span> <span class="fl">365.25</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">110</span>)</span>
+<span id="cb18-8"><a aria-label="8"></a><span class="fu">plot</span>(age2, surv, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">ylab =</span> <span class="st">"Survival"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-US-females" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-US-females-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: <a href="#/def-surv-fn">Survival curve</a> for US females, computed from the 2004 <a href="#/def-hazard">hazard rates</a> at each age.
@@ -1623,19 +1633,19 @@ Figure&nbsp;14: <a href="#/def-surv-fn">Survival curve</a> for US females, compu
 <p><a href="#/fig-cuhaz-exp" class="quarto-xref">Figure&nbsp;15</a> shows some examples of exponential cumulative hazard functions.</p>
 </div>
 </section><section class="slide level2"><p>In <a href="#/fig-cuhaz-exp" class="quarto-xref">Figure&nbsp;15</a>, each line has a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> equal to its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb18-2"><a aria-label="2"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">5</span>)</span>
-<span id="cb18-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb18-4"><a aria-label="4"></a>y_range <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb18-5"><a aria-label="5"></a>rate_symbol <span class="ot">&lt;-</span> <span class="fu">expression</span>(lambda)</span>
-<span id="cb18-6"><a aria-label="6"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">rate =</span> rates, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
-<span id="cb18-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cuhaz =</span> rate <span class="sc">*</span> time, <span class="at">rate =</span> <span class="fu">factor</span>(rate)) <span class="sc">|&gt;</span></span>
-<span id="cb18-8"><a aria-label="8"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb18-9"><a aria-label="9"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cuhaz, <span class="at">color =</span> rate) <span class="sc">+</span></span>
-<span id="cb18-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb18-11"><a aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Cumulative hazard, H(t)"</span>, <span class="at">color =</span> rate_symbol) <span class="sc">+</span></span>
-<span id="cb18-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb18-13"><a aria-label="13"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_range)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb19-2"><a aria-label="2"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>, <span class="fl">1.5</span>, <span class="dv">5</span>)</span>
+<span id="cb19-3"><a aria-label="3"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb19-4"><a aria-label="4"></a>y_range <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb19-5"><a aria-label="5"></a>rate_symbol <span class="ot">&lt;-</span> <span class="fu">expression</span>(lambda)</span>
+<span id="cb19-6"><a aria-label="6"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">rate =</span> rates, <span class="at">time =</span> times) <span class="sc">|&gt;</span></span>
+<span id="cb19-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cuhaz =</span> rate <span class="sc">*</span> time, <span class="at">rate =</span> <span class="fu">factor</span>(rate)) <span class="sc">|&gt;</span></span>
+<span id="cb19-8"><a aria-label="8"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb19-9"><a aria-label="9"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cuhaz, <span class="at">color =</span> rate) <span class="sc">+</span></span>
+<span id="cb19-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb19-11"><a aria-label="11"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (t)"</span>, <span class="at">y =</span> <span class="st">"Cumulative hazard, H(t)"</span>, <span class="at">color =</span> rate_symbol) <span class="sc">+</span></span>
+<span id="cb19-12"><a aria-label="12"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb19-13"><a aria-label="13"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_range)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-cuhaz-exp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cuhaz-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;15: <a href="#/def-cuhaz">Cumulative hazard functions</a> <span class="math inline">\({\mathbb{H}}(t) = {\lambda}t\)</span> of four <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distributions</a>, with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rates</a> <span class="math inline">\({\lambda}\)</span> of 0.5, 1, 1.5, and 5.
@@ -1751,7 +1761,11 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 <p><span id="eq-discrete-haz-risk"><span class="math display">\[{\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-haz-vs-risk" class="theorem example">
-<p><span class="theorem-title"><strong>Example 18 (Hazard versus risk in a cohort)</strong></span> Suppose 1000 people are followed for four years with no censoring, and 100, 50, 40, and 60 of them have the event in years 1 through 4. The hazard divides each year’s events by the number still event-free at the start of that year; the risk divides the running total of events by the 1000 people at baseline:</p>
+<p><span class="theorem-title"><strong>Example 18 (Hazard versus risk in a cohort)</strong></span> Suppose 1000 people are followed for four years with no <a href="#/def-right-censor">censoring</a>, and 100, 50, 40, and 60 of them have the event in years 1 through 4. The <a href="#/def-hazard">hazard</a> divides each year’s events by the number still event-free at the start of that year. The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> divides the running <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> of events by the 1000 people who started. <a href="#/tbl-haz-vs-risk" class="quarto-xref">Table&nbsp;1</a> shows both.</p>
+<div id="tbl-haz-vs-risk" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-haz-vs-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="#/def-hazard">Hazard</a> in each year and <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> by the end of each year, in a hypothetical cohort of 1000 people.
+</figcaption><div aria-describedby="tbl-haz-vs-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top" style="width:100%;">
 <colgroup>
 <col style="width: 16%">
@@ -1807,7 +1821,47 @@ f(t) &amp;= {\mathbb{h}}(t)\cdot \mathbb{S}(t)\\
 </tr>
 </tbody>
 </table>
-<p>The hazard falls and then rises, while the risk increases every year.</p>
+</div>
+</figure>
+</div>
+<p>The hazard falls and then rises, while the risk increases every year. <a href="#/fig-haz-vs-risk" class="quarto-xref">Figure&nbsp;16</a> plots both.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>cohort_size <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb20-2"><a aria-label="2"></a>events_by_year <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">50</span>, <span class="dv">40</span>, <span class="dv">60</span>)</span>
+<span id="cb20-3"><a aria-label="3"></a>year_events <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">year =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">events =</span> events_by_year) <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb20-5"><a aria-label="5"></a>    <span class="at">total_events =</span> <span class="fu">cumsum</span>(events),</span>
+<span id="cb20-6"><a aria-label="6"></a>    <span class="at">event_free =</span> cohort_size <span class="sc">-</span> total_events <span class="sc">+</span> events,</span>
+<span id="cb20-7"><a aria-label="7"></a>    <span class="at">Hazard =</span> events <span class="sc">/</span> event_free,</span>
+<span id="cb20-8"><a aria-label="8"></a>    <span class="at">Risk =</span> total_events <span class="sc">/</span> cohort_size</span>
+<span id="cb20-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a aria-label="10"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb20-11"><a aria-label="11"></a>    <span class="at">cols =</span> Hazard<span class="sc">:</span>Risk,</span>
+<span id="cb20-12"><a aria-label="12"></a>    <span class="at">names_to =</span> <span class="st">"measure"</span>,</span>
+<span id="cb20-13"><a aria-label="13"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb20-14"><a aria-label="14"></a>  )</span>
+<span id="cb20-15"><a aria-label="15"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(year_events) <span class="sc">+</span></span>
+<span id="cb20-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> value, <span class="at">colour =</span> measure, <span class="at">shape =</span> measure) <span class="sc">+</span></span>
+<span id="cb20-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb20-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb20-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb20-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Year"</span>, <span class="at">y =</span> <span class="st">"Hazard or risk"</span>, <span class="at">colour =</span> <span class="st">""</span>, <span class="at">shape =</span> <span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb20-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb20-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-haz-vs-risk" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-haz-vs-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: <a href="#/def-hazard">Hazard</a> in each year and <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> by the end of each year, in the cohort of <a href="#/exm-haz-vs-risk" class="quarto-xref">Example&nbsp;18</a>.
+</figcaption><div aria-describedby="fig-haz-vs-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;16: Hazard in each year and risk by the end of each year, in the cohort of Example&nbsp;18."><img data-src="intro-to-survival-analysis_files/figure-revealjs/haz-vs-risk-plot-1.png" alt="Two lines over years 1 to 4. The risk rises from 0.10 to 0.25. The hazard starts at 0.10, falls to 0.047 in year 3, and rises to 0.074 in year 4." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 <p>While anyone is still event-free, the risk can be recovered from the hazards, and <a href="#/thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;8</a> shows why it can never decrease.</p>
 </section><section class="slide level2"><div id="thm-risk-from-haz" class="theorem">
@@ -2286,39 +2340,39 @@ F(t) &amp;= 1-\text{e}^{-{\lambda}t}\\
 </div>
 </section><section class="slide level2"><div id="sol-graph-prediction-intervals" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>At each mean, the 0.025 and 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantiles</a> are the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">endpoints</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction interval</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result --></p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>means <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">19.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb19-2"><a aria-label="2"></a>pred_int <span class="ot">&lt;-</span> <span class="cf">function</span>(distribution, quantile_at) {</span>
-<span id="cb19-3"><a aria-label="3"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb19-4"><a aria-label="4"></a>    distribution,</span>
-<span id="cb19-5"><a aria-label="5"></a>    <span class="at">mean =</span> means,</span>
-<span id="cb19-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">quantile_at</span>(<span class="fl">0.025</span>),</span>
-<span id="cb19-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">quantile_at</span>(<span class="fl">0.975</span>)</span>
-<span id="cb19-8"><a aria-label="8"></a>  )</span>
-<span id="cb19-9"><a aria-label="9"></a>}</span>
-<span id="cb19-10"><a aria-label="10"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb19-11"><a aria-label="11"></a>  <span class="fu">pred_int</span>(<span class="st">"Gaussian (SD 1)"</span>, \(p) <span class="fu">qnorm</span>(p, <span class="at">mean =</span> means)),</span>
-<span id="cb19-12"><a aria-label="12"></a>  <span class="fu">pred_int</span>(<span class="st">"Binomial (20 trials)"</span>, \(p) <span class="fu">qbinom</span>(p, <span class="dv">20</span>, <span class="at">prob =</span> means <span class="sc">/</span> <span class="dv">20</span>)),</span>
-<span id="cb19-13"><a aria-label="13"></a>  <span class="fu">pred_int</span>(<span class="st">"Poisson"</span>, \(p) <span class="fu">qpois</span>(p, <span class="at">lambda =</span> means)),</span>
-<span id="cb19-14"><a aria-label="14"></a>  <span class="fu">pred_int</span>(<span class="st">"Exponential"</span>, \(p) <span class="fu">qexp</span>(p, <span class="at">rate =</span> <span class="dv">1</span> <span class="sc">/</span> means))</span>
-<span id="cb19-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb19-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">distribution =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(distribution)) <span class="sc">|&gt;</span></span>
-<span id="cb19-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb19-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean) <span class="sc">+</span></span>
-<span id="cb19-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
-<span id="cb19-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
-<span id="cb19-21"><a aria-label="21"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span></span>
-<span id="cb19-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb19-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> mean)) <span class="sc">+</span></span>
-<span id="cb19-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>distribution) <span class="sc">+</span></span>
-<span id="cb19-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean"</span>, <span class="at">y =</span> <span class="st">"Outcome value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>means <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">19.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>pred_int <span class="ot">&lt;-</span> <span class="cf">function</span>(distribution, quantile_at) {</span>
+<span id="cb21-3"><a aria-label="3"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb21-4"><a aria-label="4"></a>    distribution,</span>
+<span id="cb21-5"><a aria-label="5"></a>    <span class="at">mean =</span> means,</span>
+<span id="cb21-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">quantile_at</span>(<span class="fl">0.025</span>),</span>
+<span id="cb21-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">quantile_at</span>(<span class="fl">0.975</span>)</span>
+<span id="cb21-8"><a aria-label="8"></a>  )</span>
+<span id="cb21-9"><a aria-label="9"></a>}</span>
+<span id="cb21-10"><a aria-label="10"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb21-11"><a aria-label="11"></a>  <span class="fu">pred_int</span>(<span class="st">"Gaussian (SD 1)"</span>, \(p) <span class="fu">qnorm</span>(p, <span class="at">mean =</span> means)),</span>
+<span id="cb21-12"><a aria-label="12"></a>  <span class="fu">pred_int</span>(<span class="st">"Binomial (20 trials)"</span>, \(p) <span class="fu">qbinom</span>(p, <span class="dv">20</span>, <span class="at">prob =</span> means <span class="sc">/</span> <span class="dv">20</span>)),</span>
+<span id="cb21-13"><a aria-label="13"></a>  <span class="fu">pred_int</span>(<span class="st">"Poisson"</span>, \(p) <span class="fu">qpois</span>(p, <span class="at">lambda =</span> means)),</span>
+<span id="cb21-14"><a aria-label="14"></a>  <span class="fu">pred_int</span>(<span class="st">"Exponential"</span>, \(p) <span class="fu">qexp</span>(p, <span class="at">rate =</span> <span class="dv">1</span> <span class="sc">/</span> means))</span>
+<span id="cb21-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb21-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">distribution =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(distribution)) <span class="sc">|&gt;</span></span>
+<span id="cb21-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb21-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean) <span class="sc">+</span></span>
+<span id="cb21-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb21-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb21-21"><a aria-label="21"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span></span>
+<span id="cb21-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> mean)) <span class="sc">+</span></span>
+<span id="cb21-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>distribution) <span class="sc">+</span></span>
+<span id="cb21-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean"</span>, <span class="at">y =</span> <span class="st">"Outcome value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-prediction-intervals-by-mean" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prediction-intervals-by-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> has the widest 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction intervals</a> once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantile</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
+Figure&nbsp;17: The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> has the widest 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction intervals</a> once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantile</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 </figcaption><div aria-describedby="fig-prediction-intervals-by-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;16: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. "><img data-src="intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;17: The exponential distribution has the widest 95% prediction intervals once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 quantile. "><img data-src="intro-to-survival-analysis_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Four panels with the same axes. The shaded interval around the line for the mean is narrow and even for the Gaussian, widest in the middle for the binomial, slowly widening for the Poisson, and a wide wedge for the exponential that passes 70 when the mean is 20." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2326,7 +2380,7 @@ Figure&nbsp;16: The <a href="https://morrison-lab.github.io/pds/random-variables
 </div>
 </figure>
 </div>
-<p><a href="#/fig-prediction-intervals-by-mean" class="quarto-xref">Figure&nbsp;16</a> shows the four <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> on the same axes. The width of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> is 3.66 times the mean, so doubling the mean doubles the width. At a mean of 10, that interval is 36.6 units wide, and the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> interval is 13 units wide.</p>
+<p><a href="#/fig-prediction-intervals-by-mean" class="quarto-xref">Figure&nbsp;17</a> shows the four <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> on the same axes. The width of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">interval</a> is 3.66 times the mean, so doubling the mean doubles the width. At a mean of 10, that interval is 36.6 units wide, and the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> interval is 13 units wide.</p>
 </div>
 </section><section class="slide level2"><div id="exr-explain-surv-pred" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Explain the wide prediction intervals)</strong></span> <em>(Hint: compare how the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> depends on the mean in the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson distribution</a>, and the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli distribution</a>.)</em></p>
@@ -2416,11 +2470,11 @@ Figure&nbsp;16: The <a href="https://morrison-lab.github.io/pds/random-variables
 </section><section class="slide level2"><div id="exm-mle-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Three events in 35 years of follow-up)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>exp_mle_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">10</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb20-2"><a aria-label="2"></a>exp_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>d)</span>
-<span id="cb20-3"><a aria-label="3"></a>exp_time <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y)</span>
-<span id="cb20-4"><a aria-label="4"></a>exp_time_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y[exp_mle_data<span class="sc">$</span>d <span class="sc">==</span> <span class="dv">1</span>])</span>
-<span id="cb20-5"><a aria-label="5"></a>exp_mle <span class="ot">&lt;-</span> exp_events <span class="sc">/</span> exp_time</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>exp_mle_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">10</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb22-2"><a aria-label="2"></a>exp_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>d)</span>
+<span id="cb22-3"><a aria-label="3"></a>exp_time <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y)</span>
+<span id="cb22-4"><a aria-label="4"></a>exp_time_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y[exp_mle_data<span class="sc">$</span>d <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb22-5"><a aria-label="5"></a>exp_mle <span class="ot">&lt;-</span> exp_events <span class="sc">/</span> exp_time</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Five people are followed for up to 10 years. Three have the event, at 2, 5, and 8 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> The other two are still event-free at 10 years. So <span class="math inline">\((y_i, d_i)\)</span> is <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((5, 1)\)</span>, <span class="math inline">\((8, 1)\)</span>, <span class="math inline">\((10, 0)\)</span>, and <span class="math inline">\((10, 0)\)</span>. By <a href="#/thm-mle-exp" class="quarto-xref">Theorem&nbsp;10</a>:</p>
@@ -2434,22 +2488,22 @@ Figure&nbsp;16: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;\approx 0.0857
 \end{aligned}
 \tag{53}\]</span></span></p>
-<p>The estimated hazard is 0.0857 events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> or about 8.6 events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <a href="#/fig-mle-exp" class="quarto-xref">Figure&nbsp;17</a> shows that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> peaks there.</p>
+<p>The estimated hazard is 0.0857 events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> or about 8.6 events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <a href="#/fig-mle-exp" class="quarto-xref">Figure&nbsp;18</a> shows that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> peaks there.</p>
 <p>The two <a href="#/def-right-censor">censored</a> people add nothing to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a>, but their 20 years without the event add to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Leaving them out would give <span class="math inline">\(3/15 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which is more than twice as high.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>exp_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(haz) <span class="fu">log</span>(haz) <span class="sc">*</span> exp_events <span class="sc">-</span> haz <span class="sc">*</span> exp_time</span>
-<span id="cb21-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb21-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> exp_loglik, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.3</span>)) <span class="sc">+</span></span>
-<span id="cb21-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> exp_mle, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb21-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hazard (events per year)"</span>, <span class="at">y =</span> <span class="st">"Log-likelihood"</span>) <span class="sc">+</span></span>
-<span id="cb21-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>exp_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(haz) <span class="fu">log</span>(haz) <span class="sc">*</span> exp_events <span class="sc">-</span> haz <span class="sc">*</span> exp_time</span>
+<span id="cb23-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb23-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> exp_loglik, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.3</span>)) <span class="sc">+</span></span>
+<span id="cb23-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> exp_mle, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb23-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hazard (events per year)"</span>, <span class="at">y =</span> <span class="st">"Log-likelihood"</span>) <span class="sc">+</span></span>
+<span id="cb23-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mle-exp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mle-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">Log-likelihood</a> of the <a href="#/def-hazard">hazard</a> for the five people in <a href="#/exm-mle-exp" class="quarto-xref">Example&nbsp;22</a>. The dotted line is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a>, 0.0857.
+Figure&nbsp;18: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">Log-likelihood</a> of the <a href="#/def-hazard">hazard</a> for the five people in <a href="#/exm-mle-exp" class="quarto-xref">Example&nbsp;22</a>. The dotted line is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a>, 0.0857.
 </figcaption><div aria-describedby="fig-mle-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;17: Log-likelihood of the hazard for the five people in Example&nbsp;22. The dotted line is the maximum likelihood estimate, 0.0857."><img data-src="intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png" alt="Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;18: Log-likelihood of the hazard for the five people in Example&nbsp;22. The dotted line is the maximum likelihood estimate, 0.0857."><img data-src="intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png" alt="Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2490,49 +2544,49 @@ Figure&nbsp;17: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 </ul>
 <p><a href="#/exm-surv-dist-weibull" class="quarto-xref">Example&nbsp;24</a>, <a href="#/exm-surv-dist-lognormal" class="quarto-xref">Example&nbsp;25</a>, <a href="#/exm-surv-dist-loglogistic" class="quarto-xref">Example&nbsp;26</a>, and <a href="#/exm-surv-dist-gamma" class="quarto-xref">Example&nbsp;27</a> work out the survival and <a href="#/def-hazard">hazard functions</a> of four of these distributions. They all have a <a href="#/def-median-survival">median</a> of 5 years, so the figures can compare each one with the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb22-2"><a aria-label="2"></a></span>
-<span id="cb22-3"><a aria-label="3"></a><span class="co"># survival and hazard of one distribution,</span></span>
-<span id="cb22-4"><a aria-label="4"></a><span class="co"># next to the exponential distribution with the same median (5 years)</span></span>
-<span id="cb22-5"><a aria-label="5"></a>plot_surv_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(surv, haz, name) {</span>
-<span id="cb22-6"><a aria-label="6"></a>  exp_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
-<span id="cb22-7"><a aria-label="7"></a>  curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
-<span id="cb22-8"><a aria-label="8"></a>  exp_name <span class="ot">&lt;-</span> <span class="st">"Exponential"</span></span>
-<span id="cb22-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb22-10"><a aria-label="10"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb22-11"><a aria-label="11"></a>      curves,</span>
-<span id="cb22-12"><a aria-label="12"></a>      <span class="at">dist =</span> name, <span class="at">survival =</span> <span class="fu">surv</span>(time), <span class="at">hazard =</span> <span class="fu">haz</span>(time)</span>
-<span id="cb22-13"><a aria-label="13"></a>    ),</span>
-<span id="cb22-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb22-15"><a aria-label="15"></a>      curves,</span>
-<span id="cb22-16"><a aria-label="16"></a>      <span class="at">dist =</span> exp_name, <span class="at">survival =</span> <span class="fu">exp</span>(<span class="sc">-</span>exp_rate <span class="sc">*</span> time), <span class="at">hazard =</span> exp_rate</span>
-<span id="cb22-17"><a aria-label="17"></a>    )</span>
-<span id="cb22-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb22-19"><a aria-label="19"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>), <span class="at">names_to =</span> <span class="st">"fn"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb22-20"><a aria-label="20"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb22-21"><a aria-label="21"></a>      <span class="at">dist =</span> <span class="fu">factor</span>(.data<span class="sc">$</span>dist, <span class="fu">c</span>(name, exp_name)),</span>
-<span id="cb22-22"><a aria-label="22"></a>      <span class="at">fn =</span> <span class="fu">factor</span>(</span>
-<span id="cb22-23"><a aria-label="23"></a>        .data<span class="sc">$</span>fn,</span>
-<span id="cb22-24"><a aria-label="24"></a>        <span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>),</span>
-<span id="cb22-25"><a aria-label="25"></a>        <span class="fu">c</span>(<span class="st">"Survival probability"</span>, <span class="st">"Hazard (events per year)"</span>)</span>
-<span id="cb22-26"><a aria-label="26"></a>      )</span>
-<span id="cb22-27"><a aria-label="27"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb22-28"><a aria-label="28"></a>    <span class="fu">ggplot</span>(</span>
-<span id="cb22-29"><a aria-label="29"></a>      <span class="fu">aes</span>(</span>
-<span id="cb22-30"><a aria-label="30"></a>        <span class="at">x =</span> .data<span class="sc">$</span>time,</span>
-<span id="cb22-31"><a aria-label="31"></a>        <span class="at">y =</span> .data<span class="sc">$</span>value,</span>
-<span id="cb22-32"><a aria-label="32"></a>        <span class="at">color =</span> .data<span class="sc">$</span>dist,</span>
-<span id="cb22-33"><a aria-label="33"></a>        <span class="at">linetype =</span> .data<span class="sc">$</span>dist</span>
-<span id="cb22-34"><a aria-label="34"></a>      )</span>
-<span id="cb22-35"><a aria-label="35"></a>    ) <span class="sc">+</span></span>
-<span id="cb22-36"><a aria-label="36"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb22-37"><a aria-label="37"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">5</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb22-38"><a aria-label="38"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(.data<span class="sc">$</span>fn), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb22-39"><a aria-label="39"></a>    <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb22-40"><a aria-label="40"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Value"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb22-41"><a aria-label="41"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb22-42"><a aria-label="42"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb22-43"><a aria-label="43"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb24-2"><a aria-label="2"></a></span>
+<span id="cb24-3"><a aria-label="3"></a><span class="co"># survival and hazard of one distribution,</span></span>
+<span id="cb24-4"><a aria-label="4"></a><span class="co"># next to the exponential distribution with the same median (5 years)</span></span>
+<span id="cb24-5"><a aria-label="5"></a>plot_surv_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(surv, haz, name) {</span>
+<span id="cb24-6"><a aria-label="6"></a>  exp_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
+<span id="cb24-7"><a aria-label="7"></a>  curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
+<span id="cb24-8"><a aria-label="8"></a>  exp_name <span class="ot">&lt;-</span> <span class="st">"Exponential"</span></span>
+<span id="cb24-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb24-10"><a aria-label="10"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb24-11"><a aria-label="11"></a>      curves,</span>
+<span id="cb24-12"><a aria-label="12"></a>      <span class="at">dist =</span> name, <span class="at">survival =</span> <span class="fu">surv</span>(time), <span class="at">hazard =</span> <span class="fu">haz</span>(time)</span>
+<span id="cb24-13"><a aria-label="13"></a>    ),</span>
+<span id="cb24-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb24-15"><a aria-label="15"></a>      curves,</span>
+<span id="cb24-16"><a aria-label="16"></a>      <span class="at">dist =</span> exp_name, <span class="at">survival =</span> <span class="fu">exp</span>(<span class="sc">-</span>exp_rate <span class="sc">*</span> time), <span class="at">hazard =</span> exp_rate</span>
+<span id="cb24-17"><a aria-label="17"></a>    )</span>
+<span id="cb24-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb24-19"><a aria-label="19"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>), <span class="at">names_to =</span> <span class="st">"fn"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-20"><a aria-label="20"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb24-21"><a aria-label="21"></a>      <span class="at">dist =</span> <span class="fu">factor</span>(.data<span class="sc">$</span>dist, <span class="fu">c</span>(name, exp_name)),</span>
+<span id="cb24-22"><a aria-label="22"></a>      <span class="at">fn =</span> <span class="fu">factor</span>(</span>
+<span id="cb24-23"><a aria-label="23"></a>        .data<span class="sc">$</span>fn,</span>
+<span id="cb24-24"><a aria-label="24"></a>        <span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>),</span>
+<span id="cb24-25"><a aria-label="25"></a>        <span class="fu">c</span>(<span class="st">"Survival probability"</span>, <span class="st">"Hazard (events per year)"</span>)</span>
+<span id="cb24-26"><a aria-label="26"></a>      )</span>
+<span id="cb24-27"><a aria-label="27"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb24-28"><a aria-label="28"></a>    <span class="fu">ggplot</span>(</span>
+<span id="cb24-29"><a aria-label="29"></a>      <span class="fu">aes</span>(</span>
+<span id="cb24-30"><a aria-label="30"></a>        <span class="at">x =</span> .data<span class="sc">$</span>time,</span>
+<span id="cb24-31"><a aria-label="31"></a>        <span class="at">y =</span> .data<span class="sc">$</span>value,</span>
+<span id="cb24-32"><a aria-label="32"></a>        <span class="at">color =</span> .data<span class="sc">$</span>dist,</span>
+<span id="cb24-33"><a aria-label="33"></a>        <span class="at">linetype =</span> .data<span class="sc">$</span>dist</span>
+<span id="cb24-34"><a aria-label="34"></a>      )</span>
+<span id="cb24-35"><a aria-label="35"></a>    ) <span class="sc">+</span></span>
+<span id="cb24-36"><a aria-label="36"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb24-37"><a aria-label="37"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">5</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb24-38"><a aria-label="38"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(.data<span class="sc">$</span>fn), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb24-39"><a aria-label="39"></a>    <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb24-40"><a aria-label="40"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Value"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb24-41"><a aria-label="41"></a>    <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb24-42"><a aria-label="42"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb24-43"><a aria-label="43"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-weibull" class="theorem example">
@@ -2562,7 +2616,7 @@ Figure&nbsp;17: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 \\ &amp;\approx 0.0555 \, t
 \end{aligned}
 \tag{57}\]</span></span></p>
-<p>The hazard is a straight line through 0, as <a href="#/fig-surv-dist-weibull" class="quarto-xref">Figure&nbsp;18</a> shows: the longer someone has gone without the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the higher their hazard is.</p>
+<p>The hazard is a straight line through 0, as <a href="#/fig-surv-dist-weibull" class="quarto-xref">Figure&nbsp;19</a> shows: the longer someone has gone without the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the higher their hazard is.</p>
 <aside class="notes"><p>The <a href="../chapters/parametric-survival-models.html">parametric survival chapter</a> writes a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> <a href="#/def-surv-fn">survival function</a> as <span class="math inline">\(\text{e}^{-(\lambda t)^p}\)</span>. In that form, this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> has <span class="math inline">\(p = 2\)</span> and <span class="math inline">\(\lambda = \sqrt{c} \approx 0.167\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2574,20 +2628,20 @@ Figure&nbsp;17: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>weibull_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span></span>
-<span id="cb23-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb23-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb23-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
-<span id="cb23-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Weibull, shape 2"</span></span>
-<span id="cb23-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>weibull_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span></span>
+<span id="cb25-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb25-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb25-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
+<span id="cb25-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Weibull, shape 2"</span></span>
+<span id="cb25-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-weibull" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a> in <a href="#/exm-surv-dist-weibull" class="quarto-xref">Example&nbsp;24</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
+Figure&nbsp;19: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a> in <a href="#/exm-surv-dist-weibull" class="quarto-xref">Example&nbsp;24</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
 </figcaption><div aria-describedby="fig-surv-dist-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;18: Survival and hazard of the Weibull distribution in Example&nbsp;24, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png" alt="Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Figure&nbsp;19: Survival and hazard of the Weibull distribution in Example&nbsp;24, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png" alt="Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2617,22 +2671,22 @@ Figure&nbsp;18: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;\quad \text{(difference of logarithms)}
 \end{aligned}
 \tag{59}\]</span></span></p>
-<p>The <a href="#/def-median-survival">median</a> is 5 years, because <span class="math inline">\(\mathbb{S}(5) = 1 - \Phi(0) = 1/2\)</span>. <a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>. That <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> has no simpler form here, but R can compute both parts. <a href="#/fig-surv-dist-lognormal" class="quarto-xref">Figure&nbsp;19</a> shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, those who get past the early years have a smaller and smaller hazard.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>lognormal_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
-<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">plnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb24-3"><a aria-label="3"></a>}</span>
-<span id="cb24-4"><a aria-label="4"></a>lognormal_haz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
-<span id="cb24-5"><a aria-label="5"></a>  <span class="fu">dlnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">lognormal_surv</span>(t)</span>
-<span id="cb24-6"><a aria-label="6"></a>}</span>
-<span id="cb24-7"><a aria-label="7"></a><span class="fu">plot_surv_dist</span>(lognormal_surv, lognormal_haz, <span class="at">name =</span> <span class="st">"Log-normal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="#/def-median-survival">median</a> is 5 years, because <span class="math inline">\(\mathbb{S}(5) = 1 - \Phi(0) = 1/2\)</span>. <a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>. That <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> has no simpler form here, but R can compute both parts. <a href="#/fig-surv-dist-lognormal" class="quarto-xref">Figure&nbsp;20</a> shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, those who get past the early years have a smaller and smaller hazard.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>lognormal_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">plnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb26-3"><a aria-label="3"></a>}</span>
+<span id="cb26-4"><a aria-label="4"></a>lognormal_haz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb26-5"><a aria-label="5"></a>  <span class="fu">dlnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">lognormal_surv</span>(t)</span>
+<span id="cb26-6"><a aria-label="6"></a>}</span>
+<span id="cb26-7"><a aria-label="7"></a><span class="fu">plot_surv_dist</span>(lognormal_surv, lognormal_haz, <span class="at">name =</span> <span class="st">"Log-normal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-lognormal" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-lognormal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-lognormal">log-normal distribution</a> in <a href="#/exm-surv-dist-lognormal" class="quarto-xref">Example&nbsp;25</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
+Figure&nbsp;20: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-lognormal">log-normal distribution</a> in <a href="#/exm-surv-dist-lognormal" class="quarto-xref">Example&nbsp;25</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
 </figcaption><div aria-describedby="fig-surv-dist-lognormal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Figure&nbsp;19: Survival and hazard of the log-normal distribution in Example&nbsp;25, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png" alt="Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Figure&nbsp;20: Survival and hazard of the log-normal distribution in Example&nbsp;25, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png" alt="Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2678,20 +2732,20 @@ Figure&nbsp;19: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;\quad \text{(collect terms)}
 \end{aligned}
 \tag{63}\]</span></span></p>
-<p>The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where <span class="math inline">\({\mathbb{h}}(5) = 10/50 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> as <a href="#/fig-surv-dist-loglogistic" class="quarto-xref">Figure&nbsp;20</a> shows.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb25-2"><a aria-label="2"></a>  <span class="at">surv =</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb25-3"><a aria-label="3"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb25-4"><a aria-label="4"></a>  <span class="at">name =</span> <span class="st">"Log-logistic, shape 2"</span></span>
-<span id="cb25-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where <span class="math inline">\({\mathbb{h}}(5) = 10/50 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> as <a href="#/fig-surv-dist-loglogistic" class="quarto-xref">Figure&nbsp;21</a> shows.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb27-2"><a aria-label="2"></a>  <span class="at">surv =</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb27-3"><a aria-label="3"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb27-4"><a aria-label="4"></a>  <span class="at">name =</span> <span class="st">"Log-logistic, shape 2"</span></span>
+<span id="cb27-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-loglogistic" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-loglogistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;20: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-loglogistic">log-logistic distribution</a> in <a href="#/exm-surv-dist-loglogistic" class="quarto-xref">Example&nbsp;26</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
+Figure&nbsp;21: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-loglogistic">log-logistic distribution</a> in <a href="#/exm-surv-dist-loglogistic" class="quarto-xref">Example&nbsp;26</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
 </figcaption><div aria-describedby="fig-surv-dist-loglogistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Figure&nbsp;20: Survival and hazard of the log-logistic distribution in Example&nbsp;26, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png" alt="Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Figure&nbsp;21: Survival and hazard of the log-logistic distribution in Example&nbsp;26, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png" alt="Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2723,21 +2777,21 @@ Figure&nbsp;20: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;\quad \text{(cancel the exponentials)}
 \end{aligned}
 \tag{65}\]</span></span></p>
-<p>A <a href="#/def-median-survival">median</a> of 5 years needs <span class="math inline">\((1 + 5c) \text{e}^{-5c} = 1/2\)</span>. This equation has no solution in closed form; R gives <span class="math inline">\(c =\)</span> <code>qgamma(0.5, shape = 2) / 5</code> <span class="math inline">\(\approx 0.336\)</span>. As <span class="math inline">\(t\)</span> grows, the 1 in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> matters less and less, and the hazard levels off at <span class="math inline">\(c^2 t / (ct) = c\)</span>, as <a href="#/fig-surv-dist-gamma" class="quarto-xref">Figure&nbsp;21</a> shows.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>gamma_rate <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fl">0.5</span>, <span class="at">shape =</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
-<span id="cb26-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb26-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t),</span>
-<span id="cb26-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t),</span>
-<span id="cb26-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Gamma, shape 2"</span></span>
-<span id="cb26-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A <a href="#/def-median-survival">median</a> of 5 years needs <span class="math inline">\((1 + 5c) \text{e}^{-5c} = 1/2\)</span>. This equation has no solution in closed form; R gives <span class="math inline">\(c =\)</span> <code>qgamma(0.5, shape = 2) / 5</code> <span class="math inline">\(\approx 0.336\)</span>. As <span class="math inline">\(t\)</span> grows, the 1 in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> matters less and less, and the hazard levels off at <span class="math inline">\(c^2 t / (ct) = c\)</span>, as <a href="#/fig-surv-dist-gamma" class="quarto-xref">Figure&nbsp;22</a> shows.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>gamma_rate <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fl">0.5</span>, <span class="at">shape =</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
+<span id="cb28-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb28-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t),</span>
+<span id="cb28-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t),</span>
+<span id="cb28-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Gamma, shape 2"</span></span>
+<span id="cb28-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-gamma" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-gamma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;21: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma">gamma distribution</a> in <a href="#/exm-surv-dist-gamma" class="quarto-xref">Example&nbsp;27</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
+Figure&nbsp;22: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma">gamma distribution</a> in <a href="#/exm-surv-dist-gamma" class="quarto-xref">Example&nbsp;27</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
 </figcaption><div aria-describedby="fig-surv-dist-gamma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23" title="Figure&nbsp;21: Survival and hazard of the gamma distribution in Example&nbsp;27, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png" alt="Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Figure&nbsp;22: Survival and hazard of the gamma distribution in Example&nbsp;27, and of the exponential distribution with the same median. The dotted line is the median, 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png" alt="Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2747,39 +2801,39 @@ Figure&nbsp;21: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-compare" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Distributions with the same median can differ in their tails)</strong></span> <a href="#/fig-surv-dist-compare" class="quarto-xref">Figure&nbsp;22</a> and <a href="#/tbl-surv-dist-compare" class="quarto-xref">Table&nbsp;1</a> put the five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> together. All of them have a <a href="#/def-median-survival">median</a> of 5 years, but the chance of getting past 10 years runs from 6% for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> to 25% for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>. All five chances are 50% at 5 years, so the order at 10 years depends on the area under each <a href="#/def-hazard">hazard</a> between 5 and 10 years. That area is largest for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a>, whose hazard keeps rising, and smallest for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, whose hazard stays at 0.139.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>dist_hazards <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb27-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">rep</span>(<span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span>, <span class="fu">length</span>(t)),</span>
-<span id="cb27-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
-<span id="cb27-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_haz,</span>
-<span id="cb27-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb27-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t)</span>
-<span id="cb27-7"><a aria-label="7"></a>)</span>
-<span id="cb27-8"><a aria-label="8"></a>time_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb27-9"><a aria-label="9"></a>dist_hazards <span class="sc">|&gt;</span></span>
-<span id="cb27-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(</span>
-<span id="cb27-11"><a aria-label="11"></a>    \(haz) tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> time_grid, <span class="at">hazard =</span> <span class="fu">haz</span>(time_grid))</span>
-<span id="cb27-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb27-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"dist"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb27-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dist =</span> <span class="fu">factor</span>(dist, <span class="fu">names</span>(dist_hazards))) <span class="sc">|&gt;</span></span>
-<span id="cb27-15"><a aria-label="15"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> dist, <span class="at">linetype =</span> dist)) <span class="sc">+</span></span>
-<span id="cb27-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb27-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
-<span id="cb27-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
-<span id="cb27-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Hazard (events per year)"</span>,</span>
-<span id="cb27-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
-<span id="cb27-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
-<span id="cb27-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb27-23"><a aria-label="23"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb27-24"><a aria-label="24"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 28 (Distributions with the same median can differ in their tails)</strong></span> <a href="#/fig-surv-dist-compare" class="quarto-xref">Figure&nbsp;23</a> and <a href="#/tbl-surv-dist-compare" class="quarto-xref">Table&nbsp;2</a> put the five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> together. All of them have a <a href="#/def-median-survival">median</a> of 5 years, but the chance of getting past 10 years runs from 6% for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> to 25% for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>. All five chances are 50% at 5 years, so the order at 10 years depends on the area under each <a href="#/def-hazard">hazard</a> between 5 and 10 years. That area is largest for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a>, whose hazard keeps rising, and smallest for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, whose hazard stays at 0.139.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>dist_hazards <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb29-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">rep</span>(<span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span>, <span class="fu">length</span>(t)),</span>
+<span id="cb29-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
+<span id="cb29-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_haz,</span>
+<span id="cb29-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb29-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t)</span>
+<span id="cb29-7"><a aria-label="7"></a>)</span>
+<span id="cb29-8"><a aria-label="8"></a>time_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb29-9"><a aria-label="9"></a>dist_hazards <span class="sc">|&gt;</span></span>
+<span id="cb29-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(</span>
+<span id="cb29-11"><a aria-label="11"></a>    \(haz) tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> time_grid, <span class="at">hazard =</span> <span class="fu">haz</span>(time_grid))</span>
+<span id="cb29-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb29-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"dist"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb29-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dist =</span> <span class="fu">factor</span>(dist, <span class="fu">names</span>(dist_hazards))) <span class="sc">|&gt;</span></span>
+<span id="cb29-15"><a aria-label="15"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> dist, <span class="at">linetype =</span> dist)) <span class="sc">+</span></span>
+<span id="cb29-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb29-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
+<span id="cb29-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
+<span id="cb29-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Hazard (events per year)"</span>,</span>
+<span id="cb29-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb29-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
+<span id="cb29-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb29-23"><a aria-label="23"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb29-24"><a aria-label="24"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-compare" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;22: <a href="#/def-hazard">Hazards</a> of five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> that all have a <a href="#/def-median-survival">median</a> of 5 years.
+Figure&nbsp;23: <a href="#/def-hazard">Hazards</a> of five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> that all have a <a href="#/def-median-survival">median</a> of 5 years.
 </figcaption><div aria-describedby="fig-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Figure&nbsp;22: Hazards of five distributions that all have a median of 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png" alt="Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly." width="672"></a></p>
+<figure><p><a href="intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25" title="Figure&nbsp;23: Hazards of five distributions that all have a median of 5 years."><img data-src="intro-to-survival-analysis_files/figure-revealjs/surv-dist-compare-plot-1.png" alt="Hazards of five distributions over 0 to 15 years. The exponential hazard is flat. The Weibull hazard is a rising line. The gamma hazard rises and bends over. The log-logistic hazard rises to 0.2 at 5 years and then falls. The log-normal hazard peaks earlier and falls slowly." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2787,30 +2841,30 @@ Figure&nbsp;22: <a href="#/def-hazard">Hazards</a> of five <a href="https://morr
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>dist_survivals <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb28-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span> <span class="sc">*</span> t),</span>
-<span id="cb28-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb28-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_surv,</span>
-<span id="cb28-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb28-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t)</span>
-<span id="cb28-7"><a aria-label="7"></a>)</span>
-<span id="cb28-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb28-9"><a aria-label="9"></a>  <span class="at">Distribution =</span> <span class="fu">names</span>(dist_survivals),</span>
-<span id="cb28-10"><a aria-label="10"></a>  <span class="st">"Hazard over time"</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb28-11"><a aria-label="11"></a>    <span class="st">"constant"</span>,</span>
-<span id="cb28-12"><a aria-label="12"></a>    <span class="st">"rises along a line"</span>,</span>
-<span id="cb28-13"><a aria-label="13"></a>    <span class="st">"rises, then falls"</span>,</span>
-<span id="cb28-14"><a aria-label="14"></a>    <span class="st">"rises, then falls"</span>,</span>
-<span id="cb28-15"><a aria-label="15"></a>    <span class="st">"rises, then levels off"</span></span>
-<span id="cb28-16"><a aria-label="16"></a>  ),</span>
-<span id="cb28-17"><a aria-label="17"></a>  <span class="st">"S(2)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">2</span>)),</span>
-<span id="cb28-18"><a aria-label="18"></a>  <span class="st">"S(5)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">5</span>)),</span>
-<span id="cb28-19"><a aria-label="19"></a>  <span class="st">"S(10)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">10</span>))</span>
-<span id="cb28-20"><a aria-label="20"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb28-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>dist_survivals <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb30-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span> <span class="sc">*</span> t),</span>
+<span id="cb30-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb30-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_surv,</span>
+<span id="cb30-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb30-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t)</span>
+<span id="cb30-7"><a aria-label="7"></a>)</span>
+<span id="cb30-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb30-9"><a aria-label="9"></a>  <span class="at">Distribution =</span> <span class="fu">names</span>(dist_survivals),</span>
+<span id="cb30-10"><a aria-label="10"></a>  <span class="st">"Hazard over time"</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb30-11"><a aria-label="11"></a>    <span class="st">"constant"</span>,</span>
+<span id="cb30-12"><a aria-label="12"></a>    <span class="st">"rises along a line"</span>,</span>
+<span id="cb30-13"><a aria-label="13"></a>    <span class="st">"rises, then falls"</span>,</span>
+<span id="cb30-14"><a aria-label="14"></a>    <span class="st">"rises, then falls"</span>,</span>
+<span id="cb30-15"><a aria-label="15"></a>    <span class="st">"rises, then levels off"</span></span>
+<span id="cb30-16"><a aria-label="16"></a>  ),</span>
+<span id="cb30-17"><a aria-label="17"></a>  <span class="st">"S(2)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">2</span>)),</span>
+<span id="cb30-18"><a aria-label="18"></a>  <span class="st">"S(5)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">5</span>)),</span>
+<span id="cb30-19"><a aria-label="19"></a>  <span class="st">"S(10)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">10</span>))</span>
+<span id="cb30-20"><a aria-label="20"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb30-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-surv-dist-compare" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Shape of the <a href="#/def-hazard">hazard</a>, and chance of getting past 2, 5, and 10 years, for the same five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>.
+Table&nbsp;2: Shape of the <a href="#/def-hazard">hazard</a>, and chance of getting past 2, 5, and 10 years, for the same five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>.
 </figcaption><div aria-describedby="tbl-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

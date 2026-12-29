@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 2:27:41 (UTC)
+Last modified: 2026-12-29: 3:28:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2869,25 +2869,260 @@ The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lin
 >
 > where $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$ is the least-squares estimate obtained after deleting observation $i$.
 
-Because refitting the model $n$ times is expensive, [Equation 33](#eq-cooks-distance-def) has an equivalent closed-form expression that uses only quantities from the full-data fit:
-
-$$D_i = \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1-h_{ii}}
-\tag{34}$$
-
-where ${\hat{\varepsilon}'{}}_i$ is the [standardized residual](#def-stred) ([Definition 7](#def-stred)) and $h_{ii}$ is the leverage (diagonal of the [hat matrix](#def-hat-matrix), [Definition 4](#def-hat-matrix)).
+Refitting the model once for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is not necessary: [Theorem 7](#thm-cooks-distance-formula) computes every [Cook’s distance](#def-cooks-distance) from the single fit to the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). That [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) follows from the size of the change in the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 > **NOTE:**
 >
-> **Example 27** Consider a regression with $p = 2$ parameters. Suppose observation $i$ has standardized residual ${\hat{\varepsilon}'{}}_i = 2$ and leverage $h_{ii} = 0.3$. Applying [Equation 34](#eq-cooks-distance-formula),
+> **Lemma 1 (Leaving out one observation shifts the coefficient estimates by a multiple of its residual)** Fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), with a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ has:
+>
+> - [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, the entries of [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of $\mathbf{X}$ written as a [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+> - [residual](#def-resid-fitted) $\hat{\varepsilon}_i$, and
+> - [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii} < 1$.
+>
+> Leaving out this observation shifts the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ by a multiple of the residual $\hat{\varepsilon}_i$, to $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$:
+>
+> $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}}_{p \times 1} - \underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{p \times 1}
+> = -\frac{\hat{\varepsilon}_i}{1 - h_{ii}}
+> \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{p \times p}
+> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{p \times 1}
+> \tag{34}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $u \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$ be the [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ from the fit without it. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^*$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ with $y_i$ replaced by $u$.
+>
+> The [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) for the outcomes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^*$ is $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$: that [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) minimizes the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of squared [residuals](#def-resid-fitted) over the other $n- 1$ observations, and it makes the residual of observation $i$ equal to $u - u = 0$.
+>
+> The vectors $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^*$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ differ only in entry $i$, by $u - y_i$. The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the estimates is therefore:
+>
+> $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{{\mathbf{X}}^{\top}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^* - {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{{\mathbf{X}}^{\top}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(least squares formula, twice)}
+> \\ &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{{\mathbf{X}}^{\top}}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}
+> \\ &\quad \text{(factor out the shared matrices)}
+> \\ &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{\mathopen{}\left(u - y_i\right)\mathclose{}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(only entry } i \text{ differs)}
+> \\ &= {\mathopen{}\left(u - y_i\right)\mathclose{}}{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(move the scalar to the front)}
+> \end{aligned}
+> \tag{35}$$
+>
+> Next, multiply both sides of [Equation 35](#eq-loo-coef-change-u) by ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ on the left:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> &= {\mathopen{}\left(u - y_i\right)\mathclose{}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(multiply by } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
+> \\ u - \hat{y}_i
+> &= {\mathopen{}\left(u - y_i\right)\mathclose{}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(definitions of } u \text{ and the fitted value)}
+> \\ &= {\mathopen{}\left(u - y_i\right)\mathclose{}}h_{ii}
+> \\ &\quad \text{(definition of the leverage)}
+> \end{aligned}
+> \tag{36}$$
+>
+> The residual of observation $i$ is the difference between $y_i$ and $\hat{y}_i$, which we split at $u$:
+>
+> $$\begin{aligned}
+> \hat{\varepsilon}_i
+> &= y_i - \hat{y}_i
+> \\ &\quad \text{(definition of the residual)}
+> \\ &= {\mathopen{}\left(y_i - u\right)\mathclose{}} + {\mathopen{}\left(u - \hat{y}_i\right)\mathclose{}}
+> \\ &\quad \text{(split the difference at } u \text{)}
+> \\ &= {\mathopen{}\left(y_i - u\right)\mathclose{}} + {\mathopen{}\left(u - y_i\right)\mathclose{}}h_{ii}
+> \\ &\quad \text{(substitute for } u - \hat{y}_i \text{)}
+> \\ &= {\mathopen{}\left(y_i - u\right)\mathclose{}} - {\mathopen{}\left(y_i - u\right)\mathclose{}}h_{ii}
+> \\ &\quad \text{(reverse the second difference)}
+> \\ &= {\mathopen{}\left(y_i - u\right)\mathclose{}}{\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}
+> \\ &\quad \text{(factor out } y_i - u \text{)}
+> \end{aligned}
+> \tag{37}$$
+>
+> Dividing [Equation 37](#eq-loo-residual) by $-{\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}$ gives:
+>
+> $$u - y_i = -\frac{\hat{\varepsilon}_i}{1 - h_{ii}}
+> \tag{38}$$
+>
+> Substituting [Equation 38](#eq-loo-prediction-error) into [Equation 35](#eq-loo-coef-change-u) gives [Equation 34](#eq-loo-coef-change).
+
+> **NOTE:**
+>
+> **Example 27 (Leaving one baby out of the birthweight model)**
+>
+> [Table 8](#tbl-loo-coef-change) leaves out the first baby in the birthweight [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compares two calculations of the change in each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact). One refits the model to the other babies. The other uses [Equation 34](#eq-loo-coef-change), with no refitting.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > x_mat <- model.matrix(bw_lm2)
+> > bw_without_1 <- dplyr::slice(bw, -1)
+> > bw_refit <- update(bw_lm2, data = bw_without_1)
+> > change_refit <- coef(bw_refit) - coef(bw_lm2)
+> >
+> > xtx_inverse <- crossprod(x_mat) |> solve()
+> > loo_scale <- resid(bw_lm2)[[1]] / (1 - hatvalues(bw_lm2)[[1]])
+> > change_matrix <- -loo_scale * xtx_inverse %*% x_mat[1, ]
+> > change_formula <- drop(change_matrix)
+> > change_errors <- abs(change_refit - change_formula)
+> > change_gap <- max(change_errors)
+> > stopifnot(change_gap < 1e-6)
+> > coef_names <- names(change_refit)
+> >
+> > loo_columns <- c("Coefficient", "By refitting", "By the formula")
+> > tibble::tibble(
+> >   term = coef_names,
+> >   refit = change_refit,
+> >   formula = change_formula
+> > ) |>
+> >   knitr::kable(digits = 2, col.names = loo_columns)
+> > ```
+> >
+> > | Coefficient | By refitting | By the formula |
+> > |:------------|-------------:|---------------:|
+> > | (Intercept) |      -752.57 |        -752.57 |
+> > | sexmale     |       752.57 |         752.57 |
+> > | age         |        18.89 |          18.89 |
+> > | sexmale:age |       -18.89 |         -18.89 |
+> >
+> > Table 8: Change in each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the birthweight model when the first baby is left out, in g for the first two coefficients and in g per week for the other two. The two calculations agree.
+
+> **NOTE:**
+>
+> **Theorem 7 (Cook’s distance combines the standardized residual and the leverage)** For a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), suppose [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ has [standardized residual](#def-stred) ${\hat{\varepsilon}'{}}_i$ and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii} < 1$. Its [Cook’s distance](#def-cooks-distance) is [\[1, p. 102\]](#ref-dobson4e):
+>
+> $$D_i = \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1-h_{ii}}
+> \tag{39}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $c \stackrel{\text{def}}{=}\hat{\varepsilon}_i / {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}$, so that [Lemma 1](#lem-loo-coef-change) gives:
+>
+> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= -c\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \tag{40}$$
+>
+> The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of [Equation 33](#eq-cooks-distance-def) is then:
+>
+> $$\begin{aligned}
+> & {{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}^{\top}{\mathbf{X}}^{\top} \mathbf{X}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> \\ &= {\mathopen{}\left(-c\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}^{\top}{\mathbf{X}}^{\top} \mathbf{X}\mathopen{}\left(-c\,{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}
+> \\ &\quad \text{(substitute the change in the coefficients)}
+> \\ &= c^2\,{\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}^{\top}{\mathbf{X}}^{\top} \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(move both scalars to the front)}
+> \\ &= c^2\,{\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(a matrix times its inverse is the identity)}
+> \\ &= c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}{\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(transpose of a product)}
+> \\ &= c^2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+> \\ &\quad \text{(the inverse is symmetric)}
+> \\ &= c^2\,h_{ii}
+> \\ &\quad \text{(definition of the leverage)}
+> \end{aligned}
+> \tag{41}$$
+>
+> Squaring [Equation 13](#eq-stred-leverage) and solving for the squared [residual](#def-resid-fitted) gives:
+>
+> $$\hat{\varepsilon}_i^2 = ({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2 {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}
+> \tag{42}$$
+>
+> [Cook’s distance](#def-cooks-distance) is therefore:
+>
+> $$\begin{aligned}
+> D_i
+> &= \frac{c^2\,h_{ii}}{p\,\hat{\sigma}^2}
+> \\ &\quad \text{(substitute the numerator)}
+> \\ &= \frac{\hat{\varepsilon}_i^2}{{\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}^{2}} \cdot \frac{h_{ii}}{p\,\hat{\sigma}^2}
+> \\ &\quad \text{(definition of } c \text{)}
+> \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2 {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}}{{\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}^{2}} \cdot \frac{h_{ii}}{p\,\hat{\sigma}^2}
+> \\ &\quad \text{(substitute the squared residual)}
+> \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2}{1 - h_{ii}} \cdot \frac{h_{ii}}{p\,\hat{\sigma}^2}
+> \\ &\quad \text{(cancel one factor } 1 - h_{ii} \text{)}
+> \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2}{1 - h_{ii}} \cdot \frac{h_{ii}}{p}
+> \\ &\quad \text{(cancel } \hat{\sigma}^2 \text{)}
+> \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1 - h_{ii}}
+> \\ &\quad \text{(swap the denominators)}
+> \end{aligned}
+> \tag{43}$$
+
+> **NOTE:**
+>
+> **Example 28** Consider a regression with $p = 2$ parameters. Suppose observation $i$ has standardized residual ${\hat{\varepsilon}'{}}_i = 2$ and leverage $h_{ii} = 0.3$. Applying [Equation 39](#eq-cooks-distance-formula),
 >
 > $$D_i = \frac{(2)^2}{2} \cdot \frac{0.3}{1 - 0.3} = 2 \cdot 0.43 \approx 0.86.$$
 
-[Equation 34](#eq-cooks-distance-formula) shows that influence has two ingredients:
+[Equation 39](#eq-cooks-distance-formula) shows that influence has two ingredients:
 
 - **Residual size** ($({\hat{\varepsilon}'{}}_i)^2$): a poorly fitted observation pushes $D_i$ up regardless of its leverage.
 - **Leverage** ($h_{ii}/(1-h_{ii})$): high leverage amplifies the effect of even a moderate residual.
 
-An observation must be both unusual in its predictor values *and* poorly fitted to have a large Cook’s distance.
+The two parts multiply, so an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that the model fits exactly has a Cook’s distance of zero, whatever its [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage). An observation does not need to be unusual in both ways to have a large Cook’s distance.
+
+> **NOTE:**
+>
+> **Example 29 (One unusual part is enough for a large Cook’s distance)**
+>
+> Show R code
+>
+> ``` downlit
+> cooks_p <- 2
+> cooks_n <- 20
+> cooks_cases <- tibble::tribble(
+>   ~case, ~leverage, ~std_resid,
+>   "A", 0.9, 1,
+>   "B", 0.15, 4
+> ) |>
+>   dplyr::mutate(
+>     distance = std_resid^2 / cooks_p * leverage / (1 - leverage)
+>   )
+> cooks_values <- sprintf("%.2f", cooks_cases$distance)
+> both_above_one <- all(cooks_cases$distance > 1)
+> stopifnot(both_above_one)
+> cooks_cases
+> ```
+>
+> Take a regression with $p = 2$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and $n= 20$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so the mean [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is $p/n= 0.1$. Two of the observations are:
+>
+> - **Observation A**: its [standardized residual](#def-stred) is only 1, but its leverage is 0.9.
+> - **Observation B**: its leverage is only 0.15, but its standardized residual is 4.
+>
+> [Theorem 7](#thm-cooks-distance-formula) gives their [Cook’s distances](#def-cooks-distance):
+>
+> $$\begin{aligned}
+> D_A &= \frac{1^2}{2} \cdot \frac{0.9}{1 - 0.9}
+> \\ &= 4.50
+> \\ D_B &= \frac{4^2}{2} \cdot \frac{0.15}{1 - 0.15}
+> \\ &\approx 1.41
+> \end{aligned}
+> \tag{44}$$
+>
+> Both are larger than 1. Observation A is influential although the model fits it well. Observation B is influential although its leverage is less than twice the mean. [Figure 38](#fig-cooks-one-part) shows both observations beyond the curve where Cook’s distance equals 1.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > curve_at_one <- function(leverage) {
+> >   sqrt(cooks_p * (1 - leverage) / leverage)
+> > }
+> > cooks_limits <- c(0.05, 0.98)
+> > cooks_cases |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = leverage, y = std_resid) +
+> >   ggplot2::geom_function(fun = curve_at_one, xlim = cooks_limits) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_text(ggplot2::aes(label = case), nudge_y = 0.4) +
+> >   ggplot2::labs(
+> >     x = "Leverage",
+> >     y = "Size of the standardized residual"
+> >   )
+> > ```
+> >
+> > [![Falling curve of standardized residual size against leverage, where Cook's distance equals 1. Observation A, at leverage 0.9 and size 1, and observation B, at leverage 0.15 and size 4, both lie above the curve.](linear-model-diagnostics_files/figure-revealjs/cooks-one-part-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/cooks-one-part-plot-1.png "Figure 38: The curve holds the pairs of leverage and standardized residual that give a Cook’s distance of exactly 1 when p = 2. Observations A and B are beyond it, so each has a Cook’s distance larger than 1.")
+> >
+> > Figure 38: The curve holds the [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) and [standardized residual](#def-stred) that give a [Cook’s distance](#def-cooks-distance) of exactly 1 when $p = 2$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) A and B are beyond it, so each has a Cook’s distance larger than 1.
 
 #### Cook’s distance plot
 
@@ -2896,11 +3131,11 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 > **Definition 19 (Cook’s distance plot)** A **Cook’s distance plot** draws a vertical line for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), from 0 up to its [Cook’s distance](#def-cooks-distance), at the position of the observation in the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[6\]](#ref-wiktionary_plot), [\[21\]](#ref-wikipedia_cook_s_distance). The tops of the lines are the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space):
 >
 > $$\mathopen{}\left(i, D_i\right)\mathclose{}, \quad i = 1, \ldots, n
-> \tag{35}$$
+> \tag{45}$$
 
 > **NOTE:**
 >
-> **Example 28 (One line of a Cook’s distance plot)** [Figure 38](#fig-bw-cooks-distance) is the [Cook’s distance plot](#def-cooks-distance-plot) for the birthweight [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the first baby (a girl born at 36 weeks) has [Cook’s distance](#def-cooks-distance) $D_1 = 0.14$. So the plot has a vertical line at 1, from 0 up to 0.14.
+> **Example 30 (One line of a Cook’s distance plot)** [Figure 39](#fig-bw-cooks-distance) is the [Cook’s distance plot](#def-cooks-distance-plot) for the birthweight [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the birthweight [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact), the first baby (a girl born at 36 weeks) has [Cook’s distance](#def-cooks-distance) $D_1 = 0.14$. So the plot has a vertical line at 1, from 0 up to 0.14.
 >
 > > **NOTE:**
 > >
@@ -2910,11 +3145,11 @@ An observation must be both unusual in its predictor values *and* poorly fitted 
 > > autoplot(bw_lm2, which = 4, ncol = 1) |> print()
 > > ```
 > >
-> > [![Spike plot of Cook's distance for each of 24 observations. Observation 13 has the largest value, about 0.54. Every other value is below 0.15.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-47-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-47-1.png "Figure 38: Cook’s distance for birthweight model with interactions")
+> > [![Spike plot of Cook's distance for each of 24 observations. Observation 13 has the largest value, about 0.54. Every other value is below 0.15.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-47-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-47-1.png "Figure 39: Cook’s distance for birthweight model with interactions")
 > >
-> > Figure 38: [Cook’s distance](#def-cooks-distance) for `birthweight` [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
+> > Figure 39: [Cook’s distance](#def-cooks-distance) for `birthweight` [model with interactions](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
 
-We can visualize Cook’s distances for all observations using `autoplot` with `which = 4` ([Figure 38](#fig-bw-cooks-distance)).
+We can visualize Cook’s distances for all observations using `autoplot` with `which = 4` ([Figure 39](#fig-bw-cooks-distance)).
 
 A commonly cited rule of thumb [\[1, Sec. 6.3\]](#ref-dobson4e) flags observation $i$ as influential if
 
@@ -2924,7 +3159,7 @@ A more conservative threshold is $D_i > 4/n$ [\[22\]](#ref-bollen1990regression)
 
 Observations exceeding either threshold warrant closer inspection: check whether they represent genuine data or recording errors, and consider refitting the model with and without them to assess sensitivity.
 
-[Figure 39](#fig-hers-cooks-distance) shows [Cook’s distances](#def-cooks-distance) for the HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The largest is 0.047, for observation 1526, which is far below 1. The threshold $4/n$ is only 0.0015 in such a large [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and 157 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exceed it, so there it is a way to choose observations to look at, not a sign of a problem.
+[Figure 40](#fig-hers-cooks-distance) shows [Cook’s distances](#def-cooks-distance) for the HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The largest is 0.047, for observation 1526, which is far below 1. The threshold $4/n$ is only 0.0015 in such a large [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and 157 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) exceed it, so there it is a way to choose observations to look at, not a sign of a problem.
 
 > **NOTE:**
 >
@@ -2934,9 +3169,9 @@ Observations exceeding either threshold warrant closer inspection: check whether
 > autoplot(hers_lm_diag, which = 4, ncol = 1) |> print()
 > ```
 >
-> [![Cook's distance for each of the HERS observations. Almost all are below 0.01. The three largest, labeled 1526, 1020 and 778, are about 0.047, 0.031 and 0.029.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-48-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-48-1.png "Figure 39: Cook’s distance for the HERS interaction model")
+> [![Cook's distance for each of the HERS observations. Almost all are below 0.01. The three largest, labeled 1526, 1020 and 778, are about 0.047, 0.031 and 0.029.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-48-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-48-1.png "Figure 40: Cook’s distance for the HERS interaction model")
 >
-> Figure 39: [Cook’s distance](#def-cooks-distance) for the HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model
+> Figure 40: [Cook’s distance](#def-cooks-distance) for the HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model
 
 The [residuals-versus-leverage plot](#def-resid-vs-leverage-plot) ([Figure 34](#fig-bw_lm2_resid-vs-leverage)) also displays [Cook’s distance](#def-cooks-distance) contours as curved dashed lines when we draw it with `plot(bw_lm2, which = 5)` instead of [`autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html). An [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) lying near or beyond a contour line has substantial influence on the fit.
 
@@ -2958,7 +3193,7 @@ cooks.distance(bw_lm2)
 
 > **NOTE:**
 >
-> **Exercise 2** Verify [Equation 34](#eq-cooks-distance-formula) for the observations in `bw_lm2`: compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) values.
+> **Exercise 2** Verify [Equation 39](#eq-cooks-distance-formula) for the observations in `bw_lm2`: compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) values.
 
 > **NOTE:**
 >
@@ -3014,7 +3249,7 @@ A large [residual](#def-resid-fitted) can show that an observation is an [outlie
 > The **externally studentized residual** (also called the **jackknife residual**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is its [residual](#def-resid-fitted) divided by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that does not use observation $i$ [\[23, Sec. 7.3\]](#ref-faraway2002practical), [\[24\]](#ref-wikipedia_externally_studentized_residual):
 >
 > $$t_i \stackrel{\text{def}}{=}\frac{\hat{\varepsilon}_i}{\hat{\sigma}_{(-i)} \sqrt{1 - h_{ii}}}
-> \tag{36}$$
+> \tag{46}$$
 >
 > Here $\hat{\sigma}_{(-i)}$ is the estimated residual standard deviation from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) without observation $i$.
 
@@ -3022,7 +3257,7 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 
 > **NOTE:**
 >
-> **Example 29 (An outlier in the WCGS cholesterol data)**
+> **Example 31 (An outlier in the WCGS cholesterol data)**
 >
 > Show R code
 >
@@ -3051,7 +3286,7 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 > slope_without <- coef(chol_refit)[["bmi"]]
 > ```
 >
-> [Figure 40](#fig-wcgs-outlier) plots cholesterol against body mass index for 3,142 men in the Western Collaborative Group Study. One man’s cholesterol was 645 mg/dL. The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) 233 mg/dL for his body mass index, and his [externally studentized residual](#def-external-stred) is 9.7.
+> [Figure 41](#fig-wcgs-outlier) plots cholesterol against body mass index for 3,142 men in the Western Collaborative Group Study. One man’s cholesterol was 645 mg/dL. The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) 233 mg/dL for his body mass index, and his [externally studentized residual](#def-external-stred) is 9.7.
 >
 > After a [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni) for testing every man, the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for his [residual](#def-resid-fitted) is less than 0.001. The next largest residual has a corrected p-value of 0.054.
 >
@@ -3090,9 +3325,9 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Scatterplot of cholesterol against body mass index for the WCGS men. Almost all points lie between 100 and 400 mg/dL. One highlighted point is far above the others, at 645 mg/dL and a body mass index of 30. Two fitted lines, with and without that man, rise slowly and nearly overlap.](linear-model-diagnostics_files/figure-revealjs/wcgs-outlier-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/wcgs-outlier-plot-1.png "Figure 40: Cholesterol rises slowly with body mass index among the men in the WCGS data. The large red dot is the man with the highest cholesterol.")
+> > [![Scatterplot of cholesterol against body mass index for the WCGS men. Almost all points lie between 100 and 400 mg/dL. One highlighted point is far above the others, at 645 mg/dL and a body mass index of 30. Two fitted lines, with and without that man, rise slowly and nearly overlap.](linear-model-diagnostics_files/figure-revealjs/wcgs-outlier-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/wcgs-outlier-plot-1.png "Figure 41: Cholesterol rises slowly with body mass index among the men in the WCGS data. The large red dot is the man with the highest cholesterol.")
 > >
-> > Figure 40: Cholesterol rises slowly with body mass index among the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The large red dot is the man with the highest cholesterol.
+> > Figure 41: Cholesterol rises slowly with body mass index among the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The large red dot is the man with the highest cholesterol.
 >
 > This man is an [outlier](#def-lm-outlier), but he has little influence on the fit. His [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is 2.9 times the mean leverage, but it is still only 0.0018. His [Cook’s distance](#def-cooks-distance) is 0.08. Leaving him out changes the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) from 1.20 to 1.08 mg/dL per kg/m².
 
@@ -3102,7 +3337,7 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 >
 > An [outlier](#def-lm-outlier) is far from the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line. An influential [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) changes the fitted line when we leave it out. An observation can be either one without the other:
 >
-> - The man in [Example 29](#exm-wcgs-outlier) is an outlier with little influence, because 3,141 other men also determine the line.
+> - The man in [Example 31](#exm-wcgs-outlier) is an outlier with little influence, because 3,141 other men also determine the line.
 > - An observation with high [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) can pull the line toward itself. Its [residual](#def-resid-fitted) is then small, so a plot of the residuals can hide it.
 >
 > The [externally studentized residual](#def-external-stred) helps with the second problem, because its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) without the observation in question.
@@ -3115,7 +3350,7 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 > 2.  Ask why the value is so unusual. The answer can be more interesting than the rest of the analysis.
 > 3.  If you leave the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) out of the model, say so in the report. Don’t exclude [outliers](#def-lm-outlier) automatically.
 >
-> It is also useful to report the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with and without the observation, as in [Example 29](#exm-wcgs-outlier).
+> It is also useful to report the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with and without the observation, as in [Example 31](#exm-wcgs-outlier).
 
 ## 4.3 Diagnostics constructed by hand
 
@@ -3135,7 +3370,7 @@ bw <-
 
 ##### Residuals vs fitted
 
-[Figure 41](#fig-bw-hand-resid-fitted) plots the [residuals](#def-resid-fitted) against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value):
+[Figure 42](#fig-bw-hand-resid-fitted) plots the [residuals](#def-resid-fitted) against the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value):
 
 > **NOTE:**
 >
@@ -3155,13 +3390,13 @@ bw <-
 >   )
 > ```
 >
-> [![Scatter plot of residuals against fitted values from about 2550 to 3340 grams, with a line at 0. The points for girls and boys scatter between -250 and 280 grams on both sides of the line, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-resid-fitted-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-resid-fitted-plot-1.png "Figure 41: Residuals versus fitted values for the interaction model of the birthweight data")
+> [![Scatter plot of residuals against fitted values from about 2550 to 3340 grams, with a line at 0. The points for girls and boys scatter between -250 and 280 grams on both sides of the line, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-resid-fitted-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-resid-fitted-plot-1.png "Figure 42: Residuals versus fitted values for the interaction model of the birthweight data")
 >
-> Figure 41: [Residuals](#def-resid-fitted) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> Figure 42: [Residuals](#def-resid-fitted) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 ##### Standardized residuals vs fitted
 
-[Figure 42](#fig-bw-hand-stred-fitted) plots the [standardized residuals](#def-stred):
+[Figure 43](#fig-bw-hand-stred-fitted) plots the [standardized residuals](#def-stred):
 
 > **NOTE:**
 >
@@ -3181,13 +3416,13 @@ bw <-
 >   )
 > ```
 >
-> [![Scatter plot of standardized residuals against fitted values, with a line at 0. The points for girls and boys lie between -1.5 and 1.9 on both sides of the line, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-fitted-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-fitted-plot-1.png "Figure 42: Standardized residuals versus fitted values for the interaction model of the birthweight data")
+> [![Scatter plot of standardized residuals against fitted values, with a line at 0. The points for girls and boys lie between -1.5 and 1.9 on both sides of the line, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-fitted-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-fitted-plot-1.png "Figure 43: Standardized residuals versus fitted values for the interaction model of the birthweight data")
 >
-> Figure 42: [Standardized residuals](#def-stred) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> Figure 43: [Standardized residuals](#def-stred) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 ##### Standardized residuals vs gestational age
 
-[Figure 43](#fig-bw-hand-stred-age) puts gestational age on the horizontal axis instead:
+[Figure 44](#fig-bw-hand-stred-age) puts gestational age on the horizontal axis instead:
 
 > **NOTE:**
 >
@@ -3207,13 +3442,13 @@ bw <-
 >   )
 > ```
 >
-> [![Scatter plot of standardized residuals against gestational age from 35 to 42 weeks, with a line at 0. The points lie between -1.5 and 1.9. The largest residual, 1.9, belongs to the only baby born at 35 weeks.](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-age-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-age-plot-1.png "Figure 43: Standardized residuals versus gestational age for the interaction model of the birthweight data")
+> [![Scatter plot of standardized residuals against gestational age from 35 to 42 weeks, with a line at 0. The points lie between -1.5 and 1.9. The largest residual, 1.9, belongs to the only baby born at 35 weeks.](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-age-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-stred-age-plot-1.png "Figure 44: Standardized residuals versus gestational age for the interaction model of the birthweight data")
 >
-> Figure 43: [Standardized residuals](#def-stred) versus gestational age for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> Figure 44: [Standardized residuals](#def-stred) versus gestational age for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 ##### `sqrt(abs(std_resid))` vs fitted
 
-[Figure 44](#fig-bw-hand-scale-loc) shows the same points as `autoplot(bw_lm2, 3)`.
+[Figure 45](#fig-bw-hand-scale-loc) shows the same points as `autoplot(bw_lm2, 3)`.
 
 > **NOTE:**
 >
@@ -3233,9 +3468,9 @@ bw <-
 >   )
 > ```
 >
-> [![Scatter plot of the square root of the absolute standardized residual against the fitted value, with a line at 0. The points lie between about 0.25 and 1.4, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-scale-loc-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-scale-loc-plot-1.png "Figure 44: Scale-location plot built by hand for the interaction model of the birthweight data")
+> [![Scatter plot of the square root of the absolute standardized residual against the fitted value, with a line at 0. The points lie between about 0.25 and 1.4, with no clear trend.](linear-model-diagnostics_files/figure-revealjs/bw-hand-scale-loc-plot-1.png)](linear-model-diagnostics_files/figure-revealjs/bw-hand-scale-loc-plot-1.png "Figure 45: Scale-location plot built by hand for the interaction model of the birthweight data")
 >
-> Figure 44: [Scale-location plot](#def-scale-location-plot) built by hand for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> Figure 45: [Scale-location plot](#def-scale-location-plot) built by hand for the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
 ## 4.4 Diagnostics for the independence assumption
 

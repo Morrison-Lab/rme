@@ -1777,36 +1777,85 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-partial-pooling-blp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Mean squared errors for Aitkin County)</strong></span> Use the estimates from <a href="#/exm-radon-shrinkage" class="quarto-xref">Example&nbsp;24</a> as if they were the true values: <span class="math inline">\(\sigma_\alpha^2 = 0.0886\)</span>, <span class="math inline">\(\sigma^2 = 0.587\)</span>, and <span class="math inline">\(n_j = 4\)</span>, so <span class="math inline">\(\sigma^2 / n_j = 0.14675\)</span>. By <a href="#/lem-partial-pooling-blp" class="quarto-xref">Lemma&nbsp;1</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}} = (c - 1)^2 \cdot 0.0886 + c^2 \cdot 0.14675\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 25 (Mean squared errors for Aitkin County)</strong></span> Use the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> from <a href="#/exm-radon-shrinkage" class="quarto-xref">Example&nbsp;24</a> as if they were the true values. The proof of <a href="#/lem-partial-pooling-blp" class="quarto-xref">Lemma&nbsp;1</a> then gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">mean squared error</a> of each <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictor</a>:</p>
+<p><span id="eq-partial-pooling-aitkin"><span class="math display">\[
+\begin{aligned}
+{\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
+&amp;= (c - 1)^2 \sigma_\alpha^2 + c^2 \frac{\sigma^2}{{n_{j}}}
+&amp;&amp; \text{(proof of the lemma)}
+\\ &amp;= (c - 1)^2 \cdot 0.0886 + c^2 \cdot \frac{0.587}{4}
+&amp;&amp; \text{(substitute)}
+\end{aligned}
+\tag{39}\]</span></span></p>
+<p><a href="#/tbl-partial-pooling-blp" class="quarto-xref">Table&nbsp;1</a> has its value for three choices of <span class="math inline">\(c\)</span>, and <a href="#/fig-partial-pooling-blp" class="quarto-xref">Figure&nbsp;9</a> draws it for every <span class="math inline">\(c\)</span> from 0 to 1.</p>
+<div id="tbl-partial-pooling-blp" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-partial-pooling-blp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">Mean squared errors</a> of three <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictors</a> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level in Aitkin County.
+</figcaption><div aria-describedby="tbl-partial-pooling-blp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead><tr class="header">
-<th>Predictor</th>
-<th><span class="math inline">\(c\)</span></th>
-<th><span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}\)</span></th>
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: center;"><span class="math inline">\(c\)</span></th>
+<th style="text-align: center;"><span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>Complete pooling</td>
-<td>0</td>
-<td><span class="math inline">\(0.0886\)</span></td>
+<td style="text-align: left;"><a href="#/def-complete-pooling">Complete pooling</a></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(0.0886\)</span></td>
 </tr>
 <tr class="even">
-<td>No pooling</td>
-<td>1</td>
-<td><span class="math inline">\(0.1468\)</span></td>
+<td style="text-align: left;"><a href="#/def-no-pooling">No pooling</a></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(0.1468\)</span></td>
 </tr>
 <tr class="odd">
-<td>Partial pooling</td>
-<td><span class="math inline">\(0.0886 / (0.0886 + 0.14675) \approx 0.3765\)</span></td>
-<td><span class="math inline">\(\approx 0.0552\)</span></td>
+<td style="text-align: left;"><a href="#/def-partial-pooling">Partial pooling</a></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{0.0886}{0.0886 + 0.587/4} \approx 0.3765\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.0552\)</span></td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>between_var <span class="ot">&lt;-</span> radon_vc[<span class="dv">1</span>]</span>
+<span id="cb26-2"><a aria-label="2"></a>within_var <span class="ot">&lt;-</span> radon_vc[<span class="dv">2</span>] <span class="sc">/</span> radon_n[[<span class="st">"AITKIN"</span>]]</span>
+<span id="cb26-3"><a aria-label="3"></a>pooling_mse <span class="ot">&lt;-</span> <span class="cf">function</span>(weight) {</span>
+<span id="cb26-4"><a aria-label="4"></a>  (weight <span class="sc">-</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> between_var <span class="sc">+</span> weight<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> within_var</span>
+<span id="cb26-5"><a aria-label="5"></a>}</span>
+<span id="cb26-6"><a aria-label="6"></a>pooling_choices <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb26-7"><a aria-label="7"></a>  <span class="sc">~</span>method, <span class="sc">~</span>weight,</span>
+<span id="cb26-8"><a aria-label="8"></a>  <span class="st">"Complete pooling"</span>, <span class="dv">0</span>,</span>
+<span id="cb26-9"><a aria-label="9"></a>  <span class="st">"Partial pooling"</span>, between_var <span class="sc">/</span> (between_var <span class="sc">+</span> within_var),</span>
+<span id="cb26-10"><a aria-label="10"></a>  <span class="st">"No pooling"</span>, <span class="dv">1</span></span>
+<span id="cb26-11"><a aria-label="11"></a>)</span>
+<span id="cb26-12"><a aria-label="12"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(pooling_choices) <span class="sc">+</span></span>
+<span id="cb26-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> weight, <span class="at">y =</span> <span class="fu">pooling_mse</span>(weight)) <span class="sc">+</span></span>
+<span id="cb26-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> pooling_mse) <span class="sc">+</span></span>
+<span id="cb26-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb26-16"><a aria-label="16"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> method, <span class="at">shape =</span> method), <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb26-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb26-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb26-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Weight c"</span>, <span class="at">y =</span> <span class="st">"Mean squared error"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb26-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-partial-pooling-blp" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-partial-pooling-blp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-mse" class="cross-site-xref">Mean squared error</a> of a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictor</a> of Aitkin County’s <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level, by the weight <span class="math inline">\(c\)</span> that it gives to the county’s own <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a>.
+</figcaption><div aria-describedby="fig-partial-pooling-blp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/partial-pooling-blp-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Mean squared error of a predictor of Aitkin County’s mean log radon level, by the weight c that it gives to the county’s own sample mean."><img data-src="intro-multilevel-models_files/figure-revealjs/partial-pooling-blp-plot-1.png" alt="A U-shaped curve of mean squared error against the weight c. Complete pooling is the dot at c = 0, and no pooling is the dot at c = 1. Partial pooling is the dot at the bottom of the curve, near c = 0.38." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 <p>The partial-pooling weight matches the <span class="math inline">\(w_j \approx 0.377\)</span> of <a href="#/exm-radon-shrinkage" class="quarto-xref">Example&nbsp;24</a>, and its mean squared error is smaller than that of either extreme.</p>
 </div>
 </section></section><section><section id="adding-predictors-to-a-multilevel-model" class="title-slide slide level1 center" data-number="4"><h1>
@@ -1821,7 +1870,7 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 <p><strong>Video lecture</strong></p>
 </div>
 <div class="callout-content">
-<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-06-01.mp4"><em>Multilevel Models II</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture17MultilevelModelsII.pdf">slides</a>) covers adding county-level uranium as a group-level predictor for the radon data, and multilevel <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> with <code>glmer()</code> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<p>David Rocke’s Epi 204 lecture <a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-06-01.mp4"><em>Multilevel Models II</em></a> (<a href="https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture17MultilevelModelsII.pdf">slides</a>) covers adding county-level uranium as a <a href="#/def-group-level-predictor">group-level predictor</a> for the radon <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: describes what a lecture covers --> and multilevel <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> with <code>glmer()</code> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1838,29 +1887,143 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 </div>
 </div>
 </div>
-<p>Covariates enter a multilevel model as <a href="#/def-fixed-effect">fixed effects</a>, and their coefficients can also vary by group <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>. For house <span class="math inline">\(i\)</span> in county <span class="math inline">\(j\)</span> with floor <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_{ij}\)</span>:</p>
+<p><a href="../chapters/Intro-to-GLMs.html#def-predictors">Covariates</a> enter a multilevel model as <a href="#/def-fixed-effect">fixed effects</a>, and their coefficients can also vary by group <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>.</p>
+</section><section class="slide level2"><div id="def-varying-intercept" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 15 (Varying-intercept model)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Varying-intercept model -->
+<p>Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span>, and let <span class="math inline">\(x_{ij}\)</span> be the value of its <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>. A <strong>varying-intercept model</strong> gives each group its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a>, <span class="math inline">\(\beta_{0} + \alpha_j\)</span>, and gives all groups the same <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, <span class="math inline">\(\beta_{1}\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>:</p>
+<p><span id="eq-varying-intercept"><span class="math display">\[
+Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \beta_{1} x_{ij} + \epsilon_{ij}
+\tag{40}\]</span></span></p>
+<p>where:</p>
 <ul>
-<li>the <strong>varying-intercept</strong> model is <span class="math inline">\(Y_{ij} = \beta_0 + \alpha_j + \beta_1 x_{ij} + \epsilon_{ij}\)</span>;</li>
-<li>the <strong>varying-intercept, varying-slope</strong> model is <span class="math inline">\(Y_{ij} = \beta_0 + \alpha_j + (\beta_1 + \gamma_j) x_{ij} + \epsilon_{ij}\)</span>, where each county’s pair <span class="math inline">\((\alpha_j, \gamma_j)\)</span> is <a href="https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn" class="cross-site-xref">bivariate normal</a> with mean zero.</li>
-</ul></section><section class="slide level2"><div id="exm-radon-floor" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Radon by floor of measurement)</strong></span> &nbsp;</p>
+<li>
+<span class="math inline">\(\alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}\)</span> is the <a href="#/def-random-effect">random effect</a> of group <span class="math inline">\(j\)</span>;</li>
+<li>
+<span class="math inline">\(\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the random effects.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-radon-floor" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26 (Radon by floor, with a varying intercept term for each county)</strong></span> In the radon <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> of <a href="#/exm-radon-data" class="quarto-xref">Example&nbsp;19</a>, let <span class="math inline">\(x_{ij}\)</span> be 0 if house <span class="math inline">\(i\)</span> in county <span class="math inline">\(j\)</span> was measured in the basement, and 1 if it was measured on the first floor. The <a href="#/def-varying-intercept">varying-intercept model</a> gives:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>radon_lmer1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(log_radon <span class="sc">~</span> floor <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> county), <span class="at">data =</span> radon)</span>
-<span id="cb26-2"><a aria-label="2"></a>radon_lmer2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(log_radon <span class="sc">~</span> floor <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> floor <span class="sc">|</span> county), <span class="at">data =</span> radon)</span>
-<span id="cb26-3"><a aria-label="3"></a><span class="fu">fixef</span>(radon_lmer1)</span>
-<span id="cb26-4"><a aria-label="4"></a><span class="co">#&gt; (Intercept)       floor </span></span>
-<span id="cb26-5"><a aria-label="5"></a><span class="co">#&gt;    1.492393   -0.662889</span></span>
-<span id="cb26-6"><a aria-label="6"></a><span class="fu">VarCorr</span>(radon_lmer2)</span>
-<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt;  Groups   Name        Std.Dev. Corr  </span></span>
-<span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt;  county   (Intercept) 0.3371         </span></span>
-<span id="cb26-9"><a aria-label="9"></a><span class="co">#&gt;           floor       0.3285   -0.37 </span></span>
-<span id="cb26-10"><a aria-label="10"></a><span class="co">#&gt;  Residual             0.7168</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>radon_lmer1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(log_radon <span class="sc">~</span> floor <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> county), <span class="at">data =</span> radon)</span>
+<span id="cb27-2"><a aria-label="2"></a><span class="fu">fixef</span>(radon_lmer1)</span>
+<span id="cb27-3"><a aria-label="3"></a><span class="co">#&gt; (Intercept)       floor </span></span>
+<span id="cb27-4"><a aria-label="4"></a><span class="co">#&gt;    1.492393   -0.662889</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In the varying-intercept model, measurements on the first floor average about 0.66 lower on the log scale than basement measurements in the same county, a ratio of <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{(\right\}\mathclose{}}-0.66) \approx 0.52\)</span>. The varying-slope model lets that difference vary by county.</p>
-<p>To compare the two models, <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> refits both by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a> and computes a <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">anova</span>(radon_lmer1, radon_lmer2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>check_converged <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb28-2"><a aria-label="2"></a>  problem_code <span class="ot">&lt;-</span> model<span class="sc">@</span>optinfo<span class="sc">$</span>conv<span class="sc">$</span>lme4<span class="sc">$</span>code</span>
+<span id="cb28-3"><a aria-label="3"></a>  converged <span class="ot">&lt;-</span> <span class="fu">is.null</span>(problem_code)</span>
+<span id="cb28-4"><a aria-label="4"></a>  <span class="fu">stopifnot</span>(converged)</span>
+<span id="cb28-5"><a aria-label="5"></a>}</span>
+<span id="cb28-6"><a aria-label="6"></a><span class="fu">check_converged</span>(radon_lmer1)</span>
+<span id="cb28-7"><a aria-label="7"></a>radon_floor_slope <span class="ot">&lt;-</span> <span class="fu">fixef</span>(radon_lmer1)[[<span class="st">"floor"</span>]]</span>
+<span id="cb28-8"><a aria-label="8"></a>radon_floor_ratio <span class="ot">&lt;-</span> <span class="fu">exp</span>(radon_floor_slope)</span>
+<span id="cb28-9"><a aria-label="9"></a><span class="fu">c</span>(<span class="at">slope =</span> radon_floor_slope, <span class="at">ratio =</span> radon_floor_ratio)</span>
+<span id="cb28-10"><a aria-label="10"></a><span class="co">#&gt;     slope     ratio </span></span>
+<span id="cb28-11"><a aria-label="11"></a><span class="co">#&gt; -0.662889  0.515360</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(\hat{\beta}_{1} \approx -0.66\)</span>. So within a county, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> first-floor mean of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level equals the basement <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> minus 0.66. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the first-floor geometric mean to the basement geometric mean is:</p>
+<p><span id="eq-radon-floor-ratio"><span class="math display">\[
+{\operatorname{exp}\mathopen{}\left\{-0.66\right\}\mathclose{}} \approx 0.52
+\tag{41}\]</span></span></p>
+<p><a href="#/fig-varying-intercept" class="quarto-xref">Figure&nbsp;10</a> shows the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> of three counties.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>floor_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Basement"</span>, <span class="st">"First floor"</span>)</span>
+<span id="cb29-2"><a aria-label="2"></a>county_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb29-3"><a aria-label="3"></a>  county_coefs <span class="ot">&lt;-</span> <span class="fu">coef</span>(model)<span class="sc">$</span>county[radon_three, ]</span>
+<span id="cb29-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">county =</span> radon_three, <span class="at">floor =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb29-5"><a aria-label="5"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb29-6"><a aria-label="6"></a>      <span class="at">log_radon =</span> county_coefs[county, <span class="st">"(Intercept)"</span>] <span class="sc">+</span></span>
+<span id="cb29-7"><a aria-label="7"></a>        county_coefs[county, <span class="st">"floor"</span>] <span class="sc">*</span> floor</span>
+<span id="cb29-8"><a aria-label="8"></a>    )</span>
+<span id="cb29-9"><a aria-label="9"></a>}</span>
+<span id="cb29-10"><a aria-label="10"></a>plot_county_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb29-11"><a aria-label="11"></a>  <span class="fu">county_lines</span>(model) <span class="sc">|&gt;</span></span>
+<span id="cb29-12"><a aria-label="12"></a>    ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb29-13"><a aria-label="13"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb29-14"><a aria-label="14"></a>      <span class="at">x =</span> floor, <span class="at">y =</span> log_radon, <span class="at">color =</span> county, <span class="at">shape =</span> county</span>
+<span id="cb29-15"><a aria-label="15"></a>    ) <span class="sc">+</span></span>
+<span id="cb29-16"><a aria-label="16"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb29-17"><a aria-label="17"></a>    ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb29-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">labels =</span> floor_labels) <span class="sc">+</span></span>
+<span id="cb29-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb29-20"><a aria-label="20"></a>      <span class="at">x =</span> <span class="st">"Floor of the measurement"</span>,</span>
+<span id="cb29-21"><a aria-label="21"></a>      <span class="at">y =</span> <span class="st">"Estimated mean log radon level"</span>,</span>
+<span id="cb29-22"><a aria-label="22"></a>      <span class="at">color =</span> <span class="st">"County"</span>, <span class="at">shape =</span> <span class="st">"County"</span></span>
+<span id="cb29-23"><a aria-label="23"></a>    )</span>
+<span id="cb29-24"><a aria-label="24"></a>}</span>
+<span id="cb29-25"><a aria-label="25"></a><span class="fu">plot_county_lines</span>(radon_lmer1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-varying-intercept" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-varying-intercept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level by floor in three counties, from the <a href="#/def-varying-intercept">varying-intercept model</a>. The lines start at different heights and are parallel, because every county has the same <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>.
+</figcaption><div aria-describedby="fig-varying-intercept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/varying-intercept-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Estimated mean log radon level by floor in three counties, from the varying-intercept model. The lines start at different heights and are parallel, because every county has the same slope."><img data-src="intro-multilevel-models_files/figure-revealjs/varying-intercept-plot-1.png" alt="Three parallel falling lines, one for each county, from the basement to the first floor. Lac Qui Parle is highest, Hennepin is in the middle, and Aitkin is lowest." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="def-varying-slope" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 16 (Varying-intercept, varying-slope model)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Varying-intercept, varying-slope model -->
+<p>Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span>, and let <span class="math inline">\(x_{ij}\)</span> be the value of its <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>. A <strong>varying-intercept, varying-slope model</strong> gives each group its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept</a>, <span class="math inline">\(\beta_{0} + \alpha_j\)</span>, and its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>, <span class="math inline">\(\beta_{1} + \gamma_j\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 13]</a></span>:</p>
+<p><span id="eq-varying-slope"><span class="math display">\[
+Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \mathopen{}\left(\beta_{1} + \gamma_j\right)\mathclose{} x_{ij} + \epsilon_{ij}
+\tag{42}\]</span></span></p>
+<p>where:</p>
+<ul>
+<li>
+<span class="math inline">\(\mathopen{}\left(\alpha_j, \gamma_j\right)\mathclose{}\)</span> are the <a href="#/def-random-effect">random effects</a> of group <span class="math inline">\(j\)</span>, which have a <a href="https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn" class="cross-site-xref">bivariate Gaussian distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> of zero, and are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the other groups’ random effects;</li>
+<li>
+<span class="math inline">\(\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a>, independent of the random effects.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-varying-slope" class="theorem example">
+<p><span class="theorem-title"><strong>Example 27 (Radon by floor, with a varying slope for each county)</strong></span> The <a href="#/def-varying-slope">varying-intercept, varying-slope model</a> lets the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between floors in <a href="#/exm-radon-floor" class="quarto-xref">Example&nbsp;26</a> vary by county:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>radon_lmer2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(log_radon <span class="sc">~</span> floor <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">+</span> floor <span class="sc">|</span> county), <span class="at">data =</span> radon)</span>
+<span id="cb30-2"><a aria-label="2"></a><span class="fu">VarCorr</span>(radon_lmer2)</span>
+<span id="cb30-3"><a aria-label="3"></a><span class="co">#&gt;  Groups   Name        Std.Dev. Corr  </span></span>
+<span id="cb30-4"><a aria-label="4"></a><span class="co">#&gt;  county   (Intercept) 0.3371         </span></span>
+<span id="cb30-5"><a aria-label="5"></a><span class="co">#&gt;           floor       0.3285   -0.37 </span></span>
+<span id="cb30-6"><a aria-label="6"></a><span class="co">#&gt;  Residual             0.7168</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><a href="#/fig-varying-slope" class="quarto-xref">Figure&nbsp;11</a> shows the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> of the same three counties.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">check_converged</span>(radon_lmer2)</span>
+<span id="cb31-2"><a aria-label="2"></a><span class="fu">plot_county_lines</span>(radon_lmer2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-varying-slope" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-varying-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> mean <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> radon level by floor in three counties, from the <a href="#/def-varying-slope">varying-intercept, varying-slope model</a>. The lines are not parallel, because each county has its own <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a>.
+</figcaption><div aria-describedby="fig-varying-slope-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/varying-slope-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Estimated mean log radon level by floor in three counties, from the varying-intercept, varying-slope model. The lines are not parallel, because each county has its own slope."><img data-src="intro-multilevel-models_files/figure-revealjs/varying-slope-plot-1.png" alt="Three falling lines, one for each county, from the basement to the first floor. The lines have different slopes." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-radon-slope-lrt" class="theorem example">
+<p><span class="theorem-title"><strong>Example 28 (The radon data do not show that the floor slopes vary by county)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two fitted models by a test and two criteria, which are single numbers -->
+<p>To compare the models in <a href="#/exm-radon-floor" class="quarto-xref">Example&nbsp;26</a> and <a href="#/exm-varying-slope" class="quarto-xref">Example&nbsp;27</a>, <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> refits both by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a> and computes a <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio test</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>radon_slope_lrt <span class="ot">&lt;-</span> <span class="fu">anova</span>(radon_lmer1, radon_lmer2)</span>
+<span id="cb32-2"><a aria-label="2"></a>radon_slope_lrt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1869,35 +2032,101 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 </div>
 </div>
 </div>
-<p>The varying-slope model adds two parameters (the slope variance and its <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> with the intercept), and the likelihood ratio test gives <span class="math inline">\(p \approx 0.26\)</span>. Because the null value of the slope variance, zero, is on the boundary of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space" class="cross-site-xref">parameter space</a>, this <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref"><span class="math inline">\(p\)</span>-value</a> is conservative <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>; <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> also favor the simpler model.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>radon_slope_p <span class="ot">&lt;-</span> radon_slope_lrt[[<span class="st">"Pr(&gt;Chisq)"</span>]][[<span class="dv">2</span>]]</span>
+<span id="cb33-2"><a aria-label="2"></a>radon_slope_df <span class="ot">&lt;-</span> radon_slope_lrt[[<span class="st">"Df"</span>]][[<span class="dv">2</span>]]</span>
+<span id="cb33-3"><a aria-label="3"></a>aic_rise <span class="ot">&lt;-</span> <span class="fu">diff</span>(radon_slope_lrt<span class="sc">$</span>AIC)</span>
+<span id="cb33-4"><a aria-label="4"></a>bic_rise <span class="ot">&lt;-</span> <span class="fu">diff</span>(radon_slope_lrt<span class="sc">$</span>BIC)</span>
+<span id="cb33-5"><a aria-label="5"></a><span class="fu">stopifnot</span>(radon_slope_df <span class="sc">==</span> <span class="dv">2</span>, aic_rise <span class="sc">&gt;</span> <span class="dv">0</span>, bic_rise <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb33-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">p =</span> radon_slope_p, <span class="at">aic_rise =</span> aic_rise, <span class="at">bic_rise =</span> bic_rise)</span>
+<span id="cb33-7"><a aria-label="7"></a><span class="co">#&gt;         p  aic_rise  bic_rise </span></span>
+<span id="cb33-8"><a aria-label="8"></a><span class="co">#&gt;  0.263933  1.335881 10.982453</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="#/def-varying-slope">varying-intercept, varying-slope model</a> adds two <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>: the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> and their <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> with the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept terms</a>. The likelihood ratio test gives <span class="math inline">\(p \approx 0.26\)</span>. The null value of the slope variance, zero, is on the boundary of the <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space" class="cross-site-xref">parameter space</a>, so this <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref"><span class="math inline">\(p\)</span>-value</a> is conservative <!-- check-term-links: allow: it describes a p-value that is too large, not a confidence interval --> <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> are also smaller for the <a href="#/def-varying-intercept">varying-intercept model</a>.</p>
+</div>
+</section><section class="slide level2"><div id="def-group-level-predictor" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 17 (Group-level predictor)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: no-entry: Group-level predictor -->
+<p>A <strong>group-level predictor</strong> is a <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> that has the same value, <span class="math inline">\(u_j\)</span>, for every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in group <span class="math inline">\(j\)</span> <span class="citation" data-cites="gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 12]</a></span>:</p>
+<p><span id="eq-group-level-predictor"><span class="math display">\[
+x_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
+\tag{43}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-radon-uranium" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (A county-level predictor)</strong></span> Soil uranium is measured once per county, so it is a <strong>group-level predictor</strong>. Adding it to the varying-intercept model:</p>
+<p><span class="theorem-title"><strong>Example 29 (A county-level predictor)</strong></span> Soil uranium is measured once per county, so it is a <a href="#/def-group-level-predictor">group-level predictor</a>. The floor of the measurement is not: it differs between houses in the same county. We add uranium to the <a href="#/def-varying-intercept">varying-intercept model</a> of <a href="#/exm-radon-floor" class="quarto-xref">Example&nbsp;26</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>radon_lmer3 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
-<span id="cb28-2"><a aria-label="2"></a>  log_radon <span class="sc">~</span> floor <span class="sc">+</span> log_uranium <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> county),</span>
-<span id="cb28-3"><a aria-label="3"></a>  <span class="at">data =</span> radon</span>
-<span id="cb28-4"><a aria-label="4"></a>)</span>
-<span id="cb28-5"><a aria-label="5"></a><span class="fu">fixef</span>(radon_lmer3)</span>
-<span id="cb28-6"><a aria-label="6"></a><span class="co">#&gt; (Intercept)       floor log_uranium </span></span>
-<span id="cb28-7"><a aria-label="7"></a><span class="co">#&gt;    1.496157   -0.638778    0.697499</span></span>
-<span id="cb28-8"><a aria-label="8"></a><span class="fu">VarCorr</span>(radon_lmer3) <span class="sc">|&gt;</span> <span class="fu">as.data.frame</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div data-pagedtable="false">
-  <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["grp"],"name":[1],"type":["chr"],"align":["left"]},{"label":["var1"],"name":[2],"type":["chr"],"align":["left"]},{"label":["var2"],"name":[3],"type":["chr"],"align":["left"]},{"label":["vcov"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["sdcor"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"county","2":"(Intercept)","3":"NA","4":"0.0218053","5":"0.147666"},{"1":"Residual","2":"NA","3":"NA","4":"0.5306507","5":"0.728458"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
-  </script>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>radon_lmer3 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(</span>
+<span id="cb34-2"><a aria-label="2"></a>  log_radon <span class="sc">~</span> floor <span class="sc">+</span> log_uranium <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> county),</span>
+<span id="cb34-3"><a aria-label="3"></a>  <span class="at">data =</span> radon</span>
+<span id="cb34-4"><a aria-label="4"></a>)</span>
+<span id="cb34-5"><a aria-label="5"></a><span class="fu">fixef</span>(radon_lmer3)</span>
+<span id="cb34-6"><a aria-label="6"></a><span class="co">#&gt; (Intercept)       floor log_uranium </span></span>
+<span id="cb34-7"><a aria-label="7"></a><span class="co">#&gt;    1.496157   -0.638778    0.697499</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">check_converged</span>(radon_lmer3)</span>
+<span id="cb35-2"><a aria-label="2"></a>county_variance <span class="ot">&lt;-</span> <span class="cf">function</span>(model) {</span>
+<span id="cb35-3"><a aria-label="3"></a>  <span class="fu">VarCorr</span>(model)<span class="sc">$</span>county[[<span class="dv">1</span>]]</span>
+<span id="cb35-4"><a aria-label="4"></a>}</span>
+<span id="cb35-5"><a aria-label="5"></a>between_before <span class="ot">&lt;-</span> <span class="fu">county_variance</span>(radon_lmer1)</span>
+<span id="cb35-6"><a aria-label="6"></a>between_after <span class="ot">&lt;-</span> <span class="fu">county_variance</span>(radon_lmer3)</span>
+<span id="cb35-7"><a aria-label="7"></a>within_before <span class="ot">&lt;-</span> <span class="fu">sigma</span>(radon_lmer1)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb35-8"><a aria-label="8"></a>within_after <span class="ot">&lt;-</span> <span class="fu">sigma</span>(radon_lmer3)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb35-9"><a aria-label="9"></a>between_share <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> between_after <span class="sc">/</span> between_before</span>
+<span id="cb35-10"><a aria-label="10"></a><span class="fu">stopifnot</span>(between_share <span class="sc">&gt;</span> <span class="fl">0.5</span>)</span>
+<span id="cb35-11"><a aria-label="11"></a><span class="fu">c</span>(</span>
+<span id="cb35-12"><a aria-label="12"></a>  <span class="at">between_before =</span> between_before, <span class="at">between_after =</span> between_after,</span>
+<span id="cb35-13"><a aria-label="13"></a>  <span class="at">within_before =</span> within_before, <span class="at">within_after =</span> within_after</span>
+<span id="cb35-14"><a aria-label="14"></a>)</span>
+<span id="cb35-15"><a aria-label="15"></a><span class="co">#&gt; between_before  between_after  within_before   within_after </span></span>
+<span id="cb35-16"><a aria-label="16"></a><span class="co">#&gt;      0.0994823      0.0218053      0.5267563      0.5306507</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> between counties, <span class="math inline">\(\hat{\sigma}_\alpha^2\)</span>, falls from 0.099 without uranium to 0.022 with it. The estimated variance within counties, <span class="math inline">\(\hat{\sigma}^2\)</span>, barely changes: it is 0.527 without uranium and 0.531 with it. So county uranium accounts for 78% of the variance between counties that the varying-intercept model estimated. <a href="#/fig-radon-uranium" class="quarto-xref">Figure&nbsp;12</a> shows why.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>county_coefs <span class="ot">&lt;-</span> <span class="fu">coef</span>(radon_lmer1)<span class="sc">$</span>county</span>
+<span id="cb36-2"><a aria-label="2"></a>county_uranium <span class="ot">&lt;-</span> radon <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">distinct</span>(county, log_uranium) <span class="sc">|&gt;</span></span>
+<span id="cb36-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb36-5"><a aria-label="5"></a>    <span class="at">county_name =</span> <span class="fu">as.character</span>(county),</span>
+<span id="cb36-6"><a aria-label="6"></a>    <span class="at">intercept =</span> county_coefs[county_name, <span class="st">"(Intercept)"</span>]</span>
+<span id="cb36-7"><a aria-label="7"></a>  )</span>
+<span id="cb36-8"><a aria-label="8"></a>uranium_fit <span class="ot">&lt;-</span> <span class="fu">fixef</span>(radon_lmer3)</span>
+<span id="cb36-9"><a aria-label="9"></a>county_uranium <span class="sc">|&gt;</span></span>
+<span id="cb36-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb36-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> log_uranium, <span class="at">y =</span> intercept) <span class="sc">+</span></span>
+<span id="cb36-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb36-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(</span>
+<span id="cb36-14"><a aria-label="14"></a>    <span class="at">intercept =</span> uranium_fit[[<span class="st">"(Intercept)"</span>]],</span>
+<span id="cb36-15"><a aria-label="15"></a>    <span class="at">slope =</span> uranium_fit[[<span class="st">"log_uranium"</span>]]</span>
+<span id="cb36-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb36-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb36-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Log soil uranium in the county"</span>,</span>
+<span id="cb36-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Estimated county intercept"</span></span>
+<span id="cb36-20"><a aria-label="20"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-radon-uranium" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-radon-uranium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercepts</a> of the 85 counties in the <a href="#/def-varying-intercept">varying-intercept model</a> without uranium, against each county’s <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> soil uranium. The line is the estimated mean log radon level in the basement at each value of log uranium, from the model that includes uranium.
+</figcaption><div aria-describedby="fig-radon-uranium-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/radon-uranium-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: Estimated intercepts of the 85 counties in the varying-intercept model without uranium, against each county’s log soil uranium. The line is the estimated mean log radon level in the basement at each value of log uranium, from the model that includes uranium."><img data-src="intro-multilevel-models_files/figure-revealjs/radon-uranium-plot-1.png" alt="Scatterplot of the estimated county intercepts against log uranium, one dot per county. The dots tend to rise from left to right, scattered around a rising straight line." width="672"></a></p>
+</figure>
 </div>
 </div>
 </div>
-<p>The estimated between-county variance falls from about 0.099 without uranium to about 0.022 with it, while the within-county variance barely changes: county uranium explains most of the differences between counties.</p>
+</div>
+</figure>
+</div>
 </div>
 </section></section><section><section id="multilevel-logistic-regression" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Multilevel logistic regression</h1>
 
 </section><section class="slide level2"><p><a href="#/def-random-effect">Random effects</a> can be added to any generalized linear model.</p>
 </section><section class="slide level2"><div id="def-glmm" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Generalized linear mixed model, GLMM)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 18 (Generalized linear mixed model, GLMM)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a class of models; @eq-glmm shows one member -->
 <!-- check-example-placement: allow: @eq-glmm and @exm-cbpp follow -->
 <p>A <strong>generalized linear mixed model</strong> (<strong>GLMM</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> with <a href="#/def-random-effect">random effects</a> added to its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="dobson4e gelman2006data wikipedia_generalized_linear_mixed_model wikipedia_glmm"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 14]</a>, <a href="#/references" role="doc-biblioref" onclick="">[20]</a>, <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>.</p>
@@ -1907,25 +2136,25 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 {\operatorname{log}\mathopen{}\left\{\frac{\pi_{ij}}{1 - \pi_{ij}}\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \alpha_j,
 \qquad
 \alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}
-\tag{39}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p><span class="citation" data-cites="dobson4e gelman2006data"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13, Ch. 14]</a></span>. Each group’s <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> are multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\)</span>, so about 95% of groups have odds within a factor of <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}\)</span> of the odds for a typical group <span class="citation" data-cites="rocke2021epi204"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </section><section class="slide level2"><div id="exm-cbpp" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Contagious bovine pleuropneumonia)</strong></span> The <code>cbpp</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> record the number of new cases of contagious bovine pleuropneumonia in 15 herds of zebu cattle in Ethiopia, each observed in up to four periods. The herds are a sample of all herds, so we model herd as a random effect and period as a <a href="#/def-fixed-effect">fixed effect</a>:</p>
+<p><span class="theorem-title"><strong>Example 30 (Contagious bovine pleuropneumonia)</strong></span> The <code>cbpp</code> data in the <code>lme4</code> package <span class="citation" data-cites="bates2015lme4"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> record the number of new cases of contagious bovine pleuropneumonia in 15 herds of zebu cattle in Ethiopia, each observed in up to four periods. The herds are a sample of all herds, so we model herd as a random effect and period as a <a href="#/def-fixed-effect">fixed effect</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>cbpp_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(</span>
-<span id="cb29-2"><a aria-label="2"></a>  <span class="fu">cbind</span>(incidence, size <span class="sc">-</span> incidence) <span class="sc">~</span> period <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> herd),</span>
-<span id="cb29-3"><a aria-label="3"></a>  <span class="at">family =</span> binomial,</span>
-<span id="cb29-4"><a aria-label="4"></a>  <span class="at">data =</span> cbpp</span>
-<span id="cb29-5"><a aria-label="5"></a>)</span>
-<span id="cb29-6"><a aria-label="6"></a><span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients</span>
-<span id="cb29-7"><a aria-label="7"></a><span class="co">#&gt;              Estimate Std. Error  z value    Pr(&gt;|z|)</span></span>
-<span id="cb29-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept) -1.398343   0.231214 -6.04783 1.46810e-09</span></span>
-<span id="cb29-9"><a aria-label="9"></a><span class="co">#&gt; period2     -0.991925   0.303151 -3.27205 1.06769e-03</span></span>
-<span id="cb29-10"><a aria-label="10"></a><span class="co">#&gt; period3     -1.128216   0.322830 -3.49477 4.74475e-04</span></span>
-<span id="cb29-11"><a aria-label="11"></a><span class="co">#&gt; period4     -1.579745   0.422049 -3.74304 1.81808e-04</span></span>
-<span id="cb29-12"><a aria-label="12"></a><span class="fu">VarCorr</span>(cbpp_glmer)</span>
-<span id="cb29-13"><a aria-label="13"></a><span class="co">#&gt;  Groups Name        Std.Dev.</span></span>
-<span id="cb29-14"><a aria-label="14"></a><span class="co">#&gt;  herd   (Intercept) 0.6421</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>cbpp_glmer <span class="ot">&lt;-</span> <span class="fu">glmer</span>(</span>
+<span id="cb37-2"><a aria-label="2"></a>  <span class="fu">cbind</span>(incidence, size <span class="sc">-</span> incidence) <span class="sc">~</span> period <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> herd),</span>
+<span id="cb37-3"><a aria-label="3"></a>  <span class="at">family =</span> binomial,</span>
+<span id="cb37-4"><a aria-label="4"></a>  <span class="at">data =</span> cbpp</span>
+<span id="cb37-5"><a aria-label="5"></a>)</span>
+<span id="cb37-6"><a aria-label="6"></a><span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients</span>
+<span id="cb37-7"><a aria-label="7"></a><span class="co">#&gt;              Estimate Std. Error  z value    Pr(&gt;|z|)</span></span>
+<span id="cb37-8"><a aria-label="8"></a><span class="co">#&gt; (Intercept) -1.398343   0.231214 -6.04783 1.46810e-09</span></span>
+<span id="cb37-9"><a aria-label="9"></a><span class="co">#&gt; period2     -0.991925   0.303151 -3.27205 1.06769e-03</span></span>
+<span id="cb37-10"><a aria-label="10"></a><span class="co">#&gt; period3     -1.128216   0.322830 -3.49477 4.74475e-04</span></span>
+<span id="cb37-11"><a aria-label="11"></a><span class="co">#&gt; period4     -1.579745   0.422049 -3.74304 1.81808e-04</span></span>
+<span id="cb37-12"><a aria-label="12"></a><span class="fu">VarCorr</span>(cbpp_glmer)</span>
+<span id="cb37-13"><a aria-label="13"></a><span class="co">#&gt;  Groups Name        Std.Dev.</span></span>
+<span id="cb37-14"><a aria-label="14"></a><span class="co">#&gt;  herd   (Intercept) 0.6421</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The estimated herd <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is <span class="math inline">\(\hat{\sigma}_\alpha \approx 0.642\)</span>, so about 95% of herds have odds of a new case between <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-2 \times 0.642\right\}\mathclose{}} \approx 0.28\)</span> and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{2 \times 0.642\right\}\mathclose{}} \approx 3.6\)</span> times those of a typical herd. Holding herd fixed, the odds of a new case in period 4 are <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.58\right\}\mathclose{}} \approx 0.21\)</span> times the odds in period 1.</p>
@@ -1936,60 +2165,60 @@ c &amp;= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2 / n_j}
 
 </section><section class="slide level2"><p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a <a href="#/def-mixed-model">mixed-effects</a> <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> compare <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> within one group. Some questions are about the whole <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> instead, such as how much an intervention would reduce the average <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> across all herds.</p>
 </section><section class="slide level2"><div id="def-marginal-model" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Marginal model, population-averaged model)</strong></span> Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(j\)</span> in cluster <span class="math inline">\(i\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\)</span> be its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, and let <span class="math inline">\(g\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a>. A <strong>marginal model</strong> (or <strong><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>-averaged model</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for the mean outcome averaged over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of clusters, with no <a href="#/def-random-effect">random effects</a>:</p>
-<p><span id="eq-marginal-model"><span class="math display">\[g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{40}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 19 (Marginal model, population-averaged model)</strong></span> Let <span class="math inline">\(Y_{ij}\)</span> be the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(j\)</span> in cluster <span class="math inline">\(i\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\)</span> be its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a>, and let <span class="math inline">\(g\)</span> be a <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a>. A <strong>marginal model</strong> (or <strong><a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a>-averaged model</strong>) is a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> for the mean outcome averaged over the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population" class="cross-site-xref">population</a> of clusters, with no <a href="#/def-random-effect">random effects</a>:</p>
+<p><span id="eq-marginal-model"><span class="math display">\[g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{45}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-marginal-model" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (A typical herd and the average herd)</strong></span> The <a href="#/def-mixed-model">mixed model</a> in <a href="#/exm-cbpp" class="quarto-xref">Example&nbsp;28</a> has a separate <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case for each herd. A typical herd has <span class="math inline">\(\alpha_j = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 31 (A typical herd and the average herd)</strong></span> The <a href="#/def-mixed-model">mixed model</a> in <a href="#/exm-cbpp" class="quarto-xref">Example&nbsp;30</a> has a separate <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case for each herd. A typical herd has <span class="math inline">\(\alpha_j = 0\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>cbpp_eta <span class="ot">&lt;-</span> <span class="fu">fixef</span>(cbpp_glmer)[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">fixef</span>(cbpp_glmer)[<span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb30-2"><a aria-label="2"></a>cbpp_sd <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">VarCorr</span>(cbpp_glmer)<span class="sc">$</span>herd, <span class="st">"stddev"</span>)</span>
-<span id="cb30-3"><a aria-label="3"></a>average_prob <span class="ot">&lt;-</span> <span class="cf">function</span>(eta, herd_sd) {</span>
-<span id="cb30-4"><a aria-label="4"></a>  integrand <span class="ot">&lt;-</span> <span class="cf">function</span>(a) <span class="fu">plogis</span>(eta <span class="sc">+</span> a) <span class="sc">*</span> <span class="fu">dnorm</span>(a, <span class="at">sd =</span> herd_sd)</span>
-<span id="cb30-5"><a aria-label="5"></a>  <span class="fu">integrate</span>(integrand, <span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)<span class="sc">$</span>value</span>
-<span id="cb30-6"><a aria-label="6"></a>}</span>
-<span id="cb30-7"><a aria-label="7"></a>cbpp_typical <span class="ot">&lt;-</span> <span class="fu">plogis</span>(cbpp_eta)</span>
-<span id="cb30-8"><a aria-label="8"></a>cbpp_average <span class="ot">&lt;-</span> <span class="fu">vapply</span>(cbpp_eta, average_prob, <span class="fu">numeric</span>(<span class="dv">1</span>), <span class="at">herd_sd =</span> cbpp_sd)</span>
-<span id="cb30-9"><a aria-label="9"></a>odds_ratio <span class="ot">&lt;-</span> <span class="cf">function</span>(prob, reference) {</span>
-<span id="cb30-10"><a aria-label="10"></a>  <span class="fu">exp</span>(<span class="fu">qlogis</span>(prob) <span class="sc">-</span> <span class="fu">qlogis</span>(reference))</span>
-<span id="cb30-11"><a aria-label="11"></a>}</span>
-<span id="cb30-12"><a aria-label="12"></a>cbpp_average_or <span class="ot">&lt;-</span> <span class="fu">odds_ratio</span>(cbpp_average[<span class="dv">4</span>], cbpp_average[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>cbpp_eta <span class="ot">&lt;-</span> <span class="fu">fixef</span>(cbpp_glmer)[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">fixef</span>(cbpp_glmer)[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb38-2"><a aria-label="2"></a>cbpp_sd <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">VarCorr</span>(cbpp_glmer)<span class="sc">$</span>herd, <span class="st">"stddev"</span>)</span>
+<span id="cb38-3"><a aria-label="3"></a>average_prob <span class="ot">&lt;-</span> <span class="cf">function</span>(eta, herd_sd) {</span>
+<span id="cb38-4"><a aria-label="4"></a>  integrand <span class="ot">&lt;-</span> <span class="cf">function</span>(a) <span class="fu">plogis</span>(eta <span class="sc">+</span> a) <span class="sc">*</span> <span class="fu">dnorm</span>(a, <span class="at">sd =</span> herd_sd)</span>
+<span id="cb38-5"><a aria-label="5"></a>  <span class="fu">integrate</span>(integrand, <span class="sc">-</span><span class="cn">Inf</span>, <span class="cn">Inf</span>)<span class="sc">$</span>value</span>
+<span id="cb38-6"><a aria-label="6"></a>}</span>
+<span id="cb38-7"><a aria-label="7"></a>cbpp_typical <span class="ot">&lt;-</span> <span class="fu">plogis</span>(cbpp_eta)</span>
+<span id="cb38-8"><a aria-label="8"></a>cbpp_average <span class="ot">&lt;-</span> <span class="fu">vapply</span>(cbpp_eta, average_prob, <span class="fu">numeric</span>(<span class="dv">1</span>), <span class="at">herd_sd =</span> cbpp_sd)</span>
+<span id="cb38-9"><a aria-label="9"></a>odds_ratio <span class="ot">&lt;-</span> <span class="cf">function</span>(prob, reference) {</span>
+<span id="cb38-10"><a aria-label="10"></a>  <span class="fu">exp</span>(<span class="fu">qlogis</span>(prob) <span class="sc">-</span> <span class="fu">qlogis</span>(reference))</span>
+<span id="cb38-11"><a aria-label="11"></a>}</span>
+<span id="cb38-12"><a aria-label="12"></a>cbpp_average_or <span class="ot">&lt;-</span> <span class="fu">odds_ratio</span>(cbpp_average[<span class="dv">4</span>], cbpp_average[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In period 1, its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> probability is <span class="math inline">\({\operatorname{expit}\mathopen{}\left\{-1.398\right\}\mathclose{}} = 0.198\)</span>. Averaging the probability over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the herd effects, <span class="math inline">\({\operatorname{N}\mathopen{}\left(0, 0.642^2\right)\mathclose{}}\)</span>, gives 0.216. The average is larger because the <a href="../chapters/binary-outcome-associations.html#def-expit">inverse logit function</a> is not linear: a herd with a large positive effect gains more probability than a herd with an equally negative effect loses.</p>
-<p>In period 4, the two probabilities are 0.048 and 0.057. The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> for period 4 versus period 1 is therefore 0.206 for a typical herd, and 0.221 for the population-averaged probabilities. <a href="#/fig-marginal-model" class="quarto-xref">Figure&nbsp;9</a> shows both sets of probabilities.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>cbpp_probs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb31-2"><a aria-label="2"></a>  <span class="at">period =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">times =</span> <span class="dv">2</span>),</span>
-<span id="cb31-3"><a aria-label="3"></a>  <span class="at">version =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Typical herd"</span>, <span class="st">"Population average"</span>), <span class="at">each =</span> <span class="dv">4</span>),</span>
-<span id="cb31-4"><a aria-label="4"></a>  <span class="at">prob =</span> <span class="fu">c</span>(cbpp_typical, cbpp_average)</span>
-<span id="cb31-5"><a aria-label="5"></a>)</span>
-<span id="cb31-6"><a aria-label="6"></a>cbpp_herds <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">herd =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">period =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb31-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-8"><a aria-label="8"></a>    <span class="at">prob =</span> <span class="fu">plogis</span>(cbpp_eta[period] <span class="sc">+</span> <span class="fu">ranef</span>(cbpp_glmer)<span class="sc">$</span>herd[herd, <span class="dv">1</span>])</span>
-<span id="cb31-9"><a aria-label="9"></a>  )</span>
-<span id="cb31-10"><a aria-label="10"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(cbpp_probs) <span class="sc">+</span></span>
-<span id="cb31-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> period, <span class="at">y =</span> prob) <span class="sc">+</span></span>
-<span id="cb31-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb31-13"><a aria-label="13"></a>    <span class="at">data =</span> cbpp_herds,</span>
-<span id="cb31-14"><a aria-label="14"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> herd),</span>
-<span id="cb31-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="st">"grey75"</span></span>
-<span id="cb31-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">linetype =</span> version), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb31-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(</span>
-<span id="cb31-19"><a aria-label="19"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Typical herd"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Population average"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
-<span id="cb31-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
-<span id="cb31-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Period"</span>, <span class="at">y =</span> <span class="st">"Probability of a new case"</span>, <span class="at">linetype =</span> <span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb31-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb31-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In period 4, the two probabilities are 0.048 and 0.057. The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> for period 4 versus period 1 is therefore 0.206 for a typical herd, and 0.221 for the population-averaged probabilities. <a href="#/fig-marginal-model" class="quarto-xref">Figure&nbsp;13</a> shows both sets of probabilities.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>cbpp_probs <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb39-2"><a aria-label="2"></a>  <span class="at">period =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb39-3"><a aria-label="3"></a>  <span class="at">version =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Typical herd"</span>, <span class="st">"Population average"</span>), <span class="at">each =</span> <span class="dv">4</span>),</span>
+<span id="cb39-4"><a aria-label="4"></a>  <span class="at">prob =</span> <span class="fu">c</span>(cbpp_typical, cbpp_average)</span>
+<span id="cb39-5"><a aria-label="5"></a>)</span>
+<span id="cb39-6"><a aria-label="6"></a>cbpp_herds <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">herd =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">period =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb39-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb39-8"><a aria-label="8"></a>    <span class="at">prob =</span> <span class="fu">plogis</span>(cbpp_eta[period] <span class="sc">+</span> <span class="fu">ranef</span>(cbpp_glmer)<span class="sc">$</span>herd[herd, <span class="dv">1</span>])</span>
+<span id="cb39-9"><a aria-label="9"></a>  )</span>
+<span id="cb39-10"><a aria-label="10"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(cbpp_probs) <span class="sc">+</span></span>
+<span id="cb39-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> period, <span class="at">y =</span> prob) <span class="sc">+</span></span>
+<span id="cb39-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb39-13"><a aria-label="13"></a>    <span class="at">data =</span> cbpp_herds,</span>
+<span id="cb39-14"><a aria-label="14"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> herd),</span>
+<span id="cb39-15"><a aria-label="15"></a>    <span class="at">colour =</span> <span class="st">"grey75"</span></span>
+<span id="cb39-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">linetype =</span> version), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb39-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(</span>
+<span id="cb39-19"><a aria-label="19"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Typical herd"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Population average"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
+<span id="cb39-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Period"</span>, <span class="at">y =</span> <span class="st">"Probability of a new case"</span>, <span class="at">linetype =</span> <span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb39-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb39-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-marginal-model" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-marginal-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case by period. Each thin line is one herd.
+Figure&nbsp;13: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new case by period. Each thin line is one herd.
 </figcaption><div aria-describedby="fig-marginal-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-multilevel-models_files/figure-revealjs/marginal-model-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Estimated probability of a new case by period. Each thin line is one herd."><img data-src="intro-multilevel-models_files/figure-revealjs/marginal-model-plot-1.png" alt="Probability of a new case against period, 1 to 4. Fifteen thin gray lines, one per herd, start between 0.11 and 0.39 in period 1 and fall to between 0.02 and 0.12 in period 4. A solid line for a typical herd falls from 0.20 to 0.05, and a dashed line for the population average lies just above it, from 0.22 to 0.06." width="672"></a></p>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/marginal-model-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;13: Estimated probability of a new case by period. Each thin line is one herd."><img data-src="intro-multilevel-models_files/figure-revealjs/marginal-model-plot-1.png" alt="Probability of a new case against period, 1 to 4. Fifteen thin gray lines, one per herd, start between 0.11 and 0.39 in period 1 and fall to between 0.02 and 0.12 in period 4. A solid line for a typical herd falls from 0.20 to 0.05, and a dashed line for the population average lies just above it, from 0.22 to 0.06." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1999,45 +2228,45 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </div>
 </div>
 </section><section class="slide level2"><div id="def-working-correlation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 17 (Working correlation)</strong></span> A <strong>working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is an assumed <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 20 (Working correlation)</strong></span> A <strong>working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is an assumed <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-working-correlation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Two working correlations for four repeated measurements)</strong></span> Suppose that each person is measured four times. An <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> <a href="#/def-working-correlation">working correlation</a> assumes that the four measurements are <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>. A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In <a href="#/fig-working-correlation" class="quarto-xref">Figure&nbsp;10</a>, neighboring measurements have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.5, and each further step in time multiplies the correlation by 0.5 again.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>correlation_layers <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb32-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> column, <span class="at">y =</span> row, <span class="at">fill =</span> correlation),</span>
-<span id="cb32-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>),</span>
-<span id="cb32-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb32-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> correlation, <span class="at">colour =</span> correlation <span class="sc">&gt;</span> <span class="fl">0.6</span>)</span>
-<span id="cb32-6"><a aria-label="6"></a>  ),</span>
-<span id="cb32-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"grey90"</span>, <span class="at">high =</span> <span class="st">"steelblue4"</span>),</span>
-<span id="cb32-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"black"</span>, <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"white"</span>)),</span>
-<span id="cb32-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_reverse</span>(),</span>
-<span id="cb32-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(),</span>
-<span id="cb32-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(),</span>
-<span id="cb32-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
-<span id="cb32-13"><a aria-label="13"></a>)</span>
-<span id="cb32-14"><a aria-label="14"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb32-15"><a aria-label="15"></a>  <span class="at">version =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>),</span>
-<span id="cb32-16"><a aria-label="16"></a>  <span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb32-17"><a aria-label="17"></a>  <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
-<span id="cb32-18"><a aria-label="18"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb32-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb32-20"><a aria-label="20"></a>    <span class="at">base =</span> <span class="fu">ifelse</span>(version <span class="sc">==</span> <span class="st">"Independence"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>),</span>
-<span id="cb32-21"><a aria-label="21"></a>    <span class="at">correlation =</span> base<span class="sc">^</span><span class="fu">abs</span>(row <span class="sc">-</span> column),</span>
-<span id="cb32-22"><a aria-label="22"></a>    <span class="at">version =</span> <span class="fu">factor</span>(version, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>))</span>
-<span id="cb32-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb32-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb32-25"><a aria-label="25"></a>  correlation_layers <span class="sc">+</span></span>
-<span id="cb32-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>version) <span class="sc">+</span></span>
-<span id="cb32-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Measurement"</span>, <span class="at">y =</span> <span class="st">"Measurement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 32 (Two working correlations for four repeated measurements)</strong></span> Suppose that each person is measured four times. An <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> <a href="#/def-working-correlation">working correlation</a> assumes that the four measurements are <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>. A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In <a href="#/fig-working-correlation" class="quarto-xref">Figure&nbsp;14</a>, neighboring measurements have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.5, and each further step in time multiplies the correlation by 0.5 again.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>correlation_layers <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb40-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> column, <span class="at">y =</span> row, <span class="at">fill =</span> correlation),</span>
+<span id="cb40-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>),</span>
+<span id="cb40-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb40-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> correlation, <span class="at">colour =</span> correlation <span class="sc">&gt;</span> <span class="fl">0.6</span>)</span>
+<span id="cb40-6"><a aria-label="6"></a>  ),</span>
+<span id="cb40-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"grey90"</span>, <span class="at">high =</span> <span class="st">"steelblue4"</span>),</span>
+<span id="cb40-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"black"</span>, <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"white"</span>)),</span>
+<span id="cb40-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_reverse</span>(),</span>
+<span id="cb40-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(),</span>
+<span id="cb40-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(),</span>
+<span id="cb40-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb40-13"><a aria-label="13"></a>)</span>
+<span id="cb40-14"><a aria-label="14"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb40-15"><a aria-label="15"></a>  <span class="at">version =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>),</span>
+<span id="cb40-16"><a aria-label="16"></a>  <span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb40-17"><a aria-label="17"></a>  <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb40-18"><a aria-label="18"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb40-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb40-20"><a aria-label="20"></a>    <span class="at">base =</span> <span class="fu">ifelse</span>(version <span class="sc">==</span> <span class="st">"Independence"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb40-21"><a aria-label="21"></a>    <span class="at">correlation =</span> base<span class="sc">^</span><span class="fu">abs</span>(row <span class="sc">-</span> column),</span>
+<span id="cb40-22"><a aria-label="22"></a>    <span class="at">version =</span> <span class="fu">factor</span>(version, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>))</span>
+<span id="cb40-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb40-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb40-25"><a aria-label="25"></a>  correlation_layers <span class="sc">+</span></span>
+<span id="cb40-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>version) <span class="sc">+</span></span>
+<span id="cb40-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Measurement"</span>, <span class="at">y =</span> <span class="st">"Measurement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-working-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-working-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independence</a> and first-order autoregressive <a href="#/def-working-correlation">working correlations</a> for four measurements of one person.
+Figure&nbsp;14: <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independence</a> and first-order autoregressive <a href="#/def-working-correlation">working correlations</a> for four measurements of one person.
 </figcaption><div aria-describedby="fig-working-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-multilevel-models_files/figure-revealjs/working-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Independence and first-order autoregressive working correlations for four measurements of one person."><img data-src="intro-multilevel-models_files/figure-revealjs/working-correlation-plot-1.png" alt="Two four by four grids of correlations between measurements 1 to 4. In the independence grid the diagonal cells hold 1 and all others hold 0. In the autoregressive grid the diagonal cells hold 1 and the others hold 0.5 one step from the diagonal, 0.25 two steps away, and 0.125 three steps away." width="672"></a></p>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/working-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;14: Independence and first-order autoregressive working correlations for four measurements of one person."><img data-src="intro-multilevel-models_files/figure-revealjs/working-correlation-plot-1.png" alt="Two four by four grids of correlations between measurements 1 to 4. In the independence grid the diagonal cells hold 1 and all others hold 0. In the autoregressive grid the diagonal cells hold 1 and the others hold 0.5 one step from the diagonal, 0.25 two steps away, and 0.125 three steps away." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2047,26 +2276,26 @@ Figure&nbsp;10: <a href="https://morrison-lab.github.io/pds/independence.html#de
 </div>
 </div>
 </section><section class="slide level2"><div id="def-exchangeable-correlation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 18 (Exchangeable working correlation)</strong></span> An <strong><a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable" class="cross-site-xref">exchangeable</a> working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is a <a href="#/def-working-correlation">working correlation</a> that gives every pair of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in a cluster the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> of cluster <span class="math inline">\(i\)</span>, with <span class="math inline">\(j \ne k\)</span>:</p>
-<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{41}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 21 (Exchangeable working correlation)</strong></span> An <strong><a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable" class="cross-site-xref">exchangeable</a> working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is a <a href="#/def-working-correlation">working correlation</a> that gives every pair of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in a cluster the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> of cluster <span class="math inline">\(i\)</span>, with <span class="math inline">\(j \ne k\)</span>:</p>
+<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{46}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exchangeable-correlation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Animals in the same herd)</strong></span> The cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> give <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> of animals, so they do not say which animals were seen in more than one period. We therefore assume the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> for every pair of animals in a herd, whether or not the two were observed in the same period. <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;11</a> shows the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> for four animals with a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.03.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a><span class="co"># correlation_layers comes from the figure in @exm-working-correlation</span></span>
-<span id="cb33-2"><a aria-label="2"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb33-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">correlation =</span> <span class="fu">ifelse</span>(row <span class="sc">==</span> column, <span class="dv">1</span>, <span class="fl">0.03</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb33-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb33-5"><a aria-label="5"></a>  correlation_layers <span class="sc">+</span></span>
-<span id="cb33-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Animal"</span>, <span class="at">y =</span> <span class="st">"Animal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 33 (Animals in the same herd)</strong></span> The cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> give <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> of animals, so they do not say which animals were seen in more than one period. We therefore assume the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> for every pair of animals in a herd, whether or not the two were observed in the same period. <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;15</a> shows the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> for four animals with a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.03.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="co"># correlation_layers comes from the figure in @exm-working-correlation</span></span>
+<span id="cb41-2"><a aria-label="2"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb41-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">correlation =</span> <span class="fu">ifelse</span>(row <span class="sc">==</span> column, <span class="dv">1</span>, <span class="fl">0.03</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb41-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb41-5"><a aria-label="5"></a>  correlation_layers <span class="sc">+</span></span>
+<span id="cb41-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Animal"</span>, <span class="at">y =</span> <span class="st">"Animal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exchangeable-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exchangeable-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: <a href="#/def-exchangeable-correlation">Exchangeable working correlation</a> for four animals in one herd.
+Figure&nbsp;15: <a href="#/def-exchangeable-correlation">Exchangeable working correlation</a> for four animals in one herd.
 </figcaption><div aria-describedby="fig-exchangeable-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-multilevel-models_files/figure-revealjs/exchangeable-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Exchangeable working correlation for four animals in one herd."><img data-src="intro-multilevel-models_files/figure-revealjs/exchangeable-correlation-plot-1.png" alt="Four by four grid of correlations between animals 1 to 4. The diagonal cells are dark and hold 1. All other cells are light and hold 0.03." width="384"></a></p>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/exchangeable-correlation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;15: Exchangeable working correlation for four animals in one herd."><img data-src="intro-multilevel-models_files/figure-revealjs/exchangeable-correlation-plot-1.png" alt="Four by four grid of correlations between animals 1 to 4. The diagonal cells are dark and hold 1. All other cells are light and hold 0.03." width="384"></a></p>
 </figure>
 </div>
 </div>
@@ -2076,39 +2305,39 @@ Figure&nbsp;11: <a href="#/def-exchangeable-correlation">Exchangeable working co
 </div>
 </div>
 </section><section class="slide level2"><div id="def-gee" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Generalized estimating equations)</strong></span> Let cluster <span class="math inline">\(i\)</span> have <span class="math inline">\(n_i\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, with <a href="https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector" class="cross-site-xref">outcome vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i\)</span> and mean <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\)</span> from a <a href="#/def-marginal-model">marginal model</a> with <span class="math inline">\(p\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Let <span class="math inline">\(\mathbf{V}_i\)</span> be the working <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i\)</span>, which combines the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a> from the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>’s <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> family with a <a href="#/def-working-correlation">working correlation</a>. The <strong>generalized estimating equations</strong> (GEE) for <span class="math inline">\(n\)</span> clusters are the equations for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 22 (Generalized estimating equations)</strong></span> Let cluster <span class="math inline">\(i\)</span> have <span class="math inline">\(n_i\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, with <a href="https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector" class="cross-site-xref">outcome vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i\)</span> and mean <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\)</span> from a <a href="#/def-marginal-model">marginal model</a> with <span class="math inline">\(p\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Let <span class="math inline">\(\mathbf{V}_i\)</span> be the working <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i\)</span>, which combines the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variances</a> from the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>’s <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> family with a <a href="#/def-working-correlation">working correlation</a>. The <strong>generalized estimating equations</strong> (GEE) for <span class="math inline">\(n\)</span> clusters are the equations for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
 <p><span id="eq-gee"><span class="math display">\[
 \sum_{i=1}^n
 \underbrace{{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top}}_{p \times n_i}
 \underbrace{{\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1}}_{n_i \times n_i}
 \underbrace{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i)}_{n_i \times 1}
 = \mathbf{0}_{p \times 1}
-\tag{42}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee" class="theorem example">
-<p><span class="theorem-title"><strong>Example 32 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
+<p><span class="theorem-title"><strong>Example 34 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>. The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>cbpp_animals <span class="ot">&lt;-</span></span>
-<span id="cb34-2"><a aria-label="2"></a>  cbpp <span class="sc">|&gt;</span></span>
-<span id="cb34-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">healthy =</span> size <span class="sc">-</span> incidence) <span class="sc">|&gt;</span></span>
-<span id="cb34-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb34-5"><a aria-label="5"></a>    <span class="fu">c</span>(incidence, healthy),</span>
-<span id="cb34-6"><a aria-label="6"></a>    <span class="at">names_to =</span> <span class="st">"status"</span>,</span>
-<span id="cb34-7"><a aria-label="7"></a>    <span class="at">values_to =</span> <span class="st">"animals"</span></span>
-<span id="cb34-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb34-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(animals) <span class="sc">|&gt;</span></span>
-<span id="cb34-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">as.numeric</span>(status <span class="sc">==</span> <span class="st">"incidence"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb34-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(herd, period)</span>
-<span id="cb34-12"><a aria-label="12"></a></span>
-<span id="cb34-13"><a aria-label="13"></a>cbpp_gee <span class="ot">&lt;-</span> geepack<span class="sc">::</span><span class="fu">geeglm</span>(</span>
-<span id="cb34-14"><a aria-label="14"></a>  case <span class="sc">~</span> period,</span>
-<span id="cb34-15"><a aria-label="15"></a>  <span class="at">id =</span> herd,</span>
-<span id="cb34-16"><a aria-label="16"></a>  <span class="at">data =</span> cbpp_animals,</span>
-<span id="cb34-17"><a aria-label="17"></a>  <span class="at">family =</span> binomial,</span>
-<span id="cb34-18"><a aria-label="18"></a>  <span class="at">corstr =</span> <span class="st">"exchangeable"</span></span>
-<span id="cb34-19"><a aria-label="19"></a>)</span>
-<span id="cb34-20"><a aria-label="20"></a><span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>cbpp_animals <span class="ot">&lt;-</span></span>
+<span id="cb42-2"><a aria-label="2"></a>  cbpp <span class="sc">|&gt;</span></span>
+<span id="cb42-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">healthy =</span> size <span class="sc">-</span> incidence) <span class="sc">|&gt;</span></span>
+<span id="cb42-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb42-5"><a aria-label="5"></a>    <span class="fu">c</span>(incidence, healthy),</span>
+<span id="cb42-6"><a aria-label="6"></a>    <span class="at">names_to =</span> <span class="st">"status"</span>,</span>
+<span id="cb42-7"><a aria-label="7"></a>    <span class="at">values_to =</span> <span class="st">"animals"</span></span>
+<span id="cb42-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb42-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(animals) <span class="sc">|&gt;</span></span>
+<span id="cb42-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">as.numeric</span>(status <span class="sc">==</span> <span class="st">"incidence"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb42-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(herd, period)</span>
+<span id="cb42-12"><a aria-label="12"></a></span>
+<span id="cb42-13"><a aria-label="13"></a>cbpp_gee <span class="ot">&lt;-</span> geepack<span class="sc">::</span><span class="fu">geeglm</span>(</span>
+<span id="cb42-14"><a aria-label="14"></a>  case <span class="sc">~</span> period,</span>
+<span id="cb42-15"><a aria-label="15"></a>  <span class="at">id =</span> herd,</span>
+<span id="cb42-16"><a aria-label="16"></a>  <span class="at">data =</span> cbpp_animals,</span>
+<span id="cb42-17"><a aria-label="17"></a>  <span class="at">family =</span> binomial,</span>
+<span id="cb42-18"><a aria-label="18"></a>  <span class="at">corstr =</span> <span class="st">"exchangeable"</span></span>
+<span id="cb42-19"><a aria-label="19"></a>)</span>
+<span id="cb42-20"><a aria-label="20"></a><span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2116,50 +2345,50 @@ Figure&nbsp;11: <a href="#/def-exchangeable-correlation">Exchangeable working co
   </script>
 </div>
 </div>
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>alpha</span>
-<span id="cb35-2"><a aria-label="2"></a><span class="co">#&gt;     alpha </span></span>
-<span id="cb35-3"><a aria-label="3"></a><span class="co">#&gt; 0.0298793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>alpha</span>
+<span id="cb43-2"><a aria-label="2"></a><span class="co">#&gt;     alpha </span></span>
+<span id="cb43-3"><a aria-label="3"></a><span class="co">#&gt; 0.0298793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two animals in the same herd is 0.030, the value that we used in <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;11</a>. Averaged over herds, the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of a new case in period 4 are <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.489\right\}\mathclose{}} = 0.23\)</span> times the odds in period 1. Averaging the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> from the <a href="#/def-mixed-model">mixed model</a> in <a href="#/exm-marginal-model" class="quarto-xref">Example&nbsp;29</a> gave nearly the same <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, 0.22. For a given herd, the mixed model <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> an odds ratio of 0.21. <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;12</a> compares the two models for every period.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>wald_or <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, se, model) {</span>
-<span id="cb36-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb36-3"><a aria-label="3"></a>    <span class="at">period =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb36-4"><a aria-label="4"></a>    <span class="at">model =</span> model,</span>
-<span id="cb36-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">exp</span>(estimate),</span>
-<span id="cb36-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se),</span>
-<span id="cb36-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se)</span>
-<span id="cb36-8"><a aria-label="8"></a>  )</span>
-<span id="cb36-9"><a aria-label="9"></a>}</span>
-<span id="cb36-10"><a aria-label="10"></a>cbpp_glmer_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb36-11"><a aria-label="11"></a>cbpp_gee_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb36-12"><a aria-label="12"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb36-13"><a aria-label="13"></a>  <span class="fu">wald_or</span>(cbpp_glmer_coef[, <span class="dv">1</span>], cbpp_glmer_coef[, <span class="dv">2</span>], <span class="st">"Mixed model"</span>),</span>
-<span id="cb36-14"><a aria-label="14"></a>  <span class="fu">wald_or</span>(cbpp_gee_coef[, <span class="dv">1</span>], cbpp_gee_coef[, <span class="dv">2</span>], <span class="st">"Marginal model (GEE)"</span>)</span>
-<span id="cb36-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb36-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb36-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> or, <span class="at">y =</span> <span class="fu">factor</span>(period), <span class="at">colour =</span> model, <span class="at">shape =</span> model) <span class="sc">+</span></span>
-<span id="cb36-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
-<span id="cb36-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper),</span>
-<span id="cb36-20"><a aria-label="20"></a>    <span class="at">position =</span> ggplot2<span class="sc">::</span><span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>)</span>
-<span id="cb36-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb36-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb36-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb36-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Odds ratio versus period 1 (log scale)"</span>,</span>
-<span id="cb36-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Period"</span>,</span>
-<span id="cb36-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">""</span>,</span>
-<span id="cb36-27"><a aria-label="27"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
-<span id="cb36-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb36-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb36-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two animals in the same herd is 0.030, the value that we used in <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;15</a>. Averaged over herds, the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of a new case in period 4 are <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.489\right\}\mathclose{}} = 0.23\)</span> times the odds in period 1. Averaging the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> from the <a href="#/def-mixed-model">mixed model</a> in <a href="#/exm-marginal-model" class="quarto-xref">Example&nbsp;31</a> gave nearly the same <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, 0.22. For a given herd, the mixed model <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> an odds ratio of 0.21. <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;16</a> compares the two models for every period.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>wald_or <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, se, model) {</span>
+<span id="cb44-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb44-3"><a aria-label="3"></a>    <span class="at">period =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb44-4"><a aria-label="4"></a>    <span class="at">model =</span> model,</span>
+<span id="cb44-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">exp</span>(estimate),</span>
+<span id="cb44-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se),</span>
+<span id="cb44-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se)</span>
+<span id="cb44-8"><a aria-label="8"></a>  )</span>
+<span id="cb44-9"><a aria-label="9"></a>}</span>
+<span id="cb44-10"><a aria-label="10"></a>cbpp_glmer_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb44-11"><a aria-label="11"></a>cbpp_gee_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb44-12"><a aria-label="12"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb44-13"><a aria-label="13"></a>  <span class="fu">wald_or</span>(cbpp_glmer_coef[, <span class="dv">1</span>], cbpp_glmer_coef[, <span class="dv">2</span>], <span class="st">"Mixed model"</span>),</span>
+<span id="cb44-14"><a aria-label="14"></a>  <span class="fu">wald_or</span>(cbpp_gee_coef[, <span class="dv">1</span>], cbpp_gee_coef[, <span class="dv">2</span>], <span class="st">"Marginal model (GEE)"</span>)</span>
+<span id="cb44-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb44-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb44-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> or, <span class="at">y =</span> <span class="fu">factor</span>(period), <span class="at">colour =</span> model, <span class="at">shape =</span> model) <span class="sc">+</span></span>
+<span id="cb44-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
+<span id="cb44-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper),</span>
+<span id="cb44-20"><a aria-label="20"></a>    <span class="at">position =</span> ggplot2<span class="sc">::</span><span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>)</span>
+<span id="cb44-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb44-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb44-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb44-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Odds ratio versus period 1 (log scale)"</span>,</span>
+<span id="cb44-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Period"</span>,</span>
+<span id="cb44-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">""</span>,</span>
+<span id="cb44-27"><a aria-label="27"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
+<span id="cb44-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb44-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb44-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gee" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from the <a href="#/def-mixed-model">mixed model</a> and the <a href="#/def-marginal-model">marginal model</a>, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.
+Figure&nbsp;16: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from the <a href="#/def-mixed-model">mixed model</a> and the <a href="#/def-marginal-model">marginal model</a>, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.
 </figcaption><div aria-describedby="fig-gee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-multilevel-models_files/figure-revealjs/cbpp-gee-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;12: Odds ratios for a new case versus period 1, from the mixed model and the marginal model, with 95% confidence intervals."><img data-src="intro-multilevel-models_files/figure-revealjs/cbpp-gee-plot-1.png" alt="Odds ratios with 95% confidence intervals for periods 2, 3 and 4 versus period 1, on a log scale from about 0.09 to 0.81. In each period the marginal estimate, 0.38, 0.34 and 0.23, is slightly larger than the mixed model estimate, 0.37, 0.32 and 0.21." width="672"></a></p>
+<figure><p><a href="intro-multilevel-models_files/figure-revealjs/cbpp-gee-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;16: Odds ratios for a new case versus period 1, from the mixed model and the marginal model, with 95% confidence intervals."><img data-src="intro-multilevel-models_files/figure-revealjs/cbpp-gee-plot-1.png" alt="Odds ratios with 95% confidence intervals for periods 2, 3 and 4 versus period 1, on a log scale from about 0.09 to 0.81. In each period the marginal estimate, 0.38, 0.34 and 0.23, is slightly larger than the mixed model estimate, 0.37, 0.32 and 0.21." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2169,35 +2398,35 @@ Figure&nbsp;12: <a href="../chapters/binary-outcome-associations.html#def-OR">Od
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-gee-robust" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Robust standard errors need many clusters). </span>GEE software reports a robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> by default, which uses the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in each cluster instead of trusting the <a href="#/def-working-correlation">working correlation</a>. If the clusters are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of each other, the model for the mean is correct, and there are many clusters, then the coefficient <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> and the robust standard errors remain valid even if the <a href="#/def-working-correlation">working correlation</a> is wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. With fewer than 30 to 40 clusters, the robust <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> estimate tends to be too small, so true <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypotheses</a> are rejected too often <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. The <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds, so the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="#/def-marginal-model">marginal model</a> in <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;12</a> are probably too narrow.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Robust standard errors need many clusters). </span>GEE software reports a robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> by default, which uses the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in each cluster instead of trusting the <a href="#/def-working-correlation">working correlation</a>. If the clusters are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of each other, the model for the mean is correct, and there are many clusters, then the coefficient <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> and the robust standard errors remain valid even if the <a href="#/def-working-correlation">working correlation</a> is wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. With fewer than 30 to 40 clusters, the robust <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> estimate tends to be too small, so true <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypotheses</a> are rejected too often <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>. The <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds, so the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="#/def-marginal-model">marginal model</a> in <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;16</a> are probably too narrow.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-row-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Sort the rows by cluster first). </span>Both packages treat each run of consecutive <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> with the same <code>id</code> as one cluster. If the rows of a cluster are not together, the software <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> too many clusters, as <a href="#/exm-gee-row-order" class="quarto-xref">Example&nbsp;33</a> shows.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Sort the rows by cluster first). </span>Both packages treat each run of consecutive <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> with the same <code>id</code> as one cluster. If the rows of a cluster are not together, the software <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> too many clusters, as <a href="#/exm-gee-row-order" class="quarto-xref">Example&nbsp;35</a> shows.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee-row-order" class="theorem example">
-<p><span class="theorem-title"><strong>Example 33 (The cattle data sorted by period)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 35 (The cattle data sorted by period)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about a count of clusters, which the code prints. -->
 <p>Sorting the cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> by period instead of by herd changes how many clusters <code>geeglm()</code> finds:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>cbpp_unsorted <span class="ot">&lt;-</span> <span class="fu">update</span>(</span>
-<span id="cb37-2"><a aria-label="2"></a>  cbpp_gee,</span>
-<span id="cb37-3"><a aria-label="3"></a>  <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">arrange</span>(cbpp_animals, period, herd)</span>
-<span id="cb37-4"><a aria-label="4"></a>)</span>
-<span id="cb37-5"><a aria-label="5"></a><span class="fu">length</span>(cbpp_unsorted<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
-<span id="cb37-6"><a aria-label="6"></a><span class="co">#&gt; [1] 56</span></span>
-<span id="cb37-7"><a aria-label="7"></a><span class="fu">length</span>(cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
-<span id="cb37-8"><a aria-label="8"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>cbpp_unsorted <span class="ot">&lt;-</span> <span class="fu">update</span>(</span>
+<span id="cb45-2"><a aria-label="2"></a>  cbpp_gee,</span>
+<span id="cb45-3"><a aria-label="3"></a>  <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">arrange</span>(cbpp_animals, period, herd)</span>
+<span id="cb45-4"><a aria-label="4"></a>)</span>
+<span id="cb45-5"><a aria-label="5"></a><span class="fu">length</span>(cbpp_unsorted<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
+<span id="cb45-6"><a aria-label="6"></a><span class="co">#&gt; [1] 56</span></span>
+<span id="cb45-7"><a aria-label="7"></a><span class="fu">length</span>(cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
+<span id="cb45-8"><a aria-label="8"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>It finds 56 clusters instead of 15, with no error or warning.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-packages" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Choosing between <code>gee</code> and <code>geepack</code>). </span>Two long-standing R packages fit GEE models: <a href="https://cran.r-project.org/package=geepack"><code>geepack</code></a> and <a href="https://cran.r-project.org/package=gee"><code>gee</code></a>. For the model in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;32</a>, their <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> differ by less than 0.002, and their robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> by less than 0.001. We use <code>geepack</code> because its output works with more of the tools in this book (<a href="#/tbl-gee-packages" class="quarto-xref">Table&nbsp;1</a>).</p>
+<p><span class="proof-title"><em>Remark 4</em> (Choosing between <code>gee</code> and <code>geepack</code>). </span>Two long-standing R packages fit GEE models: <a href="https://cran.r-project.org/package=geepack"><code>geepack</code></a> and <a href="https://cran.r-project.org/package=gee"><code>gee</code></a>. For the model in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;34</a>, their <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> differ by less than 0.002, and their robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> by less than 0.001. We use <code>geepack</code> because its output works with more of the tools in this book (<a href="#/tbl-gee-packages" class="quarto-xref">Table&nbsp;2</a>).</p>
 <p>Avoid <code><a href="https://generics.r-lib.org/reference/tidy.html">broom::tidy()</a></code> on a <code>gee</code> fit. The function warns that its <code>gee</code> method is not maintained, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> named <code>p.value</code> holds the robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>.</p>
 </div>
 <div id="tbl-gee-packages" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gee-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.13-31. The <code>tbl_regression()</code> function is from the <code>gtsummary</code> package.
+Table&nbsp;2: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.13-31. The <code>tbl_regression()</code> function is from the <code>gtsummary</code> package.
 </figcaption><div aria-describedby="tbl-gee-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
