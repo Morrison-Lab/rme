@@ -20,11 +20,11 @@ $$
 \ba
 \Outvar \given S=s, A=a &\dsim \ndist{\mean_{s,a}, \varpar}
 \\
-\mean_{s,a} &\eqdef \condE{\Outvar}{S=s, A=a}
+\mean_{s,a} &\eqdef \condE{\Outvar}{S=s, A=a} % <!-- check-informal-definitions: allow: names the means of this one model -->
 \ea
 $$ {#eq-saturated-bw-structure}
 
-Each observed pattern $(s, a)$ has its own mean parameter $\mean_{s,a}$,
+Each [observed](@pds:def-realization) pattern $(s, a)$ has its own mean parameter $\mean_{s,a}$,
 and all patterns share one variance parameter $\varpar$.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_replicates-saturated_notes.qmd >}}
@@ -153,7 +153,7 @@ with the [saturated model](#def-saturated-model) (@fig-max-vs-intxn-fits-max) fo
 ### Null Deviance
 
 Similarly, the *least* complicated model we could fit is the [null model](#def-null-model) in @eq-null-model,
-which has only one mean parameter, an [intercept](@mds:def-intercept-term).
+which has only one mean [parameter](@sds:def-population-parameter), an [intercept](@mds:def-intercept-term).
 
 We can fit this model in R like so:
 
@@ -174,7 +174,7 @@ with the [interaction](#def-interaction) model (@fig-fit-intxn-null-compare).
 
 ---
 
-The null model has this maximized [log-likelihood](@sds:def-loglik):
+The null model has this [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik):
 
 ```{r}
 logLik(lm0)
