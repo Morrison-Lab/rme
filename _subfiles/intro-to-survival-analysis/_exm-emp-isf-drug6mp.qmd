@@ -151,11 +151,11 @@ From @tbl-emp-surv-drug6mp:
 
 - $\eskmf{22} \approx `r round(emp_week_22$surv_km, 3)` > 0.5$,
   but $\eskmf{23} \approx `r round(emp_week_23$surv_km, 3)` \le 0.5$.
-  So $\eskm^{-1}(0.5) = 23$ weeks.
+  So $\eskm^{-1}(0.5) = 23$ weeks. <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 
 - $\esnaaf{22} \approx `r round(emp_week_22$surv_na, 3)` > 0.5$,
   but $\esnaaf{23} \approx `r round(emp_week_23$surv_na, 3)` \le 0.5$.
-  So $\esnaa^{-1}(0.5) = 23$ weeks.
+  So $\esnaa^{-1}(0.5) = 23$ weeks. <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 
 In R:
 
