@@ -1,6 +1,8 @@
 :::{#rem-lrtest-not-deviance}
 #### For a Gaussian model, `lrtest()` does not compute the deviance
 
+<!-- one-point-remark-ok: the formulas and the two numbers show the one point, that the two statistics differ -->
+
 The [likelihood ratio statistic](@sds:def-lrt-stat) in @exm-lrt-saturated-bw is not the [deviance](#def-deviance) of the [model with interactions](#eq-BW-lm-interact).
 `lrtest()` uses each model's own [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error),
 while the deviance uses one common value for both models.
@@ -12,14 +14,14 @@ rss_sat <- deviance(lm_max)
 deviance_intxn <- (rss_intxn - rss_sat) / sigma(bw_lm2)^2
 ```
 
-With separate estimates, the statistic depends on the [ratio](@mds:def-ratio) of the two [residual sums of squares](@sds:def-rss),
+With separate estimates, the [statistic](@sds:def-test-statistic) depends on the [ratio](@mds:def-ratio) of the two [residual sums of squares](@sds:def-rss),
 as [the theorem on nested Gaussian models](@sds:thm-nested-lrt) states:
 
 $$
 \lrstat = \nobs \logf{\frac{\RSS}{\RSS_{\text{sat}}}}
 $$ {#eq-lrtest-gaussian}
 
-With one common estimate, the deviance depends on their [difference](@mds:def-signed-difference) instead (@thm-gaussian-deviance). <!-- check-forward-crossrefs: allow: names where the formula for the deviance is proved -->
+With one common estimate, [the deviance depends on their difference](#thm-gaussian-deviance) instead. <!-- check-forward-crossrefs: allow: names where the formula for the deviance is proved -->
 For the model with interactions, the statistic is `r round(lrt_intxn, 2)`,
-and the deviance at that model's variance estimate is `r round(deviance_intxn, 2)`.
+and the deviance at that model's [variance](@sds:def-irreducible-error) estimate is `r round(deviance_intxn, 2)`.
 :::

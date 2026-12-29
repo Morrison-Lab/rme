@@ -1,9 +1,9 @@
 :::{#exm-lrt-saturated-bw}
 #### Likelihood ratio test of the birthweight model with interactions against the saturated model
 
-<!-- no-figure: the example computes one statistic from two numbers; @fig-max-vs-intxn-fits draws both models -->
+<!-- no-figure: the example computes one number from two others -->
 
-The [saturated model](#def-saturated-model) has this maximized [log-likelihood](@sds:def-loglik) $\satllik$:
+The [saturated model](#def-saturated-model) has this [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\satllik$:
 
 ```{r}
 logLik(lm_max)
@@ -25,11 +25,9 @@ lrtest(lm_max, bw_lm2)
 
 ```{r}
 #| include: false
-loglik_sat <- as.numeric(logLik(lm_max))
-loglik_intxn <- as.numeric(logLik(bw_lm2))
-loglik_null <- as.numeric(logLik(lm(weight \ 1, data = bw)))
+loglik_sat <- logLik(lm_max) |> as.numeric()
+loglik_intxn <- logLik(bw_lm2) |> as.numeric()
 lrt_intxn <- 2 * (loglik_sat - loglik_intxn)
-lrt_null <- 2 * (loglik_sat - loglik_null)
 ```
 
 Its [test statistic](@sds:def-test-statistic) is:
@@ -48,7 +46,7 @@ $$
 \ea
 $$ {#eq-lrt-stat-saturated-slopes}
 
-The [p-value](@sds:def-p-value) tells us how much evidence we have that the model with interactions fits worse than the saturated model.
+The [p-value](@sds:def-p-value) tells us how much [evidence](@sds:def-p-value) we have that the model with interactions fits worse than the saturated model.
 In other words, it tells us whether we have evidence that we missed an important pattern.
 
 A large p-value has two possible explanations.
