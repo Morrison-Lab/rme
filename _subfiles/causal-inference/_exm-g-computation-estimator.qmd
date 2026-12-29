@@ -9,7 +9,7 @@ let $\Outvar$ be systolic blood pressure in mm Hg,
 and let $L$ be the age group.
 We fit a [linear model](#def-lm-general-form) that has its own [mean](@pds:def-expectation) for each behavior type in each age group.
 Then we [predict](@pds:def-prediction) every man's blood pressure twice, as if he were Type A and as if he were Type B,
-and average each set of predictions:
+and average each set of [predictions](@pds:def-prediction):
 
 ```{r}
 #| label: gcomp-wcgs

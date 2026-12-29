@@ -1,11 +1,11 @@
 <!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#thm-g-computation-standardization}
-#### G-computation weights the fitted stratum means by the sample's covariate distribution
+#### The G-computation estimate is a weighted average of the fitted stratum means
 
 Suppose that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@pds:def-discrete-rv),
 and let $\nobs_{\vec{l}}$ [denote](@mcs:def-denotes) the number of individuals in the [sample](@sds:def-sample) with $\vec{L}_i = \vec{l}$.
-Then the [G-computation estimator](#def-g-computation-estimator) is the [weighted average](@lads:def-weighted-average) of the [fitted values](#def-fitted-value) at [treatment](@pds:def-exposure) level $a$,
-with the sample [proportions](@mds:def-proportion) of the covariate values as the weights:
+Then the [G-computation estimator](#def-g-computation-estimator) $\Est{\E{\Outvar(a)}}$ is the [weighted average](@lads:def-weighted-average) of the [fitted values](#def-fitted-value) $\emean(a, \vec{l})$ at [treatment](@pds:def-exposure) level $a$,
+with the [sample proportions](@sds:def-sample-proportion) of the covariate values as the weights:
 
 $$
 \Est{\E{\Outvar(a)}} = \sumover{\vec{l}} \emean(a, \vec{l}) \cd \frac{\nobs_{\vec{l}}}{\nobs}
@@ -34,14 +34,5 @@ $$
 \\ &\quad \text{(move } 1/\nobs \text{ inside the sum)}
 \ea
 $$ {#eq-prf-g-computation-standardization}
-
-:::
-
-::: notes
-
-This formula has the same form as @eq-standardization,
-with [estimates](@sds:def-estimate) in place of the [population](@sds:def-population) quantities.
-The [fitted values](#def-fitted-value) replace the [conditional means](@pds:def-cond-expectation),
-and the [sample](@sds:def-sample) proportions replace the [probabilities](@pds:def-probability).
 
 :::

@@ -34,6 +34,10 @@ The identification result behind that adjustment is standardization:
 
 {{< include _subfiles/causal-inference/_exm-g-computation-standardization.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_rem-g-computation-standardization.qmd >}}
+
 ::: notes
 
 G-computation is model-based:

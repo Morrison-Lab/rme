@@ -24,7 +24,7 @@ strata_names <- c("Age group", "Men", "Share", "Type A", "Type B")
 knitr::kable(bp_strata, digits = 3, col.names = strata_names)
 ```
 
-[Fitted](@sds:def-fitted-model) [mean](@pds:def-expectation) systolic blood pressure (mm Hg) by age group and behavior type,
+[Fitted mean](#def-fitted-value) systolic blood pressure (mm Hg) by age group and behavior type,
 with the number and share of the men in each age group
 
 :::
@@ -40,6 +40,6 @@ bp_hand_b <- sum(bp_strata$share * bp_strata$fit_b)
 c(type_a = bp_hand_a, type_b = bp_hand_b)
 ```
 
-These are the two averages in @exm-g-computation-estimator.
+Both numbers agree with @exm-g-computation-estimator.
 
 :::
