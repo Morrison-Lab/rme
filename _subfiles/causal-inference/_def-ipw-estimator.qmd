@@ -3,7 +3,7 @@
 :::{#def-ipw-estimator}
 #### Inverse probability weighted estimator
 
-<!-- check-example-placement: allow: exm-ipw computes both estimators, after the pseudo-population that it also shows -->
+<!-- check-example-placement: allow: exm-ipw computes it for both treatment levels, after the pseudo-population that it also shows -->
 <!-- wiktionary-link: no-entry: inverse probability weighted estimator, IPW estimator -->
 
 The **inverse probability weighted estimator**, also called the **IPW estimator**,
@@ -15,8 +15,5 @@ $$
 \Est{\E{\Outvar(a)}}_{\text{IPW}} \eqdef
 \frac{\sumover{i: \Trtvar_i = a} w_i \Outvar_i}{\sumover{i: \Trtvar_i = a} w_i}
 $$ {#eq-def-ipw-estimator}
-
-The IPW [estimator](@sds:def-estimator) $\eATE_{\text{IPW}}$ of the [ATE](#def-ate)
-is the [difference](@mds:def-signed-difference) between the [weighted averages](@lads:def-weighted-average) for $a = 1$ and $a = 0$.
 
 :::

@@ -1,0 +1,25 @@
+:::{#exm-ipw-weight}
+#### Weights of two men of the same age
+
+<!-- no-figure: the example puts one probability into a formula -->
+
+```{r}
+#| label: ipw-weight-values
+#| include: false
+# `type_a_score_at()` is defined in _exm-estimated-propensity-score.qmd
+score_40 <- as.numeric(type_a_score_at(40))
+weight_type_a <- round(1 / score_40, 2)
+weight_type_b <- round(1 / (1 - score_40), 2)
+```
+
+In @exm-estimated-propensity-score,
+the [estimated propensity score](#def-estimated-propensity-score) of a man aged 40 is about `r score_40`.
+His [inverse probability weight](#def-ipw) depends on his behavior type:
+
+- **Type A:** $1/`r score_40` \approx `r weight_type_a`$.
+- **Type B:** $1/\paren{1 - `r score_40`} \approx `r weight_type_b`$. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+
+Type A behavior is the less common type at that age,
+so the Type A man gets the larger weight.
+
+:::

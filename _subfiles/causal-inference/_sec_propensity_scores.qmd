@@ -79,7 +79,15 @@ There are four main ways to use the propensity score:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_exm-ipw-weight.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_def-ipw-estimator.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/causal-inference/_def-ipw-ate-estimator.qmd >}}
 
 {{< slidebreak >}}
 
