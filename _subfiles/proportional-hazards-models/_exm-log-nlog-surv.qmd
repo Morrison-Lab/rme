@@ -17,7 +17,8 @@ log_nlog_10 |> round(2)
 ```
 
 The value on 6-MP minus the value on placebo is $`r round(log_nlog_10[["six_mp"]] - log_nlog_10[["placebo"]], 2)`$.
-This [difference](@mds:def-signed-difference) is the [estimated coefficient](#def-linear-predictor) for 6-MP, as @cor-log-nlog-surv says.
+This [difference](@mds:def-signed-difference) is the [estimated coefficient](#def-linear-predictor) for 6-MP,
+as @cor-log-nlog-surv says.
 
 <!-- no-figure: the example compares two numbers at a single time, so there is no curve to plot -->
 
