@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates and e for the propensity score, and neither has a macro -->
+
+:::{#exm-pseudo-population-balance}
+#### Non-severe patients in the severity example
+
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+In the [population](@sds:def-population) of @exm-exchangeability-strata,
+600 of the 1000 patients are non-severe, a [proportion](@mds:def-proportion) of 0.6.
+Of these, 120 are treated and 480 are untreated.
+Their [propensity score](#def-propensity-score) is 0.2 (@exm-propensity-score).
+After weighting, both [treatment groups](#def-treatment-group) have the same share of non-severe patients:
+
+- **Treated:** $\frac{120}{1000} \cdot \frac{1}{0.2} = 0.6$.
+- **Untreated:** $\frac{480}{1000} \cdot \frac{1}{0.8} = 0.6$.
+:::
