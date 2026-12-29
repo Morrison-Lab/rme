@@ -15,7 +15,8 @@ for the [intercept](@mds:def-intercept-term) and a dose of 1.8:
 x_vec <- c(1, 1.8)
 sigma_hat <- vcov(beetles_glm_ungrouped)
 logodds_hat <- sum(x_vec * coef(beetles_glm_ungrouped))
-se_logodds <- sqrt(drop(t(x_vec) %*% sigma_hat %*% x_vec))
+var_logodds <- t(x_vec) %*% sigma_hat %*% x_vec
+se_logodds <- drop(var_logodds) |> sqrt()
 ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
 logodds_rounded <- round(logodds_hat, 3)
 se_logodds_rounded <- round(se_logodds, 3)
