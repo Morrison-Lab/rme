@@ -1,8 +1,8 @@
 :::{#exm-aft-quantiles}
 #### Median event times with an acceleration factor of 4
 
-In @exm-aft, the [baseline survival function](#def-baseline-surv) is $\surv_0(t) = \expf{-t/40}$.
-Its [median](#def-median-survival) is the time $t_{0.5}^0$ that solves $\surv_0(t_{0.5}^0) = 0.5$:
+In @exm-aft, the [baseline survival function](#def-baseline-surv) is $\basesurvf{t} = \expf{-t/40}$.
+Its [median](#def-median-survival) is the time $t_{0.5}^0$ that solves $\basesurvf{t_{0.5}^0} = 0.5$:
 
 $$
 \ba
@@ -80,8 +80,7 @@ ggplot() +
     x = "Time (weeks)",
     y = "Probability of survival",
     col = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Survival functions](#def-surv-fn) with [acceleration factors](#def-acceleration-factor) 1 and 4.

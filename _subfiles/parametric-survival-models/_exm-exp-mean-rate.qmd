@@ -54,8 +54,7 @@ ggplot(exp_curve) +
   labs(
     x = "Time (weeks)",
     y = "Probability of survival"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Survival function](#def-surv-fn) of an [exponential](@pds:def-exponential) time

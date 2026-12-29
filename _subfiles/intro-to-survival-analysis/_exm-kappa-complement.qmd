@@ -1,0 +1,29 @@
+:::{#exm-kappa-complement}
+#### Surviving year 2 in the cohort of 1000 people
+
+<!-- no-figure: one subtraction -->
+
+In @tbl-haz-vs-risk, 900 people are event-free at the start of year 2,
+and 50 of them have the [event](#def-time-to-event) during that year.
+The [discrete-time hazard](#def-discrete-haz-risk) in year 2 is therefore $\haz_2 = 50/900$.
+@thm-kappa-complement gives the [conditional survival probability](#def-kappa):
+
+$$
+\ba
+\cs_2
+&= 1 - \haz_2
+&& \text{(complement of the hazard)}
+\\
+&= 1 - \frac{50}{900}
+&& \text{(substitute)}
+\\
+&= \frac{850}{900}
+&& \text{(subtract)}
+\\
+&\approx 0.944
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-kappa-complement}
+
+The [numerator](@mds:def-numerator), 850, is the number of people who are still event-free at the start of year 3 in @tbl-haz-vs-risk.
+:::

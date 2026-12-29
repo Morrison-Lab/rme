@@ -1,1 +1,0 @@
-$$\cuhaz_0(t) \eqdef \cuhaz(t | \vX = \vzero)$${#eq-def-baseline-cuhaz}

@@ -52,8 +52,7 @@ ggplot2::ggplot(copper_spread) +
   ggplot2::labs(
     x = "Mean urinary copper (micrograms/day)",
     y = "Standard deviation (micrograms/day)"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean.

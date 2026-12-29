@@ -5,7 +5,7 @@ In an [exponential regression model](#def-exp-reg) with [intercept term](#def-li
 the [baseline hazard](#def-base-hazard) has the same value at every time $t \ge 0$:
 
 $$
-\haz_0(t) = \expf{\regcoef_0}
+\basehazf{t} = \expf{\regcoef_0}
 $$ {#eq-exp-reg-base-haz}
 
 :::

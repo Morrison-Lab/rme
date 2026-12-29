@@ -42,8 +42,7 @@ ggplot() +
   labs(
     x = "Time (weeks)",
     y = "Cumulative hazard"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Cumulative hazard](#def-cuhaz) of an [exponential](@pds:def-exponential) time

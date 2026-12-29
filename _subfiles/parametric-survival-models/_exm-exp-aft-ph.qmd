@@ -2,14 +2,14 @@
 #### An acceleration factor of 4 is a hazard ratio of 4 here
 
 In @exm-aft, the [baseline](#def-base-hazard) is [exponential](@pds:def-exponential) with [mean](@pds:def-expectation) 40 weeks,
-so its [hazard](#def-hazard) is $\haz_0(t) = 1/40$ per week.
+so its [hazard](#def-hazard) is $\basehazf{t} = 1/40$ per week.
 [Covariate pattern](@sds:def-covariate-pattern) $\vx$ has [acceleration factor](#def-acceleration-factor) $\accelfactorf{\vx} = 4$.
 @cor-exp-aft-ph gives the hazard for $\vx$:
 
 $$
 \ba
 \condhaz{t}{\vx}
-&= \accelfactorf{\vx} \cd \haz_0(t)
+&= \accelfactorf{\vx} \cd \basehazf{t}
 && \text{(exponential AFT hazard)}
 \\
 &= 4 \cd \frac{1}{40}
@@ -50,8 +50,7 @@ ggplot(exp_hazards) +
     x = "Time (weeks)",
     y = "Hazard (per week)",
     col = "Acceleration factor"
-  ) +
-  theme_bw()
+  )
 ```
 
 [Hazard functions](#def-hazard) with [acceleration factors](#def-acceleration-factor) 1 and 4,

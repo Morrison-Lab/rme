@@ -12,8 +12,8 @@ is the [conditional hazard function](#def-cond-hazard)
 for the subpopulation of individuals
 whose [covariates](#def-predictors) are all equal to their [reference levels](@sds:def-reference-level)
 [@dobson4e, p. 228].
-It is denoted $\haz_0(t)$ or $\lambda_0(t)$:
+It is [denoted](@mcs:def-denotes) $\basehazf{t}$ or $\lambda_0(t)$:
 
-{{< include _subfiles/proportional-hazards-models/_eq-def-baseline-haz.qmd >}}
+$$\basehazf{t} \eqdef \condhaz{t}{\vX = \vzero}$$ {#eq-def-baseline-haz}
 
 :::

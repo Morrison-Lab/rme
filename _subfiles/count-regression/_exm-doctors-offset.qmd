@@ -87,8 +87,7 @@ ggplot(three_ratios) +
   geom_vline(xintercept = 1, linetype = "dashed") +
   geom_point(size = 3) +
   scale_x_log10() +
-  labs(x = "Ratio, smokers against non-smokers", y = NULL) +
-  theme_bw()
+  labs(x = "Ratio, smokers against non-smokers", y = NULL)
 ```
 
 Three comparisons of coronary deaths between smokers and non-smokers

@@ -1,28 +1,28 @@
 :::{#lem-ph-breslow-point-mass}
 #### A jump between the event times lowers the likelihood or leaves it the same
 
-Let $\cuhaz_0$ be a [baseline cumulative hazard](#def-base-cuhaz) that starts at 0, never decreases, and can jump.
-Let $\Delta\cuhaz_0(t)$ be the size of its jump at time $t$.
+Let $\basecuhaz$ be a [baseline cumulative hazard](#def-base-cuhaz) that starts at 0, never decreases, and can jump.
+Let $\Delta\basecuhazf{t}$ be the size of its jump at time $t$.
 In @eq-ph-breslow-full-lik, replace the [baseline hazard](#def-base-hazard) by the jump:
 
 $$
-\Likf{\vb, \cuhaz_0}
+\Likf{\vb, \basecuhaz}
 = \prodto{j}{\nobs}
-\sb{\teal{\Delta\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}^{D_j}
-\expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+\sb{\teal{\Delta\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j}
+\expf{-\teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}
 $$ {#eq-ph-breslow-jump-lik}
 
 Let $t_1, \dots, t_K$ be the distinct [event](@pds:def-event) times.
-Keep only the jumps at these times, $\haz_{0i} = \Delta\cuhaz_0(t_i)$:
+Keep only the jumps at these times, $\haz_{0i} = \Delta\basecuhazf{t_i}$:
 
 $$
 \teal{\tilde{\cuhaz}_0(t)} \eqdef \sumover{\set{i:\ t_i \le t}} \teal{\haz_{0i}}
 $$ {#eq-ph-breslow-point-mass}
 
-Then the [likelihood](@sds:def-lik) of the step function $\tilde{\cuhaz}_0$ is at least as large as that of $\cuhaz_0$: <!-- check-prose-symbols: allow: the display equation shows it -->
+Then the [likelihood](@sds:def-lik) of the step function $\tilde{\cuhaz}_0$ is at least as large as that of $\basecuhaz$: <!-- check-prose-symbols: allow: the display equation shows it -->
 
 $$
-\Likf{\vb, \tilde{\cuhaz}_0} \ge \Likf{\vb, \cuhaz_0}
+\Likf{\vb, \tilde{\cuhaz}_0} \ge \Likf{\vb, \basecuhaz}
 $$ {#eq-ph-breslow-jump-ineq}
 
 :::
@@ -35,14 +35,14 @@ Compare the two factors of each subject $j$ in @eq-ph-breslow-jump-lik.
 
 - **The jump factor is the same.**
   If $D_j = 1$, then $\Outvar_j$ is one of the [event](@pds:def-event) times,
-  and $\tilde{\cuhaz}_0$ keeps the jump of $\cuhaz_0$ there.
+  and $\tilde{\cuhaz}_0$ keeps the jump of $\basecuhaz$ there.
   If $D_j = 0$, both jump factors are 1.
 - **The [survival](#def-surv-fn) factor is at least as large.**
   A [function](@mcs:def-function) that starts at 0 and never decreases
   is at least the [sum](@mds:def-summation) of its jumps so far:
 
 $$
-\teal{\tilde{\cuhaz}_0(\Outvar_j)} \le \teal{\cuhaz_0(\Outvar_j)}
+\teal{\tilde{\cuhaz}_0(\Outvar_j)} \le \teal{\basecuhazf{\Outvar_j}}
 $$ {#eq-ph-breslow-step-below}
 
 The [risk score](#def-risk-score) is positive,
@@ -50,7 +50,7 @@ so @eq-ph-breslow-step-below gives:
 
 $$
 \expf{-\teal{\tilde{\cuhaz}_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
-\ge \expf{-\teal{\cuhaz_0(\Outvar_j)}\,\red{\hazfactorf{\vx_j}}}
+\ge \expf{-\teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}
 $$ {#eq-ph-breslow-survival-ineq}
 
 Multiply over the subjects to get @eq-ph-breslow-jump-ineq.

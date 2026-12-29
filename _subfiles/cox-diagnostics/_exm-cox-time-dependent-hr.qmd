@@ -52,8 +52,7 @@ ggplot2::ggplot(recovery_steps) +
   ggplot2::labs(
     x = "Days since transplant",
     y = "Hazard ratio, recovered vs. not recovered"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Hazard ratio](#def-hazard-ratio) of relapse or death, [estimated](@sds:def-estimate) from the final model,

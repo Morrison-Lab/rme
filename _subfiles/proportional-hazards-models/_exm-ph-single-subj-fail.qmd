@@ -8,14 +8,14 @@ At year 4:
 
 - the [risk set](#def-risk-set) is $\risksetf{4} = \set{1, 2, 3}$;
 - subject 2 fails;
-- the [baseline hazard](#def-base-hazard) is $\haz_0(4) = 0.1$ per year.
+- the [baseline hazard](#def-base-hazard) is $\basehazf{4} = 0.1$ per year.
 
 The grid [intervals](@mcs:def-interval) are half a year wide, $\Delta t = 0.5$.
 The shared factor in @eq-ph-single-subj is then:
 
 $$
 \ba
-\teal{\haz_0(4)\,\Delta t}
+\teal{\basehazf{4}\,\Delta t}
 &= 0.1 \cd 0.5
 && \text{(substitute the values)}
 \\

@@ -13,7 +13,7 @@ The [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulat
 
 $$
 \ba
-\teal{\ecuhaz_0(4)}
+\teal{\ebasecuhazf{4}}
 &= \frac{1}{\red{1} + \red{2} + \red{3} + \red{4}} + \frac{1}{\red{1} + \red{2} + \red{3}}
 && \text{(one event at each time)}
 \\
@@ -54,8 +54,7 @@ ggplot2::ggplot(breslow_two_events) +
   ggplot2::labs(
     x = "Years",
     y = "Estimated baseline\ncumulative hazard"
-  ) +
-  ggplot2::theme_bw()
+  )
 ```
 
 [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](#def-base-cuhaz)

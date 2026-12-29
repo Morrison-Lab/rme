@@ -4,11 +4,11 @@
 
 In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
 the [conditional hazard](#def-cond-hazard) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
-is the [baseline hazard](#def-base-hazard) $\haz_0(t)$
+is the [baseline hazard](#def-base-hazard) $\basehazf{t}$
 times the [hazard factor](#def-hr-vs-baseline) $\hazfactorf{\vx}$,
 which does not depend on time:
 
-$$\condhaz{t}{\vx} = \haz_0(t) \hazfactorf{\vx}$$ {#eq-ph-haz-decomp}
+$$\condhaz{t}{\vx} = \basehazf{t} \hazfactorf{\vx}$$ {#eq-ph-haz-decomp}
 
 :::
 
@@ -22,16 +22,16 @@ $$
 &= \expf{\condloghaz{t}{\vx}}
 \\ &\quad \text{(hazard from log-hazard)}
 \\
-&= \expf{\loghaz_0(t) + \reglincomb}
+&= \expf{\baseloghazf{t} + \reglincomb}
 \\ &\quad \text{(log-hazard in a proportional hazards model)}
 \\
-&= \expf{\loghaz_0(t)} \cdot \expf{\reglincomb}
+&= \expf{\baseloghazf{t}} \cdot \expf{\reglincomb}
 \\ &\quad \text{(exponential of a sum)}
 \\
-&= \haz_0(t) \cdot \expf{\reglincomb}
+&= \basehazf{t} \cdot \expf{\reglincomb}
 \\ &\quad \text{(baseline hazard from baseline log-hazard)}
 \\
-&= \haz_0(t) \hazfactorf{\vx}
+&= \basehazf{t} \hazfactorf{\vx}
 \\ &\quad \text{(hazard factor under proportional hazards)}
 \ea
 $$ {#eq-proportional-hazards-decomposition-of-the-1}

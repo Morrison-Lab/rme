@@ -47,8 +47,7 @@ ggplot() +
   annotate("point", x = extreme_median, y = 0.5, size = 3) +
   xlim(-6, 2) +
   ylim(0, 1) +
-  labs(x = "Value w", y = "Probability that W exceeds w") +
-  theme_bw()
+  labs(x = "Value w", y = "Probability that W exceeds w")
 ```
 
 [Probability](@pds:def-probability) that a [standard extreme value](#def-std-extreme-value) variable $W$ exceeds $w$.
