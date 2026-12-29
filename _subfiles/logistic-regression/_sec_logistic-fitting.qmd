@@ -152,10 +152,13 @@ beetles_glm_ungrouped <-
 ```
 
 `beetles_long` has one [row](@lads:def-matrix-row) for each beetle,
-so the printed deviance compares the model with a [saturated model](#def-saturated-model) that has one mean for each beetle.
-That saturated model fits every 0 and 1 exactly, so its [log-likelihood](@sds:def-loglik) is 0,
+so the printed deviance compares the model with a [saturated model](#def-saturated-model)
+that has one mean for each beetle.
+That saturated model fits every 0 and 1 exactly,
+so its [log-likelihood](@sds:def-loglik) is 0,
 and the printed deviance is $-2\llikf{\evb}$.
-The algorithm stops once the deviance changes very little between iterations.
+The algorithm stops
+once the deviance changes very little between iterations.
 
 {{< slidebreak >}}
 
