@@ -1,0 +1,48 @@
+:::{#exm-fundamental-problem}
+#### The potential outcomes that HERS could not record
+
+<!-- no-figure: the point is that half of the values are missing, and a missing value has no position to plot -->
+In the Heart and Estrogen/progestin Replacement Study (HERS),
+each woman was assigned to hormone therapy or to placebo,
+and her low-density lipoprotein (LDL) cholesterol was measured one year later
+[@HulleyStephen1998RToE].
+@tbl-fundamental-problem shows six of the women.
+Each woman was assigned only one [treatment](@pds:def-exposure),
+so the [fundamental problem of causal inference](#def-fundamental-problem) leaves one empty cell for each woman.
+
+:::: {#tbl-fundamental-problem}
+
+```{r}
+#| label: fundamental-problem-hers
+#| code-fold: true
+not_observed <- "not observed"
+hers_first_six <- rmb::hers |>
+  haven::zap_labels() |>
+  tibble::as_tibble() |>
+  dplyr::filter(!is.na(LDL1)) |>
+  dplyr::slice_head(n = 6) |>
+  dplyr::mutate(
+    woman = dplyr::row_number(),
+    recorded = sprintf("%.0f", LDL1),
+    ldl_ht = dplyr::if_else(HT == 1, recorded, not_observed),
+    ldl_placebo = dplyr::if_else(HT == 0, recorded, not_observed),
+    assigned = dplyr::if_else(HT == 1, "Hormone therapy", "Placebo")
+  ) |>
+  dplyr::select(woman, assigned, ldl_ht, ldl_placebo)
+
+column_titles <- c(
+  "Woman",
+  "Assigned treatment",
+  "LDL with hormone therapy (mg/dL)",
+  "LDL with placebo (mg/dL)"
+)
+hers_first_six |>
+  knitr::kable(col.names = column_titles, align = "llrr")
+```
+
+LDL cholesterol after one year with each [treatment](@pds:def-exposure),
+for the first six women in the HERS [data](@sds:def-data-set) who have a year 1 value.
+
+::::
+
+:::

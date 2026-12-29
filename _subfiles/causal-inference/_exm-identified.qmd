@@ -1,0 +1,17 @@
+:::{#exm-identified}
+#### One identified potential outcome in HERS
+
+<!-- no-figure: the example is about which values are known, and @tbl-fundamental-problem already lists them -->
+Assume that the LDL recorded for each woman in @tbl-fundamental-problem
+is her [potential outcome](#def-potential-outcomes) with the [treatment](@pds:def-exposure) that she was assigned.
+Woman 1 was assigned
+`r tolower(hers_first_six$assigned[1])`,
+and her recorded LDL was
+`r hers_first_six$ldl_placebo[1]` mg/dL.
+
+- Her LDL with placebo is [identified](#def-identified):
+  only `r hers_first_six$ldl_placebo[1]` mg/dL is compatible with her record.
+- Her LDL with hormone therapy is not identified:
+  her record is compatible with 100 mg/dL,
+  and it is also compatible with 150 mg/dL.
+:::

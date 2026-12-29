@@ -1,0 +1,57 @@
+:::{#exm-individual-effect-not-identified}
+#### Three effects that fit the same recorded outcome
+
+Unit 1 in @exm-potential-outcomes-toy received the medication,
+and the recorded blood pressure reduction was 15 mmHg.
+Outside a made-up [sample](@sds:def-sample), $\Outvar_1(0)$ would be unknown,
+and only this relationship would be known:
+$$\tau_1 = 15 - \Outvar_1(0)$$ {#eq-unit-1-effect}
+
+@thm-individual-effect-not-identified says that
+the record then fits every [individual causal effect](#def-individual-causal-effect),
+such as these three:
+
+- If $\Outvar_1(0) = 5$, then $\tau_1 = 10$ mmHg.
+- If $\Outvar_1(0) = 15$, then $\tau_1 = 0$ mmHg.
+- If $\Outvar_1(0) = 20$, then $\tau_1 = -5$ mmHg.
+
+@fig-individual-effect-not-identified shows these three effects
+among the others that fit the record.
+
+::: {#fig-individual-effect-not-identified}
+
+```{r}
+#| label: individual-effect-not-identified-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Line graph of the individual causal effect of unit 1 against its unknown
+#|   reduction without medication. The line falls from 15 to minus 10 as the
+#|   unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and
+#|   minus 5.
+marked_values <- c(5, 15, 20)
+unit_1_effects <- tibble::tibble(
+  without_medication = marked_values,
+  effect = 15 - without_medication
+)
+
+ggplot2::ggplot(unit_1_effects) +
+  ggplot2::aes(x = without_medication, y = effect) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+  ggplot2::geom_abline(intercept = 15, slope = -1) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::coord_cartesian(xlim = c(0, 25), ylim = c(-10, 15)) +
+  ggplot2::labs(
+    x = "Unknown reduction without medication (mmHg)",
+    y = "Individual causal effect (mmHg)"
+  ) +
+  ggplot2::theme_bw()
+```
+
+[Individual causal effect](#def-individual-causal-effect) of unit 1 in @exm-potential-outcomes-toy,
+for each possible value of its unknown blood pressure reduction without medication.
+The dots mark the three values in the text.
+
+:::
+
+:::

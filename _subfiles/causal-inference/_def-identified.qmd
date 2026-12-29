@@ -1,0 +1,11 @@
+:::{#def-identified}
+#### Identified
+
+<!-- def-prose-ok: a condition on which values the data allow, not a formula -->
+<!-- wiktionary-link: wrong-sense: identified -->
+A causal quantity is **identified** under a set of assumptions
+if only one value of that quantity is compatible with
+both the assumptions and the [observed](@sds:def-observation) [data](@sds:def-data-set)
+[@hernan2020causal, p. 29;
+@wikipedia_identifiability].
+:::

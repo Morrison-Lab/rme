@@ -16,6 +16,9 @@ Counterparts in the lab's other notes:
   In cie, that term refers to the potential outcome of the action that was taken.
   Here, the observed outcome equals that potential outcome only under the [consistency](#def-consistency) assumption.
 
+- [Fundamental problem of causal inference](#def-fundamental-problem):
+  [fundamental problem of causal inference in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-fund-causal-problem).
+
 - [Individual causal effect](#def-individual-causal-effect):
   [effect in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-effect)
   and [individual causal effect in win](https://morrison-lab.github.io/win/chapters/01-introduction.html#def-individual-causal-effect).
