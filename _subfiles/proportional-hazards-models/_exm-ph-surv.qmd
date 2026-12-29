@@ -1,0 +1,75 @@
+:::{#exm-ph-surv}
+
+#### Staying in remission with and without 6-MP
+
+In @exm-ph-cuhaz, the [estimated](@sds:def-estimate) [baseline cumulative hazard](#def-base-cuhaz) at 10 weeks
+is $`r 10 * round(haz_placebo, 3)`$,
+and the [estimated risk score](#def-risk-score) for 6-MP is $`r round(exp(beta_6mp), 3)`$.
+
+```{r}
+#| label: ph-6mp-surv-values
+#| code-fold: show
+surv_placebo_10 <- exp(-10 * haz_placebo)
+surv_6mp_10 <- surv_placebo_10^exp(beta_6mp)
+c(placebo = surv_placebo_10, six_mp = surv_6mp_10) |> round(3)
+```
+
+The estimated [probability](@pds:def-probability) of staying in remission for 10 weeks on placebo
+is `r round(surv_placebo_10, 3)`.
+@eq-ph-surv raises it to the [power](@mds:def-power) of the [risk score](#def-risk-score),
+which gives the probability on 6-MP:
+
+$$
+`r round(surv_placebo_10, 3)`^{`r round(exp(beta_6mp), 3)`} \approx `r round(surv_6mp_10, 3)`
+$$ {#eq-exm-ph-surv}
+
+The risk score is less than 1,
+so the result is closer to 1 than the probability on placebo is.
+@fig-ph-surv shows both [survival curves](@pds:def-surv-fn).
+
+::::{#fig-ph-surv}
+
+```{r}
+#| label: ph-6mp-surv-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Probability of staying in remission against weeks since
+#|   randomization, from 0 to 35. The placebo curve falls quickly from
+#|   1 to near 0, and the 6-MP curve falls slowly from 1 to about 0.4.
+#|   Each arm's step curve stays close to its smooth curve."
+relapse_surv_lines <- tidyr::expand_grid(time = 0:35, arm = arms) |>
+  dplyr::mutate(
+    risk_score = dplyr::if_else(arm == "6-MP", exp(beta_6mp), 1),
+    surv = exp(-haz_placebo * time)^risk_score,
+    arm = factor(arm, levels = arms)
+  )
+relapse_start <- tibble::tibble(time = 0, surv = 1, arm = arms)
+relapse_km_arms <- rep(arms, relapse_na$strata)
+relapse_km <- tibble::tibble(
+  time = relapse_na$time,
+  surv = relapse_na$surv,
+  arm = relapse_km_arms
+)
+relapse_km <- dplyr::bind_rows(relapse_start, relapse_km) |>
+  dplyr::mutate(arm = factor(arm, levels = arms))
+ggplot2::ggplot(relapse_surv_lines) +
+  ggplot2::aes(x = time, y = surv, color = arm) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_step(data = relapse_km, linetype = "dashed") +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::labs(
+    x = "Weeks since randomization",
+    y = "Probability of staying in remission",
+    color = ""
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+In the [exponential model](@pds:def-exponential), the [survival curve](@pds:def-surv-fn) for 6-MP is a [power](@mds:def-power) of the curve for placebo.
+Solid curves show that model,
+and dashed steps show [Kaplan-Meier estimates](#def-KM-estimator).
+
+::::
+
+:::
