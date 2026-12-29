@@ -1,0 +1,43 @@
+:::{#thm-marginal-mean-identity}
+
+#### Under an identity link, the marginal mean needs only the mean of the other covariate
+
+Suppose that the [risk](#def-risk-epi) of a [binary outcome](@sds:def-binary-var) $\Outvar$
+follows the [identity-link](#def-link-function) model of @eq-or-objections-identity-model,
+with [covariates](#def-predictors) $\Predvar$ and $C$.
+Then the [conditional mean](@pds:def-cond-expectation) of $\Outvar$ given $\Predvar = \predvar$ alone
+depends on the [distribution](@pds:def-distribution) of $C$ only through the conditional mean of $C$:
+
+$$
+\condE{\Outvar}{\Predvar=\predvar}
+= \red{(\eta_0 + \b_C\condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
+$$ {#eq-marginal-mean-identity}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\condE{\Outvar}{\Predvar=\predvar} &= \condE{\condE{\Outvar}{\Predvar, C}}{\Predvar=\predvar}
+\\ &\quad \text{(law of total expectation)}
+\\ &= \condE{\red{\risk(\Predvar,C)}}{\Predvar=\predvar}
+\\ &\quad \text{(Bernoulli conditional mean: } \condE{\Outvar}{\Predvar,C} = \risk(\Predvar,C) \text{)}
+\\ &= \condE{\eta_0 + \b_\Predvar \Predvar + \b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(identity-link model definition of } \risk \text{)}
+\\ &= \condE{\eta_0}{\Predvar=\predvar} + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \eta_0 + \condE{\b_\Predvar \Predvar}{\Predvar=\predvar} + \condE{\b_C C}{\Predvar=\predvar}
+\\ &\quad \text{(expectation of a constant)}
+\\ &= \eta_0 + \b_\Predvar \condE{\Predvar}{\Predvar=\predvar} + \b_C \condE{C}{\Predvar=\predvar}
+\\ &\quad \text{(constant factors move outside expectations)}
+\\ &= \eta_0 + \b_\Predvar \predvar + \b_C \condE{C}{\Predvar=\predvar}
+\\ &\quad \text{(} \condE{\Predvar}{\Predvar=\predvar} = \predvar \text{)}
+\\ &= \red{(\eta_0 + \b_C\condE{C}{\Predvar=\predvar})} + \teal{\b_\Predvar\predvar}
+\\ &\quad \text{(commute and regroup the terms)}
+\ea
+$$ {#eq-or-objections-identity-marginal-mean}
+
+:::
