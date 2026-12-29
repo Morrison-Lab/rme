@@ -1,0 +1,61 @@
+:::{#exm-change-in-estimate-rule}
+#### The 10% rule for five candidate confounders of Type A behavior
+
+@fig-change-in-estimate-rule applies the [10% rule](#def-change-in-estimate-rule)
+to the [full model](#def-full-model) of @exm-change-in-estimate.
+
+::: {#fig-change-in-estimate-rule}
+
+```{r}
+#| label: change-in-estimate-rule
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: "Six horizontal bars showing the percent change in the Type A coefficient. Dropping age, cholesterol, systolic blood pressure, smoking or BMI alone gives a bar that stays left of a dashed line at 10%. Dropping all five gives a bar that ends far to the right of the line."
+drop_formulas <- list(
+  age = . ~ . - age,
+  chol = . ~ . - chol,
+  sbp = . ~ . - sbp,
+  smoke = . ~ . - smoke,
+  bmi = . ~ . - bmi,
+  all = . ~ dibpat
+)
+type_a_reduced <- purrr::map_dbl(drop_formulas, function(new_formula) {
+  m_reduced <- update(m_full, new_formula)
+  stopifnot(m_reduced$converged)
+  coef(m_reduced)[["dibpatType A"]]
+})
+percent_change <- 100 * abs((type_a_full - type_a_reduced) / type_a_full)
+largest_single <- max(percent_change[confounders])
+change_all <- percent_change[["all"]]
+stopifnot(largest_single < 10, change_all > 10)
+
+drop_names <- c(
+  "Age", "Cholesterol", "Systolic blood pressure", "Smoking", "BMI", "All five"
+)
+changes <- tibble::tibble(dropped = drop_names, percent = percent_change) |>
+  dplyr::mutate(dropped = factor(dropped, levels = rev(drop_names)))
+
+changes |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = percent, y = dropped) +
+  ggplot2::geom_col(width = 0.6) +
+  ggplot2::geom_vline(xintercept = 10, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Change in the Type A coefficient (%)",
+    y = "Dropped from the full model"
+  )
+```
+
+[Change in estimate](#def-change-in-estimate) from dropping each candidate [confounder](#def-confounder), or all five, from the WCGS model for CHD.
+The dashed line is the 10% threshold.
+
+:::
+
+No single [covariate](#def-predictors) reaches the threshold:
+the largest single change is `r sprintf("%.1f", largest_single)`%.
+So the rule would let us drop any one of them.
+But dropping all five changes the [estimate](@sds:def-estimate) by `r sprintf("%.0f", change_all)`%.
+Small changes can add up,
+so compare each [reduced model](#def-reduced-model) with the full model,
+not with the model from the step before.
+:::

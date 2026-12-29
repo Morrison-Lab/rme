@@ -1,0 +1,33 @@
+:::{#tbl-wcgs-10pct}
+
+```{r}
+#| label: wcgs-10pct
+#| code-fold: true
+table_headings <- c(
+  "Dropped variable", "β (full model)", "β (reduced model)",
+  "% change", "Meaningful confounder?"
+)
+column_digits <- c(0, 4, 4, 1, 0)
+reduced_single <- type_a_reduced[confounders]
+percent_single <- percent_change[confounders]
+tibble::tibble(
+  dropped = confounders,
+  full = type_a_full,
+  reduced = reduced_single,
+  percent = percent_single
+) |>
+  dplyr::mutate(
+    keep = dplyr::if_else(percent > 10, "Yes (>10%)", "No (<=10%)")
+  ) |>
+  knitr::kable(
+    digits = column_digits,
+    col.names = table_headings
+  )
+```
+
+10% change-in-estimate rule applied to the WCGS data.
+The Type A coefficient from the full model
+is compared with coefficients from models that drop one confounder at a time.
+A percentage change exceeding 10% indicates meaningful confounding.
+
+:::

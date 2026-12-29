@@ -1,0 +1,14 @@
+A smaller threshold (such as 10%) keeps more variables.
+A larger threshold (such as 15%) drops more of them.
+
+::: {.callout-note}
+
+The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**.
+A variable can be a meaningful confounder even if it is not statistically significant
+(because of small sample size or measurement error),
+and conversely, a statistically significant variable may cause negligible confounding.
+The [p-value](@sds:def-p-value) criterion and the change-in-estimate rule can disagree.
+@vittinghoff2e [p. 409] calls the rule "a comparably effective alternative" <!-- check-term-links: allow: another option, not an alternative hypothesis -->
+to removing only variables with p-values above 0.2.
+
+:::

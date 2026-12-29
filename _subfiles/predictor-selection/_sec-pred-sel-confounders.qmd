@@ -1,0 +1,22 @@
+In addition to variables included for face validity,
+we may consider other potential [confounders](causal-inference.qmd#def-confounder)
+identified in previous studies or on substantive grounds.
+
+A practical approach is **backward selection with a liberal criterion**:
+
+1. Start with a full model including all pre-specified candidates.
+2. At each step, remove the predictor with the largest [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value),
+   provided it exceeds a liberal threshold (e.g., $p > 0.2$).
+3. Stop when all remaining predictors meet the retention criterion.
+
+The liberal threshold ($p > 0.2$ rather than $p > 0.05$)
+is important for confounding control:
+in small samples, even important confounders may have large p-values,
+and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
+
+Another criterion looks at how much the [estimated coefficient](@sds:def-estimate)
+of the primary predictor changes
+[@kleinbaum2010logistic, Chapter 8, pp. 194--212;
+@vittinghoff2e, p. 409;
+@MickeyGreenland1989, p. 125;
+@Greenland1989Modeling, p. 340].

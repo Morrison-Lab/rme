@@ -1,0 +1,21 @@
+::: notes
+
+The WCGS (Western Collaborative Group Study) is an observational
+prospective cohort of 3,154 men followed for CHD events.
+Unlike HERS (a randomized trial),
+the WCGS exposure --- Type A behavior pattern --- was not randomly assigned,
+so [confounding](causal-inference.qmd#def-confounding-obs) is a genuine concern.
+
+Adapted from @kleinbaum2010logistic [Chapter 8],
+which describes the change-in-estimate procedure for logistic regression models.
+
+:::
+
+In the WCGS study,
+the exposure of interest is Type A behavior pattern (`dibpat`),
+and the outcome is CHD incidence (`chd69`).
+We fit [logistic regression](logistic-regression.qmd#def-logistic-regression) models
+and apply the 10% change-in-estimate rule
+to assess whether age, cholesterol, SBP, and BMI
+are meaningful confounders of the Type A → CHD relationship,
+while also examining smoking as an additional covariate.
