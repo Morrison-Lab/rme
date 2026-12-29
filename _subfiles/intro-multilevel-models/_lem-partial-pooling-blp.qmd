@@ -6,7 +6,7 @@ whose [random effects](#def-random-effect) and [errors](@sds:def-noise) need not
 let $\samplemean{\outvar}{j}$ be the [sample mean](@sds:def-sample-mean) of the $\groupsize{j}$ [outcomes](#def-outcome) in group $j$.
 For each constant $c$,
 consider the [predictor](@pds:def-prediction) of the group's mean $\mean_j = \mean + \alpha_j$
-that moves from $\mean$ toward $\samplemean{\outvar}{j}$ by the [fraction](@mds:def-fraction) $c$ of the distance between them:
+that moves from $\mean$ toward $\samplemean{\outvar}{j}$ by the [fraction](@mds:def-fraction) $c$ of the [difference](@mds:def-signed-difference) between them:
 
 $$
 \emean_j\paren{c} \eqdef \mean + c \devof{\samplemean{\outvar}{j}}{\mean}
@@ -14,7 +14,7 @@ $$ {#eq-pooling-predictor}
 
 The [mean squared error](@sds:def-mse) $\pMSE{c} \eqdef \E{\sqf{\devof{\emean_j\paren{c}}{\mean_j}}}$ of this predictor
 is smallest when $c$ is the [partial-pooling](#def-partial-pooling) weight $w_j$ in @eq-partial-pooling-precision-weight,
-which also equals the variance of the random effects divided by its [sum](@mds:def-summation) with the variance of the group's average error:
+which also equals the variance $\sigma_\alpha^2$ of the random effects divided by its [sum](@mds:def-summation) with the variance $\varpar / \groupsize{j}$ of the group's average error:
 
 $$
 w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \varpar / \groupsize{j}}
@@ -90,7 +90,7 @@ c &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \varpar / \groupsize{j}}
 $$ {#eq-prf-pooling-solve}
 
 The [second derivative](@mds:def-second-derivative), $2\sigma_\alpha^2 + 2\varpar / \groupsize{j}$, is positive for every $c$,
-so this value of $c$ is the only minimizer.
+so this value of $c$ is the only [minimizer](@mds:def-minimum).
 
 {{< slidebreak >}}
 
