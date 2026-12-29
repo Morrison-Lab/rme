@@ -1,4 +1,4 @@
-::: {.solution}
+:::{#sol-male-coef-intxn-model}
 
 #### The male coefficient is the sex difference at gestational age 0
 

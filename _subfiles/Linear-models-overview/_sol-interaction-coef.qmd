@@ -1,4 +1,4 @@
-::: {.solution}
+:::{#sol-interaction-coef}
 
 #### The interaction coefficient is the difference between two slopes
 
@@ -59,7 +59,7 @@ $$
 \ea
 $$ {#eq-lm-interact-deriv-diff}
 
----
+{{< slidebreak >}}
 
 The same slopes are differences in mean birthweight between babies one week apart in gestational age.
 Among males:

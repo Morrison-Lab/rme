@@ -1,6 +1,6 @@
 {{< include _subfiles/Linear-models-overview/_exr-male-coef-intxn-model.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-male-coef-intxn-model.qmd >}}
 
@@ -8,6 +8,6 @@
 
 {{< include _subfiles/Linear-models-overview/_exr-interaction-coef.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sol-interaction-coef.qmd >}}
