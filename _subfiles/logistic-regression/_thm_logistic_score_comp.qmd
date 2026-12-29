@@ -1,10 +1,15 @@
 :::{#thm-logistic-score-comp}
-#### Score component for one observation
+#### An observation's score component is its covariate vector times its error
 
-The score component of [observation](@sds:def-observation) $i$ is its [covariate vector](#def-predictors) times its [error](@pds:def-deviation-pop-mean)
-$\err_i \eqdef \err(\outvar_i|\vX_i=\vx_i)$:
+In a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+let $\noise_i \eqdef \noise\paren{\outvar_i \given \vX_i = \vx_i}$ be the [error](@pds:def-deviation-pop-mean) of [observation](@sds:def-observation) $i$,
+which is the [difference](@mds:def-signed-difference) between its [outcome](#def-outcome) and that outcome's [conditional mean](@pds:def-cond-expectation).
+Then the [score](@sds:def-score) component of observation $i$ is its [covariate vector](#def-predictors) $\vx_i$ times its error:
 
-$$\ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1} = \ubf{\magenta{\vx_i}}{(p+1) \times 1} \ubf{\magenta{\err_i}}{1 \times 1}$${#eq-score-comp}
+$$
+\ubf{\magenta{\scorei(\vb)}}{(p+1) \times 1} = \ubf{\magenta{\vx_i}}{(p+1) \times 1} \ubf{\magenta{\noise_i}}{1 \times 1}
+$$ {#eq-score-comp}
+
 :::
 
 ::: proof
@@ -21,26 +26,26 @@ $$
 && \text{(chain rule applied to the score component)}
 \\
 &= \red{\vx_i}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
-&& \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\logodds_i}{\vb} = \vx_i \text{)}
+&& \text{(the gradient of the log-odds is } \vx_i \text{)}
 \\
 &= \red{\vx_i}\outvar_i - \red{\vx_i} \teal{\odds_i}\frac{1}{1+\odds_i}
-&& \text{(gradient of odds w.r.t. coefficients: } \derivf{\odds_i}{\vb} = \vx_i \odds_i \text{)}
+&& \text{(the gradient of the odds is } \vx_i \odds_i \text{)}
 \\
 &= \red{\vx_i}\outvar_i - \red{\vx_i} \frac{\teal{\odds_i}}{1+\odds_i}
 && \text{(combine the scalar factors into one fraction)}
 \\
 &= \vx_i \outvar_i - \vx_i \prob_i
 && \text{(inverse-odds identity: } \frac{\odds_i}{1+\odds_i} = \prob_i \text{)}
-\\ &= \vx_i (\outvar_i - \prob_i)
+\\ &= \vx_i \devof{\outvar_i}{\prob_i}
 && \text{(factor out } \vx_i \text{)}
-\\ &= \vx_i (\outvar_i - \mean_i)
+\\ &= \vx_i \devof{\outvar_i}{\mean_i}
 && \text{(Bernoulli conditional mean: } \prob_i = \mean_i \text{)}
-\\ &= \vx_i (\outvar_i - \Expp[\Outvar_i|\vX_i=\vx_i])
-&& \text{(definition: } \mean_i \eqdef \Expp[\Outvar_i|\vX_i=\vx_i] \text{)}
-\\ &= \vx_i \ \err(\outvar_i|\vX_i=\vx_i)
-&& \text{(definition of the error: } \err(\outvar|\vX=\vx) \eqdef \outvar - \Expp[\Outvar|\vX=\vx] \text{)}
-\\ &= \magenta{\vx_i \err_i}
-&& \text{(abbreviation: } \err_i \eqdef \err(\outvar_i|\vX_i=\vx_i) \text{)}
+\\ &= \vx_i \devof{\outvar_i}{\condE{\Outvar_i}{\vX_i = \vx_i}}
+&& \text{(definition of the conditional mean } \mean_i \text{)}
+\\ &= \vx_i \cd \noise\paren{\outvar_i \given \vX_i = \vx_i}
+&& \text{(definition of the error)}
+\\ &= \magenta{\vx_i \noise_i}
+&& \text{(abbreviation } \noise_i \text{)}
 \ea
 $$ {#eq-score-comp-proof}
 :::
