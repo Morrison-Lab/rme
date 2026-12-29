@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -581,85 +581,93 @@ With centered doses, [Figure 1.3](#fig-beetles-lik-centered) covers the 95% [co
 
 > **NOTE:**
 >
-> **Theorem 1.1 (Gradient of odds w.r.t. coefficients)** $$\underbrace{\frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
+> **Theorem 1.1 (The derivative of the odds with respect to the coefficients is the covariate vector times the odds)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ times the odds:
+>
+> $$\underbrace{\frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
 > = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{(p+1) \times 1} \cdot \omega
 > \tag{1.11}$$
 
 > **NOTE:**
 >
-> *Proof*. Applying the [vector chain rule](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-chain-vec) along with [the derivative of the odds with respect to the log-odds](../chapters/logistic-regression.llms.md#lem-deriv-invodds) and [Lemma 1.4](#lem-d_logodds-d_vb):
+> *Proof*. The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ only through the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta$. The [vector chain rule](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#thm-chain-vec) therefore gives:
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{d \omega}{d \eta}}}}
-> && \text{(vector chain rule, through } \eta= \eta \text{)}
-> \\
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{d \omega}{d \eta}}}}
-> && \text{(gradient of log-odds w.r.t. coefficients: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
-> \\
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\omega}}}
-> && \text{(derivative of odds w.r.t. log-odds: } \frac{d \omega}{d \eta} = \omega\text{)}
+> &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{\partial \omega}{\partial \eta}}}}
+> && \text{(vector chain rule, through } \eta\text{)}
+> \\[0.5em]
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{\partial \omega}{\partial \eta}}}}
+> && \text{(derivative of the log-odds: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\[0.5em]
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \cdot {{\color{teal}{\omega}}}
+> && \text{(derivative of the odds: } \frac{\partial \omega}{\partial \eta} = \omega\text{)}
 > \end{aligned}
 > \tag{1.12}$$
+>
+> The second step is [Lemma 1.4](#lem-d_logodds-d_vb), and the third is the [derivative of the odds with respect to the log-odds](../chapters/logistic-regression.llms.md#lem-deriv-invodds).
 
 > **NOTE:**
 >
-> **Example 1.1 (Evaluating gradient of odds w.r.t. coefficients)** Consider a subject with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 2)'$ and [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= 0$, so $\omega= {\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$.
+> **Example 1.1 (Derivative of the odds when the odds are 1)**
 >
-> By [Theorem 1.1](#thm-d_odds_d_beta):
+> Consider a subject with [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$, whose first number, 1, belongs to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Suppose that the subject’s [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) are $\eta= 0$. Because ${\operatorname{exp}\mathopen{}\left\{0\right\}\mathclose{}} = 1$, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are $\omega= 1$. Then [Theorem 1.1](#thm-d_odds_d_beta) gives:
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \omega
-> && \text{(gradient of odds w.r.t. coefficients)}
+> && \text{(derivative of the odds)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 \\ 2\end{pmatrix}}_{2 \times 1} \cdot 1
-> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1,2)' \text{ and } \omega= 1 \text{)}
+> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ and } \omega\text{)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 \\ 2\end{pmatrix}}_{2 \times 1}
-> && \text{(scalar multiplication)}
+> && \text{(multiply)}
 > \end{aligned}
 > \tag{1.13}$$
 >
-> The gradient vector indicates that increasing $\beta_0$ or $\beta_1$ increases the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at rates 1 and 2, respectively.
+> So the odds increase at a [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of 1 per unit increase in $\beta_0$, and at a rate of 2 per unit increase in $\beta_1$.
 
 > **NOTE:**
 >
-> **Corollary 1.1 (Gradient of odds w.r.t. coefficients in terms of probability)** $$\underbrace{\frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
+> **Corollary 1.1 (The derivative of the odds is the covariate vector times the probability over its complement)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) for [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Then [Theorem 1.1](#thm-d_odds_d_beta) implies that the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ with respect to the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ times $\pi$, divided by $1 - \pi$:
+>
+> $$\underbrace{\frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{(p+1) \times 1}
 > = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{(p+1) \times 1} \cdot \frac{\pi}{1-\pi}
 > \tag{1.14}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1.1](#thm-d_odds_d_beta) and the definition of [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in terms of probability $\pi$:
+> *Proof*. The first step is [Theorem 1.1](#thm-d_odds_d_beta), and the second writes the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) in terms of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\omega}}}
-> && \text{(gradient of odds w.r.t. coefficients)}
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \cdot {{\color{teal}{\omega}}}
+> && \text{(derivative of the odds)}
 > \\
-> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \frac{\pi}{1-\pi}
-> && \text{(odds in terms of probability: } \omega= \frac{\pi}{1-\pi} \text{)}
+> &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \cdot {{\color{teal}{\frac{\pi}{1-\pi}}}}
+> && \text{(definition of odds)}
 > \end{aligned}
 > \tag{1.15}$$
 
 > **NOTE:**
 >
-> **Example 1.2 (Gradient of odds in terms of probability)** For a model where a subject has event probability $\pi = 0.5$ and covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 3)'$, [Corollary 1.1](#cor-d_odds_d_beta) gives:
+> **Example 1.2 (Derivative of the odds when the probability is 0.5)**
+>
+> Consider a subject with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi= 0.5$ and [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 3)}^{\top}$. Then [Corollary 1.1](#cor-d_odds_d_beta) gives the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [odds](../chapters/binary-outcome-associations.llms.md#def-odds):
 >
 > $$\begin{aligned}
 > \frac{\partial \omega}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \frac{\pi}{1-\pi}
-> && \text{(gradient of odds in terms of probability)}
+> && \text{(derivative of the odds, from the probability)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 \\ 3\end{pmatrix}}_{2 \times 1} \cdot \frac{0.5}{1-0.5}
-> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1,3)' \text{ and } \pi = 0.5 \text{)}
+> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ and } \pi\text{)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 \\ 3\end{pmatrix}}_{2 \times 1} \cdot 1
 > && \text{(simplify the fraction)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 \\ 3\end{pmatrix}}_{2 \times 1}
-> && \text{(scalar multiplication)}
+> && \text{(multiply)}
 > \end{aligned}
 > \tag{1.16}$$
 
@@ -1750,40 +1758,62 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 
 > **NOTE:**
 >
-> **Exercise 2.3**
+> **Exercise 2.3** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$, and let $\hat{\Sigma}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\Sigma$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 >
-> How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$?
->
-> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} = {{\color{teal}{?}}}$$
+> Express the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$ in terms of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\hat{\Sigma}$.
 
 > **NOTE:**
 >
-> *Solution 2.3*. $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} =
-> \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}}
+> *Solution 2.3*. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+>
+> $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} =
+> \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}}
 > \tag{2.2}$$
 >
-> By the definition $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\beta}$ and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
+> Since $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), the [variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) result gives:
 >
 > $$\begin{aligned}
-> {{\color{red}{{\operatorname{Var}\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}}
-> &= {\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\beta}\right)\mathclose{}}
+> {{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}
+> &= {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}\right)\mathclose{}}
+> && \text{(estimated log-odds)}
 > \\
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}{\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(variance of a linear combination)}
 > \\
-> &= {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\Sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
+> &= {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
+> && \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\text{)}
 > \end{aligned}
 > \tag{2.3}$$
->
-> where $\Sigma \stackrel{\text{def}}{=}\operatorname{Cov}(\hat{\beta})$.
 >
 > Expanding [Equation 2.3](#eq-var-logodds) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
-> {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\Sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
-> &= \sum_{i=1}^p\sum_{j=1}^px_i \Sigma_{ij} x_j
+> {{\color{red}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
+> &= \sum_{j=1}^{p}\sum_{k=1}^{p} x_j \Sigma_{jk} x_k
+> && \text{(matrix multiplication)}
 > \\
-> &= {{\color{red}{\sum_{i=1}^p\sum_{j=1}^px_i \operatorname{Cov}(\hat{\beta}_i,\hat{\beta}_j) x_j}}}
-> \end{aligned}$$
+> &= {{\color{red}{\sum_{j=1}^{p}\sum_{k=1}^{p} x_j {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_j,\hat{\beta}_k\right)\mathclose{}} x_k}}}
+> && \text{(entries of } \Sigma\text{)}
+> \end{aligned}
+> \tag{2.4}$$
+>
+> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.3](#eq-var-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
+>
+> $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}
+> = {{\color{orange}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
+> \tag{2.5}$$
+>
+> Then [Equation 2.2](#eq-se-sqrt-var-logodds) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
+>
+> $$\begin{aligned}
+> {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}
+> &= \sqrt{{{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}}}
+> && \text{(take the square root)}
+> \\
+> &= {{\color{teal}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
+> && \text{(substitute the estimated variance)}
+> \end{aligned}
+> \tag{2.6}$$
 
 > **NOTE:**
 >
@@ -1814,20 +1844,17 @@ Pass `exponentiate = TRUE` to [`parameters()`](https://easystats.github.io/param
 >
 > The quadratic form gives 0.02104, and the squared standard error from [`predict()`](https://rdrr.io/r/stats/predict.html) is 0.02104, so the two agree.
 
-Combining [Equation 2.3](#eq-var-logodds) with the invariance property of MLEs gives an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and standard error:
+> **NOTE:**
+>
+> **Theorem 2.4 (The estimated standard error of log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}}}} =
+> {{\color{teal}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
+> \tag{2.7}$$
 
 > **NOTE:**
 >
-> **Theorem 2.4 (Estimated variance and standard error of log-odds)** $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} = {{\color{orange}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}
-> \tag{2.4}$$
->
-> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}}} =
-> {{\color{teal}{\sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}}
-> \tag{2.5}$$
-
-> **NOTE:**
->
-> *Proof*. By [Theorem 2.3](#thm-var-logodds), ${\operatorname{Var}\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\Sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([Equation 2.3](#eq-var-logodds)). By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we estimate $\Sigma$ with $\hat{\Sigma}\stackrel{\text{def}}{=}\widehat{\operatorname{Cov}}(\hat{\beta})$, which yields [Equation 2.4](#eq-est-var-logodds); taking the square root gives [Equation 2.5](#eq-est-se-logodds).
+> *Proof*. This proof is the solution to [Exercise 2.3](#exr-se-logodds), worked in [Solution 2.3](#sol-se-logodds).
 
 > **NOTE:**
 >
@@ -1847,7 +1874,7 @@ Combining [Equation 2.3](#eq-var-logodds) with the invariance property of MLEs 
 > ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
 > ```
 >
-> By [Equation 2.5](#eq-est-se-logodds), the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = 0.145056$, while the estimated log-odds itself is $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\beta}= 0.969132$.
+> By [Equation 2.7](#eq-est-se-logodds), the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} = 0.145056$, while the estimated log-odds itself is $\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\hat{\beta}= 0.969132$.
 >
 > The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the log-odds is $(0.684823, 1.253441)$, and applying $\operatorname{expit}$ to its endpoints ([Equation 2.1](#eq-ci-prob-exp)) gives a 95% confidence interval for $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of $(0.664814, 0.777895)$.
 >
@@ -1903,15 +1930,15 @@ Combining [Equation 2.3](#eq-var-logodds) with the invariance property of MLEs 
 >
 > By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), a 95% confidence interval for $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ can be constructed as:
 >
-> $$\hat{\text{ϙ}}_{\omega}\pm 1.96 * {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}\right)\mathclose{}} \tag{2.6}$$ However, ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}\right)\mathclose{}}$ seems difficult to compute; doing so would require using the [delta method](https://en.wikipedia.org/wiki/Delta_method).
+> $$\hat{\text{ϙ}}_{\omega}\pm 1.96 * {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}\right)\mathclose{}} \tag{2.8}$$ However, ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\text{ϙ}}_{\omega}\right)\mathclose{}}$ seems difficult to compute; doing so would require using the [delta method](https://en.wikipedia.org/wiki/Delta_method).
 >
 > Instead, using the invariance property of MLEs, we can first calculate a confidence interval for the logarithm of the odds ratio,
 >
-> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \in (L,R) \tag{2.7}$$
+> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \in (L,R) \tag{2.9}$$
 >
 > and then exponentiate the endpoints of that log-odds-scale confidence interval:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in (e^L, e^R) \tag{2.8}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in (e^L, e^R) \tag{2.10}$$
 
 > **NOTE:**
 >
@@ -1983,42 +2010,62 @@ Combining [Equation 2.3](#eq-var-logodds) with the invariance property of MLEs 
 
 > **NOTE:**
 >
-> **Exercise 2.6**
+> **Exercise 2.6** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\beta}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, let $\Sigma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) ${\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$, and let $\hat{\Sigma}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\Sigma$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$.
 >
-> How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\widehat{\Delta\eta}$?
->
-> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} = {{\color{teal}{?}}}$$
+> Express the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$ in terms of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\hat{\Sigma}$.
 
 > **NOTE:**
 >
-> *Solution 2.6*. $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} =
-> \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}}
-> \tag{2.9}$$
+> *Solution 2.6*. The [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
 >
-> By [the formula for the difference in log-odds](../chapters/logistic-regression.llms.md#lem-diff-logodds) and [the variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom):
+> $${{\color{green}{{\operatorname{SE}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} =
+> \sqrt{{{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}}
+> \tag{2.11}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ puts $\hat{\beta}$ in place of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ in [Lemma: The difference in log-odds is linear in the covariates](../chapters/logistic-regression.llms.md#lem-diff-logodds). It is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [estimated coefficients](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle). Therefore, the [variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) result gives:
 >
 > $$\begin{aligned}
 > {{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}
-> &= {\operatorname{Var}\mathopen{}\left((\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \hat{\beta}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}\right)\mathclose{}}
+> && \text{(estimated difference)}
 > \\
-> &= {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}{\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> &= {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+> && \text{(variance of a linear combination)}
 > \\
-> &= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
+> &= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> && \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\text{)}
 > \end{aligned}
-> \tag{2.10}$$
+> \tag{2.12}$$
 >
-> where $\Sigma \stackrel{\text{def}}{=}\operatorname{Cov}(\hat{\beta})$.
->
-> Expanding [Equation 2.10](#eq-var-diff-logodds) out of matrix-vector notation, we have:
+> Expanding [Equation 2.12](#eq-var-diff-logodds) out of matrix-vector notation, we have:
 >
 > $$\begin{aligned}
-> {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
-> &= \sum_{i=1}^p\sum_{j=1}^p(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_i \Sigma_{ij} (\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})_j
+> {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> &= \sum_{j=1}^{p}\sum_{k=1}^{p} \Delta x_j\, \Sigma_{jk}\, \Delta x_k
+> \\ &\quad \text{(matrix multiplication)}
 > \\
-> &= \sum_{i=1}^p\sum_{j=1}^p(\Delta x_i) \Sigma_{ij} (\Delta x_j)
+> &= {{\color{red}{\sum_{j=1}^{p}\sum_{k=1}^{p} {\mathopen{}\left(x_j - x^*_j\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(\hat{\beta}_j,\hat{\beta}_k\right)\mathclose{}} {\mathopen{}\left(x_k - x^*_k\right)\mathclose{}}}}}
+> \\ &\quad \text{(entries of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{ and } \Sigma\text{)}
+> \end{aligned}
+> \tag{2.13}$$
+>
+> We do not know $\Sigma$. By the invariance property of [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we replace it in [Equation 2.12](#eq-var-diff-logodds) with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Sigma}$:
+>
+> $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}
+> = {{\color{orange}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> \tag{2.14}$$
+>
+> Then [Equation 2.11](#eq-se-sqrt-var) gives the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error):
+>
+> $$\begin{aligned}
+> {{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}
+> &= \sqrt{{{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}}}
+> && \text{(take the square root)}
 > \\
-> &= {{\color{red}{\sum_{i=1}^p\sum_{j=1}^p(x_i - x^*_i) \operatorname{Cov}(\hat{\beta}_i,\hat{\beta}_j) (x_j - x^*_j)}}}
-> \end{aligned}$$
+> &= {{\color{teal}{\sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
+> && \text{(substitute the estimated variance)}
+> \end{aligned}
+> \tag{2.15}$$
 
 > **NOTE:**
 >
@@ -2045,20 +2092,17 @@ Combining [Equation 2.3](#eq-var-logodds) with the invariance property of MLEs 
 >
 > The quadratic form gives 0.084804. Because $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has a zero in the intercept position, the variance should equal $0.1^2$ times the estimated variance of the dose coefficient, which is 0.084804.
 
-Combining [Equation 2.10](#eq-var-diff-logodds) with the invariance property of MLEs gives an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and standard error:
+> **NOTE:**
+>
+> **Theorem 2.8 (The estimated standard error of a difference in log-odds is the square root of a quadratic form)** In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}$. Let $\widehat{\Delta\eta}= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\beta}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) between the [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, where $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$. The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}}}} =
+> {{\color{teal}{\sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
+> \tag{2.16}$$
 
 > **NOTE:**
 >
-> **Theorem 2.8 (Estimated variance and standard error of difference in log-odds)** $${{\color{orange}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\Delta{\hat\eta}\right)\mathclose{}}}}} = {{\color{orange}{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}
-> \tag{2.11}$$
->
-> $${{\color{teal}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\Delta{\hat\eta}\right)\mathclose{}}}}} =
-> {{\color{teal}{\sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}}}}
-> \tag{2.12}$$
-
-> **NOTE:**
->
-> *Proof*. By [Theorem 2.7](#thm-var-diff-logodds), ${\operatorname{Var}\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}} = {\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\Sigma(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ ([Equation 2.10](#eq-var-diff-logodds)). By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), we estimate $\Sigma$ with $\hat{\Sigma}\stackrel{\text{def}}{=}\widehat{\operatorname{Cov}}(\hat{\beta})$, which yields [Equation 2.11](#eq-est-var-difflogodds); taking the square root gives [Equation 2.12](#eq-est-se-diff-logodds).
+> *Proof*. This proof is the solution to [Exercise 2.6](#exr-se-diff-logodds), worked in [Solution 2.6](#sol-se-diff-logodds).
 
 Compare [Theorem 2.8](#thm-est-se-diff-logodds) with [confidence intervals](../chapters/linear-models-inference.llms.md#sec-se-fitted).
 
@@ -2080,9 +2124,9 @@ Compare [Theorem 2.8](#thm-est-se-diff-logodds) with [confidence intervals](../
 > ci_diff <- diff_logodds_hat + c(-1, 1) * 1.96 * se_diff
 > ```
 >
-> By [Equation 2.12](#eq-est-se-diff-logodds), the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\Delta\hat\eta\right)\mathclose{}} = \sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} = 0.291211$, and the estimated difference in log-odds is $\Delta\hat\eta= (\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot\hat{\beta}= 3.427033$.
+> By [Equation 2.16](#eq-est-se-diff-logodds), the estimated [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) is ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\Delta\hat\eta\right)\mathclose{}} = \sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} = 0.291211$, and the estimated difference in log-odds is $\Delta\hat\eta= (\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot\hat{\beta}= 3.427033$.
 >
-> The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\Delta\eta$ is $(2.856258, 3.997807)$, so by [Equation 2.8](#eq-ci-OR-exp) the estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and its 95% confidence interval are $\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = e^{3.427033} = 30.785154$, with CI $(17.396309, 54.478551)$.
+> The resulting 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for $\Delta\eta$ is $(2.856258, 3.997807)$, so by [Equation 2.10](#eq-ci-OR-exp) the estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and its 95% confidence interval are $\hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = e^{3.427033} = 30.785154$, with CI $(17.396309, 54.478551)$.
 
 # Summary of definitions and results
 
@@ -2114,13 +2158,13 @@ This estimating equation has no closed-form solution in general; $\hat{\mathord{
 
 ## Wald tests and confidence intervals for coefficients
 
-**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.13}$$
+**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.17}$$
 
-$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.14}$$
+$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.18}$$
 
-**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.15}$$
+**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.19}$$
 
-**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.16}$$
+**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.20}$$
 
 For $k \neq 0$, $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR); for $k = 0$, $e^{\beta_0}$ is the baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 

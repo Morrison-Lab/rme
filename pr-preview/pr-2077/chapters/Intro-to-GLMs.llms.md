@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 # 1 Introduction
 
@@ -833,8 +833,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > >   ggplot2::aes(x = dose, y = eta) +
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = dose_of_interest, size = 3) +
-> >   ggplot2::labs(x = "Dose", y = "Linear predictor") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Dose", y = "Linear predictor")
 > > ```
 > >
 > > [![A straight line rising from about -2.5 at dose 1.69 to about 4 at dose 1.88, with a point at dose 1.8 and height 1.2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-2-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-2-1.png "Figure 7.1: The linear predictor with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the linear predictor is 1.2.")
@@ -998,8 +997,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = link_points, size = 3) +
 > >   ggplot2::facet_wrap("link", scales = "free_y") +
-> >   ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Linear predictor", y = "Mean of the outcome")
 > > ```
 > >
 > > [![Two panels of the mean against the linear predictor from -3 to 3. Left, with the log link, an exponential curve rises to about 20, with a point at linear predictor 1.2 and mean 3.32. Right, with the logit link, an S-shaped curve stays between 0 and 1, with a point at linear predictor 1.2 and mean 0.77.](Intro-to-GLMs_files/figure-html/exm-inverse-links-1.png)](Intro-to-GLMs_files/figure-html/exm-inverse-links-1.png "Figure 7.2: Inverse links of the log link (left) and the logit link (right). The points mark the linear predictor value 1.2.")
@@ -1030,8 +1028,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
 > >   ggplot2::geom_point(data = square_points, size = 3) +
-> >   ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Mean of the outcome", y = "Square of the mean")
 > > ```
 > >
 > > [![A U-shaped curve of the square of the mean, for means from -2 to 2. A dashed horizontal line at height 1 crosses the curve at two points, where the mean is -1 and 1.](Intro-to-GLMs_files/figure-html/not-link-function-1.png)](Intro-to-GLMs_files/figure-html/not-link-function-1.png "Figure 7.3: The square of the mean. The points mark the two values of the mean whose square is 1.")
@@ -1066,8 +1063,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > >   ggplot2::aes(x = deaths, y = probability) +
 > >   ggplot2::geom_col() +
 > >   ggplot2::scale_x_continuous(breaks = 0:10) +
-> >   ggplot2::labs(x = "Deaths", y = "Probability") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Deaths", y = "Probability")
 > > ```
 > >
 > > [![Bars for 0 to 10 deaths. The bars are close to zero up to 4 deaths, rise to a peak at 8 deaths, and fall again at 9 and 10 deaths.](Intro-to-GLMs_files/figure-html/unnamed-chunk-3-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-3-1.png "Figure 7.4: The binomial outcome distribution for the number of deaths among ten beetles at dose 1.8. The axis has a tick at every whole number because the outcome is a count.")
@@ -1123,8 +1119,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::geom_line() +
 > >   ggplot2::geom_point(data = glm_dose_of_interest, size = 3) +
 > >   ggplot2::ylim(0, 1) +
-> >   ggplot2::labs(x = "Dose", y = "Probability of death") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Dose", y = "Probability of death")
 > > ```
 > >
 > > [![An S-shaped curve of the probability of death against dose. It rises from about 0.07 at dose 1.69 to about 0.98 at dose 1.88, with a point at dose 1.8 and height 0.77.](Intro-to-GLMs_files/figure-html/glm-logistic-dose-1.png)](Intro-to-GLMs_files/figure-html/glm-logistic-dose-1.png "Figure 7.5: Probability of death by dose in a logistic regression model  with coefficients \beta_0 = -60 and \beta_1 = 34. The point marks dose 1.8, where the probability is about 0.77.")

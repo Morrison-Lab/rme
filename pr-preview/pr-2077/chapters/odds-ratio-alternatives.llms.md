@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -161,77 +161,165 @@ $${{\Pr\mathopen{}\left(Y=y \mid X=x, C=c\right)\mathclose{}}} = {{\color{red}{\
 
 $${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx+ \beta_Cc \tag{1.6}$$
 
-Then:
+> **NOTE:**
+>
+> **Theorem 1.1 (Under an identity link, the marginal mean needs only the mean of the other covariate)** Suppose that the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ follows the [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of [Equation 1.6](#eq-or-objections-identity-model), with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $C$. Then the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $Y$ given $X= x$ alone depends on the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $C$ only through the conditional mean of $C$:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> = {{\color{red}{(\eta_0 + \beta_C{{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
+> \tag{1.7}$$
 
-$$\begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, C\right]\mathclose{}}} \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(law of total expectation)}
-\\ &= {{\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(Bernoulli conditional mean: } {{\mathbb{E}\mathopen{}\left[Y \mid X,C\right]\mathclose{}}} = \pi(X,C) \text{)}
-\\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_XX+ \beta_C C \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(identity-link model definition of } \pi\text{)}
-\\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(linearity of expectation)}
-\\ &= \eta_0 + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(expectation of a constant)}
-\\ &= \eta_0 + \beta_X{{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(constant factors move outside expectations)}
-\\ &= \eta_0 + \beta_Xx+ \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
-\\ &\quad \text{(} {{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} = x\text{)}
-\\ &= {{\color{red}{(\eta_0 + \beta_C{{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
-\\ &\quad \text{(commute and regroup the terms)}
-\end{aligned}
-\tag{1.7}$$
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, C\right]\mathclose{}}} \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(law of total expectation)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[{{\color{red}{\pi(X,C)}}} \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(Bernoulli conditional mean: } {{\mathbb{E}\mathopen{}\left[Y \mid X,C\right]\mathclose{}}} = \pi(X,C) \text{)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 + \beta_XX+ \beta_C C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(identity-link model definition of } \pi\text{)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[\eta_0 \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= \eta_0 + {{\mathbb{E}\mathopen{}\left[\beta_XX \mid X=x\right]\mathclose{}}} + {{\mathbb{E}\mathopen{}\left[\beta_C C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(expectation of a constant)}
+> \\ &= \eta_0 + \beta_X{{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(constant factors move outside expectations)}
+> \\ &= \eta_0 + \beta_Xx+ \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}}
+> \\ &\quad \text{(} {{\mathbb{E}\mathopen{}\left[X \mid X=x\right]\mathclose{}}} = x\text{)}
+> \\ &= {{\color{red}{(\eta_0 + \beta_C{{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
+> \\ &\quad \text{(commute and regroup the terms)}
+> \end{aligned}
+> \tag{1.8}$$
 
-If the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ no longer depends on $x$, and we can simplify further. Let $\eta_0^* \stackrel{\text{def}}{=}\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}}$ be the new [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Then:
+> **NOTE:**
+>
+> **Example 1.1 (Averaging over a binary covariate)**
+>
+> Suppose that the [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of [Equation 1.6](#eq-or-objections-identity-model) has these [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+>
+> - the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\eta_0 = 0.1$
+> - the coefficient $\beta_X= 0.05$ of $x$
+> - the coefficient $\beta_C = 0.1$ of $c$
+>
+> Suppose also that $C$ is [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var), and that 60% of the people with $X= 1$ have $C = 1$. The [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ is then ${{\mathbb{E}\mathopen{}\left[C \mid X=1\right]\mathclose{}}} = 0.6$, and [Theorem 1.1](#thm-marginal-mean-identity) gives:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=1\right]\mathclose{}}}
+> &= (\eta_0 + \beta_C{{\mathbb{E}\mathopen{}\left[C \mid X=1\right]\mathclose{}}}) + \beta_X\cdot 1
+> && \text{(marginal mean)}
+> \\ &= (0.1 + 0.1 \cdot 0.6) + 0.05 \cdot 1
+> && \text{(substitute the values)}
+> \\ &= (0.1 + 0.06) + 0.05
+> && \text{(multiply)}
+> \\ &= 0.21
+> && \text{(add)}
+> \end{aligned}
+> \tag{1.9}$$
 
-$$\begin{aligned}
-{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\color{red}{(\eta_0 + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
-\\ &\quad \text{(marginal mean under the identity link)}
-\\
-&= {{\color{red}{(\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}})}}} + {{\color{teal}{\beta_Xx}}}
-\\ &\quad \text{(} C \perp\!\!\!\perp X\text{, so } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
-\\&= {{\color{red}{\eta_0^*}}}  + {{\color{teal}{\beta_Xx}}}
-\\ &\quad \text{(definition of } \eta_0^* \text{)}
-\end{aligned}
-\tag{1.8}$$
+> **NOTE:**
+>
+> **Corollary 1.1 (Under an identity link, leaving out an independent covariate does not change the slope)** Suppose, in the model of [Theorem 1.1](#thm-marginal-mean-identity), that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then [Theorem 1.1](#thm-marginal-mean-identity) implies that the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ is $\beta_X$, whether or not we [condition on](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $C = c$:
+>
+> $$\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} = {{\color{teal}{\beta_X}}} = \frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
+> \tag{1.10}$$
 
-Then:
+> **NOTE:**
+>
+> *Proof*. Because $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ does not depend on $x$. Let $\eta_0^* \stackrel{\text{def}}{=}\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}}$ be the new [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Then:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} &= {{\color{red}{(\eta_0 + \beta_C {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}})}}} + {{\color{teal}{\beta_Xx}}}
+> \\ &\quad \text{(marginal mean under the identity link)}
+> \\
+> &= {{\color{red}{(\eta_0 + \beta_C {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}})}}} + {{\color{teal}{\beta_Xx}}}
+> \\ &\quad \text{(} C \perp\!\!\!\perp X\text{, so } {{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
+> \\&= {{\color{red}{\eta_0^*}}}  + {{\color{teal}{\beta_Xx}}}
+> \\ &\quad \text{(definition of } \eta_0^* \text{)}
+> \end{aligned}
+> \tag{1.11}$$
+>
+> Now [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) this [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= \frac{\partial}{\partial x} \mathopen{}\left({{\color{red}{\eta_0^*}}} + {{\color{teal}{\beta_Xx}}}\right)\mathclose{}
+> \\ &\quad \text{(marginal mean when } C \perp\!\!\!\perp X\text{)}
+> \\ &= \frac{\partial}{\partial x}\eta_0^* + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
+> \\ &\quad \text{(linearity of differentiation)}
+> \\ &= 0 + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
+> \\ &\quad \text{(} \eta_0^* \text{ does not depend on } x\text{)}
+> \\ &= 0 + \beta_X
+> \\ &\quad \text{(derivative of a linear term)}
+> \\ &= {{\color{teal}{\beta_X}}}
+> \\ &\quad \text{(additive identity)}
+> \end{aligned}
+> \tag{1.12}$$
+>
+> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at a given value $c$ is the same:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
+> &= \frac{\partial}{\partial x} \mathopen{}\left(\eta_0 + \beta_Xx+ \beta_Cc\right)\mathclose{}
+> \\ &\quad \text{(identity-link model definition of } \pi\text{)}
+> \\ &= 0 + \beta_X+ 0
+> \\ &\quad \text{(term-by-term: only } \beta_Xx\text{ depends on } x\text{)}
+> \\ &= {{\color{teal}{\beta_X}}}
+> \\ &\quad \text{(additive identity)}
+> \end{aligned}
+> \tag{1.13}$$
 
-$$\begin{aligned}
-\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
-&= \frac{\partial}{\partial x} \mathopen{}\left({{\color{red}{\eta_0^*}}} + {{\color{teal}{\beta_Xx}}}\right)\mathclose{}
-\\ &\quad \text{(marginal mean when } C \perp\!\!\!\perp X\text{)}
-\\ &= \frac{\partial}{\partial x}\eta_0^* + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
-\\ &\quad \text{(linearity of differentiation)}
-\\ &= 0 + \frac{\partial}{\partial x}\mathopen{}\left(\beta_Xx\right)\mathclose{}
-\\ &\quad \text{(} \eta_0^* \text{ does not depend on } x\text{)}
-\\ &= 0 + \beta_X
-\\ &\quad \text{(derivative of a linear term)}
-\\ &= {{\color{teal}{\beta_X}}}
-\\ &\quad \text{(additive identity)}
-\end{aligned}
-\tag{1.9}$$
+> **NOTE:**
+>
+> **Example 1.2 (Leaving out an independent and an associated covariate)** Take the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [Example 1.1](#exm-marginal-mean-identity) again. Suppose that $C = 1$ for 40% of people, whatever their value of $X$. Then [Theorem 1.1](#thm-marginal-mean-identity) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean, which is $0.1 + 0.1 \cdot 0.4 = 0.14$ at $x= 0$ and $0.14 + 0.05 = 0.19$ at $x= 1$. The mean rises by 0.05, which is $\beta_X$. This agrees with [Corollary 1.1](#cor-marginal-slope-independent).
+>
+> Now suppose instead that $C = 1$ for 20% of the people with $X= 0$ and for 60% of the people with $X= 1$. The marginal mean is then $0.1 + 0.1 \cdot 0.2 = 0.12$ at $x= 0$ and $0.1 + 0.1 \cdot 0.6 + 0.05 = 0.21$ at $x= 1$. The mean now rises by 0.09, more than $\beta_X$, because the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are no longer [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). [Figure 1.1](#fig-marginal-slope-independent) shows both situations.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > omit_case <- c("Independent covariates", "Associated covariates")
+> > omit_given_c <- tidyr::expand_grid(case = omit_case, c = 0:1, x = 0:1) |>
+> >   dplyr::mutate(
+> >     mean = omit_eta0 + omit_bX * x + omit_bC * c,
+> >     line = paste("At c =", c)
+> >   )
+> > omit_average <- tibble::tribble(
+> >   ~case, ~x, ~mean,
+> >   "Independent covariates", 0, omit_indep_x0,
+> >   "Independent covariates", 1, omit_indep_x1,
+> >   "Associated covariates", 0, omit_assoc_x0,
+> >   "Associated covariates", 1, omit_assoc_x1
+> > ) |>
+> >   dplyr::mutate(line = "Averaged over C")
+> > omit_linetypes <- c(
+> >   "At c = 0" = "dotted",
+> >   "At c = 1" = "dashed",
+> >   "Averaged over C" = "solid"
+> > )
+> > omit_breaks <- 0:1
+> > dplyr::bind_rows(omit_given_c, omit_average) |>
+> >   dplyr::mutate(case = factor(case, levels = omit_case)) |>
+> >   ggplot() +
+> >   aes(x = x, y = mean, color = line, linetype = line) +
+> >   geom_line(linewidth = 1) +
+> >   geom_point(size = 2) +
+> >   facet_wrap(vars(case)) +
+> >   expand_limits(y = 0) +
+> >   scale_x_continuous(breaks = omit_breaks) +
+> >   scale_linetype_manual(values = omit_linetypes) +
+> >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two panels of the mean outcome against x from 0 to 1. Both show dashed parallel lines at c = 0, from 0.10 to 0.15, and at c = 1, from 0.20 to 0.25. Left panel, independent covariates: the solid average line runs from 0.14 to 0.19, parallel to the dashed lines. Right panel, associated covariates: the solid average line is steeper, from 0.12 to 0.21.](odds-ratio-alternatives_files/figure-html/marginal-slope-independent-plot-1.png)](odds-ratio-alternatives_files/figure-html/marginal-slope-independent-plot-1.png "Figure 1.1: Mean of Y against x in an identity-link model, at each value of C and averaged over C. The covariates X and C are independent in the left panel, and associated in the right panel.")
+> >
+> > Figure 1.1: Mean of $Y$ against $x$ in an [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model, at each value of $C$ and averaged over $C$. The [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) in the left panel, and associated in the right panel.
 
-The conditional slope is the same:
-
-$$\begin{aligned}
-\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
-&= \frac{\partial}{\partial x} \mathopen{}\left(\eta_0 + \beta_Xx+ \beta_Cc\right)\mathclose{}
-\\ &\quad \text{(identity-link model definition of } \pi\text{)}
-\\ &= 0 + \beta_X+ 0
-\\ &\quad \text{(term-by-term: only } \beta_Xx\text{ depends on } x\text{)}
-\\ &= {{\color{teal}{\beta_X}}}
-\\ &\quad \text{(additive identity)}
-\end{aligned}
-\tag{1.10}$$
-
-Therefore:
-
-$$\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} = {{\color{teal}{\beta_X}}} = \frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x,C=c\right]\mathclose{}}}
-\tag{1.11}$$
-
-In other words, for a model with an identity link function, if covariates $X$ and $C$ are independent, then the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $X$ doesn’t depend on whether $C$ is included in the model (and an analogous result holds if $X$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var) or [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var)).
+When $X$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), a similar result holds if $X$ is [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var) or [categorical](https://morrison-lab.github.io/sds/data.html#def-categorical-var). The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) between two values of $X$ then does not depend on whether $C$ is in the model.
 
 > **NOTE:**
 >
@@ -254,7 +342,7 @@ In other words, for a model with an identity link function, if covariates $X$ an
 > \\ &= (\eta_0 + \beta_C \gamma_0) + (\beta_X+ \beta_C \gamma_x) x
 > \\ &\quad \text{(commute and regroup the terms)}
 > \end{aligned}
-> \tag{1.12}$$
+> \tag{1.14}$$
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
@@ -265,15 +353,21 @@ In other words, for a model with an identity link function, if covariates $X$ an
 > \\ &= \beta_X+ \beta_C \gamma_x
 > \\ &\quad \text{(constants have derivative 0; derivative of a linear term)}
 > \end{aligned}
-> \tag{1.13}$$
+> \tag{1.15}$$
 >
 > The [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean is still linear in $x$, but its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\beta_X+ \beta_C \gamma_x$ differs from the slope $\beta_X$ at a given value of $C$, unless $\beta_C = 0$ or $\gamma_x= 0$.
 
 > **NOTE:**
 >
-> **Theorem 1.1 (Marginal mean under an identity link when the covariates are associated)** In the identity-link model of [Equation 1.6](#eq-or-objections-identity-model), suppose ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$. Then:
+> **Theorem 1.2 (An identity link keeps the marginal mean linear)** Suppose that the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ follows the [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model of [Equation 1.6](#eq-or-objections-identity-model), with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $C$. Suppose also that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ is linear in $x$, with [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\gamma_0$ and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\gamma_x$:
 >
-> $${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} = (\eta_0 + \beta_C \gamma_0) + (\beta_X + \beta_C \gamma_x) x$$
+> $${{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx \tag{1.16}$$
+>
+> Then the conditional mean of $Y$ given $X= x$ alone is also linear in $x$:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> = (\eta_0 + \beta_C \gamma_0) + (\beta_X+ \beta_C \gamma_x) x
+> \tag{1.17}$$
 
 > **NOTE:**
 >
@@ -281,28 +375,70 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Example 1.1 (A marginal mean under an identity link)** Suppose $\eta_0 = 0.1$, $\beta_X = 0.05$ and $\beta_C = 0.1$ in the identity-link model of [Equation 1.6](#eq-or-objections-identity-model), and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = 1 + 0.5 x$, so that $\gamma_0 = 1$ and $\gamma_x = 0.5$. The code below computes ${\mathbb{E}\mathopen{}\left[Y|X=2\right]\mathclose{}}$ by substituting ${\mathbb{E}\mathopen{}\left[C|X=2\right]\mathclose{}}$ into the model, and from the formula of [Theorem 1.1](#thm-marginal-mean-nonindep):
+> **Example 1.3 (A marginal mean under an identity link)** Suppose that the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model in [Equation 1.6](#eq-or-objections-identity-model) are $\eta_0 = 0.1$, $\beta_X= 0.05$, and $\beta_C = 0.1$. Suppose also that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ has [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\gamma_0 = 1$ and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\gamma_x= 0.5$. Then [Theorem 1.2](#thm-marginal-mean-nonindep) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean at $x= 2$:
 >
-> Show R code
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid X=2\right]\mathclose{}}}
+> &= (\eta_0 + \beta_C \gamma_0) + (\beta_X+ \beta_C \gamma_x) \cdot 2
+> && \text{(marginal mean)}
+> \\ &= (0.1 + 0.1 \cdot 1) + (0.05 + 0.1 \cdot 0.5) \cdot 2
+> && \text{(substitute the values)}
+> \\ &= 0.2 + 0.1 \cdot 2
+> && \text{(simplify each bracket)}
+> \\ &= 0.2 + 0.2
+> && \text{(multiply)}
+> \\ &= 0.4
+> && \text{(add)}
+> \end{aligned}
+> \tag{1.18}$$
 >
-> ``` downlit
-> ex_eta0 <- 0.1
-> ex_bX <- 0.05
-> ex_bC <- 0.1
-> ex_g0 <- 1
-> ex_gx <- 0.5
-> ex_x <- 2
-> ex_direct <- ex_eta0 + ex_bX * ex_x + ex_bC * (ex_g0 + ex_gx * ex_x)
-> ex_formula <- (ex_eta0 + ex_bC * ex_g0) + (ex_bX + ex_bC * ex_gx) * ex_x
-> ```
+> We can check this value in the model itself. At $x= 2$, the mean of $C$ is $1 + 0.5 \cdot 2 = 2$. The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at $c = 2$ is $0.1 + 0.05 \cdot 2 + 0.1 \cdot 2 = 0.4$, the same number.
 >
-> The direct calculation gives 0.4 and the formula gives 0.4, so the two agree.
+> [Figure 1.2](#fig-marginal-mean-nonindep) shows why the marginal slope is larger than the slope $\beta_X$ at one value of $C$. As $x$ grows, the mean of $C$ grows too, so the marginal mean climbs from the line for $c = 1$ to the line for $c = 3$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > marg_x <- seq(0, 4, by = 0.05)
+> > marg_linetypes <- c(
+> >   "At c = 1" = "dashed",
+> >   "At c = 2" = "dotted",
+> >   "At c = 3" = "dotdash",
+> >   "Averaged over C" = "solid"
+> > )
+> > marg_lines <- tidyr::expand_grid(c = 1:3, x = marg_x) |>
+> >   dplyr::mutate(
+> >     mean = ex_eta0 + ex_bX * x + ex_bC * c,
+> >     line = paste("At c =", c)
+> >   )
+> > marg_average <- tibble::tibble(
+> >   x = marg_x,
+> >   mean = ex_int + ex_slope * x,
+> >   line = "Averaged over C"
+> > )
+> > dplyr::bind_rows(marg_lines, marg_average) |>
+> >   ggplot() +
+> >   aes(x = x, y = mean, color = line, linetype = line) +
+> >   geom_line(linewidth = 1) +
+> >   expand_limits(y = 0) +
+> >   scale_linetype_manual(values = marg_linetypes) +
+> >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Four straight lines of the mean outcome against x from 0 to 4. Three are parallel: at c = 1 from 0.2 to 0.4, at c = 2 from 0.3 to 0.5, and at c = 3 from 0.4 to 0.6. The fourth, averaged over C and drawn solid, is steeper. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4.](odds-ratio-alternatives_files/figure-html/marginal-mean-nonindep-plot-1.png)](odds-ratio-alternatives_files/figure-html/marginal-mean-nonindep-plot-1.png "Figure 1.2: Mean of Y against x in an identity-link model, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4.")
+> >
+> > Figure 1.2: Mean of $Y$ against $x$ in an [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model, at three values of $C$ and averaged over $C$. The mean of $C$ rises from 1 at $x= 0$ to 3 at $x= 4$.
 
 > **NOTE:**
 >
-> **Corollary 1.1 (Marginal slope under an identity link when the covariates are associated)** Under the assumptions of [Theorem 1.1](#thm-marginal-mean-nonindep):
+> **Corollary 1.2 (The marginal slope adds a term for the other covariate)** Under its assumptions, [Theorem 1.2](#thm-marginal-mean-nonindep) implies that the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in $x$ is the slope $\beta_X$ at any one value of $C$, plus the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_C$ times the slope $\gamma_x$ that relates the mean of $C$ to $x$:
 >
-> $$\frac{\partial}{\partial x}{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} = \beta_X + \beta_C \gamma_x$$
+> $$\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} = \beta_X+ \beta_C \gamma_x \tag{1.19}$$
 
 > **NOTE:**
 >
@@ -310,25 +446,30 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Example 1.2 (A marginal slope under an identity link)** Take the parameter values of [Example 1.1](#exm-marginal-mean-nonindep). Because the marginal mean is linear in $x$, the change in ${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}$ from $x = 2$ to $x = 3$ equals its slope. The code below computes that change, and the slope from [Corollary 1.1](#cor-marginal-slope-nonindep):
+> **Example 1.4 (A marginal slope under an identity link)**
 >
-> Show R code
+> Take the values of [Example 1.3](#exm-marginal-mean-nonindep), where $\beta_X= 0.05$, $\beta_C = 0.1$, and $\gamma_x= 0.5$. Then [Corollary 1.2](#cor-marginal-slope-nonindep) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope):
 >
-> ``` downlit
-> ex_marginal_mean <- function(x) {
->   (0.1 + 0.1 * 1) + (0.05 + 0.1 * 0.5) * x
-> }
-> ex_change <- ex_marginal_mean(3) - ex_marginal_mean(2)
-> ex_slope <- 0.05 + 0.1 * 0.5
-> ```
+> $$\begin{aligned}
+> \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> &= \beta_X+ \beta_C \gamma_x
+> && \text{(marginal slope)}
+> \\ &= 0.05 + 0.1 \cdot 0.5
+> && \text{(substitute the values)}
+> \\ &= 0.05 + 0.05
+> && \text{(multiply)}
+> \\ &= 0.1
+> && \text{(add)}
+> \end{aligned}
+> \tag{1.20}$$
 >
-> The change is 0.1 and the slope formula gives 0.1, so the two agree. The slope exceeds the conditional slope $\beta_X = 0.05$, because $\beta_C \gamma_x = 0.05$ is positive.
+> The marginal slope is larger than the slope $\beta_X= 0.05$, because $\beta_C \gamma_x= 0.05$ is positive.
 
 > **NOTE:**
 >
 > **Exercise 1.2** Derive ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ and $\frac{\partial}{\partial x} {{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$, if instead of the identity-link model in [Equation 1.6](#eq-or-objections-identity-model), the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is
 >
-> $$\pi(x,c) = \eta_0 + \beta_Xx+ \beta_Cc +\beta_{XC}xc \tag{1.14}$$
+> $$\pi(x,c) = \eta_0 + \beta_Xx+ \beta_Cc +\beta_{XC}xc \tag{1.21}$$
 >
 > and ${{\mathbb{E}\mathopen{}\left[C \mid X=x\right]\mathclose{}}} = \gamma_0 + \gamma_xx$.
 
@@ -351,7 +492,7 @@ In other words, for a model with an identity link function, if covariates $X$ an
 > \\ &= (\eta_0 + \beta_C\gamma_0) + (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x+ \beta_{XC}\gamma_xx^2
 > \\ &\quad \text{(commute and regroup the terms)}
 > \end{aligned}
-> \tag{1.15}$$
+> \tag{1.22}$$
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
@@ -367,18 +508,19 @@ In other words, for a model with an identity link function, if covariates $X$ an
 > \\ &= (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_xx
 > \\ &\quad \text{(power rule)}
 > \end{aligned}
-> \tag{1.16}$$
+> \tag{1.23}$$
 >
 > Adding the [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) changes the functional form of ${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$. The [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean is now [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) in $x$ (whenever $\beta_{XC} \neq 0$ and $\gamma_x\neq 0$), even though the model is linear in $x$ at each value of $c$, and the marginal [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) now varies with $x$.
 
 > **NOTE:**
 >
-> **Theorem 1.2 (Marginal mean under an identity link with an interaction)** Suppose $\pi(x,c) = \eta_0 + \beta_Xx + \beta_Cc +\beta_{XC}xc$ and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = \gamma_0 + \gamma_x x$. Then:
+> **Theorem 1.3 (An interaction can make the marginal mean quadratic)** Suppose that the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) $Y$ follows the model of [Equation 1.21](#eq-identity-link-interaction-model), which adds an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) to the [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model. Suppose also that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $C$ is linear in $x$, as in [Equation 1.16](#eq-marginal-mean-nonindep-assumption). Then the conditional mean of $Y$ given $X= x$ alone is a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in $x$ whose [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is at most 2:
 >
-> $${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}} =
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}} =
 > (\eta_0 + \beta_C\gamma_0)
-> + (\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) x
-> + \beta_{XC}\gamma_x x^2$$
+> + (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) x
+> + \beta_{XC}\gamma_xx^2
+> \tag{1.24}$$
 
 > **NOTE:**
 >
@@ -386,33 +528,62 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Example 1.3 (A marginal mean under an identity link with an interaction)** Suppose $\eta_0 = 0.1$, $\beta_X = 0.05$, $\beta_C = 0.1$ and $\beta_{XC} = 0.02$, and ${\mathbb{E}\mathopen{}\left[C|X=x\right]\mathclose{}} = 1 + 0.5 x$, so that $\gamma_0 = 1$ and $\gamma_x = 0.5$. The code below computes ${\mathbb{E}\mathopen{}\left[Y|X=2\right]\mathclose{}}$ by substituting ${\mathbb{E}\mathopen{}\left[C|X=2\right]\mathclose{}}$ into the model, and from the formula of [Theorem 1.2](#thm-marginal-mean-nonindep-interaction):
+> **Example 1.5 (A marginal mean under an identity link with an interaction)** Take the values of [Example 1.3](#exm-marginal-mean-nonindep), and add an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{XC} = 0.02$. Then [Theorem 1.3](#thm-marginal-mean-nonindep-interaction) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean at $x= 2$:
 >
-> Show R code
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid X=2\right]\mathclose{}}}
+> \\ &= (\eta_0 + \beta_C\gamma_0)
+> + (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) \cdot 2
+> + \beta_{XC}\gamma_x\cdot 2^2
+> \\ &\quad \text{(marginal mean)}
+> \\ &= (0.1 + 0.1 \cdot 1)
+> + (0.05 + 0.1 \cdot 0.5 + 0.02 \cdot 1) \cdot 2
+> + 0.02 \cdot 0.5 \cdot 2^2
+> \\ &\quad \text{(substitute the values)}
+> \\ &= 0.2 + 0.12 \cdot 2 + 0.01 \cdot 4
+> \\ &\quad \text{(simplify each coefficient and the square)}
+> \\ &= 0.2 + 0.24 + 0.04
+> \\ &\quad \text{(multiply)}
+> \\ &= 0.48
+> \\ &\quad \text{(add)}
+> \end{aligned}
+> \tag{1.25}$$
 >
-> ``` downlit
-> ex_eta0 <- 0.1
-> ex_bX <- 0.05
-> ex_bC <- 0.1
-> ex_bXC <- 0.02
-> ex_g0 <- 1
-> ex_gx <- 0.5
-> ex_x <- 2
-> ex_ec <- ex_g0 + ex_gx * ex_x
-> ex_direct <- ex_eta0 + ex_bX * ex_x + ex_bC * ex_ec + ex_bXC * ex_x * ex_ec
-> ex_formula <- (ex_eta0 + ex_bC * ex_g0) +
->   (ex_bX + ex_bC * ex_gx + ex_bXC * ex_g0) * ex_x +
->   ex_bXC * ex_gx * ex_x^2
-> ```
+> We can check this value in the model itself. At $x= 2$, the mean of $C$ is 2. The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at $c = 2$ is $0.1 + 0.05 \cdot 2 + 0.1 \cdot 2 + 0.02 \cdot 2 \cdot 2 = 0.48$, the same number.
 >
-> The direct calculation gives 0.48 and the formula gives 0.48, so the two agree.
+> In [Figure 1.3](#fig-marginal-mean-nonindep-interaction), the mean is a straight line at each value of $c$, but it curves upward after averaging over $C$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > marg_lines_int <- marg_lines |>
+> >   dplyr::mutate(mean = mean + ex_bXC * x * c)
+> > marg_average_int <- marg_average |>
+> >   dplyr::mutate(mean = ex_int + ex_slope0 * x + ex_quad * x^2)
+> > dplyr::bind_rows(marg_lines_int, marg_average_int) |>
+> >   ggplot() +
+> >   aes(x = x, y = mean, color = line, linetype = line) +
+> >   geom_line(linewidth = 1) +
+> >   expand_limits(y = 0) +
+> >   scale_linetype_manual(values = marg_linetypes) +
+> >   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
+> >   theme_bw() +
+> >   theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Mean outcome against x from 0 to 4. Three straight lines fan out: at c = 1 from 0.2 to 0.48, at c = 2 from 0.3 to 0.66, and at c = 3 from 0.4 to 0.84. A fourth, solid curve, averaged over C, bends upward. It starts on the c = 1 line at x = 0, crosses the c = 2 line at x = 2, and ends on the c = 3 line at x = 4.](odds-ratio-alternatives_files/figure-html/marginal-mean-nonindep-interaction-plot-1.png)](odds-ratio-alternatives_files/figure-html/marginal-mean-nonindep-interaction-plot-1.png "Figure 1.3: Mean of Y against x in an identity-link model with an interaction, at three values of C and averaged over C. The mean of C rises from 1 at x= 0 to 3 at x= 4.")
+> >
+> > Figure 1.3: Mean of $Y$ against $x$ in an [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), at three values of $C$ and averaged over $C$. The mean of $C$ rises from 1 at $x= 0$ to 3 at $x= 4$.
 
 > **NOTE:**
 >
-> **Corollary 1.2 (Marginal slope under an identity link with an interaction)** Under the assumptions of [Theorem 1.2](#thm-marginal-mean-nonindep-interaction):
+> **Corollary 1.3 (An interaction can make the marginal slope change with the covariate)** Under its assumptions, [Theorem 1.3](#thm-marginal-mean-nonindep-interaction) implies that the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}$ is linear in $x$:
 >
-> $$\frac{\partial}{\partial x}{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> = (\beta_X + \beta_C\gamma_x + \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_x x$$
+> $$\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> = (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_xx
+> \tag{1.26}$$
 
 > **NOTE:**
 >
@@ -420,23 +591,52 @@ In other words, for a model with an identity link function, if covariates $X$ an
 
 > **NOTE:**
 >
-> **Example 1.4 (A marginal slope under an identity link with an interaction)** Take the parameter values of [Example 1.3](#exm-marginal-mean-nonindep-interaction). Because the marginal mean is now quadratic in $x$, its slope varies with $x$. The code below approximates the slope at $x = 2$ and $x = 4$ with a central difference, and compares it with the formula of [Corollary 1.2](#cor-marginal-slope-nonindep-interaction):
+> **Example 1.6 (A marginal slope under an identity link with an interaction)** Take the values of [Example 1.5](#exm-marginal-mean-nonindep-interaction). Then [Corollary 1.3](#cor-marginal-slope-nonindep-interaction) gives the [marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope):
 >
-> Show R code
+> $$\begin{aligned}
+> &\frac{\partial}{\partial x}{{\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}}}
+> \\ &= (\beta_X+ \beta_C\gamma_x+ \beta_{XC}\gamma_0) + 2\beta_{XC}\gamma_xx
+> \\ &\quad \text{(marginal slope)}
+> \\ &= (0.05 + 0.1 \cdot 0.5 + 0.02 \cdot 1) + 2 \cdot 0.02 \cdot 0.5 \cdot x
+> \\ &\quad \text{(substitute the values)}
+> \\ &= 0.12 + 0.02 x
+> \\ &\quad \text{(simplify each coefficient)}
+> \end{aligned}
+> \tag{1.27}$$
 >
-> ``` downlit
-> ex_marginal_mean <- function(x) {
->   (0.1 + 0.1 * 1) + (0.05 + 0.1 * 0.5 + 0.02 * 1) * x + 0.02 * 0.5 * x^2
-> }
-> ex_h <- 1e-4
-> ex_slope_numeric <- sapply(
->   c(2, 4),
->   function(x) (ex_marginal_mean(x + ex_h) - ex_marginal_mean(x - ex_h)) / (2 * ex_h)
-> )
-> ex_slope_formula <- (0.05 + 0.1 * 0.5 + 0.02 * 1) + 2 * 0.02 * 0.5 * c(2, 4)
-> ```
+> The slope is 0.16 at $x= 2$ and 0.2 at $x= 4$. [Figure 1.4](#fig-marginal-slope-nonindep-interaction) shows the lines with these slopes that touch the curve of the marginal mean at those two values.
 >
-> At $x = 2$ and $x = 4$, the central differences are 0.16, 0.2 and the formula gives 0.16, 0.2, so the two agree, and the slope increases with $x$.
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > tangents <- tibble::tribble(
+> >   ~at, ~slope,
+> >   ex_x, ex_slope_small,
+> >   ex_x_big, ex_slope_large
+> > ) |>
+> >   dplyr::mutate(
+> >     mean = ex_int + ex_slope0 * at + ex_quad * at^2,
+> >     intercept = mean - slope * at
+> >   )
+> > ggplot(marg_average_int) +
+> >   aes(x = x, y = mean) +
+> >   geom_abline(
+> >     data = tangents,
+> >     aes(slope = slope, intercept = intercept),
+> >     linetype = "dashed"
+> >   ) +
+> >   geom_line(linewidth = 1) +
+> >   geom_point(data = tangents, aes(x = at), size = 3) +
+> >   expand_limits(y = 0) +
+> >   labs(x = "Covariate, x", y = "Mean outcome, averaged over C") +
+> >   theme_bw()
+> > ```
+> >
+> > [![The marginal mean outcome against x from 0 to 4, a curve that bends upward from 0.2 to 0.84. Points mark x = 2, where the mean is 0.48, and x = 4. A dashed tangent line passes through each point, and the line at x = 4 is steeper than the line at x = 2.](odds-ratio-alternatives_files/figure-html/marginal-slope-nonindep-interaction-plot-1.png)](odds-ratio-alternatives_files/figure-html/marginal-slope-nonindep-interaction-plot-1.png "Figure 1.4: Marginal mean of Y against x (solid curve) in an identity-link model with an interaction, with its tangent lines (dashed) at x= 2 and x= 4.")
+> >
+> > Figure 1.4: [Marginal](https://morrison-lab.github.io/pds/joint-conditional.html#def-marginal) mean of $Y$ against $x$ (solid curve) in an [identity-link](../chapters/Intro-to-GLMs.llms.md#def-link-function) model with an [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction-term), with its [tangent lines](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) (dashed) at $x= 2$ and $x= 4$.
 
 > **NOTE:**
 >

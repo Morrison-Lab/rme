@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -370,13 +370,15 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > > ) |>
 > >   dplyr::mutate(family = forcats::fct_inorder(family))
 > >
+> > x_label <- expression("Mean " * mu)
+> > y_label <- expression("Variance function " * V(mu))
+> >
 > > variance_functions |>
 > >   ggplot(aes(x = mu, y = v)) +
 > >   geom_line() +
 > >   facet_wrap(vars(family), scales = "free") +
 > >   expand_limits(y = 0) +
-> >   labs(x = expression("Mean " * mu), y = expression("Variance function " * V(mu))) +
-> >   theme_bw()
+> >   labs(x = x_label, y = y_label)
 > > ```
 > >
 > > [![Three panels, one per family, each with the variance function on the vertical axis and the mean on the horizontal axis. The Gaussian panel is a flat line at 1 for means from -3 to 3. The Poisson panel is a straight line from (0, 0) to (10, 10). The Bernoulli panel is an arch over means from 0 to 1, with its peak of 0.25 at a mean of 0.5.](canonical-links_files/figure-html/variance-functions-plot-1.png)](canonical-links_files/figure-html/variance-functions-plot-1.png "Figure 1.1: Variance functions of the Gaussian, Poisson, and Bernoulli families. Each panel has its own axes.")
@@ -548,8 +550,7 @@ The condition $b''(\theta) > 0$ holds for any distribution whose variance $\phi\
 > >   ) +
 > >   ggplot2::geom_point(size = 3) +
 > >   ggplot2::xlim(-1, 3) +
-> >   ggplot2::labs(x = "Covariate x", y = "Outcome y, or its mean") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Outcome y, or its mean")
 > > ```
 > >
 > > [![Three dots and an S-shaped curve that rises from left to right. The first dot is half a unit below the curve. The other two dots are above the curve, and the last one is closest to it.](canonical-links_files/figure-html/canonical-score-plot-1.png)](canonical-links_files/figure-html/canonical-score-plot-1.png "Figure 3.1: The three hypothetical observations (dots) and the mean of a logistic model with \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top} (curve).  Each dashed line is one y_{i}- \mu_i.")

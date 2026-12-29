@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1344,184 +1344,270 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> **Exercise 4.2 (General formula for odds ratios in logistic regression)** Consider the generic [logistic regression model](#def-logistic-regression):
+> **Exercise 4.2 (Odds ratio between two covariate patterns)** Consider the generic [logistic regression model](#def-logistic-regression):
 >
 > - $Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i))$
 > - ${\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$
 > - $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}'\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations.
->
-> Find a concise formula to compute the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern), representing two individuals or two subpopulations. The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing them is:
 >
 > $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.7}$$
+>
+> Express this odds ratio in terms of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$.
 
 > **NOTE:**
 >
-> *Solution 4.2* (General formula for odds ratios in logistic regression). $$\begin{aligned}
+> *Solution 4.2* (Odds ratio between two covariate patterns). $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &\stackrel{\text{def}}{=}\frac{\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
+> && \text{(definition of the odds ratio)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}}
+> && \text{(odds from log-odds)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
-> \end{aligned}$$
-
-[Solution 4.2](#sol-logistic-OR) is more concrete than [Equation 4.7](#eq-def-ror), but it doesn’t yet completely explain how to compute $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, so let’s mark it as a lemma:
-
-> **NOTE:**
->
-> **Lemma 4.2 (General formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{4.8}$$
+> && \text{(quotient of exponentials)}
+> \end{aligned}
+> \tag{4.8}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 4.2](#sol-logistic-OR).
+> **Lemma 4.2 (The odds ratio is the exponential of the difference in log-odds)** In a [logistic regression model](#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the log-odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}} \tag{4.9}$$
 
 > **NOTE:**
 >
-> **Definition 4.1 (Difference in log-odds)**
->
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations.
->
-> Then we can define the difference in log-odds between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, denoted $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ or $\Delta\eta$ for short, as:
->
-> $${{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}$$
+> *Proof*. This proof is the solution to [Exercise 4.2](#exr-logistic-OR-general), worked in [Solution 4.2](#sol-logistic-OR).
 
 > **NOTE:**
 >
-> **Corollary 4.2 (Shorthand general formula for odds ratios in logistic regression)** $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{4.9}$$
+> **Definition 4.1 (Difference in log-odds)** The **difference in log-odds** between two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the log-odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+>
+> $${{\color{red}{\Delta\eta}}} \stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}} \tag{4.10}$$
+>
+> It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, or $\Delta\eta$ for short.
 
 > **NOTE:**
 >
-> *Proof*. By [Lemma 4.2](#lem-logistic-OR) and [Definition 4.1](#def-difflogodds).
+> **Corollary 4.2 (The odds ratio is the exponential of** $\Delta\eta$) [Lemma 4.2](#lem-logistic-OR) implies that in a [logistic regression model](#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [difference in log-odds](#def-difflogodds) between them:
+>
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}} \tag{4.11}$$
 
 > **NOTE:**
 >
-> **Exercise 4.3 (Difference in log-odds)** Find a concise expression for the [difference in log-odds](#def-difflogodds): $$\Delta\eta\stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}$$
+> *Proof*. $$\begin{aligned}
+> \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
+> &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
+> && \text{(odds ratio from log-odds)}
+> \\
+> &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
+> && \text{(definition of the difference in log-odds)}
+> \end{aligned}
+> \tag{4.12}$$
 
 > **NOTE:**
 >
-> *Solution 4.3* (Difference in log-odds). $$\begin{aligned}
+> **Exercise 4.3 (Difference in log-odds from the covariates)** In a [logistic regression model](#def-logistic-regression), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+>
+> Express the [difference in log-odds](#def-difflogodds) $\Delta\eta$ in terms of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, and the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> *Solution 4.3* (Difference in log-odds from the covariates). $$\begin{aligned}
 > {{\color{red}{\Delta\eta}}}
 > &\stackrel{\text{def}}{=}{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}
+> && \text{(definition of the difference in log-odds)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - (\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> && \text{(linear predictor at each pattern)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - ({\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> && \text{(dot products as matrix products)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{\top} - {\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(transpose of a difference)}
 > \\
 > &= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \end{aligned}$$
+> && \text{(matrix product as a dot product)}
+> \end{aligned}
+> \tag{4.13}$$
 
 > **NOTE:**
 >
-> **Lemma 4.3 (Difference in log-odds)** $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> **Lemma 4.3 (The difference in log-odds is linear in the covariates)** In a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [difference in log-odds](#def-difflogodds) between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.14}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 4.3](#sol-diff-logodds).
+> *Proof*. This proof is the solution to [Exercise 4.3](#exr-diff-logodds), worked in [Solution 4.3](#sol-diff-logodds).
 
 > **NOTE:**
 >
-> **Definition 4.2 (Difference in covariate patterns)**
+> **Definition 4.2 (Difference in covariate patterns)** The **difference in covariate patterns** between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, denoted $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two covariate patterns, representing two individuals or two subpopulations. The difference in covariate patterns, denoted $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is defined as:
->
-> $${{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}}$$
+> $${{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} \stackrel{\text{def}}{=}{{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}} \tag{4.15}$$
 
 > **NOTE:**
 >
-> **Corollary 4.3 (Difference in log-odds)** $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> **Corollary 4.3 (The difference in log-odds is the dot product of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) [Lemma 4.3](#lem-diff-logodds) implies that in a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [difference in log-odds](#def-difflogodds) is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${{\color{red}{\Delta\eta}}}= ({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.16}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Lemma 4.3](#lem-diff-logodds) and [Definition 4.2](#def-diff-covs).
+> *Proof*. $$\begin{aligned}
+> {{\color{red}{\Delta\eta}}}
+> &= ({{\color{teal}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(difference in log-odds from the covariates)}
+> \\
+> &\stackrel{\text{def}}{=}({{\color{teal}{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(definition of the difference in patterns)}
+> \end{aligned}
+> \tag{4.17}$$
 
 > **NOTE:**
 >
-> **Exercise 4.4** Find an expression for the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ in terms of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+> **Exercise 4.4 (Odds ratio from the difference in covariate patterns)** In a [logistic regression model](#def-logistic-regression), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern).
+>
+> Express the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ in terms of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
 
 > **NOTE:**
 >
-> *Solution 4.4*. Combine [Corollary 4.2](#cor-logistic-OR) and [Corollary 4.3](#cor-diff-logodds):
+> *Solution 4.4* (Odds ratio from the difference in covariate patterns). Combine [Corollary 4.2](#cor-logistic-OR) and [Corollary 4.3](#cor-diff-logodds):
 >
 > $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}
+> && \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \end{aligned}$$
+> && \text{(difference in log-odds as a dot product)}
+> \end{aligned}
+> \tag{4.18}$$
 
 > **NOTE:**
 >
-> **Theorem 4.1 (Odds ratio from difference in covariate patterns)** The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing covariate patterns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is:
+> **Theorem 4.1 (The odds ratio is the exponential of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) In a [logistic regression model](#def-logistic-regression) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [difference in covariate patterns](#def-diff-covs) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.10}$$
+> $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.19}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 4.4](#sol-simplify-logistic-OR).
+> *Proof*. This proof is the solution to [Exercise 4.4](#exr-simplify-logistic-OR), worked in [Solution 4.4](#sol-simplify-logistic-OR).
 
 > **NOTE:**
 >
 > **Example 4.3 (Odds ratio between adjacent beetle dose levels)**
 >
-> We can apply [Theorem 4.1](#thm-logistic-OR) to the `beetles` [logistic regression model](#def-logistic-regression) ([Table 2.2](#tbl-beetles-model-grouped)).
+> This example applies [Theorem 4.1](#thm-logistic-OR) to the `beetles` [logistic regression model](#def-logistic-regression) ([Table 2.2](#tbl-beetles-model-grouped)). The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) dose coefficient for that model is $\hat{\beta}_1 = 34.27$.
 >
-> The estimated dose coefficient for that model is $\hat{\beta}_1 = 34.270326$.
+> Consider the two [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) given by the two lowest dose levels in the `beetles` data: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.7242)^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (1, 1.6907)^{\top}$ (intercept and dose). Their [difference](#def-diff-covs) is $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (0, 0.0335)^{\top}$.
 >
-> Consider the two covariate patterns given by the two lowest dose levels in the `beetles` data: $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (1, 1.7242)^{\top}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (1, 1.6907)^{\top}$ (intercept and dose). Their difference is $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= (0, 0.0335)^{\top}$.
->
-> By [Theorem 4.1](#thm-logistic-OR), the estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing these two dose levels is:
+> The estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing these two dose levels is:
 >
 > $$\begin{aligned}
 > \hat{\text{ϙ}}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
-> &= {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot \hat{\beta}\right\}\mathclose{}}
-> && \text{(odds ratio from difference in covariate patterns)}
+> &= {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}
+> && \text{(odds ratio formula)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{0\cdot\hat{\beta}_0 + (0.0335)\cdot \hat{\beta}_1\right\}\mathclose{}}
 > && \text{(expand the dot product)}
 > \\
-> &= {\operatorname{exp}\mathopen{}\left\{(0.0335)\cdot (34.270326)\right\}\mathclose{}}
+> &\approx {\operatorname{exp}\mathopen{}\left\{(0.0335)\cdot (34.27)\right\}\mathclose{}}
 > && \text{(substitute } \hat{\beta}_1\text{)}
 > \\
-> &= 3.152059
+> &\approx 3.15
 > && \text{(evaluate the exponential)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4.20}$$
 >
-> So an increase of $0.0335$ units in dose (the gap between the two lowest dose levels) multiplies the estimated [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death by about $3.15$.
+> An increase of $0.0335$ units in dose, the gap between the two lowest dose levels, multiplies the estimated [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of death by about $3.15$.
 
 > **NOTE:**
 >
-> **Corollary 4.4 (Log odds ratio equals the difference in log-odds)** $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta$$
+> **Corollary 4.4 (Log odds ratio equals the difference in log-odds)** [Corollary 4.2](#cor-logistic-OR) implies that in a [logistic regression model](#def-logistic-regression), the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) comparing [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [difference in log-odds](#def-difflogodds) between them:
+>
+> $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{4.21}$$
 
 > **NOTE:**
 >
-> *Proof*. Taking the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of both sides of [Corollary 4.2](#cor-logistic-OR):
->
-> $$\begin{aligned}
+> *Proof*. $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(take the logarithm of both sides of the odds-ratio corollary)}
+> && \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= \Delta\eta
 > && \text{(natural logarithm and exponential are inverse functions)}
 > \end{aligned}
-> \tag{4.11}$$
+> \tag{4.22}$$
 
 > **NOTE:**
 >
-> **Example 4.4 (Log odds ratio example)** If the [difference in log-odds](#def-difflogodds) between two subjects is $\Delta\eta= 0.693$, then by [Corollary 4.2](#cor-logistic-OR), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is $\text{ϙ}_{\omega}= {\operatorname{exp}\mathopen{}\left\{0.693\right\}\mathclose{}} \approx 2.0$.
+> **Example 4.4 (Log odds ratio between adjacent beetle dose levels)** [Figure 4.2](#fig-log-or-beetles) shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death from the `beetles` model ([Table 2.2](#tbl-beetles-model-grouped)), with the two lowest dose levels marked.
 >
-> Taking the logarithm yields ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{0.693\right\}\mathclose{}}\right\}\mathclose{}} = 0.693 = \Delta\eta$, illustrating [Corollary 4.4](#cor-log-or); the rounded odds ratio gives ${\operatorname{log}\mathopen{}\left\{2.0\right\}\mathclose{}} \approx 0.693$.
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > log_or_doses <- beetles |> dplyr::slice(1:2)
+> > log_or_doses$logodds <- predict(
+> >   beetles_glm_grouped,
+> >   newdata = log_or_doses,
+> >   type = "link"
+> > )
+> > log_or_line <- beetles
+> > log_or_line$logodds <- predict(beetles_glm_grouped, type = "link")
+> > log_or_low <- log_or_doses$logodds[1]
+> > log_or_next <- log_or_doses$logodds[2]
+> > log_or_dose_low <- log_or_doses$dose[1]
+> > log_or_dose_next <- log_or_doses$dose[2]
+> > diff_logodds_beetles <- log_or_next - log_or_low
+> > or_beetles <- exp(diff_logodds_beetles)
+> > or_beetles_rounded <- round(or_beetles, 2)
+> > log_or_beetles <- log(or_beetles_rounded)
+> >
+> > ggplot(log_or_line) +
+> >   aes(x = dose, y = logodds) +
+> >   geom_line() +
+> >   annotate(
+> >     "segment",
+> >     x = log_or_dose_low, xend = log_or_dose_next,
+> >     y = log_or_low, yend = log_or_low,
+> >     linetype = "dashed"
+> >   ) +
+> >   annotate(
+> >     "segment",
+> >     x = log_or_dose_next, xend = log_or_dose_next,
+> >     y = log_or_low, yend = log_or_next,
+> >     color = "red", linewidth = 1
+> >   ) +
+> >   geom_point(data = log_or_doses, size = 3) +
+> >   labs(
+> >     x = "Dose (log10 mg/L)",
+> >     y = "Estimated log-odds of death"
+> >   ) +
+> >   theme_bw()
+> > ```
+> >
+> > [![A straight line rises from log-odds of about -2.8 at dose 1.69 to about 3.9 at dose 1.88. Two points mark the lowest two doses, 1.6907 and 1.7242. A vertical red segment at dose 1.7242 runs from the height of the first point to the second point.](logistic-regression_files/figure-html/log-or-beetles-1.png)](logistic-regression_files/figure-html/log-or-beetles-1.png "Figure 4.2: Estimated log-odds of death for flour beetles, by dose of carbon disulfide. The red segment is the difference in log-odds between the two lowest dose levels.")
+> >
+> > Figure 4.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of death for flour beetles, by dose of carbon disulfide. The red segment is the [difference in log-odds](#def-difflogodds) between the two lowest dose levels.
+>
+> The red segment runs from $-2.78$ to $-1.63$, so the estimated [difference in log-odds](#def-difflogodds) is $\widehat{\Delta\eta}\approx 1.15$.
+>
+> [Example 4.3](#exm-logistic-or-beetles) gives an estimated [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of about $3.15$ for the same two dose levels. Its [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is ${\operatorname{log}\mathopen{}\left\{3.15\right\}\mathclose{}} \approx 1.15$, which is that same difference in log-odds.
 
 > **NOTE:**
 >
 > **Corollary 4.5 (Odds at one covariate pattern from the odds at another)** The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ are the odds at $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ times the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.12}$$
+> $$\omega(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{4.23}$$
 
 > **NOTE:**
 >
@@ -1538,7 +1624,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > &= \omega(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(odds ratio in a logistic model)}
 > \end{aligned}
-> \tag{4.13}$$
+> \tag{4.24}$$
 
 > **NOTE:**
 >
@@ -1576,7 +1662,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 > **NOTE:**
 >
-> *Remark 4.1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 4.12](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+> *Remark 4.1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 4.23](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
 # 5 Further reading
 

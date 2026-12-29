@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -241,8 +241,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >   ggplot2::geom_line() +
 > >   ggplot2::facet_wrap(ggplot2::vars(comparison), scales = "free_y") +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Years", y = "Comparison of the two hazards") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Years", y = "Comparison of the two hazards")
 > > ```
 > >
 > > [![Two panels against years. The difference between the hazards is a horizontal line at 0.05. The hazard ratio falls from 6 at half a year to 1.5 at year 5.](additive-hazards-models_files/figure-html/additive-haz-diff-plot-1.png)](additive-hazards-models_files/figure-html/additive-haz-diff-plot-1.png "Figure 1.2: Two ways to compare the hazards in Equation 1.2: by subtraction and by division.")
@@ -434,8 +433,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >   ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
 > >   ggplot2::scale_x_continuous(breaks = 0:1, labels = c("Women", "Men")) +
 > >   ggplot2::scale_y_continuous(breaks = c(0, 0.1, 1)) +
-> >   ggplot2::labs(x = NULL, y = "Relapse in week 1 (1 = yes)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Relapse in week 1 (1 = yes)")
 > > ```
 > >
 > > [![Relapse indicators for 22 women and 20 men at week 1. All the women and 18 of the men are at 0, and two men are at 1. The line through the group averages rises from 0 for women to 0.1 for men.](additive-hazards-models_files/figure-html/aalen-est-first-step-plot-1.png)](additive-hazards-models_files/figure-html/aalen-est-first-step-plot-1.png "Figure 3.1: Relapse in week 1 by sex in the leukemia data, with the least squares line. The dots are spread sideways so that they do not overlap.")
@@ -562,8 +560,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >   ggplot2::labs(
 > >     x = "Weeks since remission",
 > >     y = "Cumulative coefficient, men vs. women"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Step curve of the cumulative coefficient for men versus women against weeks since remission, with dashed confidence limits. It rises from 0 to 0.44 at week 5, falls to just over 0 at week 11, drops below 0 at week 12, and ends at minus 1.6 at week 22.](additive-hazards-models_files/figure-html/aalen-est-sex-plot-1.png)](additive-hazards-models_files/figure-html/aalen-est-sex-plot-1.png "Figure 3.2: Aalen estimate of the cumulative coefficient for men versus women in the leukemia data. The dashed curves are pointwise 95% confidence limits.")
@@ -611,8 +608,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >   ggplot2::labs(
 > >     x = "Weeks since remission",
 > >     y = "Cumulative coefficient"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Three panels of step curves with dashed confidence limits, against weeks since remission. New versus standard treatment falls to about minus 0.5 at week 5 and ends near minus 0.8. Men versus women rises to 0.6 at week 8 and falls below 0 by week 22. Log WBC rises to 1.6 at week 22.](additive-hazards-models_files/figure-html/aalen-est-leukemia-plot-1.png)](additive-hazards-models_files/figure-html/aalen-est-leukemia-plot-1.png "Figure 3.3: Aalen estimates of the cumulative coefficients for treatment, sex, and logwbc, the logarithm of the white blood cell measurement. The dashed curves are pointwise 95% confidence limits.")

@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -504,8 +504,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 > >     x = "Slope for log dose",
 > >     y = "Log-likelihood"
 > >   ) +
-> >   ggplot2::facet_wrap(~data, scales = "free_y") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::facet_wrap(~data, scales = "free_y")
 > > ```
 > >
 > > [![Log-likelihood against the slope for log dose, from 25 to 45, in two panels: grouped data on the left and ungrouped data on the right. The two curves have the same shape and peak at a slope of 34.3, marked by a dashed vertical line. The vertical axes differ: the grouped curve peaks near -19 and the ungrouped curve near -186.](automated-predictor-selection_files/figure-html/grouped-binomial-loglik-1.png)](automated-predictor-selection_files/figure-html/grouped-binomial-loglik-1.png "Figure 3.1: Log-likelihood of the linear beetle model by slope, with the best intercept term for each slope. The panels have different vertical axes.")

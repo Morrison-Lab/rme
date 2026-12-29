@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -465,38 +465,26 @@ The simplest model with a [random effect](#def-random-effect) has one grouping f
 >
 > **Example 2.2 (Variance components of the dyestuff batches)** In [Example 2.1](#exm-dyestuff), $\sigma_\alpha^2$ is the variance of the batch means around the overall mean $\mu$, and $\sigma^2$ is the variance of the yields within a batch.
 
-The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observations in the same group [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation).
+The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observations in the same group [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
 
 > **NOTE:**
 >
-> **Theorem 2.1 (Moments of the one-way random-effects model)** Under [Definition 2.1](#def-one-way-re), for any group $i$ and observations $j \neq k$:
+> **Proposition 2.1 (Every observation has the same mean in the one-way random-effects model)** In the [one-way random-effects model](#def-one-way-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the overall mean $\mu$:
 >
-> $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y_{ij}\right]\mathclose{}} &= \mu
-> \\
-> {\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}} &= \sigma_\alpha^2 + \sigma^2
-> \\
-> {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} &= \sigma_\alpha^2
-> \end{aligned}
+> $${\mathbb{E}\mathopen{}\left[Y_{ij}\right]\mathclose{}} = \mu
 > \tag{2.2}$$
->
-> and observations in different groups are independent.
 
 > **NOTE:**
 >
-> *Proof*. This proof uses [the definition of covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov), [the covariance of a variable with itself](https://morrison-lab.github.io/pds/variance-covariance.html#lem-cov-xx), and [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation).
->
-> Mean:
->
-> $$\begin{aligned}
+> *Proof*. $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y_{ij}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\mu + \alpha_i + \epsilon_{ij}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\mu+ \alpha_i + \epsilon_{ij}\right]\mathclose{}}
 > && \text{(definition of the model)}
 > \\
-> &= \mu + {\mathbb{E}\mathopen{}\left[\alpha_i\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\right]\mathclose{}}
+> &= \mu+ {\mathbb{E}\mathopen{}\left[\alpha_i\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\right]\mathclose{}}
 > && \text{(linearity of expectation)}
 > \\
-> &= \mu + 0 + 0
+> &= \mu+ 0 + 0
 > && \text{(both have mean zero)}
 > \\
 > &= \mu
@@ -504,75 +492,144 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 > \end{aligned}
 > \tag{2.3}$$
 >
-> Covariance, for $j$ and $k$ equal or not:
->
-> $$\begin{aligned}
-> {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}}
-> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[(Y_{ij} - \mu)(Y_{ik} - \mu)\right]\mathclose{}}
-> && \text{(definition of covariance)}
-> \\
-> &= {\mathbb{E}\mathopen{}\left[(\alpha_i + \epsilon_{ij})(\alpha_i + \epsilon_{ik})\right]\mathclose{}}
-> && \text{(substitute the model)}
-> \\
-> &= {\mathbb{E}\mathopen{}\left[\alpha_i^2 + \alpha_i\epsilon_{ik} + \epsilon_{ij}\alpha_i + \epsilon_{ij}\epsilon_{ik}\right]\mathclose{}}
-> && \text{(distribute)}
-> \\
-> &= {\mathbb{E}\mathopen{}\left[\alpha_i^2\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\alpha_i\epsilon_{ik}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\alpha_i\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{ik}\right]\mathclose{}}
-> && \text{(linearity of expectation)}
-> \\
-> &= \sigma_\alpha^2 + {\mathbb{E}\mathopen{}\left[\alpha_i\epsilon_{ik}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\alpha_i\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{ik}\right]\mathclose{}}
-> && \text{(${\mathbb{E}\mathopen{}\left[\alpha_i\right]\mathclose{}} = 0$, so ${\mathbb{E}\mathopen{}\left[\alpha_i^2\right]\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\alpha_i\right)\mathclose{}}$)}
-> \\
-> &= \sigma_\alpha^2 + 0 + 0 + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{ik}\right]\mathclose{}}
-> && \text{(independent, mean-zero factors)}
-> \end{aligned}
-> \tag{2.4}$$
->
-> If $j \neq k$, $\epsilon_{ij}$ and $\epsilon_{ik}$ are independent with mean zero, so ${\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{ik}\right]\mathclose{}} = 0$ and the covariance is $\sigma_\alpha^2$. If $j = k$, ${\mathbb{E}\mathopen{}\left[\epsilon_{ij}^2\right]\mathclose{}} = \sigma^2$, so the covariance of $Y_{ij}$ with itself, which is its variance, is $\sigma_\alpha^2 + \sigma^2$.
->
-> Observations in different groups $i \neq i'$ are functions of the disjoint sets of independent variables $\{\alpha_i, \epsilon_{ij}\}$ and $\{\alpha_{i'}, \epsilon_{i'k}\}$, so they are independent.
+> The second step uses [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation).
 
 > **NOTE:**
 >
-> **Example 2.3 (Covariance between two dyestuff preparations)** Suppose, for illustration, that the true batch-level variance in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and the true within-batch variance is $\sigma^2 = 2451$ (these are the estimates for these data that [Example 2.5](#exm-dyestuff-vc) derives later, treated here as the true values). Then by [Theorem 2.1](#thm-re-cov) two preparations from the same batch would have covariance $1764$, and each preparation would have variance $1764 + 2451 = 4215$. Two preparations from different batches would have covariance $0$.
+> **Example 2.3 (The overall mean of the dyestuff yields)**
+>
+> According to [Proposition 2.1](#prp-re-mean), each of the 30 yields in [Example 2.1](#exm-dyestuff) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$. The [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the yields [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mu$:
+>
+> Show R code
+>
+> ``` downlit
+> mean(Dyestuff$Yield)
+> #> [1] 1527.5
+> ```
+
+> **NOTE:**
+>
+> **Theorem 2.1 (The covariance in the one-way model depends on whether two observations share a group)** In the [one-way random-effects model](#def-one-way-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+>
+> $${\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}} =
+> \begin{cases}
+> \sigma_\alpha^2 + \sigma^2 & \text{if } i' = i,\ j' = j
+> \\
+> \sigma_\alpha^2 & \text{if } i' = i,\ j' \ne j
+> \\
+> 0 & \text{if } i' \ne i
+> \end{cases}
+> \tag{2.4}$$
+>
+> The first case is the variance of one observation.
+
+> **NOTE:**
+>
+> *Proof*. Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and each has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_{ij} - \mu\right)\mathclose{}}{\mathopen{}\left(Y_{i'j'} - \mu\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(definition of covariance)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\alpha_i + \epsilon_{ij}\right)\mathclose{}\mathopen{}\left(\alpha_{i'} + \epsilon_{i'j'}\right)\mathclose{}\right]\mathclose{}}
+> \\ &\quad \text{(substitute the model)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\alpha_i\alpha_{i'} + \alpha_i\epsilon_{i'j'} + \epsilon_{ij}\alpha_{i'} + \epsilon_{ij}\epsilon_{i'j'}\right]\mathclose{}}
+> \\ &\quad \text{(distribute)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\alpha_i\alpha_{i'}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\alpha_i\epsilon_{i'j'}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\alpha_{i'}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{i'j'}\right]\mathclose{}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\alpha_i\alpha_{i'}\right]\mathclose{}} + 0 + 0 + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{i'j'}\right]\mathclose{}}
+> \\ &\quad \text{(independent factors with mean 0)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\alpha_i\alpha_{i'}\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{i'j'}\right]\mathclose{}}
+> \\ &\quad \text{(drop the zeros)}
+> \end{aligned}
+> \tag{2.5}$$
+>
+> The two remaining [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are:
+>
+> - ${\mathbb{E}\mathopen{}\left[\alpha_i\alpha_{i'}\right]\mathclose{}}$ is ${\operatorname{Var}\mathopen{}\left(\alpha_i\right)\mathclose{}} = \sigma_\alpha^2$ if $i' = i$, and 0 otherwise;
+> - ${\mathbb{E}\mathopen{}\left[\epsilon_{ij}\epsilon_{i'j'}\right]\mathclose{}}$ is ${\operatorname{Var}\mathopen{}\left(\epsilon_{ij}\right)\mathclose{}} = \sigma^2$ if the two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are the same one, and 0 otherwise.
+>
+> Each [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the mean of a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) because the mean of the term itself is 0.
+>
+> Adding the two means in each case of [Equation 2.4](#eq-re-cov):
+>
+> - **Same observation:** both are variances, which gives $\sigma_\alpha^2 + \sigma^2$.
+> - **Same group, different observations:** the second mean is 0, which leaves $\sigma_\alpha^2$.
+> - **Different groups:** both are 0.
+
+> **NOTE:**
+>
+> **Example 2.4 (Covariance between two dyestuff preparations)**
+>
+> Suppose, for illustration, that the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and that the true variance within a batch is $\sigma^2 = 2451$. These numbers are the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [Example 2.9](#exm-dyestuff-vc) derives from the same yields, rounded to [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers). With these values, [Theorem 2.1](#thm-re-cov) gives:
+>
+> - the variance of one preparation’s yield is $1764 + 2451 = 4215$;
+> - the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two preparations from the same batch is $1764$;
+> - the covariance of two preparations from different batches is $0$.
+
+> **NOTE:**
+>
+> **Proposition 2.2 (Observations in different groups are independent in the one-way random-effects model)** In the [one-way random-effects model](#def-one-way-re), two [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) from different groups $i$ and $i'$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt):
+>
+> $$Y_{ij} \perp\!\!\!\perp Y_{i'k} \quad \text{if } i' \ne i
+> \tag{2.6}$$
+
+> **NOTE:**
+>
+> *Proof*. The first [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $Y_{ij} = \mu+ \alpha_i + \epsilon_{ij}$, depends only on the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $\mathopen{}\left(\alpha_i, \epsilon_{ij}\right)\mathclose{}$. The second observation, $Y_{i'k} = \mu+ \alpha_{i'} + \epsilon_{i'k}$, depends only on the pair $\mathopen{}\left(\alpha_{i'}, \epsilon_{i'k}\right)\mathclose{}$. Group $i$ is not group $i'$, so the two pairs have no [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in common. All the [random effects](#def-random-effect) and [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in the model are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the two pairs are independent too. Each observation is a function of its own pair, so the two observations are independent.
+
+> **NOTE:**
+>
+> **Example 2.5 (Dyestuff preparations from different batches)**
+>
+> Take one preparation from batch A and one from batch B in [Example 2.1](#exm-dyestuff). According to [Proposition 2.2](#prp-re-indpt), their yields are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). If the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\mu$, $\sigma_\alpha^2$, and $\sigma^2$ were known, the yield from batch A would tell us nothing about the yield from batch B.
+>
+> Two preparations from batch A are not independent. They share the [random effect](#def-random-effect) of batch A, so their yields are positively [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
 
 > **NOTE:**
 >
 > **Definition 2.3 (Intraclass correlation)** Under [Definition 2.1](#def-one-way-re), the **intraclass correlation** is the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two observations $j \neq k$ in the same group:
 >
 > $$\rho \stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}}}{\sqrt{{\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}{\operatorname{Var}\mathopen{}\left(Y_{ik}\right)\mathclose{}}}}
-> \tag{2.5}$$
+> \tag{2.7}$$
 
 > **NOTE:**
 >
-> **Corollary 2.1 (Intraclass correlation in terms of variance components)** Under [Definition 2.1](#def-one-way-re),
+> **Corollary 2.1 (The intraclass correlation is the random effect’s share of an observation’s variance)** In the [one-way random-effects model](#def-one-way-re), [Theorem 2.1](#thm-re-cov) implies that the [intraclass correlation](#def-icc) $\rho$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [random effect](#def-random-effect) divided by the variance of an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
 >
-> $$\rho = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2}.
-> \tag{2.6}$$
+> $$\rho = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2}
+> \tag{2.8}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof uses [Theorem 2.1](#thm-re-cov).
->
-> $$\begin{aligned}
+> *Proof*. $$\begin{aligned}
 > \rho
 > &\stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}}}{\sqrt{{\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}{\operatorname{Var}\mathopen{}\left(Y_{ik}\right)\mathclose{}}}}
 > && \text{(definition of intraclass correlation)}
 > \\
 > &= \frac{\sigma_\alpha^2}{\sqrt{{\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}{\operatorname{Var}\mathopen{}\left(Y_{ik}\right)\mathclose{}}}}
-> && \text{(covariance from the moments theorem)}
+> && \text{(covariance within a group)}
 > \\
 > &= \frac{\sigma_\alpha^2}{\sqrt{(\sigma_\alpha^2 + \sigma^2)(\sigma_\alpha^2 + \sigma^2)}}
-> && \text{(variances from the moments theorem)}
+> && \text{(variance of each observation)}
 > \\
 > &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2}
 > && \text{(square root of a square)}
 > \end{aligned}
-> \tag{2.7}$$
+> \tag{2.9}$$
+>
+> The second and third steps use [Theorem 2.1](#thm-re-cov).
 
 > **NOTE:**
 >
-> **Example 2.4 (Intraclass correlation for the dyestuff batches)** With the variance components from [Example 2.3](#exm-dyestuff-cov), [Corollary 2.1](#cor-icc) gives
+> **Example 2.6 (Intraclass correlation for the dyestuff batches)**
+>
+> [Example 2.4](#exm-dyestuff-cov) supposes that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches is $\sigma_\alpha^2 = 1764$ and that the variance within a batch is $\sigma^2 = 2451$. With these values, [Corollary 2.1](#cor-icc) gives the [intraclass correlation](#def-icc):
 >
 > $$\begin{aligned}
 > \rho
@@ -588,11 +645,9 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 > &\approx 0.42
 > && \text{(round to two decimal places)}
 > \end{aligned}
-> \tag{2.8}$$
+> \tag{2.10}$$
 >
-> so about 42% of the variation in yield is between batches.
-
-The intraclass correlation is also the fraction of the total variance ${\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}} = \sigma_\alpha^2 + \sigma^2$ that comes from the [random effect](#def-random-effect).
+> So about 42% of the variance in yield is between batches.
 
 ## 2.2 Variance components
 
@@ -603,86 +658,177 @@ $$\begin{aligned}
 \\
 \text{MSE} &\stackrel{\text{def}}{=}\frac{1}{a(m-1)}\sum_{i=1}^a\sum_{j=1}^m \mathopen{}\left(Y_{ij} - \bar{Y}_{i\cdot}\right)\mathclose{}^2.
 \end{aligned}
-\tag{2.9}$$
+\tag{2.11}$$
 
 > **NOTE:**
 >
-> **Theorem 2.2 (Expected mean squares in the one-way random-effects model)** Under [Definition 2.1](#def-one-way-re):
+> **Theorem 2.2 (The expected within-group mean square is the within-group variance)** In the [one-way random-effects model](#def-one-way-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [within-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ within a group:
+>
+> $${\mathbb{E}\mathopen{}\left[\operatorname{MSE}\right]\mathclose{}} = \sigma^2
+> \tag{2.12}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $s_i^2$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $i$. The [within-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the $a$ sample variances:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\text{MSE}\right]\mathclose{}} &= \sigma^2
+> \operatorname{MSE}
+> &\stackrel{\text{def}}{=}\frac{1}{a(m-1)}\sum_{i=1}^{a}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2} % <!-- check-informal-definitions: allow: the section introduces this mean square -->
+> && \text{(definition)}
 > \\
-> {\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}} &= m\sigma_\alpha^2 + \sigma^2
+> &= \frac{1}{a}\sum_{i=1}^{a} \frac{1}{m-1}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2}
+> && \text{(move } 1/(m-1) \text{ inside)}
+> \\
+> &= \frac{1}{a}\sum_{i=1}^{a} s_i^2
+> && \text{(sample variance)}
 > \end{aligned}
-> \tag{2.10}$$
-
-> **NOTE:**
+> \tag{2.13}$$
 >
-> *Proof*. This proof uses the fact that the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of [independent, identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) observations is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for their variance, [the law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom).
->
-> **Within groups.** Given $\alpha_i$, the observations $Y_{i1}, \ldots, Y_{im}$ are independent with common variance $\sigma^2$, so their sample variance $s_i^2 \stackrel{\text{def}}{=}\frac{1}{m-1}\sum_{j=1}^m (Y_{ij} - \bar{Y}_{i\cdot})^2$ satisfies ${\mathbb{E}\mathopen{}\left[s_i^2 \mid \alpha_i\right]\mathclose{}} = \sigma^2$. By the law of iterated expectations, ${\mathbb{E}\mathopen{}\left[s_i^2\right]\mathclose{}} = \sigma^2$. Then
+> Within group $i$, each outcome is its [error](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\epsilon_{ij}$ plus $\mu+ \alpha_i$, which is the same for the whole group. Adding the same number to every outcome does not change their sample variance. So $s_i^2$ is also the sample variance of the $m$ errors. The errors are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, so $s_i^2$ is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\sigma^2$. Then:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\text{MSE}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\frac{1}{a}\sum_{i=1}^a s_i^2\right]\mathclose{}}
-> && \text{(MSE is the average of the } s_i^2\text{)}
+> {\mathbb{E}\mathopen{}\left[\operatorname{MSE}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\frac{1}{a}\sum_{i=1}^{a} s_i^2\right]\mathclose{}}
+> && \text{(mean of the sample variances)}
 > \\
-> &= \frac{1}{a}\sum_{i=1}^a {\mathbb{E}\mathopen{}\left[s_i^2\right]\mathclose{}}
+> &= \frac{1}{a}\sum_{i=1}^{a} {\mathbb{E}\mathopen{}\left[s_i^2\right]\mathclose{}}
 > && \text{(linearity of expectation)}
 > \\
-> &= \frac{1}{a}\sum_{i=1}^a \sigma^2
+> &= \frac{1}{a}\sum_{i=1}^{a} \sigma^2
 > && \text{(each } s_i^2 \text{ is unbiased)}
 > \\
 > &= \sigma^2
-> && \text{(simplify)}
+> && \text{(add } a \text{ equal terms)}
 > \end{aligned}
-> \tag{2.11}$$
+> \tag{2.14}$$
+
+> **NOTE:**
 >
-> **Between groups.** Each group mean is $\bar{Y}_{i\cdot} = \mu + \alpha_i + \bar{\epsilon}_{i\cdot}$, where $\bar{\epsilon}_{i\cdot} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{j=1}^m \epsilon_{ij}$. The group means are independent and identically distributed across groups, with
+> **Example 2.7 (The within-batch mean square of the dyestuff yields)**
+>
+> For the dyestuff batches in [Example 2.1](#exm-dyestuff), the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the yields in each batch is:
+>
+> Show R code
+>
+> ``` downlit
+> batch_variances <- with(Dyestuff, tapply(Yield, Batch, var))
+> batch_variances
+> #>      A      B      C      D      E      F 
+> #> 3975.0 1107.5 1442.5 4720.0 2500.0  962.5
+> ```
+>
+> Their [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) is the [within-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
+>
+> Show R code
+>
+> ``` downlit
+> dyestuff_mse <- mean(batch_variances)
+> dyestuff_mse
+> #> [1] 2451.25
+> ```
+>
+> This number [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sigma^2$, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of yield within a batch. According to [Theorem 2.2](#thm-ems-within), the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased).
+
+> **NOTE:**
+>
+> **Theorem 2.3 (The expected between-group mean square adds the group size times the between-group variance)** In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is $m$ times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2$ between groups, plus the variance $\sigma^2$ within a group:
+>
+> $${\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}} = m\sigma_\alpha^2 + \sigma^2
+> \tag{2.15}$$
+
+> **NOTE:**
+>
+> *Proof*. Averaging the model over the $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $i$ gives ${{\bar{Y}}_{i\cdot}} = \mu+ \alpha_i + {{\bar{\epsilon}}_{i\cdot}}$, where ${{\bar{\epsilon}}_{i\cdot}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the group’s [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise). The group sample means are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(\bar{Y}_{i\cdot}\right)\mathclose{}}
-> &= {\operatorname{Var}\mathopen{}\left(\alpha_i\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\bar{\epsilon}_{i\cdot}\right)\mathclose{}}
-> && \text{(variance of a sum of independent terms)}
+> {\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{i\cdot}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\alpha_i\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{i\cdot}}\right)\mathclose{}}
+> && \text{(sum of independent terms)}
 > \\
-> &= \sigma_\alpha^2 + \frac{1}{m^2}\sum_{j=1}^m {\operatorname{Var}\mathopen{}\left(\epsilon_{ij}\right)\mathclose{}}
+> &= \sigma_\alpha^2 + {\operatorname{Var}\mathopen{}\left({{\bar{\epsilon}}_{i\cdot}}\right)\mathclose{}}
+> && \text{(variance of a random effect)}
+> \\
+> &= \sigma_\alpha^2 + \frac{1}{m^2}\sum_{j=1}^{m} {\operatorname{Var}\mathopen{}\left(\epsilon_{ij}\right)\mathclose{}}
 > && \text{(variance of a linear combination)}
 > \\
+> &= \sigma_\alpha^2 + \frac{1}{m^2} \cdot m \sigma^2
+> && \text{(add } m \text{ equal variances)}
+> \\
 > &= \sigma_\alpha^2 + \frac{\sigma^2}{m}
-> && \text{(simplify)}
+> && \text{(cancel } m \text{)}
 > \end{aligned}
-> \tag{2.12}$$
+> \tag{2.16}$$
 >
-> $\text{MSA}$ is $m$ times the sample variance of $\bar{Y}_{1\cdot}, \ldots, \bar{Y}_{a\cdot}$, so
+> The [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is $m$ times the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $a$ group sample means, and a sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}}
-> &= m \cdot {\operatorname{Var}\mathopen{}\left(\bar{Y}_{i\cdot}\right)\mathclose{}}
+> &= m \cdot {\operatorname{Var}\mathopen{}\left({{\bar{Y}}_{i\cdot}}\right)\mathclose{}}
 > && \text{(sample variance is unbiased)}
 > \\
 > &= m\mathopen{}\left(\sigma_\alpha^2 + \frac{\sigma^2}{m}\right)\mathclose{}
-> && \text{(substitute)}
+> && \text{(variance of a group mean)}
 > \\
 > &= m\sigma_\alpha^2 + \sigma^2
 > && \text{(distribute)}
 > \end{aligned}
-> \tag{2.13}$$
+> \tag{2.17}$$
 
 > **NOTE:**
 >
-> **Corollary 2.2 (Method-of-moments estimators of the variance components)** Under [Definition 2.1](#def-one-way-re), $\hat{\sigma}^2 \stackrel{\text{def}}{=}\text{MSE}$ and $$\hat{\sigma}_\alpha^2 \stackrel{\text{def}}{=}\frac{\text{MSA} - \text{MSE}}{m}
-> \tag{2.14}$$ are [unbiased estimators](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\sigma^2$ and $\sigma_\alpha^2$.
+> **Example 2.8 (The expected between-batch mean square of the dyestuff yields)**
+>
+> [Example 2.4](#exm-dyestuff-cov) supposes that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches is $\sigma_\alpha^2 = 1764$ and that the variance within a batch is $\sigma^2 = 2451$. Each batch has $m = 5$ preparations. With these values, [Theorem 2.3](#thm-ems-one-way) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}}
+> &= 5 \cdot 1764 + 2451
+> && \text{(substitute)}
+> \\
+> &= 8820 + 2451
+> && \text{(multiply)}
+> \\
+> &= 11271
+> && \text{(add)}
+> \end{aligned}
+> \tag{2.18}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof uses [Theorem 2.2](#thm-ems-one-way).
+> **Definition 2.4 (Method-of-moments estimators of the variance components)**
+>
+> In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group, the **method-of-moments estimators** of the [variance components](#def-variance-components) are computed from the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
+>
+> $$\begin{aligned}
+> \hat{\sigma}^2&\stackrel{\text{def}}{=}\operatorname{MSE}
+> \\
+> \hat{\sigma}_\alpha^2 &\stackrel{\text{def}}{=}\frac{\text{MSA} - \operatorname{MSE}}{m}
+> \end{aligned}
+> \tag{2.19}$$
+
+> **NOTE:**
+>
+> **Corollary 2.2 (The method-of-moments estimators of the variance components are unbiased)** In the [one-way random-effects model](#def-one-way-re), [Theorem 2.2](#thm-ems-within) and [Theorem 2.3](#thm-ems-one-way) imply that both [method-of-moments estimators](#def-mom-vc) are [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}} &= \sigma^2
+> \\
+> {\mathbb{E}\mathopen{}\left[\hat{\sigma}_\alpha^2\right]\mathclose{}} &= \sigma_\alpha^2
+> \end{aligned}
+> \tag{2.20}$$
+
+> **NOTE:**
+>
+> *Proof*. For the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) within a group, the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is $\operatorname{MSE}$, and [Theorem 2.2](#thm-ems-within) says that its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $\sigma^2$.
+>
+> For the variance between groups:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\hat{\sigma}_\alpha^2\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[\frac{\text{MSA} - \text{MSE}}{m}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\frac{\text{MSA} - \operatorname{MSE}}{m}\right]\mathclose{}}
 > && \text{(definition of the estimator)}
 > \\
-> &= \frac{{\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\text{MSE}\right]\mathclose{}}}{m}
+> &= \frac{{\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\operatorname{MSE}\right]\mathclose{}}}{m}
 > && \text{(linearity of expectation)}
 > \\
 > &= \frac{m\sigma_\alpha^2 + \sigma^2 - \sigma^2}{m}
@@ -694,48 +840,74 @@ $$\begin{aligned}
 > &= \sigma_\alpha^2
 > && \text{(cancel } m\text{)}
 > \end{aligned}
-> \tag{2.15}$$
+> \tag{2.21}$$
 >
-> ${\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\text{MSE}\right]\mathclose{}} = \sigma^2$ directly from [Theorem 2.2](#thm-ems-one-way).
+> The third step uses [Theorem 2.2](#thm-ems-within) and [Theorem 2.3](#thm-ems-one-way).
 
 > **NOTE:**
 >
-> **Example 2.5 (Variance components for the dyestuff batches)** The ANOVA table for [Example 2.1](#exm-dyestuff) gives the mean squares:
+> **Example 2.9 (Variance components for the dyestuff batches)** [Figure 2.1](#fig-dyestuff-vc) shows the yields in [Example 2.1](#exm-dyestuff).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ggplot2::ggplot(Dyestuff) +
+> >   ggplot2::aes(x = Batch, y = Yield) +
+> >   ggplot2::geom_point(alpha = 0.6) +
+> >   ggplot2::stat_summary(
+> >     fun = mean, geom = "point", shape = 95, size = 12, color = "red"
+> >   ) +
+> >   ggplot2::labs(x = "Batch", y = "Yield (grams of standard color)") +
+> >   ggplot2::theme_bw()
+> > ```
+> >
+> > [![Dot plot of dyestuff yield for six batches, with a dash at each batch's mean yield. The batch means range from about 1470 to 1600 grams. The yields within most batches are spread about as widely as the batch means.](intro-multilevel-models_files/figure-html/dyestuff-vc-plot-1.png)](intro-multilevel-models_files/figure-html/dyestuff-vc-plot-1.png "Figure 2.1: Dyestuff yields vary both between batches and within each batch. Each dot is one preparation, and each red dash is the mean yield of a batch.")
+> >
+> > Figure 2.1: Dyestuff yields vary both between batches and within each batch. Each dot is one preparation, and each red dash is the mean yield of a batch.
+>
+> The [analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) table gives the two [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
 >
 > Show R code
 >
 > ``` downlit
-> anova(lm(Yield ~ Batch, data = Dyestuff))
+> dyestuff_lm <- lm(Yield ~ Batch, data = Dyestuff)
+> dyestuff_anova <- anova(dyestuff_lm)
+> dyestuff_anova
 > ```
 >
-> By [Corollary 2.2](#cor-mom-vc), $\hat{\sigma}^2 = 2451.3$ and $$\begin{aligned}
+> The [method-of-moments](#def-mom-vc) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) within a batch is the one labeled `Residuals`: $\hat{\sigma}^2= 2451.25$. The estimate of the variance between batches is:
+>
+> $$\begin{aligned}
 > \hat{\sigma}_\alpha^2
-> &= \frac{11271.5 - 2451.3}{5}
+> &= \frac{11271.5 - 2451.25}{5}
 > && \text{(substitute the mean squares and } m = 5\text{)}
 > \\
-> &= \frac{8820.2}{5}
+> &= \frac{8820.25}{5}
 > && \text{(subtract)}
 > \\
-> &= 1764.04
+> &= 1764.05
 > && \text{(divide)}
-> \\
-> &\approx 1764.0
-> && \text{(round to one decimal place)}
 > \end{aligned}
-> \tag{2.16}$$
+> \tag{2.22}$$
 >
-> The `lmer()` function in the `lme4` package [\[7\]](#ref-bates2015lme4) fits the same model by restricted maximum likelihood (REML); `(1 | Batch)` requests a random intercept for each batch:
+> The `lmer()` function in the `lme4` package [\[7\]](#ref-bates2015lme4) fits the same model by [restricted maximum likelihood (REML)](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml). The term `(1 | Batch)` requests a [random effect](#def-random-effect) for each batch:
 >
 > Show R code
 >
 > ``` downlit
 > dyestuff_lmer <- lmer(Yield ~ 1 + (1 | Batch), data = Dyestuff)
+> converged <- is.null(dyestuff_lmer@optinfo$conv$lme4$code)
+> stopifnot(converged)
 > VarCorr(dyestuff_lmer) |> as.data.frame()
 > ```
 >
 > In this balanced design with a positive moment estimate, the REML estimates match the method-of-moments estimates.
 
-The method-of-moments estimate $\hat{\sigma}_\alpha^2$ is negative whenever $\text{MSA} < \text{MSE}$, which is impossible for a variance; likelihood-based methods such as REML constrain the estimate to be nonnegative, and they also handle unbalanced designs [\[1\]](#ref-rocke2021epi204), [\[7\]](#ref-bates2015lme4).
+> **NOTE:**
+>
+> *Remark 2.1* (A method-of-moments variance estimate can be negative). The [method-of-moments](#def-mom-vc) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}_\alpha^2$ is negative whenever $\text{MSA} < \operatorname{MSE}$, but a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) cannot be negative. Likelihood-based methods such as [REML](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml) constrain the estimate to be nonnegative, and they also handle unbalanced designs [\[1\]](#ref-rocke2021epi204), [\[7\]](#ref-bates2015lme4).
 
 ## 2.3 Nested random effects
 
@@ -743,18 +915,18 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Definition 2.4 (Two-level nested random-effects model)** Suppose $a$ laboratories each analyze $b$ batches, with $r$ replicate measurements per batch. The **two-level nested random-effects model** is
+> **Definition 2.5 (Two-level nested random-effects model)** Suppose $a$ laboratories each analyze $b$ batches, with $r$ replicate measurements per batch. The **two-level nested random-effects model** is
 >
 > $$Y_{ijk} \stackrel{\text{def}}{=}\mu + L_i + B_{ij} + \epsilon_{ijk},
-> \tag{2.17}$$
+> \tag{2.23}$$
 >
 > where $L_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_L^2\right)\mathclose{}}$ is the effect of laboratory $i$, $B_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_B^2\right)\mathclose{}}$ is the effect of batch $j$ within laboratory $i$, $\epsilon_{ijk} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is the replicate error, and all three sets of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
-By the same argument as [Theorem 2.2](#thm-ems-one-way), the expected mean squares of the nested ANOVA are ${\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2$, ${\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}} = r\sigma_B^2 + \sigma^2$, and ${\mathbb{E}\mathopen{}\left[\text{MS}_E\right]\mathclose{}} = \sigma^2$ [\[1\]](#ref-rocke2021epi204). So the correct $F$ test for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$.
+By the same argument as [Theorem 2.3](#thm-ems-one-way), the expected mean squares of the nested ANOVA are ${\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}} = br\sigma_L^2 + r\sigma_B^2 + \sigma^2$, ${\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}} = r\sigma_B^2 + \sigma^2$, and ${\mathbb{E}\mathopen{}\left[\text{MS}_E\right]\mathclose{}} = \sigma^2$ [\[1\]](#ref-rocke2021epi204). So the correct $F$ test for laboratories divides $\text{MS}_L$ by $\text{MS}_B$, not by $\text{MS}_E$.
 
 > **NOTE:**
 >
-> **Example 2.6 (A cooperative trial)** The `coop` data in the `MASS` package [\[8\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
+> **Example 2.10 (A cooperative trial)** The `coop` data in the `MASS` package [\[8\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
 >
 > Show R code
 >
@@ -778,11 +950,11 @@ By the same argument as [Theorem 2.2](#thm-ems-one-way), the expected mean squa
 
 > **NOTE:**
 >
-> **Theorem 2.3 (Covariances in the two-level nested model)** Under [Definition 2.4](#def-nested-re):
+> **Theorem 2.4 (The covariance in the nested model depends on whether two measurements share a laboratory and a batch)** In the [two-level nested random-effects model](#def-nested-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y_{ijk}, Y_{i'j'k'}\right)\mathclose{}} =
 > \begin{cases}
-> \sigma_L^2 + \sigma_B^2 + \sigma^2 & \text{if } (i', j', k') = (i, j, k)
+> \sigma_L^2 + \sigma_B^2 + \sigma^2 & \text{if } i' = i,\ j' = j,\ k' = k
 > \\
 > \sigma_L^2 + \sigma_B^2 & \text{if } i' = i,\ j' = j,\ k' \ne k
 > \\
@@ -790,55 +962,60 @@ By the same argument as [Theorem 2.2](#thm-ems-one-way), the expected mean squa
 > \\
 > 0 & \text{if } i' \ne i
 > \end{cases}
-> \tag{2.18}$$
+> \tag{2.24}$$
 
 > **NOTE:**
 >
-> *Proof*. Subtracting the constant $\mu$ does not change a covariance, and covariance is bilinear, so:
+> *Proof*. Any two different [random effects](#def-random-effect) or [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0:
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(Y_{ijk}, Y_{i'j'k'}\right)\mathclose{}}
-> &= {\operatorname{Cov}\mathopen{}\left(L_i + B_{ij} + \epsilon_{ijk},\ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
-> && \text{(subtract the constant } \mu \text{)}
+> &= {\operatorname{Cov}\mathopen{}\left(\mu+ L_i + B_{ij} + \epsilon_{ijk},\ \mu+ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
+> \\ &\quad \text{(model)}
 > \\
-> &= {\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}} + R
-> && \text{(bilinearity of covariance)}
+> &= {\operatorname{Cov}\mathopen{}\left(L_i + B_{ij} + \epsilon_{ijk},\ L_{i'} + B_{i'j'} + \epsilon_{i'j'k'}\right)\mathclose{}}
+> \\ &\quad \text{(drop } \mu\text{)}
 > \\
 > &= {\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}
-> && \text{(} R = 0 \text{)}
-> \end{aligned}$$
+> \\ &\quad \text{(cross terms are 0)}
+> \end{aligned}
+> \tag{2.25}$$
 >
-> where $R$ is the sum of the six cross covariances, such as ${\operatorname{Cov}\mathopen{}\left(L_i, B_{i'j'}\right)\mathclose{}}$, each between two independent random variables, so each is 0.
+> Each of these three covariances is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) if its two terms are the same [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and 0 otherwise:
 >
-> Each remaining covariance is a variance when its two arguments are the same random variable, and 0 when they are different, independent random variables:
+> - ${\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}}$ is $\sigma_L^2$ if $i' = i$, and 0 otherwise;
+> - ${\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}}$ is $\sigma_B^2$ if $i' = i$ and $j' = j$, and 0 otherwise;
+> - ${\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}$ is $\sigma^2$ if the two measurements are the same one, and 0 otherwise.
 >
-> - ${\operatorname{Cov}\mathopen{}\left(L_i, L_{i'}\right)\mathclose{}}$ is $\sigma_L^2$ if $i' = i$ and 0 otherwise;
-> - ${\operatorname{Cov}\mathopen{}\left(B_{ij}, B_{i'j'}\right)\mathclose{}}$ is $\sigma_B^2$ if $(i', j') = (i, j)$ and 0 otherwise;
-> - ${\operatorname{Cov}\mathopen{}\left(\epsilon_{ijk}, \epsilon_{i'j'k'}\right)\mathclose{}}$ is $\sigma^2$ if $(i', j', k') = (i, j, k)$ and 0 otherwise.
+> Adding the three covariances in each case of [Equation 2.24](#eq-nested-re-cov):
 >
-> Adding the three terms in each case of [Equation 2.18](#eq-nested-re-cov):
->
-> - if $(i', j', k') = (i, j, k)$, all three conditions hold, so the covariance is $\sigma_L^2 + \sigma_B^2 + \sigma^2$;
-> - if $i' = i$, $j' = j$, and $k' \ne k$, the laboratory and batch conditions hold but the error condition fails, so the covariance is $\sigma_L^2 + \sigma_B^2 + 0 = \sigma_L^2 + \sigma_B^2$;
-> - if $i' = i$ and $j' \ne j$, only the laboratory condition holds, so the covariance is $\sigma_L^2 + 0 + 0 = \sigma_L^2$;
-> - if $i' \ne i$, none of the conditions hold, so the covariance is $0 + 0 + 0 = 0$.
+> - **Same measurement:** all three are variances, which gives $\sigma_L^2 + \sigma_B^2 + \sigma^2$.
+> - **Same batch, different measurements:** the error covariance is 0, which leaves $\sigma_L^2 + \sigma_B^2$.
+> - **Same laboratory, different batches:** only the laboratory covariance is a variance, which leaves $\sigma_L^2$.
+> - **Different laboratories:** all three are 0.
 
 > **NOTE:**
 >
-> **Example 2.7 (Correlations in the cooperative trial)** With the estimated variance components from [Example 2.6](#exm-coop), $\sigma_L^2 = 0.0602$, $\sigma_B^2 = 0.0054$, and $\sigma^2 = 0.0063$, [Theorem 2.3](#thm-nested-re-cov) gives the variance of one measurement:
+> **Example 2.11 (Correlations in the cooperative trial)**
+>
+> The first case of [Theorem 2.4](#thm-nested-re-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement, which is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.10](#exm-coop), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ijk}\right)\mathclose{}}
-> &= 0.0602 + 0.0054 + 0.0063
-> && \text{(first case of the theorem)}
+> &= \sigma_L^2 + \sigma_B^2 + \sigma^2
+> && \text{(first case)}
+> \\
+> &\approx 0.0602 + 0.0054 + 0.0063
+> && \text{(substitute)}
 > \\
 > &= 0.0719
 > && \text{(add)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2.26}$$
 >
-> Dividing each covariance by this variance gives the correlations:
+> Dividing each [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) by this variance gives the [correlations](https://morrison-lab.github.io/pds/covariance.html#def-correlation):
 >
-> - two replicates of the same batch: $(0.0602 + 0.0054) / 0.0719 = 0.0656 / 0.0719 \approx 0.912$;
+> - two replicates of the same batch: $0.0656 / 0.0719 \approx 0.912$;
 > - two batches from the same laboratory: $0.0602 / 0.0719 \approx 0.837$;
 > - measurements from different laboratories: $0$.
 >
@@ -850,12 +1027,12 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Definition 2.5 (Two-way crossed random-effects model)**
+> **Definition 2.6 (Two-way crossed random-effects model)**
 >
 > Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates. Let $Y_{ij}$ be the measurement of solution $j$ on plate $i$. The **two-way [crossed random-effects](#def-crossed-effects) model** is [\[9\]](#ref-wiktionary_two-way), [\[10\]](#ref-wiktionary_crossed), [\[11\]](#ref-wiktionary_model):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\mu+ P_i + S_j + \epsilon_{ij}
-> \tag{2.19}$$
+> \tag{2.27}$$
 >
 > where:
 >
@@ -866,7 +1043,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Example 2.8 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
+> **Example 2.12 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
 >
 > Show R code
 >
@@ -883,7 +1060,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > #>    0.717    3.731    0.302
 > ```
 >
-> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions, 3.731, is 5.2 times the estimated variance between plates, 0.717. [Figure 2.1](#fig-crossed-re) shows both kinds of variation.
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between solutions, 3.731, is 5.2 times the estimated variance between plates, 0.717. [Figure 2.2](#fig-crossed-re) shows both kinds of variation.
 >
 > > **NOTE:**
 > >
@@ -904,9 +1081,9 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Line graph of zone diameter against plate, with one line for each of six penicillin solutions. The lines rise and fall together from plate to plate. They stay in nearly the same order, with the highest about 5 millimeters above the lowest.](intro-multilevel-models_files/figure-html/crossed-re-plot-1.png)](intro-multilevel-models_files/figure-html/crossed-re-plot-1.png "Figure 2.1: The diameters differ between solutions more than between plates.  Each line is one penicillin solution.")
+> > [![Line graph of zone diameter against plate, with one line for each of six penicillin solutions. The lines rise and fall together from plate to plate. They stay in nearly the same order, with the highest about 5 millimeters above the lowest.](intro-multilevel-models_files/figure-html/crossed-re-plot-1.png)](intro-multilevel-models_files/figure-html/crossed-re-plot-1.png "Figure 2.2: The diameters differ between solutions more than between plates.  Each line is one penicillin solution.")
 > >
-> > Figure 2.1: The diameters differ between solutions more than between plates. Each line is one penicillin solution.
+> > Figure 2.2: The diameters differ between solutions more than between plates. Each line is one penicillin solution.
 
 > **NOTE:**
 >
@@ -930,13 +1107,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= \sigma_P^2
 > && \text{(variance of } P_1 \text{)}
 > \end{aligned}
-> \tag{2.20}$$
+> \tag{2.28}$$
 >
 > The two measurements share only the plate effect, so their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the plate effect.
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
+> **Theorem 2.5 (The covariance in the crossed model depends on which effects two measurements share)** In the [two-way crossed random-effects model](#def-crossed-re), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two measurements is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the terms that they share:
 >
 > $${\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}} =
 > \begin{cases}
@@ -948,7 +1125,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > \\
 > 0 & \text{if } i' \ne i,\ j' \ne j
 > \end{cases}
-> \tag{2.21}$$
+> \tag{2.29}$$
 
 > **NOTE:**
 >
@@ -965,7 +1142,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= {\operatorname{Cov}\mathopen{}\left(P_i, P_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}
 > && \text{(cross terms are 0)}
 > \end{aligned}
-> \tag{2.22}$$
+> \tag{2.30}$$
 >
 > Each of these three covariances is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) if its two terms are the same [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and 0 otherwise:
 >
@@ -973,13 +1150,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > - ${\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}}$ is $\sigma_S^2$ if $j' = j$, and 0 otherwise;
 > - ${\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}$ is $\sigma^2$ if $i' = i$ and $j' = j$, and 0 otherwise.
 >
-> Adding the three covariances in each case gives [Equation 2.21](#eq-crossed-re-cov).
+> Adding the three covariances in each case gives [Equation 2.29](#eq-crossed-re-cov).
 
 > **NOTE:**
 >
-> **Example 2.9 (Correlations in the penicillin assay)**
+> **Example 2.13 (Correlations in the penicillin assay)**
 >
-> By [Theorem 2.4](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.8](#exm-crossed-re), this sum is:
+> By [Theorem 2.5](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.12](#exm-crossed-re), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}
@@ -992,7 +1169,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > &= 4.75
 > && \text{(add)}
 > \end{aligned}
-> \tag{2.23}$$
+> \tag{2.31}$$
 >
 > Dividing each covariance by this variance gives the correlations:
 >
@@ -1010,7 +1187,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 >
 > Richard McElreath’s [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and [partial pooling](#def-partial-pooling). The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm). The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), as this chapter does with `lmer()` [\[12\]](#ref-mcelreath2026rethinking).
 
-A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[13, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.4](#def-nested-re) are the simplest multilevel models.
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[13, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.5](#def-nested-re) are the simplest multilevel models.
 
 > **NOTE:**
 >

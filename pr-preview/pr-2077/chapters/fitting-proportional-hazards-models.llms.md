@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -668,7 +668,7 @@ Under the proportional-hazards model, the first-order interval failure probabili
 > \end{aligned}
 > \tag{1.33}$$
 >
-> The second step uses [Theorem: Proportional-hazards decomposition of the hazard](../chapters/proportional-hazards-models.llms.md#thm-ph-haz-decomp).
+> The second step uses [Theorem: The hazard is the baseline hazard times the hazard factor](../chapters/proportional-hazards-models.llms.md#thm-ph-haz-decomp).
 
 > **NOTE:**
 >

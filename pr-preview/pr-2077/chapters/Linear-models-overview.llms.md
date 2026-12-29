@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -868,85 +868,186 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> **Exercise 2.10** What is the interpretation of $\beta_{M}$ in [Model 2.19](#eq-BW-lm-interact)?
-
-------------------------------------------------------------------------
+> **Exercise 2.10** [Model 2.19](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+>
+> Interpret the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_M$.
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.1* (The male coefficient is the sex difference at gestational age 0). $\beta_M$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.
 >
-> Mean birthweight among males with gestational age 0 weeks: $$\begin{aligned}
-> \mu(1,0) &= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}}\\
-> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot 0 + \beta_{AM}\cdot 1 \cdot 0\\
+> For males with gestational age 0 weeks:
+>
+> $$\begin{aligned}
+> \mu(1,0)
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid M = 1, A = 0\right]\mathclose{}}}
+> \\ &\quad \text{(definition of } \mu(m,a) \text{)}
+> \\
+> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot 0 + \beta_{AM} \cdot 1 \cdot 0
+> \\ &\quad \text{(substitute into the model)}
+> \\
 > &= \beta_0 + {{\color{red}{\beta_M}}}
+> \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
-> \tag{2.24}$$ Mean birthweight among females with gestational age 0 weeks: $$\begin{aligned}
-> \mu(0,0) &= {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}\\
-> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot 0 + \beta_{AM}\cdot 0 \cdot 0\\
+> \tag{2.24}$$
+>
+> For females with gestational age 0 weeks:
+>
+> $$\begin{aligned}
+> \mu(0,0)
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid M = 0, A = 0\right]\mathclose{}}}
+> \\ &\quad \text{(definition of } \mu(m,a) \text{)}
+> \\
+> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot 0 + \beta_{AM} \cdot 0 \cdot 0
+> \\ &\quad \text{(substitute into the model)}
+> \\
 > &= \beta_0
+> \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
 > \tag{2.25}$$
 >
+> Subtract:
+>
 > $$\begin{aligned}
-> \beta_{M} &= \mu(1,0) - \mu(0,0) \\
-> &= {\mathbb{E}\mathopen{}\left[Y|M = 1,A = 0\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}}
+> \mu(1,0) - \mu(0,0)
+> &= \mathopen{}\left(\beta_0 + {{\color{red}{\beta_M}}}\right)\mathclose{} - \beta_0
+> && \text{(substitute both means)}
+> \\
+> &= {{\color{red}{\beta_M}}}
+> && \text{(cancel } \beta_0 \text{)}
 > \end{aligned}
-> \tag{2.26}$$ $\beta_M$ is the difference in mean birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.
+> \tag{2.26}$$
 
 > **NOTE:**
 >
-> **Exercise 2.11** What is the interpretation of $\beta_{AM}$ in [Model 2.19](#eq-BW-lm-interact)?
-
-------------------------------------------------------------------------
+> **Exercise 2.11** [Model 2.19](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+>
+> Interpret the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AM}$.
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.2* (The interaction coefficient is the difference between two slopes). $\beta_{AM}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between males and females in the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight with respect to gestational age.
 >
-> Slope among males: $$\begin{aligned}
-> \frac{\partial}{\partial a}\mu(1,a) &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 1 \cdot a\right)\mathclose{}\\
-> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot a\right)\mathclose{}\\
-> &= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+> The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) among males is:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial a}\mu(1,a)
+> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+> \\ &\quad \text{(the model)}
+> \\
+> &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}\mathopen{}\left(\beta_M \cdot 1\right)\mathclose{} + \frac{\partial}{\partial a}\mathopen{}\left({{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{} + \frac{\partial}{\partial a}\mathopen{}\left({{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+> \\ &\quad \text{(linearity)}
+> \\
+> &= 0 + 0 + {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+> \\ &\quad \text{(differentiate each term)}
+> \\
+> &= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+> \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
-> \tag{2.27}$$ or $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} = &\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\\
->   &- (\beta_0 + \beta_M \cdot 1 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a)\\
-> = &{{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+> \tag{2.27}$$
+>
+> The slope among females is:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial a}\mu(0,a)
+> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a\right)\mathclose{}
+> \\ &\quad \text{(the model)}
+> \\
+> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+> \\ &\quad \text{(drop the zeros)}
+> \\
+> &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}\mathopen{}\left({{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+> \\ &\quad \text{(linearity)}
+> \\
+> &= 0 + {{\color{teal}{\beta_A}}}
+> \\ &\quad \text{(differentiate each term)}
+> \\
+> &= {{\color{teal}{\beta_A}}}
+> \\ &\quad \text{(drop the zero)}
 > \end{aligned}
 > \tag{2.28}$$
 >
-> Slope among females: $$\begin{aligned}
-> \frac{\partial}{\partial a}\mu(0,a) &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M\cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}}\cdot 0 \cdot a\right)\mathclose{}\\
-> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + {{\color{blue}{\beta_A}}}\cdot a\right)\mathclose{}\\
-> &= {{\color{blue}{\beta_A}}} \\
+> Subtract:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
+> &= \mathopen{}\left({{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}\right)\mathclose{} - {{\color{teal}{\beta_A}}}
+> && \text{(substitute both slopes)}
+> \\
+> &= {{\color{red}{\beta_{AM}}}}
+> && \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 > \end{aligned}
-> \tag{2.29}$$ or $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} = &\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot(a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1) \\
-> &- (\beta_0 + \beta_M \cdot 0 + {{\color{blue}{\beta_A}}}\cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a)\\
-> = &\beta_0 + {{\color{blue}{\beta_A}}}\cdot(a+1) - (\beta_0 + {{\color{blue}{\beta_A}}}\cdot a)\\
-> = &{{\color{blue}{\beta_A}}}
+> \tag{2.29}$$
+>
+> The same slopes are differences in mean birthweight between babies one week apart in gestational age. Among males:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}
+> \\
+> &= \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot (a+1) + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot (a+1)\right)\mathclose{}
+> \\ &\quad - \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 1 \cdot a\right)\mathclose{}
+> \\ &\quad \text{(substitute into the model)}
+> \\
+> &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot (a+1) - {{\color{red}{\beta_{AM}}}} \cdot a
+> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \text{)}
+> \\
+> &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{} + {{\color{red}{\beta_{AM}}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
+> \\ &\quad \text{(factor out each coefficient)}
+> \\
+> &= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
+> \\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
 > \end{aligned}
 > \tag{2.30}$$
 >
-> Difference in slopes: $$\begin{aligned}
-> \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a) &= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
-> &= {{\color{red}{\beta_{AM}}}}
+> Among females:
+>
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
+> \\
+> &= \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot (a+1) + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot (a+1)\right)\mathclose{}
+> \\ &\quad - \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot 0 \cdot a\right)\mathclose{}
+> \\ &\quad \text{(substitute into the model)}
+> \\
+> &= \mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot (a+1)\right)\mathclose{} - \mathopen{}\left(\beta_0 + {{\color{teal}{\beta_A}}} \cdot a\right)\mathclose{}
+> \\ &\quad \text{(drop the zeros)}
+> \\
+> &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a
+> \\ &\quad \text{(cancel } \beta_0 \text{)}
+> \\
+> &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
+> \\ &\quad \text{(factor out } {{\color{teal}{\beta_A}}} \text{)}
+> \\
+> &= {{\color{teal}{\beta_A}}}
+> \\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
 > \end{aligned}
-> \tag{2.31}$$ or $$\begin{aligned}
-> ({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}) - ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}) &= {{\color{blue}{\beta_A}}} + {{\color{red}{\beta_{AM}}}} - {{\color{blue}{\beta_A}}}\\
+> \tag{2.31}$$
+>
+> Subtract:
+>
+> $$\begin{aligned}
+> &\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}\right)\mathclose{}
+> \\ &\quad - \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\right)\mathclose{}
+> \\
+> &= \mathopen{}\left({{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}\right)\mathclose{} - {{\color{teal}{\beta_A}}}
+> \\ &\quad \text{(substitute both differences)}
+> \\
 > &= {{\color{red}{\beta_{AM}}}}
+> \\ &\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 > \end{aligned}
 > \tag{2.32}$$
 >
-> Therefore $$\begin{aligned}
-> \beta_{AM} = &\frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)\\
-> = &({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}})\\
-> &- ({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}})
+> Both versions give $\beta_{AM}$:
+>
+> $$\begin{aligned}
+> {{\color{red}{\beta_{AM}}}}
+> &= \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
+> \\ &\quad \text{(difference in slopes)}
+> \\
+> &= \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}}\right)\mathclose{}
+> \\ &\quad - \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\right)\mathclose{}
+> \\ &\quad \text{(difference in one-week differences)}
 > \end{aligned}
 > \tag{2.33}$$
->
-> $\beta_{AM}$ is the difference in slope of mean birthweight with respect to gestational age between males and females.
 
 ------------------------------------------------------------------------
 
@@ -1261,7 +1362,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> *Solution 2.1* (Coefficients after rescaling gestational age). Substitute $a = a^* + 32$ in [Equation 2.19](#eq-BW-lm-interact):
+> *Solution 2.3* (Coefficients after rescaling gestational age). Substitute $a = a^* + 32$ in [Equation 2.19](#eq-BW-lm-interact):
 >
 > $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}}
@@ -1299,7 +1400,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> *Solution 2.2* (Interpretations after rescaling gestational age). [Table 2.5](#tbl-compare-coef-interps) interprets the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the original model. The rescaled model has the same form, so the same interpretations hold with $A^*$ in place of $A$. Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
+> *Solution 2.4* (Interpretations after rescaling gestational age). [Table 2.5](#tbl-compare-coef-interps) interprets the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the original model. The rescaled model has the same form, so the same interpretations hold with $A^*$ in place of $A$. Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
 >
 > The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A^*$ is also the slope with respect to $A$. For females:
 >
@@ -1348,7 +1449,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> *Solution 2.3* (Coefficients that rescaling changes). Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
+> *Solution 2.5* (Coefficients that rescaling changes). Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
 >
 > - **[Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that change:** $\beta_0$ and $\beta_M$ describe [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) at $A = 0$. After rescaling, $\gamma_0$ and $\gamma_M$ describe the same quantities at $A = 32$.
 > - **Coefficients that stay the same:** $\beta_A$ and $\beta_{AM}$ describe [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A$. Shifting a line sideways does not change its slope.

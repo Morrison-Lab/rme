@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -216,8 +216,7 @@ A [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) can
 > >   ggplot2::labs(
 > >     x = "Age (years)",
 > >     y = "Systolic blood pressure (mmHg)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Scatterplot of systolic blood pressure against age for the women in HERS. The points spread widely, mostly from 100 to 180 mmHg at every age. A straight fitted line rises slowly from about 125 mmHg at the youngest ages to about 141 mmHg at the oldest.](predictor-selection_files/figure-html/explain-predict-sbp-plot-1.png)](predictor-selection_files/figure-html/explain-predict-sbp-plot-1.png "Figure 2.1: Systolic blood pressure at baseline and age, for the women in the HERS trial. The line is the least squares fit.")
@@ -283,8 +282,7 @@ A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covar
 > >   ggplot2::labs(
 > >     x = "Treatment for diabetes",
 > >     y = "Fasting glucose (mg/dL)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two box plots of fasting glucose for women with diabetes in HERS. Women taking neither insulin nor diabetes pills have a median near 132 mg/dL and a few values up to about 300 mg/dL. Women taking insulin or diabetes pills have a higher median, near 157 mg/dL, and a much taller box and whiskers, reaching from about 30 to 300 mg/dL.](predictor-selection_files/figure-html/explain-predict-glucose-plot-1.png)](predictor-selection_files/figure-html/explain-predict-glucose-plot-1.png "Figure 2.2: Fasting glucose at baseline by treatment for diabetes, for the women in the HERS trial who had diabetes.")
@@ -1603,8 +1601,7 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::labs(
 > >     x = "Waist circumference (cm)",
 > >     y = "Body mass index (kg per square meter)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Scatterplot of body mass index against waist circumference. The cloud rises steadily from about 22 kilograms per square meter at 75 centimeters to about 38 at 120 centimeters.](predictor-selection_files/figure-html/vif-hers-scatter-1.png)](predictor-selection_files/figure-html/vif-hers-scatter-1.png "Figure 6.1: Body mass index increases with waist circumference in the HERS data.")
@@ -1770,8 +1767,7 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::labs(
 > >     x = "Correlation between the two predictors",
 > >     y = "Standard error multiplier"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Curve of the standard error multiplier against the correlation. It is 1 at correlation 0, about 1.15 at 0.5, about 2.3 at 0.9, and 3.2 at 0.95, where a dot marks the example.](predictor-selection_files/figure-html/vif-curve-1.png)](predictor-selection_files/figure-html/vif-curve-1.png "Figure 6.2: The standard error grows with the correlation between two predictors. The dot marks a correlation of 0.95.")
@@ -1820,8 +1816,7 @@ How we handle collinearity depends on the inferential goal:
 > >   ggplot2::labs(
 > >     x = "BMI coefficient (mg/dL per kg per square meter)",
 > >     y = "Predictors in the model"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Estimates and 95 percent confidence intervals for the BMI coefficient. Without waist circumference, the estimate is about 0.35 and the interval runs from about 0.1 to 0.6. With waist circumference, the estimate is about 0.59 and the interval runs from about 0.1 to 1.1.](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png)](predictor-selection_files/figure-html/vif-se-hers-intervals-1.png "Figure 6.3: The confidence interval for the BMI coefficient is wider when waist circumference is in the model.")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:03:58 (UTC)
+Last modified: 2026-12-29: 12:28:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -572,8 +572,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 > >   ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
 > >   ggplot2::geom_function(fun = cubic_example, linewidth = 1) +
 > >   ggplot2::xlim(0, 4) +
-> >   ggplot2::labs(x = "Covariate x", y = "Spline s(x)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Spline s(x)")
 > > ```
 > >
 > > [![A straight line up to x = 2 that then curves smoothly upward. A dashed line continues the straight line past x = 2. A dotted vertical line marks the knot at x = 2.](generalized-additive-models_files/figure-html/truncated-power-spline-plot-1.png)](generalized-additive-models_files/figure-html/truncated-power-spline-plot-1.png "Figure 5.1: The cubic spline s(x) = 1 + x+ 0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3 (solid), which leaves the line 1 + x (dashed) at its knot (dotted).")
@@ -625,8 +624,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 > >   ggplot2::geom_vline(xintercept = 2, linetype = "dotted") +
 > >   ggplot2::geom_line(linewidth = 1) +
 > >   ggplot2::facet_wrap(ggplot2::vars(term)) +
-> >   ggplot2::labs(x = "Covariate x", y = "Second derivative") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Second derivative")
 > > ```
 > >
 > > [![Two panels of second derivatives against x, with a knot at x = 2. In the truncated cubic panel, the curve is 0 up to the knot, then rises in a straight line from 0. In the truncated square panel, it is 0 up to the knot, then jumps to 1 and stays there.](generalized-additive-models_files/figure-html/truncated-power-not-spline-plot-1.png)](generalized-additive-models_files/figure-html/truncated-power-not-spline-plot-1.png "Figure 5.2: Second derivatives of 1 + x+ 0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3 (left panel) and 1 + x+ 0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^2 (right panel). The dotted line marks the knot.")
@@ -698,8 +696,7 @@ The truncated power basis is conceptually clean — every basis function has an 
 > >   geom_vline(xintercept = basis_knots, linetype = "dotted") +
 > >   geom_line(color = "#0072B2", linewidth = 0.8) +
 > >   facet_wrap(~name) +
-> >   labs(x = "Age (years)", y = "Basis function (largest value = 1)") +
-> >   theme_bw()
+> >   labs(x = "Age (years)", y = "Basis function (largest value = 1)")
 > > ```
 > >
 > > [![Two panels of seven curves against age from 39 to 59 years, with dotted vertical lines at ages 45, 50, and 55. In the truncated power panel, one curve is flat at 1, three rise slowly across all ages and nearly overlap, and three are 0 until ages 45, 50, and 55 and then climb to 1. In the B-spline panel, the curves are seven separate humps whose peaks are spread from age 39 to age 59.](generalized-additive-models_files/figure-html/b-spline-basis-functions-1.png)](generalized-additive-models_files/figure-html/b-spline-basis-functions-1.png "Figure 5.3: The seven basis functions of each basis for a cubic spline of age. The dotted lines mark the knots. Each curve is divided by its largest value, so that all of them fit on one axis.")
@@ -792,8 +789,7 @@ Cubic splines often **misbehave at the boundary**: with no data beyond the outer
 > >   geom_line(color = "#0072B2", linewidth = 0.9) +
 > >   facet_wrap(~spline) +
 > >   coord_cartesian(ylim = c(100, 400)) +
-> >   labs(x = "Age (years)", y = "Mean cholesterol (mg/dL)") +
-> >   theme_bw()
+> >   labs(x = "Age (years)", y = "Mean cholesterol (mg/dL)")
 > > ```
 > >
 > > [![Two panels of mean cholesterol against age from 30 to 70 years, each with a curve and a confidence band. Between ages 39 and 59 the two curves are nearly the same, close to 225 mg/dL, with narrow bands. Past age 59 the cubic spline climbs steeply and its band widens until it leaves the panel, and before age 39 its band also widens quickly. At age 30 the cubic curve has dropped to about 190 mg/dL. The natural cubic spline stays nearly flat on both sides, and its band widens slowly. A gray region marks ages 39 to 59.](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png)](generalized-additive-models_files/figure-html/natural-cubic-spline-tails-1.png "Figure 5.4: A cubic spline swings away beyond the data, and a natural cubic spline continues in a straight line. The gray region holds the ages in the data. The vertical axis stops at 400 mg/dL, so part of the cubic spline and its band is cut off. The blue bands are 95% confidence bands.")
@@ -1278,8 +1274,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > >   aes(x = u, y = weight) +
 > >   geom_line(color = "#0072B2", linewidth = 0.8) +
 > >   geom_point(data = tricube_dots, size = 3) +
-> >   labs(x = "Kernel input, u", y = "Weight K(u)") +
-> >   theme_bw()
+> >   labs(x = "Kernel input, u", y = "Weight K(u)")
 > > ```
 > >
 > > [![The tricube kernel weight against u, for u from -2 to 2. The curve is 0 up to -1, rises to a flat top of 1 at 0, and falls back to 0 at 1, where it stays. Dots mark a weight of 1 at 0, about 0.67 at 0.5, and 0 at 2.](generalized-additive-models_files/figure-html/tricube-kernel-1.png)](generalized-additive-models_files/figure-html/tricube-kernel-1.png "Figure 7.1: The tricube kernel K(u). The dots are the three values in Equation 7.2.")
@@ -1458,8 +1453,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > >   ) +
 > >   ggplot2::scale_size_area(max_size = 6) +
 > >   ggplot2::expand_limits(y = 0) +
-> >   ggplot2::labs(x = "Covariate x", y = "Outcome y", size = "Weight") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Outcome y", size = "Weight")
 > > ```
 > >
 > > [![Five dots, larger for a larger weight. The largest is at x = 0, and the two at x = -1 and x = 1 are crosses. A diamond at x = 0 marks the fit, at 3.9. A dashed horizontal line at 6.4 marks the mean of all five outcomes.](generalized-additive-models_files/figure-html/local-constant-plot-1.png)](generalized-additive-models_files/figure-html/local-constant-plot-1.png "Figure 7.3: The local regression estimate at zero (diamond). Each dot is an observation with a larger area for a larger weight, and each cross is one with weight zero. The dashed line marks the unweighted sample mean.")
@@ -1688,7 +1682,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1907,9 +1901,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000358419,-2.1343e-05]
+#> Gradient range [-0.000404069,-1.352e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1984,9 +1978,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -1997,9 +1991,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
@@ -2093,8 +2087,7 @@ The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html
 > >   ) +
 > >   geom_line(color = "#0072B2") +
 > >   facet_wrap(vars(panel), ncol = 1, scales = "free_y") +
-> >   labs(x = "Predictor x", y = "Value") +
-> >   theme_bw()
+> >   labs(x = "Predictor x", y = "Value")
 > > ```
 > >
 > > [![Two panels against x. The upper panel is a rising line with a hill in the middle. The lower panel is the coverage of the band. It stays near 0.97 except near the hill, where it drops.](generalized-additive-models_files/figure-html/gam-band-coverage-1.png)](generalized-additive-models_files/figure-html/gam-band-coverage-1.png "Figure 11.1: True mean and estimated coverage probability of a 95% band for a GAM, with a dashed line at 0.95")
@@ -2216,10 +2209,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -2862,8 +2855,7 @@ summary(fit_logit_gam)
 >   geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.2) +
 >   geom_line() +
 >   facet_wrap(~variable, scales = "free_x") +
->   labs(x = NULL, y = "Probability of a wage over $250k") +
->   theme_bw()
+>   labs(x = NULL, y = "Probability of a wage over $250k")
 > ```
 >
 > [![Two panels of the estimated probability of a wage over \$250k, with bands. Against age, the curve is near 0 at age 18, stays between 0.6 and 0.9 percent from about age 38 to age 65, and is near 0 again at age 80, where the band reaches above 7 percent. Against year, from 2003 to 2009, the curve is almost flat near 0.7 percent, inside a band from about 0.3 to 2 percent.](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png)](generalized-additive-models_files/figure-html/lab-gam-logistic-plot-r-1.png "Figure 13.5: Estimated probability of earning more than $250k, for a worker whose education ended with high school. In each panel, the other predictor is at its median: 42 years of age, or the year 2006. The shaded bands are 95% pointwise confidence bands.")
