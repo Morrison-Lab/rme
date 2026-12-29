@@ -79,9 +79,9 @@ $$\red{\risk(\predvar,c)} = \eta_0 + \b_\Predvar\predvar + \b_Cc$$ {#eq-or-objec
 
 {{< include _subfiles/logistic-regression/_exm-marginal-difference-independent.qmd >}}
 
-The same result holds if $\Predvar$ is [categorical](@sds:def-categorical-var):
-the model then has one term for each [indicator variable](@sds:def-indicator-variable) of $\Predvar$,
-and the terms in $C$ cancel in the same way.
+The same result holds for a [categorical](@sds:def-categorical-var) covariate:
+the model then has one term for each of its [indicator variables](@sds:def-indicator-variable),
+and the terms of the other covariate cancel in the same way.
 
 {{< slidebreak >}}
 

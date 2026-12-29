@@ -15,7 +15,8 @@ diff_x1_c1 <- omit_eta0 + omit_bX + omit_bC
 ```
 
 In the first situation of @exm-marginal-slope-independent,
-$\Predvar$ is [binary](@sds:def-binary-var) and [independent](@pds:def-indpt) of $C$.
+both [covariates](#def-predictors) are [binary](@sds:def-binary-var),
+and they are [independent](@pds:def-indpt).
 @cor-marginal-difference-independent says that the [mean](@pds:def-expectation) of $\Outvar$ is higher at $\Predvar = 1$ than at $\Predvar = 0$
 by $\b_\Predvar (1 - 0) = `r omit_bX`$ in each of these comparisons:
 

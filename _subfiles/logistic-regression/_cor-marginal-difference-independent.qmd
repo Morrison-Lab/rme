@@ -7,7 +7,7 @@ that the [covariates](#def-predictors) $\Predvar$ and $C$ are [independent](@pds
 Let $a$ and $b$ be two possible values of $\Predvar$,
 which can be [discrete](@sds:def-discrete-var) or [continuous](@sds:def-continuous-var).
 Then @thm-marginal-mean-identity implies that
-the [difference](@mds:def-signed-difference) in the [conditional means](@pds:def-cond-expectation) of $\Outvar$ between these two values is $\b_\Predvar (a - b)$,
+the [difference](@mds:def-signed-difference) in the [conditional means](@pds:def-cond-expectation) of the [outcome](#def-outcome) between these two values is $\b_\Predvar (a - b)$,
 whether or not we [condition on](@pds:def-cond-expectation) $C = c$:
 
 $$
@@ -28,7 +28,7 @@ $$ {#eq-marginal-difference-independent}
 
 ::: proof
 
-Without $C$:
+The first row of @eq-marginal-difference-independent leaves out the second covariate:
 
 $$
 \ba
@@ -48,7 +48,7 @@ $$
 \ea
 $$ {#eq-prf-marginal-difference-independent}
 
-At $C = c$:
+The second row holds the second covariate at one value:
 
 $$
 \ba
