@@ -2,7 +2,7 @@
 #### Direction of the Weibull hazard
 
 Suppose $T$ has a [Weibull distribution](@pds:def-weibull) with shape parameter $p$.
-Its [hazard function](#def-hazard) is in @eq-weibull-functions.
+Its [hazard function](#def-hazard) is in @thm-weibull-haz.
 
 Find the values of $p$ for which the [hazard](#def-hazard) increases over time,
 stays constant,

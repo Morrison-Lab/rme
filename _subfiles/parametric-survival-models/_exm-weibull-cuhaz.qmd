@@ -1,0 +1,64 @@
+::: {#exm-weibull-cuhaz}
+#### Cumulative hazard of relapse for three Weibull shapes
+
+In @exm-weibull-survfn, take the time 20 months.
+@thm-weibull-cuhaz gives:
+
+$$
+\ba
+\cuhaz(20)
+&= (0.1 \cd 20)^p
+&& \text{(Weibull cumulative hazard)}
+\\
+&= 2^p
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-weibull-cuhaz}
+
+@fig-exm-weibull-cuhaz shows this value at the right end of each curve.
+
+:::: {#fig-exm-weibull-cuhaz}
+
+```{r}
+#| label: exm-weibull-cuhaz-curves
+#| code-fold: true
+#| fig-alt: >
+#|   Three rising cumulative hazard curves against months from 0 to 20.
+#|   The curve for shape 0.5 bends downward and ends near 1.4.
+#|   The curve for shape 1 is a straight line that ends at 2.
+#|   The curve for shape 2 bends upward and ends at 4.
+library(ggplot2)
+cuhaz_shapes <- c(0.5, 1, 2)
+cuhaz_months <- seq(0, 20, by = 0.1)
+weibull_cuhaz <-
+  tidyr::expand_grid(shape = cuhaz_shapes, month = cuhaz_months) |>
+  dplyr::mutate(
+    cuhaz = (0.1 * month)^shape,
+    shape = factor(shape)
+  )
+
+ggplot(weibull_cuhaz) +
+  aes(x = month, y = cuhaz, color = shape, linetype = shape) +
+  geom_line() +
+  labs(
+    x = "Time since treatment (months)",
+    y = "Cumulative hazard of relapse",
+    color = "p",
+    linetype = "p"
+  ) +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+[Cumulative hazards](#def-cuhaz) of relapse for three [Weibull distributions](@pds:def-weibull) with different shapes $p$,
+all with $\lambda = 0.1$ per month.
+
+::::
+
+At 20 months, the [cumulative hazard](#def-cuhaz) is:
+
+- `r round(2^0.5, 2)` for $p = 0.5$
+- `r 2^1` for $p = 1$
+- `r 2^2` for $p = 2$
+
+:::
