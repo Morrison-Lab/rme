@@ -13,7 +13,7 @@ and finds the [estimated propensity score](#def-estimated-propensity-score) of a
 type_a_model <- glm(
   dibpat == "Type A" ~ age,
   data = wcgs,
-  family = binomial()
+  family = "binomial"
 )
 type_a_model$converged
 

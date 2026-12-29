@@ -34,7 +34,7 @@ $$
 && \text{(the denominator is fixed, given $\vec{L}$)}
 \\
 &= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(consistency: $\Outvar = \Outvar(a)$ when $\Trtvar = a$)}
+&& \text{(consistency)}
 \\
 &= \E{\frac{\condE{\indicp{\Trtvar = a}}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
 && \text{(exchangeability given $\vec{L}$)}
@@ -50,5 +50,7 @@ $$
 \ea
 $$ {#eq-ipw-identification-steps}
 
+The consistency step holds because $\Outvar = \Outvar(a)$ for everyone with $\Trtvar = a$,
+and the [indicator](@sds:def-indicator-variable) $\indicp{\Trtvar = a}$ is 0 for everyone else.
 [Positivity](#def-positivity) keeps every [denominator](@mds:def-denominator) greater than 0.
 :::

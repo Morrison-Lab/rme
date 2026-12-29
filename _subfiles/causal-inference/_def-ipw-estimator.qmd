@@ -16,7 +16,7 @@ $$
 \frac{\sumover{i: \Trtvar_i = a} w_i \Outvar_i}{\sumover{i: \Trtvar_i = a} w_i}
 $$ {#eq-def-ipw-estimator}
 
-The IPW [estimator](@sds:def-estimator) $\Est{\ATE}_{\text{IPW}}$ of the [ATE](#def-ate)
+The IPW [estimator](@sds:def-estimator) $\eATE_{\text{IPW}}$ of the [ATE](#def-ate)
 is the [difference](@mds:def-signed-difference) between the [weighted averages](@lads:def-weighted-average) for $a = 1$ and $a = 0$.
 
 :::
