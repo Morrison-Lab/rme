@@ -123,9 +123,15 @@
     });
     // MathJax 4 follows its links with its own handlers, which a copy lacks, so
     // give each link in the copy an address. Only a web or file address: an
-    // equation's author could otherwise name a script.
+    // equation's author could otherwise name a script. An address that does not
+    // parse, such as "http://[", gets none, so that the view still opens.
     copy.querySelectorAll("a[data-mjx-href]").forEach(function (link) {
-      var url = new URL(link.getAttribute("data-mjx-href"), location.href);
+      var url;
+      try {
+        url = new URL(link.getAttribute("data-mjx-href"), location.href);
+      } catch (error) {
+        return;
+      }
       if (url.protocol === "https:" || url.protocol === "http:" || url.protocol === "file:") {
         link.setAttribute("href", url.href);
       }

@@ -86,19 +86,21 @@ def sidebar_modules(contents):
     A section nested in a module (lds's "Notation across sources") stays part of it.
     A page listed beside the sections is a one-page module, since the one-page rule links
     such a module directly rather than in a section of its own (psw, "Navigation groups").
+    A section with a page of its own (`href:` beside `contents:`, as in mds) has that page
+    first in its module; when it lists only sections, that page is a one-page module instead.
     """
     out = []
     for c in contents if isinstance(contents, list) else []:
-        if sidebar_ref(c):
-            text = c.get("text") if isinstance(c, dict) else None
-            out.append((str(text or ""), [sidebar_ref(c)]))
+        item = c if isinstance(c, dict) else {}
+        title = str(item.get("section") or item.get("text") or "")
+        own = [sidebar_ref(c)] if sidebar_ref(c) else []
+        nested = item.get("contents") if isinstance(item.get("contents"), list) else []
+        if any(sidebar_ref(x) for x in nested):
+            out.append((title, own + sidebar_pages(nested)))
             continue
-        if not (isinstance(c, dict) and isinstance(c.get("contents"), list)):
-            continue
-        if any(sidebar_ref(x) for x in c["contents"]):
-            out.append((str(c.get("section") or c.get("text") or ""), sidebar_pages(c["contents"])))
-        else:
-            out.extend(sidebar_modules(c["contents"]))
+        if own:
+            out.append((title, own))
+        out.extend(sidebar_modules(nested))
     return out
 
 

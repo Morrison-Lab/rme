@@ -9,6 +9,7 @@
 -- An id on another page is linked too when a filter that runs before this one
 -- names its label and URL in the metadata: `cross-page-refs.lua` in
 -- `qwx-math-targets`, or a site's own filter in `page-xrefs-math`.
+-- Where both name an id, the site's label wins, because only the site may know its number.
 -- A citation that nothing resolves stays as written, with a warning:
 -- a figure, a table, a section, a callout, or an equation on another page.
 -- The numbers match Quarto's default ones, so a site that sets the `crossref`
@@ -28,6 +29,7 @@ local LABELS = {
   eq = "Equation",
 }
 
+-- In order of precedence.
 local TARGET_KEYS = { "page-xrefs-math", "qwx-math-targets" }
 
 -- The label of each id on this page, such as "Theorem~59".
@@ -137,7 +139,7 @@ return {
     Meta = function(meta)
       for _, key in ipairs(TARGET_KEYS) do
         for id, target in pairs(meta[key] or {}) do
-          remote[id] = {
+          remote[id] = remote[id] or {
             label = pandoc.utils.stringify(target.label):gsub(utf8.char(160), "~"),
             url = pandoc.utils.stringify(target.url),
           }
