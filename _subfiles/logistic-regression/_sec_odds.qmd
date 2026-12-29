@@ -18,6 +18,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_sol-odds.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_sec_odds_fn.qmd >}}
 
 {{< slidebreak >}}

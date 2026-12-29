@@ -1,17 +1,9 @@
 :::{#exr-odds}
 
-#### Computing odds from probabilities
+#### Computing the odds of a heart attack for women who do not use OCs
 
-Estimate the [odds](#def-odds) of MI, for non-OC users.
+In @exr-probs, $\prob(\neg OC)$ is the [probability](@pds:def-probability) of an MI for women who do not use OCs.
 
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-odds}
-
-$$
-\odds(\neg OC) = `r odds_nOC`
-$$
+[Estimate](@sds:def-estimate) the [odds](#def-odds) of an MI for these women.
 
 :::

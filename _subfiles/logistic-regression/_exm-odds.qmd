@@ -2,20 +2,37 @@
 
 :::{#exm-odds}
 
-#### Computing odds from probabilities
+#### Computing the odds of a heart attack for OC users
 
-In @exr-probs, we estimated that $\pi(OC) = `r 13/5000`$.
-If this estimate is correct, then the [odds](#def-odds) of MI, given OC use, is:
+<!-- no-figure: the example puts one probability into a formula -->
+
+```{r}
+#| include: false
+odds_oc_rounded <- round(odds_OC, digits = 6)
+```
+
+In @exr-probs, we [estimated](@sds:def-estimate) that the [probability](@pds:def-probability) of an MI for OC users is $\prob(OC) = `r pi_OC`$.
+If this [estimate](@sds:def-estimate) is correct,
+then the [odds](#def-odds) of an MI, given OC use, are:
 
 $$
-\begin{aligned}
+\ba
 \odds(OC)
-&\eqdef \frac{\Pr(MI|OC)}{\Pr(\neg MI|OC)}\\
-&=\frac{\Pr(MI|OC)}{1-\Pr(MI|OC)}\\
-&=\frac{\pi(OC)}{1-\pi(OC)}\\
-&=\frac{`r 13/5000`}{1-`r 13/5000`}\\
-&\approx `r odds_OC |> round(digits = 6) |> as.character()`
-\end{aligned}
-$$
+&\eqdef \frac{\condPr{MI}{OC}}{\condPr{\neg MI}{OC}}
+&& \text{(definition of conditional odds)}
+\\
+&= \frac{\condPr{MI}{OC}}{1 - \condPr{MI}{OC}}
+&& \text{(complement rule)}
+\\
+&= \frac{\prob(OC)}{1 - \prob(OC)}
+&& \text{(definition of } \prob(OC) \text{)}
+\\
+&= \frac{`r pi_OC`}{1 - `r pi_OC`}
+&& \text{(substitute the estimate)}
+\\
+&\approx `r odds_oc_rounded`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-odds}
 
 :::
