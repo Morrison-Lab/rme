@@ -1,0 +1,10 @@
+:::{#exr-ci-OR}
+
+In a [logistic regression model](#def-logistic-regression),
+let $\sb{\cilo, \ciup}$ be a 95% [confidence interval](@sds:def-confidence-interval)
+for the [natural logarithm](@mds:def-natural-log) $\logf{\ror(\vx,\vxs)}$ of the [odds ratio](#def-OR)
+comparing the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$.
+
+Derive a 95% confidence interval for the odds ratio $\ror(\vx,\vxs)$.
+
+:::

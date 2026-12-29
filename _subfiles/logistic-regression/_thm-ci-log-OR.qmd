@@ -1,17 +1,20 @@
 :::{#thm-ci-log-OR}
 
-#### Confidence interval for a log odds ratio
+#### An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors
 
 In a [logistic regression model](#def-logistic-regression),
-let $\vx$ and $\vxs$ be two covariate patterns,
-let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of $\vb$,
-and let $\edifflogodds$ be the estimated difference in log-odds.
-For large samples,
-an approximate 95% [confidence interval](@sds:def-confidence-interval) for the logarithm of the odds ratio,
-$\logf{\ror(\vx,\vxs)} = \difflogodds$,
-is:
+let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\edifflogodds = \dprodf{\diffvx}{\eb}$ be the [estimated](@sds:def-estimate) [difference in log-odds](#def-difflogodds)
+between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
+where $\diffvx = \vx - \vxs$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\edifflogodds}$.
 
-$$\difflogodds \in \paren{\edifflogodds \pm 1.96 \cdot \HSE{\edifflogodds}}$$
+For large [samples](@sds:def-sample),
+an approximate 95% [confidence interval](@sds:def-confidence-interval)
+for the [natural logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR), $\logf{\ror(\vx,\vxs)}$,
+is the estimated difference in log-odds plus or minus 1.96 estimated standard errors:
+
+$$\edifflogodds \pm 1.96 \, \eSEf{\edifflogodds}$$ {#eq-ci-log-OR}
 
 :::
 

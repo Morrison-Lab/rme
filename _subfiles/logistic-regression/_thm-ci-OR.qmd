@@ -1,15 +1,15 @@
 :::{#thm-ci-OR}
 
-#### Confidence interval for an odds ratio
+#### Exponentiating an interval for the log odds ratio gives an interval for the odds ratio
 
 In a [logistic regression model](#def-logistic-regression),
-let $\vx$ and $\vxs$ be two covariate patterns,
-and let $(L, R)$ be a 95% [confidence interval](@sds:def-confidence-interval) for the logarithm of the [odds ratio](#def-OR), $\logf{\ror(\vx,\vxs)}$.
-Then:
+let $\sb{\cilo, \ciup}$ be a 95% [confidence interval](@sds:def-confidence-interval)
+for the [natural logarithm](@mds:def-natural-log) $\logf{\ror(\vx,\vxs)}$ of the [odds ratio](#def-OR)
+comparing the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$.
+Then the [interval](@mcs:def-interval) between the [exponentials](@mds:def-exponential-function) of its [endpoints](@mcs:def-interval)
+is a 95% confidence interval for the odds ratio $\ror(\vx,\vxs)$:
 
-$$\ror(\vx,\vxs) \in (e^L, e^R)$$
-
-is a 95% confidence interval for $\ror(\vx,\vxs)$.
+$$\Prf{\ror(\vx,\vxs) \in \sb{\expf{\cilo}, \expf{\ciup}}} \ge 0.95$$ {#eq-ci-OR-coverage}
 
 :::
 

@@ -1,0 +1,41 @@
+:::{#sol-or-diff-logodds}
+
+According to @cor-log-or,
+the [natural logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR) is the [difference in log-odds](#def-difflogodds):
+
+$$\logf{\ror(\vx,\vxs)} = \difflogodds$$ {#eq-sol-log-or}
+
+So we need an [interval](@mcs:def-interval) for $\difflogodds$.
+
+According to the [central limit theorem for maximum likelihood estimates](@sds:thm-dist-mle),
+$\eb$ has approximately a [Gaussian distribution](@pds:def-mvn) centered at $\vb$ in large [samples](@sds:def-sample).
+The [estimated](@sds:def-estimate) difference in log-odds $\edifflogodds = \dprodf{\diffvx}{\eb}$ is a [linear combination](@lads:def-linear-combination) of the entries of $\eb$,
+and [a linear combination of jointly Gaussian variables is Gaussian](https://en.wikipedia.org/wiki/Multivariate_normal_distribution#Affine_transformation).
+So $\edifflogodds$ is approximately [Gaussian](@pds:def-normal),
+centered at $\dprodf{\diffvx}{\vb} = \difflogodds$.
+
+Dividing its [error](@pds:def-deviation-pop-mean) by its [estimated standard error](@sds:def-estimated-standard-error)
+gives approximately a [standard Gaussian](@pds:def-std-normal) variable,
+which lies between $-1.96$ and $1.96$ with [probability](@pds:def-probability) about 0.95:
+
+$$
+\ba
+0.95
+&\approx \Prf{\frac{\devof{\edifflogodds}{\difflogodds}}{\eSEf{\edifflogodds}} \in \sb{-1.96, 1.96}}
+\\ &\quad \text{(standard Gaussian quantiles)}
+\\ &= \Prf{\devof{\edifflogodds}{\difflogodds} \in 0 \pm 1.96 \, \eSEf{\edifflogodds}}
+\\ &\quad \text{(multiply by the estimated standard error)}
+\\ &= \Prf{\devof{\difflogodds}{\edifflogodds} \in 0 \pm 1.96 \, \eSEf{\edifflogodds}}
+\\ &\quad \text{(multiply by } -1 \text{; the interval is symmetric around 0)}
+\\ &= \Prf{\difflogodds \in \edifflogodds \pm 1.96 \, \eSEf{\edifflogodds}}
+\\ &\quad \text{(add the estimated difference)}
+\\ &= \Prf{\logf{\ror(\vx,\vxs)} \in \edifflogodds \pm 1.96 \, \eSEf{\edifflogodds}}
+\\ &\quad \text{(the log odds ratio is the difference in log-odds)}
+\ea
+$$ {#eq-ci-log-OR-derivation}
+
+An approximate 95% [confidence interval](@sds:def-confidence-interval) for the [logarithm](@mds:def-natural-log) of the odds ratio is therefore:
+
+$$\edifflogodds \pm 1.96 \, \teal{\eSEf{\edifflogodds}}$$ {#eq-sol-ci-log-OR}
+
+:::

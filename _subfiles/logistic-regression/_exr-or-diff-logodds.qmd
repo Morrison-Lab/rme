@@ -1,0 +1,12 @@
+:::{#exr-or-diff-logodds}
+
+In a [logistic regression model](#def-logistic-regression),
+let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\edifflogodds = \dprodf{\diffvx}{\eb}$ be the [estimated](@sds:def-estimate) [difference in log-odds](#def-difflogodds)
+between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
+where $\diffvx = \vx - \vxs$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\edifflogodds}$.
+
+Derive an approximate 95% [confidence interval](@sds:def-confidence-interval) for the [natural logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR), $\logf{\ror(\vx,\vxs)}$, from a large [sample](@sds:def-sample).
+
+:::

@@ -1,0 +1,40 @@
+:::{#sol-ci-OR}
+
+One approach is the [estimated](@sds:def-estimate) [odds ratio](#def-OR) plus or minus 1.96 [estimated standard errors](@sds:def-estimated-standard-error),
+which the [central limit theorem for maximum likelihood estimates](@sds:thm-dist-mle) justifies in large [samples](@sds:def-sample):
+
+$$\eror(\vx,\vxs) \pm 1.96 \, \eSEf{\eror(\vx,\vxs)}$$ {#eq-ci-OR-direct}
+
+That approach needs the [standard error](@sds:def-SE) of the estimated odds ratio,
+which the [delta method](https://en.wikipedia.org/wiki/Delta_method) approximates,
+and its [interval](@mcs:def-interval) can extend below 0.
+
+Exponentiating the given interval for the [natural logarithm](@mds:def-natural-log) of the odds ratio avoids both problems.
+The [exponential function](@mds:def-exponential-function) is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+so it keeps values in the same order:
+
+$$
+\paren{\logf{\ror(\vx,\vxs)} \in \sb{\cilo, \ciup}}
+\iff
+\paren{\expf{\logf{\ror(\vx,\vxs)}} \in \sb{\expf{\cilo}, \expf{\ciup}}}
+$$ {#eq-or-diff-logodds}
+
+Therefore:
+
+$$
+\ba
+&\Prf{\ror(\vx,\vxs) \in \sb{\expf{\cilo}, \expf{\ciup}}}
+\\ &= \Prf{\expf{\logf{\ror(\vx,\vxs)}} \in \sb{\expf{\cilo}, \expf{\ciup}}}
+\\ &\quad \text{(the exponential undoes the logarithm)}
+\\ &= \Prf{\logf{\ror(\vx,\vxs)} \in \sb{\cilo, \ciup}}
+\\ &\quad \text{(the two events are the same)}
+\\ &\ge 0.95
+\\ &\quad \text{(definition of a 95\% confidence interval)}
+\ea
+$$ {#eq-ci-OR-derivation}
+
+A 95% [confidence interval](@sds:def-confidence-interval) for the odds ratio is therefore:
+
+$$\ror(\vx,\vxs) \in \sb{\expf{\cilo}, \expf{\ciup}}$$ {#eq-ci-OR-exp}
+
+:::
