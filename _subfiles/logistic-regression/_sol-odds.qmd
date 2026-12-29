@@ -1,0 +1,29 @@
+<!-- pi_nOC and odds_nOC come from _def_pi_oc.qmd, which _exm-odds.qmd includes earlier on this page -->
+
+:::{#sol-odds}
+
+```{r}
+#| include: false
+prob_nonuser_text <- format(pi_nOC, scientific = FALSE)
+odds_nonuser_rounded <- round(odds_nOC, digits = 7)
+odds_nonuser_text <- format(odds_nonuser_rounded, scientific = FALSE)
+```
+
+The [estimated](@sds:def-estimate) [probability](@pds:def-probability) of an MI for women who do not use OCs is $\prob(\neg OC) = `r prob_nonuser_text`$,
+so their estimated [odds](#def-odds) are:
+
+$$
+\ba
+\odds(\neg OC)
+&= \frac{\prob(\neg OC)}{1 - \prob(\neg OC)}
+&& \text{(odds from a probability)}
+\\
+&= \frac{`r prob_nonuser_text`}{1 - `r prob_nonuser_text`}
+&& \text{(substitute the estimate)}
+\\
+&\approx `r odds_nonuser_text`
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-odds}
+
+:::
