@@ -1,10 +1,9 @@
 :::{#def-concordant-pair}
 #### Concordant pair
 
-<!-- wiktionary-link: no-entry: concordant pair -->
 <!-- def-prose-ok: a condition on a pair of people, with no formula -->
 A **concordant pair** is a [comparable pair](#def-comparable-pair)
 in which the person with the earlier [event](#def-outcome-event) has the higher [predicted](@pds:def-prediction) [risk score](#def-risk-score) <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term -->
-[@therneau2026survival, {vignette "Concordance"}].
+[@therneau2026survival, {vignette "Concordance"}; @wikipedia_concordant_pair].
 
 :::

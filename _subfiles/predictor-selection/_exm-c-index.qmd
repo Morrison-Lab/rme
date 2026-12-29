@@ -33,5 +33,6 @@ $$
 $$ {#eq-exm-c-index}
 
 Guessing by coin flips gives a C-index of about 0.5 [@therneau2026survival, {vignette "Concordance"}].
-So age says little about which of these six patients died first.
+So among these six patients, age puts the deaths in order little better than guessing does.
+Six patients are too few to say how age does in other patients.
 :::
