@@ -26,6 +26,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_sec_OR_inference_sol-se-diff-logodds.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_thm-var-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
@@ -33,9 +37,6 @@
 {{< include _subfiles/logistic-regression/_exm-var-diff-logodds.qmd >}}
 
 {{< slidebreak >}}
-
-Combining @eq-var-diff-logodds with the invariance property of MLEs
-gives an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and standard error:
 
 {{< include _subfiles/logistic-regression/_sec_OR_inference_thm-est-se-diff-logodds.qmd >}}
 

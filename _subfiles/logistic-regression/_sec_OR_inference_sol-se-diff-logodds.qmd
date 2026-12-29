@@ -1,0 +1,72 @@
+:::{#sol-se-diff-logodds}
+
+The [standard error](@sds:def-SE) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance):
+
+$$
+\green{\SE{\edifflogodds}} =
+\sqrt{\red{\Var{\edifflogodds}}}
+$$ {#eq-se-sqrt-var}
+
+The [estimated](@sds:def-estimate) [difference in log-odds](#def-difflogodds) $\edifflogodds = \dprodf{\diffvx}{\eb}$ puts $\eb$ in place of $\vb$ in @lem-diff-logodds.
+It is a [linear combination](@lads:def-linear-combination) of the [estimated coefficients](@sds:def-mle).
+Therefore,
+the [variance of a linear combination](@pds:thm-var-lincom) result gives:
+
+$$
+\ba
+\red{\Var{\edifflogodds}}
+&= \Var{\dprodf{\diffvx}{\eb}}
+&& \text{(estimated difference)}
+\\
+&= \bform{\Cov{\eb}}{\paren{\diffvx}}{\paren{\diffvx}}
+&& \text{(variance of a linear combination)}
+\\
+&= \red{\qform{\covmat}{\paren{\diffvx}}}
+&& \text{(notation } \covmat = \Cov{\eb}\text{)}
+\ea
+$$ {#eq-var-diff-logodds}
+
+{{< slidebreak >}}
+
+::: notes
+
+Expanding @eq-var-diff-logodds out of matrix-vector notation, we have:
+
+:::
+
+$$
+\ba
+\red{\qform{\covmat}{\paren{\diffvx}}}
+&= \sumto{j}{p}\sumto{k}{p} \diff\predvar_j\, \covmat_{jk}\, \diff\predvar_k
+\\ &\quad \text{(matrix multiplication)}
+\\
+&= \red{\sumto{j}{p}\sumto{k}{p} \devof{\predvar_j}{\predvar^*_j} \Cov{\eb_j,\eb_k} \devof{\predvar_k}{\predvar^*_k}}
+\\ &\quad \text{(entries of } \diffvx \text{ and } \covmat\text{)}
+\ea
+$$ {#eq-var-diff-logodds-sum}
+
+{{< slidebreak >}}
+
+We do not know $\covmat$.
+By the invariance property of [maximum likelihood estimates](@sds:def-mle),
+we replace it in @eq-var-diff-logodds with its [estimate](@sds:def-estimate) $\eSigma$:
+
+$$
+\orange{\eVar{\edifflogodds}}
+= \orange{\qform{\eSigma}{\paren{\diffvx}}}
+$$ {#eq-est-var-difflogodds}
+
+Then @eq-se-sqrt-var gives the [estimated standard error](@sds:def-estimated-standard-error):
+
+$$
+\ba
+\teal{\eSEf{\edifflogodds}}
+&= \sqrt{\orange{\eVar{\edifflogodds}}}
+&& \text{(take the square root)}
+\\
+&= \teal{\sqrt{\qform{\eSigma}{\paren{\diffvx}}}}
+&& \text{(substitute the estimated variance)}
+\ea
+$$ {#eq-plug-in-se-diff-logodds}
+
+:::

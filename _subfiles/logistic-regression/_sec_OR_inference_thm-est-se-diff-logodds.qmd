@@ -1,23 +1,22 @@
 :::{#thm-est-se-diff-logodds}
 
-#### Estimated variance and standard error of difference in log-odds
+#### The estimated standard error of a difference in log-odds is the square root of a quadratic form
+
+In a [logistic regression model](#def-logistic-regression),
+let $\eSigma$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [maximum likelihood estimate](@sds:def-mle) $\eb$.
+Let $\edifflogodds = \dprodf{\diffvx}{\eb}$ be the [estimated](@sds:def-estimate) [difference in log-odds](#def-difflogodds)
+between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
+where $\diffvx = \vx - \vxs$.
+The [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\edifflogodds}$
+is the [square root](@mds:def-square-root) of a [quadratic form](@lads:def-quadratic-form) in $\diffvx$:
 
 $$
-\orange{\eVar{\Delta{\hat\logodds}}} = \orange{\tp{\diffvx}\eS(\diffvx)}
-$${#eq-est-var-difflogodds}
-
-$$
-\teal{\HSE{\Delta{\hat\logodds}}} =
-\teal{\sqrt{\tp{\diffvx}\eS(\diffvx)}}
-$${#eq-est-se-diff-logodds}
+\teal{\eSEf{\edifflogodds}} =
+\teal{\sqrt{\qform{\eSigma}{\paren{\diffvx}}}}
+$$ {#eq-est-se-diff-logodds}
 
 :::
 
 ::: proof
-By @thm-var-diff-logodds,
-$\Var{\edifflogodds} = \tp{\diffvx}\Sigma(\diffvx)$ (@eq-var-diff-logodds).
-By the invariance property of [MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
-we estimate $\Sigma$ with $\eS \eqdef \widehat{\Covt}(\eb)$,
-which yields @eq-est-var-difflogodds;
-taking the square root gives @eq-est-se-diff-logodds.
+This proof is the solution to @exr-se-diff-logodds, worked in @sol-se-diff-logodds.
 :::
