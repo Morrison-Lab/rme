@@ -2,7 +2,7 @@
 
 In a [Gaussian linear regression model](#def-lm-general-form) with $\nobs$ [observations](@sds:def-observation) and $p$ [coefficients](#def-linear-predictor),
 suppose that the [design matrix](@sds:def-design-matrix) has [full column rank](@lads:def-full-column-rank).
-Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) of the coefficient vector $\vb$.
+Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) of the [coefficient vector](#def-linear-predictor) $\vb$.
 Let $\Est{\diff \mean} = \dprodf{\diffvx}{\evb}$ be the [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) in [means](@pds:def-expectation)
 between the [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
 where $\diffvx = \vx - \vxs$,

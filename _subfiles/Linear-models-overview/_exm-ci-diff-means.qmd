@@ -14,8 +14,9 @@ where the `sex` coefficient equals this difference:
 #| label: exm-ci-diff-means-calc
 #| code-fold: show
 ex_sexes <- c("female", "male")
-ex_pair <- data.frame(sex = ex_sexes, age = c(40, 40)) |>
-  transform(sex = factor(sex, levels = levels(bw$sex)))
+ex_sex_levels <- levels(bw$sex)
+ex_pair <- data.frame(sex = ex_sexes, age = 40) |>
+  transform(sex = factor(sex, levels = ex_sex_levels))
 ex_design <- terms(bw_lm2) |>
   delete.response() |>
   model.matrix(data = ex_pair)
