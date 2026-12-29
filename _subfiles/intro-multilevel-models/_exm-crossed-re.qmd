@@ -47,7 +47,6 @@ ggplot2::ggplot(Penicillin) +
     x = "Plate", y = "Zone diameter (mm)",
     color = "Solution", linetype = "Solution"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

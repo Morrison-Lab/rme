@@ -73,7 +73,6 @@ ggplot2::ggplot(press_data) +
     x = "Covariate, x", y = "Outcome, y", colour = "Fitted to",
     linetype = "Fitted to"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

@@ -69,7 +69,6 @@ smooth_scores |>
   ggplot2::ggplot() +
   ggplot2::aes(x = edf, y = value, color = score, linetype = score) +
   ggplot2::geom_line(linewidth = 1) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom") +
   ggplot2::labs(
     x = "Effective degrees of freedom",

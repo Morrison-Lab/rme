@@ -93,7 +93,6 @@ ggplot(hr_one_curves) +
     colour = "Frailty variance",
     linetype = "Frailty variance"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

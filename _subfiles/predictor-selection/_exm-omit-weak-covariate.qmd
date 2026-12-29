@@ -77,7 +77,6 @@ squared_errors(10:100) |>
     colour = "Prediction",
     linetype = "Prediction"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

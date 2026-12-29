@@ -60,7 +60,6 @@ ggplot2::ggplot(arrangements) +
   ggplot2::scale_fill_gradient(low = "grey95", high = "#D55E00") +
   ggplot2::facet_wrap(ggplot2::vars(arrangement), ncol = 1) +
   ggplot2::labs(x = "District", y = NULL) +
-  ggplot2::theme_bw() +
   ggplot2::theme(
     axis.text.y = ggplot2::element_blank(),
     axis.ticks.y = ggplot2::element_blank(),
