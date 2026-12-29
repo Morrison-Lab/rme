@@ -11,7 +11,7 @@
 odds_oc_rounded <- round(odds_OC, digits = 6)
 ```
 
-In @exr-probs, we estimated that the [probability](@pds:def-probability) of an MI for OC users is $\prob(OC) = `r pi_OC`$.
+In @exr-probs, we [estimated](@sds:def-estimate) that the [probability](@pds:def-probability) of an MI for OC users is $\prob(OC) = `r pi_OC`$.
 If this [estimate](@sds:def-estimate) is correct,
 then the [odds](#def-odds) of an MI, given OC use, are:
 
