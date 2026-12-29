@@ -4341,7 +4341,7 @@
    "page": "intro-to-survival-analysis",
    "div": "lem-joint-prob-same-var",
    "kind": "lem",
-   "title": "The joint probability of an interval from $t$ on and the times from $t$ on is the probability of the interval",
+   "title": "An interval that starts at time $t$ is part of the event $T \\ge t$",
    "external": false,
    "position": 13
   },

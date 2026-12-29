@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 6:28:31 (UTC)
+Last modified: 2026-12-29: 6:47:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -919,7 +919,7 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> **Lemma 1 (The joint probability of an interval from** $t$ on and the times from $t$ on is the probability of the interval) Let $T$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time, and let $\Delta$ be a positive number. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $T$ is in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $t$ up to $t + \Delta$ and is also at least $t$ is the probability that it is in the interval:
+> **Lemma 1 (An interval that starts at time** $t$ is part of the event $T \ge t$) Let $T$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time, and let $\Delta$ be a positive number. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $T$ is in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $t$ up to $t + \Delta$ and is also at least $t$ is the probability that it is in the interval:
 >
 > $${\Pr\mathopen{}\left(T \in [t, t + \Delta),\ T \ge t\right)\mathclose{}} = {\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}
 > \tag{23}$$
@@ -932,7 +932,7 @@ The hazard function has an important relationship to the [density](https://morri
 >
 > **Theorem 6 (Hazard equals density over survival)**
 >
-> Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Suppose also that some people survive past time $t$. Then the [hazard](#def-hazard) at time $t$ is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$ divided by the [survival function](#def-surv-fn) $\mathbb{S}(t)$:
+> Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Suppose also that the [survival function](#def-surv-fn) $\mathbb{S}(t)$ is positive. Then the [hazard](#def-hazard) at time $t$ is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$ divided by $\mathbb{S}(t)$:
 >
 > $${\mathbb{h}}(t) = \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
 > \tag{24}$$
@@ -955,8 +955,10 @@ The hazard function has an important relationship to the [density](https://morri
 > \\ &\quad \text{(} {\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} \text{ does not depend on } \Delta\text{)}
 > \\ &= \frac{1}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}} \cdot\mathbb{f}(t)
 > \\ &\quad \text{(density as a limit)}
-> \\ &= \frac{1}{\mathbb{S}(t)} \cdot\mathbb{f}(t)
+> \\ &= \frac{1}{{\Pr\mathopen{}\left(T > t\right)\mathclose{}}} \cdot\mathbb{f}(t)
 > \\ &\quad \text{(} {\Pr\mathopen{}\left(T = t\right)\mathclose{}} = 0 \text{ for a continuous } T \text{)}
+> \\ &= \frac{1}{\mathbb{S}(t)} \cdot\mathbb{f}(t)
+> \\ &\quad \text{(definition of the survival function)}
 > \\ &= \frac{\mathbb{f}(t)}{\mathbb{S}(t)}
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
