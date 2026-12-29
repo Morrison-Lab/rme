@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 14:34:36 (UTC)
+Last modified: 2026-12-29: 15:16:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1719,10 +1719,10 @@ Because the [full-sample predictive margin](#def-full-sample-predictive-margin) 
 >
 > $${\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
 > \tag{2.48}$$
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > *Proof*. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}$ is, term for term, the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_a$. So its [consistency](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ is exactly [Theorem 2.5](#thm-g-computation-consistency).
+> *Proof*. The [full-sample predictive margin](#def-full-sample-predictive-margin) $\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}$ is, term for term, the [g-computation](#def-g-computation) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\pi}_a$. So its [consistency](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ is exactly [Theorem 2.5](#thm-g-computation-consistency).
 
 The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14](#exm-full-sample-pm) is therefore [consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for the [causal marginal risk](#def-causal-marginal-risk) $\pi_{1}$ by [Corollary 2.2](#cor-full-sample-pm).
 
@@ -1798,46 +1798,46 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 2.14
 >
 > $$\hat{\pi}_a(a) \overset{\scriptstyle p}{\longrightarrow}{\pi\mathopen{}\left(a\right)\mathclose{}}
 > \tag{2.51}$$
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > *Proof*. Split the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) into the average of the **true** conditional risks over the exposed subgroup plus an estimation-error term:
-> >
-> > $$\begin{aligned}
-> > \hat{\pi}_a(a)
-> > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
-> > && \text{[definition]}
-> > \\
-> > &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
-> > + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
-> > && \text{[split each fitted risk]}
-> > \end{aligned}
-> > \tag{2.52}$$
-> >
-> > The estimation-error term converges to zero in probability by the same bounded-predictor Lipschitz bound as in [Theorem 2.5](#thm-g-computation-consistency):
-> >
-> > $$\begin{aligned}
-> > \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
-> > &\le \tfrac{B}{4}\,\mathopen{}\left\lVert\hat{\beta}- \beta^*\right\rVert\mathclose{}
-> > && \text{[Lipschitz bound]}
-> > \\
-> > &\overset{\scriptstyle p}{\longrightarrow}0
-> > && \text{[consistency of } \hat{\beta}\text{]}
-> > \end{aligned}
-> > \tag{2.53}$$
-> >
-> > The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $A_i = a$ are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $Z$ in the exposed subgroup. So the weak law of large numbers gives:
-> >
-> > $$\frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
-> > \overset{\scriptstyle p}{\longrightarrow}{{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}}
-> > \tag{2.54}$$
-> >
-> > Finally, [Theorem 2.2](#thm-observed-marginal-risk) identifies this [conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) with the observed marginal risk:
-> >
-> > $${{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}} = {\pi\mathopen{}\left(a\right)\mathclose{}}
-> > \tag{2.55}$$
-> >
-> > Combining the three steps gives [Equation 2.51](#eq-subgroup-pm-consistent).
+> *Proof*. Split the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) into the average of the **true** conditional risks over the exposed subgroup plus an estimation-error term:
+>
+> $$\begin{aligned}
+> \hat{\pi}_a(a)
+> &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
+> && \text{[definition]}
+> \\
+> &= \frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
+> + \frac{1}{{n_{a}}} \sum_{i : A_i = a} {\mathopen{}\left({\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right)\mathclose{}}
+> && \text{[split each fitted risk]}
+> \end{aligned}
+> \tag{2.52}$$
+>
+> The estimation-error term converges to zero in probability by the same bounded-predictor Lipschitz bound as in [Theorem 2.5](#thm-g-computation-consistency):
+>
+> $$\begin{aligned}
+> \frac{1}{{n_{a}}}\sum_{i : A_i = a}\mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
+> &\le \tfrac{B}{4}\,\mathopen{}\left\lVert\hat{\beta}- \beta^*\right\rVert\mathclose{}
+> && \text{[Lipschitz bound]}
+> \\
+> &\overset{\scriptstyle p}{\longrightarrow}0
+> && \text{[consistency of } \hat{\beta}\text{]}
+> \end{aligned}
+> \tag{2.53}$$
+>
+> The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with $A_i = a$ are a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) of $Z$ in the exposed subgroup. So the weak law of large numbers gives:
+>
+> $$\frac{1}{{n_{a}}} \sum_{i : A_i = a} {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}
+> \overset{\scriptstyle p}{\longrightarrow}{{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}}
+> \tag{2.54}$$
+>
+> Finally, [Theorem 2.2](#thm-observed-marginal-risk) identifies this [conditional expectation](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) with the observed marginal risk:
+>
+> $${{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}} = {\pi\mathopen{}\left(a\right)\mathclose{}}
+> \tag{2.55}$$
+>
+> Combining the three steps gives [Equation 2.51](#eq-subgroup-pm-consistent).
 
 > **NOTE:**
 >

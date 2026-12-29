@@ -1999,9 +1999,9 @@ Figure&nbsp;15: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 <p><span id="eq-full-sample-pm-consistent"><span class="math display">\[
 {\widehat{\operatorname{PM}}\mathopen{}\left(a\right)\mathclose{}} \overset{\scriptstyle p}{\longrightarrow}\pi_{a}
 \tag{75}\]</span></span></p>
+</div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-full-sample-predictive-margin">full-sample predictive margin</a> <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n\hat{\pi}_{a,i}\)</span> is, term for term, the <a href="#/def-g-computation">g-computation</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> <span class="math inline">\(\hat{\pi}_a\)</span>. So its <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistency</a> for <span class="math inline">\(\pi_{a}\)</span> is exactly <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;8</a>.</p>
-</div>
 </div>
 <p>The WCGS <a href="#/def-predictive-margins">predictive margin</a> computed in <a href="#/exm-full-sample-pm" class="quarto-xref">Example&nbsp;20</a> is therefore <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for the <a href="#/def-causal-marginal-risk">causal marginal risk</a> <span class="math inline">\(\pi_{1}\)</span> by <a href="#/cor-full-sample-pm" class="quarto-xref">Corollary&nbsp;5</a>.</p>
 </section><section class="slide level2"><div id="def-subgroup-predictive-margin" class="theorem definition">
@@ -2076,6 +2076,7 @@ Figure&nbsp;16: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 <p><span id="eq-subgroup-pm-consistent"><span class="math display">\[
 \hat{\pi}_a(a) \overset{\scriptstyle p}{\longrightarrow}{\pi\mathopen{}\left(a\right)\mathclose{}}
 \tag{78}\]</span></span></p>
+</div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Split the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> into the average of the <strong>true</strong> conditional risks over the exposed subgroup plus an estimation-error term:</p>
 <p><span id="eq-subgroup-pm-split"><span class="math display">\[
@@ -2110,7 +2111,6 @@ Figure&nbsp;16: <a href="../chapters/binary-outcome-associations.html#def-risk-e
 {{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid A= a\right]\mathclose{}}} = {\pi\mathopen{}\left(a\right)\mathclose{}}
 \tag{82}\]</span></span></p>
 <p>Combining the three steps gives <a href="#/eq-subgroup-pm-consistent" class="quarto-xref">Equation&nbsp;78</a>.</p>
-</div>
 </div>
 </section><section class="slide level2"><div id="rem-subgroup-pm-agreement" class="proof remark">
 <p><span class="proof-title"><em>Remark 10</em> (The agreement in the example is not a coincidence). </span>In <a href="#/exm-subgroup-pm" class="quarto-xref">Example&nbsp;21</a>, the <a href="#/def-subgroup-predictive-margin">exposed-subgroup predictive margin</a> equals the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-observed-marginal-risk">observed marginal risk</a> <span class="math inline">\({\hat{\pi}\mathopen{}\left(1\right)\mathclose{}}\)</span>. <a href="#/thm-subgroup-pm" class="quarto-xref">Theorem&nbsp;9</a> says that the margin is <a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for <span class="math inline">\({\pi\mathopen{}\left(1\right)\mathclose{}}\)</span>.</p>
