@@ -1,13 +1,15 @@
 :::{#prp-median-survival-continuous}
 #### A continuous, strictly decreasing survival function equals one half only at the median survival time
 
-Suppose that a [random time-to-event variable](#def-time-to-event) $T$ has a finite [median survival time](#def-median-survival) $t_{\text{med}}$,
-and that its [survival function](#def-surv-fn) $\surv$ is [continuous](@mds:def-continuous) and strictly decreasing. <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
-Then $t_{\text{med}}$ is the only time at which the survival probability is one half:
+Suppose that a [random time-to-event variable](#def-time-to-event) $T$ has [median survival time](#def-median-survival) $t_{\text{med}}$,
+and that its [survival function](#def-surv-fn) $\surv$ is [continuous](@mds:def-continuous),
+is strictly decreasing from time 0 onward, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+and falls to one half or less at some time.
+Then $t_{\text{med}}$ is the only time at which the [survival probability](#def-surv-fn) $\survf{t}$ is one half:
 
 $$\paren{\survf{t} = 0.5} \iff \paren{t = t_{\text{med}}}$$ {#eq-median-survival-continuous}
 
-So half of the [population](@sds:def-population) has had the event by $t_{\text{med}}$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Half of the [population](@sds:def-population) has had the event by $t_{\text{med}}$, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 and half has not.
 
 :::
@@ -21,14 +23,14 @@ $\survf{0} = 1$ too,
 and $t_{\text{med}}$ is positive.
 
 @eq-def-median-survival defines $t_{\text{med}}$ as an [infimum](@mds:def-infimum),
-which gives two bounds:
+which gives two inequalities:
 
 - At every time before $t_{\text{med}}$, the [survival function](#def-surv-fn) is larger than 0.5.
-  By continuity, $\survf{t_{\text{med}}} \ge 0.5$.
+  By [continuity](@mds:def-continuous), $\survf{t_{\text{med}}} \ge 0.5$.
 - There are times equal to $t_{\text{med}}$, or as close after it as we like, at which the survival function is at most 0.5.
   By continuity, $\survf{t_{\text{med}}} \le 0.5$.
 
-Both bounds hold only if $\survf{t_{\text{med}}} = 0.5$.
+Both inequalities hold only if $\survf{t_{\text{med}}} = 0.5$.
 A strictly decreasing function has a larger value at every earlier time and a smaller value at every later time, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
 so it equals 0.5 at no other time.
 
