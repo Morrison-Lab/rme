@@ -1,0 +1,63 @@
+:::{#exm-expit-numeric}
+
+#### Probability of an event with log-odds $\logf{3}$
+
+In @exm-logit-numeric,
+a [probability](@pds:def-probability) of $\prob = 0.75$
+corresponded to a [log-odds](#def-logodds) of
+$\logodds = \logf{3} \approx 1.0986$.
+By @thm-expit-prob-logodds and @thm-expit-expressions,
+the [expit function](#def-expit) recovers the probability from that log-odds:
+
+$$
+\ba
+\prob
+&= \expitf{\logf{3}}
+&& \text{(probability via the expit function)}
+\\ &= \frac{\expf{\logf{3}}}{1+\expf{\logf{3}}}
+&& \text{(first expression for expit)}
+\\ &= \frac{3}{1 + 3}
+&& \text{(substitute } \expf{\logf{3}} = 3\text{)}
+\\ &= \frac{3}{4}
+&& \text{(add: } 1 + 3 = 4\text{)}
+\\ &= 0.75
+&& \text{(divide: } 3/4 = 0.75\text{)}
+\ea
+$$ {#eq-expit-numeric}
+
+@fig-expit-numeric marks this pair of values on the curve of the [expit](#def-expit) function.
+
+::::{#fig-expit-numeric}
+
+```{r}
+#| label: expit-numeric-plot
+#| code-fold: true
+#| fig-alt: >
+#|   The expit function rises in an S shape from near 0 to near 1.
+#|   Dashed lines run from log-odds 1.10 on the horizontal axis
+#|   up to a point on the curve, and from there
+#|   across to probability 0.75 on the vertical axis.
+library(ggplot2)
+log_odds <- log(3)
+probability <- plogis(log_odds)
+example_point <- tibble::tibble(log_odds, probability)
+curve_ends <- arrow(ends = "both")
+expit_label <- expression("Probability, " * expit(eta))
+log_odds_label <- expression("Log-odds, " * eta)
+ggplot(example_point) +
+  aes(x = log_odds, y = probability) +
+  geom_function(fun = plogis, arrow = curve_ends) +
+  geom_segment(aes(xend = log_odds, yend = 0), linetype = "dashed") +
+  geom_segment(aes(xend = -6, yend = probability), linetype = "dashed") +
+  geom_point(size = 3) +
+  xlim(-6, 6) +
+  ylim(0, 1) +
+  labs(x = log_odds_label, y = expit_label) +
+  theme_bw()
+```
+
+The [expit function](#def-expit) $\expitf{\logodds}$ takes the [log-odds](#def-logodds) $\logf{3} \approx 1.0986$ to the [probability](@pds:def-probability) 0.75.
+
+::::
+
+:::

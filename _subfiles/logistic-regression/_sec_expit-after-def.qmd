@@ -76,32 +76,3 @@ $$
 \ea
 $$
 :::
-
-{{< slidebreak >}}
-
-:::{#exm-expit-numeric}
-
-#### Probability of an event with log-odds $\logf{3}$
-
-In @exm-logit-numeric,
-a probability of $\prob = 0.75$
-corresponded to a [log-odds](#def-logodds) of
-$\logodds = \logf{3} \approx 1.0986$.
-By @thm-expit-prob-logodds and @thm-expit-expressions,
-the [expit function](#def-expit) recovers the probability from that log-odds:
-
-$$
-\ba
-\prob = \expitf{\logf{3}}
-&= \frac{\expf{\logf{3}}}{1+\expf{\logf{3}}}
-&& \text{(first expression for expit)}
-\\ &= \frac{3}{1 + 3}
-&& \text{(the exponential inverts the natural logarithm: } \expf{\logf{3}} = 3\text{)}
-\\ &= \frac{3}{4}
-&& \text{(add: } 1 + 3 = 4\text{)}
-\\ &= 0.75
-&& \text{(divide: } 3/4 = 0.75\text{)}
-\ea
-$$
-
-:::
