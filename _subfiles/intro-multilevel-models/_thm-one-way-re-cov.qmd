@@ -1,0 +1,70 @@
+:::{#thm-re-cov}
+
+#### The covariance in the one-way model depends on whether two observations share a group
+
+In the [one-way random-effects model](#def-one-way-re),
+the [covariance](@pds:def-cov) of two [observations](@sds:def-observation) is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [sum](@mds:def-summation) of the [variances](@pds:def-variance) of the terms that they share: <!-- check-prose-symbols: allow: the display equation shows it -->
+
+$$
+\Cov{\Outvar_{ij}, \Outvar_{i'j'}} =
+\begin{cases}
+\sigma_\alpha^2 + \sigma^2 & \text{if } i' = i,\ j' = j
+\\
+\sigma_\alpha^2 & \text{if } i' = i,\ j' \ne j
+\\
+0 & \text{if } i' \ne i
+\end{cases}
+$$ {#eq-re-cov}
+
+The first case is the variance of one observation.
+
+:::
+
+::: proof
+
+Any two different [random effects](#def-random-effect) or [errors](@pds:def-deviation-pop-mean)
+are [independent](@pds:def-indpt),
+and each has [mean](@pds:def-expectation) 0:
+
+$$
+\ba
+\Cov{\Outvar_{ij}, \Outvar_{i'j'}}
+&\eqdef \E{\devof{\Outvar_{ij}}{\mean}\devof{\Outvar_{i'j'}}{\mean}}
+\\ &\quad \text{(definition of covariance)}
+\\
+&= \E{\paren{\alpha_i + \epsilon_{ij}}\paren{\alpha_{i'} + \epsilon_{i'j'}}}
+\\ &\quad \text{(substitute the model)}
+\\
+&= \E{\alpha_i\alpha_{i'} + \alpha_i\epsilon_{i'j'} + \epsilon_{ij}\alpha_{i'} + \epsilon_{ij}\epsilon_{i'j'}}
+\\ &\quad \text{(distribute)}
+\\
+&= \E{\alpha_i\alpha_{i'}} + \E{\alpha_i\epsilon_{i'j'}} + \E{\epsilon_{ij}\alpha_{i'}} + \E{\epsilon_{ij}\epsilon_{i'j'}}
+\\ &\quad \text{(linearity of expectation)}
+\\
+&= \E{\alpha_i\alpha_{i'}} + 0 + 0 + \E{\epsilon_{ij}\epsilon_{i'j'}}
+\\ &\quad \text{(independent factors with mean 0)}
+\\
+&= \E{\alpha_i\alpha_{i'}} + \E{\epsilon_{ij}\epsilon_{i'j'}}
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-re-cov-proof-2}
+
+The two remaining [means](@pds:def-expectation) are:
+
+- $\E{\alpha_i\alpha_{i'}}$ is $\Var{\alpha_i} = \sigma_\alpha^2$ if $i' = i$,
+  and 0 otherwise;
+- $\E{\epsilon_{ij}\epsilon_{i'j'}}$ is $\Var{\epsilon_{ij}} = \sigma^2$ if the two [observations](@sds:def-observation) are the same one,
+  and 0 otherwise.
+
+Each [variance](@pds:def-variance) is the mean of a [square](@mds:def-square) because the mean of the term itself is 0.
+
+Adding the two means in each case of @eq-re-cov:
+
+- **Same observation:** both are variances,
+  which gives $\sigma_\alpha^2 + \sigma^2$.
+- **Same group, different observations:** the second mean is 0,
+  which leaves $\sigma_\alpha^2$.
+- **Different groups:** both are 0.
+
+:::
