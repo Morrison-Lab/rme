@@ -1,0 +1,69 @@
+:::{#thm-cooks-distance-formula}
+#### Cook's distance combines the standardized residual and the leverage
+
+For a [linear model](#def-lm-general-form) with $p$ [coefficients](#def-linear-predictor),
+[fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols)
+with a [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank),
+suppose [observation](@sds:def-observation) $i$ has [standardized residual](#def-stred) $\stdresid_i$
+and [leverage](@sds:def-leverage) $\leverage{ii} < 1$.
+Its [Cook's distance](#def-cooks-distance) is [@dobson4e, p. 102]:
+
+$$
+D_i = \frac{(\stdresid_i)^2}{p} \cdot \frac{\leverage{ii}}{1-\leverage{ii}}
+$$ {#eq-cooks-distance-formula}
+:::
+
+::: proof
+Let $c \eqdef \resid_i / \devof{1}{\leverage{ii}}$,
+so that @lem-loo-coef-change gives:
+
+$$
+\evb_{(-i)} - \evb = -c\,\inv{\tprod{\mX}{\mX}}\vx_i
+$$ {#eq-cooks-coef-change}
+
+The [numerator](@mds:def-numerator) of @eq-cooks-distance-def is then:
+
+$$
+\ba
+& \tp{\devof{\evb_{(-i)}}{\evb}}\tprod{\mX}{\mX}\devof{\evb_{(-i)}}{\evb}
+\\ &= \tp{\paren{-c\,\inv{\tprod{\mX}{\mX}}\vx_i}}\tprod{\mX}{\mX}\paren{-c\,\inv{\tprod{\mX}{\mX}}\vx_i}
+\\ &\quad \text{(substitute the change in the coefficients)}
+\\ &= c^2\,\tp{\paren{\inv{\tprod{\mX}{\mX}}\vx_i}}\tprod{\mX}{\mX}\inv{\tprod{\mX}{\mX}}\vx_i
+\\ &\quad \text{(move both scalars to the front)}
+\\ &= c^2\,\tp{\paren{\inv{\tprod{\mX}{\mX}}\vx_i}}\vx_i
+\\ &\quad \text{(a matrix times its inverse is the identity)}
+\\ &= c^2\,\tp{\vx_i}\tp{\paren{\inv{\tprod{\mX}{\mX}}}}\vx_i
+\\ &\quad \text{(transpose of a product)}
+\\ &= c^2\,\qform{\inv{\tprod{\mX}{\mX}}}{\vx_i}
+\\ &\quad \text{(the inverse is symmetric)}
+\\ &= c^2\,\leverage{ii}
+\\ &\quad \text{(definition of the leverage)}
+\ea
+$$ {#eq-cooks-numerator}
+
+Squaring @eq-stred-leverage and solving for the squared [residual](#def-resid-fitted) gives:
+
+$$
+\resid_i^2 = (\stdresid_i)^2 \es^2 \devof{1}{\leverage{ii}}
+$$ {#eq-cooks-squared-residual}
+
+[Cook's distance](#def-cooks-distance) is therefore:
+
+$$
+\ba
+D_i
+&= \frac{c^2\,\leverage{ii}}{p\,\es^2}
+\\ &\quad \text{(substitute the numerator)}
+\\ &= \frac{\resid_i^2}{\sqf{1 - \leverage{ii}}} \cdot \frac{\leverage{ii}}{p\,\es^2}
+\\ &\quad \text{(definition of } c \text{)}
+\\ &= \frac{(\stdresid_i)^2 \es^2 \devof{1}{\leverage{ii}}}{\sqf{1 - \leverage{ii}}} \cdot \frac{\leverage{ii}}{p\,\es^2}
+\\ &\quad \text{(substitute the squared residual)}
+\\ &= \frac{(\stdresid_i)^2 \es^2}{1 - \leverage{ii}} \cdot \frac{\leverage{ii}}{p\,\es^2}
+\\ &\quad \text{(cancel one factor } 1 - \leverage{ii} \text{)}
+\\ &= \frac{(\stdresid_i)^2}{1 - \leverage{ii}} \cdot \frac{\leverage{ii}}{p}
+\\ &\quad \text{(cancel } \es^2 \text{)}
+\\ &= \frac{(\stdresid_i)^2}{p} \cdot \frac{\leverage{ii}}{1 - \leverage{ii}}
+\\ &\quad \text{(swap the denominators)}
+\ea
+$$ {#eq-cooks-distance-steps}
+:::

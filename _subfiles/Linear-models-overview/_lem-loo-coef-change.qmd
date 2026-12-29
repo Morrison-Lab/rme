@@ -1,0 +1,91 @@
+:::{#lem-loo-coef-change}
+#### Leaving out one observation shifts the coefficient estimates by a multiple of its residual
+
+Fit a [linear model](#def-lm-general-form) by [ordinary least squares](@sds:def-ols),
+with a [design matrix](@sds:def-design-matrix) $\mX$ of [full column rank](@lads:def-full-column-rank).
+[Observation](@sds:def-observation) $i$ has:
+
+- [covariates](#def-predictors) $\vx_i$,
+  the entries of [row $i$ of](@lads:def-matrix-row) $\mX$ written as a [column vector](@lads:def-column-vector),
+- [residual](#def-resid-fitted) $\resid_i$, and
+- [leverage](@sds:def-leverage) $\leverage{ii} < 1$.
+
+Leaving out this observation shifts the [coefficient](#def-linear-predictor) [estimate](@sds:def-estimate) $\evb$
+by a multiple of the residual $\resid_i$,
+to $\evb_{(-i)}$:
+
+$$
+\dims{\evb_{(-i)}}{p \times 1} - \dims{\evb}{p \times 1}
+= -\frac{\resid_i}{1 - \leverage{ii}}
+\dims{\inv{\tprod{\mX}{\mX}}}{p \times p}
+\dims{\vx_i}{p \times 1}
+$$ {#eq-loo-coef-change}
+:::
+
+::: proof
+Let $u \eqdef \tprod{\vx_i}{\evb_{(-i)}}$ be the [prediction](#def-predicted-value) for [observation](@sds:def-observation) $i$ from the fit without it.
+Let $\vy^*$ be the [vector](@lads:def-column-vector) of [outcomes](#def-outcome) $\vy$ with $\outvar_i$ replaced by $u$.
+
+The [least squares estimate](@sds:def-ols) for the outcomes $\vy^*$ is $\evb_{(-i)}$:
+that [estimate](@sds:def-estimate) minimizes the [sum](@mds:def-summation) of squared [residuals](#def-resid-fitted) over the other $\nobs - 1$ observations,
+and it makes the residual of observation $i$ equal to $u - u = 0$.
+
+The vectors $\vy^*$ and $\vy$ differ only in entry $i$, by $u - \outvar_i$.
+The [difference](@mds:def-signed-difference) between the estimates is therefore:
+
+$$
+\ba
+\evb_{(-i)} - \evb
+&= \inv{\tprod{\mX}{\mX}}{\tp{\mX}}\vy^* - \inv{\tprod{\mX}{\mX}}{\tp{\mX}}\vy
+\\ &\quad \text{(least squares formula, twice)}
+\\ &= \inv{\tprod{\mX}{\mX}}{\tp{\mX}}\devof{\vy^*}{\vy}
+\\ &\quad \text{(factor out the shared matrices)}
+\\ &= \inv{\tprod{\mX}{\mX}}\devof{u}{\outvar_i}\vx_i
+\\ &\quad \text{(only entry } i \text{ differs)}
+\\ &= \devof{u}{\outvar_i}\inv{\tprod{\mX}{\mX}}\vx_i
+\\ &\quad \text{(move the scalar to the front)}
+\ea
+$$ {#eq-loo-coef-change-u}
+
+Next, multiply both sides of @eq-loo-coef-change-u by $\tp{\vx_i}$ on the left:
+
+$$
+\ba
+\tprod{\vx_i}{\evb_{(-i)}} - \tprod{\vx_i}{\evb}
+&= \devof{u}{\outvar_i}\qform{\inv{\tprod{\mX}{\mX}}}{\vx_i}
+\\ &\quad \text{(multiply by } \tp{\vx_i} \text{)}
+\\ u - \ey_i
+&= \devof{u}{\outvar_i}\qform{\inv{\tprod{\mX}{\mX}}}{\vx_i}
+\\ &\quad \text{(definitions of } u \text{ and the fitted value)}
+\\ &= \devof{u}{\outvar_i}\leverage{ii}
+\\ &\quad \text{(definition of the leverage)}
+\ea
+$$ {#eq-loo-fitted-change}
+
+The residual of observation $i$ is the difference between $\outvar_i$ and $\ey_i$,
+which we split at $u$:
+
+$$
+\ba
+\resid_i
+&= \outvar_i - \ey_i
+\\ &\quad \text{(definition of the residual)}
+\\ &= \devof{\outvar_i}{u} + \devof{u}{\ey_i}
+\\ &\quad \text{(split the difference at } u \text{)}
+\\ &= \devof{\outvar_i}{u} + \devof{u}{\outvar_i}\leverage{ii}
+\\ &\quad \text{(substitute for } u - \ey_i \text{)}
+\\ &= \devof{\outvar_i}{u} - \devof{\outvar_i}{u}\leverage{ii}
+\\ &\quad \text{(reverse the second difference)}
+\\ &= \devof{\outvar_i}{u}\devof{1}{\leverage{ii}}
+\\ &\quad \text{(factor out } \outvar_i - u \text{)}
+\ea
+$$ {#eq-loo-residual}
+
+Dividing @eq-loo-residual by $-\devof{1}{\leverage{ii}}$ gives:
+
+$$
+u - \outvar_i = -\frac{\resid_i}{1 - \leverage{ii}}
+$$ {#eq-loo-prediction-error}
+
+Substituting @eq-loo-prediction-error into @eq-loo-coef-change-u gives @eq-loo-coef-change.
+:::

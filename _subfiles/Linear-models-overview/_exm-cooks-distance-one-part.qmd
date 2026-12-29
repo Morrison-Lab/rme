@@ -1,0 +1,78 @@
+:::{#exm-cooks-distance-one-part}
+#### One unusual part is enough for a large Cook's distance
+
+```{r}
+#| label: cooks-one-part
+#| code-fold: true
+cooks_p <- 2
+cooks_n <- 20
+cooks_cases <- tibble::tribble(
+  ~case, ~leverage, ~std_resid,
+  "A", 0.9, 1,
+  "B", 0.15, 4
+) |>
+  dplyr::mutate(
+    distance = std_resid^2 / cooks_p * leverage / (1 - leverage)
+  )
+cooks_values <- sprintf("%.2f", cooks_cases$distance)
+stopifnot(all(cooks_cases$distance > 1))
+cooks_cases
+```
+
+Take a regression with $p = `r cooks_p`$ [coefficients](#def-linear-predictor)
+and $\nobs = `r cooks_n`$ [observations](@sds:def-observation),
+so the mean [leverage](@sds:def-leverage) is $p/\nobs = `r cooks_p / cooks_n`$.
+Two of the observations are:
+
+- **Observation A**:
+  its [standardized residual](#def-stred) is only 1,
+  but its leverage is 0.9.
+- **Observation B**:
+  its leverage is only 0.15,
+  but its standardized residual is 4.
+
+@thm-cooks-distance-formula gives their [Cook's distances](#def-cooks-distance):
+
+$$
+\ba
+D_A &= \frac{1^2}{2} \cdot \frac{0.9}{1 - 0.9}
+\\ &= `r cooks_values[[1]]`
+\\ D_B &= \frac{4^2}{2} \cdot \frac{0.15}{1 - 0.15}
+\\ &\approx `r cooks_values[[2]]`
+\ea
+$$ {#eq-cooks-one-part}
+
+Both are larger than 1.
+Observation A is influential although the model fits it well,
+and observation B is influential although its leverage is less than twice the mean.
+@fig-cooks-one-part shows both observations beyond the curve where Cook's distance equals 1.
+
+::: {#fig-cooks-one-part}
+
+```{r}
+#| label: cooks-one-part-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Falling curve of standardized residual size against leverage, where Cook's distance equals 1. Observation A, at leverage 0.9 and size 1, and observation B, at leverage 0.15 and size 4, both lie above the curve."
+curve_at_one <- function(leverage) {
+  sqrt(cooks_p * (1 - leverage) / leverage)
+}
+cooks_limits <- c(0.05, 0.98)
+cooks_cases |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = leverage, y = std_resid) +
+  ggplot2::geom_function(fun = curve_at_one, xlim = cooks_limits) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_text(ggplot2::aes(label = case), nudge_y = 0.4) +
+  ggplot2::labs(
+    x = "Leverage",
+    y = "Size of the standardized residual"
+  )
+```
+
+The curve holds the [pairs](@mcs:def-ordered-pair) of [leverage](@sds:def-leverage) and [standardized residual](#def-stred)
+that give a [Cook's distance](#def-cooks-distance) of exactly 1 when $p = `r cooks_p`$.
+[Observations](@sds:def-observation) A and B are beyond it,
+so each has a Cook's distance larger than 1.
+:::
+:::
