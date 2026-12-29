@@ -1,0 +1,36 @@
+:::{#prp-inv-surv-exp}
+#### The inverse survival function of an exponential distribution is the negative logarithm divided by the rate
+
+Let $T$ have an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
+and let $p$ be a [probability](@pds:def-probability) that is neither 0 nor 1.
+Then the [inverse survival function](#def-inv-surv-fn) of $T$ at $p$ is the negative [logarithm](@mds:def-natural-log) of $p$, divided by the rate:
+
+<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}$$ {#eq-exp-inv-surv}
+
+:::
+
+::: proof
+
+The [survival function](#def-surv-fn) of $T$ is $\survf{t} = \ef{-\rate t}$ for $t \ge 0$.
+It is at most $p$ at these times:
+
+$$
+\ba
+\paren{\survf{t} \le p}
+&\iff \paren{\ef{-\rate t} \le p}
+&& \text{(exponential survival function)}
+\\
+&\iff \paren{-\rate t \le \logf{p}}
+&& \text{(take logarithms)}
+\\
+&\iff \paren{t \ge \frac{-\logf{p}}{\rate}}
+&& \text{(divide by } -\rate < 0 \text{)}
+\ea
+$$ {#eq-exp-inv-surv-steps}
+
+Because $p < 1$, the time $-\logf{p}/\rate$ is positive,
+so it is the earliest of these times.
+@eq-def-inv-surv-fn defines the [inverse survival function](#def-inv-surv-fn) as that earliest time.
+
+:::
