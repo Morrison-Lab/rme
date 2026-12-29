@@ -5,7 +5,7 @@
 
 <!-- wiktionary-link: no-entry: inverse probability weighted estimator of the average treatment effect, IPW estimator of the ATE -->
 
-The **IPW estimator of the ATE**, $\eATE_{\text{IPW}}$, is the [difference](@mds:def-signed-difference) between the [IPW estimators](#def-ipw-estimator) of the two [mean potential outcomes](#def-potential-mean):
+The **IPW estimator of the ATE**, $\eATE_{\text{IPW}}$, is the [difference](@mds:def-signed-difference) between the [IPW estimators](#def-ipw-estimator) $\Est{\E{\Outvar(1)}}_{\text{IPW}}$ and $\Est{\E{\Outvar(0)}}_{\text{IPW}}$ of the two [mean potential outcomes](#def-potential-mean):
 
 $$
 \eATE_{\text{IPW}} \eqdef
