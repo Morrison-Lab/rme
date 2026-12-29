@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -256,7 +256,6 @@ Terminology varies across texts:
 > >     colour = "Gestational age (weeks)",
 > >     linetype = "Gestational age (weeks)"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -342,7 +341,6 @@ In [Figure 2.2](#fig-plot-birthweight1), birthweight tends to increase with ges
 >     shape = sex,
 >     col = sex
 >   ) +
->   theme_bw() +
 >   xlab("Gestational age (weeks)") +
 >   ylab("Birthweight (grams)") +
 >   theme(legend.position = "bottom") +
@@ -1168,8 +1166,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > >     x = "Gestational age (weeks)",
 > >     y = "Mean birthweight (grams)",
 > >     colour = "Sex"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two parallel rising lines of mean birthweight against gestational age from 35 to 42 weeks. The line for males is higher than the line for females. A dashed vertical segment joins the lines at 37 weeks. A step under the line for females runs from 39 to 40 weeks, then up to the line.](Linear-models-overview_files/figure-html/coef-interp-procedure-1.png)](Linear-models-overview_files/figure-html/coef-interp-procedure-1.png "Figure 2.5: Fitted parallel-lines model for birthweight. The dashed segment has length \hat{\beta}_M = 163 grams. The step rises by \hat{\beta}_A = 120.9 grams in one week.")
@@ -1671,7 +1668,6 @@ tibble::tibble(
 >     ggplot2::aes(y = fit)
 >   ) +
 >   ggplot2::facet_wrap(~model) +
->   ggplot2::theme_bw() +
 >   ggplot2::theme(legend.position = "bottom") +
 >   ggplot2::labs(
 >     x = "Gestational age (weeks)",
@@ -2303,7 +2299,6 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 > >   ) +
 > >   facet_wrap(~panel, scales = "free_y") +
 > >   labs(x = "Gestational age (weeks)", y = "Grams", colour = "Sex") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

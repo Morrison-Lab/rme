@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -286,7 +286,6 @@ We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scr
 >     geom_contour_filled(aes(z = .data[[value]])) +
 >     geom_point(data = mle, size = 3) +
 >     labs(x = "intercept", y = "slope", fill = title) +
->     theme_bw() +
 >     theme(legend.key.height = unit(0.4, "cm"))
 > }
 >
@@ -996,7 +995,6 @@ This last expression is essentially the same as we found in [linear regression](
 > >     color = "partial derivative equal to 0",
 > >     linetype = "partial derivative equal to 0"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1339,8 +1337,7 @@ where $\mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathop
 > >     x = expression(beta[1] ~ "(base-10 log dose)"),
 > >     y = expression(beta[2] ~ "(natural log dose)"),
 > >     fill = "log-likelihood"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Contour plot of the beetles log-likelihood against the coefficient of the base-10 log dose, from 0 to 70, and the coefficient of the natural log dose, from 0 to 30. The contours are parallel straight bands that run from the upper left to the lower right. A solid red line along the middle of the highest band marks the coefficients that all maximize the log-likelihood.](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png)](fitting-logistic-regression-models_files/figure-html/beetles-llik-ridge-1.png "Figure 1.8: Log-likelihood of the beetles model with two copies of the dose, with the intercept term held at its estimate and a red line at the coefficients that maximize the log-likelihood")

@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1174,8 +1174,7 @@ $$\begin{aligned}
 > >     color = "darkred"
 > >   ) +
 > >   ggplot2::geom_point(data = expit_touch, size = 3, color = "darkred") +
-> >   ggplot2::labs(x = "Log-odds of death", y = "Probability of death") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Log-odds of death", y = "Probability of death")
 > > ```
 > >
 > > [![S-shaped expit curve of probability against log-odds from -4 to 4. A dashed straight line touches the curve at a dot, where the log-odds are about 0.43 and the probability is about 0.61. The line and the curve almost coincide near the dot, and separate farther from it.](logistic-regression_files/figure-html/expit-slope-beetles-1.png)](logistic-regression_files/figure-html/expit-slope-beetles-1.png "Figure 3.1: The expit function (solid curve) and its tangent line (dashed) at the fitted log-odds of death for the middle dose in the beetles data (dot).")
@@ -1379,8 +1378,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > >     color = "darkred"
 > >   ) +
 > >   ggplot2::geom_point(data = ex_touch, size = 3, color = "darkred") +
-> >   ggplot2::labs(x = "Predictor (x)", y = "Probability of the outcome") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Predictor (x)", y = "Probability of the outcome")
 > > ```
 > >
 > > [![S-shaped curve of probability against the predictor from -6 to 14. A dashed straight line touches the curve at a dot, where the predictor is 1 and the probability is about 0.18. The curve is steeper to the right of the dot, and steepest where the predictor is 4 and the probability is 0.5.](logistic-regression_files/figure-html/logistic-slope-curve-1.png)](logistic-regression_files/figure-html/logistic-slope-curve-1.png "Figure 4.1: The probability of the outcome in a logistic model with intercept term -2 and coefficient 0.5 (solid curve), and its tangent line (dashed) where the predictor is 1 (dot).")
@@ -1648,8 +1646,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > >   labs(
 > >     x = "Dose (log10 mg/L)",
 > >     y = "Estimated log-odds of death"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A straight line rises from log-odds of about -2.8 at dose 1.69 to about 3.9 at dose 1.88. Two points mark the lowest two doses, 1.6907 and 1.7242. A vertical red segment at dose 1.7242 runs from the height of the first point to the second point.](logistic-regression_files/figure-html/log-or-beetles-1.png)](logistic-regression_files/figure-html/log-or-beetles-1.png "Figure 4.2: Estimated log-odds of death for flour beetles, by dose of carbon disulfide. The red segment is the difference in log-odds between the two lowest dose levels.")

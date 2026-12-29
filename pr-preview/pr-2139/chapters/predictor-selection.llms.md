@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -537,7 +537,6 @@ Shmueli [\[3\]](#ref-shmueli2010explain), Appendix compares models with and with
 > >     colour = "Prediction",
 > >     linetype = "Prediction"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

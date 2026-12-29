@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -401,8 +401,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > >   labs(
 > >     x = "Estimated interaction coefficient (grams per week)",
 > >     y = "Density"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Histogram of simulated estimates of the interaction coefficient, with a bell-shaped curve that follows the tops of its bars.](linear-models-inference_files/figure-html/ols-gaussian-plot-1.png)](linear-models-inference_files/figure-html/ols-gaussian-plot-1.png "Figure 1.1: Simulated estimates of the interaction coefficient in the birthweight model, with the Gaussian density of the estimator as a curve")
@@ -652,8 +651,7 @@ In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_pa
 > >     geom = "area", fill = "#0072B2", alpha = 0.5
 > >   ) +
 > >   stat_function(fun = dt, args = t_args) +
-> >   labs(x = "Value of the t-statistic", y = "Density") +
-> >   theme_bw()
+> >   labs(x = "Value of the t-statistic", y = "Density")
 > > ```
 > >
 > > [![Bell-shaped curve centered at 0. The two tails beyond the observed statistic are shaded.](linear-models-inference_files/figure-html/bw-wald-p-value-plot-1.png)](linear-models-inference_files/figure-html/bw-wald-p-value-plot-1.png "Figure 1.2: Density of the t distribution with 20 degrees of freedom, with the p-value of the interaction coefficient shaded")
@@ -838,7 +836,6 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > >     guide = ggplot2::guide_legend(reverse = TRUE)
 > >   ) +
 > >   ggplot2::labs(x = "Chance", y = NULL, fill = "New p-value") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1706,8 +1703,7 @@ In R, we can compute the CI for the difference in means by computing the predict
 > >   ggplot2::labs(
 > >     x = "Predicted number for every woman (mg/dL)",
 > >     y = "Average error"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two U-shaped curves of average error against the predicted number, from 100 to 230 mg/dL. The average squared error is lowest at the mean, 166 mg/dL. The average absolute error is lowest at the median, 157 mg/dL. A vertical dashed line marks the lowest point of each curve.](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png)](linear-models-inference_files/figure-html/mean-as-prediction-plot-1.png "Figure 1.6: Average error from predicting every woman’s triglycerides with the same number, for two loss functions. The dashed lines mark the number with the smallest average error.")
@@ -2191,7 +2187,6 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > >   ggplot2::geom_vline(xintercept = 0) +
 > >   ggplot2::facet_wrap(ggplot2::vars(baby)) +
 > >   ggplot2::labs(x = "Centered term (grams)", y = "Covariate") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(panel.spacing = grid::unit(2, "lines"))
 > > ```
 > >

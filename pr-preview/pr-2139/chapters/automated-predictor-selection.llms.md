@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -747,7 +747,6 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 > >     x = "Covariate, x", y = "Outcome, y", colour = "Fitted to",
 > >     linetype = "Fitted to"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1144,7 +1143,6 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > >   ggplot2::ggplot() +
 > >   ggplot2::aes(x = edf, y = value, color = score, linetype = score) +
 > >   ggplot2::geom_line(linewidth = 1) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom") +
 > >   ggplot2::labs(
 > >     x = "Effective degrees of freedom",

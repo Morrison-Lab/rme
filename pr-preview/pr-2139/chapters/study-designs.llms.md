@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -174,7 +174,6 @@ n_early <- sum(never$event == 1 & never$stop <= early_days)
 > >   scale_shape_manual(values = c("Relapse" = 4, "Still in remission" = 17)) +
 > >   scale_fill_manual(values = c("Placebo" = "#E69F00", "6-MP" = "#56B4E9")) +
 > >   labs(x = "Weeks since the start of follow-up", y = "Child", shape = NULL) +
-> >   theme_bw() +
 > >   theme(
 > >     axis.text.y = element_blank(),
 > >     axis.ticks.y = element_blank(),
@@ -220,7 +219,6 @@ n_early <- sum(never$event == 1 & never$stop <= early_days)
 > >     colour = NULL,
 > >     shape = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(
 > >     axis.text.y = element_blank(),
 > >     axis.ticks.y = element_blank(),

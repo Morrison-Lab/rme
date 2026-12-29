@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -181,7 +181,6 @@ plot_observed <- function(pr_obs) {
     ) +
     ggplot2::scale_colour_manual(values = c("#1F82C0", "#D55E00")) +
     ggplot2::labs(x = "LDL cholesterol at year 1 (mg/dL)", y = "Density") +
-    ggplot2::theme_bw() +
     ggplot2::theme(
       legend.position = "bottom", legend.title = ggplot2::element_blank()
     )
@@ -533,7 +532,6 @@ Whether values are [missing at random](#def-mar) depends on why they are missing
 > >     guide = ggplot2::guide_legend(reverse = TRUE, nrow = 2)
 > >   ) +
 > >   ggplot2::labs(x = "Percent of women", y = "Population", fill = NULL) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -682,7 +680,6 @@ The simplest way to handle missing values is to leave out the people who have th
 > >   ggplot2::labs(
 > >     x = NULL, y = "Mean LDL at year 1 (mg/dL)", colour = NULL, shape = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom") +
 > >   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 3))
 > > ```
@@ -994,7 +991,6 @@ Each recorded person can also stand for the people like them whose values are mi
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1075,7 +1071,6 @@ Another approach fills in the missing values and then analyzes everyone.
 > >     y = "Year 1 LDL cholesterol (mg/dL)",
 > >     colour = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

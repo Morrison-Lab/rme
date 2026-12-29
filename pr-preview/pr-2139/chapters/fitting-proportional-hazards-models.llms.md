@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1934,7 +1934,6 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > >     color = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

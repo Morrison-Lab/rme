@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -163,8 +163,7 @@ The [Nonparametric Survival Analysis](../chapters/nonparametric-survival-analysi
 > >     color = "white"
 > >   ) +
 > >   scale_x_continuous(breaks = relapse_breaks) +
-> >   labs(x = "Time in remission (weeks)", y = "Number of children") +
-> >   theme_bw()
+> >   labs(x = "Time in remission (weeks)", y = "Number of children")
 > > ```
 > >
 > > [![Histogram of time in remission for 21 children on placebo, in bars four weeks wide from 0 to 24 weeks. The bars below 12 weeks hold 5, 4, and 6 children, and the bars from 12 to 24 weeks hold 3, 1, and 2.](intro-to-survival-analysis_files/figure-html/time-to-event-plot-1.png)](intro-to-survival-analysis_files/figure-html/time-to-event-plot-1.png "Figure 2.1: Time in remission for the 21 children who took the placebo.")
@@ -371,8 +370,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 >   ggplot() +
 >   aes(x = time, y = survival, color = rate) +
 >   geom_line() +
->   labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol) +
->   theme_bw()
+>   labs(x = "Time (t)", y = "Survival probability, S(t)", color = rate_symbol)
 > ```
 >
 > [![Four falling curves of survival probability against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. All start at 1. At time 1, they are at about 0.61, 0.37, 0.22, and 0.01.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-3-1.png "Figure 4.3: Survival functions \mathbb{S}(t) = \text{e}^{-{\lambda}t} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5. The larger the rate, the faster the curve falls.")
@@ -491,7 +489,6 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >     label = "0 ≤ u < ∞"
 > >   ) +
 > >   coord_fixed() +
-> >   theme_bw() +
 > >   labs(x = "Time, t", y = "Integration variable, u")
 > > ```
 > >
@@ -523,7 +520,6 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >     label = "t ≤ u < ∞"
 > >   ) +
 > >   coord_fixed() +
-> >   theme_bw() +
 > >   labs(x = "Time, t", y = "Integration variable, u")
 > > ```
 > >
@@ -597,8 +593,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >   labs(
 > >     x = "Time (years)",
 > >     y = "Probability of survival"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A straight line falls from 1 at 0 years to 0 at 10 years. The triangle under the line is shaded.](intro-to-survival-analysis_files/figure-html/exm-surv-and-mean-area-1.png)](intro-to-survival-analysis_files/figure-html/exm-surv-and-mean-area-1.png "Figure 4.5: Survival function of a uniform event time from 0 to 10 years. The shaded area is the mean, in years.")
@@ -661,8 +656,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >     x = expression("Probability, " * p),
 > >     y = expression("Survival time, " * S^-1 * (p)),
 > >     color = NULL
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Four falling curves of survival time against the probability p, one for each rate 0.5, 1, 2, and 4. All reach 0 at p = 1 and climb steeply as p nears 0. At every p, the curve for rate 0.5 is highest and the curve for rate 4 is lowest.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-4-1.png "Figure 4.6: Exponential inverse survival function \mathbb{S}^{-1}(p) = -\log(p)/{\lambda} for various rate parameters {\lambda}.")
@@ -737,8 +731,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >   labs(
 > >     x = "Time, t (years)",
 > >     y = expression("Survival probability, " * S(t))
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A curve of survival probability against time from 0 to 2 years, falling from 1 toward 0. Dashed red lines run from 0.5 on the vertical axis to the curve and down to about 0.35 years, with a red point where they meet.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-5-1.png "Figure 4.7 (a): Survival function \mathbb{S}(t).")
@@ -765,8 +758,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >   labs(
 > >     x = "Probability, p",
 > >     y = expression("Survival time, " * S^-1 * (p))
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A curve of survival time against the probability p, falling from about 3.5 years near p = 0 to 0 at p = 1. Dashed red lines run from p = 0.5 up to the curve and across to about 0.35 years, with a red point where they meet.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-6-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-6-1.png "Figure 4.7 (b): Inverse survival function \mathbb{S}^{-1}(p).")
@@ -852,8 +844,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 > >   ) +
 > >   ggplot2::geom_hline(yintercept = 0.5, linetype = "dashed") +
 > >   ggplot2::ylim(0, 1) +
-> >   ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Time, t (years)", y = "Survival probability, S(t)")
 > > ```
 > >
 > > [![Survival probability against time from 0 to 6 years. The curve starts at 1, falls quickly at first, and levels off just above 0.6. A dashed horizontal line at 0.5 stays below the curve.](intro-to-survival-analysis_files/figure-html/surv-cure-plot-1.png)](intro-to-survival-analysis_files/figure-html/surv-cure-plot-1.png "Figure 4.8: Survival function of the population in Example 4.9, where 60% of patients are cured. The dashed line marks a survival probability of 0.5.")
@@ -1032,7 +1023,6 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 > >     x = "Interval width (years)",
 > >     y = "Probability, exact or approximate"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1258,8 +1248,7 @@ In [Figure 4.12](#fig-exp-hazard), each line is horizontal, because the [hazard
 >   ggplot() +
 >   aes(x = time, y = hazard, color = rate) +
 >   geom_line() +
->   labs(x = "Time (t)", y = "Hazard, h(t)", color = rate_symbol) +
->   theme_bw()
+>   labs(x = "Time (t)", y = "Hazard, h(t)", color = rate_symbol)
 > ```
 >
 > [![Four horizontal lines of the hazard h(t) against time t from 0 to 2.5, one for each rate 0.5, 1, 1.5, and 5. The height of each line equals its rate.](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png)](intro-to-survival-analysis_files/figure-html/unnamed-chunk-8-1.png "Figure 4.12: Hazard functions {\mathbb{h}}(t) = {\lambda} of four exponential distributions, with rates {\lambda} of 0.5, 1, 1.5, and 5.")
@@ -1340,8 +1329,7 @@ The [more general form of the hazard](https://morrison-lab.github.io/pds/surviva
 > >   ) +
 > >   annotate("point", x = touch_time, y = touch_surv, size = 3) +
 > >   xlim(0, 3) +
-> >   labs(x = "Time (t)", y = "Survival probability, S(t)") +
-> >   theme_bw()
+> >   labs(x = "Time (t)", y = "Survival probability, S(t)")
 > > ```
 > >
 > > [![Survival probability against time from 0 to 3. The curve falls from 1 to about 0.05. A dashed straight line touches it at time 1, where the curve is at about 0.37.](intro-to-survival-analysis_files/figure-html/exp-surv-tangent-1.png)](intro-to-survival-analysis_files/figure-html/exp-surv-tangent-1.png "Figure 4.13: Survival function of an exponential distribution with rate 1, with its tangent line at time 1. The slope of the dashed line is minus the density at time 1.")
@@ -1441,8 +1429,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > >   ggplot2::labs(
 > >     x = "Age (years)",
 > >     y = "Hazard ratio, males to females"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Line graph of the male-to-female hazard ratio of death against age from 1 to 109 years. The ratio dips just under 1 in late childhood, peaks in the early twenties, and then declines toward 1 at the oldest ages.](intro-to-survival-analysis_files/figure-html/hazard-ratio-us-sex-plot-1.png)](intro-to-survival-analysis_files/figure-html/hazard-ratio-us-sex-plot-1.png "Figure 4.14: Hazard ratio of death by age, comparing males to females at 2004 US death rates. The gray line marks a hazard ratio of 1, where the two hazards are equal.")
@@ -1645,7 +1632,6 @@ In [Figure 4.18](#fig-cuhaz-exp), each line has a [slope](https://morrison-lab.
 >   aes(x = time, y = cuhaz, color = rate) +
 >   geom_line() +
 >   labs(x = "Time (t)", y = "Cumulative hazard, H(t)", color = rate_symbol) +
->   theme_bw() +
 >   coord_cartesian(ylim = y_range)
 > ```
 >
@@ -1758,7 +1744,6 @@ To make that comparison precise, consider an event time $T$ that takes values in
 > >   ggplot2::geom_point(size = 3) +
 > >   ggplot2::expand_limits(y = 0) +
 > >   ggplot2::labs(x = "Year", y = "Hazard or risk", colour = "", shape = "") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -2391,8 +2376,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > > ggplot2::ggplot() +
 > >   ggplot2::geom_function(fun = exp_loglik, xlim = c(0.01, 0.3)) +
 > >   ggplot2::geom_vline(xintercept = exp_mle, linetype = "dotted") +
-> >   ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood")
 > > ```
 > >
 > > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-html/mle-exp-plot-1.png "Figure 5.2: Log-likelihood of the hazard for the five people in Example 5.1. The dotted line is the maximum likelihood estimate, 0.0857.")
@@ -2479,7 +2463,6 @@ plot_surv_dist <- function(surv, haz, name) {
     facet_wrap(vars(.data$fn), scales = "free_y") +
     expand_limits(y = 0) +
     labs(x = "Time, t (years)", y = "Value", color = NULL, linetype = NULL) +
-    theme_bw() +
     theme(legend.position = "bottom")
 }
 ```
@@ -2717,7 +2700,6 @@ plot_surv_dist <- function(surv, haz, name) {
 > >     color = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

@@ -9601,6 +9601,10 @@
   ],
   [
    "rme/causal-inference#def-g-computation-estimator",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#def-g-computation-estimator",
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [

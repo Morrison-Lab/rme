@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -610,7 +610,6 @@ The nature of time-to-event data results in very wide [prediction intervals](htt
 > >     color = NULL,
 > >     shape = NULL
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom") +
 > >   ggplot2::guides(
 > >     color = two_rows,
@@ -4209,7 +4208,6 @@ The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fr
 >     y = "Cumulative incidence",
 >     color = "Event type", fill = "Event type"
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -4290,7 +4288,6 @@ A naive approach treats competing events as censored and uses the standard Kapla
 >     y = "Estimated probability of fracture",
 >     color = "Method", fill = "Method"
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -4582,7 +4579,6 @@ The Fine-Gray model:
 > >     y = "Cumulative incidence",
 > >     color = NULL, linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom", legend.box = "vertical")
 > > ```
 > >

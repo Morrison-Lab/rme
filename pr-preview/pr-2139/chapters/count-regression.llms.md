@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 # Acknowledgements
 
@@ -1591,7 +1591,6 @@ $$\begin{aligned}
 > >     x = "Age (years)", y = "Deaths per 100,000 person-years",
 > >     color = NULL, shape = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1775,7 +1774,6 @@ $$\begin{aligned}
 > >   geom_point(aes(y = observed, color = "Observed"), shape = 17, size = 2.5) +
 > >   scale_y_log10() +
 > >   labs(x = "Age (years)", y = "Rate ratio", color = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1930,7 +1928,6 @@ $$\begin{aligned}
 > >     name = "Compared with 32 deaths"
 > >   ) +
 > >   labs(x = "Deaths among smokers", y = "Probability") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2282,7 +2279,6 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   geom_hline(yintercept = 0, linetype = "dashed") +
 > >   geom_point(size = 2.5) +
 > >   labs(x = "Observed count", y = "Residual", color = NULL, shape = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2446,7 +2442,6 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   geom_point(size = 2.5) +
 > >   facet_wrap(~model) +
 > >   labs(x = "Age (years)", y = "Pearson residual", color = NULL, shape = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1344,7 +1344,6 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > >     x = "Age (years)", y = "Cholesterol (mg/dL)",
 > >     size = "Kernel weight at age 50"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1807,7 +1806,6 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 > >     fill = "",
 > >     linetype = ""
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

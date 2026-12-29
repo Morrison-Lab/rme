@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -867,7 +867,6 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > >   xlim(0, .99) +
 > >   geom_abline(aes(intercept = 0, slope = 1, col = "y=x")) +
 > >   labs(x = "Probability", y = "Odds", colour = "") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -2573,8 +2572,7 @@ The logit function is a [composite function](https://en.wikipedia.org/wiki/Funct
 > >   geom_point(size = 3) +
 > >   xlim(-6, 6) +
 > >   ylim(0, 1) +
-> >   labs(x = log_odds_label, y = expit_label) +
-> >   theme_bw()
+> >   labs(x = log_odds_label, y = expit_label)
 > > ```
 > >
 > > [![The expit function rises in an S shape from near 0 to near 1. Dashed lines run from log-odds 1.10 on the horizontal axis up to a point on the curve, and from there across to probability 0.75 on the vertical axis.](binary-outcome-associations_files/figure-html/expit-numeric-plot-1.png)](binary-outcome-associations_files/figure-html/expit-numeric-plot-1.png "Figure 1.8: The expit function {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} takes the log-odds {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \approx 1.0986 to the probability 0.75.")

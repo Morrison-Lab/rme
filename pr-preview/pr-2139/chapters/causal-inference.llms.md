@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -234,8 +234,7 @@ The same distinction arises with binary outcomes, where the descriptive summary 
 > >   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(age)) +
 > >   ggplot2::expand_limits(y = 0.45) +
-> >   ggplot2::labs(x = "", y = "Risk of death within a year") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "", y = "Risk of death within a year")
 > > ```
 > >
 > > [![Bar chart of the risk of death for treated and untreated adults in three panels. The bar for the treated is lower among younger adults, 0.05 against 0.10, and among older adults, 0.30 against 0.40. For everyone together, the bar for the treated is higher, 0.2375 against 0.15.](causal-inference_files/figure-html/crude-vs-stratified-rd-plot-1.png)](causal-inference_files/figure-html/crude-vs-stratified-rd-plot-1.png "Figure 1.1: Risk of death by treatment in the population of Example 1.1. The treated have less risk within each age group and more risk when the two groups are combined.")
@@ -376,7 +375,6 @@ Causal inference is about estimating the effect of interventions — what would 
 > >     shape = "",
 > >     colour = "Medication"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -473,8 +471,7 @@ Causal inference is about estimating the effect of interventions — what would 
 > >   ggplot2::labs(
 > >     x = "Unknown reduction without medication (mmHg)",
 > >     y = "Individual causal effect (mmHg)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Line graph of the individual causal effect of unit 1 against its unknown reduction without medication. The line falls from 15 to minus 10 as the unknown value goes from 0 to 25. Three dots mark effects of 10, 0 and minus 5.](causal-inference_files/figure-html/individual-effect-not-identified-plot-1.png)](causal-inference_files/figure-html/individual-effect-not-identified-plot-1.png "Figure 1.3: Individual causal effect of unit 1 in Example 1.3, for each possible value of its unknown blood pressure reduction without medication. The dots mark the three values in the text.")
@@ -661,8 +658,7 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > >     linetype = "dashed"
 > >   ) +
 > >   ggplot2::geom_point(size = 3) +
-> >   ggplot2::labs(x = "Average effect (mmHg)", y = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Average effect (mmHg)", y = NULL)
 > > ```
 > >
 > > [![Dot plot of three average effects between dashed lines at 4 mmHg for mild and 12 mmHg for severe hypertension. The effect on the untreated is 5.6, the effect on everyone is 7.2, and the effect on the treated is 9.6 mmHg.](causal-inference_files/figure-html/estimands-differ-plot-1.png)](causal-inference_files/figure-html/estimands-differ-plot-1.png "Figure 1.4: Average effect of the medication in three groups of patients, in Example 1.8. Dashed lines mark the effects in mild (4 mmHg) and severe (12 mmHg) hypertension.")
@@ -900,7 +896,6 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 > >     x = "Age (years)", y = "Fitted risk of CHD",
 > >     color = "", fill = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1002,8 +997,7 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 > >   ggplot2::geom_text(ggplot2::aes(label = risk), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(group)) +
 > >   ggplot2::expand_limits(y = 0.11) +
-> >   ggplot2::labs(x = NULL, y = "Risk of lung cancer") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Risk of lung cancer")
 > > ```
 > >
 > > [![Bar chart of lung cancer risk for coffee drinkers and non-drinkers in three panels. The two bars are equal among nonsmokers, at 0.01, and among smokers, at 0.10. For everyone together, the bar for coffee drinkers is 0.055 and the bar for non-drinkers is 0.025.](causal-inference_files/figure-html/confounding-coffee-plot-1.png)](causal-inference_files/figure-html/confounding-coffee-plot-1.png "Figure 1.6: Risk of lung cancer by coffee drinking in the cohort of Example 1.13. Coffee drinkers and non-drinkers have the same risk within each smoking group, but not when the two groups are combined.")
@@ -1094,8 +1088,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >     x = "Blood pressure reduction (mmHg)",
 > >     y = "Unit",
 > >     colour = "Potential outcome"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Dot plot of two potential outcomes for each of three units. The recorded value, drawn as a ring, surrounds the outcome with medication for units 1 and 3 and the outcome without medication for unit 2.](causal-inference_files/figure-html/consistency-toy-plot-1.png)](causal-inference_files/figure-html/consistency-toy-plot-1.png "Figure 2.1: Blood pressure reduction of each unit with and without medication (colored dots), and its recorded value (rings), in Example 1.3.")
@@ -1149,8 +1142,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >     x = "Blood pressure reduction (mmHg)",
 > >     y = "Patient",
 > >     colour = "Dose taken"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Dot plot for four treated patients. The recorded reduction, drawn as a ring, surrounds the reduction on 20 mg for patients 1 and 2. It is 5 mmHg smaller for patient 3 and 4 mmHg smaller for patient 4, who both took 10 mg. Dashed lines join the two values.](causal-inference_files/figure-html/consistency-doses-plot-1.png)](causal-inference_files/figure-html/consistency-doses-plot-1.png "Figure 2.2: Reduction that each patient would have on 20 mg (dots) and recorded reduction (rings) in Example 2.2. Dashed lines join the two values.")
@@ -1248,8 +1240,7 @@ Three key assumptions are required to identify causal effects from observed data
 > >   ggplot2::geom_text(ggplot2::aes(label = mean_untreated), vjust = -0.4) +
 > >   ggplot2::facet_wrap(ggplot2::vars(severity)) +
 > >   ggplot2::expand_limits(y = 20) +
-> >   ggplot2::labs(x = "", y = "Mean outcome without treatment") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "", y = "Mean outcome without treatment")
 > > ```
 > >
 > > [![Bar chart of the mean outcome without treatment, for treated and untreated patients, in three panels. The two bars are equal among non-severe patients, at 8, and among severe patients, at 18. For everyone together, the bar for treated patients is 15 and the bar for untreated patients is 10.](causal-inference_files/figure-html/exchangeability-strata-plot-1.png)](causal-inference_files/figure-html/exchangeability-strata-plot-1.png "Figure 2.3: Mean outcome that the patients of Example 2.3 would have without treatment. The treated and the untreated patients have the same mean within each severity stratum, but not when the strata are combined.")
@@ -1472,8 +1463,7 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > >   ) +
 > >   ggplot2::geom_col(width = 0.6, color = "black") +
 > >   ggplot2::facet_wrap("assignment") +
-> >   ggplot2::scale_fill_grey(start = 1, end = 0.5) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::scale_fill_grey(start = 1, end = 0.5)
 > > ```
 > >
 > > [![Two panels of stacked bars that show the severity mix of the untreated and the treated patients. In the panel without randomization, 20% of the untreated and 70% of the treated patients are severe. In the panel with randomization, 40% of both groups are severe.](causal-inference_files/figure-html/rct-severity-mix-plot-1.png)](causal-inference_files/figure-html/rct-severity-mix-plot-1.png "Figure 3.1: Severity mix of the treatment group and the control group, in the population of Example 2.3 and after randomization. Randomization gives both groups the same mix.")
@@ -1606,8 +1596,7 @@ Two complications can remain even when we adjust for the variables that affect b
 > >   ggplot2::labs(
 > >     x = "Diet program",
 > >     y = "Mean reduction (mmHg)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Bar charts of the mean blood pressure reduction by group, in three panels. Among everyone, the program group has the larger reduction, 8.5 against 6.5 mmHg. Among people who lost 5 kg, and among people who did not, the program group has the smaller reduction: 11.4 against 13.3 mmHg, and 1.7 against 3.6 mmHg.](causal-inference_files/figure-html/rct-mediator-plot-1.png)](causal-inference_files/figure-html/rct-mediator-plot-1.png "Figure 3.2: Mean blood pressure reduction with and without the diet program in Example 3.3, among everyone, among people who lost 5 kg, and among people who did not.")
@@ -1803,7 +1792,6 @@ DAGs are used in causal inference to:
 > >   ) +
 > >   ggplot2::scale_color_viridis_c(end = 0.9) +
 > >   ggplot2::labs(x = "Exposure X", y = "Outcome Y", color = "Collider L") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1842,8 +1830,7 @@ DAGs are used in causal inference to:
 > >   ggplot2::labs(
 > >     x = "Odds ratio for locomotor and respiratory disease (log scale)",
 > >     y = NULL
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two points on a logarithmic odds ratio axis. The point for the general population, at about 1.06, lies next to the dashed line at 1. The point for the hospitalized people, at about 4.06, lies far to the right of it.](causal-inference_files/figure-html/collider-selection-plot-1.png)](causal-inference_files/figure-html/collider-selection-plot-1.png "Figure 4.3: Odds ratio for the association between locomotor disease and respiratory disease, among hospitalized people and in the general population [@catalogofbias_collider]. The dashed line marks no association.")
@@ -2049,8 +2036,7 @@ In [Figure 4.5](#fig-hers-ldl-change), the two groups start with nearly the sam
 >   ) +
 >   ggplot2::labs(
 >     x = NULL, y = "Mean LDL (mg/dL)", color = NULL, shape = NULL
->   ) +
->   ggplot2::theme_bw()
+>   )
 > ```
 >
 > [![Mean LDL cholesterol at baseline and at year 1, one line for each assigned treatment. Both lines start near 145 milligrams per deciliter. At year 1 the placebo line is near 140 and the hormone therapy line is near 125.](causal-inference_files/figure-html/hers-ldl-change-plot-1.png)](causal-inference_files/figure-html/hers-ldl-change-plot-1.png "Figure 4.5: Mean LDL in HERS at baseline and after one year, with 95% confidence intervals. The two groups were alike at baseline and differed after a year of treatment.")
@@ -2305,7 +2291,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 >
 > **Definition 5.1 (G-computation estimator, direct standardization estimator)**
 >
-> Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}$, and [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}})$. The **G-computation estimator**, also called the **direct standardization estimator**, of the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the fitted values that all $n$ individuals would have at [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a$, each with their own [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i$ [\[2, Ch. 13\]](#ref-hernan2020causal), [\[27\]](#ref-robins1986new):
+> Let $Y$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), $A$ the binary [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors). Fit a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}}$, and denote its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}})$. The **G-computation estimator**, also called the **direct standardization estimator**, of the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the fitted values that all $n$ individuals would have at treatment level $a$, each with their own covariates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i$ [\[2, Ch. 13\]](#ref-hernan2020causal), [\[27\]](#ref-robins1986new):
 >
 > $$\widehat{{\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^{n} \hat{\mu}(a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)
 > \tag{5.5}$$
@@ -2323,7 +2309,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 >
 > **Example 5.2 (Type A behavior and blood pressure)**
 >
-> In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), let $A$ indicate Type A behavior, let $Y$ be systolic blood pressure in mm Hg, and let $L$ be the age group. We fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) that has its own [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each behavior type in each age group. Then we [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every man’s blood pressure twice, as if he were Type A and as if he were Type B, and average each set of [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction):
+> In the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the Western Collaborative Group Study (WCGS) [\[14\]](#ref-rosenman1975coronary), let $A$ indicate Type A behavior, and let $Y$ be systolic blood pressure in mm Hg. Let the only [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ be the age group. We fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) that has its own [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for each behavior type in each age group. Then we [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) every man’s blood pressure twice, as if he were Type A and as if he were Type B, and average each set of [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction):
 >
 > Show R code
 >
@@ -3164,8 +3150,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::geom_col(width = 0.6) +
 > >   ggplot2::facet_wrap(ggplot2::vars(panel)) +
 > >   ggplot2::scale_y_continuous(labels = scales::percent) +
-> >   ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL) +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Share of the group", fill = NULL)
 > > ```
 > >
 > > [![Stacked bars of the mix of covariate patterns among treated and untreated patients, in two panels. Among all patients, the two bars differ. Among patients with a propensity score of 0.5, the two bars are the same.](causal-inference_files/figure-html/balancing-score-plot-1.png)](causal-inference_files/figure-html/balancing-score-plot-1.png "Figure 6.1: Mix of severity and age among treated and untreated patients in Example 6.2. The two bars match in the right panel only.")
@@ -3187,8 +3172,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > >   ggplot2::aes(x = arm, y = share) +
 > >   ggplot2::geom_col(width = 0.5) +
 > >   ggplot2::scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
-> >   ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Aged 65 or over, among mild patients")
 > > ```
 > >
 > > [![Bars of the share of mild patients who are 65 or over. The bar for treated patients is near 70 percent, and the bar for untreated patients is near 40 percent.](causal-inference_files/figure-html/not-balancing-score-plot-1.png)](causal-inference_files/figure-html/not-balancing-score-plot-1.png "Figure 6.2: Age of the mild patients in Example 6.2, by treatment. Knowing that a patient is mild does not make age independent of treatment.")
@@ -3472,7 +3456,6 @@ There are four main ways to use the propensity score:
 > >   ggplot2::facet_wrap(ggplot2::vars(weighting)) +
 > >   ggplot2::scale_fill_viridis_d(end = 0.8) +
 > >   ggplot2::labs(x = "", y = "Proportion of the group", fill = "") +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -3569,8 +3552,7 @@ In [Figure 6.5](#fig-ps-wcgs), the [propensity scores](#def-propensity-score) o
 >     labels = c("Type B", "Type A"),
 >     name = "Behavior type"
 >   ) +
->   labs(x = "Estimated propensity score", y = "Count") +
->   theme_bw()
+>   labs(x = "Estimated propensity score", y = "Count")
 > ```
 >
 > [![Two overlapping histograms of estimated propensity scores, for Type A and Type B men. Both cover about the same range, from below 0.4 to about 0.7, and the Type A histogram sits a little further right.](causal-inference_files/figure-html/unnamed-chunk-6-1.png)](causal-inference_files/figure-html/unnamed-chunk-6-1.png "Figure 6.5: Estimated propensity scores by behavior type in the WCGS study. Good overlap between the two groups (the overlap or common support assumption) supports positivity.")
@@ -3614,8 +3596,7 @@ If the model is right, the weighted groups have about the same [mean](https://mo
 >   labs(
 >     x = "Type A mean minus Type B mean, in standard deviations",
 >     y = NULL, color = NULL, shape = NULL
->   ) +
->   theme_bw()
+>   )
 > ```
 >
 > [![Dot plot of the gap between Type A and Type B men in five covariates. Before weighting, all five gaps are between about 0.05 and 0.2 standard deviations. After weighting, the gaps in age, BMI, blood pressure and cholesterol are at 0, and the gap in smoking is about 0.1.](causal-inference_files/figure-html/ps-wcgs-balance-1.png)](causal-inference_files/figure-html/ps-wcgs-balance-1.png "Figure 6.6: Gaps between Type A and Type B men in the WCGS study, before and after weighting, in standard deviations of each covariate.")

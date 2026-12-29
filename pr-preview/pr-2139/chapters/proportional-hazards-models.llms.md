@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1480,7 +1480,6 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > >     y = "Cumulative hazard of relapse",
 > >     color = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1542,7 +1541,6 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > >     y = "Log cumulative hazard of relapse",
 > >     color = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1675,7 +1673,6 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > >     y = "Probability of staying in remission",
 > >     color = ""
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
@@ -1897,7 +1894,6 @@ bmt_curves <- tibble(
 >     y = "Ratio of cumulative hazards",
 >     color = NULL
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > bmt_ratio_plot
 > ```
@@ -1943,7 +1939,6 @@ It is hard to judge by eye whether curves are [proportional](https://morrison-la
 >     y = "Cumulative hazard",
 >     color = NULL, fill = NULL
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > plot_cuhaz_bmt
 > ```
@@ -2000,7 +1995,6 @@ bmt_smooth <- lapply(levels(bmt$group), \(g) {
 >     y = "Smoothed hazard (per day)",
 >     color = NULL
 >   ) +
->   theme_bw() +
 >   theme(legend.position = "bottom")
 > ```
 >
@@ -2178,7 +2172,6 @@ Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection
 > >     )
 > >   ) +
 > >   labs(x = "Years since randomization", y = "", colour = "") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >

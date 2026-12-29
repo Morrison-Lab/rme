@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -647,7 +647,6 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >     x = "Gestational age (weeks)",
 > >     y = "Weight in the first fitted value"
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -855,8 +854,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >   labs(
 > >     x = "Leverage",
 > >     y = "Standard deviation of the residual (grams)"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Standard deviation of the residual against leverage. The 24 points lie close to a falling curve, from about 173 grams at leverage 0.09 to about 143 grams at leverage 0.37. A dashed horizontal line at about 181 grams lies above all of them.](linear-model-diagnostics_files/figure-html/resid-moments-sim-plot-1.png)](linear-model-diagnostics_files/figure-html/resid-moments-sim-plot-1.png "Figure 2.4: Simulated standard deviations of the residuals (dots), the values from Equation 2.17 (blue curve), and \hat{\sigma} (dashed line)")
@@ -904,7 +902,6 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > >     colour = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1007,7 +1004,6 @@ resid(bw_lm2)
 >     shape = sex,
 >     col = sex
 >   )) +
->   theme_bw() +
 >   xlab("Gestational age (weeks)") +
 >   ylab("residuals (grams)") +
 >   theme(legend.position = "bottom") +
@@ -1328,7 +1324,6 @@ In [Figure 3.1](#fig-rstandard-compare), the two calculations agree for every b
 >   aes(x = manual, y = automatic) +
 >   geom_abline(intercept = 0, slope = 1, col = "red") +
 >   geom_point() +
->   theme_bw() +
 >   coord_equal() +
 >   labs(
 >     x = "resid(bw_lm2) / (sigma(bw_lm2) * sqrt(1 - h_ii))",
@@ -1382,7 +1377,6 @@ Now let’s build [histograms](https://morrison-lab.github.io/sds/exploratory-de
 >   ggplot() +
 >   aes(x = resid_lm2) +
 >   geom_histogram(bins = 30) +
->   theme_bw() +
 >   labs(x = "Residual (grams)", y = "Number of babies")
 > ```
 >
@@ -1403,7 +1397,6 @@ Hard to tell with this small amount of data, but I’m a bit concerned that the 
 >   ggplot() +
 >   aes(x = std_resid_lm2) +
 >   geom_histogram(bins = 30) +
->   theme_bw() +
 >   labs(x = "Standardized residual", y = "Number of babies")
 > ```
 >
@@ -1438,8 +1431,7 @@ The two [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.
 > tibble::tibble(resid = hers_resid_values) |>
 >   ggplot(aes(x = resid)) +
 >   geom_histogram(binwidth = 10) +
->   labs(x = "Residual (mg/dL)", y = "Number of women") +
->   theme_bw()
+>   labs(x = "Residual (mg/dL)", y = "Number of women")
 > ```
 >
 > [![Histogram of residuals with one peak a little to the left of 0, at about -10 mg/dL. The left side ends near -110, and the right side has a long thin tail that reaches past 250.](linear-model-diagnostics_files/figure-html/unnamed-chunk-23-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-23-1.png "Figure 3.4: Residuals of the HERS interaction model with an intercept term, with bars 10 mg/dL wide, chosen to show the right tail")
@@ -1454,8 +1446,7 @@ The two [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.
 > tibble::tibble(std_resid = hers_std_resid) |>
 >   ggplot(aes(x = std_resid)) +
 >   geom_histogram(binwidth = 0.25) +
->   labs(x = "Standardized residual", y = "Number of women") +
->   theme_bw()
+>   labs(x = "Standardized residual", y = "Number of women")
 > ```
 >
 > [![Histogram of standardized residuals with one peak slightly to the left of 0. The left side ends near -3, and the right side has a long thin tail that reaches past 6.](linear-model-diagnostics_files/figure-html/unnamed-chunk-24-1.png)](linear-model-diagnostics_files/figure-html/unnamed-chunk-24-1.png "Figure 3.5: Standardized residuals of the HERS interaction model with an intercept term, with bars of width 0.25, chosen to show the right tail")
@@ -1781,7 +1772,6 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > >     values = c("Standardized residuals" = "black", Gaussian = "red3")
 > >   ) +
 > >   labs(x = "Standardized residual", y = "", colour = "") +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1858,7 +1848,6 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > >     y = "",
 > >     colour = ""
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -3467,7 +3456,6 @@ If the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-n
 > >     y = "Cholesterol (mg/dL)",
 > >     linetype = "Fitted line"
 > >   ) +
-> >   ggplot2::theme_bw() +
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >

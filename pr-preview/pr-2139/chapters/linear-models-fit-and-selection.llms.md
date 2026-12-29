@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 20:54:51 (UTC)
+Last modified: 2026-12-29: 21:22:11 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -382,8 +382,7 @@ The term “full model” has a second use: in model selection, it often means t
 > >     fun = mean, geom = "crossbar", width = 0.3, color = "#D55E00"
 > >   ) +
 > >   ggplot2::geom_point(size = 2) +
-> >   ggplot2::labs(x = "Covariate x", y = "Outcome y") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Covariate x", y = "Outcome y")
 > > ```
 > >
 > > [![Six dots, two at each covariate value 0, 1, and 2. A short horizontal bar halfway between each pair marks its mean. The bars are at 2, 6, and 7, and a dashed straight line misses all three.](linear-models-fit-and-selection_files/figure-html/saturated-model-plot-1.png)](linear-models-fit-and-selection_files/figure-html/saturated-model-plot-1.png "Figure 1.1: Six hypothetical observations (dots). The bars mark the fitted values of the saturated model, and the dashed line is the least-squares straight line.")
@@ -639,8 +638,7 @@ The likelihood ratio statistics computed with [`lrtest()`](https://rdrr.io/pkg/l
 > >   geom_point(aes(y = fitted), shape = 95, size = 8, color = "#D55E00") +
 > >   geom_point(position = dodge, size = 2) +
 > >   facet_wrap(~model) +
-> >   labs(x = "Covariate x", y = "Outcome y") +
-> >   theme_bw()
+> >   labs(x = "Covariate x", y = "Outcome y")
 > > ```
 > >
 > > [![Three panels with the same six dots, two at each covariate value. A vertical line joins each dot to its fitted value. The lines are short in the saturated panel, where the fitted values are 2, 6, and 7, a little longer for the straight line, and longest in the null panel, where every fitted value is 5.](linear-models-fit-and-selection_files/figure-html/deviance-small-data-plot-1.png)](linear-models-fit-and-selection_files/figure-html/deviance-small-data-plot-1.png "Figure 1.4: Six hypothetical observations (dots) and their fitted values in three models (bars). The residual sum of squares of a model adds the squared lengths of its vertical lines.")
@@ -1230,8 +1228,7 @@ This formula is [proved from grouped counts](https://morrison-lab.github.io/sds/
 > >   aes(x = dose) +
 > >   geom_line(aes(y = p_hat), data = beetle_grid, color = "#D55E00") +
 > >   geom_point(aes(y = died / n)) +
-> >   labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died") +
-> >   theme_bw()
+> >   labs(x = "Dose (log10 CS2 mg/L)", y = "Proportion that died")
 > > ```
 > >
 > > [![Scatter plot of the proportion of beetles that died against dose, for eight dose groups, with an S-shaped fitted curve. The proportion rises from about 0.1 at the lowest dose to 1 at the highest dose. The points lie close to the curve. The third and fourth points lie below the curve, and the last four lie on or very near it.](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png)](linear-models-fit-and-selection_files/figure-html/unnamed-chunk-26-1.png "Figure 1.8: The fitted logistic regression curve follows  the observed proportions of beetles that died.")
@@ -1296,7 +1293,6 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 > >   scale_color_manual(values = c(Observed = "black", Fitted = "#D55E00")) +
 > >   scale_x_continuous(breaks = 0:2) +
 > >   labs(x = "Covariate, x", y = "Outcome, y", shape = NULL, color = NULL) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
@@ -1747,7 +1743,6 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > >     color = NULL,
 > >     linetype = NULL
 > >   ) +
-> >   theme_bw() +
 > >   theme(legend.position = "bottom")
 > > ```
 > >
