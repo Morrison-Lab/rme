@@ -5,7 +5,7 @@
 In a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [observations](@sds:def-observation),
 let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
-and let $\ubf{\veps}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\eps_i$.
+and let $\ubf{\vnoise}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\noise_i$.
 Then the [score function](@sds:def-score) is the [sum](@mds:def-summation) of the [covariate vectors](#def-predictors),
 each times its observation's error.
 This sum is the [transposed](@lads:def-transpose) design matrix times the vector of errors:
@@ -13,9 +13,9 @@ This sum is the [transposed](@lads:def-transpose) design matrix times the vector
 $$
 \ba
 \brown{\scorev(\vb)}
-&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
+&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1}
 \\
-&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
+&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}}
 \ea
 $$ {#eq-logit-score}
 
@@ -29,13 +29,13 @@ $$
 \brown{\scorev(\vb)} &= \sumin \magenta{\scorei(\vb)}
 && \text{(the score decomposes over observations)}
 \\
-&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\eps_i}{1 \times 1}
+&= \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1}
 && \text{(score component for one observation)}
 \\
-&= \ubf{\pmat{\vx_1 & \cdots & \vx_{\nobs}}}{(p+1) \times \nobs} \ubf{\pmat{\eps_1 \\ \vdots \\ \eps_{\nobs}}}{\nobs \times 1}
+&= \ubf{\pmat{\vx_1 & \cdots & \vx_{\nobs}}}{(p+1) \times \nobs} \ubf{\pmat{\noise_1 \\ \vdots \\ \noise_{\nobs}}}{\nobs \times 1}
 && \text{(definition of matrix-vector multiplication)}
 \\
-&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\veps}{\nobs \times 1}}
+&= \brown{\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}}
 && \text{(the columns of } \tp{\mX} \text{ are the rows of } \mX \text{)}
 \ea
 $$ {#eq-logit-score-proof}
