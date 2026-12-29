@@ -91,7 +91,6 @@ ggplot(curves) +
     )
   ) +
   labs(x = "Years since randomization", y = "", colour = "") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

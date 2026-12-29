@@ -35,7 +35,6 @@ ggplot2::ggplot(relapse_log_lines) +
     y = "Log cumulative hazard of relapse",
     color = ""
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

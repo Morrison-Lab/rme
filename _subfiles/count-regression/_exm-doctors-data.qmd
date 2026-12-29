@@ -60,7 +60,6 @@ ggplot(doctors) +
     x = "Age (years)", y = "Deaths per 100,000 person-years",
     color = NULL, shape = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

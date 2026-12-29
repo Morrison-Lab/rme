@@ -50,7 +50,6 @@ ggplot(expected) +
     y = "Participants (square-root scale)",
     color = NULL, shape = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom") +
   guides(color = guide_legend(nrow = 2), shape = guide_legend(nrow = 2))
 ```

@@ -62,7 +62,6 @@ ggplot2::ggplot(relapse_surv_lines) +
     y = "Probability of staying in remission",
     color = ""
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

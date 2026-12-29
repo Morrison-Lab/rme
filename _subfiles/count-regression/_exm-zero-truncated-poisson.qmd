@@ -37,7 +37,6 @@ ggplot(ztp_data) +
   aes(x = factor(y), y = probability, fill = distribution) +
   geom_col(position = "dodge") +
   labs(x = "Count", y = "Probability", fill = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

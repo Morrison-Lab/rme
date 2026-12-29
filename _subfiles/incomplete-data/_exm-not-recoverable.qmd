@@ -61,7 +61,6 @@ data.frame(
     guide = ggplot2::guide_legend(reverse = TRUE, nrow = 2)
   ) +
   ggplot2::labs(x = "Percent of women", y = "Population", fill = NULL) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

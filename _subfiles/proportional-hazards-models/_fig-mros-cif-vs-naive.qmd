@@ -33,7 +33,6 @@ ggplot(bind_rows(naive_df, proper_df)) +
     y = "Estimated probability of fracture",
     color = "Method", fill = "Method"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

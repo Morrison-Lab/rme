@@ -87,7 +87,6 @@ ggplot(residual_curves) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_point(size = 2.5) +
   labs(x = "Observed count", y = "Residual", color = NULL, shape = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

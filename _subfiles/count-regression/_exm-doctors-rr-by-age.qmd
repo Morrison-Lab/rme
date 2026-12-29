@@ -54,7 +54,6 @@ ggplot(rr_by_age) +
   geom_point(aes(y = observed, color = "Observed"), shape = 17, size = 2.5) +
   scale_y_log10() +
   labs(x = "Age (years)", y = "Rate ratio", color = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

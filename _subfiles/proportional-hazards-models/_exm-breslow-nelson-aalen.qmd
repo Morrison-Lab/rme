@@ -53,7 +53,6 @@ ggplot2::ggplot(cox_four_steps) +
     color = NULL,
     linetype = NULL
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

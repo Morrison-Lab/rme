@@ -21,7 +21,6 @@ ggplot(cif_df) +
     y = "Cumulative incidence",
     color = "Event type", fill = "Event type"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

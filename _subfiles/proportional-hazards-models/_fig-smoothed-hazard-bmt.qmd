@@ -18,7 +18,6 @@ ggplot(bmt_smooth) +
     y = "Smoothed hazard (per day)",
     color = NULL
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

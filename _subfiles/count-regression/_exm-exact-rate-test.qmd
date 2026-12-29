@@ -48,7 +48,6 @@ data.frame(d = 0:m_young, p = p_null) |>
     name = "Compared with 32 deaths"
   ) +
   labs(x = "Deaths among smokers", y = "Probability") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

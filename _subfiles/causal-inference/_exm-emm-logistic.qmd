@@ -68,7 +68,6 @@ ggplot2::ggplot(emm_grid) +
     x = "Age (years)", y = "Fitted risk of CHD",
     color = "", fill = ""
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
