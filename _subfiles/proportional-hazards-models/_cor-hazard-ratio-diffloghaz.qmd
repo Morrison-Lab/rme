@@ -1,8 +1,14 @@
 :::{#cor-hazard-ratio-diffloghaz}
 
-#### Hazard ratio vs difference of log-hazards
+#### The hazard ratio is the exponential of the difference in log-hazards
 
-$$\hr(t| \vx : \vxs) = \expf{\diffloghaz(t|\vx: \vxs)}$$
+Under the conditions of @thm-diff-loghaz,
+the [hazard ratio](#def-hazard-ratio) comparing the [covariate pattern](@sds:def-covariate-pattern) $\vx$ to $\vxs$ at time $t$
+is the [exponential function](@mds:def-exponential-function) of the [difference in log-hazards](#def-diffloghaz):
+
+$$
+\hrf{t \given \vx : \vxs} = \expf{\conddiffloghaz{t}{\vx : \vxs}}
+$$ {#eq-hazard-ratio-diffloghaz}
 
 :::
 
@@ -10,13 +16,14 @@ $$\hr(t| \vx : \vxs) = \expf{\diffloghaz(t|\vx: \vxs)}$$
 
 ::: proof
 
-This derivation uses @thm-diff-loghaz.
-
 $$
 \ba
-\hr(t| \vx : \vxs)
-&= \expf{\logf{\hr(t| \vx : \vxs)}} && \text{(inverse relationship between exponential and logarithm)} \\
-&= \expf{\diffloghaz(t|\vx: \vxs)} && \text{(applying the log-hazard-difference theorem)}
+\hrf{t \given \vx : \vxs}
+&= \expf{\logf{\hrf{t \given \vx : \vxs}}}
+\\ &\quad \text{(the exponential function inverts the logarithm)}
+\\
+&= \expf{\conddiffloghaz{t}{\vx : \vxs}}
+\\ &\quad \text{(the log-hazard-difference theorem)}
 \ea
 $$ {#eq-hazard-ratio-vs-difference-of-1}
 
