@@ -14,13 +14,13 @@ For each distinct [event](@pds:def-event) time $t_i$ in the [data](@sds:def-data
 - $\ehazfactorf{\vx_k} = \expf{\dprod{\vx_k}{\evb}}$ is the [risk score](#def-risk-score) of subject $k$ at $\evb$.
 
 The **Breslow estimator**, also called **Breslow's estimator**,
-is the [estimator](@sds:def-estimator) of the [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$
+is the [estimator](@sds:def-estimator) of the [baseline cumulative hazard](#def-base-cuhaz) $\basecuhazf{t}$
 that adds up, over the event times up to and including $t$,
 the number of events divided by the [total](@mds:def-summation) risk score of the risk set
 [@klein2003survival, p. 283]:
 
 $$
-\teal{\ecuhaz_0(t)} \eqdef
+\teal{\ebasecuhazf{t}} \eqdef
 \sum_{t_i \le t} \frac{d_i}{\sum_{k \in \risksetf{t_i}} \red{\ehazfactorf{\vx_k}}}
 $$ {#eq-breslow-baseline-cuhaz-est}
 

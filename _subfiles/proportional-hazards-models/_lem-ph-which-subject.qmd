@@ -28,7 +28,7 @@ $$
 &\approx q_{(i)}(t_i) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 && \text{(close to 1)}
 \\
-&\approx \teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&\approx \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 && \text{(single-subject failure probability)}
 \ea
 $$ {#eq-ph-only-failure}
@@ -44,7 +44,7 @@ $$
 &= \frac{\condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}}{\condPr{N_{t_i} = 1}{\risksetf{t_i}}}
 && \text{(divide by "whether")}
 \\
-&\approx \frac{\teal{\haz_0(t_i)\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}}}{\teal{\haz_0(t_i)\,\Delta t}\;\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&\approx \frac{\teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}}}{\teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 && \text{(substitute both factors)}
 \\
 &= \frac{\red{\hazfactorf{\vx_{(i)}}}}{\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->

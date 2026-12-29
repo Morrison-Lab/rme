@@ -6,7 +6,7 @@ Subject 4 fails at year 2,
 and subject 2 fails at year 4.
 Subjects 1 and 3 are [censored](#def-right-censor) at year 5.
 
-Suppose that $\cuhaz_0$ jumps by 0.10 at year 2, by 0.05 at year 3, and by 0.15 at year 4.
+Suppose that $\basecuhaz$ jumps by 0.10 at year 2, by 0.05 at year 3, and by 0.15 at year 4.
 No subject fails at year 3,
 so the step function $\tilde{\cuhaz}_0$ leaves out that jump (@fig-ph-breslow-point-mass).
 Subjects 1, 2, and 3 are still followed after year 3.
@@ -15,7 +15,7 @@ and the [ratio](@mds:def-ratio) of the two [likelihoods](@sds:def-lik) is:
 
 $$
 \ba
-\frac{\Likf{\vb, \tilde{\cuhaz}_0}}{\Likf{\vb, \cuhaz_0}}
+\frac{\Likf{\vb, \tilde{\cuhaz}_0}}{\Likf{\vb, \basecuhaz}}
 &= \expf{\teal{0.05} \cd \red{1}} \cd \expf{\teal{0.05} \cd \red{2}} \cd \expf{\teal{0.05} \cd \red{3}}
 && \text{(cancel the equal factors)}
 \\
