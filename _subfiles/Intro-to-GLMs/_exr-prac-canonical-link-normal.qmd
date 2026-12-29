@@ -1,16 +1,8 @@
 ::: {#exr-prac-canonical-link-normal}
 #### Canonical link of the Gaussian distribution
 
-Consider $\Outvar \sim \ndist{\mean, \ss}$.
+Let the [outcome](#def-outcome) $\Outvar$ have a [Gaussian distribution](@pds:def-normal) with [mean](@pds:def-expectation) $\mean$ and [variance](@pds:def-variance) $\ss$, $\Outvar \sim \ndist{\mean, \ss}$.
 
-State the [canonical link function](#def-canonical-link),
+Find the [canonical link](#def-canonical-link),
 as in [Exercise @exr-prac-canonical-link].
-:::
-
-{{< slidebreak >}}
-
-::: {.solution}
-
-The [canonical link](#def-canonical-link) is $\linkf{\mean} = \mean$ (identity). <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity -->
-
 :::

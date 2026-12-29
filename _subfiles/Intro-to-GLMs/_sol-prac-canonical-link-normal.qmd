@@ -1,0 +1,12 @@
+::: {#sol-prac-canonical-link-normal}
+In the last line of the [exponential dispersion form of the Gaussian distribution](#eq-edf-gaussian-form),
+the [outcome](#def-outcome) $\outvar$ is multiplied by $\mean$,
+and the product is divided by $\ss$.
+That divisor is the [dispersion parameter](#def-dispersion-parameter),
+and the [natural parameter](#def-natural-parameter) is the mean itself.
+The [canonical link](#def-canonical-link) is therefore the [identity link](#def-link-function):
+
+$$
+\linkf{\mean} = \mean
+$$ {#eq-prac-canonical-link-normal}
+:::
