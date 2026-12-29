@@ -1,0 +1,37 @@
+:::{#cor-ph-one-unit}
+
+#### The exponential of a coefficient is the hazard ratio for a one-unit difference
+
+Under the conditions of @thm-ph-one-covariate,
+suppose that $\predvar_j$ is one unit larger in $\vx$ than in $\vxs$.
+Then the [hazard ratio](#def-hazard-ratio) is the [exponential](@mds:def-exponential-function)
+of the [coefficient](#def-linear-predictor) $\regcoef_j$:
+
+$$
+\hrf{t \given \vx : \vxs} = \expf{\regcoef_j}
+$$ {#eq-ph-one-unit}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\hrf{t \given \vx : \vxs}
+&= \expf{\logf{\hrf{t \given \vx : \vxs}}}
+\\ &\quad \text{(the exponential function inverts the logarithm)}
+\\
+&= \expf{\devof{\predvar_j}{\predvar^*_j} \cd \regcoef_j}
+\\ &\quad \text{(log hazard ratio for one covariate)}
+\\
+&= \expf{1 \cd \regcoef_j}
+\\ &\quad \text{(the difference is one unit)}
+\\
+&= \expf{\regcoef_j}
+\\ &\quad \text{(multiply by 1)}
+\ea
+$$ {#eq-ph-one-unit-proof}
+
+:::

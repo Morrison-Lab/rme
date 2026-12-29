@@ -1,0 +1,82 @@
+:::{#exm-ph-one-covariate}
+
+#### White blood cells and leukemia relapse
+
+The `anderson` [data](@sds:def-data-set) come from the [6-MP leukemia trial](#exm-6mp-leukemia).
+They record two [covariates](@sds:def-covariate) for each patient:
+
+- `rx`: the [treatment](@pds:def-exposure), which is `standard` for placebo and `new` for 6-MP <!-- check-serial-comma: allow -->
+- `logwbc`: the [logarithm](@mds:def-natural-log) of the patient's white blood cell measurement
+
+A [proportional hazards model](#def-ph-model) with both covariates has these [estimated coefficients](@sds:def-mle):
+
+```{r}
+#| label: ph-wbc-fit
+#| code-fold: show
+wbc_cox <- survival::coxph(surv ~ rx + logwbc, data = anderson)
+coef(wbc_cox) |> round(3)
+```
+
+```{r}
+#| label: ph-wbc-values
+#| code-fold: true
+beta_new <- unname(coef(wbc_cox)["rxnew"])
+beta_wbc <- unname(coef(wbc_cox)["logwbc"])
+log_hr_half <- 0.5 * beta_wbc
+c(half_unit = log_hr_half, one_unit = beta_wbc) |> round(2)
+```
+
+Consider two patients on the same treatment,
+one with `logwbc` equal to 3.5 and the other with `logwbc` equal to 3.
+The [estimated](@sds:def-estimate) [log hazard ratio](#def-diffloghaz) of relapse for the first patient compared with the second is:
+
+$$
+\ba
+\devof{3.5}{3} \cd `r round(beta_wbc, 2)`
+&= 0.5 \cd `r round(beta_wbc, 2)`
+&& \text{(subtract)}
+\\
+&\approx `r round(log_hr_half, 2)`
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-ph-one-covariate}
+
+@fig-ph-one-covariate shows the log hazard ratio as a straight line in `logwbc`.
+
+::::{#fig-ph-one-covariate}
+
+```{r}
+#| label: ph-wbc-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Log hazard ratio of relapse compared with a placebo patient whose
+#|   log white blood cell measurement is 3, against that log measurement
+#|   from 1.5 to 5. Two parallel rising lines cross the plot, one for
+#|   placebo and a lower one for 6-MP.
+wbc_lines <- tidyr::expand_grid(
+  logwbc = seq(1.5, 5, by = 0.5),
+  arm = c("placebo", "6-MP")
+) |>
+  dplyr::mutate(
+    log_hr = beta_wbc * (logwbc - 3) + beta_new * (arm == "6-MP")
+  )
+ggplot2::ggplot(wbc_lines) +
+  ggplot2::aes(x = logwbc, y = log_hr, color = arm, linetype = arm) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = "Log of the white blood cell measurement",
+    y = "Log hazard ratio of relapse",
+    color = "Treatment",
+    linetype = "Treatment"
+  )
+```
+
+[Estimated](@sds:def-estimate) [log hazard ratio](#def-diffloghaz) of leukemia relapse,
+compared with a patient on placebo whose `logwbc` is 3.
+Both lines have [slope](@mds:def-slope) `r round(beta_wbc, 2)`,
+the [coefficient](#def-linear-predictor) of `logwbc`.
+
+::::
+
+:::

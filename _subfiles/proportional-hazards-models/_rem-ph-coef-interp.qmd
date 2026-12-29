@@ -1,0 +1,14 @@
+:::{#rem-ph-coef-interp}
+
+#### Reading a coefficient with the general procedure
+
+The [general procedure for interpreting a regression coefficient](#def-coef-interp-procedure)
+leads to the same reading of $\regcoef_j$ as @thm-ph-one-covariate.
+Its [linear predictor](#def-linear-predictor) here is $\conddiffloghaz{t}{\vx} = \reglincomb$.
+If the [covariate](@sds:def-covariate) $\predvar_j$ is [continuous](@sds:def-continuous-var),
+[differentiate](@mds:def-derivative) $\reglincomb$ with respect to $\predvar_j$.
+If $\predvar_j$ is [discrete](@sds:def-discrete-var),
+take the [difference](@mds:def-signed-difference) for one unit.
+Either way, the values of the other covariates stay the same.
+
+:::

@@ -1,0 +1,44 @@
+:::{#thm-ph-one-covariate}
+
+#### The log hazard ratio for one covariate is the covariate's difference times its coefficient
+
+In a [proportional hazards model](#def-ph-model) with [coefficient vector](#def-linear-predictor) $\vb$,
+let $\vx$ and $\vxs$ be two [covariate patterns](@sds:def-covariate-pattern)
+that have different values of only one [covariate](@sds:def-covariate), $\predvar_j$.
+Then the [log hazard ratio](#def-diffloghaz) is the [difference](@mds:def-signed-difference) in $\predvar_j$
+times the [coefficient](#def-linear-predictor) $\regcoef_j$:
+
+$$
+\logf{\hrf{t \given \vx : \vxs}} = \devof{\predvar_j}{\predvar^*_j} \cd \regcoef_j
+$$ {#eq-ph-one-covariate}
+
+That is, the log hazard ratio is [proportional](@mds:def-proportional) to the difference in $\predvar_j$,
+and the constant of proportionality is $\regcoef_j$.
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+The second step uses @thm-diff-loghaz-lincom.
+Here, $p$ [denotes](@mcs:def-denotes) the number of [covariates](@sds:def-covariate).
+
+$$
+\ba
+\logf{\hrf{t \given \vx : \vxs}}
+&= \logf{\frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}}
+\\ &\quad \text{(definition of the hazard ratio)}
+\\
+&= \dprod{\devof{\vx}{\vxs}}{\vb}
+\\ &\quad \text{(log hazard ratio in a proportional hazards model)}
+\\
+&= \sumtof{k}{p}{\devof{\predvar_k}{\predvar^*_k} \cd \regcoef_k}
+\\ &\quad \text{(definition of the dot product)}
+\\
+&= \devof{\predvar_j}{\predvar^*_j} \cd \regcoef_j
+\\ &\quad \text{(every other difference is 0)}
+\ea
+$$ {#eq-ph-one-covariate-proof}
+
+:::

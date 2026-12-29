@@ -1,0 +1,19 @@
+:::{#rem-ph-log-hazard-shift}
+
+#### Covariates shift the log-hazard curve up or down
+
+<!-- one-point-remark-ok: both paragraphs explain that covariates shift the log-hazard curve -->
+
+In a [proportional hazards model](#def-ph-model),
+@eq-ph-lincomp shows that [covariate](@sds:def-covariate) effects combine by addition in the [log-hazard](#def-loghaz):
+
+$$
+\logf{\condhaz{t}{\vx}} = \logf{\basehazf{t}} + \reglincomb
+$$ {#eq-ph-log-hazard-shift}
+
+The term $\reglincomb$ does not depend on time.
+The log-hazard curves for two [covariate patterns](@sds:def-covariate-pattern) are therefore vertical shifts of each other,
+as in @fig-ph-lincomp.
+Wikipedia's article on the model explains [why it is called "proportional"](https://en.wikipedia.org/wiki/Proportional_hazards_model#Why_it_is_called_%22proportional%22).
+
+:::

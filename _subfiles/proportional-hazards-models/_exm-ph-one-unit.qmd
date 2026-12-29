@@ -1,0 +1,26 @@
+:::{#exm-ph-one-unit}
+
+#### Hazard ratios of leukemia relapse from two coefficients
+
+@exm-ph-one-covariate gives the [estimated coefficients](@sds:def-mle)
+$`r round(beta_new, 2)`$ for 6-MP and $`r round(beta_wbc, 2)`$ for `logwbc`.
+Their [exponentials](@mds:def-exponential-function) are [estimates](@sds:def-estimate) of [hazard ratios](#def-hazard-ratio):
+
+```{r}
+#| label: ph-wbc-hazard-ratios
+#| code-fold: show
+hr_new <- exp(beta_new)
+hr_wbc <- exp(beta_wbc)
+c(six_mp = hr_new, logwbc = hr_wbc) |> round(2)
+```
+
+- **[Treatment](@pds:def-exposure):** at every time,
+  the [estimated hazard](@sds:def-estimate) of relapse for a patient on 6-MP
+  is `r round(hr_new, 2)` times that of a patient on placebo with the same `logwbc`.
+- **White blood cells:** at every time,
+  the estimated hazard of relapse is `r round(hr_wbc, 1)` times as high
+  for a patient whose `logwbc` is one unit larger than that of another patient on the same treatment.
+
+<!-- no-figure: the example gives two numbers, and the previous figure shows the two coefficients as a gap and a slope -->
+
+:::
