@@ -1,14 +1,17 @@
 :::{#thm-ci-logodds}
 
-#### Confidence interval for the log-odds
+#### An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors
 
 In a [logistic regression model](#def-logistic-regression),
-let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of $\vb$,
-and let $\hat\logodds(\vx) = \dprodf{\vx}{\eb}$.
-For large samples,
-an approximate 95% [confidence interval](@sds:def-confidence-interval) for the log-odds $\logodds(\vx)$ is:
+let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$.
+Let $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb}$ be the [estimated](@sds:def-estimate) [log-odds](#def-logodds) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+with [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\logodds}\paren{\vx}}$.
 
-$$\logodds(\vx) \in \paren{\hat\logodds(\vx) \pm 1.96 \cdot \HSE{\hat\logodds(\vx)}}$$
+For large [samples](@sds:def-sample),
+an approximate 95% [confidence interval](@sds:def-confidence-interval) for the log-odds $\logoddsf{\vx}$ is
+the estimated log-odds plus or minus 1.96 estimated standard errors:
+
+$$\Est{\logodds}\paren{\vx} \pm 1.96 \, \eSEf{\Est{\logodds}\paren{\vx}}$$ {#eq-ci-logodds}
 
 :::
 

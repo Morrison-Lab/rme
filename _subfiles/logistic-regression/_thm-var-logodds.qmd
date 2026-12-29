@@ -1,19 +1,18 @@
 :::{#thm-var-logodds}
 
-#### Variance of the estimated log-odds
+#### The variance of the estimated log-odds is a quadratic form in the covariate pattern
 
 In a [logistic regression model](#def-logistic-regression),
-let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of $\vb$,
-let $\Sigma \eqdef \Covt(\eb)$ be its covariance matrix,
-and let $\hat\logodds(\vx) = \dprodf{\vx}{\eb}$ be the estimated log-odds at covariate pattern $\vx$.
-Then:
+let $\covmat$ [denote](@mcs:def-denotes) the [covariance matrix](@pds:def-cov-vec-x) $\Cov{\eb}$ of the [maximum likelihood estimate](@sds:def-mle) $\eb$.
+Let $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb}$ be the [estimated](@sds:def-estimate) [log-odds](#def-logodds) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
+The [variance](@pds:def-variance) of $\Est{\logodds}\paren{\vx}$ is a [quadratic form](@lads:def-quadratic-form) in $\vx$:
 
-$$\Var{\hat\logodds(\vx)} = \tp{\vx}\Sigma\vx$$
+$$\Var{\Est{\logodds}\paren{\vx}} = \qform{\covmat}{\vx}$$ {#eq-thm-var-logodds}
 
 :::
 
 ::: proof
 
-This proof is the solution to @exr-se-logodds, worked in @sol-se-logodds.
+@eq-var-logodds in the solution to @exr-se-logodds proves this result.
 
 :::

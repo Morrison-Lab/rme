@@ -1,14 +1,14 @@
 :::{#thm-ci-prob}
 
-#### Confidence interval for a predicted probability
+#### Applying expit to an interval for the log-odds gives an interval for the probability
 
 In a [logistic regression model](#def-logistic-regression),
-let $(L, R)$ be a 95% [confidence interval](@sds:def-confidence-interval) for the log-odds $\logodds(\vx) = \dprodf{\vx}{\vb}$.
-Then:
+let $\sb{\cilo, \ciup}$ be a 95% [confidence interval](@sds:def-confidence-interval)
+for the [log-odds](#def-logodds) $\logoddsf{\vx}$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
+Then the [interval](@mcs:def-interval) between the [expits](#def-expit) of its [endpoints](@mcs:def-interval)
+is a 95% confidence interval for the [probability](@pds:def-probability) $\probf{\vx}$:
 
-$$\pi(\vx) \in \paren{\expit(L), \expit(R)}$$
-
-is a 95% confidence interval for the predicted probability $\pi(\vx) = \Pr(Y = 1 | \vX = \vx)$.
+$$\Prf{\probf{\vx} \in \sb{\expitf{\cilo}, \expitf{\ciup}}} \ge 0.95$$ {#eq-ci-prob-coverage}
 
 :::
 

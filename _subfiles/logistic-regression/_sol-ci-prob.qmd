@@ -1,0 +1,37 @@
+:::{#sol-ci-prob}
+
+One approach is the [estimated](@sds:def-estimate) [probability](@pds:def-probability) plus or minus 1.96 [standard errors](@sds:def-SE).
+That approach needs the standard error of the estimated probability,
+which the [delta method](https://en.wikipedia.org/wiki/Delta_method) approximates,
+and its [interval](@mcs:def-interval) can extend below 0 or above 1.
+
+Transforming the given interval for the [log-odds](#def-logodds) avoids both problems.
+The [expit function](#def-expit) has a positive [derivative](#cor-deriv-expit),
+so it is strictly increasing <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+and keeps values in the same order:
+
+$$
+\paren{\logoddsf{\vx} \in \sb{\cilo, \ciup}}
+\iff
+\paren{\expitf{\logoddsf{\vx}} \in \sb{\expitf{\cilo}, \expitf{\ciup}}}
+$$ {#eq-ci-prob-same-event}
+
+Therefore:
+
+$$
+\ba
+&\Prf{\probf{\vx} \in \sb{\expitf{\cilo}, \expitf{\ciup}}}
+\\ &= \Prf{\expitf{\logoddsf{\vx}} \in \sb{\expitf{\cilo}, \expitf{\ciup}}}
+\\ &\quad \text{(the probability is the expit of the log-odds)}
+\\ &= \Prf{\logoddsf{\vx} \in \sb{\cilo, \ciup}}
+\\ &\quad \text{(the two events are the same)}
+\\ &\ge 0.95
+\\ &\quad \text{(definition of a 95\% confidence interval)}
+\ea
+$$ {#eq-ci-prob-derivation}
+
+A 95% [confidence interval](@sds:def-confidence-interval) for the probability is therefore:
+
+$$\probf{\vx} \in \sb{\expitf{\cilo}, \expitf{\ciup}}$$ {#eq-ci-prob-exp}
+
+:::

@@ -1,0 +1,9 @@
+:::{#exr-ci-prob}
+
+In a [logistic regression model](#def-logistic-regression),
+let $\sb{\cilo, \ciup}$ be a 95% [confidence interval](@sds:def-confidence-interval)
+for the [log-odds](#def-logodds) $\logoddsf{\vx}$ at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
+
+Derive a 95% confidence interval for the [probability](@pds:def-probability) $\probf{\vx} = \condPr{\Outvar = 1}{\vX = \vx}$.
+
+:::
