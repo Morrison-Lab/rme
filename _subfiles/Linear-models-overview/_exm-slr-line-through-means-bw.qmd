@@ -1,0 +1,20 @@
+:::{#exm-slr-line-through-means-bw}
+#### The birthweight line passes through the point of averages
+
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+This code compares the average birthweight with the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) birthweight at the average gestational age,
+from the regression of birthweight on gestational age alone:
+
+```{r}
+#| label: slr-line-through-means-bw
+#| code-fold: show
+weight_mean <- mean(bw$weight)
+mean_age_row <- data.frame(age = age_mean)
+estimate_at_mean_age <- predict(bw_slr, newdata = mean_age_row)
+c(average = weight_mean, estimate = unname(estimate_at_mean_age))
+```
+
+As @prp-slr-line-through-means states, the two numbers are equal:
+`r round(weight_mean)` grams.
+:::

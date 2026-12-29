@@ -1,0 +1,34 @@
+:::{#prp-se-fitted-slr}
+#### In simple linear regression, the estimated standard error of the estimated mean grows with the distance from the average covariate value
+
+Suppose that the conditions of @thm-var-fitted-slr hold,
+and that there are at least three [observations](@sds:def-observation).
+Let $\es$ be the [estimate](@sds:def-estimate) of the [residual](@sds:def-irreducible-error) [standard deviation](@pds:def-sd) $\s$.
+The [estimated standard error](@sds:def-estimated-standard-error) of the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) $\emean(a)$
+is $\es$ times the [square root](@mds:def-square-root) of a [sum](@mds:def-summation) of two terms,
+and only the second term depends on $a$:
+
+$$
+\eSEf{\emean(a)}
+= \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
+$$ {#eq-se-fitted-slr}
+:::
+
+::: proof
+The [estimated standard error](@sds:def-estimated-standard-error) is the [square root](@mds:def-square-root) of the [variance](@pds:def-variance) in @eq-var-fitted-slr,
+with the [estimate](@sds:def-estimate) $\es^2$ in place of $\ss$:
+
+$$
+\ba
+\eSEf{\emean(a)}
+&= \sqrt{\es^2 \paren{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}}
+&& \text{(substitute } \es^2 \text{ for } \ss \text{)}
+\\
+&= \sqrt{\es^2} \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
+&& \text{(square root of a product)}
+\\
+&= \es \sqrt{\frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}}
+&& \text{(} \es \ge 0 \text{)}
+\ea
+$$ {#eq-se-fitted-slr-proof}
+:::

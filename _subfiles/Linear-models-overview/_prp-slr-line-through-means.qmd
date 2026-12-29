@@ -1,0 +1,32 @@
+:::{#prp-slr-line-through-means}
+#### The fitted line of a simple linear regression passes through the point of averages
+
+Suppose that a [simple linear regression model](@sds:def-slr) with an [intercept term](@sds:def-slr-intercept)
+is [fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols)
+to $\nobs$ [observations](@sds:def-observation) with [covariate](@sds:def-covariate) values $a_1, \ldots, a_{\nobs}$ that are not all equal.
+Let $\smean{a}$ and $\outbar$ be the [sample means](@sds:def-sample-mean) of the covariate values and of the [outcomes](#def-outcome).
+At the average covariate value, the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) is the average outcome:
+
+$$
+\emean(\smean{a}) = \outbar
+$$ {#eq-slr-line-through-means}
+:::
+
+::: proof
+Let $\eb_0$ and $\eb_A$ be the estimated [intercept term](@sds:def-slr-intercept) and [slope](@sds:def-slr-slope).
+According to the [closed-form estimates](@sds:thm-ols-slr), $\eb_0 = \outbar - \eb_A \smean{a}$:
+
+$$
+\ba
+\emean(\smean{a})
+&= \eb_0 + \eb_A \smean{a}
+&& \text{(estimated mean at } a = \smean{a} \text{)}
+\\
+&= \outbar - \eb_A \smean{a} + \eb_A \smean{a}
+&& \text{(substitute } \eb_0 \text{)}
+\\
+&= \outbar
+&& \text{(cancel)}
+\ea
+$$ {#eq-slr-line-through-means-proof}
+:::
