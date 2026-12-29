@@ -2,10 +2,16 @@
 
 #### An exposure that doubles the hazard of death at every age
 
+```{r}
+#| label: ph-lincomp-log-2
+#| include: false
+log_2 <- log(2) |> round(2)
+```
+
 Suppose that an [exposure](@pds:def-exposure) doubles the [hazard](#def-hazard) of death of US females at every age.
 Let $\predvar = 1$ for exposed females and $\predvar = 0$ for unexposed females.
 The two groups then follow a [proportional hazards model](#def-ph-model) with one [coefficient](#def-linear-predictor),
-$\regcoef = \logf{2} \approx `r round(log(2), 2)`$.
+$\regcoef = \logf{2} \approx `r log_2`$.
 According to @lem-ph-lincomp,
 the [log-hazard](#def-loghaz) of exposed females at age $t$ is:
 
@@ -21,7 +27,7 @@ $$
 $$ {#eq-exm-ph-lincomp}
 
 The curve for exposed females in @fig-ph-lincomp is the curve for unexposed females
-moved up by `r round(log(2), 2)` at every age.
+moved up by `r log_2` at every age.
 
 :::: {#fig-ph-lincomp}
 
