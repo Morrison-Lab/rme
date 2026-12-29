@@ -59,7 +59,7 @@ $$
 
 $$
 \begin{aligned}
-\Lik(y,d)
+\Lik(\outvar,d)
 &= \sb{\p(T=\outvar,C> \outvar)}^d\cdot
 \sb{\p(T>\outvar,C=\outvar)}^{1-d}
 && \text{(joint likelihood from the previous display)}\\
