@@ -18,10 +18,10 @@ the [log-hazard](#def-loghaz) of exposed females at age $t$ is:
 $$
 \ba
 \condloghaz{t}{\predvar = 1}
-&= \loghaz_0(t) + \regcoef \cd 1
+&= \baseloghazf{t} + \regcoef \cd 1
 && \text{(substitute } \predvar = 1 \text{)}
 \\
-&= \loghaz_0(t) + \logf{2}
+&= \baseloghazf{t} + \logf{2}
 && \text{(substitute } \regcoef \text{)}
 \ea
 $$ {#eq-exm-ph-lincomp}

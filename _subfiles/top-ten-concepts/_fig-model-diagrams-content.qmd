@@ -50,25 +50,25 @@ $$
 Survival ([Cox PH](#def-ph-model)):
 
 $$\underbrace{\mu}_{\text{mean}}
-\xleftarrow[\int_{t=0}^{\infty}{\surv(t|\vx)dt}]{}
-\underbrace{\surv(t|\vx)}_{\text{survival}}
+\xleftarrow[\int_{t=0}^{\infty}{\condsurvf{t}{\vx}dt}]{}
+\underbrace{\condsurvf{t}{\vx}}_{\text{survival}}
 \underset{
-  \xleftarrow[\expf{-\cuhaz(t|\vx)}]{}
+  \xleftarrow[\expf{-\condcuhaz{t}{\vx}}]{}
 }{
-  \xrightarrow{-\logf{\surv(t|\vx)}}
+  \xrightarrow{-\logf{\condsurvf{t}{\vx}}}
 }
-\underbrace{\cuhaz(t|\vx)}_{\text{cumulative hazard}}
+\underbrace{\condcuhaz{t}{\vx}}_{\text{cumulative hazard}}
 \underset{
-  \xleftarrow[\int_0^t \haz(u|\vx)\,du]{}
+  \xleftarrow[\int_0^t \condhaz{u}{\vx}\,du]{}
 }{
   \xrightarrow{\cuhaz'(t|\vx)}
 }
-\underbrace{\haz(t|\vx)}_{\text{hazard}}
+\underbrace{\condhaz{t}{\vx}}_{\text{hazard}}
 \underset{
-  \xleftarrow[\expf{\loghaz(t|\vx)}]{}
+  \xleftarrow[\expf{\condloghaz{t}{\vx}}]{}
 }{
-  \xrightarrow{\logf{\haz(t|\vx)}}
+  \xrightarrow{\logf{\condhaz{t}{\vx}}}
 }
-\underbrace{\loghaz(t|\vx)}_{\text{log-hazard}}
-= \dprodf{\vx}{\vb} + \loghaz_0(t)
-$$
+\underbrace{\condloghaz{t}{\vx}}_{\text{log-hazard}}
+= \dprodf{\vx}{\vb} + \baseloghazf{t}
+$$ {#eq-model-diagram-survival}

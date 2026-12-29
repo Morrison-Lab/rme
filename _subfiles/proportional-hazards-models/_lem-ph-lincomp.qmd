@@ -8,7 +8,7 @@ is the [baseline log-hazard](#def-base-loghaz)
 plus the [linear combination](@lads:def-linear-combination) $\reglincomb$:
 
 $$
-\condloghaz{t}{\vx} = \loghaz_0(t) + \reglincomb
+\condloghaz{t}{\vx} = \baseloghazf{t} + \reglincomb
 $$ {#eq-ph-lincomp}
 
 :::
@@ -20,13 +20,13 @@ $$ {#eq-ph-lincomp}
 $$
 \ba
 \condloghaz{t}{\vx}
-&= \loghaz_0(t) + \conddiffloghaz{t}{\vx}
+&= \baseloghazf{t} + \conddiffloghaz{t}{\vx}
 && \text{(log-hazard decomposition)}
 \\
-&= \loghaz_0(t) + \reglincomb
+&= \baseloghazf{t} + \reglincomb
 && \text{(definition of the model)}
 \\
-&= \loghaz_0(t) + \regbetasum
+&= \baseloghazf{t} + \regbetasum
 && \text{(definition of the dot product)}
 \ea
 $$ {#eq-log-hazard-as-baseline-plus-1}

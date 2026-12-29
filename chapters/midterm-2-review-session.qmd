@@ -293,7 +293,7 @@ Several patterns lost the most points here:
   writing the math without naming the assumption.
 - Adding a spurious **"[baseline hazard](#def-base-hazard) is exponential"** assumption.
   The Cox
-  model leaves the baseline hazard $\haz_0(t)$ **unspecified**. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
+  model leaves the baseline hazard $\basehazf{t}$ **unspecified**. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
   Assuming a parametric form is wrong.
 - Omitting one or more of the standalone distribution functions ([survival](#def-surv-fn),
   [density](@pds:def-pdf), [hazard](#def-hazard), [log-hazard](#def-loghaz), [cumulative hazard](#def-cuhaz)).
@@ -335,22 +335,21 @@ $$\loghaz(t \mid \tilde x) \eqdef \log\haz(t \mid \tilde x)$$
 that depends only on time and a factor that depends only on covariates):
 
 <!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
-$$\condhaz{t}{\tilde x} = \haz_0(t)\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
+$$\condhaz{t}{\tilde x} = \basehazf{t}\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
 
-where $\haz_0(t)$ is the **unspecified** [baseline hazard](#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
+where $\basehazf{t}$ is the **unspecified** [baseline hazard](#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 
 ***Logarithmic-[link](Intro-to-GLMs.qmd#sec-why-link) assumption*** (used to make the covariate factor a function
 of a linear predictor):
-$$\loghaz(t \mid \tilde x) = \loghaz_0(t) + \Delta\loghaz(\tilde x),
-\qquad
-\theta(\tilde x) = \exp{\Delta\loghaz(\tilde x)}$$
+<!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
+$$\condloghaz{t}{\tilde x} = \baseloghazf{t} + \Delta\loghaz(\tilde x), \qquad \theta(\tilde x) = \exp{\Delta\loghaz(\tilde x)}$$ {#eq-midterm-2-log-link}
 
 ***Linear functional-form assumption*** (used to write the covariate term as a
 [linear combination](@lads:def-linear-combination)):
 $$\Delta\loghaz(\tilde x) = \tilde x \cdot \tilde\beta
 = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
 
-Notice that the baseline hazard $\haz_0(t)$ is carried along symbolically the
+Notice that the baseline hazard $\basehazf{t}$ is carried along symbolically the
 whole time --- we never assume a shape for it.
 :::
 
