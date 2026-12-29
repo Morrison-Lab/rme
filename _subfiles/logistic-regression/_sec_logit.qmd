@@ -10,7 +10,7 @@
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_note_logit_1.qmd >}}
+{{< include _subfiles/logistic-regression/_rem-logit-composition.qmd >}}
 
 {{< slidebreak >}}
 
@@ -34,7 +34,7 @@
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_note_logit_2.qmd >}}
+@fig-logit shows the [logit function](#def-logit-fn).
 
 {{< include _subfiles/logistic-regression/_fig_logit.qmd >}}
 
