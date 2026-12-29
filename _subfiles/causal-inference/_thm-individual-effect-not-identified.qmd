@@ -1,0 +1,15 @@
+:::{#thm-individual-effect-not-identified}
+#### A unit's observed outcome is compatible with every individual causal effect
+
+Suppose that the only assumption about unit $i$ is that
+its [observed outcome](#def-observed-outcome) equals
+its [potential outcome](#def-potential-outcomes) under the [treatment](@pds:def-exposure) that it received.
+Suppose also that potential outcomes can be any [real numbers](@mcs:def-real-numbers).
+Then for every real number $d$,
+the observed outcome of unit $i$ is compatible with
+an [individual causal effect](#def-individual-causal-effect) equal to $d$:
+$$\tau_i = d$$ {#eq-effect-any-value}
+
+In particular, $\tau_i$ is not [identified](#def-identified)
+[@hernan2020causal, p. 4].
+:::

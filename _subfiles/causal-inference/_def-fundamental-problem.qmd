@@ -1,0 +1,12 @@
+:::{#def-fundamental-problem}
+#### Fundamental problem of causal inference
+
+<!-- def-prose-ok: a statement about what can be recorded, not a formula -->
+<!-- wiktionary-link: no-entry: fundamental problem of causal inference -->
+The **fundamental problem of causal inference** is that
+at most one of a unit's two [potential outcomes](#def-potential-outcomes) can be [observed](@sds:def-observation):
+the one for the [treatment](@pds:def-exposure) that the unit received
+[@holland1986statistics;
+@hernan2020causal, p. 4;
+@wikipedia_rubin_causal_model].
+:::
