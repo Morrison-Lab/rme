@@ -1,20 +1,18 @@
 :::{#thm-bernoulli-loglik-general}
-
-#### Log-likelihood of independent binary outcomes
+#### The log-likelihood of independent binary outcomes is a sum over the observations
 
 Under the assumptions of @thm-bernoulli-lik-general,
-the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $\vy$ is:
+suppose also that no $\prob_i$ is 0 or 1.
+Then the [log-likelihood](@sds:def-loglik) of $\outvar_1, \ldots, \outvar_{\nobs}$
+is a [sum](@mds:def-summation) of one term per [observation](@sds:def-observation):
+$\logf{\prob_i}$ for each [event](@pds:def-event),
+and $\logf{1 - \prob_i}$ for each non-event:
 
 $$
-\llik(\vpi)
-= \sumin \llik_i(\pi_i)
-= \sumin \paren{y_i \logf{\pi_i} + (1-y_i) \logf{1-\pi_i}}
-$$
-
+\llikf{\vprob} = \sumin \paren{\outvar_i \logf{\prob_i} + \paren{1-\outvar_i} \logf{1-\prob_i}}
+$$ {#eq-bernoulli-loglik-general}
 :::
 
 ::: proof
-
 This proof is the solution to @exr-bernoulli-loglik-general, worked in @sol-bernoulli-loglik-general.
-
 :::

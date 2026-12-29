@@ -1,0 +1,33 @@
+:::{#sol-bernoulli-likelihood-general}
+#### Multiply one likelihood factor per observation
+
+The [likelihood factor](@sds:def-lik-factor) $\Lik_i\paren{\prob_i}$ of [observation](@sds:def-observation) $i$
+is the [probability](@pds:def-probability) of the value that we observed:
+
+- **If $\outvar_i = 1$:** the factor is $\Prf{\Outvar_i = 1} = \prob_i$.
+- **If $\outvar_i = 0$:** the factor is $\Prf{\Outvar_i = 0} = 1 - \prob_i$.
+
+One formula covers both cases,
+because a number to the power 1 is itself,
+and a number to the power 0 is 1:
+
+$$
+\Lik_i\paren{\prob_i} = \prob_i^{\outvar_i} \paren{1-\prob_i}^{1-\outvar_i}
+$$ {#eq-bernoulli-lik-factor}
+
+The [likelihood](@sds:def-lik) of all the [observations](@sds:def-observation) is therefore:
+
+$$
+\ba
+\Likf{\vprob}
+&= \Prf{\Outvar_1 = \outvar_1, \ldots, \Outvar_{\nobs} = \outvar_{\nobs}}
+\\ &\quad \text{(definition of the likelihood)}
+\\ &= \prodin \Prf{\Outvar_i = \outvar_i}
+\\ &\quad \text{(the outcomes are independent)}
+\\ &= \prodin \Lik_i\paren{\prob_i}
+\\ &\quad \text{(definition of the likelihood factor)}
+\\ &= \prodin \prob_i^{\outvar_i} \paren{1-\prob_i}^{1-\outvar_i}
+\\ &\quad \text{(substitute the formula for each factor)}
+\ea
+$$ {#eq-sol-bernoulli-lik}
+:::

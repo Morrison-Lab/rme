@@ -1,0 +1,9 @@
+:::{#exr-bernoulli-loglik-general}
+#### Derive the log-likelihood of independent binary outcomes
+
+In the setting of @thm-bernoulli-lik-general,
+suppose that no $\prob_i$ is 0 or 1.
+
+Derive the [log-likelihood](@sds:def-loglik) of $\outvar_1, \ldots, \outvar_{\nobs}$
+as a function of $\vprob$.
+:::
