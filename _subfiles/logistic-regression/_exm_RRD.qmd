@@ -2,6 +2,8 @@
 
 #### Relative difference in MI risk
 
+<!-- no-figure: the example divides one number by another. -->
+
 In @exm-oc-mi,
 the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of
 the relative risk difference in MI risk
@@ -27,8 +29,8 @@ $$
 $$
 
 ::: notes
-The numerator `r rd_OC` is the [risk difference](#def-RD) estimate from @exm-RD,
-and the denominator `r p_MI_nOC` is the estimate $\hat\pi(\neg OC)$ from @sol-compute-probs.
+The [numerator](@mds:def-numerator) `r rd_OC` is the [risk difference](#def-RD) estimate from @exm-RD,
+and the [denominator](@mds:def-denominator) `r p_MI_nOC |> format(scientific = FALSE)` is the estimate $\hat\pi(\neg OC)$ from @sol-compute-probs.
 :::
 
 We can check this estimate using @thm-rrd-vs-rr

@@ -1,15 +1,27 @@
 :::{#exm-OR}
 #### Calculating odds ratios
-In @exm-oc-mi, the [odds ratio](#def-OR) for OC users versus OC-non-users is:
+
+<!-- no-figure: the example divides one number by another. -->
 
 {{< include _subfiles/logistic-regression/_def_pi_oc.qmd >}}
 
+In @exm-oc-mi, the [estimated](@sds:def-estimate) [probabilities](@pds:def-probability) of an MI are `r pi_OC` for OC users and `r pi_nOC |> format(scientific = FALSE)` for OC non-users.
+The [odds ratio](#def-OR) for OC users versus OC non-users is:
+
 $$
-\begin{aligned}
+\ba
 \ratio(\odds(OC), \odds(\neg OC))
-&= \frac{\odds(OC)}{\odds(\neg OC)}\\
-&= \frac{`r pi_OC`}{`r pi_nOC`}\\
-&= `r pi_OC / pi_nOC`\\
-\end{aligned}
-$$
+&= \frac{\odds(OC)}{\odds(\neg OC)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{`r pi_OC` / \paren{1 - `r pi_OC`}}{`r pi_nOC |> format(scientific = FALSE)` / \paren{1 - `r pi_nOC |> format(scientific = FALSE)`}}
+&& \text{(odds from probability)}
+\\
+&\approx \frac{`r odds_OC |> round(7)`}{`r odds_nOC |> round(7) |> format(scientific = FALSE)`}
+&& \text{(compute each odds)}
+\\
+&\approx `r round(odds_OC / odds_nOC, 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-OR}
 :::
