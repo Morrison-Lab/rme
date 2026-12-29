@@ -192,3 +192,10 @@ body.quarto-dark .pagedtable-index-separator-right {
     overflow-y: auto;
   }
 }
+
+// Two-column formula summaries (style="column-count: 2; ..."):
+// use two columns only where each one is wide enough for its formulas.
+// In a narrower window, a wide formula would run over the next column.
+div[style*="column-count: 2"] {
+  column-width: 21.5em;
+}

@@ -13,8 +13,22 @@ $$\oddsf{\pi} \eqdef \frac{\pi}{1-\pi}$$
 $$\odds = \frac{\prob}{1-\prob} = \oddsf{\prob}$$
 
 **Simplified odds expressions; odds of a non-event** ([thm](#thm-odds-simplified), [cor](#cor-odds-neg))
-$$\oddsf{\pi} = \frac{1}{\pi^{-1}-1} = \invf{\pi^{-1}-1},
-\qquad \odds(\neg A) = \frac{1-\pi}{\pi} = \pi^{-1}-1$$
+
+$$
+\ba
+\oddsf{\pi}
+&= \frac{1}{\invn{\pi}-1}
+\\ &= \invf{\invn{\pi}-1}
+\ea
+$$ {#eq-summary-odds-simplified}
+
+$$
+\ba
+\odds(\neg A)
+&= \frac{1-\pi}{\pi}
+\\ &= \invn{\pi}-1
+\ea
+$$ {#eq-summary-odds-nonevent}
 
 **Odds ratio** ([def](#def-OR))
 $$\ratio(\odds_1, \odds_2) \eqdef \frac{\odds_1}{\odds_2}$$
@@ -25,7 +39,9 @@ $$\ratio(\odds_1, \odds_2)
 = \frac{\paren{\frac{\pi_1}{1-\pi_1}}}{\paren{\frac{\pi_2}{1-\pi_2}}}$$
 
 **Odds ratios are reversible, marginally and conditionally** ([thm](#thm-or-swap), [thm](#thm-conditional-OR-swap))
-$$\ror(A|B) = \ror(B|A),
-\qquad \ror(A|B,C) = \ror(B|A,C)$$
+
+$$\ror(A \given B) = \ror(B \given A)$$ {#eq-summary-or-swap}
+
+$$\ror(A \given B,C) = \ror(B \given A,C)$$ {#eq-summary-cond-or-swap}
 
 :::

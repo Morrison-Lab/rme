@@ -18,27 +18,26 @@ $$\thmADistMLE$$
 For one parameter $\theta_k$:
 
 $$
-\text{CI}_{1-\alpha}(\theta_k)
+\text{CI}_{1-\alpha}(\th_k)
 =
 \sb{
 \eth_k
 \pm
 \za
-\HSE{\eth_k}
+\ese{\eth_k}
 }
-$$
+$$ {#eq-sheet-wald-ci}
 
 $$
 Z_k
 \eqdef
-\frac{\eth_k-\theta_{k,0}}{\HSE{\eth_k}}
+\frac{\eth_k-\th_{k,0}}{\ese{\eth_k}}
 \ddist
 \ndist{0,1}
-\qquad
-\text{under }H_0:\theta_k=\theta_{k,0}
-\qquad
-z_k\text{ = observed }Z_k
-$$
+$$ {#eq-sheet-wald-statistic}
+
+under $H_0:\th_k=\th_{k,0}$.
+Let $z_k$ be the [observed value](@sds:def-observation) of $Z_k$.
 
 $$
 \ba

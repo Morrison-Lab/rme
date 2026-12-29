@@ -15,8 +15,16 @@ $$\odds = \expf{\logodds},
 \qquad \prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
 
 **Expit / inverse-logit function, and equivalent expressions** ([def](#def-expit), [thm](#thm-expit-expressions))
-$$\expit(\logodds) \eqdef \invoddsf{\expf{\logodds}}
-= \frac{\exp{\logodds}}{1+\exp{\logodds}} = (1 + \exp{-\logodds})^{-1}$$
+
+$$\expitf{\logodds} = \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit}
+
+$$
+\ba
+\expitf{\logodds}
+&= \frac{\expf{\logodds}}{1+\expf{\logodds}}
+\\ &= \inv{1 + \expf{-\logodds}}
+\ea
+$$ {#eq-summary-expit-forms}
 
 **Probability as expit** ([thm](#thm-expit-prob-logodds))
 $$\prob = \expitf{\logodds}$$ {#eq-prob-as-expit}

@@ -3,49 +3,51 @@
 $$
 t_k
 \eqdef
-\frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
+\frac{\eb_k-\b_{k,0}}{\ese{\eb_k}}
 \ddist
-t_{n-p}
-\qquad
-\text{under }H_0:\beta_k=\beta_{k,0}
-\qquad
-t_k^{\text{obs}}\text{ = observed }t_k
-$$
+t_{\nobs-p}
+$$ {#eq-sheet-t-statistic}
+
+under $H_0:\b_k=\b_{k,0}$.
+Let $t_k^{\text{obs}}$ be the [observed value](@sds:def-observation) of $t_k$.
+
+Let $t_{\nobs-p,\, 1-\frac{\alpha}{2}}$ be the $1-\frac{\alpha}{2}$ [quantile](@pds:def-quantile-function) of the $t_{\nobs-p}$ [distribution](@sds:def-t-dist).
 
 $$
-\text{CI}_{1-\alpha}(\beta_k)
+\text{CI}_{1-\alpha}(\b_k)
 =
 \sb{
 \eb_k
 \pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{\eb_k}
+t_{\nobs-p,\, 1-\frac{\alpha}{2}}
+\ese{\eb_k}
 }
-$$
+$$ {#eq-sheet-ci-coef}
 
-Let $T_{n-p}\sim t_{n-p}$.
+Let $T_{\nobs-p}\sim t_{\nobs-p}$.
 
 $$
 \ba
 p\text{-value}
 &=
-2\Pr \paren{\abs{T_{n-p}}\ge \abs{t_k^{\text{obs}}}}
+2\Prf{\abs{T_{\nobs-p}}\ge \abs{t_k^{\text{obs}}}}
 \\
 &=
-2\paren{1-F_{t_{n-p}}\paren{\abs{t_k^{\text{obs}}}}}
+2\devof{1}{F_{t_{\nobs-p}}\paren{\abs{t_k^{\text{obs}}}}}
 \ea
-$$
+$$ {#eq-sheet-t-pvalue}
 
 $$
-\text{CI}_{1-\alpha}\paren{\mu\paren{\vxs}}
-=
-\sb{
-\hat{\mu}\paren{\vxs}
+\ba
+&\text{CI}_{1-\alpha}\paren{\mean\paren{\vxs}}
+\\ &= \sb{
+\emean\paren{\vxs}
 \pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{\hat{\mu}\paren{\vxs}}
+t_{\nobs-p,\, 1-\frac{\alpha}{2}}
+\ese{\emean\paren{\vxs}}
 }
-$$
+\ea
+$$ {#eq-sheet-ci-mean}
 
 $Y^*$ denotes a new observation
 (not in the training data),
@@ -53,21 +55,23 @@ with corresponding covariate pattern $\vxs$.
 Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
 
 $$
-\text{PI}_{1-\alpha}\paren{Y^*|\vxs}
-=
-\sb{
-\hat{Y}^*
+\ba
+&\text{PI}_{1-\alpha}\paren{\Outvar^* \given \vxs}
+\\ &= \sb{
+\est{\Outvar}^*
 \pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{Y^*-\hat{Y}^*}
+t_{\nobs-p,\, 1-\frac{\alpha}{2}}
+\ese{\Outvar^*-\est{\Outvar}^*}
 }
-$$
+\ea
+$$ {#eq-sheet-pi}
 
 $$
-\HSE{Y^*-\hat{Y}^*}
-=
-\es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
-$$
+\ba
+&\ese{\Outvar^*-\est{\Outvar}^*}
+\\ &= \es\sqrt{1 + \qform{\inv{\tprod{\mX}{\mX}}}{\paren{\vxs}}}
+\ea
+$$ {#eq-sheet-se-prediction-error}
 
 $$
 \Var{Y^* - \hat{Y}^*}

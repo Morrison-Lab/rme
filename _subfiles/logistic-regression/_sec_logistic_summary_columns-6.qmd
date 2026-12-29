@@ -1,6 +1,9 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
 **Logistic regression** ([def](#def-logistic-regression))
-$$Y_i|\vX_i \simind \Ber(\pi(\vX_i)), \qquad \logitf{\pi(\vx)} = \tp{\vx}\vb$$
+
+$$\Outvar_i \given \vX_i \simind \Ber(\pi(\vX_i))$$ {#eq-summary-logistic-dist}
+
+$$\logitf{\pi(\vx)} = \tprod{\vx}{\vb}$$ {#eq-summary-logistic-link}
 
 :::
