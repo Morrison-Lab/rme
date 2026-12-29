@@ -1,40 +1,36 @@
 :::{#exm-est-se-logodds-beetles}
 
-#### Standard error and CI for a beetle log-odds
-<!-- no-figure: the example computes one log-odds and one interval, so there is no curve or data to plot -->
+#### Standard error and confidence interval for a beetle log-odds
 
-::: notes
-We instantiate @thm-est-se-logodds
-for the `beetles` [logistic regression model](#def-logistic-regression)
+<!-- no-figure: the example computes one estimate and one interval, so there is no curve or data to plot -->
+
+This example applies @thm-est-se-logodds to the `beetles` [logistic regression model](#def-logistic-regression)
 ([fitted here](logistic-regression.qmd#tbl-beetles-model-ungrouped)).
-:::
-
-Consider the covariate pattern $\vx = (1, 1.8)\'$,
-representing the intercept and a dose of 1.8.
+Consider the [covariate pattern](@sds:def-covariate-pattern) $\vx = \tp{(1, 1.8)}$,
+for the [intercept](@mds:def-intercept-term) and a dose of 1.8:
 
 ```{r}
 #| label: exm-se-logodds-beetles-setup
 #| code-fold: show
 x_vec <- c(1, 1.8)
 sigma_hat <- vcov(beetles_glm_ungrouped)
-logodds_hat <- as.numeric(x_vec %*% coef(beetles_glm_ungrouped))
-se_logodds <- sqrt(as.numeric(t(x_vec) %*% sigma_hat %*% x_vec))
+logodds_hat <- sum(x_vec * coef(beetles_glm_ungrouped))
+se_logodds <- sqrt(drop(t(x_vec) %*% sigma_hat %*% x_vec))
 ci_logodds <- logodds_hat + c(-1, 1) * 1.96 * se_logodds
+logodds_rounded <- round(logodds_hat, 3)
+se_logodds_rounded <- round(se_logodds, 3)
+ci_logodds_rounded <- round(ci_logodds, 3)
+ci_prob_rounded <- plogis(ci_logodds) |> round(3)
+rbind(ci_logodds_rounded, ci_prob_rounded)
 ```
 
-By @eq-est-se-logodds,
-the estimated [standard error](@sds:def-SE) of the [log-odds](#def-logodds) is
-$\HSE{\hat\logodds(\vx)} = \sqrt{\tp{\vx}\eS\vx} = `r se_logodds`$,
-while the estimated log-odds itself is
-$\hat\logodds(\vx) = \vx'\eb = `r logodds_hat`$.
+- The [estimated](@sds:def-estimate) [log-odds](#def-logodds) is $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb} \approx `r logodds_rounded`$.
+- Its [estimated standard error](@sds:def-estimated-standard-error) is $\eSEf{\Est{\logodds}\paren{\vx}} = \sqrt{\qform{\eSigma}{\vx}} \approx `r se_logodds_rounded`$.
+- The 95% [confidence interval](@sds:def-confidence-interval) for the log-odds is $\sb{`r ci_logodds_rounded[1]`, `r ci_logodds_rounded[2]`}$.
+- According to @thm-ci-prob, the [expits](#def-expit) of its [endpoints](@mcs:def-interval) give a 95% confidence interval for the [probability](@pds:def-probability) $\probf{\vx}$:
+  $\sb{`r ci_prob_rounded[1]`, `r ci_prob_rounded[2]`}$.
 
-The resulting 95% [confidence interval](@sds:def-confidence-interval) for the log-odds is
-$(`r ci_logodds[1]`, `r ci_logodds[2]`)$,
-and applying $\expit$ to its endpoints (@eq-ci-prob-exp)
-gives a 95% confidence interval for $\pi(\vx)$ of
-$(`r plogis(ci_logodds[1])`, `r plogis(ci_logodds[2])`)$.
-
-These values match @tbl-beetles-pred-logodds at a dose of 1.8.
+These values match the dose of 1.8 in @tbl-beetles-pred-logodds.
 That table uses `predict()` with `type = "link"` and `se.fit = TRUE`.
 It has the estimated log-odds and its estimated standard error for each covariate pattern.
 

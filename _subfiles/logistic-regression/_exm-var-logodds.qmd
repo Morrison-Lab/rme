@@ -2,26 +2,29 @@
 
 #### Variance of an estimated beetle log-odds
 
+<!-- no-figure: the example computes one variance in two ways, so there is no curve or data to plot -->
+
 For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
-the code below applies @thm-var-logodds at $\vx = (1, 1.8)\'$,
-using the estimated covariance matrix of the coefficients in place of $\Sigma$,
-and compares the result with the squared standard error from `predict()`:
+this code applies @thm-var-logodds at $\vx = \tp{(1, 1.8)}$,
+with the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) $\eSigma$ in place of $\covmat$.
+As a check, it also [squares](@mds:def-square) the [standard error](@sds:def-SE) from `predict()`:
 
 ```{r}
 #| label: exm-var-logodds-calc
 #| code-fold: show
 ex_x <- c(1, 1.8)
-ex_var_quadratic <- drop(t(ex_x) %*% vcov(beetles_glm_ungrouped) %*% ex_x)
-ex_se_predict <- predict(
+ex_var_exact <- drop(t(ex_x) %*% vcov(beetles_glm_ungrouped) %*% ex_x)
+ex_pred <- predict(
   beetles_glm_ungrouped,
   newdata = data.frame(dose = 1.8),
   type = "link",
   se.fit = TRUE
-)$se.fit
+)
+ex_var_quadratic <- round(ex_var_exact, 5)
+ex_var_predict <- round(ex_pred$se.fit^2, 5)
+c(quadratic_form = ex_var_quadratic, predict = ex_var_predict)
 ```
 
-The quadratic form gives `r round(ex_var_quadratic, 5)`,
-and the squared standard error from `predict()` is `r round(ex_se_predict^2, 5)`,
-so the two agree.
+Both calculations give an estimated [variance](@pds:def-variance) of `r ex_var_quadratic`.
 
 :::
