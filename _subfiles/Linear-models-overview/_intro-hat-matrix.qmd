@@ -1,0 +1,7 @@
+[]{#def-hat-matrix}
+
+The [fitted values](#def-fitted-value) of an [ordinary least squares](@sds:def-ols) [linear model](#def-lm-general-form)
+come from [multiplying](@lads:def-matrix-mult) the [outcomes](#def-outcome) by $\hatmat = \mX\inv{\stprod{\mX}}\tp{\mX}$,
+the [hat matrix](@sds:def-hat-matrix) of its [design matrix](@sds:def-design-matrix) $\mX$:
+
+$$\hat{\vY} = \hatmat\vY$$ {#eq-hat-matrix-fitted}

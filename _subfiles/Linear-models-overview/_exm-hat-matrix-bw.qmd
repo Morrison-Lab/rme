@@ -2,7 +2,7 @@
 #### Hat matrix of the birthweight model
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
-the [hat matrix](#def-hat-matrix) has `r nrow(bw)` [rows](@lads:def-matrix-row) and `r nrow(bw)` [columns](@lads:def-matrix-column).
+the [hat matrix](@sds:def-hat-matrix) has `r nrow(bw)` [rows](@lads:def-matrix-row) and `r nrow(bw)` [columns](@lads:def-matrix-column).
 
 ```{r}
 #| label: exm-hat-matrix-bw-calc
