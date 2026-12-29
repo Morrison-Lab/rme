@@ -2,7 +2,7 @@
 
 #### Newton-Raphson steps for the beetles model
 
-This code starts from the [coefficients](#def-linear-predictor) $\esttmp{\vb} = (0, 0)$
+This code starts with both [coefficients](#def-linear-predictor) at 0
 and applies @eq-logistic-newton-step six times to the `beetles` [data](@sds:def-data-set):
 
 ```{r}
@@ -38,18 +38,22 @@ newton_guesses <- purrr::accumulate(
   \(guess, step) newton_step(guess),
   .init = start
 )
+intercepts <- purrr::map_dbl(newton_guesses, 1)
+slopes <- purrr::map_dbl(newton_guesses, 2)
+logliks <- purrr::map_dbl(newton_guesses, loglik_at)
 newton_steps <- tibble::tibble(
   step = 0:6,
-  beta_0 = purrr::map_dbl(newton_guesses, 1),
-  beta_1 = purrr::map_dbl(newton_guesses, 2),
-  loglik = purrr::map_dbl(newton_guesses, loglik_at)
+  beta_0 = intercepts,
+  beta_1 = slopes,
+  loglik = logliks
 )
 tail(newton_steps, 1)
+coef(beetles_glm)
 ```
 
 @tbl-newton-raphson-beetles lists every step.
 In this example, the [log-likelihood](@sds:def-loglik) rises at each step until it stops changing.
-The last row agrees with the `glm()` estimates in @tbl-beetles-glm-ungrouped.
+The code's output shows that the last step agrees with the coefficients from `glm()`.
 
 :::{#tbl-newton-raphson-beetles}
 
@@ -63,7 +67,7 @@ knitr::kable(newton_steps, digits = 4, col.names = newton_names)
 
 :::
 
-@fig-newton-raphson-beetles shows the [fitted](@sds:def-fitted-model) curve after each step.
+@fig-newton-raphson-beetles shows the [fitted curve](#def-fitted-value) after each step.
 The first three steps make almost all of the change.
 
 :::{#fig-newton-raphson-beetles}
@@ -97,7 +101,7 @@ ggplot2::ggplot(newton_curves) +
   )
 ```
 
-[Fitted](@sds:def-fitted-model) curves after the first three [Newton-Raphson](@sds:def-newton-raphson) steps, with the [observed](@pds:def-realization) [proportions](@mds:def-proportion) as dots.
+[Fitted curves](#def-fitted-value) after the first three [Newton-Raphson](@sds:def-newton-raphson) steps, with the [observed proportions](@mds:def-proportion) as dots.
 Step 0 is the starting guess.
 
 :::
