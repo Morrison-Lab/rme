@@ -1,0 +1,35 @@
+:::{#cor-ph-model-pha}
+
+#### A proportional hazards model has proportional hazards
+
+In a [proportional hazards model](#def-ph-model),
+the [event time](#def-time-to-event) has [proportional hazards](#def-pha):
+@thm-hazard-ratio-ph implies that the [hazard ratio](#def-hazard-ratio) between any two [covariate patterns](@sds:def-covariate-pattern) $\vx_1$ and $\vx_2$ is the same at any two times $t_1$ and $t_2$.
+
+$$
+\hrf{t_1 \given \vx_1 : \vx_2} = \hrf{t_2 \given \vx_1 : \vx_2}
+$$ {#eq-ph-model-pha}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Let $\vb$ [denote](@mcs:def-denotes) the model's [coefficient vector](#def-linear-predictor):
+
+$$
+\ba
+\hrf{t_1 \given \vx_1 : \vx_2}
+&= \expf{\dprod{(\vx_1 - \vx_2)}{\vb}}
+&& \text{(hazard ratio at time } t_1 \text{)}
+\\
+&= \hrf{t_2 \given \vx_1 : \vx_2}
+&& \text{(hazard ratio at time } t_2 \text{)}
+\ea
+$$ {#eq-prf-ph-model-pha}
+
+Both steps use @thm-hazard-ratio-ph,
+whose right-hand side does not depend on time.
+
+:::

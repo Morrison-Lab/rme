@@ -1,3 +1,5 @@
 ::: notes
-Cox's proportional hazards model has this property, with $\hr(\vx_1,\vx_2) = \frac{\hazfactor(\vx_1)}{\hazfactor(\vx_2)}$.
+The [proportional hazards model](#def-ph-model) requires this property,
+so the property is a structural limitation of the model.
+It is called the [proportional hazards assumption](#def-pha).
 :::

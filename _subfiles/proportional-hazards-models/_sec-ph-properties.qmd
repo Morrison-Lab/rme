@@ -30,6 +30,14 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_cor-ph-model-pha.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-model-pha.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_thm-haz-ratio-notations.qmd >}}
 
 {{< slidebreak >}}
@@ -45,12 +53,6 @@
 {{< include _subfiles/proportional-hazards-models/_exm-haz-factor-baseline.qmd >}}
 
 {{< slidebreak >}}
-
-{{< include _subfiles/proportional-hazards-models/_sec-ph-ratio-properties.qmd >}}
-
-{{< slidebreak >}}
-
-Hence on the log scale, we have:
 
 {{< include _subfiles/proportional-hazards-models/_thm-diff-loghaz-lincom.qmd >}}
 
