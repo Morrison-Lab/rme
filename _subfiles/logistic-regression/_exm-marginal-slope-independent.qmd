@@ -1,5 +1,4 @@
 :::{#exm-marginal-slope-independent}
-
 #### Leaving out an independent and an associated covariate
 
 ```{r}

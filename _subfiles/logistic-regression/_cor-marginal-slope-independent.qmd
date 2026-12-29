@@ -1,7 +1,5 @@
 :::{#cor-marginal-slope-independent}
-
 #### Under an identity link, leaving out an independent covariate does not change the slope
-
 Suppose, in the model of @thm-marginal-mean-identity,
 that the [covariates](#def-predictors) $\Predvar$ and $C$ are [independent](@pds:def-indpt).
 Then @thm-marginal-mean-identity implies that
@@ -11,13 +9,11 @@ whether or not we [condition on](@pds:def-cond-expectation) $C = c$:
 $$
 \deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar} = \teal{\b_\Predvar} = \deriv{\predvar} \condE{\Outvar}{\Predvar=\predvar,C=c}
 $$ {#eq-or-objections-identity-same-slope}
-
 :::
 
 {{< slidebreak >}}
 
 ::: proof
-
 Because $\Predvar$ and $C$ are [independent](@pds:def-indpt),
 the [conditional mean](@pds:def-cond-expectation) of $C$ does not depend on $\predvar$.
 Let $\eta_0^* \eqdef \eta_0 + \b_C \E{C}$ be the new [intercept term](@mds:def-intercept-term). <!-- check-informal-definitions: allow: this symbol is used only in this proof -->
@@ -66,5 +62,4 @@ $$
 \\ &\quad \text{(additive identity)}
 \ea
 $$ {#eq-or-objections-identity-conditional-slope}
-
 :::
