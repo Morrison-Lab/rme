@@ -1,12 +1,12 @@
 :::{#thm-canonical-link-inverse}
-#### The canonical link inverts $b'$
+#### The canonical link is the inverse of the first derivative of $b$
 
-In an exponential dispersion family (@def-exponential-dispersion-family)
-that satisfies the conditions of @thm-edf-mean-variance,
-with $b''(\theta) > 0$ for every $\theta$,
-the canonical link is the inverse of $b'$:
+Suppose that an [exponential dispersion family](#def-exponential-dispersion-family)
+satisfies the conditions of @thm-edf-mean-variance,
+and that the [second derivative](@mds:def-second-derivative) $b''(\param)$ is positive for every $\param$.
+Then the [canonical link](#def-canonical-link) is the [inverse](@mcs:def-inverse-function) of the first [derivative of](@mds:def-derivative) $b$:
 
 $$
-g(\mu) = \invf{b'}(\mu)
-$$
+\linkf{\mean} = \invf{b'}\paren{\mean}
+$$ {#eq-canonical-link-inverse}
 :::

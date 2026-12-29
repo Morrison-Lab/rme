@@ -1,0 +1,28 @@
+:::{#exm-noncanonical-link}
+#### The probit link is not canonical (counterexample)
+
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+The probit [link](#def-link-function) is the [inverse](@mcs:def-inverse-function) of the [standard Gaussian](@pds:def-std-normal) [cumulative distribution function](@pds:def-cdf) $\Phi$:
+
+$$
+\linkf{\mean} = \inv{\Phi}\paren{\mean}
+$$ {#eq-probit-link}
+
+This link is valid for a [Bernoulli](@pds:def-bernoulli) [outcome](#def-outcome),
+because it is strictly increasing for means between 0 and 1. <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+It is not the [canonical link](#def-canonical-link),
+because it does not give the [natural parameter](#def-natural-parameter):
+
+```{r}
+#| label: probit-not-canonical
+#| code-fold: show
+mu <- 0.25
+probit_value <- qnorm(mu)
+natural_parameter <- qlogis(mu)
+tibble::tibble(mu, probit_value, natural_parameter)
+```
+
+At $\mean =$ `r mu`, the probit link gives `r round(probit_value, 4)`,
+and the natural parameter $\logitf{\mean}$ from @exm-canonical-links-by-family is `r round(natural_parameter, 4)`.
+:::

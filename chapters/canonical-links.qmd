@@ -2,7 +2,10 @@
 title: "Canonical Links"
 subtitle: "The link that each outcome distribution singles out"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-canonical-links.html
+      - ../moved-anchors.html
   revealjs:
     output-file: canonical-links-slides.html
   pdf:
@@ -89,6 +92,14 @@ From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_exm-canonical-links.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-noncanonical-link.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-canonical-link-inverse.qmd >}}
 
 # The score function under a canonical link
 

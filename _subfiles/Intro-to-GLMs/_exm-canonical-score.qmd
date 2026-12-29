@@ -2,7 +2,7 @@
 #### Score of a logistic model
 
 [Logistic regression](#def-logistic-regression) uses the [canonical link](#def-canonical-link) <!-- check-forward-crossrefs: allow: the introduction already shows this model -->
-for a [Bernoulli](@pds:def-bernoulli) [outcome](#def-outcome) (@exm-canonical-links),
+for a [Bernoulli](@pds:def-bernoulli) [outcome](#def-outcome) (@exm-canonical-links-by-family),
 with $\phi = 1$,
 so @eq-canonical-score applies.
 Take three hypothetical [observations](@sds:def-observation)

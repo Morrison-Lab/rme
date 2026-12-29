@@ -1,23 +1,17 @@
 ::: proof
-Because $b''(\theta) > 0$ for every $\theta$,
-$b'$ is strictly increasing,
-so it has an inverse $\invf{b'}$ on its range.
-By @thm-edf-mean-variance:
+Because $b''(\param) > 0$ for every $\param$,
+the [derivative](@mds:def-derivative) $b'$ is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality -->
+so it has an [inverse](@mcs:def-inverse-function) $\invf{b'}$ on its range.
+Start from the [mean](@pds:def-expectation) in @thm-edf-mean-variance:
 
 $$
 \ba
-\mu &= b'(\theta)
+\mean &= b'(\param)
 && \text{(mean of an exponential dispersion family)}
-\\ \invf{b'}(\mu) &= \theta
+\\ \invf{b'}\paren{\mean} &= \param
 && \text{(apply } \invf{b'} \text{ to both sides)}
-\\ &= g(\mu)
+\\ &= \linkf{\mean}
 && \text{(definition of the canonical link)}
 \ea
-$$
-:::
-
-::: notes
-The condition $b''(\theta) > 0$ holds for any distribution
-whose variance $\phi\, b''(\theta)$ is positive,
-that is, any distribution that is not concentrated at a single value.
+$$ {#eq-prf-canonical-link-inverse}
 :::
