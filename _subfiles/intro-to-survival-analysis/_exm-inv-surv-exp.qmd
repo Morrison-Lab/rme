@@ -1,26 +1,9 @@
 :::{#exm-inv-surv-exp}
-##### Exponential distribution
+#### A larger rate gives an earlier time at every probability
 
-For an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
-the [survival function](#def-surv-fn) is $\surv(t) = \ef{-\rate t}$.
-
-Setting $\surv(t) = p$ and solving for $t$:
-
-$$
-\ba
-\ef{-\rate t} &= p\\
--\rate t &= \logf{p}\\
-t &= \frac{-\logf{p}}{\rate},
-\ea
-$$ {#eq-exp-inv-surv-steps}
-
-so the inverse survival function of the exponential distribution is:
-
-<!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
-$$\surv^{-1}(p) = \frac{-\logf{p}}{\rate}.$$ {#eq-exp-inv-surv}
-
-@fig-isf-exp-rates plots this function for four rates.
-A larger rate gives an earlier time at every $p$.
+@fig-isf-exp-rates plots the [inverse survival function](#def-inv-surv-fn) from @prp-inv-surv-exp
+for [exponential distributions](@pds:def-exponential) with four [rates](@mds:def-rate).
+A larger rate gives an earlier time at every [probability](@pds:def-probability) $p$.
 
 :::{#fig-isf-exp-rates}
 
