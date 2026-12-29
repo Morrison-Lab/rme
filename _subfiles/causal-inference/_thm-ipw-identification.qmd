@@ -50,7 +50,7 @@ $$
 \ea
 $$ {#eq-ipw-identification-steps}
 
-[Consistency](#def-consistency) replaces the outcomes of the people who received $a$,
+[Consistency](#def-consistency) replaces the [outcomes](#def-outcome) of the people who received $a$,
 and the [indicator](@sds:def-indicator-variable) is 0 for everyone else.
 [Positivity](#def-positivity) keeps every [denominator](@mds:def-denominator) greater than 0.
 :::
