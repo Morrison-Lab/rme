@@ -5,12 +5,15 @@
 <!-- wiktionary-link: no-entry: G-computation estimator, direct standardization estimator -->
 <!-- check-example-placement: allow: exm-g-computation-estimator computes it for both treatment levels, after the estimator of the ATE that it also shows -->
 
+Let $\Outvar$ [denote](@mcs:def-denotes) the [outcome](#def-outcome),
+$\Trtvar$ the binary [treatment](@pds:def-exposure),
+and $\vec{L}$ the [covariates](#def-predictors).
 Fit a [regression model](#def-regression-model) for the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}}$,
-and [denote](@mcs:def-denotes) its [fitted value](#def-fitted-value) $\emean(a, \vec{l})$.
+and denote its [fitted value](#def-fitted-value) $\emean(a, \vec{l})$.
 The **G-computation estimator**, also called the **direct standardization estimator**,
 of the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$
-is the [average](@sds:def-sample-mean) of the fitted values that all $\nobs$ individuals would have at [treatment](@pds:def-exposure) level $a$,
-each with their own [covariates](#def-predictors) $\vec{L}_i$
+is the [average](@sds:def-sample-mean) of the fitted values that all $\nobs$ individuals would have at treatment level $a$,
+each with their own covariates $\vec{L}_i$
 [@robins1986new; @hernan2020causal, Chapter 13]:
 
 $$
