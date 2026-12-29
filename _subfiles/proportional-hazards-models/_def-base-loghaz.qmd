@@ -8,8 +8,8 @@ The **baseline log-hazard**
 is the [conditional log-hazard function](#def-cond-loghaz)
 for the subpopulation of individuals
 whose [covariates](#def-predictors) are all equal to their [reference levels](@sds:def-reference-level).
-It is denoted $\loghaz_0(t)$:
+It is [denoted](@mcs:def-denotes) $\baseloghazf{t}$:
 
-$$\loghaz_0(t) \eqdef \loghaz(t | \vX = \vzero)$$ {#eq-def-base-loghaz}
+$$\baseloghazf{t} \eqdef \condloghaz{t}{\vX = \vzero}$$ {#eq-def-base-loghaz}
 
 :::

@@ -3,15 +3,15 @@
 #### Log cumulative hazards are parallel under proportional hazards
 
 Suppose that a [proportional hazards model](#def-ph-model) holds,
-with [baseline cumulative hazard](#def-base-cuhaz) $\cuhaz_0(t)$
+with [baseline cumulative hazard](#def-base-cuhaz) $\basecuhazf{t}$
 and [coefficient vector](#def-linear-predictor) $\vb$.
-Then at every time $t$ with a positive baseline cumulative hazard $\cuhaz_0(t)$,
+Then at every time $t$ with a positive baseline cumulative hazard $\basecuhazf{t}$,
 the [log](@mds:def-natural-log) of the [cumulative hazard](#def-cuhaz) at [covariate pattern](@sds:def-covariate-pattern) $\vx$
 is the log of the baseline cumulative hazard
 plus the [linear predictor](#def-linear-predictor) $\reglincomb$, which does not depend on $t$:
 
 $$
-\logf{\cuhaz(t \given \vx)} = \logf{\cuhaz_0(t)} + \reglincomb
+\logf{\condcuhaz{t}{\vx}} = \logf{\basecuhazf{t}} + \reglincomb
 $$ {#eq-log-cuhaz-parallel}
 
 :::
@@ -25,18 +25,18 @@ and the third uses @thm-hazard-ratio-vs-baseline-ph:
 
 $$
 \ba
-&\logf{\cuhaz(t \given \vx)}
+&\logf{\condcuhaz{t}{\vx}}
 \\
-&= \logf{\hazfactorf{\vx} \cuhaz_0(t)}
+&= \logf{\hazfactorf{\vx} \basecuhazf{t}}
 && \text{(cumulative hazards are proportional)}
 \\
-&= \logf{\cuhaz_0(t)} + \logf{\hazfactorf{\vx}}
+&= \logf{\basecuhazf{t}} + \logf{\hazfactorf{\vx}}
 && \text{(log of a product)}
 \\
-&= \logf{\cuhaz_0(t)} + \logf{\expf{\reglincomb}}
+&= \logf{\basecuhazf{t}} + \logf{\expf{\reglincomb}}
 && \text{(risk score under the model)}
 \\
-&= \logf{\cuhaz_0(t)} + \reglincomb
+&= \logf{\basecuhazf{t}} + \reglincomb
 && \text{(the log inverts the exponential)}
 \ea
 $$ {#eq-the-logarithms-of-cumulative-hazard-1}
