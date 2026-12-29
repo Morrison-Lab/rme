@@ -1,0 +1,27 @@
+:::{#cor-ols-resid-sum-zero}
+#### With an intercept term, the residuals sum to zero
+
+Suppose that a [linear regression model](@sds:def-linear-regression) with an [intercept term](@mds:def-intercept-term) is fitted by [least squares](@sds:def-ols).
+According to @thm-ols-resid-orthogonal,
+the [sum](@mds:def-summation) of its [residuals](#def-resid-fitted) $\resid_i$ is zero:
+
+$$\sumin \resid_i = 0$$ {#eq-ols-resid-sum-zero}
+
+:::
+
+::: proof
+The [intercept term](@mds:def-intercept-term) gives the [design matrix](@sds:def-design-matrix) a [column](@lads:def-matrix-column) of ones,
+so one entry of @eq-ols-resid-orthogonal is:
+
+$$
+\ba
+0
+&= \sumin 1 \resid_i
+&& \text{(dot product with the column of ones)}
+\\
+&= \sumin \resid_i
+&& \text{(multiply by 1)}
+\ea
+$$ {#eq-prf-ols-resid-sum-zero}
+
+:::

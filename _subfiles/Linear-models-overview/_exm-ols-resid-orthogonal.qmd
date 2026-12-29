@@ -1,24 +1,21 @@
 :::{#exm-ols-resid-orthogonal}
-#### Residual sums in the `birthweight` model
+#### Residuals and covariates in the `birthweight` model
 
-For the `birthweight` model with an interaction term (`bw_lm2`),
-we can compute $\tp{\mX}\vresid$,
-$\sumin \resid_i$,
-and $\sumin \hat y_i \resid_i$ directly:
+<!-- no-figure: the example checks that four sums are zero, so there is no curve or data to plot -->
+
+This code computes $\tp{\mX}\vresid$ for the `birthweight` model with an [interaction term](#def-interaction-term), `bw_lm2`:
 
 ```{r}
 #| label: bw-resid-orthogonal
 #| code-fold: show
 bw_resid <- resid(bw_lm2)
-crossprod(model.matrix(bw_lm2), bw_resid)
-sum(bw_resid)
-sum(fitted(bw_lm2) * bw_resid)
+bw_design <- model.matrix(bw_lm2)
+crossprod(bw_design, bw_resid)
 ```
 
-All three are zero up to floating-point rounding error,
-as @thm-ols-resid-orthogonal guarantees.
-Because the model includes an indicator for male babies,
-the entry of $\tp{\mX}\vresid$ for that indicator is zero too:
-the residuals for the male babies add up to zero,
-and so, subtracting from the overall sum, do the residuals for the female babies.
+All four entries are zero up to rounding error,
+as @thm-ols-resid-orthogonal says.
+One [covariate](@sds:def-covariate) is the [indicator](@sds:def-indicator-variable) for male babies,
+so its entry is the [sum](@mds:def-summation) of the [residuals](#def-resid-fitted) of the male babies.
+
 :::
