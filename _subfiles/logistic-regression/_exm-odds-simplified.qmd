@@ -1,0 +1,41 @@
+:::{#exm-odds-simplified}
+
+#### Computing odds using the simplified expression
+
+<!-- no-figure: one probability put into a formula -->
+
+Suppose that an [event](@pds:def-event) has [probability](@pds:def-probability) $\prob = 0.25$.
+Then @thm-odds-simplified gives its [odds](#def-odds):
+
+$$
+\ba
+\oddsf{0.25} &= \invf{\invn{0.25} - 1}
+&& \text{(simplified odds expression)}
+\\
+&= \invf{4 - 1}
+&& \text{(reciprocal: } \invn{0.25} = 4 \text{)}
+\\
+&= \invn{3}
+&& \text{(subtraction)}
+\\
+&= \frac{1}{3}
+&& \text{(reciprocal)}
+\ea
+$$ {#eq-odds-simplified-example}
+
+Putting 0.25 into the [odds function](#def-odds-fn) gives the same number:
+
+$$
+\ba
+\oddsf{0.25} &\eqdef \frac{0.25}{1 - 0.25}
+&& \text{(definition of the odds function)}
+\\
+&= \frac{0.25}{0.75}
+&& \text{(subtraction)}
+\\
+&= \frac{1}{3}
+&& \text{(divide numerator and denominator by 0.25)}
+\ea
+$$ {#eq-odds-simplified-check}
+
+:::

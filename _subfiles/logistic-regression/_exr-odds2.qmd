@@ -1,0 +1,8 @@
+:::{#exr-odds2}
+
+#### Proving the simplified odds
+
+Prove @thm-odds-simplified,
+which finds the [odds](#def-odds) from the [reciprocal](@mcs:def-reciprocal) of the [probability](@pds:def-probability).
+
+:::

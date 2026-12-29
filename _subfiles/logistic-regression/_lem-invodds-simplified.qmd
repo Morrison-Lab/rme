@@ -1,20 +1,24 @@
 :::{#lem-invodds-simplified}
 
-##### Simplified expression for inverse odds function
+##### The inverse odds are the reciprocal of 1 plus the reciprocal odds
 
-::: notes
-Equivalent expressions for the [inverse odds function](#def-inv-odds) are:
-:::
-
-For $\odds > 0$,
+Let $\odds$ be positive [odds](#def-odds).
+Then the [inverse-odds function](#def-inv-odds) $\invoddsf{\odds}$
+is the [reciprocal](@mcs:def-reciprocal) of 1 plus $\invn{\odds}$:
 
 $$
 \ba
 \invoddsf{\odds}
-&= \frac{1}{1+\odds^{-1}}
+&= \frac{1}{1+\invn{\odds}}
 \\
-&= (1+\odds^{-1})^{-1}
+&= \invf{1+\invn{\odds}}
 \ea
 $$ {#eq-inv-odds-reduced}
+
+:::
+
+::: proof
+
+This proof is the solution to @exr-inv-odds2, worked in @sol-inv-odds2. <!-- check-solution-citations: allow -->
 
 :::
