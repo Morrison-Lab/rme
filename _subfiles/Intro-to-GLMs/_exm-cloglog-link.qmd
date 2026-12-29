@@ -1,0 +1,84 @@
+:::{#exm-cloglog-link}
+#### A complementary log-log link for the flour beetles
+
+By @eq-cloglog-link,
+a [mean](@pds:def-cond-expectation) of 0.5 has this [linear predictor](#def-linear-predictor):
+
+$$
+\ba
+\linkf{0.5}
+&= \logf{-\logf{1 - 0.5}}
+&& \text{(substitute 0.5 for } \mean\text{)}
+\\ &= \logf{-\logf{0.5}}
+&& \text{(subtract)}
+\\ &\approx \logf{0.6931}
+&& \text{(evaluate the inner logarithm)}
+\\ &\approx -0.3666
+&& \text{(evaluate the outer logarithm)}
+\ea
+$$ {#eq-exm-cloglog-link-half}
+
+The [logit link](#def-logit-fn) gives the same mean a linear predictor of 0. <!-- check-forward-crossrefs: allow: a later chapter defines the logit function, and @exm-link-function writes it out -->
+
+We fit the flour beetle [data](@sds:def-data-set) in @fig-beetles-mortality with each of the two links:
+
+```{r}
+#| label: beetles-cloglog-link
+#| code-fold: show
+beetles_logit_link <- glm(
+  formula = cbind(died, survived) ~ dose,
+  family = "binomial",
+  data = beetles
+)
+cloglog_link <- binomial(link = "cloglog")
+beetles_cloglog_link <- update(beetles_logit_link, family = cloglog_link)
+stopifnot(beetles_logit_link$converged, beetles_cloglog_link$converged)
+c(
+  logit = deviance(beetles_logit_link),
+  cloglog = deviance(beetles_cloglog_link)
+)
+```
+
+The [deviance](#def-deviance) measures how far each [fitted](@sds:def-fitted-model) model is from the data, <!-- check-forward-crossrefs: allow: the sentence says what the number measures; a later chapter defines it -->
+so the complementary log-log link fits these data better.
+@fig-exm-cloglog-link shows the two curves.
+
+::: {#fig-exm-cloglog-link}
+
+```{r}
+#| label: exm-cloglog-link-curves
+#| code-fold: true
+#| fig-alt: >-
+#|   Beetle mortality against dose from 49 to 77 mg/L, with two S-shaped curves.
+#|   The complementary log-log curve is higher than the logit curve
+#|   at the lowest doses, lower near 57 mg/L,
+#|   and higher again at the highest doses, where it is closer to the dots.
+dose_ends <- range(beetles$dose)
+link_doses <- seq(dose_ends[1], dose_ends[2], length.out = 200)
+link_grid <- tibble::tibble(dose = link_doses)
+link_curves <- dplyr::bind_rows(
+  Logit = link_grid |>
+    dplyr::mutate(
+      mean = predict(beetles_logit_link, link_grid, type = "response")
+    ),
+  `Complementary log-log` = link_grid |>
+    dplyr::mutate(
+      mean = predict(beetles_cloglog_link, link_grid, type = "response")
+    ),
+  .id = "Link"
+)
+ggplot2::ggplot(link_curves) +
+  ggplot2::aes(x = 10^dose, y = mean) +
+  ggplot2::geom_line(ggplot2::aes(colour = Link, linetype = Link)) +
+  ggplot2::geom_point(ggplot2::aes(y = pct), data = beetles) +
+  ggplot2::scale_x_log10() +
+  ggplot2::scale_y_continuous(labels = scales::percent) +
+  ggplot2::labs(x = "Dose of CS2 (mg/L)", y = "Mortality rate (%)")
+```
+
+Mortality [rates](@mds:def-rate) of the flour beetles (dots),
+with the [fitted](@sds:def-fitted-model) curves for two [link functions](#def-link-function).
+
+:::
+
+:::
