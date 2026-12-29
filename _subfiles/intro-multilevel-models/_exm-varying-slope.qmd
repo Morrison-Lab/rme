@@ -2,7 +2,7 @@
 #### Radon by floor, with a varying slope for each county
 
 The [varying-intercept, varying-slope model](#def-varying-slope)
-lets the [difference](@mds:def-signed-difference) between floors in @exm-varying-intercept vary by county:
+lets the [difference](@mds:def-signed-difference) between floors in @exm-radon-floor vary by county:
 
 ```{r}
 #| label: radon-floor-slopes

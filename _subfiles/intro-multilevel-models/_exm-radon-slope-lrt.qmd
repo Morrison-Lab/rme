@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares two fitted models by a test and two criteria, which are single numbers -->
 
-To compare the models in @exm-varying-intercept and @exm-varying-slope,
+To compare the models in @exm-radon-floor and @exm-varying-slope,
 `anova()` refits both by [maximum likelihood](@sds:def-mle)
 and computes a [likelihood ratio test](#def-lrt):
 

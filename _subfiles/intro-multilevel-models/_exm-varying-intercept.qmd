@@ -1,4 +1,4 @@
-:::{#exm-varying-intercept}
+:::{#exm-radon-floor}
 #### Radon by floor, with a varying intercept term for each county
 
 In the radon [data](@sds:def-data-set) of @exm-radon-data,

@@ -5,7 +5,7 @@ Soil uranium is measured once per county,
 so it is a [group-level predictor](#def-group-level-predictor).
 The floor of the measurement is not:
 it differs between houses in the same county.
-We add uranium to the [varying-intercept model](#def-varying-intercept) of @exm-varying-intercept:
+We add uranium to the [varying-intercept model](#def-varying-intercept) of @exm-radon-floor:
 
 ```{r}
 #| label: radon-uranium
