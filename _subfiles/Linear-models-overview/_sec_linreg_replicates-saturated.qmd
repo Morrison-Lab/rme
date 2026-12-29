@@ -45,6 +45,18 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 
 {{< include _subfiles/Linear-models-overview/_exm-not-saturated-model.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-saturated-gaussian-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-saturated-gaussian-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-saturated-mle-families.qmd >}}
+
 ---
 
 ```{r}

@@ -1,0 +1,14 @@
+:::{#rem-saturated-mle-families}
+#### Bernoulli and Poisson saturated models also estimate each mean by a sample mean
+
+@thm-saturated-gaussian-mle is about the [Gaussian](@pds:def-normal) family,
+but the same [estimate](@sds:def-estimate) is the [maximum likelihood estimate](@sds:def-mle) in two other families:
+
+- **[Bernoulli](@pds:def-bernoulli):** the estimate for each [covariate pattern](@sds:def-covariate-pattern) is its [observed proportion of events](@sds:thm-saturated-mle),
+  which is the [sample mean](@sds:def-sample-mean) of [outcomes](#def-outcome) that are 0 or 1.
+- **[Poisson](@pds:def-poisson):** the outcomes with one covariate pattern are a Poisson [sample](@sds:def-sample) with one mean,
+  and the [estimate of that mean](@sds:exm-dist-mle-poisson) is the sample mean.
+
+So in all three families, the [saturated model](#def-saturated-model) reproduces every [observed](@pds:def-realization) pattern mean exactly.
+
+:::

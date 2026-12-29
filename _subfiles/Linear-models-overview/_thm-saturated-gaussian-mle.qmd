@@ -1,0 +1,53 @@
+:::{#thm-saturated-gaussian-mle}
+#### The Gaussian saturated model estimates each pattern's mean by its sample mean
+
+Suppose that the [saturated model](#def-saturated-model) for a [dataset](@sds:def-data-set) has [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [outcomes](#def-outcome) with a common [variance](@pds:def-variance) $\varpar$.
+Let $\outvar_{k1}, \ldots, \outvar_{k\nreps_k}$ be the outcomes of the $\nreps_k$ [observations](@sds:def-observation) with [covariate pattern](@sds:def-covariate-pattern) $\vx_k$.
+Then the [maximum likelihood estimate](@sds:def-mle) of the [mean](@pds:def-cond-expectation) $\mean_k$ is the [sample mean](@sds:def-sample-mean) $\samplemean{\outvar}{k}$ of those outcomes:
+
+$$\emean_k = \samplemean{\outvar}{k}$$ {#eq-saturated-gaussian-mle}
+
+:::
+
+::: proof
+
+For [Gaussian](@pds:def-normal) [outcomes](#def-outcome) with a common [variance](@pds:def-variance),
+the [maximum likelihood estimates](@sds:def-mle) of the [means](@pds:def-cond-expectation) are the values that [minimize the residual sum of squares](@sds:cor-mle-ols).
+In the [saturated model](#def-saturated-model), that [sum](@mds:def-summation) has one part for each [covariate pattern](@sds:def-covariate-pattern):
+
+$$\RSS\paren{\mean_1, \ldots, \mean_q} = \sumto{k}{q} \sumto{j}{\nreps_k} \sqf{\outvar_{kj} - \mean_k}$$ {#eq-saturated-rss}
+
+Each part contains only its own mean $\mean_k$,
+so each part can be minimized separately.
+Part $k$ has this [derivative](@mds:def-derivative):
+
+$$
+\ba
+&\deriv{\mean_k} \sumto{j}{\nreps_k} \sqf{\outvar_{kj} - \mean_k}
+\\
+&= \sumto{j}{\nreps_k} \deriv{\mean_k} \sqf{\outvar_{kj} - \mean_k}
+&& \text{(derivative of a sum)}
+\\
+&= \sumto{j}{\nreps_k} \paren{-2} \devof{\outvar_{kj}}{\mean_k}
+&& \text{(chain rule)}
+\\
+&= -2 \sumto{j}{\nreps_k} \devof{\outvar_{kj}}{\mean_k}
+&& \text{(factor out } -2 \text{)}
+\\
+&= -2 \paren{\sumto{j}{\nreps_k} \outvar_{kj} - \nreps_k \mean_k}
+&& \text{(sum of a difference)}
+\\
+&= -2 \paren{\nreps_k \samplemean{\outvar}{k} - \nreps_k \mean_k}
+&& \text{(definition of the sample mean)}
+\\
+&= 2 \nreps_k \paren{\mean_k - \samplemean{\outvar}{k}} % <!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation -->
+&& \text{(factor out } -\nreps_k \text{)}
+\ea
+$$ {#eq-prf-saturated-gaussian-mle}
+
+This derivative is negative when $\mean_k$ is less than $\samplemean{\outvar}{k}$,
+zero when they are equal,
+and positive when $\mean_k$ is greater.
+So part $k$ is smallest at $\mean_k = \samplemean{\outvar}{k}$.
+
+:::
