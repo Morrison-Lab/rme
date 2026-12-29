@@ -55,7 +55,6 @@ ggplot2::ggplot(year_events) +
   ggplot2::geom_point(size = 3) +
   ggplot2::expand_limits(y = 0) +
   ggplot2::labs(x = "Year", y = "Hazard or risk", colour = "", shape = "") +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

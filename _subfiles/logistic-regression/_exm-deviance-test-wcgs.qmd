@@ -65,7 +65,6 @@ ggplot(wcgs_gof_plot) +
     y = "Risk of coronary heart disease",
     size = "Men"
   ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

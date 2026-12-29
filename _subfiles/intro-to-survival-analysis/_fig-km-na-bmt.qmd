@@ -9,7 +9,6 @@ km_and_na |>
   aes(x = time, y = surv, col = model) +
   geom_step() +
   facet_grid(. ~ strata) +
-  theme_bw() +
   labs(
     x = "Survival time (t, days)",
     y = "Survival probability, S(t) = P(T>t)",

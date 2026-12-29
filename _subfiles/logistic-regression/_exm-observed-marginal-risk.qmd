@@ -65,7 +65,6 @@ ggplot2::ggplot(age_group_risks) +
     y = "Estimated risk of CHD",
     size = "Share of the Type A men"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

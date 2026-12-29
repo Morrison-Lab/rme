@@ -23,7 +23,6 @@ ggplot() +
   xlim(0, .99) +
   geom_abline(aes(intercept = 0, slope = 1, col = "y=x")) +
   labs(x = "Probability", y = "Odds", colour = "") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

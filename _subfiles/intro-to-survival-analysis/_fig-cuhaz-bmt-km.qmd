@@ -11,7 +11,6 @@ autoplot(
   ylab = "Cumulative hazard (disease-free survival)",
   xlab = "Time since transplant (days)"
 ) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

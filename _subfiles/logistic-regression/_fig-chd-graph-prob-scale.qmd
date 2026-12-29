@@ -26,7 +26,6 @@ chd_plot_probs <-
   geom_point(aes(size = n), alpha = .7) +
   scale_size(range = size_range) +
   geom_line() +
-  theme_bw() +
   ylab("P(CHD Event by 1969)") +
   scale_y_continuous(labels = percent_labels, sec.axis = odds_axis) +
   theme(legend.position = "bottom")

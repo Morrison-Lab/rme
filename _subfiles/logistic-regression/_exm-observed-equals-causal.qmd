@@ -64,7 +64,6 @@ ggplot2::ggplot(older_shares) +
     colour = "Age distribution of",
     shape = "Age distribution of"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

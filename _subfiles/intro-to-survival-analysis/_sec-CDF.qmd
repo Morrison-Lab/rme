@@ -47,7 +47,6 @@ ggplot() +
     aes(col = "5"),
     fun = \(x) pexp(x, rate = 5)
   ) +
-  theme_bw() +
   ylab("Cumulative\nprobability,\np(T<=t)") +
   guides(col = guide_legend(title = expr(lambda))) +
   xlab("Time (t)") +

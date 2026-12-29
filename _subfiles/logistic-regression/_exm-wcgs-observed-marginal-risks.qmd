@@ -89,7 +89,6 @@ ggplot2::ggplot(observed_causal) +
     colour = "Marginal risk",
     shape = "Marginal risk"
   ) +
-  ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 

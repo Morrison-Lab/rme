@@ -54,7 +54,6 @@ ggplot(age_strata) +
   geom_rect(color = "gray30") +
   geom_hline(yintercept = exposed_margin, color = "firebrick", linewidth = 1) +
   labs(x = "Share of the Type A men", y = "Risk of CHD", fill = "Age") +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

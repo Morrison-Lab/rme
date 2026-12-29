@@ -80,7 +80,6 @@ dplyr::bind_rows(omit_given_c, omit_average) |>
   scale_x_continuous(breaks = omit_breaks) +
   scale_linetype_manual(values = omit_linetypes) +
   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 

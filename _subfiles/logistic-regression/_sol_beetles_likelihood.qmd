@@ -80,7 +80,6 @@ plot_coef_contours <- function(grid, model, value, title) {
     geom_contour_filled(aes(z = .data[[value]])) +
     geom_point(data = mle, size = 3) +
     labs(x = "intercept", y = "slope", fill = title) +
-    theme_bw() +
     theme(legend.key.height = unit(0.4, "cm"))
 }
 

@@ -25,7 +25,6 @@ km_and_na |>
   ggplot() +
   aes(x = time, y = surv, col = model) +
   geom_step() +
-  theme_bw() +
   labs(
     x = "Survival time (t, days)",
     y = "Survival probability, S(t) = P(T>t)",

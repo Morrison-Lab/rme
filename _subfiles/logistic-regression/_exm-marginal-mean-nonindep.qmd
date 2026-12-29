@@ -90,7 +90,6 @@ dplyr::bind_rows(marg_lines, marg_average) |>
   expand_limits(y = 0) +
   scale_linetype_manual(values = marg_linetypes) +
   labs(x = "Covariate, x", y = "Mean outcome", color = NULL, linetype = NULL) +
-  theme_bw() +
   theme(legend.position = "bottom")
 ```
 
