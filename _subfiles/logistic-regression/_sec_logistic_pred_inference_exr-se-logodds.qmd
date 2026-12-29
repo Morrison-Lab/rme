@@ -1,56 +1,11 @@
 :::{#exr-se-logodds}
 
-::: notes
+In a [logistic regression model](#def-logistic-regression),
+let $\eb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor) $\vb$,
+let $\covmat$ [denote](@mcs:def-denotes) its [covariance matrix](@pds:def-cov-vec-x) $\Cov{\eb}$,
+and let $\eSigma$ be the [estimate](@sds:def-estimate) of $\covmat$.
+Let $\Est{\logodds}\paren{\vx} = \dprodf{\vx}{\eb}$ be the [estimated](@sds:def-estimate) [log-odds](#def-logodds) at the [covariate pattern](@sds:def-covariate-pattern) $\vx$.
 
-How can we estimate the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of
-$\hat\logodds(\vx)$?
-
-:::
-
-$$\teal{\HSE{\hat\logodds(\vx)}} = \teal{?}$$
-
-:::
-
-{{< slidebreak >}}
-
-:::{#sol-se-logodds}
-
-$$
-\green{\SE{\hat\logodds(\vx)}} =
-\sqrt{\red{\Var{\hat\logodds(\vx)}}}
-$${#eq-se-sqrt-var-logodds}
-
-By the definition $\hat\logodds(\vx) = \vx'\eb$
-and [the variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom):
-
-$$
-\ba
-\red{\Var{\hat\logodds(\vx)}}
-&= \Var{\tp{\vx}\eb}
-\\
-&= \tp{\vx}\Cov{\eb}\vx
-\\
-&= \red{\tp{\vx}\Sigma\vx}
-\ea
-$${#eq-var-logodds}
-
-where $\Sigma \eqdef \Covt(\eb)$.
-
-{{< slidebreak >}}
-
-::: notes
-
-Expanding @eq-var-logodds out of matrix-vector notation, we have:
-
-:::
-
-$$
-\ba
-\red{\tp{\vx}\Sigma\vx}
-&= \sumip\sumjp x_i \Sigma_{ij} x_j
-\\
-&= \red{\sumip\sumjp x_i \Covt(\eb_i,\eb_j) x_j}
-\ea
-$$
+Express the [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\Est{\logodds}\paren{\vx}}$ in terms of $\vx$ and $\eSigma$.
 
 :::
