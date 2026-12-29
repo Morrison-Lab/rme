@@ -7,7 +7,8 @@
 
 In the [population](@sds:def-population) of @exm-exchangeability-strata,
 600 of the 1000 patients are non-severe, a [proportion](@mds:def-proportion) of 0.6.
-Of these, 120 are treated and 480 are untreated.
+Among the non-severe patients, 120 are treated
+and 480 are untreated. <!-- check-serial-comma: allow: two clauses, not a list -->
 Their [propensity score](#def-propensity-score) is 0.2 (@exm-propensity-score).
 After weighting, both [treatment groups](#def-treatment-group) have the same share of non-severe patients:
 
