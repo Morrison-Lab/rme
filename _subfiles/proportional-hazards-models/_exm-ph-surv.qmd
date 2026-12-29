@@ -42,17 +42,15 @@ relapse_surv_lines <- tidyr::expand_grid(time = 0:35, arm = arms) |>
     surv = exp(-haz_placebo * time)^risk_score,
     arm = factor(arm, levels = arms)
   )
-relapse_start <- tibble::tibble(
-  time = 0,
-  surv = 1,
-  arm = factor(arms, levels = arms)
-)
+relapse_start <- tibble::tibble(time = 0, surv = 1, arm = arms)
+relapse_km_arms <- rep(arms, relapse_na$strata)
 relapse_km <- tibble::tibble(
   time = relapse_na$time,
   surv = relapse_na$surv,
-  arm = factor(rep(arms, relapse_na$strata), levels = arms)
+  arm = relapse_km_arms
 )
-relapse_km <- dplyr::bind_rows(relapse_start, relapse_km)
+relapse_km <- dplyr::bind_rows(relapse_start, relapse_km) |>
+  dplyr::mutate(arm = factor(arm, levels = arms))
 ggplot2::ggplot(relapse_surv_lines) +
   ggplot2::aes(x = time, y = surv, color = arm) +
   ggplot2::geom_line(linewidth = 1) +
