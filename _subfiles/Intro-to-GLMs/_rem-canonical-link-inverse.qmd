@@ -1,0 +1,7 @@
+:::{#rem-canonical-link-inverse}
+#### The second derivative of $b$ is positive in every family used here
+
+The condition $b''(\param) > 0$ in @thm-canonical-link-inverse holds for any [distribution](@pds:def-distribution)
+whose [variance](@pds:def-variance) $\phi\, b''(\param)$ is positive,
+that is, any distribution that is not concentrated at a single value.
+:::
