@@ -1,0 +1,36 @@
+:::{#exm-logit-expit-numeric}
+
+#### The logit and expit functions undo each other at a probability of 0.75
+
+<!-- no-figure: the example checks one probability -->
+
+@exm-logit-numeric finds that the [logit](#def-logit-fn) of the [probability](@pds:def-probability) $0.75$ is $\logf{3}$,
+and @exm-expit-numeric finds that the [expit](#def-expit) of $\logf{3}$ is $0.75$.
+Applying one function and then the other returns the starting number,
+as @thm-logit-expit says:
+
+$$
+\ba
+\expitf{\logitf{0.75}}
+&= \expitf{\logf{3}}
+&& \text{(the logit of 0.75)}
+\\
+&= 0.75
+&& \text{(the expit of } \logf{3} \text{)}
+\ea
+$$ {#eq-expit-logit-numeric}
+
+In the other order, the starting number is $\logf{3}$:
+
+$$
+\ba
+\logitf{\expitf{\logf{3}}}
+&= \logitf{0.75}
+&& \text{(the expit of } \logf{3} \text{)}
+\\
+&= \logf{3}
+&& \text{(the logit of 0.75)}
+\ea
+$$ {#eq-logit-expit-numeric}
+
+:::

@@ -1,0 +1,63 @@
+:::{#thm-logit-expit}
+
+#### The expit function is the inverse of the logit function
+
+The [expit function](#def-expit) is the [inverse](@mcs:def-inverse-function) of the [logit function](#def-logit-fn):
+for every [log-odds](#def-logodds) $\logodds$
+and every [probability](@pds:def-probability) $\prob$ other than 0 and 1,
+
+$$
+\ba
+\logitf{\expitf{\logodds}} &= \logodds
+\\
+\expitf{\logitf{\prob}} &= \prob
+\ea
+$$ {#eq-logit-expit-inverse}
+
+:::
+
+::: proof
+
+The [logit](#def-logit-fn) of the [expit](#def-expit) of a [log-odds](#def-logodds) is that log-odds:
+
+$$
+\ba
+\logitf{\expitf{\logodds}}
+&\eqdef \logf{\oddsf{\expitf{\logodds}}}
+&& \text{(definition of logit)}
+\\
+&= \logf{\oddsf{\invoddsf{\expf{\logodds}}}}
+&& \text{(definition of expit)}
+\\
+&= \logf{\expf{\logodds}}
+&& \text{(odds inverts inverse-odds)}
+\\
+&= \logodds
+&& \text{(logarithm inverts exponential)}
+\ea
+$$ {#eq-logit-of-expit}
+
+The expit of the logit of a [probability](@pds:def-probability) is that probability:
+
+$$
+\ba
+\expitf{\logitf{\prob}}
+&\eqdef \invoddsf{\expf{\logitf{\prob}}}
+&& \text{(definition of expit)}
+\\
+&= \invoddsf{\expf{\logf{\oddsf{\prob}}}}
+&& \text{(definition of logit)}
+\\
+&= \invoddsf{\oddsf{\prob}}
+&& \text{(exponential inverts logarithm)}
+\\
+&= \prob
+&& \text{(inverse-odds inverts odds)}
+\ea
+$$ {#eq-expit-of-logit}
+
+The third step of @eq-logit-of-expit and the last step of @eq-expit-of-logit use @cor-invodds-odds-inv.
+The [logarithm](@mds:def-natural-log) and the [exponential function](@mds:def-exponential-function)
+are [inverses of each other](@mds:thm-exp-log-inverse).
+
+:::
