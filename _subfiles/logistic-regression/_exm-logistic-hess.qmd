@@ -1,0 +1,34 @@
+:::{#exm-logistic-hess}
+
+#### Hessian of the beetles log-likelihood at the estimated coefficients
+
+<!-- no-figure: the example computes one matrix in two ways, so there is no curve or data to plot -->
+
+This code applies @thm-logistic-hess to the [fitted](@sds:def-fitted-model) `beetles` model:
+
+```{r}
+#| label: exm-logistic-hess-calc
+#| code-fold: show
+hess_design <- model.matrix(~dose, data = beetles_long)
+hess_probs <- predict(
+  beetles_glm,
+  newdata = beetles_long,
+  type = "response"
+)
+hess_variances <- hess_probs * (1 - hess_probs)
+hess_beetles <- -1 * crossprod(hess_design, hess_variances * hess_design)
+round(hess_beetles, 1)
+```
+
+R's `vcov()` returns the [inverse](@lads:def-inverse-matrix) of minus the [Hessian](@sds:def-hessian).
+So minus the inverse of `vcov()` gives the same [matrix](@lads:def-matrix):
+
+```{r}
+#| label: exm-logistic-hess-vcov
+#| code-fold: show
+hess_vcov <- vcov(beetles_glm)
+hess_from_vcov <- -1 * solve(hess_vcov)
+round(hess_from_vcov, 1)
+```
+
+:::

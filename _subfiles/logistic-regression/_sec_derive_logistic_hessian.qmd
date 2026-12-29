@@ -1,86 +1,19 @@
-$$
-\ub{\hess(\vb)}_{(p+1) \times (p+1)} = \sumin \ub{\olive{\hess_i(\vb)}}_{(p+1) \times (p+1)}
-$${#eq-logit-hessian}
-
-$$
-\ba
-\olive{\hess_i(\vb)} &\eqdef \deriv{\vb\'}\scorei
-&& \text{(definition of the Hessian component)}
-\\
-&= \deriv{\vb\'}\paren{\vx_i\eps_i}
-&& \text{(score component for one observation)}
-\\
-&= \vx_i \deriv{\vb\'}\eps_i
-&& \text{(constant-factor rule: } \vx_i \text{ does not depend on } \vb \text{)}
-\\
-&= \vx_i \violet{\eps_i'}
-&& \text{(definition: } \violet{\eps_i'} \eqdef \deriv{\vb\'}\eps_i \text{)}
-\ea
-$${#eq-logit-hessian-i}
-
-{{< slidebreak >}}
+<!-- No slidebreak here: the section heading shares its slide with the first theorem. -->
 
 {{< include _subfiles/logistic-regression/_thm-d_pi_d_beta.qmd >}}
 
 {{< slidebreak >}}
 
-Using @thm-d_pi_d_beta:
-
-$$
-\ba
-\violet{\eps'_i} &\eqdef \derivf{\eps_i}{\vb\'}
-&& \text{(definition of } \violet{\eps'_i} \text{)}
-\\
-&= \deriv{\vb\'}(y_i - \mu_i)
-&& \text{(definition of the error: } \eps_i \eqdef y_i - \mu_i \text{)}
-\\
-&= \deriv{\vb\'}y_i - \deriv{\vb\'}\mu_i
-&& \text{(linearity of differentiation)}
-\\
-&= \mathbf{0}_{1 \times (p+1)} - \deriv{\vb\'}\mu_i
-&& \text{(} y_i \text{ does not depend on } \vb \text{)}
-\\
-&= -\derivf{\mu_i}{\vb\'}
-&& \text{(additive identity)}
-\\
-&= -\purple{\derivf{\pi_i}{\vb\'}}
-&& \text{(Bernoulli conditional mean: } \mu_i = \pi_i \text{)}
-\\ &= - \pi_i (1-\pi_i) \vx_i\'
-&& \text{(transpose of the gradient of } \pi \text{ w.r.t. coefficients)}
-\\ &= - \Varf{Y_i|\vX_i=\vx_i} \vx_i\'
-&& \text{(Bernoulli conditional variance: } \Varf{Y_i|\vX_i=\vx_i} = \pi_i(1-\pi_i) \text{)}
-\ea
-$$
+{{< include _subfiles/logistic-regression/_thm-logistic-hess-comp.qmd >}}
 
 {{< slidebreak >}}
 
-Returning to @eq-logit-hessian-i:
-
-$$
-\ba
-\olive{\hess_i(\vb)} &= \vx_i \violet{\noise_i'}
-\\ &\quad \text{(Hessian component identity)}
-\\ &= \vx_i \paren{- \condVar{\Outvar_i}{\vX_i=\vx_i} \vx_i\'}
-\\ &\quad \text{(substitute } \violet{\noise_i'} \text{)}
-\\ &= \olive{-\ub{\vx_i}_{(p+1) \times 1} \ub{\condVar{\Outvar_i}{\vX_i=\vx_i}}_{1 \times 1} \ub{\vx_i\'}_{1 \times (p+1)}}
-\\ &\quad \text{(move the scalar factor } -\condVar{\Outvar_i}{\vX_i=\vx_i} \text{ between the vectors)}
-\ea
-$${#eq-logit-hessian-i-2}
+{{< include _subfiles/logistic-regression/_exm-logistic-hess-comp.qmd >}}
 
 {{< slidebreak >}}
 
-Returning to @eq-logit-hessian:
+{{< include _subfiles/logistic-regression/_thm-logistic-hess.qmd >}}
 
-$$
-\ba
-{\llik''(\vb)} &= \sumin \olive{\hess_i(\vb)}
-\\ &\quad \text{(the Hessian decomposes over observations)}
-\\ &= {-\sumin \ub{\vx_i}_{(p+1) \times 1}  \ub{\condVar{\Outvar_i}{\vX_i=\vx_i}}_{1 \times 1} \ub{\vx_i\'}_{1 \times (p+1)}}
-\\ &\quad \text{(Hessian component for one observation)}
-\\ &= {- \ub{\mX\'}_{(p+1) \times \nobs} \ub{\matr{D}}_{\nobs \times \nobs} \dims{\mX}{\nobs \times (p+1)}}
-\\ &\quad \text{(matrix form, with the diagonal matrix } \matr{D} \text{)}
-\ea
-$${#eq-logistic-hess}
+{{< slidebreak >}}
 
-where $\matr{D} \eqdef \text{diag}(\Varf{Y_i|\vX_i=\vx_i})$
-is the [diagonal matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-diagonal-matrix) whose $i^{th}$ diagonal element is $\Varf{Y_i|\vX_i=\vx_i}$.
+{{< include _subfiles/logistic-regression/_exm-logistic-hess.qmd >}}
