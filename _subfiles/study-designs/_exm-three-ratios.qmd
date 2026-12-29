@@ -59,9 +59,7 @@ three_ratios |>
     y = "Ratio, exposed to unexposed",
     colour = NULL,
     linetype = NULL
-  ) +
-  theme_bw() +
-  theme(legend.position = "bottom")
+  )
 ```
 
 The [odds ratio](#def-OR), [rate ratio](@sds:def-rate-ratio), and [risk ratio](#def-RR) for an exposure that doubles the [risk](#def-risk-epi),

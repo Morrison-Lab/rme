@@ -68,8 +68,7 @@ ggplot(prevalence_curve) +
     nudge_x = 0.5,
     nudge_y = -0.008
   ) +
-  labs(x = "Mean duration of the disease (years)", y = "Prevalence") +
-  theme_bw()
+  labs(x = "Mean duration of the disease (years)", y = "Prevalence")
 ```
 
 [Prevalence](@sds:def-prevalence) by the mean duration of a disease,
