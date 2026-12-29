@@ -1,6 +1,13 @@
+In @fig-beetles_1a, the share of beetles that died rises slowly at low doses,
+quickly at middle doses, and levels off at 100%.
+
 :::{#fig-beetles_1a}
 
 ```{r}
+#| fig-alt: |
+#|   Eight points of beetle mortality rate against dose, on a log-spaced axis.
+#|   Mortality rises from 10% at 49 mg/L to 100% at 77 mg/L,
+#|   and rises fastest between 57 and 65 mg/L.
 library(ggplot2)
 plot1 <-
   beetles |>
