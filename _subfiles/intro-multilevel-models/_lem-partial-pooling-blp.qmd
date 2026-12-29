@@ -41,7 +41,7 @@ $$
 \\ &\quad \text{(cancel } \mean \text{)}
 \\ &= c \alpha_j + c \samplemean{\epsilon}{j} - \alpha_j
 \\ &\quad \text{(distribute } c \text{)}
-\\ &= \devof{c}{1} \alpha_j + c \samplemean{\epsilon}{j}
+\\ &= \paren{c - 1} \alpha_j + c \samplemean{\epsilon}{j} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 \\ &\quad \text{(collect the } \alpha_j \text{ terms)}
 \ea
 $$ {#eq-prf-pooling-error}
@@ -52,9 +52,9 @@ so the [mean squared error](@sds:def-mse) is the variance of this error:
 $$
 \ba
 \pMSE{c}
-&= \Var{\devof{c}{1} \alpha_j + c \samplemean{\epsilon}{j}}
+&= \Var{\paren{c - 1} \alpha_j + c \samplemean{\epsilon}{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 \\ &\quad \text{(the error has mean 0)}
-\\ &= \Var{\devof{c}{1} \alpha_j} + \Var{c \samplemean{\epsilon}{j}}
+\\ &= \Var{\paren{c - 1} \alpha_j} + \Var{c \samplemean{\epsilon}{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 \\ &\quad \text{(variance of a sum of independent terms)}
 \\ &= \sqf{c - 1} \Var{\alpha_j} + c^2 \Var{\samplemean{\epsilon}{j}}
 \\ &\quad \text{(variance of a constant times a variable)}
@@ -69,10 +69,10 @@ To minimize it, we set its [derivative](@mds:def-derivative) with respect to $c$
 
 $$
 \ba
-0 &= 2 \devof{c}{1} \sigma_\alpha^2 + 2 c \frac{\varpar}{\groupsize{j}}
+0 &= 2 \paren{c - 1} \sigma_\alpha^2 + 2 c \frac{\varpar}{\groupsize{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 && \text{(differentiate)}
 \\
-0 &= \devof{c}{1} \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}}
+0 &= \paren{c - 1} \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 && \text{(divide by 2)}
 \\
 0 &= c \sigma_\alpha^2 - \sigma_\alpha^2 + c \frac{\varpar}{\groupsize{j}}
