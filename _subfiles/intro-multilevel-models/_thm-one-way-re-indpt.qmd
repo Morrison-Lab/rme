@@ -1,0 +1,28 @@
+:::{#thm-re-indpt}
+
+#### Observations in different groups are independent in the one-way random-effects model
+
+In the [one-way random-effects model](#def-one-way-re),
+two [observations](@sds:def-observation) from different groups $i$ and $i'$
+are [independent](@pds:def-indpt):
+
+$$
+\Outvar_{ij} \ind \Outvar_{i'k} \quad \text{if } i' \ne i
+$$ {#eq-re-indpt}
+
+:::
+
+::: proof
+
+The first [observation](@sds:def-observation), $\Outvar_{ij} = \mean + \alpha_i + \epsilon_{ij}$,
+depends only on the [pair](@mcs:def-ordered-pair) $\paren{\alpha_i, \epsilon_{ij}}$.
+The second observation, $\Outvar_{i'k} = \mean + \alpha_{i'} + \epsilon_{i'k}$,
+depends only on the pair $\paren{\alpha_{i'}, \epsilon_{i'k}}$.
+Group $i$ is not group $i'$,
+so the two pairs have no [random variable](@pds:def-random-variable) in common.
+All the [random effects](#def-random-effect) and [errors](@pds:def-deviation-pop-mean) in the model are [independent](@pds:def-indpt),
+so the two pairs are independent too.
+Each observation is a function of its own pair,
+so the two observations are independent.
+
+:::

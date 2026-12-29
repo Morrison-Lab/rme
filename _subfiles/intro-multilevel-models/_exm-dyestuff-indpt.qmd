@@ -1,0 +1,16 @@
+:::{#exm-dyestuff-indpt}
+
+#### Dyestuff preparations from different batches
+
+<!-- no-figure: the example describes two single yields -->
+
+Take one preparation from batch A and one from batch B in @exm-dyestuff.
+According to @thm-re-indpt, their yields are [independent](@pds:def-indpt).
+If the [parameters](@sds:def-population-parameter) $\mean$, $\sigma_\alpha^2$, and $\sigma^2$ were known,
+the yield from batch A would tell us nothing about the yield from batch B.
+
+Two preparations from batch A are not independent.
+They share the [random effect](#def-random-effect) of batch A,
+so their yields are positively [correlated](@pds:def-correlation).
+
+:::
