@@ -53,6 +53,8 @@ so the level that BIC implies shrinks as $\nobs$ grows.
 #|   and the BIC threshold at about 9.2, both to the right of the point.
 library(ggplot2)
 criterion_thresholds <- c(AIC = 4, BIC = bic_threshold)
+chi_square_args <- list(df = 2)
+plot_range <- c(0, 12)
 threshold_labels <- tibble::enframe(
   criterion_thresholds,
   name = "criterion",
@@ -60,7 +62,7 @@ threshold_labels <- tibble::enframe(
 )
 
 ggplot() +
-  geom_function(fun = dchisq, args = list(df = 2), xlim = c(0, 12)) +
+  geom_function(fun = dchisq, args = chi_square_args, xlim = plot_range) +
   geom_vline(
     data = threshold_labels,
     aes(xintercept = threshold),
