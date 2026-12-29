@@ -1,0 +1,15 @@
+:::{.callout-warning}
+
+## Reporting an odds ratio as a risk ratio for a common outcome
+
+$\pi_1 = 0.4$, $\pi_2 = 0.2$, odds ratio $= 2.67$:
+"exposed participants had 2.67 times the risk of unexposed participants."
+:::
+
+::::{.solution}
+The risk ratio is $\frac{\pi_1}{\pi_2} = \frac{0.4}{0.2} = 2$.
+The odds ratio is
+$\frac{0.4/0.6}{0.2/0.8} = \frac{0.667}{0.25} = 2.67$,
+which equals $2 \cdot \frac{0.8}{0.6}$.
+Report "2.67 times the odds", or estimate the risk ratio directly.
+::::

@@ -9,21 +9,7 @@ so $\expf{\beta_j}$ is an [odds ratio](#def-OR)
 (see the [odds ratio theorem for logistic regression](#thm-logistic-OR)),
 not a [risk ratio](#def-RR):
 
-:::{.callout-warning}
-
-## Interpreting $\expf{\beta_1}$ as a risk ratio
-
-"$\expf{\beta_1} = 1.5$,
-so a one-unit increase in $x_1$ makes the outcome 50% more likely."
-:::
-
-::::{.solution}
-"$\expf{\beta_1} = 1.5$,
-so a one-unit increase in $x_1$ multiplies the **odds** of the outcome by 1.5,
-holding the other covariates fixed:
-$\ror(\vx,\vxs) = 1.5$
-when $\vx$ and $\vxs$ differ by one unit in $x_1$ only."
-::::
+{{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-1.qmd >}}
 
 ## Odds ratios approximate risk ratios only for rare outcomes
 
@@ -32,21 +18,7 @@ times the correction factor $\frac{1-\pi_2}{1-\pi_1}$
 (see the [odds ratio correction-factor theorem](#thm-rare-disease-or-rr)).
 That correction factor is close to 1 only when both risks are small.
 
-:::{.callout-warning}
-
-## Reporting an odds ratio as a risk ratio for a common outcome
-
-$\pi_1 = 0.4$, $\pi_2 = 0.2$, odds ratio $= 2.67$:
-"exposed participants had 2.67 times the risk of unexposed participants."
-:::
-
-::::{.solution}
-The risk ratio is $\frac{\pi_1}{\pi_2} = \frac{0.4}{0.2} = 2$.
-The odds ratio is
-$\frac{0.4/0.6}{0.2/0.8} = \frac{0.667}{0.25} = 2.67$,
-which equals $2 \cdot \frac{0.8}{0.6}$.
-Report "2.67 times the odds", or estimate the risk ratio directly.
-::::
+{{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-2.qmd >}}
 
 ## Poisson rate models need an offset
 
@@ -57,22 +29,7 @@ Without the offset term,
 the model describes expected counts, not rates,
 and $\expf{\beta_j}$ is a ratio of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
 
-:::{.callout-warning}
-
-## Omitting the offset
-
-Group A: 10 events in 1000 person-years;
-group B: 10 events in 500 person-years.
-A Poisson model fit to the counts alone gives $\expf{\hat{\beta}_1} = 10/10 = 1$:
-"the groups have the same event rate."
-:::
-
-::::{.solution}
-Include $\logf{t}$ as an offset (in R, `offset(log(t))` in the model formula).
-The [incidence rates](#def-incidence-rate) are
-$10/1000 = 0.01$ and $10/500 = 0.02$ events per person-year,
-so the rate ratio for A versus B is $0.01/0.02 = 0.5$.
-::::
+{{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-3.qmd >}}
 
 ## Hazard ratios are not ratios of survival probabilities
 
@@ -80,25 +37,11 @@ A [hazard ratio](#def-hazard-ratio) compares [hazards](#def-hazard),
 which are instantaneous event rates,
 not [survival probabilities](#def-surv-fn).
 Under proportional hazards,
-$\surv(t|\vx) = \sb{\surv_0(t)}^{\hazfactor(\vx)}$
+$\surv(t|\vx) = \sb{\basesurvf{t}}^{\hazfactor(\vx)}$
 (see the [proportional hazards survival theorem](#thm-ph-surv)),
 so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
-:::{.callout-warning}
-
-## Interpreting a hazard ratio as a survival-probability ratio
-
-$\hr(t| \vx : \vxs) = 2$ and $\surv(t|\vxs) = 0.8$:
-"the exposed group has half the probability of surviving to $t$,
-$\surv(t|\vx) = 0.4$."
-:::
-
-::::{.solution}
-$\surv(t|\vx) = 0.8^2 = 0.64$,
-so the ratio of survival probabilities is $0.64/0.8 = 0.8$,
-and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$.
-Neither ratio equals the hazard ratio of 2.
-::::
+{{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-4.qmd >}}
 
 ## Censored observations are not event-free
 
@@ -106,20 +49,4 @@ A [right-censored](#def-right-censor) observation
 tells us only that the event had not occurred by the end of that subject's follow-up;
 the subject might have had the event later.
 
-:::{.callout-warning}
-
-## Treating censored observations as event-free
-
-Of 100 participants, 20 had the event and 30 were censored before 5 years:
-"the 5-year risk is $20/100 = 0.2$,
-since the censored participants did not have the event."
-:::
-
-::::{.solution}
-Counting censored participants as event-free for the whole period
-biases the estimated risk downward.
-Use a survival-analysis method that keeps each censored participant in the [risk set](#def-risk-set)
-only until their censoring time,
-such as the [Kaplan-Meier estimator](#def-KM-estimator) or a proportional hazards model,
-under the assumption of [non-informative censoring](#def-noninformative-censoring).
-::::
+{{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-5.qmd >}}

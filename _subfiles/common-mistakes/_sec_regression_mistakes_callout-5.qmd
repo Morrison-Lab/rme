@@ -1,0 +1,17 @@
+:::{.callout-warning}
+
+## Treating censored observations as event-free
+
+Of 100 participants, 20 had the event and 30 were censored before 5 years:
+"the 5-year risk is $20/100 = 0.2$,
+since the censored participants did not have the event."
+:::
+
+::::{.solution}
+Counting censored participants as event-free for the whole period
+biases the estimated risk downward.
+Use a survival-analysis method that keeps each censored participant in the [risk set](#def-risk-set)
+only until their censoring time,
+such as the [Kaplan-Meier estimator](#def-KM-estimator) or a proportional hazards model,
+under the assumption of [non-informative censoring](#def-noninformative-censoring).
+::::
