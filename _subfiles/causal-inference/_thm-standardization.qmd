@@ -1,37 +1,42 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#thm-standardization}
-#### Identification by standardization
+#### Averaging the stratum means over the population gives the mean potential outcome
 
-Suppose $\vec{L}$ is discrete,
+Suppose that the [covariates](#def-predictors) $\vec{L}$ are [discrete](@pds:def-discrete-rv),
 and that [consistency](#def-consistency),
-conditional [exchangeability](#def-exchangeability) given $\vec{L}$,
+[exchangeability](#def-exchangeability) given $\vec{L}$,
 and [positivity](#def-positivity) hold.
-Then for each treatment level $a \in \cb{0, 1}$,
+Then for each [treatment](@pds:def-exposure) level $a \in \cb{0, 1}$,
+the [mean potential outcome](#def-potential-mean) $\E{\Outvar(a)}$ is the [weighted average](@lads:def-weighted-average) of the [conditional means](@pds:def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $a$,
+with the [distribution](@pds:def-distribution) of $\vec{L}$ in the whole [population](@sds:def-population) as the weights
+[@hernan2020causal, p. 20]:
 
 $$
-\E{Y(a)} = \sum_{\vec{l}} \E{Y \mid A = a, \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}
+\E{\Outvar(a)} = \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
 $$ {#eq-standardization}
 
-where the sum runs over the support of $\vec{L}$.
+The [sum](@mds:def-summation) runs over the [support](@mds:def-support) of $\vec{L}$.
 
 :::
 
 ::: proof
-For treatment level $a$:
+For each [treatment](@pds:def-exposure) level $a$:
 
 $$
 \ba
-\E{Y(a)}
-&= \sum_{\vec{l}} \E{Y(a) \mid \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}
-&& \text{(law of total expectation over } \vec{L} \text{)} \\
-&= \sum_{\vec{l}} \E{Y(a) \mid A = a, \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}
-&& \text{(conditional exchangeability: } Y(a) \ind A \mid \vec{L} \text{)} \\
-&= \sum_{\vec{l}} \E{Y \mid A = a, \vec{L} = \vec{l}} \Pf{\vec{L} = \vec{l}}
-&& \text{(consistency: } Y = Y(a) \text{ when } A = a \text{)}
+\E{\Outvar(a)}
+&= \sumover{\vec{l}} \condE{\Outvar(a)}{\vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+\\ &\quad \text{(law of total expectation)}
+\\
+&= \sumover{\vec{l}} \condE{\Outvar(a)}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+\\ &\quad \text{(exchangeability given $\vec{L}$)}
+\\
+&= \sumover{\vec{l}} \condE{\Outvar}{\Trtvar = a, \vec{L} = \vec{l}} \Prf{\vec{L} = \vec{l}}
+\\ &\quad \text{(consistency: $\Outvar = \Outvar(a)$ when $\Trtvar = a$)}
 \ea
-$$
+$$ {#eq-standardization-steps}
 
-Positivity guarantees $\Pf{A = a \mid \vec{L} = \vec{l}} > 0$
-for every $\vec{l}$ in the support,
-so each conditioning event $\cb{A = a, \vec{L} = \vec{l}}$ has positive probability
-and every term in the second and third lines is defined.
+[Positivity](#def-positivity) guarantees that $\condPr{\Trtvar = a}{\vec{L} = \vec{l}} > 0$
+for every $\vec{l}$ in the [support](@mds:def-support),
+so every [conditional mean](@pds:def-cond-expectation) in the last two steps is defined.
 :::
