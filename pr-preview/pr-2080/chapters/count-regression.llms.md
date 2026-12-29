@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-29: 12:48:18 (UTC)
+Last modified: 2026-12-29: 13:58:28 (UTC)
 
 # Acknowledgements
 
@@ -1686,8 +1686,7 @@ $$\begin{aligned}
 > >   geom_vline(xintercept = 1, linetype = "dashed") +
 > >   geom_point(size = 3) +
 > >   scale_x_log10() +
-> >   labs(x = "Ratio, smokers against non-smokers", y = NULL) +
-> >   theme_bw()
+> >   labs(x = "Ratio, smokers against non-smokers", y = NULL)
 > > ```
 > >
 > > [![Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4.](count-regression_files/figure-html/unnamed-chunk-22-1.png)](count-regression_files/figure-html/unnamed-chunk-22-1.png "Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers")
@@ -2084,8 +2083,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >     x = "Pearson residual",
 > >     y = "Standardized Pearson residual",
 > >     col = "Leverage"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Standardized Pearson residuals against Pearson residuals, with one dot for each participant and a dashed line of slope 1. Most dots lie on the line. The dot of the participant with the highest leverage is circled and lies off the line.](count-regression_files/figure-html/pois-std-pearson-plot-1.png)](count-regression_files/figure-html/pois-std-pearson-plot-1.png "Figure 6.1: Pearson residuals and standardized Pearson residuals in the needle-sharing Poisson regression model. On the dashed line, the two are equal. The ringed dot is the participant with the highest leverage.")
@@ -2135,8 +2133,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   geom_segment(aes(x = from, xend = to, y = height, yend = height)) +
 > >   geom_point(aes(x = 0, y = height), shape = 21, fill = "white", size = 3) +
 > >   annotate("point", x = 0, y = 0, size = 3) +
-> >   labs(x = "Number", y = "Sign of the number") +
-> >   theme_bw()
+> >   labs(x = "Number", y = "Sign of the number")
 > > ```
 > >
 > > [![A graph of the sign function from -3 to 3. It is flat at height -1 left of 0 and flat at height 1 right of 0, with open circles at 0 on both flat parts and a solid dot at (0, 0).](count-regression_files/figure-html/sign-function-plot-1.png)](count-regression_files/figure-html/sign-function-plot-1.png "Figure 6.2: The sign function. The open dots mark heights that the function does not take at 0. The solid dot marks its height at 0.")

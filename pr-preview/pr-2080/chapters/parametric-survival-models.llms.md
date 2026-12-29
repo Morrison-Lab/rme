@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:48:18 (UTC)
+Last modified: 2026-12-29: 13:58:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -196,8 +196,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > >   labs(
 > >     x = "Time (weeks)",
 > >     y = "Cumulative hazard"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A straight line from 0, cumulative hazard against weeks from 0 to 30. A dot marks the point at 10 weeks, where the cumulative hazard is 1. The line reaches 3 at 30 weeks.](parametric-survival-models_files/figure-html/exp-cuhaz-rate-line-1.png)](parametric-survival-models_files/figure-html/exp-cuhaz-rate-line-1.png "Figure 1.1: Cumulative hazard of an exponential time with rate 0.1 per week. The dot is at 10 weeks.")
@@ -286,8 +285,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > >   labs(
 > >     x = "Time (weeks)",
 > >     y = "Probability of survival"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A falling survival curve against weeks from 0 to 50, with the area under it shaded. A dashed rectangle of height 1 runs from 0 to 10 weeks.](parametric-survival-models_files/figure-html/exp-mean-rate-area-1.png)](parametric-survival-models_files/figure-html/exp-mean-rate-area-1.png "Figure 1.2: Survival function of an exponential time with rate 0.1 per week. The dashed rectangle has area 10. The whole area under the curve is also 10, and the plot shows the part up to 50 weeks.")
@@ -976,8 +974,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > >   labs(
 > >     x = "Shape, p",
 > >     y = "Mean time to relapse (months)"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![The mean time to relapse in months against the shape from 0.5 to 5. The curve falls from 20 at shape 0.5 to 10 at shape 1, is lowest near shape 2, and then rises slowly. A dot marks shape 2, at about 8.9 months.](parametric-survival-models_files/figure-html/exm-weibull-scale-mean-curve-1.png)](parametric-survival-models_files/figure-html/exm-weibull-scale-mean-curve-1.png "Figure 1.10: Mean of a Weibull distribution with \lambda = 0.1 per month, for shapes p from 0.5 to 5. The dot is at p = 2.")
@@ -1424,8 +1421,7 @@ An alternative modeling framework is the **Accelerated Failure Time (AFT)** mode
 > >   labs(
 > >     x = "Covariate",
 > >     y = "Acceleration factor"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![A rising curve of the acceleration factor against the covariate from -2 to 3. It passes through 1 where the covariate is 0, and a dot marks the height 4 where the covariate is 2.](parametric-survival-models_files/figure-html/acceleration-factor-curve-1.png)](parametric-survival-models_files/figure-html/acceleration-factor-curve-1.png "Figure 1.15: The acceleration factor for one covariate with coefficient {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}}. It doubles each time the covariate goes up by 1. The dot marks a subject whose covariate is 2.")
@@ -1607,8 +1603,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > >     x = "Time (weeks)",
 > >     y = "Probability of survival",
 > >     col = "Acceleration factor"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two decreasing survival curves against weeks from 0 to 80. A horizontal dotted line at 0.5 meets the curve for acceleration factor 4 at 6.9 weeks and the baseline curve at 27.7 weeks, both marked with dots.](parametric-survival-models_files/figure-html/aft-median-curves-1.png)](parametric-survival-models_files/figure-html/aft-median-curves-1.png "Figure 1.17: Survival functions with acceleration factors 1 and 4. The dots mark the median times, where each curve crosses 0.5.")
@@ -1708,8 +1703,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > >   labs(
 > >     x = "Time (weeks)",
 > >     y = "Probability of survival"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two panels, each with a survival curve against weeks from 0 to 160 and the area under it shaded. The baseline curve falls slowly and has a large area, labelled 40 weeks. The curve with acceleration factor 4 falls to near 0 by week 40 and has a small area, labelled 10 weeks.](parametric-survival-models_files/figure-html/aft-mean-areas-1.png)](parametric-survival-models_files/figure-html/aft-mean-areas-1.png "Figure 1.18: The area under each survival function is the mean survival time. An acceleration factor of 4 divides the area by 4.")
@@ -1789,8 +1783,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > >     x = "Time (weeks)",
 > >     y = "Cumulative hazard",
 > >     col = "Acceleration factor"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two rising curves of cumulative hazard against weeks from 0 to 45. A horizontal dotted line at 1 meets the curve for acceleration factor 4 at 10 weeks and the baseline curve at 40 weeks.](parametric-survival-models_files/figure-html/aft-cuhaz-curves-1.png)](parametric-survival-models_files/figure-html/aft-cuhaz-curves-1.png "Figure 1.19: Cumulative hazards with acceleration factors 1 and 4, for a Weibull baseline with shape 2. The dotted line is at 1.")
@@ -1889,8 +1882,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > >     x = "Time (weeks)",
 > >     y = "Hazard (per week)",
 > >     col = "Acceleration factor"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two straight lines from 0, hazard per week against weeks from 0 to 20. The line for acceleration factor 4 is 16 times as steep. It reaches 0.4 at week 20, while the baseline line reaches 0.025.](parametric-survival-models_files/figure-html/aft-hazards-1.png)](parametric-survival-models_files/figure-html/aft-hazards-1.png "Figure 1.20: Hazard functions with acceleration factors 1 and 4, for a Weibull baseline with shape 2.")
@@ -2016,8 +2008,7 @@ Two kinds of [AFT model](#def-aft) are also [proportional hazards models](../cha
 > >     x = "Time (weeks)",
 > >     y = "Hazard (per week)",
 > >     col = "Acceleration factor"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two flat lines of hazard per week against weeks from 0 to 20. The line for acceleration factor 4 is at 0.1, and the baseline line is at 0.025.](parametric-survival-models_files/figure-html/exp-aft-hazards-1.png)](parametric-survival-models_files/figure-html/exp-aft-hazards-1.png "Figure 1.21: Hazard functions with acceleration factors 1 and 4, for an exponential baseline with mean 40 weeks.")
@@ -2128,8 +2119,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > >     x = "Time (weeks)",
 > >     y = "Probability of survival",
 > >     col = "Risk score"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two decreasing survival curves against weeks from 0 to 50. A horizontal dotted line at 0.368 meets the curve for risk score 4 at 10 weeks and the baseline curve at 20 weeks, both marked with dots.](parametric-survival-models_files/figure-html/weibull-ph-aft-curves-1.png)](parametric-survival-models_files/figure-html/weibull-ph-aft-curves-1.png "Figure 1.22: Weibull survival functions with risk scores 1 and 4. The dots mark where each curve reaches {\operatorname{exp}\mathopen{}\left\{-1\right\}\mathclose{}}. The baseline curve takes twice as long to reach it.")
@@ -2184,8 +2174,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > >     x = "Risk score",
 > >     y = "Acceleration factor",
 > >     col = "Weibull shape p"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Acceleration factor against risk score from 0 to 6. For shape 1 it is a straight line of slope 1. For shape 2 it is a square root curve, with a dot at risk score 4 and acceleration factor 2. The two cross at risk score 1.](parametric-survival-models_files/figure-html/weibull-accel-factor-curves-1.png)](parametric-survival-models_files/figure-html/weibull-accel-factor-curves-1.png "Figure 1.23: Acceleration factor of a Weibull model against its risk score. With shape 1, the two are equal. The dot marks a risk score of 4 with shape 2.")
@@ -2242,8 +2231,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > >   annotate("point", x = extreme_median, y = 0.5, size = 3) +
 > >   xlim(-6, 2) +
 > >   ylim(0, 1) +
-> >   labs(x = "Value w", y = "Probability that W exceeds w") +
-> >   theme_bw()
+> >   labs(x = "Value w", y = "Probability that W exceeds w")
 > > ```
 > >
 > > [![A curve that falls from near 1 at w = -6 to near 0 at w = 2. It passes through height 0.5 at w = -0.37, marked with a dot.](parametric-survival-models_files/figure-html/std-extreme-value-curve-1.png)](parametric-survival-models_files/figure-html/std-extreme-value-curve-1.png "Figure 1.24: Probability that a standard extreme value variable W exceeds w. The dot marks the median.")
@@ -2371,8 +2359,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > >     x = "Time (weeks, log scale)",
 > >     y = "Probability of survival",
 > >     col = "Risk score"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two survival curves of the same shape against weeks from 1 to 64, on a log axis. They cross height 0.5 at 8.3 weeks for risk score 4 and at 16.7 weeks for the baseline, both marked with dots.](parametric-survival-models_files/figure-html/weibull-log-linear-curves-1.png)](parametric-survival-models_files/figure-html/weibull-log-linear-curves-1.png "Figure 1.25: Weibull survival functions with risk scores 1 and 4, on a log time axis. Each tick is twice the one before it. The two curves have the same shape, one tick apart. The dots mark the medians.")
@@ -2845,8 +2832,7 @@ haz_week <- anderson |>
 > >   labs(
 > >     x = "Time since the start of follow-up (weeks or years)",
 > >     y = "Estimated hazard\n(relapses per week or per year)"
-> >   ) +
-> >   theme_bw()
+> >   )
 > > ```
 > >
 > > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-html/time-unit-hazard-plot-1.png "Figure 1.28: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
@@ -3006,8 +2992,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::aes(x = stage, y = copper) +
 > >   ggplot2::geom_jitter(width = 0.15, height = 0, alpha = 0.3) +
 > >   ggplot2::geom_point(data = copper_means, color = "#D55E00", size = 4) +
-> >   ggplot2::labs(x = "Disease stage", y = "Urinary copper (micrograms/day)") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Disease stage", y = "Urinary copper (micrograms/day)")
 > > ```
 > >
 > > [![Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4.](parametric-survival-models_files/figure-html/unnamed-chunk-14-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-14-1.png "Figure 3.1: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model.")
@@ -3101,8 +3086,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > >   ggplot2::labs(
 > >     x = "Mean urinary copper (micrograms/day)",
 > >     y = "Standard deviation (micrograms/day)"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin.](parametric-survival-models_files/figure-html/unnamed-chunk-15-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-15-1.png "Figure 3.2: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies.")

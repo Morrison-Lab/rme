@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:48:18 (UTC)
+Last modified: 2026-12-29: 13:58:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -809,6 +809,8 @@ When $\mathbb{S}(t)$ is continuous and strictly decreasing, $t_{\text{med}}$ is 
 
 ## 4.5 The Hazard Function
 
+For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time $T$, $\mathbb{p}(T = t)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$. It is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T = t\right)\mathclose{}}$, which is 0.
+
 Another important quantity is the **hazard function**:
 
 > **NOTE:**
@@ -978,7 +980,7 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event) with a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). A [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) of $T = t$ and $T \ge t$ is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$:
+> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event) with a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). The [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of $T \ge t$ is a [discrete variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). A [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) of $T$ and this [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), at $T = t$ and $T \ge t$, is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$:
 >
 > $$\mathbb{p}(T = t,\ T \ge t) = \mathbb{p}(T = t)
 > \tag{4.23}$$
@@ -1012,7 +1014,7 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> *Proof*. In this proof, $\mathbb{p}$ is a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) and $\Pr$ is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of $T \ge t$ is a [discrete variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). The second step uses the [conditional density given a discrete variable](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-mixed), and the third uses [Lemma 4.1](#lem-joint-prob-same-var).
+> *Proof*. The second step uses the [conditional density given a discrete variable](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-mixed), and the third uses [Lemma 4.1](#lem-joint-prob-same-var). The [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-density-mass) in [Lemma 4.1](#lem-joint-prob-same-var) takes its values from $\mathbb{f}$.
 >
 > $$\begin{aligned}
 > {\mathbb{h}}(t)
@@ -1076,12 +1078,27 @@ In [Figure 4.10](#fig-exp-hazard), each line is horizontal, because the [hazard
 >
 > Figure 4.10: [Hazard functions](#def-hazard) ${\mathbb{h}}(t) = {\lambda}$ of four [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ of 0.5, 1, 1.5, and 5.
 
+The [more general form of the hazard](https://morrison-lab.github.io/pds/survival-hazard.html#def-hazard) is a [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of short [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). [Lemma 4.2](#lem-interval-joint-prob) is the version of [Lemma 4.1](#lem-joint-prob-same-var) for those probabilities.
+
+> **NOTE:**
+>
+> **Lemma 4.2 (An interval that starts at time** $t$ is part of the event $T \ge t$)
+>
+> Let $T$ be an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time, and let $\Delta$ be a positive number. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $T$ is in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $t$ up to $t + \Delta$ and is also at least $t$ is the probability that it is in the interval:
+>
+> $${\Pr\mathopen{}\left(T \in [t, t + \Delta),\ T \ge t\right)\mathclose{}} = {\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}
+> \tag{4.29}$$
+
+> **NOTE:**
+>
+> *Proof*. Every time in the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $[t, t + \Delta)$ is at least $t$, so the first [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) is a [subset of](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) the second. The [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset) then gives [Equation 4.29](#eq-interval-joint-prob).
+
 > **NOTE:**
 >
 > **Theorem 4.7 (The derivative of the survival function is minus the density)** Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Then the [survival function](#def-surv-fn) $\mathbb{S}$ has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\mathbb{S}'(t)$ at that time, and it is minus the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}(t)$:
 >
 > $$\mathbb{S}'(t) = -\mathbb{f}(t)
-> \tag{4.29}$$
+> \tag{4.30}$$
 
 > **NOTE:**
 >
@@ -1095,7 +1112,7 @@ In [Figure 4.10](#fig-exp-hazard), each line is horizontal, because the [hazard
 > \\ &= -\mathbb{f}(t)
 > \\ &\quad \text{(the CDF's derivative is the density)}
 > \end{aligned}
-> \tag{4.30}$$
+> \tag{4.31}$$
 
 > **NOTE:**
 >
@@ -1109,7 +1126,7 @@ In [Figure 4.10](#fig-exp-hazard), each line is horizontal, because the [hazard
 > &= -{\lambda}\text{e}^{-{\lambda}t}
 > && \text{(chain rule)}
 > \end{aligned}
-> \tag{4.31}$$
+> \tag{4.32}$$
 >
 > This [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is minus the [exponential density](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), ${\lambda}\text{e}^{-{\lambda}t}$, as [Theorem 4.7](#thm-surv-deriv) says. In [Figure 4.11](#fig-surv-deriv), the rate is 1, and the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) touches the curve at time 1. Its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is $-\text{e}^{-1} \approx -0.37$.
 >
@@ -1149,7 +1166,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 >
 > **Theorem 4.8 (The hazard is minus the derivative of the log of survival)** Suppose that the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) time $t$. Suppose also that some people survive past time $t$. Then the [hazard](#def-hazard) at time $t$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [survival function](#def-surv-fn):
 >
-> $${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{} \tag{4.32}$$
+> $${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{} \tag{4.33}$$
 
 ------------------------------------------------------------------------
 
@@ -1168,13 +1185,13 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > \\ &= \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\right\}\mathclose{}
 > \\ &\quad \text{(move the minus sign in)}
 > \end{aligned}
-> \tag{4.33}$$
+> \tag{4.34}$$
 
 > **NOTE:**
 >
 > **Definition 4.6 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[18\]](#ref-wiktionary_hazard_ratio):
 >
-> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.34}$$
+> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.35}$$
 >
 > Some papers call it the *relative hazard* [\[19\]](#ref-HulleyStephen1998RToE).
 
@@ -1218,7 +1235,7 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > &\approx 3.02
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.35}$$
+> \tag{4.36}$$
 >
 > Among people who reach age 22 in this population, males die at about 3 times the rate of females at that age.
 >
@@ -1351,17 +1368,17 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 >
 > Suppose that $T$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) whose [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) all but [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) times. Suppose also that everyone survives past time 0, and that some people survive past time $t$:
 >
-> $${\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.36}$$
+> $${\mathbb{S}\mathopen{}\left(0\right)\mathclose{}} = 1, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.37}$$
 >
 > Then, by [Theorem 4.8](#thm-h-logS), the [survival function](#def-surv-fn) is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of minus the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [hazard function](#def-hazard):
 >
-> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{4.37}$$
+> $$\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u)du\right\}\mathclose{}} \tag{4.38}$$
 
 > **NOTE:**
 >
 > *Proof*. Surviving past time $t$ requires surviving past every earlier time $u$, so the [survival function](#def-surv-fn) is positive all the way from 0 to $t$:
 >
-> $${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}} \ge {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.38}$$
+> $${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}} \ge {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}, \quad {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} > 0 \tag{4.39}$$
 >
 > The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}$ is therefore defined at these times. It is also [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), because a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) has no single time with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). By [Theorem 4.8](#thm-h-logS), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ is ${\mathbb{h}}(u)$, except at the [finitely many](https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set) times where the [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) isn’t [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Those times split the period from 0 to $t$ into stretches. On every [closed interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval) inside a stretch, the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2) gives the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [hazard](#def-hazard) as the change in $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$. Now let the ends of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) approach the ends of the stretch. The change in $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ approaches its change over the whole stretch, because $-\log{{\mathbb{S}\mathopen{}\left(u\right)\mathclose{}}}$ is continuous. The integral approaches the integral over the whole stretch, because the pieces left out shrink to zero width. If the hazard has no [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) near an end, this [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) defines the integral there. Adding the stretches cancels the values where they meet:
 >
@@ -1380,9 +1397,9 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 > \\ &= -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}}
 > \\ &\quad \text{(add 0)}
 > \end{aligned}
-> \tag{4.39}$$
+> \tag{4.40}$$
 >
-> Now solve [Equation 4.39](#eq-prf-surv-int-haz) for ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$:
+> Now solve [Equation 4.40](#eq-prf-surv-int-haz) for ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > -\log{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}} &= \int_{u=0}^t {\mathbb{h}}(u) du
@@ -1394,11 +1411,11 @@ Since ${\mathbb{h}}(t) = \frac{d }{d t}\mathopen{}\left\{-\log{\mathbb{S}(t)}\ri
 > \\ {\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{-\int_{u=0}^t {\mathbb{h}}(u) du\right\}\mathclose{}}
 > \\ &\quad \text{(exponentiating undoes the logarithm)}
 > \end{aligned}
-> \tag{4.40}$$
+> \tag{4.41}$$
 
 ------------------------------------------------------------------------
 
-The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in [Equation 4.37](#eq-surv-int-haz) is important enough to have its own name: **cumulative hazard**.
+The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in [Equation 4.38](#eq-surv-int-haz) is important enough to have its own name: **cumulative hazard**.
 
 > **NOTE:**
 >
@@ -1407,7 +1424,7 @@ The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-
 > Let $T$ be a nonnegative [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time with [hazard function](#def-hazard) ${\mathbb{h}}(t)$. The **cumulative hazard function**, also called the **cumulative hazard**, of $T$ at time $t$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the hazard function from 0 to $t$ [\[20\]](#ref-wiktionary_cumulative), [\[21\]](#ref-wiktionary_hazard):[^3]
 >
 > $${\mathbb{H}}(t) \stackrel{\text{def}}{=}\int_{u=0}^t {\mathbb{h}}(u) \, du
-> \tag{4.41}$$
+> \tag{4.42}$$
 
 As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#sec-nelson-aalen), ${\mathbb{H}}(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), and we can then derive an estimate of the [hazard function](#def-hazard) using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the estimated cumulative hazard.
 
@@ -1416,7 +1433,7 @@ As shown in the [section on Nelson-Aalen estimates](../chapters/nonparametric-su
 > **Example 4.15** The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate parameter](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$ is:
 >
 > $${\mathbb{H}}(t) = \mathbb{1}_{t \ge 0}\cdot {\lambda}t
-> \tag{4.42}$$
+> \tag{4.43}$$
 >
 > [Figure 4.16](#fig-cuhaz-exp) shows some examples of exponential cumulative hazard functions.
 
@@ -1509,7 +1526,7 @@ To make that comparison precise, consider an event time $T$ that takes values in
 >
 > For each $k$ with ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[21\]](#ref-wiktionary_hazard), [\[23\]](#ref-wiktionary_discrete-time):
 >
-> $${\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{4.43}$$
+> $${\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{4.44}$$
 
 > **NOTE:**
 >
@@ -1568,7 +1585,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > **Theorem 4.9 (Risk in terms of discrete-time hazards)** Under [Definition 4.8](#def-discrete-risk) and [Definition 4.9](#def-discrete-haz-risk), for each $k$ with $\Pr(T \ge k) > 0$,
 >
 > $$\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-> \tag{4.44}$$
+> \tag{4.45}$$
 >
 > Since each factor $1 - {\mathbb{h}}_j$ lies in $[0, 1]$, the product can only shrink as $k$ grows, so $\pi(k)$ never decreases as $k$ grows.
 
@@ -1593,9 +1610,9 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= (1 - {\mathbb{h}}_j)\Pr(T > j - 1)
 > && \text{(definition of } {\mathbb{h}}_j\text{)}
 > \end{aligned}
-> \tag{4.45}$$
+> \tag{4.46}$$
 >
-> Applying [Equation 4.45](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
+> Applying [Equation 4.46](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
 >
 > $$\begin{aligned}
 > \pi(k)
@@ -1608,7 +1625,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
 > && \text{(}\Pr(T > 0) = 1\text{)}
 > \end{aligned}
-> \tag{4.46}$$
+> \tag{4.47}$$
 
 > **NOTE:**
 >
@@ -1628,7 +1645,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= 0.25
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.47}$$
+> \tag{4.48}$$
 >
 > which matches the 250 events out of 1000 people in [Example 4.16](#exm-haz-vs-risk).
 
@@ -1638,7 +1655,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 >
 > The **conditional survival probability** $\kappa_i$ at event time $t_i$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that a person’s event time $T$ is later than $t_i$, given that it is not earlier than $t_i$:
 >
-> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.48}$$
+> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.49}$$
 
 > **NOTE:**
 >
@@ -1768,7 +1785,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= 1,
 > \\ &\quad \text{(arithmetic)}
 > \end{aligned}
-> \tag{4.49}$$
+> \tag{4.50}$$
 >
 > which overstates the true value $0.5$.
 

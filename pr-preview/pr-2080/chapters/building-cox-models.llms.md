@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 12:48:18 (UTC)
+Last modified: 2026-12-29: 13:58:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1189,8 +1189,7 @@ print(hodg_zph)
 > >     colour = "red"
 > >   ) +
 > >   ggplot2::facet_wrap(~ hazard + what, scales = "free") +
-> >   ggplot2::labs(x = NULL, y = "Density") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = NULL, y = "Density")
 > > ```
 > >
 > > [![Four histograms, with one row for each hazard. On the left are lifetimes in years. With the constant hazard they are most common near 0, and with the rising hazard near 8 years. On the right are the cumulative hazards at those lifetimes. Both of these histograms follow the same exponential curve, which falls from 1 at 0.](building-cox-models_files/figure-html/cuhaz-exponential-plot-1.png)](building-cox-models_files/figure-html/cuhaz-exponential-plot-1.png "Figure 1.13: Simulated lifetimes from two hazards, and the cumulative hazard at each lifetime. The red curve is the density of the exponential distribution with rate 1. ")
@@ -1965,8 +1964,7 @@ A useful rule of thumb is to examine the observations whose dfbeta values stand 
 > >   ggplot2::labs(
 > >     x = "Change in the coefficient from refitting without the patient",
 > >     y = "dfbeta"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Five panels, one per coefficient, of the dfbeta against the change in the coefficient from refitting without one patient, with the line where the two are equal. Most points are near the line. The largest changes from refitting are farther from 0 than their dfbeta, such as 0.39 against 0.2 for the long-wait coefficient.](building-cox-models_files/figure-html/dfbeta-refit-plot-1.png)](building-cox-models_files/figure-html/dfbeta-refit-plot-1.png "Figure 1.20: dfbeta values of hodg_cox2 against the changes from refitting the model, for every patient except patient 15. The two values are equal on the dashed line.")
@@ -3116,8 +3114,7 @@ A third approach keeps sex in the model, and lets its [hazard ratio](../chapters
 > >   ggplot2::labs(
 > >     x = "Weeks since remission",
 > >     y = "Relapse hazard ratio, male vs. female"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![Estimated hazard ratio, on a log scale, against weeks since remission. The curve falls from about 74 at week 1, crosses 1 between weeks 8 and 9, and ends near 0.14 at week 23, inside a wide confidence band.](building-cox-models_files/figure-html/anderson-sex-hr-plot-1.png)](building-cox-models_files/figure-html/anderson-sex-hr-plot-1.png "Figure 1.34: Estimated relapse hazard ratio for male versus female leukemia patients by week since remission. The band shows pointwise 95% confidence intervals. The model adjusts for treatment and for logwbc, the logarithm of the white blood cell measurement.")
@@ -3254,8 +3251,7 @@ One or the other, both in either order, or neither may occur.
 > >   ggplot2::aes(x = day, y = value, group = event) +
 > >   ggplot2::geom_step() +
 > >   ggplot2::facet_wrap(facets = "event", ncol = 1) +
-> >   ggplot2::labs(x = "Days since transplant", y = "Value of the indicator") +
-> >   ggplot2::theme_bw()
+> >   ggplot2::labs(x = "Days since transplant", y = "Value of the indicator")
 > > ```
 > >
 > > [![Three step curves against days since transplant, one panel each. Each is 0 at first and jumps once to 1: platelet recovery first, then acute GVHD, then chronic GVHD.](building-cox-models_files/figure-html/tdc-patient-plot-1.png)](building-cox-models_files/figure-html/tdc-patient-plot-1.png "Figure 1.35: Three time-dependent covariates of one bone marrow transplant patient, in the first 200 days after the transplant. Each indicator is 0 until its condition starts and 1 afterward.")
@@ -3797,8 +3793,7 @@ bmt_coxph_TV2 |> summary()
 > >   ggplot2::labs(
 > >     x = "Days since transplant",
 > >     y = "Hazard ratio, recovered vs. not recovered"
-> >   ) +
-> >   ggplot2::theme_bw()
+> >   )
 > > ```
 > >
 > > [![A step curve of the hazard ratio against days since transplant. It is 1 until the day of platelet recovery and then drops well below 1, where it stays. A band shows the confidence interval after recovery.](building-cox-models_files/figure-html/tdc-recovery-hr-plot-1.png)](building-cox-models_files/figure-html/tdc-recovery-hr-plot-1.png "Figure 1.37: Hazard ratio of relapse or death, estimated from the final model, for a patient whose platelets recover on day 13, versus a patient with no recovery and the same other covariates. The band is the 95% confidence interval.")
