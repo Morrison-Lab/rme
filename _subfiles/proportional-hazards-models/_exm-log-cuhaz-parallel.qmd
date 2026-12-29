@@ -1,0 +1,48 @@
+:::{#exm-log-cuhaz-parallel}
+
+#### Log cumulative hazards of relapse with and without 6-MP
+
+In @exm-ph-cuhaz, the [estimated coefficient](#def-linear-predictor) for 6-MP is $`r round(beta_6mp, 2)`$.
+@thm-log-cuhaz-parallel then says that the [log](@mds:def-natural-log) of the [cumulative hazard](#def-cuhaz)
+on 6-MP is `r abs(round(beta_6mp, 2))` below its value on placebo, at every time.
+@fig-log-cuhaz-parallel shows this constant vertical gap.
+
+::::{#fig-log-cuhaz-parallel}
+
+```{r}
+#| label: ph-6mp-log-cuhaz-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: "Log cumulative hazard of relapse against weeks since
+#|   randomization, from 1 to 35. Two smooth curves rise steeply at
+#|   first and then flatten. The 6-MP curve stays the same distance
+#|   below the placebo curve. Each arm's step curve stays near its
+#|   smooth curve after the first few weeks."
+relapse_weeks <- 1:35
+relapse_log_lines <- tidyr::expand_grid(time = relapse_weeks, arm = arms) |>
+  dplyr::mutate(
+    rate = dplyr::if_else(arm == "6-MP", haz_6mp, haz_placebo),
+    cuhaz = rate * time,
+    arm = factor(arm, levels = arms)
+  )
+relapse_steps <- relapse_cuhaz |> dplyr::filter(cuhaz > 0)
+ggplot2::ggplot(relapse_log_lines) +
+  ggplot2::aes(x = time, y = log(cuhaz), color = arm) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_step(data = relapse_steps, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Weeks since randomization",
+    y = "Log cumulative hazard of relapse",
+    color = ""
+  ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [log](@mds:def-natural-log) [cumulative hazards](#def-cuhaz) of relapse on 6-MP and on placebo are parallel in the [exponential model](@pds:def-exponential).
+Solid curves show that model,
+and dashed steps show the logs of the [Nelson-Aalen estimates](#def-na-cuhaz-est).
+
+::::
+
+:::

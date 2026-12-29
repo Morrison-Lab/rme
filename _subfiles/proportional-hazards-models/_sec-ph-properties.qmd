@@ -65,11 +65,19 @@ Hence on the log scale, we have:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/proportional-hazards-models/_exm-log-cuhaz-parallel.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/proportional-hazards-models/_cor-log-nlog-surv.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_thm-ph-surv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-surv.qmd >}}
 
 ## Summary of proportional hazards model structure and assumptions
 
