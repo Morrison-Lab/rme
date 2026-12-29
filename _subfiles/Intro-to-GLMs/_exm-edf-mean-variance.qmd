@@ -46,21 +46,30 @@ b'(\param)
 && \text{(chain rule for the logarithm)}
 \\ &= \expitf{\param}
 && \text{(first expression for expit)}
-\\ b''(\param)
+\ea
+$$ {#eq-edf-bernoulli-derivs}
+
+The [quotient rule](@mds:thm-quotient-rule) then gives the [second derivative](@mds:def-second-derivative):
+
+$$
+\ba
+b''(\param)
 &= \frac{\expf{\param} \paren{1 + \expf{\param}} - \expf{\param} \expf{\param}}{\sqf{1 + \expf{\param}}}
 && \text{(quotient rule)}
-\\ &= \frac{\expf{\param} + \expf{\param} \expf{\param} - \expf{\param} \expf{\param}}{\sqf{1 + \expf{\param}}}
+\\ &= \frac{\expf{\param} + \expf{2\param} - \expf{2\param}}{\sqf{1 + \expf{\param}}}
 && \text{(distribute)}
 \\ &= \frac{\expf{\param}}{\sqf{1 + \expf{\param}}}
 && \text{(cancel)}
 \\ &= \frac{\expf{\param}}{1 + \expf{\param}} \cdot \frac{1}{1 + \expf{\param}}
 && \text{(split into two fractions)}
 \\ &= \expitf{\param} \cdot \frac{1}{1 + \expf{\param}}
-&& \text{(first expression for expit)}
+&& \text{(expression for expit)}
 \\ &= \expitf{\param} \paren{1 - \expitf{\param}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 && \text{(complement of expit)}
 \ea
-$$ {#eq-edf-bernoulli-derivs}
+$$ {#eq-edf-bernoulli-second-deriv}
+
+The last step holds because $1 - \expitf{\param} = \frac{1}{1 + \expf{\param}}$.
 
 With $\prob = 0.25$,
 the natural parameter is $\param = \logitf{0.25}$, so $\expitf{\param} = 0.25$.

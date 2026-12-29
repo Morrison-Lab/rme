@@ -6,7 +6,7 @@
 The probit [link](#def-link-function) is the [inverse](@mcs:def-inverse-function) of the [standard Gaussian](@pds:def-std-normal) [cumulative distribution function](@pds:def-cdf) $\Phi$:
 
 $$
-\linkf{\mean} = \invf{\Phi}\paren{\mean}
+\linkf{\mean} = \inv{\Phi}\paren{\mean}
 $$ {#eq-probit-link}
 
 This link is valid for a [Bernoulli](@pds:def-bernoulli) [outcome](#def-outcome),
