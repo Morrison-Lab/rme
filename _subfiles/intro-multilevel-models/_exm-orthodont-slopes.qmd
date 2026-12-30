@@ -70,7 +70,8 @@ stopifnot(
 )
 ```
 
-The [estimate](@sds:def-estimate) is `r sprintf("%.2f", orthodont_rho)`, and each cluster has $\nreps = 4$ observations.
+The [estimate](@sds:def-estimate) is `r sprintf("%.2f", orthodont_rho)`,
+and each cluster has $\nreps = 4$ observations.
 @tbl-orthodont-se lists the [standard errors](@sds:def-SE) of the two slopes.
 If we ignore the correlation,
 the standard error for sex is too small,

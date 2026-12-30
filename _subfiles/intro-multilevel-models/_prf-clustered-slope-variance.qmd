@@ -1,7 +1,7 @@
 ::: proof
 
 Start from [the least squares slope](@sds:thm-ols-slr),
-and write it as a weighted [sum](@mds:def-summation) of the [outcomes](#def-outcome):
+and write it as a [weighted sum](@lads:def-weighted-sum) of the [outcomes](#def-outcome):
 
 $$
 \ba

@@ -1,6 +1,6 @@
 ::: {#thm-within-cluster-slope}
 
-#### Correlation multiplies the variance of the slope of a balanced within-cluster covariate by 1 - $\rho$
+#### Correlation multiplies the variance of the slope of a balanced within-cluster covariate by $1 - \rho$
 
 Suppose that the assumptions of @lem-clustered-slope-variance hold,
 and that the [covariate](@sds:def-covariate) has the same [average](@sds:def-sample-mean) in every cluster.

@@ -6,7 +6,7 @@ Suppose that $\Outvar_1, \ldots, \Outvar_{\nreps}$ are the $\nreps$ [outcomes](#
 Suppose that each has [variance](@pds:def-variance) $\varpar$,
 and that any two of them have [correlation](@pds:def-correlation) $\rho$.
 Let $a_1, \ldots, a_{\nreps}$ be [real numbers](@mcs:def-real-numbers).
-Then the variance of the weighted [sum](@mds:def-summation) is:
+Then the variance of the [weighted sum](@lads:def-weighted-sum) is:
 
 $$
 \Var{\sumto{j}{\nreps} a_j \Outvar_j}

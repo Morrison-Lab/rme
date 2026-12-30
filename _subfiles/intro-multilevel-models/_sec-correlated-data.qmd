@@ -53,7 +53,9 @@ The next four [theorems](@mcs:def-theorem) and [lemmas](@mcs:def-lemma) prove th
 If the [observations](@sds:def-observation) were [independent](@pds:def-indpt),
 $\rho$ would be 0,
 and both [variances](@pds:def-variance) would be $\varpar / \sspred$.
-When $\rho$ is positive, one kind of covariate has a larger variance than that, and the other kind has a smaller one:
+When $\rho$ is positive,
+one kind of covariate has a larger variance than that,
+and the other kind has a smaller one:
 
 - **A [covariate](@sds:def-covariate) that is the same for a whole cluster**, such as the hospital's size:
   the [standard error](@sds:def-SE) of its [coefficient](#def-linear-predictor) is too small if we ignore the [correlation](@pds:def-correlation),
