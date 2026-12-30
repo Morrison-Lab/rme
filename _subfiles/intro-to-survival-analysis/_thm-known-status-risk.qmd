@@ -25,7 +25,7 @@ $$ {#eq-known-status-risk}
 ::: proof
 Suppose that a person is not [censored](#def-right-censor) before time $t$.
 If their event happens by time $t$, <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
-then it is observed
+then it is [observed](@pds:def-realization)
 and the first condition holds.
 If it does not,
 then the second condition holds.
