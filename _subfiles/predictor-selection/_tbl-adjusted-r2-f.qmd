@@ -1,0 +1,46 @@
+:::{#tbl-adjusted-r2-f}
+
+```{r}
+#| label: adjusted-r2-f
+#| code-fold: true
+added <- c("glucose", "waist", "SBP")
+hers_complete <- hers_ldl |>
+  tidyr::drop_na(LDL, BMI, glucose, waist, SBP)
+ldl_small <- lm(LDL ~ BMI, data = hers_complete)
+compare_added <- function(variable) {
+  larger_terms <- c("BMI", variable)
+  larger_formula <- reformulate(larger_terms, response = "LDL")
+  ldl_large <- lm(larger_formula, data = hers_complete)
+  f_table <- anova(ldl_small, ldl_large)
+  small_summary <- summary(ldl_small)
+  large_summary <- summary(ldl_large)
+  tibble::tibble(
+    predictor = variable,
+    f_value = f_table[["F"]][2],
+    p_value = f_table[["Pr(>F)"]][2],
+    before = small_summary$adj.r.squared,
+    after = large_summary$adj.r.squared
+  )
+}
+ldl_gains <- purrr::map(added, compare_added) |>
+  purrr::list_rbind()
+ldl_f_cutoff <- qf(0.95, df1 = 1, df2 = nrow(hers_complete) - 3)
+larger_r2 <- ldl_gains$after > ldl_gains$before
+larger_f <- ldl_gains$f_value > 1
+stopifnot(larger_r2 == larger_f)
+gain_columns <- c(
+  "Added predictor", "$F$", "p-value",
+  "Adjusted $R^2$ before", "Adjusted $R^2$ after"
+)
+predictor_labels <- c(
+  "Glucose", "Waist circumference", "Systolic blood pressure"
+)
+gain_digits <- c(0, 2, 3, 5, 5)
+ldl_gains |>
+  dplyr::mutate(predictor = predictor_labels) |>
+  knitr::kable(digits = gain_digits, col.names = gain_columns)
+```
+
+[Partial F-statistic](@sds:def-partial-f-test) and [adjusted $R^2$](@sds:def-adjusted-r-squared) when one [predictor](#def-predictors) is added to a [linear regression model](@sds:def-linear-regression) for LDL cholesterol
+
+:::
