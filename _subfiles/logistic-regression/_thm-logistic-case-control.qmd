@@ -13,8 +13,10 @@ Let $S$ be the [event](@pds:def-event) that a person is in the [sample](@sds:def
 Suppose that the [probability](@pds:def-probability) of being sampled depends on the [outcome](#def-outcome), <!-- check-prose-symbols: allow: the two equations in the list show it -->
 but not on the covariates:
 
-- $\condPr{S}{\Outvar = 1, \vX = \vx} = s_1$ for every $\vx$, where $s_1$ is positive;
-- $\condPr{S}{\Outvar = 0, \vX = \vx} = s_0$ for every $\vx$, where $s_0$ is positive.
+- $\condPr{S}{\Outvar = 1, \vX = \vx} = s_1$ for every $\vx$,
+  where $s_1$ is positive;
+- $\condPr{S}{\Outvar = 0, \vX = \vx} = s_0$ for every $\vx$,
+  where $s_0$ is positive.
 
 Then a logistic regression model also holds among the sampled people.
 Its [slopes](@mds:def-slope) are the same,
@@ -32,8 +34,8 @@ First, find the [odds](#def-odds) of the [outcome](#def-outcome) among the sampl
 
 $$
 \ba
-\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}
-&= \frac{
+&\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}
+\\ &= \frac{
   \condPr{S}{\Outvar = 1, \vX = \vx} \cd \condPr{\Outvar = 1}{\vX = \vx} / \condPr{S}{\vX = \vx}
 }{
   \condPr{S}{\Outvar = 0, \vX = \vx} \cd \condPr{\Outvar = 0}{\vX = \vx} / \condPr{S}{\vX = \vx}

@@ -7,6 +7,8 @@ coefs_cohort <- summary(fit_cohort)$coefficients
 coefs_cc <- summary(fit_cc)$coefficients
 n_cohort <- nobs(fit_cohort)
 n_cc <- nobs(fit_cc)
+slope_change <- abs(coefs_cc[2, 1] - coefs_cohort[2, 1])
+stopifnot(slope_change < coefs_cc[2, 2] / 2)
 corrected_intercept <- coefs_cc[1, 1] - log_sampling_ratio
 tibble::tribble(
   ~Fit, ~Men, ~`Intercept term`, ~`Slope for age`, ~`Standard error of slope`,
