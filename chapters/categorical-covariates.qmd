@@ -1,0 +1,46 @@
+---
+title: "Categorical and Ordinal Covariates in Linear Models"
+subtitle: "Coding a covariate that has more than two levels"
+format:
+  html: default
+  revealjs:
+    output-file: categorical-covariates-slides.html
+  pdf:
+    output-file: categorical-covariates-handout.pdf
+  docx:
+    output-file: categorical-covariates-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
+
+<!-- check-sources-record: allow: this page holds two sections of the linear models chapter and adds no topic -->
+
+The [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter uses the variable `sex`,
+which has two levels.
+This page covers [categorical variables](@sds:def-categorical-var) with more than two levels,
+and [ordinal variables](@sds:def-ordinal-var),
+whose levels have an order.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
+
+- the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+  and its [coefficients](#def-linear-predictor)
+- how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
+:::
+
+# Categorical covariates with more than two levels
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_categorical.qmd >}}
+
+# Ordinal covariates
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_ordinal.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

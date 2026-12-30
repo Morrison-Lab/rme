@@ -1,7 +1,7 @@
 
 (c.f. @dobson4e §2.4.4)
 
----
+{{< slidebreak >}}
 
 ::: notes
 We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) in R using the `ordered()` function^[or equivalently, `factor(ordered = TRUE)`].
@@ -64,7 +64,7 @@ between physical-activity level and mean LDL cholesterol.
 
 :::
 
----
+{{< slidebreak >}}
 
 ::: notes
 For ordinal variables, 

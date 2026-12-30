@@ -5,6 +5,7 @@ project:
     - "chapters/Intro-to-GLMs.qmd"
     - "chapters/canonical-links.qmd"
     - "chapters/Linear-models-overview.qmd"
+    - "chapters/categorical-covariates.qmd"
     - "chapters/linear-models-fit-and-selection.qmd"
     - "chapters/linear-model-diagnostics.qmd"
     - "chapters/independence-diagnostics.qmd"

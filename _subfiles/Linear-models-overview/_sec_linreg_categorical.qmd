@@ -1,5 +1,5 @@
 
-### Example: `birthweight`
+## Example: `birthweight`
 
 In the birthweight example, the variable `sex` had only two observed values:
 
@@ -9,7 +9,7 @@ unique(bw$sex)
 
 If there are more than two observed values, we can't just use a single variable with 0s and 1s.
 
-### Example: diabetes treatment in `hers`
+## Example: diabetes treatment in `hers`
 
 ```{r}
 #| code-fold: true
@@ -66,19 +66,19 @@ We have forced the model to use a straight line for the three estimated means. M
 
 {{< include _subfiles/Linear-models-overview/_exm-numeric-coding-steps.qmd >}}
 
-### Let's see what R does with categorical variables by default:
+## Let's see what R does with categorical variables by default:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-factor.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_notes-2.qmd >}}
 
-### Re-parametrize with no intercept
+## Re-parametrize with no intercept
 
 If you don't want the default and offset option, you can use "-1" like we've seen previously:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-no-intcpt.qmd >}}
 
-### Let's see what these new models look like:
+## Let's see what these new models look like:
 
 In @fig-hers-dm-no-intcpt,
 the red line connects the three [estimated](@sds:def-estimate) [means](@pds:def-expectation)
@@ -91,7 +91,7 @@ so one red line represents both versions of the model.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_fig-hers-dm-no-intcpt.qmd >}}
 
-### Let's see how R did that:
+## Let's see how R did that:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-model-matrix.qmd >}}
 
