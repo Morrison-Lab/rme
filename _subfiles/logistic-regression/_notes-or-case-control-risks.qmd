@@ -1,5 +1,6 @@
 ::: notes
-@tbl-oc-mi [simulates](@sds:def-simulation-study) a [follow-up](@mds:def-follow-up) study in which two [populations](@sds:def-population) were followed
+@tbl-oc-mi [simulates](@sds:def-simulation-study) a [follow-up](@mds:def-follow-up) study
+in which two [populations](@sds:def-population) were followed
 and the number of MIs was [observed](@pds:def-realization).
 The [risks](#def-risk-epi) are $\condPr{MI}{OC}$ and $\condPr{MI}{\neg OC}$,
 and we can [estimate](@sds:def-estimate) these risks from the [data](@sds:def-data-set).

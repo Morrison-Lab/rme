@@ -26,4 +26,5 @@
 
 {{< slidebreak >}}
 
-The chapter on study designs shows why [sampling](#sec-control-sampling) people by their [outcome](#def-outcome) keeps the [odds ratio](#def-OR). <!-- check-forward-crossrefs: allow: names a later chapter that proves this fact -->
+The chapter on study designs shows
+why [sampling](#sec-control-sampling) people by their [outcome](#def-outcome) keeps the [odds ratio](#def-OR). <!-- check-forward-crossrefs: allow: names a later chapter that proves this fact -->
