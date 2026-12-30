@@ -1,6 +1,6 @@
 ::: proof
 
-Every cluster has the same number of [observations](@sds:def-observation) and the same [average](@sds:def-sample-mean),
+Every cluster has the same [number of observations](@sds:def-observation) and the same [average](@sds:def-sample-mean),
 so that average is $\predbar$.
 [Deviations from a sample mean sum to 0](@sds:lem-sum-deviations-zero),
 which gives for every cluster $i$:

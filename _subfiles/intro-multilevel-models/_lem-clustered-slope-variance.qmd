@@ -2,9 +2,9 @@
 
 #### The variance of a slope from clustered data is set by the covariate's sums within clusters
 
-Suppose that each of $\ngroups$ clusters has the same number $\nreps$ of [observations](@sds:def-observation),
+Suppose that each of $\ngroups$ clusters has the same [number of observations](@sds:def-observation), $\nreps$,
 and that the [linear regression model](@sds:def-linear-regression) has one [covariate](@sds:def-covariate).
-Let $\predvar_{ij}$ be the covariate's value for observation $j$ of cluster $i$,
+Let $\predvar_{ij}$ be the covariate's value for [observation](@sds:def-observation) $j$ of cluster $i$,
 and let $\Outvar_{ij}$ be its [outcome](#def-outcome).
 Let $\vx$ [denote](@mcs:def-denotes) all the covariate values,
 and suppose that they are not all equal.

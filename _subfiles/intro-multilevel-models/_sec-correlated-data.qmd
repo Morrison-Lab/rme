@@ -64,7 +64,7 @@ and the other kind has a smaller one:
   its standard error is too large if we ignore the correlation,
   because each cluster is compared with itself.
 
-@vittinghoff2e [pp. 301-304] uses the same two factors to choose the number of observations in a study.
+@vittinghoff2e [pp. 301-304] uses the same two factors to choose the [number of observations](@sds:def-observation) in a study.
 
 {{< slidebreak >}}
 
