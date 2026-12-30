@@ -58,14 +58,20 @@ To see that this value gives a [minimum](@mds:def-minimum),
 differentiate the last row of @eq-cell-means-derivative again: <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
 
 $$
+\ba
 \deriv{\coef{k}} \cb{-2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \coef{k}}}
-= 2 \groupsize{k}
+&= -2 \cd \paren{-\groupsize{k}}
+&& \text{(derivative of a line)}
+\\
+&= 2 \groupsize{k}
+&& \text{(multiply)}
+\ea
 $$ {#eq-cell-means-second-derivative}
 
 This [second derivative](@mds:def-second-derivative) is positive for every value of $\coef{k}$,
 so the inner sum is a [convex function](@mds:def-convex-function) of $\coef{k}$
 ([second-derivative test for convexity](@vcods:thm-convex-hessian)).
-A [stationary point](@vcods:def-stationary-point) of a convex function is its minimum
+A [stationary point](@vcods:def-stationary-point) of a convex function gives its minimum
 ([result for convex functions](@vcods:cor-convex-stationary)),
 so $\ecoef{k}$ minimizes the inner sum.
 :::
