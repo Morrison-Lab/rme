@@ -3,19 +3,25 @@
 ```{r}
 #| label: poisson-rr-variance
 #| code-fold: true
+binomial_log <- binomial(link = "log")
+poisson_log <- poisson(link = "log")
+# a small tolerance, so that the standard errors match the formula closely
+tight_control <- glm.control(epsilon = 1e-12)
 crude_log_binomial <- glm(
   chd ~ dibpat,
-  family = binomial(link = "log"),
+  family = binomial_log,
+  control = tight_control,
   data = wcgs_rr
 )
 crude_poisson <- glm(
   chd ~ dibpat,
-  family = poisson(link = "log"),
+  family = poisson_log,
+  control = tight_control,
   data = wcgs_rr
 )
 crude_modified <- geepack::geeglm(
   chd ~ dibpat,
-  family = poisson(link = "log"),
+  family = poisson_log,
   id = person,
   data = wcgs_rr
 )

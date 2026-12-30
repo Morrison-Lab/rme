@@ -11,15 +11,14 @@ All three give a [risk ratio](#def-RR) of `r sprintf("%.2f", crude_rr)`.
 The WCGS has `r format(type_n[["Type A"]], big.mark = ",")` men with Type A behavior
 and `r format(type_n[["Type B"]], big.mark = ",")` men with Type B behavior.
 According to @thm-poisson-rr-variance,
-the Poisson [variance](@pds:def-variance) is larger than the log-binomial variance by:
+the [Poisson](@pds:def-poisson) [variance](@pds:def-variance) is larger than the log-binomial variance by:
 
 $$
 \frac{1}{`r type_n[["Type A"]]`} + \frac{1}{`r type_n[["Type B"]]`} = `r sprintf("%.5f", extra_variance)`
 $$ {#eq-exm-poisson-rr-variance}
 
-The first two rows of @tbl-poisson-rr-variance differ by that amount.
-The modified Poisson model replaces the Poisson variance with a robust one,
-which equals the log-binomial variance to five decimal places.
+The first two variances in @tbl-poisson-rr-variance have that [difference](@mds:def-signed-difference).
+The [modified Poisson](#def-modified-poisson) variance equals the log-binomial variance to five decimal places.
 
 The extra variance matters little here,
 because heart disease is rare in both groups.

@@ -1,5 +1,5 @@
 :::{#thm-poisson-rr-variance}
-#### Poisson regression overstates the variance of a log risk ratio
+#### The Poisson variance of a log risk ratio is larger than the log-binomial variance
 
 Suppose that a [binary outcome](@sds:def-binary-var) is [independent](@pds:def-indpt) between people,
 and that group $g$, which is 1 or 0, has $\groupsize{g}$ people.
@@ -9,8 +9,9 @@ Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression mo
 with the group as the only [predictor](#def-predictors).
 Both models [estimate](@sds:def-estimate) the same [risk](#def-risk-epi) $\erisk_g = \nevents_g / \groupsize{g}$ in each group.
 Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](@sds:def-estimate) [variances](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
-from the log-binomial model and from the Poisson model.
-Then:
+from the log-binomial model and from the [Poisson model](@sds:def-poisson-regression).
+The Poisson variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$
+plus 1 divided by the size of each group:
 
 $$V_{\text{P}} = V_{\text{B}} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}}$$ {#eq-poisson-rr-variance}
 
@@ -20,9 +21,9 @@ $$V_{\text{P}} = V_{\text{B}} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}
 
 Let $\lincomp_g$ [denote](@mcs:def-denotes) the [log](@mds:def-natural-log) [risk](#def-risk-epi) in group $g$.
 Each group has its own $\lincomp_g$,
-so each group can be fitted alone.
+so each group can be [fitted](@sds:def-fitted-model) alone.
 
-**The Poisson model.**
+The [Poisson model](@sds:def-poisson-regression) comes first.
 A person with [outcome](#def-outcome) $\outvar$ adds $\outvar \lincomp_g - \expf{\lincomp_g} - \logf{\outvar!}$ to the [log-likelihood](@sds:def-loglik).
 The last term is 0,
 because $\outvar$ is 0 or 1.
@@ -30,14 +31,14 @@ Add over the $\groupsize{g}$ people:
 
 $$\llik_{\text{P}}(\lincomp_g) = \nevents_g \lincomp_g - \groupsize{g} \expf{\lincomp_g}$$ {#eq-prf-poisson-rr-llik}
 
-The [score function](@sds:def-score) is the [derivative](@mds:def-derivative) of @eq-prf-poisson-rr-llik:
+The [score function](@sds:def-score) is the [derivative of](@mds:def-derivative) @eq-prf-poisson-rr-llik:
 
 $$\score_{\text{P}}(\lincomp_g) = \nevents_g - \groupsize{g} \expf{\lincomp_g}$$ {#eq-prf-poisson-rr-score}
 
 The score is 0 when $\expf{\lincomp_g} = \nevents_g / \groupsize{g}$,
-so the estimated risk is $\erisk_g = \nevents_g / \groupsize{g}$.
+so the [estimated](@sds:def-estimate) risk is $\erisk_g = \nevents_g / \groupsize{g}$.
 The [observed information](@sds:def-oinf) is the negative of the derivative of the score,
-at the estimate:
+at the [estimate](@sds:def-estimate):
 
 $$
 \ba
@@ -49,8 +50,8 @@ $$
 \ea
 $$ {#eq-prf-poisson-rr-information}
 
-**The log-binomial model.**
-A person with the event adds $\lincomp_g$ to the log-likelihood,
+The [log-binomial model](#def-log-binomial-model) comes second.
+A person with the [event](#def-outcome-event) adds $\lincomp_g$ to the log-likelihood,
 and a person without it adds $\logf{1 - \expf{\lincomp_g}}$:
 
 $$\llik_{\text{B}}(\lincomp_g) = \nevents_g \lincomp_g + \paren{\groupsize{g} - \nevents_g} \logf{1 - \expf{\lincomp_g}}$$ {#eq-prf-logbin-rr-llik}
@@ -77,7 +78,7 @@ $$
 $$ {#eq-prf-logbin-rr-solve}
 
 The estimated risk is $\erisk_g$ again.
-The [quotient rule](@mds:thm-quotient-rule) gives the derivative of the fraction in @eq-prf-logbin-rr-score:
+The [quotient rule](@mds:thm-quotient-rule) gives the derivative of the [fraction](@mds:def-fraction) in @eq-prf-logbin-rr-score:
 
 $$
 \ba
@@ -91,7 +92,7 @@ $$
 \ea
 $$ {#eq-prf-logbin-rr-quotient}
 
-The observed information uses this derivative at the estimate:
+The observed information uses @eq-prf-logbin-rr-quotient at the estimate:
 
 $$
 \ba
@@ -107,8 +108,7 @@ $$
 \ea
 $$ {#eq-prf-logbin-rr-information}
 
-**Compare the variances.**
-The estimated variance of each group's log risk is 1 divided by the observed information.
+The estimated [variance](@pds:def-variance) of each group's log risk is 1 divided by the observed information.
 Call it $V_{\text{P}, g}$ for the Poisson model and $V_{\text{B}, g}$ for the log-binomial model:
 
 $$
@@ -125,8 +125,8 @@ V_{\text{B}, g}
 \ea
 $$ {#eq-prf-poisson-rr-group}
 
-The log risk ratio is the [difference between](@mds:def-signed-difference) the two log risks.
-The groups are independent,
+The log [risk ratio](#def-RR) is the [difference between](@mds:def-signed-difference) the two log risks.
+The groups are [independent](@pds:def-indpt),
 so the [variance of the difference](@pds:thm-var-lincom) is the [sum](@mds:def-summation) of the two variances:
 
 $$
