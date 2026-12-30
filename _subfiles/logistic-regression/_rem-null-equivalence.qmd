@@ -1,0 +1,18 @@
+:::{#rem-null-equivalence}
+
+#### The three measures share a null hypothesis but not a size
+
+<!-- one-point-remark-ok: both paragraphs say when we may switch between the three measures -->
+
+According to @prp-null-equivalence,
+the [null hypothesis](@sds:def-null-hypothesis) of no effect is the same hypothesis
+for the [risk difference](#def-RD), the [risk ratio](#def-RR), and the [odds ratio](#def-OR).
+So in testing that hypothesis,
+we can shift between the three.
+
+[Point estimates](@sds:def-estimate) and [confidence intervals](@sds:def-confidence-interval) are different.
+We need to restrict our conclusions to the ones that we [estimated](@sds:def-estimate),
+because the sizes of the three have no simple relationship to each other
+except when $\prob_1 = \prob_2$ (@fig-rd-rr-or).
+
+:::

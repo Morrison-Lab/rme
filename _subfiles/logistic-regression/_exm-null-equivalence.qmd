@@ -1,0 +1,15 @@
+:::{#exm-null-equivalence}
+
+#### All three measures differ from their null values in the OC-MI study
+
+<!-- no-figure: the example compares three numbers with 0 and 1, so there is no curve or data to plot -->
+
+In @exm-oc-mi, the [estimated](@sds:def-estimate) [probabilities](@pds:def-probability) of an MI
+for OC users and OC non-users are not equal.
+So, according to @prp-null-equivalence, none of the three [estimates](@sds:def-estimate) is at its null value:
+
+- the [risk difference](#def-RD) is `r pi_OC - pi_nOC`, not 0
+- the [risk ratio](#def-RR) is `r round(pi_OC / pi_nOC, 3)`, not 1
+- the [odds ratio](#def-OR) is `r round(odds_OC / odds_nOC, 3)`, not 1
+
+:::

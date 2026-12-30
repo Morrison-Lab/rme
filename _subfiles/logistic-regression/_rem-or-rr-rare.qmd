@@ -1,0 +1,10 @@
+:::{#rem-or-rr-rare}
+
+#### For a rare outcome, the odds ratio is close to the risk ratio
+
+When $\prob_1$ and $\prob_2$ are both close to 0,
+the [numerator](@mds:def-numerator) and the [denominator](@mds:def-denominator) of the correction factor in @eq-or-rr-correction are both close to 1.
+The factor itself is then close to 1,
+and the [odds ratio](#def-OR) is close to the [risk ratio](#def-RR).
+
+:::

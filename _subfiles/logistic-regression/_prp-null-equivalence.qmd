@@ -1,0 +1,71 @@
+:::{#prp-null-equivalence}
+
+#### Two risks are equal exactly when their difference is 0, their ratio is 1, and their odds ratio is 1
+
+Let $\prob_1$ and $\prob_2$ be two [probabilities](@pds:def-probability) that are neither 0 nor 1,
+and let $\odds_1$ and $\odds_2$ be the corresponding [odds](#def-odds).
+Equal probabilities, a [risk difference](#def-RD) of 0, a [risk ratio](#def-RR) of 1 and an [odds ratio](#def-OR) of 1
+are [equivalent](@mcs:def-biconditional) conditions:
+
+$$
+\ba
+\paren{\prob_1 = \prob_2}
+&\iff \paren{\delta(\prob_1, \prob_2) = 0}
+&& \text{(risk difference)}
+\\
+&\iff \paren{\rho(\prob_1, \prob_2) = 1}
+&& \text{(risk ratio)}
+\\
+&\iff \paren{\ratio(\odds_1, \odds_2) = 1}
+&& \text{(odds ratio)}
+\ea
+$$ {#eq-null-equivalence}
+
+:::
+
+::: proof
+Each condition reduces to $\prob_1 = \prob_2$.
+For the [risk difference](#def-RD):
+
+$$
+\ba
+\paren{\delta(\prob_1, \prob_2) = 0}
+&\iff \paren{\prob_1 - \prob_2 = 0} % <!-- check-macro-expansions: allow: a difference of two probabilities, neither a fixed reference -->
+&& \text{(definition of risk difference)}
+\\
+&\iff \paren{\prob_1 = \prob_2}
+&& \text{(add } \prob_2 \text{ to both sides)}
+\ea
+$$ {#eq-null-equivalence-rd}
+
+For the [risk ratio](#def-RR):
+
+$$
+\ba
+\paren{\rho(\prob_1, \prob_2) = 1}
+&\iff \paren{\frac{\prob_1}{\prob_2} = 1}
+&& \text{(definition of risk ratio)}
+\\
+&\iff \paren{\prob_1 = \prob_2}
+&& \text{(multiply both sides by } \prob_2 \text{)}
+\ea
+$$ {#eq-null-equivalence-rr}
+
+For the [odds ratio](#def-OR):
+
+$$
+\ba
+\paren{\ratio(\odds_1, \odds_2) = 1}
+&\iff \paren{\frac{\odds_1}{\odds_2} = 1}
+&& \text{(definition of odds ratio)}
+\\
+&\iff \paren{\odds_1 = \odds_2}
+&& \text{(multiply both sides by } \odds_2 \text{)}
+\\
+&\iff \paren{\prob_1 = \prob_2}
+&& \text{(equal odds mean equal probabilities)}
+\ea
+$$ {#eq-null-equivalence-or}
+
+The last step is @cor-equal-odds.
+:::

@@ -1,0 +1,12 @@
+:::{#exm-or-rr-OC-MI}
+
+#### Heart attacks are rare in both groups of the OC-MI study
+
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+In @exm-oc-mi, the [outcome](#def-outcome) is rare for both OC users and OC non-users,
+so the [odds](#def-odds) in each group are close to the [probability](@pds:def-probability) in that group.
+The [estimated](@sds:def-estimate) [odds ratio](#def-OR) is `r round(odds_OC / odds_nOC, 3)`,
+close to the estimated [risk ratio](#def-RR) of `r round(pi_OC / pi_nOC, 3)`.
+
+:::
