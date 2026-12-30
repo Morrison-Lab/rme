@@ -1,0 +1,22 @@
+:::{#sol-interpret-intercept}
+
+#### The intercept term is the mean birthweight of females at gestational age 0
+
+$\regcoef_0$ is the [mean](@pds:def-expectation) birthweight of females
+with gestational age 0 weeks:
+
+$$
+\ba
+\condE{\Outvar}{M = 0, A = 0}
+&= \mean(0,0)
+\\ &\quad \text{(definition of } \mean(m,a) \text{)}
+\\
+&= \red{\regcoef_0} + \regcoef_M \cdot 0 + \regcoef_A \cdot 0
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \red{\regcoef_0}
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-lm-parallel-intercept}
+
+:::

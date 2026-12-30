@@ -1,0 +1,81 @@
+:::{#sol-interpret-age-slope}
+
+#### The age coefficient is the slope of mean birthweight over gestational age
+
+$\regcoef_A$ is the [slope of](@mds:def-slope) [mean](@pds:def-expectation) birthweight
+with respect to gestational age,
+among babies of the same sex.
+
+For either value of $m$:
+
+$$
+\ba
+\deriv{a}\mean(m,a)
+&= \deriv{a}\paren{\regcoef_0 + \regcoef_M \cdot m + \red{\regcoef_A} \cdot a}
+\\ &\quad \text{(the model)}
+\\
+&= \deriv{a}\regcoef_0 + \deriv{a}\paren{\regcoef_M \cdot m} + \deriv{a}\paren{\red{\regcoef_A} \cdot a}
+\\ &\quad \text{(linearity)}
+\\
+&= 0 + 0 + \red{\regcoef_A}
+\\ &\quad \text{(differentiate each term)}
+\\
+&= \red{\regcoef_A}
+\\ &\quad \text{(drop the zeros)}
+\ea
+$$ {#eq-lm-parallel-age-slope}
+
+This slope does not depend on $m$.
+Males and females have the same slope,
+so their lines are parallel.
+
+The slope among males is:
+
+$$
+\deriv{a}\mean(1,a) = \red{\regcoef_A}
+$$ {#eq-lm-parallel-age-slope-males}
+
+The slope among females is:
+
+$$
+\deriv{a}\mean(0,a) = \red{\regcoef_A}
+$$ {#eq-lm-parallel-age-slope-females}
+
+{{< slidebreak >}}
+
+The same slope is the [difference](@mds:def-signed-difference) in mean birthweight
+between babies of the same sex one week apart in gestational age:
+
+$$
+\ba
+&\condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}
+\\
+&= \paren{\regcoef_0 + \regcoef_M \cdot m + \red{\regcoef_A} \cdot (a+1)}
+- \paren{\regcoef_0 + \regcoef_M \cdot m + \red{\regcoef_A} \cdot a}
+\\ &\quad \text{(substitute into the model)}
+\\
+&= \red{\regcoef_A} \cdot (a+1) - \red{\regcoef_A} \cdot a
+\\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_M \cdot m \text{)}
+\\
+&= \red{\regcoef_A} \cdot \paren{(a+1) - a}
+\\ &\quad \text{(factor out } \regcoef_A \text{)}
+\\
+&= \red{\regcoef_A}
+\\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
+\ea
+$$ {#eq-lm-parallel-age-slope-diff}
+
+Both versions give $\regcoef_A$:
+
+$$
+\ba
+\red{\regcoef_A}
+&= \deriv{a}\mean(m,a)
+&& \text{(slope)}
+\\
+&= \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}
+&& \text{(one-week difference)}
+\ea
+$$ {#eq-lm-parallel-age-coef}
+
+:::
