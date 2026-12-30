@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+::: {#sol-prac-variance-function-normal}
+#### The Gaussian variance function is constant
+
+The [variance](@pds:def-variance) of this [Gaussian distribution](@pds:def-normal) is $\ss$,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \ss$.
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+\ba
+V(\mean)
+&= \frac{\Varf{\Outvar}}{\phi}
+&& \text{(divide by } \phi \text{)}
+\\
+&= \frac{\ss}{\ss}
+&& \text{(substitute)}
+\\
+&= 1
+&& \text{(divide)}
+\ea
+$$ {#eq-prac-variance-function-normal}
+
+The variance does not depend on the [mean](@pds:def-expectation) $\mean$.
+
+:::

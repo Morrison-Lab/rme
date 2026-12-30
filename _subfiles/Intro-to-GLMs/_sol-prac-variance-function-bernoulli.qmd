@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+::: {#sol-prac-variance-function-bernoulli}
+#### The Bernoulli variance function is largest at one half
+
+The [variance](@pds:def-variance) of a [Bernoulli distribution](@pds:def-bernoulli) is $\prob \cdot \paren{1 - \prob}$, <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+its [mean](@pds:def-expectation) is $\prob$,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+\ba
+V(\prob)
+&= \frac{\Varf{\Outvar}}{\phi}
+&& \text{(divide by } \phi \text{)}
+\\
+&= \frac{\prob \cdot \paren{1 - \prob}}{1} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(substitute)}
+\\
+&= \prob \cdot \paren{1 - \prob} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(divide by 1)}
+\ea
+$$ {#eq-prac-variance-function-bernoulli}
+
+The variance is largest at $\prob = 0.5$.
+
+:::

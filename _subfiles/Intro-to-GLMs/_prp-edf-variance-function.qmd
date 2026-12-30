@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+:::{#prp-edf-variance-function}
+#### The variance is the dispersion parameter times the variance function
+
+If the [distribution](@pds:def-distribution) of $\Outvar$ satisfies the conditions of @thm-edf-mean-variance,
+then its [variance](@pds:def-variance) $\Varf{\Outvar}$ is
+the [dispersion parameter](#def-dispersion-parameter) $\phi$
+times the [variance function](#def-variance-function) $V$ at the [mean](@pds:def-expectation) $\mean$
+[@dunn2018generalized, p. 216]:
+
+$$
+\Varf{\Outvar} = \phi \, V(\mean)
+$$ {#eq-edf-variance-function}
+
+:::
+
+::: proof
+Start from the [variance](@pds:def-variance) in @thm-edf-mean-variance,
+then apply @def-variance-function:
+
+$$
+\ba
+\Varf{\Outvar}
+&= \phi \, b''(\param)
+&& \text{(variance in the family)}
+\\
+&= \phi \, V(\mean)
+&& \text{(definition of the variance function)}
+\ea
+$$ {#eq-prf-edf-variance-function}
+:::

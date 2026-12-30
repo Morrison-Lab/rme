@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+::: {#sol-prac-variance-function-poisson}
+#### The Poisson variance function is the mean
+
+The [variance](@pds:def-variance) of a [Poisson distribution](@pds:def-poisson) equals its [mean](@pds:def-expectation) $\mean$,
+and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+\ba
+V(\mean)
+&= \frac{\Varf{\Outvar}}{\phi}
+&& \text{(divide by } \phi \text{)}
+\\
+&= \frac{\mean}{1}
+&& \text{(substitute)}
+\\
+&= \mean
+&& \text{(divide by 1)}
+\ea
+$$ {#eq-prac-variance-function-poisson}
+
+A [sample](@sds:def-sample) of [counts](@sds:def-count) shows [overdispersion](#def-overdispersion) when its variance exceeds its mean by more than chance explains. <!-- check-forward-crossrefs: allow: this note only names a problem that a later chapter covers -->
+
+:::

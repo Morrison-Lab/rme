@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+::: {#sol-prac-variance-function-gamma}
+#### The gamma variance function is the squared mean
+
+The [variance](@pds:def-variance) of a [gamma distribution](@pds:def-gamma) is its squared [mean](@pds:def-expectation) divided by its shape.
+The shape is $1/\phi$,
+so here $\Varf{\Outvar} = \phi\mean^2$.
+The [dispersion parameter](#def-dispersion-parameter) is $\phi$.
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+
+$$
+\ba
+V(\mean)
+&= \frac{\Varf{\Outvar}}{\phi}
+&& \text{(divide by } \phi \text{)}
+\\
+&= \frac{\phi\mean^2}{\phi}
+&& \text{(substitute)}
+\\
+&= \mean^2
+&& \text{(divide)}
+\ea
+$$ {#eq-prac-variance-function-gamma}
+
+The coefficient of variation $\SD{\Outvar}/\E{\Outvar} = \sqrt{\phi}$ does not depend on the mean. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient -->
+
+:::

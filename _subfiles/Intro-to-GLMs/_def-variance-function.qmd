@@ -1,7 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
 :::{#def-variance-function}
 #### Variance function
 
-In an exponential dispersion family (@def-exponential-dispersion-family), $V(\mu) \eqdef b''(\theta)$,
-written as a function of $\mu \eqdef b'(\theta)$,
-is the **variance function**.
+Let a [distribution](@pds:def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family)
+have [natural parameter](#def-natural-parameter) $\param$
+and [mean](@pds:def-expectation) $\mean = b'(\param)$.
+The **variance function** of the family is
+the [second derivative](@mds:def-second-derivative) of $b$,
+written as a function of the mean $\mean$
+[@dunn2018generalized, p. 216;
+@wikipedia_variance_function].
+It is [denoted](@mcs:def-denotes) $V$:
+
+$$
+V(\mean) \eqdef b''(\param)
+$$ {#eq-variance-function}
+
 :::

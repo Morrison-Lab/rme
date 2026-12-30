@@ -11,19 +11,3 @@ Consider $\Outvar \sim \Pois(\mean)$.
 
 Find the variance function.
 :::
-
-{{< slidebreak >}}
-
-::: {.solution}
-
-The [variance](@pds:def-variance) of a [Poisson distribution](@pds:def-poisson) equals its mean,
-and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
-Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
-
-$$
-V(\mean) = \mean
-$$ {#eq-prac-variance-function-poisson}
-
-Overdispersion occurs when the empirical variance exceeds the mean.
-
-:::

@@ -75,7 +75,11 @@ From the [Introduction to GLMs](Intro-to-GLMs.qmd) chapter:
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Intro-to-GLMs/_rem-variance-function-variance.qmd >}}
+{{< include _subfiles/Intro-to-GLMs/_prp-edf-variance-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-edf-variance-function.qmd >}}
 
 # Canonical links {#sec-canonical-link}
 
