@@ -14,7 +14,7 @@ $$
 \\ &\quad \text{(linear-model Hessian)}
 \\
 &= -\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\paren{\frac{1}{\ss} \idmat_{\nobs}}}{\nobs \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
-\\ &\quad \text{(write the sum as a matrix product)}
+\\ &\quad \text{(express the sum as a matrix product)}
 \ea
 $$ {#eq-linear-hess}
 

@@ -18,7 +18,7 @@ $$
 }
 \\ &\quad \text{(differentiate one column at a time)}
 \\
-&= \sbmat{
+&= \ubf{\sbmat{
 \dderivf{\llik}{\regcoef_0}
 & \xderivf{\llik}{\regcoef_0}{\regcoef_1}
 & \cdots
@@ -38,7 +38,7 @@ $$
 & \xderivf{\llik}{\regcoef_p}{\regcoef_1}
 & \cdots
 & \dderivf{\llik}{\regcoef_p}
-}
+}}{(p+1) \times (p+1)}
 \\ &\quad \text{(each score entry is a partial derivative of } \llik \text{)}
 \ea
 $$ {#eq-sol-hess-logistic-layout}
