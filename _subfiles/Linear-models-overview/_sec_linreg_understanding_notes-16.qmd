@@ -1,0 +1,3 @@
+::: notes
+Here $f$ is the value of $F$, the [indicator](@sds:def-indicator-variable) for female, so $f = 1 - m$.
+:::

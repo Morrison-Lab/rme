@@ -213,9 +213,7 @@ $$
 \g_F f + \g_{AF} (a \cdot f)
 $$ {#eq-model-strat}
 
-::: notes
-Here $f$ is the value of $F$, the [indicator](@sds:def-indicator-variable) for female, so $f = 1 - m$.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-16.qmd >}}
 
 Compare this stratified model with our [interaction](#def-interaction) model (@eq-BW-lm-interact):
 
@@ -224,11 +222,7 @@ $$
 \regcoef_0 + \regcoef_A a + \regcoef_M m + \regcoef_{AM} (a \cdot m)
 $$ {#eq-BW-lm-interact-again}
 
-::: notes
-The two models use different letters for their [coefficients](#def-linear-predictor),
-because the coefficients of $m$ and $a \cdot m$ mean different things in the two models.
-@tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat show the [estimates](@sds:def-estimate).
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-17.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-7.qmd >}}
 

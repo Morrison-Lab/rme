@@ -3,8 +3,8 @@
 
 Let $m$ be the [indicator](@sds:def-indicator-variable) for male,
 and let $f = 1 - m$ be the indicator for female.
-The stratified model in @eq-model-strat and the interaction model in @eq-BW-lm-interact
-give the same [mean](@pds:def-cond-expectation) for both sexes at every age $a$
+The stratified model in @eq-model-strat and the [interaction](#def-interaction) model in @eq-BW-lm-interact
+give the same [mean](@pds:def-cond-expectation) $\condE{\Outvar}{M=m, A=a}$ for both sexes at every age $a$
 exactly when their [coefficients](#def-linear-predictor) satisfy four equations:
 
 $$
@@ -26,9 +26,9 @@ Two straight lines agree at every age $a$
 exactly when they have the same [intercept term](@mds:def-intercept-term) and the same [slope](@mds:def-slope).
 So we write each model as one line per sex, and compare the two lines.
 
-- **Females** ($m = 0$ and $f = 1$):
+- For females, $m = 0$ and $f = 1$.
 
-  the stratified model gives the line
+  The stratified model gives the line
 
   $$
   \ba
@@ -39,7 +39,7 @@ So we write each model as one line per sex, and compare the two lines.
   \ea
   $$ {#eq-strat-line-females}
 
-  and the interaction model gives the line
+  The [interaction](#def-interaction) model gives the line
 
   $$
   \ba
@@ -53,9 +53,9 @@ So we write each model as one line per sex, and compare the two lines.
   The intercept terms agree when $\g_F = \regcoef_0$,
   and the slopes agree when $\g_{AF} = \regcoef_A$.
 
-- **Males** ($m = 1$ and $f = 0$):
+- For males, $m = 1$ and $f = 0$.
 
-  the stratified model gives the line
+  The stratified model gives the line
 
   $$
   \ba
@@ -66,7 +66,7 @@ So we write each model as one line per sex, and compare the two lines.
   \ea
   $$ {#eq-strat-line-males}
 
-  and the interaction model gives the line
+  The interaction model gives the line
 
   $$
   \ba
