@@ -258,11 +258,5 @@ so the curve looks almost straight.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling.qmd >}}
 
-
-## Categorical covariates with more than two levels
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_categorical.qmd >}}
-
-## Ordinal covariates
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_ordinal.qmd >}}
+The [Categorical and Ordinal Covariates in Linear Models](linear-models-categorical-covariates.qmd) chapter
+extends these models to [covariates](#def-predictors) with more than two [levels](@sds:def-categorical-var).
