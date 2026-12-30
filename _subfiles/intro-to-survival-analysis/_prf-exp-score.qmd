@@ -1,0 +1,28 @@
+::: proof
+
+Start from the [score function](@sds:def-score):
+
+$$
+\ba
+\scoref{\rate}
+&= \dif{\logf{\pdf(t)}}{\rate}
+&& \text{(definition of the score function)}
+\\
+&= \dif{}{\rate} \paren{\logf{\rate} - \rate t}
+&& \text{(exponential log density)}
+\\
+&= \invn{\rate} - t
+&& \text{(differentiate each term)}
+\\
+&= \E{T} - t
+&& \text{(mean of the exponential distribution)}
+\\
+&= -\devof{t}{\E{T}}
+&& \text{(factor out $-1$)}
+\ea
+$$ {#eq-prf-exp-score}
+
+Let $\noise$ [denote](@mcs:def-denotes) the [error](@pds:def-deviation-pop-mean) $\devof{t}{\E{T}}$.
+Then the last line says that the score is $-\noise$.
+
+:::

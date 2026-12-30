@@ -1,0 +1,25 @@
+::: proof
+
+An [exponential distribution](@pds:def-exponential)
+[is a gamma distribution with shape 1](@pds:cor-gamma-exponential) and the same [rate](@mds:def-rate).
+Let $\shape$ [denote](@mcs:def-denotes) the shape of the [gamma distribution](@pds:def-gamma).
+Then:
+
+$$
+\ba
+\Var{T}
+&= \frac{\shape}{\rate^2}
+&& \text{(variance of the gamma distribution)}
+\\
+&= \frac{1}{\rate^2}
+&& \text{($\shape = 1$)}
+\\
+&= \sqf{\frac{1}{\rate}}
+&& \text{(square of a fraction)}
+\\
+&= \sqf{\E{T}}
+&& \text{(mean of the exponential distribution)}
+\ea
+$$ {#eq-prf-exp-variance}
+
+:::

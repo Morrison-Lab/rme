@@ -1,0 +1,35 @@
+:::{#exm-exp-variance}
+#### Survival times with a mean of 10 years
+
+<!-- no-figure: the example computes one number from two others, so there is no curve or data to plot -->
+
+```{r}
+#| label: exp-variance-data
+#| include: false
+exp_var_rate <- 0.1
+exp_var_mean <- 1 / exp_var_rate
+exp_var <- exp_var_mean^2
+```
+
+Suppose that [survival times](#def-time-to-event) have an [exponential distribution](@pds:def-exponential)
+with [rate](@mds:def-rate) $\rate = `r exp_var_rate`$ deaths per [person-year](@mds:def-person-years).
+The [mean](@pds:def-expectation) survival time is $\invn{\rate} = `r exp_var_mean`$ years.
+According to @cor-exp-variance, the [variance](@pds:def-variance) is:
+
+$$
+\ba
+\Var{T}
+&= \frac{1}{\rate^2}
+&& \text{(variance of the exponential distribution)}
+\\
+&= \frac{1}{`r exp_var_rate`^2}
+&& \text{(substitute the rate)}
+\\
+&= `r exp_var` \text{ years}^2
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-exp-variance}
+
+The [standard deviation](@pds:def-sd) is `r sqrt(exp_var)` years, the same as the mean.
+
+:::
