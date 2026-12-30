@@ -43,7 +43,7 @@ $$
 &= \frac{\Prf{T > t, K_t}}{\Prf{K_t}}
 \\ &\quad \text{(definition of conditional probability)}
 \\ &= \frac{\Prf{T > t, C \ge t}}{\Prf{K_t}}
-\\ &\quad \text{(event-free people have a known status exactly when } C \ge t \text{)}
+\\ &\quad \text{(when } T > t \text{, } K_t \text{ means } C \ge t \text{)}
 \\ &= \Prf{T > t} \cd \frac{\Prf{C \ge t}}{\Prf{K_t}}
 \\ &\quad \text{(independence)}
 \\ &\le \Prf{T > t}

@@ -10,11 +10,11 @@ $$
 \ba
 \Prf{T > 12, C \ge 12}
 &= \Prf{T > 12} \cd \Prf{C \ge 12}
-&& \text{(independence)}
+\\ &\quad \text{(independence)}
 \\ &= \expf{-`r relapse_rate` \cd 12} \cd \expf{-`r withdraw_rate` \cd 12}
-&& \text{(exponential distributions)}
+\\ &\quad \text{(exponential distributions)}
 \\ &\approx `r round(at_12$event_free, 3)`
-&& \text{(evaluate)}
+\\ &\quad \text{(evaluate)}
 \ea
 $$ {#eq-exm-under-observation}
 
