@@ -1,10 +1,17 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Log-likelihood component** ([lem](#lem-logistic-loglik-component))
-$$\llik_i(\pi_i) = y_i \eta_i - \logf{1+\odds_i}$$
+[Log-likelihood component of one observation](#lem-logistic-loglik-component)
 
-**Score function as sum of components** ([lem](#lem-score-logistic), [thm](#thm-logistic-score-comp))
-$$\vec{\llik'}(\vb) = \sumin \vec{\llik'_i}(\vb),
-\qquad \llik_i'(\vb) = \vx_i \eps_i$$
+$$\llik_i(\prob_i) = \outvar_i \logodds_i - \logf{1 + \odds_i}$$ {#eq-summary-loglik-component}
+
+[Score function as a sum over observations](#lem-score-logistic), and [the score component of one observation](#thm-logistic-score-comp)
+
+$$
+\ba
+\scorev(\vb) &= \sumin \scorei(\vb)
+\\
+\scorei(\vb) &= \vx_i \noise_i
+\ea
+$$ {#eq-summary-score-comp}
 
 :::
