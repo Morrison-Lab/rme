@@ -9,8 +9,10 @@ These subtractions multiply each [row of](@lads:def-matrix-row) the [design matr
 by one $4 \times 4$ [matrix](@lads:def-matrix):
 
 $$
-\pmat{1 & a & b & ab} \pmat{1 & -65 & -25 & 1625 \\ 0 & 1 & 0 & -25 \\ 0 & 0 & 1 & -65 \\ 0 & 0 & 0 & 1}
-= \pmat{1 & a - 65 & b - 25 & (a - 65)(b - 25)}
+\ba
+&\pmat{1 & a & b & ab} \pmat{1 & -65 & -25 & 1625 \\ 0 & 1 & 0 & -25 \\ 0 & 0 & 1 & -65 \\ 0 & 0 & 0 & 1}
+\\ &= \pmat{1 & a - 65 & b - 25 & (a - 65)(b - 25)}
+\ea
 $$ {#eq-centered-hers-matrix}
 
 Adding 65 and 25 back gives the original design matrix,

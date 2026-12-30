@@ -41,5 +41,6 @@ estimates_refit <- coef(hers_ht_users)
 tibble::tibble(theorem = estimates_by_theorem, refit = estimates_refit)
 ```
 
-The two columns are equal. <!-- check-term-links: allow: the columns of the printed table, not of a matrix -->
+The two columns are equal, <!-- check-term-links: allow: the columns of the printed table, not of a matrix -->
+and the second line is the hormone therapy coefficient, `r round(estimates_refit[[2]], 1)` mg/dL.
 :::

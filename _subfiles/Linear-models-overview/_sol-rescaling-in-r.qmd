@@ -1,8 +1,9 @@
 :::{#sol-rescaling-in-r}
 #### Rescaled interaction model in R
 
-@tbl-rescaled-interaction-fit [fits](@sds:def-fitted-model) the rescaled model and shows its [estimated coefficients](@sds:def-ols),
-and @tbl-unscaled-interaction-fit shows the ones without rescaling.
+The code for @tbl-rescaled-interaction-fit [fits](@sds:def-fitted-model) the rescaled model,
+and the table shows its [estimated coefficients](@sds:def-ols).
+@tbl-unscaled-interaction-fit shows the ones without rescaling.
 The [slope](@mds:def-slope) [coefficients](#def-linear-predictor) (`age - 36wks` and `sexmale:age - 36wks`)
 are the same in both tables.
 The [intercept term](@mds:def-intercept-term) and the `sexmale` coefficient are not:
