@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-30: 21:12:03 (UTC)
+Last modified: 2026-12-30: 23:17:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2489,6 +2489,10 @@ In [Table 3.2](#tbl-needles-count-aic), the three [negative binomial models](#d
 > [![Bars of the observed number of participants at each count from 0 to 10, on a square-root scale, with a point for each of four models. The bar at zero is 87. The Poisson model expects only about 39 zeros and too many small counts, about 25 ones and 15 twos against 4 of each observed. The negative binomial, zero-inflated negative binomial, and hurdle negative binomial points sit close together, at 87 zeros and within about 3 participants of the bars elsewhere.](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-29-1.png)](overdispersion-excess-zeros_files/figure-html/unnamed-chunk-29-1.png "Figure 3.6: Number of participants at each number of shared syringes up to 10: observed in the needle-sharing study (gray bars), and expected under four of the models in Table 3.2 (colored markers)")
 >
 > Figure 3.6: Number of participants at each number of shared syringes up to 10: observed in the [needle-sharing study](../chapters/count-regression.llms.md#example-needle-sharing) (gray bars), and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) under four of the models in [Table 3.2](#tbl-needles-count-aic) (colored markers)
+
+# Further reading
+
+- [Lecture 12](https://artowen.su.domains/courses/305a-2627/lec12_bootstrapandrobustvariance.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers, for [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), the kind of [sandwich variance estimator](#def-sandwich-variance) that this chapter defines for [Poisson regression](../chapters/count-regression.llms.md#def-poisson-reg). It also covers [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-procedure) methods that allow unequal [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 
 # References
 

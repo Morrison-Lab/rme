@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-30: 21:12:03 (UTC)
+Last modified: 2026-12-30: 23:17:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -208,7 +208,7 @@ When comparing non-nested models, we can use information criteria:
 
 where $\hat{\ell}$ is the maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), $p$ is the number of model parameters, and $n$ is the sample size.
 
-Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty for model complexity, especially for large $n$.
+Lower values of AIC or BIC indicate a better model. With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is greater than 2, so BIC adds more per [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) than AIC does [\[4, p. 234\]](#ref-james2021islr2e). The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2$ grows with $n$.
 
 > **NOTE:**
 >
@@ -617,7 +617,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > $$\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3.14}$$
 >
-> A smaller PRESS is better [\[4\]](#ref-allen1974relationship).
+> A smaller PRESS is better [\[5\]](#ref-allen1974relationship).
 
 > **NOTE:**
 >
@@ -629,7 +629,7 @@ Lower values of AIC or BIC indicate a better model. BIC applies a larger penalty
 >
 > $$\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{3.15}$$
 >
-> The right side of [Equation 3.15](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[5, Sec. 5.1.2\]](#ref-james2021islr2e).
+> The right side of [Equation 3.15](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[4, Sec. 5.1.2\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -834,7 +834,111 @@ model_comparison <- tibble::tibble(
 >
 > Table 3.4: Comparison of LDL models by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), [PRESS](#def-press), [Mallows’s](https://morrison-lab.github.io/sds/model-validation.html#def-mallows-cp) $C_p$, and adjusted $R^2$, for the 2747 participants with recorded body mass index.
 
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) charges more per predictor, and it favors the model with only hormone therapy and statins.
+[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) charges more per predictor, and it favors the model with only hormone therapy and statins. [Theorem 3.5](#thm-bic-aic-size) shows that this order is not specific to these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+> **NOTE:**
+>
+> **Theorem 3.5 (BIC never chooses a larger model than AIC)** Suppose that several candidate models are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and that $n$ is at least 8. The models do not need to be [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models). Let $p_a$ be the number of [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in a model with the smallest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and let $p_b$ be the number of parameters in a model with the smallest [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). If several models tie for the smallest value, either choice can be any one of them. Then $p_b$ is no greater than $p_a$:
+>
+> $$p_b \le p_a \tag{3.20}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\hat{\ell}_a$ and $\hat{\ell}_b$ be the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the two chosen models. The first model has the smallest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), so its AIC is no greater than the AIC of the second model:
+>
+> $$-2 \hat{\ell}_a + 2 p_a \le -2 \hat{\ell}_b + 2 p_b \tag{3.21}$$
+>
+> The second model has the smallest [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), so its BIC is no greater than the BIC of the first model:
+>
+> $$-2 \hat{\ell}_b + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \le -2 \hat{\ell}_a + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{3.22}$$
+>
+> Add the left sides of [Equation 3.21](#eq-prf-bic-aic-size-aic) and [Equation 3.22](#eq-prf-bic-aic-size-bic), and add their right sides:
+>
+> $$\begin{aligned}
+> -2 \hat{\ell}_a + 2 p_a - 2 \hat{\ell}_b + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+> &\le -2 \hat{\ell}_b + 2 p_b - 2 \hat{\ell}_a + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+> \\ &\quad \text{(add the two inequalities)}
+> \\ 2 p_a + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+> &\le 2 p_b + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+> \\ &\quad \text{(add } 2 \hat{\ell}_a + 2 \hat{\ell}_b \text{ to both sides)}
+> \\ p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+> &\le 2 p_b + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2 p_a
+> \\ &\quad \text{(subtract } 2 p_a \text{ from both sides)}
+> \\ p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2 p_b
+> &\le p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2 p_a
+> \\ &\quad \text{(subtract } 2 p_b \text{ from both sides)}
+> \\ p_b \mathopen{}\left({\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two penalties, not a deviation -->
+> &\le p_a \mathopen{}\left({\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two penalties, not a deviation -->
+> \\ &\quad \text{(factor each side)}
+> \end{aligned}
+> \tag{3.23}$$
+>
+> The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is an increasing [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and $n$ is at least 8, so ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is at least ${\operatorname{log}\mathopen{}\left\{8\right\}\mathclose{}}$, about 2.08. The common factor in [Equation 3.23](#eq-prf-bic-aic-size-sum) is therefore positive. Dividing both sides by it gives [Equation 3.20](#eq-bic-aic-size).
+
+> **NOTE:**
+>
+> **Example 3.7 (The size of each criterion’s choice for LDL)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > count_parameters <- function(model) {
+> >   model |>
+> >     logLik() |>
+> >     attr("df")
+> > }
+> > criterion_sizes <- model_comparison |>
+> >   dplyr::mutate(Parameters = purrr::map_dbl(models_ldl, count_parameters)) |>
+> >   dplyr::select(Model, Parameters, AIC, BIC)
+> > size_aic_choice <- criterion_sizes$Parameters[which.min(criterion_sizes$AIC)]
+> > size_bic_choice <- criterion_sizes$Parameters[which.min(criterion_sizes$BIC)]
+> > stopifnot(size_bic_choice <= size_aic_choice)
+> > knitr::kable(criterion_sizes, digits = 1)
+> > ```
+> >
+> > | Model                               | Parameters |     AIC |     BIC |
+> > |:------------------------------------|-----------:|--------:|--------:|
+> > | HT only                             |          3 | 27757.8 | 27775.5 |
+> > | HT + age                            |          4 | 27752.1 | 27775.7 |
+> > | HT + statins                        |          4 | 27632.3 | 27656.0 |
+> > | HT + age + BMI + diabetes + statins |          7 | 27616.6 | 27658.1 |
+> > | Full model                          |          9 | 27609.0 | 27662.2 |
+> >
+> > Table 3.5: Number of [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) of five models for LDL cholesterol. The number of parameters includes the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance).
+>
+> In [Table 3.5](#tbl-bic-aic-size-ldl), the model with age and the model with statins are not [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models): neither contains every [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) of the other. [Theorem 3.5](#thm-bic-aic-size) still applies, because it needs only that the models share their 2747 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) chooses a model with 9 [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) chooses one with 4. Each parameter adds 2 to AIC and 7.92 to BIC.
+
+> **NOTE:**
+>
+> **Example 3.8 (Seven observations reverse the order)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > small_sample_choice <- tibble::tribble(
+> >   ~Parameters, ~`Log-likelihood`,
+> >   2, -10,
+> >   4, -8.02
+> > ) |>
+> >   dplyr::mutate(
+> >     AIC = -2 * `Log-likelihood` + 2 * Parameters,
+> >     BIC = -2 * `Log-likelihood` + log(7) * Parameters
+> >   )
+> > knitr::kable(small_sample_choice, digits = 2)
+> > ```
+> >
+> > | Parameters | Log-likelihood |   AIC |   BIC |
+> > |-----------:|---------------:|------:|------:|
+> > |          2 |         -10.00 | 24.00 | 23.89 |
+> > |          4 |          -8.02 | 24.04 | 23.82 |
+> >
+> > Table 3.6: [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) of two models with chosen [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), for 7 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+>
+> [Theorem 3.5](#thm-bic-aic-size) needs at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Suppose that two models are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to only 7. The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of 7 is about 1.946, so each [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) adds less to [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) than to [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). In [Table 3.6](#tbl-bic-aic-size-small), AIC chooses the model with 2 parameters, and BIC chooses the model with 4.
 
 ## 3.6 Other ways to validate a model
 
@@ -1184,11 +1288,11 @@ D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California,
 
 \[4\]
 
-D. M. Allen, “The relationship between variable selection and data agumentation and a method for prediction,” *Technometrics*, vol. 16, no. 1, pp. 125–127, 1974, doi: [10.1080/00401706.1974.10489157](https://doi.org/10.1080/00401706.1974.10489157).
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[5\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+D. M. Allen, “The relationship between variable selection and data agumentation and a method for prediction,” *Technometrics*, vol. 16, no. 1, pp. 125–127, 1974, doi: [10.1080/00401706.1974.10489157](https://doi.org/10.1080/00401706.1974.10489157).
 
 \[6\]
 

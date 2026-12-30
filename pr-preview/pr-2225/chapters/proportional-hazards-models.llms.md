@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 21:12:03 (UTC)
+Last modified: 2026-12-30: 23:17:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -242,7 +242,8 @@ Let’s make two generalizations. First, we let the [hazard](../chapters/intro-t
 >
 > The **conditional hazard function**, or **conditional hazard**, of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[2, p. 49\]](#ref-klein2003survival):
 >
-> $${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathbb{p}(T=t|T\ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{2.1}$$
+> $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> \tag{2.1}$$
 
 > **NOTE:**
 >
@@ -385,7 +386,7 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 >
 > The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a woman survives to age 80 is ${{\mathbb{S}_0}\mathopen{}\left(80\right)\mathclose{}} = 0.6$.
 
-Now, let’s define ***how*** the hazard function depends on covariates. We typically use a log link to model the relationship between the hazard function, ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and the linear component, $\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, as in Poisson models ([models for count outcomes](../chapters/count-regression.llms.md)); specifically:
+Now, let’s define ***how*** the hazard function depends on covariates. We typically use a log link to model the relationship between the hazard function, ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, and the [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, as in Poisson models ([models for count outcomes](../chapters/count-regression.llms.md)); specifically:
 
 > **NOTE:**
 >
@@ -399,11 +400,12 @@ Now, let’s define ***how*** the hazard function depends on covariates. We typi
 >
 > **Definition 2.6 (Conditional log-hazard function, conditional log-hazard)**
 >
-> The **conditional log-hazard function**, or **conditional log-hazard**, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional hazard function](#def-cond-hazard). It is denoted $\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
+> The **conditional log-hazard function**, or **conditional log-hazard**, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional hazard function](#def-cond-hazard). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$:
 >
-> $$\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{2.6}$$
+> $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+> \tag{2.6}$$
 
-In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ depends on **both** $t$ **and** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+In contrast with Poisson regression, here ${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ depends on **both** $t$ **and** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
 > **NOTE:**
 >
@@ -467,7 +469,7 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 > **Theorem 2.1 (The hazard is the exponential of the log-hazard)** The [conditional hazard function](#def-cond-hazard) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [conditional log-hazard function](#def-cond-loghaz):
 >
 > $$\begin{aligned}
-> {\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &= {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
+> {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
 > \end{aligned}
 > \tag{2.10}$$
 
@@ -476,9 +478,12 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 > *Proof*. The first step uses [Definition 2.6](#def-cond-loghaz):
 >
 > $$\begin{aligned}
-> {\operatorname{exp}\mathopen{}\left\{\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
-> &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\right\}\mathclose{}} && \text{(definition of conditional log-hazard)} \\
-> &= {\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) && \text{(the exponential function inverts the logarithm)}
+> {\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+> &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of conditional log-hazard)}
+> \\
+> &= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> \\ &\quad \text{(the exponential function inverts the logarithm)}
 > \end{aligned}
 > \tag{2.11}$$
 
@@ -486,9 +491,10 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 >
 > **Definition 2.8 (difference in log-hazards)**
 >
-> The **difference in log-hazards** at time $t$ between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, denoted $\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$, is the [conditional log-hazard](#def-cond-loghaz) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the conditional log-hazard for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
+> The **difference in log-hazards** at time $t$ between [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}$, is the [conditional log-hazard](#def-cond-loghaz) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ minus the conditional log-hazard for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$:
 >
-> $$\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{2.12}$$
+> $$\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{} \stackrel{\text{def}}{=}{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: the definition names the bare symbol, so later pages can use it -->
+> \tag{2.12}$$
 
 > **NOTE:**
 >
@@ -540,9 +546,10 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 >
 > **Definition 2.9 (difference in log-hazard from baseline)**
 >
-> The **difference in log-hazard from baseline** at time $t$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, denoted $\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, is the [difference in log-hazards](#def-diffloghaz) between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of the [baseline hazard](#def-base-hazard):
+> The **difference in log-hazard from baseline** at time $t$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, is the [difference in log-hazards](#def-diffloghaz) between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of the [baseline hazard](#def-base-hazard):
 >
-> $$\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\Delta\eta(t | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{2.17}$$
+> $${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
+> \tag{2.17}$$
 
 > **NOTE:**
 >
@@ -575,9 +582,10 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 >
 > **Definition 2.10 (Hazard ratio versus baseline)**
 >
-> The **hazard ratio versus baseline**, or **hazard factor**, for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ at time $t$, denoted $\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, is the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) comparing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of the [baseline hazard](#def-base-hazard):
+> The **hazard ratio versus baseline**, or **hazard factor**, for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ at time $t$, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, is the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) comparing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to the covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of the [baseline hazard](#def-base-hazard):
 >
-> $$\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) \tag{2.20}$$
+> $$\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} \stackrel{\text{def}}{=}{\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} % <!-- check-fform-paren: allow: the definition names the bare symbol, so later pages can use it -->
+> \tag{2.20}$$
 
 > **NOTE:**
 >
@@ -603,19 +611,25 @@ In contrast with Poisson regression, here $\eta(t|\mathord{\smash[b]{\underset{\
 
 > **NOTE:**
 >
-> **Corollary 2.3 (The difference in log-hazard from baseline equals the log of the hazard ratio versus baseline)** By [Theorem 2.2](#thm-diff-loghaz), the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [hazard ratio versus baseline](#def-hr-vs-baseline) $\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$:
+> **Corollary 2.3 (The difference in log-hazard from baseline equals the log of the hazard ratio versus baseline)** By [Theorem 2.2](#thm-diff-loghaz), the [difference in log-hazard from baseline](#def-difflog-hazard-from-baseline) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [hazard ratio versus baseline](#def-hr-vs-baseline) ${\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$:
 >
-> $$\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \tag{2.23}$$
+> $${\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+> \tag{2.23}$$
 
 > **NOTE:**
 >
 > *Proof*. The three steps use [Definition 2.9](#def-difflog-hazard-from-baseline), [Theorem 2.2](#thm-diff-loghaz), and [Definition 2.10](#def-hr-vs-baseline), in that order:
 >
 > $$\begin{aligned}
-> \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
-> &\stackrel{\text{def}}{=}\Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) && \text{(definition of log-hazard difference from baseline)} \\
-> &= {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\right\}\mathclose{}} && \text{(applying the log-hazard-difference theorem with } \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)} \\
-> &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(definition of the hazard ratio versus baseline)}
+> {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &\stackrel{\text{def}}{=}{\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
+> \\ &\quad \text{(definition of log-hazard difference from baseline)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{{\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(applying the log-hazard-difference theorem with } \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+> \\
+> &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the hazard ratio versus baseline)}
 > \end{aligned}
 > \tag{2.24}$$
 
@@ -1051,7 +1065,8 @@ The [Cox proportional hazards model](#def-ph-model) is [semi-parametric](#def-se
 >
 > **Example 2.10 (An exponential model is not semi-parametric (counterexample))** Suppose that the [baseline hazard](#def-base-hazard) in [Equation 2.46](#eq-semi-parametric-cox) is a constant, ${\lambda}_0$:
 >
-> $${\mathbb{h}}(t|x) = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}} \tag{2.47}$$
+> $${{\mathbb{h}}\mathopen{}\left(t \mid x\right)\mathclose{}} = {\lambda}_0 {\operatorname{exp}\mathopen{}\left\{\beta x\right\}\mathclose{}}
+> \tag{2.47}$$
 >
 > The two parameters of this [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) are ${\lambda}_0$ and $\beta$. The model leaves no function unspecified, so it is a [parametric model](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parametric-model).
 >
@@ -1243,7 +1258,7 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > \\
 > &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} && \text{(definition of log-hazard)}
 > \\
-> &= \Delta\eta(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) && \text{(definition of log-hazard difference)}
+> &= {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} && \text{(definition of log-hazard difference)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} && \text{(log-hazard difference lemma)}
 > \end{aligned}
@@ -2051,37 +2066,48 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 >
 > **Theorem 4.1 (The population hazard is a mean over the people still at risk)**
 >
-> Let $A$ be the treatment, and let $G$ be a [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group with values $g = 1, \ldots, K$. Let ${\mathbb{h}}(t \mid g, a)$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in risk group $g$ under treatment $a$, for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time-to-event variable $T$. Then the hazard among everyone with treatment $a$ is the mean of the group hazards, weighted by the share of each group among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk):
+> Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event), let $A$ be the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), and let $G$ be a [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group with values $1, \ldots, K$. Let ${{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}}$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) among people with $G = g$ and $A = a$, and let ${{\mathbb{h}}\mathopen{}\left(t \mid a\right)\mathclose{}}$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) among everyone with $A = a$. Assume that every group with treatment $a$ still has people [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time $t$: ${{\Pr\mathopen{}\left(T \ge t \mid G = g, A = a\right)\mathclose{}}} > 0$ for every $g$.
 >
-> $${\mathbb{h}}(t \mid a)
-> = \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, A = a) \, {\mathbb{h}}(t \mid g, a)
+> Then the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) among everyone with treatment $a$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group hazards, and the weight of a group is its share of the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk):
+>
+> $${{\mathbb{h}}\mathopen{}\left(t \mid a\right)\mathclose{}}
+> = \sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid T \ge t, A = a\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}}
 > \tag{4.1}$$
 
 > **NOTE:**
 >
-> *Proof*. $$\begin{aligned}
-> {\mathbb{h}}(t \mid a)
-> &= \frac{\mathbb{p}(t \mid a)}{\mathbb{S}(t \mid a)}
-> && \text{(hazard)}
+> *Proof*. Start from the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) as a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio), split its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) by [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group, and combine the factors that make up each weight:
+>
+> $$\begin{aligned}
+> {{\mathbb{h}}\mathopen{}\left(t \mid a\right)\mathclose{}}
+> &= \frac{{\mathbb{f}\mathopen{}\left(t \mid a\right)\mathclose{}}}{{{\mathbb{S}\mathopen{}\left(t \mid a\right)\mathclose{}}}}
+> \\ &\quad \text{(hazard as density over survival)}
 > \\
-> &= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{p}(t \mid g, a)}{\mathbb{S}(t \mid a)}
-> && \text{(total prob.)}
+> &= \frac{\sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid A = a\right)\mathclose{}}} \, {\mathbb{f}\mathopen{}\left(t \mid g, a\right)\mathclose{}}}{{{\mathbb{S}\mathopen{}\left(t \mid a\right)\mathclose{}}}}
+> \\ &\quad \text{(law of total probability for densities)}
 > \\
-> &= \frac{\sum_{g=1}^{K} \mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a) \, {\mathbb{h}}(t \mid g, a)}{\mathbb{S}(t \mid a)}
-> && (\mathbb{p}= \mathbb{S}{\mathbb{h}})
+> &= \frac{\sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid A = a\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}} \, {{\mathbb{S}\mathopen{}\left(t \mid g, a\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(t \mid a\right)\mathclose{}}}}
+> \\ &\quad \text{(density as hazard times survival)}
 > \\
-> &= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{S}(t \mid g, a)}{\mathbb{S}(t \mid a)} \, {\mathbb{h}}(t \mid g, a)
-> && \text{(distribute)}
+> &= \sum_{g=1}^{K} \frac{{{\Pr\mathopen{}\left(G = g \mid A = a\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}} \, {{\mathbb{S}\mathopen{}\left(t \mid g, a\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(t \mid a\right)\mathclose{}}}}
+> \\ &\quad \text{(divide each term of the sum)}
 > \\
-> &= \sum_{g=1}^{K} \frac{\mathbb{P}(G = g \mid a) \, \mathbb{P}(T \ge t \mid g, a)}{\mathbb{P}(T \ge t \mid a)} \, {\mathbb{h}}(t \mid g, a)
-> && \text{(continuous)}
+> &= \sum_{g=1}^{K} \frac{{{\Pr\mathopen{}\left(G = g \mid A = a\right)\mathclose{}}} \, {{\mathbb{S}\mathopen{}\left(t \mid g, a\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(t \mid a\right)\mathclose{}}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}}
+> \\ &\quad \text{(reorder the factors)}
 > \\
-> &= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge t, a) \, {\mathbb{h}}(t \mid g, a)
-> && \text{(Bayes)}
+> &= \sum_{g=1}^{K} \frac{{{\Pr\mathopen{}\left(G = g \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid G = g, A = a\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(T \ge t \mid A = a\right)\mathclose{}}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}}
+> \\ &\quad \text{(survival probabilities of a continuous time)}
+> \\
+> &= \sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid T \ge t, A = a\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(t \mid g, a\right)\mathclose{}}
+> \\ &\quad \text{(Bayes' theorem, given treatment } a \text{)}
 > \end{aligned}
 > \tag{4.2}$$
 >
-> The first and third lines use the relation between [the hazard, the density, and the survival function](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv). The second line uses the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob), and the last line uses [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes).
+> The reasons in parentheses refer to these facts:
+>
+> - [Theorem: Hazard equals density over survival](../chapters/intro-to-survival-analysis.llms.md#thm-hazard-dens-surv) relates the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard), the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), and the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
+> - [Corollary 1 in Random vectors and matrices (Probability for Data Science)](https://morrison-lab.github.io/pds/random-vectors.html#cor-total-prob-density) splits a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) by group.
+> - [Theorem 9 in Probability basics (Probability for Data Science)](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) gives the last step.
 
 > **NOTE:**
 >
@@ -2089,7 +2115,7 @@ A [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t
 >
 > In the setting of [Theorem 4.1](#thm-population-hazard), suppose that the two arms of a study have the same mix of [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups at baseline. **Depletion of susceptibles** has occurred by time $t$ if the arms no longer have the same mix among the people still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) [\[10\]](#ref-wiktionary_depletion), [\[11\]](#ref-wiktionary_susceptibles):
 >
-> $$\mathbb{P}(G = g \mid T \ge t, A = 1) \ne \mathbb{P}(G = g \mid T \ge t, A = 0)
+> $${{\Pr\mathopen{}\left(G = g \mid T \ge t, A = 1\right)\mathclose{}}} \ne {{\Pr\mathopen{}\left(G = g \mid T \ge t, A = 0\right)\mathclose{}}}
 > \tag{4.3}$$
 >
 > for at least one risk group $g$.
@@ -2183,7 +2209,10 @@ Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection
 
 > **NOTE:**
 >
-> **Exercise 4.1 (The hazard ratio at baseline)** In a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct), treatment multiplies the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in every [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group by $\theta$ at every time: ${\mathbb{h}}(t \mid g, 1) = \theta\, {\mathbb{h}}(t \mid g, 0)$.
+> **Exercise 4.1 (The hazard ratio at baseline)** Use the notation of [Theorem 4.1](#thm-population-hazard) for a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct) with $A = 1$ for the [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure) arm and $A = 0$ for the untreated arm. Suppose that the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) multiplies the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in every [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) group by the same number $\theta$ at every time:
+>
+> $${{\mathbb{h}}\mathopen{}\left(t \mid g, 1\right)\mathclose{}} = \theta\, {{\mathbb{h}}\mathopen{}\left(t \mid g, 0\right)\mathclose{}}
+> \tag{4.4}$$
 >
 > Show that the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) at time 0 is $\theta$.
 
@@ -2191,31 +2220,36 @@ Hernán [\[9\]](#ref-hernan2010hazards) calls the result a “built-in selection
 >
 > *Solution 4.1* (The hazard ratio at baseline).
 >
-> Everyone is still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time 0, so conditioning on $T \ge 0$ changes nothing. Randomization gives both arms the same mix of the $K$ [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups, so $\mathbb{P}(G = g \mid T \ge 0, A = a) = \mathbb{P}(G = g)$. Then:
+> Everyone is still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at time 0, so conditioning on $T \ge 0$ changes nothing. Randomization gives both arms the same mix of the $K$ [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) groups. So the weights do not depend on the arm $a$:
+>
+> $${{\Pr\mathopen{}\left(G = g \mid T \ge 0, A = a\right)\mathclose{}}} = {\Pr\mathopen{}\left(G = g\right)\mathclose{}}
+> \tag{4.5}$$
+>
+> Then:
 >
 > $$\begin{aligned}
-> {\mathbb{h}}(0 \mid 1)
-> &= \sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 1) \, {\mathbb{h}}(0 \mid g, 1)
-> && \text{(theorem)}
+> {{\mathbb{h}}\mathopen{}\left(0 \mid 1\right)\mathclose{}}
+> &= \sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid T \ge 0, A = 1\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(0 \mid g, 1\right)\mathclose{}}
+> && \text{(population hazard)}
 > \\
-> &= \sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 1)
+> &= \sum_{g=1}^{K} {\Pr\mathopen{}\left(G = g\right)\mathclose{}} \, {{\mathbb{h}}\mathopen{}\left(0 \mid g, 1\right)\mathclose{}}
 > && \text{(same mix)}
 > \\
-> &= \sum_{g=1}^{K} \mathbb{P}(G = g) \, \theta\, {\mathbb{h}}(0 \mid g, 0)
-> && \text{(effect)}
+> &= \sum_{g=1}^{K} {\Pr\mathopen{}\left(G = g\right)\mathclose{}} \, \theta\, {{\mathbb{h}}\mathopen{}\left(0 \mid g, 0\right)\mathclose{}}
+> && \text{(effect of treatment)}
 > \\
-> &= \theta\sum_{g=1}^{K} \mathbb{P}(G = g) \, {\mathbb{h}}(0 \mid g, 0)
+> &= \theta\sum_{g=1}^{K} {\Pr\mathopen{}\left(G = g\right)\mathclose{}} \, {{\mathbb{h}}\mathopen{}\left(0 \mid g, 0\right)\mathclose{}}
 > && \text{(factor out } \theta\text{)}
 > \\
-> &= \theta\sum_{g=1}^{K} \mathbb{P}(G = g \mid T \ge 0, A = 0) \, {\mathbb{h}}(0 \mid g, 0)
+> &= \theta\sum_{g=1}^{K} {{\Pr\mathopen{}\left(G = g \mid T \ge 0, A = 0\right)\mathclose{}}} \, {{\mathbb{h}}\mathopen{}\left(0 \mid g, 0\right)\mathclose{}}
 > && \text{(same mix)}
 > \\
-> &= \theta\, {\mathbb{h}}(0 \mid 0)
-> && \text{(theorem)}
+> &= \theta\, {{\mathbb{h}}\mathopen{}\left(0 \mid 0\right)\mathclose{}}
+> && \text{(population hazard)}
 > \end{aligned}
-> \tag{4.4}$$
+> \tag{4.6}$$
 >
-> Dividing both sides by ${\mathbb{h}}(0 \mid 0)$ gives a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of $\theta$. The first and last lines use [Theorem 4.1](#thm-population-hazard).
+> Dividing both sides by ${{\mathbb{h}}\mathopen{}\left(0 \mid 0\right)\mathclose{}}$ gives a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) of $\theta$. The first and last lines use [Theorem 4.1](#thm-population-hazard), the lines marked “same mix” use [Equation 4.5](#eq-hr-at-baseline-mix), and the third line uses [Equation 4.4](#eq-hr-at-baseline-effect).
 
 > **NOTE:**
 >

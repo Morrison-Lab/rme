@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 21:12:03 (UTC)
+Last modified: 2026-12-30: 23:17:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -232,6 +232,190 @@ See the [definition of interval censoring](../chapters/nonparametric-survival-an
 > **Example 3.3 (Interval censoring in HIV testing)**
 >
 > - If an individual has a negative HIV test at time $t_1$ and a positive HIV test at time $t_2$, then the infection event is interval censored.
+
+## 3.2 Naive ways to handle censored people
+
+The two naive approaches in [Example: Six patients followed for relapse](../chapters/time-to-event-models.llms.md#exm-tte-overview-censoring-bias) erred in opposite directions. [Proposition 3.1](#prp-observed-event-risk) and [Theorem 3.1](#thm-known-status-risk) show why, for studies of any size.
+
+> **NOTE:**
+>
+> **Proposition 3.1 (The probability of an observed event is at most the risk)** Let $T$ be a person’s [event time](#def-time-to-event), and let $C$ be their [censoring](#def-right-censor) time. Their event is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) by time $t$ if it happens by time $t$ ($T \le t$) and they are not censored before it ($T \le C$). The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}}$ of an observed event by time $t$ is at most the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\Pr\mathopen{}\left(T \le t\right)\mathclose{}}$ by time $t$:
+>
+> $${\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}} \le {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> \tag{3.3}$$
+
+> **NOTE:**
+>
+> *Proof*. Split the people who have the event by time $t$ into two groups: the ones whose event is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) ($T \le C$), and the ones who are [censored](#def-right-censor) first ($T > C$).
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}} + {\Pr\mathopen{}\left(T \le t, T > C\right)\mathclose{}}
+> \\ &\quad \text{(add the probabilities of the two groups)}
+> \\ &\ge {\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}}
+> \\ &\quad \text{(a probability is never negative)}
+> \end{aligned}
+> \tag{3.4}$$
+
+> **NOTE:**
+>
+> **Example 3.4 (Relapse and withdrawal at constant rates)**
+>
+> Show R code
+>
+> ``` downlit
+> # monthly rates, chosen for this example
+> relapse_rate <- 0.05
+> withdraw_rate <- 0.03
+> total_rate <- relapse_rate + withdraw_rate
+> months <- seq(0, 24, by = 0.5)
+> naive_risks <- tibble::tibble(month = months) |>
+>   dplyr::mutate(
+>     risk = 1 - exp(-relapse_rate * month),
+>     observed = relapse_rate * (1 - exp(-total_rate * month)) / total_rate,
+>     event_free = exp(-total_rate * month),
+>     known = observed + event_free,
+>     dropped = observed / known
+>   )
+> at_12 <- dplyr::filter(naive_risks, month == 12)
+> dplyr::select(at_12, month, risk, observed)
+> ```
+>
+> Suppose that the time to relapse $T$ and the time to withdrawal $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and have [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) of 0.05 and 0.03 per month. The 12-month [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of relapse is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le 12\right)\mathclose{}}
+> &= 1 - {\operatorname{exp}\mathopen{}\left\{-0.05 \cdot 12\right\}\mathclose{}}
+> && \text{(exponential distribution)}
+> \\ &\approx 0.451
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{3.5}$$
+>
+> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) relapse by month 12 is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le 12, T \le C\right)\mathclose{}}
+> &= \int_0^{12} 0.05 {\operatorname{exp}\mathopen{}\left\{-0.05 u\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.03 u\right\}\mathclose{}} \, du
+> \\ &\quad \text{(relapse at month } u \text{, with no withdrawal before then)}
+> \\ &= 0.05 \int_0^{12} {\operatorname{exp}\mathopen{}\left\{-0.08 u\right\}\mathclose{}} \, du
+> \\ &\quad \text{(multiply the exponentials)}
+> \\ &= \frac{0.05}{0.08} \cdot\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{-0.08 \cdot 12\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(integrate)}
+> \\ &\approx 0.386
+> \\ &\quad \text{(evaluate)}
+> \end{aligned}
+> \tag{3.6}$$
+>
+> If we treat the patients who withdraw as relapse-free, then we report this second number, which is less than the true risk.
+
+> **NOTE:**
+>
+> **Theorem 3.1 (The risk among people with a known status is at least the risk among everyone)** Let $T$ be a person’s [event time](#def-time-to-event), and let $C$ be their [censoring](#def-right-censor) time. Their status at time $t$ is known if one of these two conditions holds:
+>
+> - Their event was [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) by time $t$: $T \le t$ and $T \le C$.
+> - They are still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and event-free at time $t$: $T > t$ and $C \ge t$.
+>
+> Let $K_t$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that their status at time $t$ is known. Suppose that $T$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(C \ge t\right)\mathclose{}}$ is positive. Then the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the people whose status is known is at least the risk among everyone:
+>
+> $${{\Pr\mathopen{}\left(T \le t \mid K_t\right)\mathclose{}}} \ge {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> \tag{3.7}$$
+
+> **NOTE:**
+>
+> *Proof*. Suppose that a person is not [censored](#def-right-censor) before time $t$. If their event happens by time $t$, then it is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and the first condition holds. If it does not, then the second condition holds. Either way, their status at time $t$ is known, so the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $C \ge t$ is contained in $K_t$:
+>
+> $${\Pr\mathopen{}\left(C \ge t\right)\mathclose{}} \le {\Pr\mathopen{}\left(K_t\right)\mathclose{}}
+> \tag{3.8}$$
+>
+> Next, find the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being event-free at time $t$ among the people whose status is known:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T > t \mid K_t\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(T > t, K_t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= \frac{{\Pr\mathopen{}\left(T > t, C \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(when } T > t \text{, } K_t \text{ means } C \ge t \text{)}
+> \\ &= {\Pr\mathopen{}\left(T > t\right)\mathclose{}} \cdot\frac{{\Pr\mathopen{}\left(C \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(independence)}
+> \\ &\le {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
+> \\ &\quad \text{(} {\Pr\mathopen{}\left(C \ge t\right)\mathclose{}} \text{ is at most } {\Pr\mathopen{}\left(K_t\right)\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{3.9}$$
+>
+> Then subtract both sides from 1:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \le t \mid K_t\right)\mathclose{}}}
+> &= 1 - {{\Pr\mathopen{}\left(T > t \mid K_t\right)\mathclose{}}}
+> && \text{(complement)}
+> \\ &\ge 1 - {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
+> && \text{(previous display)}
+> \\ &= {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> && \text{(complement)}
+> \end{aligned}
+> \tag{3.10}$$
+
+> **NOTE:**
+>
+> **Example 3.5 (Dropping the patients who withdraw)** In [Example 3.4](#exm-observed-event-risk), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) relapse by month 12 was about 0.386. The probability of being [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and relapse-free at month 12 is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T > 12, C \ge 12\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T > 12\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(C \ge 12\right)\mathclose{}}
+> \\ &\quad \text{(independence)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{-0.05 \cdot 12\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.03 \cdot 12\right\}\mathclose{}}
+> \\ &\quad \text{(exponential distributions)}
+> \\ &\approx 0.383
+> \\ &\quad \text{(evaluate)}
+> \end{aligned}
+> \tag{3.11}$$
+>
+> The status at month 12 is known for the patients in these two groups, so the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among them is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \le 12 \mid K_{12}\right)\mathclose{}}}
+> &\approx \frac{0.386}{0.386 + 0.383}
+> && \text{(definition of conditional probability)}
+> \\ &\approx 0.502
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> This number is more than the true risk, 0.451. [Figure 3.1](#fig-naive-censoring-bias) shows the same order at every month after month 0.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > approaches <- c(
+> >   dropped = "Drop unknown status",
+> >   risk = "True risk",
+> >   observed = "Count as relapse-free"
+> > )
+> > approach_labels <- unname(approaches)
+> > naive_risks |>
+> >   dplyr::select(month, dropped, risk, observed) |>
+> >   tidyr::pivot_longer(-month, names_to = "approach", values_to = "value") |>
+> >   dplyr::mutate(
+> >     label = approaches[approach],
+> >     label = factor(label, levels = approach_labels)
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = month, y = value, color = label, linetype = label) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(
+> >     x = "Time since remission (months)",
+> >     y = "Risk of relapse",
+> >     color = "Approach",
+> >     linetype = "Approach"
+> >   )
+> > ```
+> >
+> > [![Three curves that rise from 0 over 24 months. The highest is the risk among patients whose status is known, the middle one is the true risk of relapse, and the lowest is the probability of an observed relapse. The gaps between them widen with time.](intro-to-survival-analysis_files/figure-html/naive-censoring-plot-1.png)](intro-to-survival-analysis_files/figure-html/naive-censoring-plot-1.png "Figure 3.1: Risk of relapse by month, and the values that the two naive approaches estimate, when patients relapse at 0.05 per month and withdraw at 0.03 per month.")
+> >
+> > Figure 3.1: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of relapse by month, and the values that the two naive approaches [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), when patients relapse at 0.05 per month and withdraw at 0.03 per month.
 
 # 4 Distribution functions for time-to-event variables
 
@@ -960,7 +1144,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 ## 4.5 The Hazard Function
 
-For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time $T$, $\mathbb{p}(T = t)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$. It is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T = t\right)\mathclose{}}$, which is 0.
+For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time $T$, ${\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$. It is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T = t\right)\mathclose{}}$, which is 0.
 
 Another important quantity is the **hazard function**:
 
@@ -1049,16 +1233,25 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 
 > **NOTE:**
 >
-> *Remark 4.2* (The hazard function is not a density function). At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+> *Remark 4.2* (The hazard function is not a density function).
 >
-> $$\mathbb{p}(T = u \mid T \ge t) = \frac{\mathbb{p}(T = u)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+>
+> $${{\mathbb{p}\mathopen{}\left(T = u \mid T \ge t\right)\mathclose{}}} = \frac{{\mathbb{p}\mathopen{}\left(T = u\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \tag{4.31}$$
 >
 > For $u < t$, it is 0.
 >
 > The [hazard](#def-hazard) ${\mathbb{h}}(t)$ is the value of this conditional density at $u = t$:
 >
-> $${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t) = \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> $$\begin{aligned}
+> {\mathbb{h}}(t)
+> &= {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
+> && \text{(definition of the hazard)}
+> \\
+> &= \frac{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> && \text{(the conditional density at } u = t \text{)}
+> \end{aligned}
 > \tag{4.32}$$
 >
 > Like any density value, it can be larger than 1.
@@ -1179,9 +1372,9 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event). Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $t$, $\mathbb{p}(T = t)$, does not change when we add the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $T$ is at least $t$:
+> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event). Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $t$, ${\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}$, does not change when we add the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $T$ is at least $t$:
 >
-> $$\mathbb{p}(T = t,\ T \ge t) = \mathbb{p}(T = t)
+> $${\mathbb{p}\mathopen{}\left(T = t,\ T \ge t\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}
 > \tag{4.38}$$
 
 > **NOTE:**
@@ -1215,9 +1408,9 @@ The hazard function has an important relationship to the [density](https://morri
 > {\mathbb{h}}(t)
 > &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(definition of the hazard)}
-> \\ &= \frac{\mathbb{p}(T = t,\ T \ge t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t,\ T \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional density)}
-> \\ &= \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(adding } T \ge t \text{ does not change the density)}
 > \\ &= \frac{\mathbb{f}(t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(notation for the density)}
@@ -1382,9 +1575,10 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 
 > **NOTE:**
 >
-> **Definition 4.6 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[20\]](#ref-wiktionary_hazard_ratio):
+> **Definition 4.6 (Hazard ratio)** Let ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[20\]](#ref-wiktionary_hazard_ratio):
 >
-> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.50}$$
+> $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
+> \tag{4.50}$$
 >
 > Some papers call it the *relative hazard* [\[21\]](#ref-HulleyStephen1998RToE).
 
@@ -1418,8 +1612,8 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > At age 22, the hazard of death is 142.1 per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) for males and 47.0 per 100,000 person-years for females. The [hazard ratio](#def-hazard-ratio) at age 22, comparing males to females, is:
 >
 > $$\begin{aligned}
-> \text{ϙ}_{{\mathbb{h}}}(22|\text{male} : \text{female})
-> &= \frac{{\mathbb{h}}(22|\text{male})}{{\mathbb{h}}(22|\text{female})}
+> {\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(22 \mid\text{male} : \text{female}\right)\mathclose{}}
+> &= \frac{{{\mathbb{h}}\mathopen{}\left(22 \mid\text{male}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(22 \mid\text{female}\right)\mathclose{}}}
 > && \text{(definition of the hazard ratio)}
 > \\
 > &= \frac{142.1}{47.0}
@@ -1894,47 +2088,108 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 
 ## 4.9 Likelihood with censoring
 
-If an event time $T$ is observed exactly as $T=t$, then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of that observation is just its [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+> **NOTE:**
+>
+> **Proposition 4.3 (The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard)**
+>
+> Suppose that we [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) the [event time](#def-time-to-event) $T$ exactly, as $T = t$. Suppose also that the conditions of [Corollary 4.1](#cor-surv-int-haz) hold, and that the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}_T(t)$ is positive. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [hazard](#def-hazard) at $t$, minus the [cumulative hazard](#def-cuhaz) at $t$:
+>
+> $$\ell(t) = {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
+> \tag{4.68}$$
 
-$$\begin{aligned}
-\mathcal{L}(t)
-&= \mathbb{f}(T=t)\\
-&\stackrel{\text{def}}{=}\mathbb{f}_T(t)\\
-&= {\mathbb{h}}_T(t)\mathbb{S}_T(t)\\
-\ell(t)
-&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t) \mathbb{S}_T(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)\\
-\end{aligned}$$
+> **NOTE:**
+>
+> *Proof*. The [likelihood of one observation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) is its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), and [Theorem 4.6](#thm-hazard-dens-surv) gives the density as the [hazard](#def-hazard) times the [survival function](#def-surv-fn):
+>
+> $$\begin{aligned}
+> \mathcal{L}(t)
+> &= \mathbb{f}_T(t)
+> && \text{(likelihood of an exact time)}
+> \\
+> &= {\mathbb{h}}_T(t)\, \mathbb{S}_T(t)
+> && \text{(density as hazard times survival)}
+> \end{aligned}
+> \tag{4.69}$$
+>
+> Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
+>
+> $$\begin{aligned}
+> \ell(t)
+> &= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\, \mathbb{S}_T(t)\right\}\mathclose{}}
+> && \text{(log of the likelihood)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}
+> && \text{(log of a product)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
+> && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
+> \end{aligned}
+> \tag{4.70}$$
+>
+> The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Proposition 4.4 (An event time known only to be later than** $y$ contributes minus the cumulative hazard at $y$) Suppose that the [event time](#def-time-to-event) $T$ is [censored](#def-right-censor), so that we know only that $T > y$. Suppose also that the conditions of [Corollary 4.1](#cor-surv-int-haz) hold at time $y$. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is minus the [cumulative hazard](#def-cuhaz) at $y$:
+>
+> $$\ell(y) = -{\mathbb{H}}_T(y)
+> \tag{4.71}$$
 
-If instead the event time $T$ is [censored](#def-right-censor) and only known to be after time $y$, then the likelihood of that censored observation is instead the [survival function](#def-surv-fn) evaluated at the censoring time:
+> **NOTE:**
+>
+> *Proof*. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of what we [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization):
+>
+> $$\begin{aligned}
+> \mathcal{L}(y)
+> &= {\Pr\mathopen{}\left(T > y\right)\mathclose{}}
+> && \text{(probability of the observation)}
+> \\
+> &= \mathbb{S}_T(y)
+> && \text{(definition of the survival function)}
+> \end{aligned}
+> \tag{4.72}$$
+>
+> Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
+>
+> $$\begin{aligned}
+> \ell(y)
+> &= {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(y)\right\}\mathclose{}}
+> && \text{(log of the likelihood)}
+> \\
+> &= -{\mathbb{H}}_T(y)
+> && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
+> \end{aligned}
+> \tag{4.73}$$
+>
+> The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
-$$\begin{aligned}
-\mathcal{L}(y)
-&=p_T(T>y)\\
-&\stackrel{\text{def}}{=}\mathbb{S}_T(y)\\
-\ell(y)
-&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(y)\right\}\mathclose{}}\\
-&={\operatorname{log}\mathopen{}\left\{\mathbb{S}(y)\right\}\mathclose{}}\\
-&=-{\mathbb{H}}(y)\\
-\end{aligned}$$
+> **NOTE:**
+>
+> **Example 4.22 (An event at 3 years, and 3 years without the event)**
+>
+> Suppose that $T$ has a constant [hazard](#def-hazard) of 0.2 per year, so that its [cumulative hazard](#def-cuhaz) at 3 years is ${\mathbb{H}}_T(3) = 0.6$.
+>
+> - **If the event happens at 3 years:** [Proposition 4.3](#prp-loglik-exact-time) gives the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\operatorname{log}\mathopen{}\left\{0.2\right\}\mathclose{}} - 0.6 \approx -2.21$.
+> - **If we know only that the event happens later than 3 years:** [Proposition 4.4](#prp-loglik-censored-time) gives the log-likelihood $-0.6$.
 
-------------------------------------------------------------------------
+These [likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) leave out how the [censoring](#def-right-censor) happens. We also [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) whether each time was censored.
 
-The simplified likelihood formulation is incomplete because it omits the censoring mechanism. We also observed whether or not the observation was censored. Let $C$ denote the time when censoring would occur (if the event did not occur first); let $f_C(y)$ and $S_C(y)$ be the corresponding density and survival functions for the censoring event.
+> **NOTE:**
+>
+> **Lemma 4.3 (The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring)**
+>
+> Let $C$ be the time at which [censoring](#def-right-censor) would [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) if the event did not occur first. Suppose that $T$ and $C$ are [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). We [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $Y\stackrel{\text{def}}{=}{\min\mathopen{}\left(T, C\right)\mathclose{}}$ and the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T \le C\right)\mathclose{}}$ that the event was observed. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $(Y, D) = (y, d)$ is:
+>
+> $$\mathcal{L}(y, d) = \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}\right]\mathclose{}^d \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}\right]\mathclose{}^{1 - d}
+> \tag{4.74}$$
+>
+> Here ${\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $y$ among people whose [censoring](#def-right-censor) time is later than $y$ ($C > y$), and ${\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}$ is the density of $C$ at $y$ among people whose [event time](#def-time-to-event) is later than $y$ ($T > y$).
 
-Let $Y$ denote the time when observation ended (either by censoring or by the event of interest occurring), and let $D$ be an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) variable for the event occurring at $Y$ (so $D=0$ represents a censored observation and $D=1$ represents an uncensored observation). In other words, let $Y \stackrel{\text{def}}{=}\min(T,C)$ and $D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left\{T \le C\right\}\mathclose{}}$.
-
-Then the complete likelihood of the observed data $(Y,D)$ is:
-
-$$\begin{aligned}
-\mathcal{L}(y,d)
-&= \mathbb{p}(Y=y, D=d)\\
-&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d \cdot \mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}\\
-\end{aligned}$$
+> **NOTE:**
+>
+> *Proof*. **If** $d = 1$: then $T \le C$, so $T = y$ and $C \ge y$. Since $C$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), $C = y$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0, and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}$. This value is [Equation 4.74](#eq-lik-followup-and-status) with $d = 1$, because the second factor has the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) 0.
+>
+> **If** $d = 0$: then $T > C$, so $C = y$ and $T > y$. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}$. This value is [Equation 4.74](#eq-lik-followup-and-status) with $d = 0$, because the first factor has the power 0.
 
 > **NOTE:**
 >
@@ -1949,209 +2204,332 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 
 > **NOTE:**
 >
-> **Example 4.22 (Administrative censoring)**
+> **Example 4.23 (Administrative censoring)**
 >
-> A trial enrolls patients at a steady rate over two years and ends four years after the first enrollment, so each patient’s censoring time $C$ is the time from their enrollment to the end of the study, $C \sim \text{Uniform}(2, 4)$ years. Enrollment dates are set by the recruitment calendar, not by patients’ prognoses, so $T \perp\!\!\!\perp C$; the censoring parameters $\theta_C = (2, 4)$ are unrelated to the event-time parameters, so censoring is non-informative ([Definition 4.11](#def-noninformative-censoring)).
+> Show R code
 >
-> Suppose $T \sim \text{Exponential}({\lambda})$ with ${\lambda}= 0.2$ per year, and a patient enrolled 3 years before the end of the study is still event-free at the end, so $(y, d) = (3, 0)$. The patient’s likelihood contribution is
+> ``` downlit
+> rate_event <- 0.2
+> time_followup <- 3
+> censor_first <- 2
+> censor_last <- 4
+> factor_event <- exp(-rate_event * time_followup)
+> factor_censor <- 1 / (censor_last - censor_first)
+> lik_censored <- factor_event * factor_censor
+> stopifnot(factor_censor == dunif(time_followup, censor_first, censor_last))
+> round(lik_censored, 3)
+> #> [1] 0.274
+> ```
+>
+> A trial enrolls patients at a steady [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) over two years, and it ends four years after the first enrollment. A patient’s [censoring](#def-right-censor) time $C$ is the time from their enrollment to the end of the trial, so $C$ has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between 2 and 4 years.
+>
+> [Censoring is non-informative](#def-noninformative-censoring) here, because both conditions hold:
+>
+> - The recruitment calendar sets the enrollment dates, not the patients’ health, so $T \perp\!\!\!\perp C$.
+> - The numbers 2 and 4 come from the calendar, and they are unrelated to the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$.
+>
+> Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with ${\lambda}$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per year. One patient enrolled 3 years before the end of the trial, and they have had no event when it ends. So their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time is $y= 3$ and their event [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is $d = 0$. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of this patient’s $(y, d)$ is:
 >
 > $$\begin{aligned}
 > \mathcal{L}(3, 0)
-> &= \mathopen{}\left[\mathbb{p}(T=3,C> 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T>3,C=3)\right]\mathclose{}^{1}
-> && \text{(likelihood of $(Y, D)$ with $d = 0$)}
+> &= \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = 3, C > 3\right)\mathclose{}}\right]\mathclose{}^0 \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}\right]\mathclose{}^1
+> \\ &\quad \text{(one factor for an event, one for censoring)}
 > \\
-> &= \mathbb{p}(T>3,C=3)
-> && \text{($x^0 = 1$ and $x^1 = x$)}
+> &= {\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}
+> \\ &\quad \text{(powers of 0 and 1)}
 > \\
-> &= \mathbb{P}(T>3)\,\mathbb{p}(C=3)
-> && \text{(independence of $T$ and $C$)}
+> &= {\Pr\mathopen{}\left(T > 3\right)\mathclose{}} \cdot\mathbb{f}_C(3)
+> \\ &\quad \text{(independence of } T \text{ and } C \text{)}
 > \\
-> &= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
-> && \text{(definitions of $\mathbb{S}_T$ and $\mathbb{f}_C$)}
+> &= \mathbb{S}_T(3) \cdot\mathbb{f}_C(3)
+> \\ &\quad \text{(definition of the survival function)}
 > \\
-> &= \text{e}^{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
-> && \text{(exponential survival function, uniform density)}
+> &= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{4 - 2}
+> \\ &\quad \text{(exponential survival function, uniform density)}
 > \\
-> &= \text{e}^{-0.6} \cdot 0.5
-> && \text{(arithmetic)}
-> \\
-> &\approx 0.5488 \cdot 0.5
-> && \text{($\text{e}^{-0.6} \approx 0.5488$)}
-> \\
-> &\approx 0.2744.
-> && \text{(arithmetic)}
+> &= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{2}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
-> \tag{4.68}$$
+> \tag{4.75}$$
 >
-> The factor $\mathbb{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
+> At ${\lambda}= 0.2$ per year, the first factor is about 0.549, and the likelihood is about 0.274.
+>
+> The second factor, $\mathbb{f}_C(3) = 1/2$, does not involve ${\lambda}$. So it does not affect which value of ${\lambda}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the likelihood.
 
 > **NOTE:**
 >
-> **Example 4.23 (Informative censoring (counterexample))**
+> **Example 4.24 (Informative censoring (counterexample))**
 >
-> Suppose half of a cohort is frail, with event time $T = 1$ year, and half is robust, with $T = 5$ years. Frail patients become too sick to attend follow-up visits and drop out at $C = 0.5$ years, while robust patients stay in the study until it ends at $C = 10$ years. Then ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1$ but ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0$, so $T$ and $C$ are dependent and censoring is informative.
+> Suppose that a study has two kinds of patients, in equal numbers:
 >
-> The true probability of surviving past 2 years is $\mathbb{S}_T(2) = {\Pr\mathopen{}\left(T > 2\right)\mathclose{}} = 0.5$. Everyone still under observation just after $0.5$ years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute
+> - Frail patients have $T = 1$ year. They become too sick to attend visits, and they drop out at $C = 0.5$ years.
+> - Healthier patients have $T = 5$ years. They stay in the study until it ends, at $C = 10$ years.
+>
+> Then ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1$, but ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0$. So $T$ and $C$ are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and [censoring is informative](#def-noninformative-censoring).
+>
+> Nobody has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in the first half-year, and half of the patients have $T = 5$ years, so the true [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving past 2 years is:
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(T > 2\right)\mathclose{}}
-> &= {\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5\right)\mathclose{}}}
-> \\ &\quad \text{(chain rule; $\mathopen{}\left\{T > 2\right\}\mathclose{} \subseteq \mathopen{}\left\{T > 0.5\right\}\mathclose{}$)}
+> \mathbb{S}_T(2)
+> &= {\Pr\mathopen{}\left(T > 2\right)\mathclose{}}
+> \\ &\quad \text{(definition of the survival function)}
 > \\
-> &\approx 1 \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5,\ C > 0.5\right)\mathclose{}}}
-> \\ &\quad \text{(no events before 0.5; treat dropouts as representative)}
+> &= {\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T > 2 \mid T > 0.5\right)\mathclose{}}}
+> \\ &\quad \text{(surviving 2 years requires surviving half a year)}
+> \\
+> &= 1 \cdot\frac{1}{2}
+> \\ &\quad \text{(half of the patients have } T = 5 \text{)}
+> \\
+> &= \frac{1}{2}
+> \\ &\quad \text{(multiply)}
+> \end{aligned}
+> \tag{4.76}$$
+>
+> After the frail patients drop out, we follow only the healthier patients. If we assumed that $T$ and $C$ were independent, we would use the patients who are still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) to stand for everyone:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T > 2 \mid T > 0.5, C > 0.5\right)\mathclose{}}}
 > \\
 > &= 1 \cdot 1
-> \\ &\quad \text{(all observed patients past 0.5 are robust)}
+> \\ &\quad \text{(all of these patients have } T = 5 \text{)}
 > \\
-> &= 1,
-> \\ &\quad \text{(arithmetic)}
+> &= 1
+> \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{4.69}$$
+> \tag{4.77}$$
 >
-> which overstates the true value $0.5$.
+> This answer is twice the true value in [Equation 4.76](#eq-informative-censoring-truth).
 
-Typically, survival analyses assume that censoring is non-informative ([Definition 4.11](#def-noninformative-censoring)); in particular, $C$ and $T$ are mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
 
-Then the joint likelihood $\mathbb{p}(Y,D)$ factors into the product $\mathbb{p}(Y), \mathbb{p}(D)$, and the likelihood reduces to:
+> **NOTE:**
+>
+> **Theorem 4.11 (The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative)** Suppose that the conditions of [Lemma 4.3](#lem-lik-followup-and-status) hold, and that [censoring is non-informative](#def-noninformative-censoring). Let $\mathbb{f}_T$ and $\mathbb{f}_C$ be the [densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ and $C$, and let $\mathbb{S}_T$ and $\mathbb{S}_C$ be their [survival functions](#def-surv-fn). Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $(Y, D) = (y, d)$ has one factor for the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$ and one for that of $C$:
+>
+> $$\mathcal{L}(y, d)
+> = \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{}
+> \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
+> \tag{4.78}$$
 
-$$\begin{aligned}
-\mathcal{L}(y,d)
-&= \mathopen{}\left[\mathbb{p}(T=y,C> y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\mathbb{p}(T>y,C=y)\right]\mathclose{}^{1-d}
-&& \text{(joint likelihood from the previous display)}\\
-&= \mathopen{}\left[\mathbb{p}(T=y)\mathbb{P}(C> y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\mathbb{P}(T>y)\mathbb{p}(C=y)\right]\mathclose{}^{1-d}
-&& \text{(independence of $T$ and $C$)}\\
-&= \mathopen{}\left[\mathbb{f}_T(y)\mathbb{S}_C(y)\right]\mathclose{}^d\cdot
-\mathopen{}\left[\mathbb{S}(y)\mathbb{f}_C(y)\right]\mathclose{}^{1-d}
-&& \text{(definitions of the density and survival functions)}\\
-&= \mathopen{}\left[\mathbb{f}_T(y)^d \mathbb{S}_C(y)^d\right]\mathclose{}\cdot
-\mathopen{}\left[\mathbb{S}_T(y)^{1-d} \mathbb{f}_C(y)^{1-d}\right]\mathclose{}
-&& \text{(power of a product)}\\
-&= \mathopen{}\left(\mathbb{f}_T(y)^d \cdot \mathbb{S}_T(y)^{1-d}\right)\mathclose{}\cdot
-\mathopen{}\left(\mathbb{f}_C(y)^{1-d} \cdot \mathbb{S}_C(y)^{d}\right)\mathclose{}
-&& \text{(regroup factors by variable)}
-\end{aligned}
-\tag{4.70}$$
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \mathcal{L}(y, d)
+> &= \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}\right]\mathclose{}^d \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}\right]\mathclose{}^{1-d}
+> \\
+> &\quad \text{(likelihood of } Y\text{ and } D \text{)}
+> \\
+> &= \mathopen{}\left[\mathbb{f}_T(y)\, {\Pr\mathopen{}\left(C > y\right)\mathclose{}}\right]\mathclose{}^d \cdot\mathopen{}\left[{\Pr\mathopen{}\left(T > y\right)\mathclose{}}\, \mathbb{f}_C(y)\right]\mathclose{}^{1-d}
+> \\
+> &\quad \text{(} T \text{ and } C \text{ are independent)}
+> \\
+> &= \mathopen{}\left[\mathbb{f}_T(y)\, \mathbb{S}_C(y)\right]\mathclose{}^d \cdot\mathopen{}\left[\mathbb{S}_T(y)\, \mathbb{f}_C(y)\right]\mathclose{}^{1-d}
+> \\
+> &\quad \text{(definition of the survival functions)}
+> \\
+> &= \mathbb{f}_T(y)^d\, \mathbb{S}_C(y)^d \cdot\mathbb{S}_T(y)^{1-d}\, \mathbb{f}_C(y)^{1-d}
+> \\
+> &\quad \text{(power of a product)}
+> \\
+> &= \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{} \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
+> \\
+> &\quad \text{(group the factors by variable)}
+> \end{aligned}
+> \tag{4.79}$$
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Example 4.25 (The likelihood of 3 years of follow-up when both hazards are constant)**
+>
+> Suppose that $T$ has a constant [hazard](#def-hazard) ${\lambda}$ per year, that $C$ has a constant hazard of 0.1 per year, and that [censoring is non-informative](#def-noninformative-censoring). The [survival functions](#def-surv-fn) at 3 years are $\mathbb{S}_T(3) = {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}$ and $\mathbb{S}_C(3) = {\operatorname{exp}\mathopen{}\left\{-0.3\right\}\mathclose{}}$. Each [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is the hazard times the survival function.
+>
+> - **If the event was observed at 3 years:** [Theorem 4.11](#thm-lik-noninformative-censoring) gives $\mathcal{L}(3, 1) = \mathopen{}\left[{\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}\right]\mathclose{} \cdot{\operatorname{exp}\mathopen{}\left\{-0.3\right\}\mathclose{}}$.
+> - **If the event was not observed by 3 years:** it gives $\mathcal{L}(3, 0) = {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}} \cdot\mathopen{}\left[0.1 \cdot{\operatorname{exp}\mathopen{}\left\{-0.3\right\}\mathclose{}}\right]\mathclose{}$.
+>
+> The last factor does not involve ${\lambda}$ in either case.
 
-The corresponding [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is:
+> **NOTE:**
+>
+> **Corollary 4.2 (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)** Suppose that the conditions of [Theorem 4.11](#thm-lik-noninformative-censoring) hold, and that $\mathcal{L}(y, d)$ is positive. Let $\theta_T$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta_T$ is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring):
+>
+> $$\frac{\partial}{\partial \theta_T} \ell(y, d)
+> = \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
+> \tag{4.80}$$
 
-$$\begin{aligned}
-\ell(y,d)
-&= {\operatorname{log}\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
-&= {\operatorname{log}\mathopen{}\left\{
-\mathopen{}\left(f_T(y)^d \cdot S_T(y)^{1-d}\right)\mathclose{}
-\cdot
-\mathopen{}\left(f_C(y)^{1-d} \cdot S_C(y)^{d}\right)\mathclose{}
-\right\}\mathclose{}}
-\\
-&= {\operatorname{log}\mathopen{}\left\{f_T(y)^d \cdot S_T(y)^{1-d}\right\}\mathclose{}}
-+
-{\operatorname{log}\mathopen{}\left\{f_C(y)^{1-d} \cdot S_C(y)^{d}\right\}\mathclose{}}
-\end{aligned}$$ Let
+> **NOTE:**
+>
+> *Proof*. Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 4.78](#eq-lik-noninformative-censoring):
+>
+> $$\begin{aligned}
+> \ell(y, d)
+> &= {\operatorname{log}\mathopen{}\left\{\mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{} \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}\right\}\mathclose{}}
+> \\
+> &\quad \text{(log of the likelihood)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right\}\mathclose{}}
+> \\
+> &\quad \text{(log of a product)}
+> \end{aligned}
+> \tag{4.81}$$
+>
+> Let $\theta_C$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $C$, and let $\theta\stackrel{\text{def}}{=}(\theta_T, \theta_C)$ hold all the parameters. The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial \theta} \ell(y, d)
+> &= \frac{\partial}{\partial \theta} \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right\}\mathclose{}}\right]\mathclose{}
+> \\
+> &\quad \text{(substitute the log-likelihood)}
+> \\
+> &= \frac{\partial}{\partial \theta} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}} + \frac{\partial}{\partial \theta} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right\}\mathclose{}}
+> \\
+> &\quad \text{(derivative of a sum)}
+> \end{aligned}
+> \tag{4.82}$$
+>
+> Now [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $\theta_T$ alone. By the second condition in [Definition 4.11](#def-noninformative-censoring), the last term does not involve $\theta_T$, so its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial \theta_T} \ell(y, d)
+> &= \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}} + \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right\}\mathclose{}}
+> \\
+> &\quad \text{(derivative of a sum)}
+> \\
+> &= \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}} + 0
+> \\
+> &\quad \text{(the last term does not involve } \theta_T \text{)}
+> \\
+> &= \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
+> \\
+> &\quad \text{(add 0)}
+> \end{aligned}
+> \tag{4.83}$$
 
-- $\theta_T$ represent the parameters of $p_T(t)$,
-- $\theta_C$ represent the parameters of $p_C(c)$,
-- $\theta = (\theta_T, \theta_C)$ be the combined vector of all parameters.
+> **NOTE:**
+>
+> **Example 4.26 (The score function of a constant hazard after an event at 3 years)**
+>
+> In [Example 4.25](#exm-lik-constant-hazards), the first factor of $\mathcal{L}(3, 1)$ is ${\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}$. According to [Corollary 4.2](#cor-score-noninformative-censoring), its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is all we need for the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for ${\lambda}$:
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial {\lambda}} \ell(3, 1)
+> &= \frac{\partial}{\partial {\lambda}} {\operatorname{log}\mathopen{}\left\{{\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(first factor only)}
+> \\
+> &= \frac{\partial}{\partial {\lambda}} \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - 3{\lambda}\right]\mathclose{}
+> && \text{(log of a product)}
+> \\
+> &= \frac{1}{{\lambda}} - 3
+> && \text{(take each derivative)}
+> \end{aligned}
+> \tag{4.84}$$
+>
+> The [hazard](#def-hazard) of $C$, 0.1 per year, does not appear.
 
-------------------------------------------------------------------------
+The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multiplies the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) by the same number for every $\theta_T$. So the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\theta_T$ does not depend on the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\theta_C$ of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $C$, and we can ignore that distribution when we [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\theta_T$.
 
-The corresponding [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is:
+> **NOTE:**
+>
+> **Proposition 4.5 (The event time’s factor of the likelihood is its survival function, times its hazard if the event was observed)**
+>
+> Let $\mathcal{L}_T(y, d) \stackrel{\text{def}}{=}\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring), and suppose that $\mathbb{S}_T(y)$ is positive. Then this factor is the [survival function](#def-surv-fn) at $y$, times the [hazard](#def-hazard) at $y$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $d$:
+>
+> $$\mathcal{L}_T(y, d) = \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
+> \tag{4.85}$$
 
-$$\begin{aligned}
-\ell'(y,d)
-&= \frac{\partial}{\partial \theta}
-\mathopen{}\left[
-{\operatorname{log}\mathopen{}\left\{f_T(y)^d \cdot S_T(y)^{1-d}\right\}\mathclose{}}
-+
-{\operatorname{log}\mathopen{}\left\{f_C(y)^{1-d} \cdot S_C(y)^{d}\right\}\mathclose{}}
-\right]\mathclose{}
-\\
-&=
-\mathopen{}\left(
-\frac{\partial}{\partial \theta}
-{\operatorname{log}\mathopen{}\left\{
-f_T(y)^d \cdot S_T(y)^{1-d}
-\right\}\mathclose{}}
-\right)\mathclose{}
-+
-\mathopen{}\left(
-\frac{\partial}{\partial \theta}
-{\operatorname{log}\mathopen{}\left\{
-f_C(y)^{1-d} \cdot S_C(y)^{d}
-\right\}\mathclose{}}
-\right)\mathclose{}
-\end{aligned}$$
+> **NOTE:**
+>
+> *Proof*. [Theorem 4.6](#thm-hazard-dens-surv) gives the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) as $\mathbb{f}_T(y) = {\mathbb{h}}_T(y)\, \mathbb{S}_T(y)$:
+>
+> $$\begin{aligned}
+> \mathcal{L}_T(y, d)
+> &= \mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}
+> && \text{(definition of } \mathcal{L}_T \text{)}
+> \\
+> &= \mathopen{}\left[{\mathbb{h}}_T(y)\, \mathbb{S}_T(y)\right]\mathclose{}^d \cdot\mathbb{S}_T(y)^{1-d}
+> && \text{(hazard times survival)}
+> \\
+> &= {\mathbb{h}}_T(y)^d \cdot\mathbb{S}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}
+> && \text{(power of a product)}
+> \\
+> &= {\mathbb{h}}_T(y)^d \cdot\mathbb{S}_T(y)
+> && \text{(add the exponents)}
+> \\
+> &= \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
+> && \text{(reorder the factors)}
+> \end{aligned}
+> \tag{4.86}$$
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Corollary 4.3 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)** Suppose that the conditions of [Proposition 4.5](#prp-lik-hazard-survival) and [Corollary 4.1](#cor-surv-int-haz) hold at time $y$, and that ${\mathbb{h}}_T(y)$ is positive. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the factor $\mathcal{L}_T(y, d)$ in [Proposition 4.5](#prp-lik-hazard-survival) is minus the [cumulative hazard](#def-cuhaz) at $y$, plus $d$ times the logarithm of the [hazard](#def-hazard) at $y$:
+>
+> $$\ell_T(y, d) = -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
+> \tag{4.87}$$
 
-As long as $\theta_C$ and $\theta_T$ don’t share any parameters, then if censoring is non-informative, the [partial derivative](https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative) with respect to $\theta_T$ is:
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \ell_T(y, d)
+> &= {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d\right\}\mathclose{}}
+> && \text{(log of the factor)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(y)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)^d\right\}\mathclose{}}
+> && \text{(log of a product)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(y)\right\}\mathclose{}} + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
+> && \text{(log of a power)}
+> \\
+> &= -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
+> && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
+> \end{aligned}
+> \tag{4.88}$$
+>
+> The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
-$$\begin{aligned}
-\ell'_{\theta_T}(y,d)
-&\stackrel{\text{def}}{=}\frac{\partial}{\partial \theta_T}\ell(y,d)\\
-&=
-\mathopen{}\left(
-\frac{\partial}{\partial \theta_T}
-\text{log}{\mathopen{}\left\{
-f_T(y)^d \cdot S_T(y)^{1-d}
-\right\}\mathclose{}}
-\right)\mathclose{}
-+
-\mathopen{}\left(
-\frac{\partial}{\partial \theta_T}
-\text{log}{\mathopen{}\left\{
-f_C(y)^{1-d} \cdot S_C(y)^{d}
-\right\}\mathclose{}}
-\right)\mathclose{}\\
-&=
-\mathopen{}\left(
-\frac{\partial}{\partial \theta_T}
-\text{log}{\mathopen{}\left\{
-f_T(y)^d \cdot S_T(y)^{1-d}
-\right\}\mathclose{}}
-\right)\mathclose{} + 0\\
-&=
-\frac{\partial}{\partial \theta_T}
-\text{log}{\mathopen{}\left\{
-f_T(y)^d \cdot S_T(y)^{1-d}
-\right\}\mathclose{}}\\
-\end{aligned}$$
-
-------------------------------------------------------------------------
-
-Thus, the [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) for $\theta_T$ won’t depend on $\theta_C$, and we can ignore the distribution of $C$ when estimating the parameters of $f_T(t)=p(T=t)$.
-
-Then:
-
-$$\begin{aligned}
-\mathcal{L}(y,d)
-&= f_T(y)^d \cdot S_T(y)^{1-d}\\
-&= \mathopen{}\left(h_T(y)^d  S_T(y)^d\right)\mathclose{} \cdot S_T(y)^{1-d}\\
-&= h_T(y)^d  \cdot S_T(y)^d \cdot S_T(y)^{1-d}\\
-&= h_T(y)^d \cdot S_T(y)\\
-&= S_T(y) \cdot h_T(y)^d \\
-\end{aligned}$$
-
-Specifically, if the event occurred at time $y$ (i.e., if $d=1$), then the likelihood of $(Y,D) = (y,d)$ is equal to the [hazard function](#def-hazard) at $y$ times the survival function at $y$. Otherwise, the likelihood is equal to just the survival function at $y$.
-
-------------------------------------------------------------------------
-
-The corresponding log-likelihood is:
-
-$$\begin{aligned}
-\ell(y,d)
-&=\text{log}{\mathopen{}\left\{\mathcal{L}(y,d)\right\}\mathclose{}}\\
-&= \text{log}{\mathopen{}\left\{S_T(y) \cdot h_T(y)^d\right\}\mathclose{}}\\
-&= \text{log}{\mathopen{}\left\{S_T(y)\right\}\mathclose{}} + \text{log}{\mathopen{}\left\{h_T(y)^d\right\}\mathclose{}}\\
-&= \text{log}{\mathopen{}\left\{S_T(y)\right\}\mathclose{}} + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
-&= -H_T(y) + d\cdot \text{log}{\mathopen{}\left\{h_T(y)\right\}\mathclose{}}\\
-\end{aligned}$$
-
-In other words, the log-likelihood contribution from a single observation $(Y,D) = (y,d)$ is equal to the negative [cumulative hazard](#def-cuhaz) at $y$, plus the log of the hazard at $y$ if the event occurred at time $y$.
+> **NOTE:**
+>
+> **Example 4.27 (Log-likelihoods of a constant hazard after 3 years of follow-up)** Suppose that $T$ has a constant [hazard](#def-hazard) ${\lambda}$ per year, so that ${\mathbb{H}}_T(y) = {\lambda}y$. After 3 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), [Corollary 4.3](#cor-loglik-hazard-cuhaz) gives:
+>
+> - **If the event was observed:** $d = 1$ and $\ell_T(3, 1) = -3{\lambda}+ {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$.
+> - **If the event was not observed:** $d = 0$ and $\ell_T(3, 0) = -3{\lambda}$.
+>
+> [Figure 4.20](#fig-loglik-hazard-cuhaz) shows both as [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of ${\lambda}$.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > rate_grid <- seq(0.02, 1.5, by = 0.01)
+> > followup_years <- 3
+> > loglik_event <- log(rate_grid) - followup_years * rate_grid
+> > loglik_censored <- -followup_years * rate_grid
+> > curve_labels <- c("Event observed", "Censored")
+> > n_rates <- length(rate_grid)
+> > curve_column <- rep(curve_labels, each = n_rates)
+> > loglik_column <- c(loglik_event, loglik_censored)
+> > rate_column <- rep(rate_grid, times = 2)
+> > tibble::tibble(
+> >   rate = rate_column,
+> >   loglik = loglik_column,
+> >   status = curve_column
+> > ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = rate, y = loglik, color = status, linetype = status) +
+> >   ggplot2::geom_line(linewidth = 0.9) +
+> >   ggplot2::labs(
+> >     x = "Hazard (per year)",
+> >     y = "Log-likelihood",
+> >     color = "",
+> >     linetype = ""
+> >   )
+> > ```
+> >
+> > [![Two curves of log-likelihood against the hazard, from 0.02 to 1.5 per year. The curve for an observed event rises steeply to a peak at one third, then falls slowly. The curve for a censored time is a straight line that falls from 0.](intro-to-survival-analysis_files/figure-html/loglik-hazard-cuhaz-plot-1.png)](intro-to-survival-analysis_files/figure-html/loglik-hazard-cuhaz-plot-1.png "Figure 4.20: Log-likelihood of a constant hazard from one person’s 3 years of follow-up, if the event was observed at 3 years and if the time was censored at 3 years ")
+> >
+> > Figure 4.20: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of a constant [hazard](#def-hazard) from one person’s 3 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), if the event was observed at 3 years and if the time was [censored](#def-right-censor) at 3 years
+>
+> An observed event is most likely when ${\lambda}$ is one per 3 years. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of three years without the event is higher at a lower [hazard](#def-hazard).
 
 # 5 Parametric Models for Time-to-Event Outcomes
 
