@@ -1,0 +1,27 @@
+::: proof
+**A second proof of @thm-linreg-hess.**
+The [Hessian](@sds:def-hessian) is the [row vector derivative](@vcods:def-row-vector-derivative) of the [score function](@sds:def-score):
+
+$$
+\ba
+\hess
+&= \derivf{\scorev(\vb)}{\tp{\vb}}
+\\ &\quad \text{(definition of the Hessian)}
+\\
+&= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\vnoise}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(score function in matrix form)}
+\\
+&= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\vy} - \frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(substitute the errors and distribute)}
+\\
+&= \mathbf{0}_{(p+1) \times (p+1)} - \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(the first term does not depend on } \vb \text{)}
+\\
+&= -\deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(additive identity)}
+\\
+&= -\frac{1}{\ss}\stprod{\mX}
+\\ &\quad \text{(derivative of a matrix times } \vb \text{)}
+\ea
+$$ {#eq-linreg-hess-matrix}
+:::

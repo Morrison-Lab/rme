@@ -1,0 +1,50 @@
+:::{#prp-linreg-ssd-gradient}
+
+#### The gradient of the sum of squared errors is minus two times the transposed design matrix times the errors
+
+With the notation of @lem-linreg-ssd-expanded,
+the [gradient](@vcods:def-vector-derivative) of the [sum](@mds:def-summation) of the $\noise_i^2$ is $-2$ times the [transposed](@lads:def-transpose) [design matrix](@sds:def-design-matrix) times the [vector](@lads:def-column-vector) of [errors](@pds:def-deviation-pop-mean):
+
+$$
+\deriv{\vb} \sumin \noise_i^2
+= -2 \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+$$ {#eq-scorefun-linreg}
+
+:::
+
+::: proof
+Differentiate each term of @eq-linreg-ssd-expanded.
+The second term is a [linear function](@mds:def-linear-function) of $\vb$,
+so its derivative comes from the [derivative of a dot product](@vcods:cor-deriv-lincom-tp).
+The matrix $\stprod{\mX}$ is [symmetric](@lads:def-symmetric-matrix),
+so the derivative of the third term comes from the [derivative of a symmetric quadratic form](@vcods:cor-quadratic-form-symmetric):
+
+$$
+\ba
+\deriv{\vb} \sumin \noise_i^2
+&= \deriv{\vb} \paren{\stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}}
+\\ &\quad \text{(substitute the expanded form)}
+\\
+&= \deriv{\vb}\stprod{\vy} - 2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(linearity of differentiation)}
+\\
+&= \vzero_{(p+1) \times 1} - 2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(} \vy \text{ does not depend on } \vb \text{)}
+\\
+&= -2\deriv{\vb}\bform{\mX}{\vy}{\vb} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(additive identity)}
+\\
+&= -2\tprod{\mX}{\vy} + \deriv{\vb}\qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(derivative of a dot product)}
+\\
+&= -2\tprod{\mX}{\vy} + 2\stprod{\mX}\vb
+\\ &\quad \text{(derivative of a quadratic form)}
+\\
+&= -2\tprod{\mX}{\paren{\vy - \mX\vb}} % <!-- check-macro-expansions: allow: a vector of errors written out as a derivation step -->
+\\ &\quad \text{(factor out } -2\tp{\mX} \text{)}
+\\
+&= -2\tprod{\mX}{\vnoise}
+\\ &\quad \text{(definition of the errors)}
+\ea
+$$ {#eq-linreg-ssd-gradient-steps}
+:::

@@ -1,0 +1,44 @@
+:::{#lem-linreg-ssd-expanded}
+
+#### The sum of squared errors is a quadratic form in the coefficients, plus a linear term and a constant
+
+<!-- check-example-placement: allow: the example after the next result expands this sum for three points -->
+
+For $\nobs$ [observations](@sds:def-observation),
+let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization),
+and let $\ubf{\vb}{(p+1) \times 1}$ be any [coefficient vector](#def-linear-predictor).
+Let $\vnoise \eqdef \vy - \mX\vb$ [denote](@mcs:def-denotes) the vector of [errors](@pds:def-deviation-pop-mean) $\noise_i$. <!-- check-informal-definitions: allow: writes out the errors that the sum uses -->
+Then the [sum](@mds:def-summation) of the $\noise_i^2$ is a constant, minus a [linear function](@mds:def-linear-function) of $\vb$, plus a [quadratic form](@lads:def-quadratic-form) in $\vb$:
+
+$$
+\sumin \noise_i^2
+= \stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
+$$ {#eq-linreg-ssd-expanded}
+
+:::
+
+::: proof
+$$
+\ba
+\sumin \noise_i^2
+&= \stprod{\vnoise}
+\\ &\quad \text{(sum of squares as a dot product)}
+\\
+&= \stprod{\paren{\vy - \mX\vb}} % <!-- check-macro-expansions: allow: a vector of errors written out as a derivation step -->
+\\ &\quad \text{(definition of the errors)}
+\\
+&= \paren{\tp{\vy} - \tp{\vb}\tp{\mX}} \paren{\vy - \mX\vb} % <!-- check-macro-expansions: allow: a vector of errors written out as a derivation step -->
+\\ &\quad \text{(transpose of a difference)}
+\\
+&= \stprod{\vy} - \bform{\mX}{\vy}{\vb} - \bform{\tp{\mX}}{\vb}{\vy} + \qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(distribute)}
+\\
+&= \stprod{\vy} - \bform{\mX}{\vy}{\vb} - \bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
+\\
+&= \stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
+\\ &\quad \text{(combine the two equal terms)}
+\ea
+$$ {#eq-linreg-ssd-expanded-steps}
+:::

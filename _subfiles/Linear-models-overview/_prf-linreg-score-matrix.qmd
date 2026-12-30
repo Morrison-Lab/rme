@@ -1,0 +1,29 @@
+::: proof
+**A second proof of @thm-linreg-score.**
+@thm-linreg-loglik gives the [log-likelihood](@sds:def-loglik) $\llik$ as a constant minus the [sum](@mds:def-summation) of the $\noise_i^2$ divided by $2\ss$.
+Differentiate it:
+
+$$
+\ba
+\scorev(\vb)
+&= \derivf{\llik}{\vb}
+&& \text{(definition of the score function)}
+\\
+&= -\frac{1}{2\ss} \deriv{\vb} \sumin \noise_i^2
+&& \text{(the constant has derivative } \vzero \text{)}
+\ea
+$$ {#eq-linreg-score}
+
+Substitute the [gradient](@vcods:def-vector-derivative) from @prp-linreg-ssd-gradient:
+
+$$
+\ba
+\scorev(\vb)
+&= -\frac{1}{2\ss} \paren{-2\tprod{\mX}{\vnoise}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+&& \text{(gradient of the sum)}
+\\
+&= \frac{1}{\ss}\tprod{\mX}{\vnoise}
+&& \text{(multiply the two factors)}
+\ea
+$$ {#eq-linreg-score-scaled}
+:::
