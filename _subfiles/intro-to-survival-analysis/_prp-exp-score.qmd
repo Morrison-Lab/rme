@@ -3,8 +3,8 @@
 
 Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$,
 and that we [observe](@pds:def-realization) $T = t$ without [censoring](#def-right-censor).
-The [score function](@sds:def-score) $\scoref{\rate}$ is the [derivative](@mds:def-derivative)
-of the [log-likelihood](@sds:def-loglik) $\llikf{\rate} = \logf{\pdf(t)}$ with respect to $\rate$.
+The [score function](@sds:def-score) $\scoref{\rate}$ is the [derivative of](@mds:def-derivative)
+the [log-likelihood](@sds:def-loglik) $\llikf{\rate} = \logf{\pdf(t)}$ with respect to $\rate$.
 The score function is the [mean](@pds:def-expectation) $\E{T}$ minus the observed time $t$:
 
 $$

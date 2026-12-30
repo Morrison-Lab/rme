@@ -12,16 +12,16 @@ exp_score_short <- 4
 exp_score_long <- 15
 ```
 
-Suppose that survival times have an [exponential distribution](@pds:def-exponential)
-with [rate](@mds:def-rate) $\rate = `r exp_score_rate`$ deaths per person-year,
+Suppose that [survival times](#def-time-to-event) have an [exponential distribution](@pds:def-exponential)
+with [rate](@mds:def-rate) $\rate = `r exp_score_rate`$ deaths per [person-year](@mds:def-person-years),
 so the [mean](@pds:def-expectation) survival time is `r exp_score_mean` years.
-@prp-exp-score gives the [score](@sds:def-score) of each observed death:
+@prp-exp-score gives the [score](@sds:def-score) of each [observed](@pds:def-realization) death:
 
 - **Death at `r exp_score_short` years**:
   the score is $`r exp_score_mean` - `r exp_score_short` = `r exp_score_mean - exp_score_short`$.
-  A slightly higher rate would raise the [log-likelihood](@sds:def-loglik).
+  A slightly larger rate would raise the [log-likelihood](@sds:def-loglik).
 - **Death at `r exp_score_long` years**:
   the score is $`r exp_score_mean` - `r exp_score_long` = `r exp_score_mean - exp_score_long`$.
-  A slightly lower rate would raise the log-likelihood.
+  A slightly smaller rate would raise the log-likelihood.
 
 :::
