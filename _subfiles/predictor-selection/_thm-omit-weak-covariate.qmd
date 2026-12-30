@@ -9,14 +9,14 @@ $$ {#eq-omit-model}
 
 where the [covariate](@sds:def-covariate) values $\predvar_i$ are constants that aren't all equal,
 and the [errors](@sds:def-noise) $\noise_i$ are [independent](@pds:def-indpt) with [mean](@pds:def-expectation) 0 and [variance](@pds:def-variance) $\ss$.
-Let $\eb$ be the [least squares](@sds:def-ols) [estimate](@sds:def-estimate) of $\b$,
-let $\smean{\predvar}$ be the [sample mean](@sds:def-sample-mean) of the covariate values, and define:
+Let $\eb$ be the [least squares estimate](@sds:def-ols) of $\b$,
+let $\predbar$ be the [sample mean](@sds:def-sample-mean) of the covariate values, and define:
 
 $$
-S \eqdef \sumin \sqf{\predvar_i - \smean{\predvar}}
+S \eqdef \sumin \sqf{\predvar_i - \predbar}
 $$ {#eq-omit-spread}
 
-A new person's covariate value differs from the mean $\smean{\predvar}$ by a nonzero amount $d$,
+A new person's covariate value [differs from](@mds:def-signed-difference) the mean $\predbar$ by a nonzero amount $d$,
 and their [outcome](#def-outcome) $\Outvar_0$ follows the same model, independently of the [sample](@sds:def-sample).
 We can [predict](@pds:def-prediction) $\Outvar_0$ with the covariate or without it:
 
@@ -37,32 +37,30 @@ $$
 $$ {#eq-omit-difference}
 
 The [prediction](@pds:def-prediction) without the covariate has the smaller [expected squared error](@sds:def-epe)
-exactly when the squared [slope](@sds:def-slr-slope) $\b^2$ is less than the variance $\ss / S$ of its estimate.
+exactly when the squared [slope](@sds:def-slr-slope) $\b^2$ is less than the variance $\ss / S$ of its [estimate](@sds:def-estimate).
 :::
 
 :::{.proof}
 
 **The [slope](@sds:def-slr-slope) [estimate](@sds:def-estimate).**
-The [deviations](@pds:def-deviation) $\predvar_i - \smean{\predvar}$ [sum](@mds:def-summation) to 0 ([deviations from the sample mean sum to 0](@sds:lem-sum-deviations-zero)), so:
+The [deviations](@pds:def-deviation) $\predvar_i - \predbar$ [sum to 0](@sds:lem-sum-deviations-zero), so:
 
 $$
 \ba
-\sumin \devof{\predvar_i}{\smean{\predvar}} \predvar_i
-&= \sumin \devof{\predvar_i}{\smean{\predvar}} \paren{\predvar_i - \smean{\predvar} + \smean{\predvar}}
+S
+&= \sumin \devof{\predvar_i}{\predbar} \devof{\predvar_i}{\predbar}
+&& \text{(definition of } S \text{)}
 \\
-&\quad \text{(subtract and add the sample mean)}
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+- \predbar \sumin \devof{\predvar_i}{\predbar}
+&& \text{(distribute)}
 \\
-&= \sumin \sqf{\predvar_i - \smean{\predvar}} + \smean{\predvar} \sumin \devof{\predvar_i}{\smean{\predvar}}
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+- \predbar \cdot 0
+&& \text{(deviations sum to 0)}
 \\
-&\quad \text{(distribute and split the sum)}
-\\
-&= S + \smean{\predvar} \cdot 0
-\\
-&\quad \text{(definition of } S \text{; deviations sum to 0)}
-\\
-&= S
-\\
-&\quad \text{(add 0)}
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+&& \text{(subtract 0)}
 \ea
 $$ {#eq-omit-cross-sum}
 
@@ -71,26 +69,26 @@ The slope estimate is then:
 $$
 \ba
 \eb
-&= \frac{1}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \Outvar_i
+&= \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \Outvar_i
 \\
 &\quad \text{(least squares)}
 \\
-&= \frac{1}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \paren{\a + \b \predvar_i + \noise_i}
+&= \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \paren{\a + \b \predvar_i + \noise_i}
 \\
 &\quad \text{(the model)}
 \\
-&= \frac{\a}{S} \sumin \devof{\predvar_i}{\smean{\predvar}}
-+ \frac{\b}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \predvar_i
-+ \frac{1}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \noise_i
+&= \frac{\a}{S} \sumin \devof{\predvar_i}{\predbar}
++ \frac{\b}{S} \sumin \devof{\predvar_i}{\predbar} \predvar_i
++ \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
 \\
 &\quad \text{(distribute and split the sum)}
 \\
 &= 0 + \frac{\b}{S} S
-+ \frac{1}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \noise_i
++ \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
 \\
 &\quad \text{(deviations sum to 0; the second sum is } S \text{)}
 \\
-&= \b + \frac{1}{S} \sumin \devof{\predvar_i}{\smean{\predvar}} \noise_i
+&= \b + \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
 \\
 &\quad \text{(simplify)}
 \ea
@@ -110,7 +108,7 @@ $$
 &= \Varf{V}
 && \text{(} V \text{ has mean 0)}
 \\
-&= \frac{1}{S^2} \sumin \sqf{\predvar_i - \smean{\predvar}} \ss
+&= \frac{1}{S^2} \sumin \sqf{\predvar_i - \predbar} \ss
 && \text{(independent errors)}
 \\
 &= \frac{1}{S^2} S \ss
@@ -125,7 +123,7 @@ $$ {#eq-omit-slope-variance}
 Averaging @eq-omit-model over $i$ gives:
 
 $$
-\smean{\Outvar} = \a + \b \smean{\predvar} + \smean{\noise}
+\smean{\Outvar} = \a + \b \predbar + \smean{\noise}
 $$ {#eq-omit-mean}
 
 Define:
@@ -149,7 +147,7 @@ $$
 &= - \E{\smean{\noise} V}
 && \text{(} \noise_0 \text{ has mean 0)}
 \\
-&= - \frac{1}{\nobs S} \sumin \devof{\predvar_i}{\smean{\predvar}} \ss
+&= - \frac{1}{\nobs S} \sumin \devof{\predvar_i}{\predbar} \ss
 && \text{(independent errors)}
 \\
 &= 0
@@ -163,7 +161,7 @@ Without the [covariate](@sds:def-covariate):
 $$
 \ba
 \Outvar_0 - P_0
-&= \a + \b \paren{\smean{\predvar} + d} + \noise_0 - \smean{\Outvar}
+&= \a + \b \paren{\predbar + d} + \noise_0 - \smean{\Outvar}
 && \text{(the model)}
 \\
 &= \b d + \noise_0 - \smean{\noise}
