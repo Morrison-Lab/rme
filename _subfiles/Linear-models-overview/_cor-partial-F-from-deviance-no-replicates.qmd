@@ -2,7 +2,8 @@
 #### Without replicates, the partial F-statistic depends only on the two deviances
 
 If no two [observations](@sds:def-observation) in @thm-partial-F-from-deviance have the same [covariate pattern](@sds:def-covariate-pattern),
-then $D_1$ takes the place of $\RSS_1/\es^2$ in the [partial F-statistic](#def-partial-F-statistic):
+then $D_1$ takes the place of $\RSS_1/\es^2$
+in the [partial F-statistic](#def-partial-F-statistic):
 
 $$
 F = \frac{(D_0 - D_1) / q}{D_1 / (\nobs - p_2)}

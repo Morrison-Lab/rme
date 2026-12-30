@@ -45,7 +45,8 @@ instead of the intended 5%.
 
 We can also find this [probability](@pds:def-probability) without a [simulation](@sds:def-simulation-study).
 Let $c$ be the critical value, `r round(lrt_crit, 2)`.
-@thm-lrt-from-partial-F writes $\lrstat$ in terms of $F$, so:
+@thm-lrt-from-partial-F gives $\lrstat$ in terms of $F$,
+so:
 
 $$
 \ba
