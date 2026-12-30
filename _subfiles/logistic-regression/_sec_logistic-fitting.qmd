@@ -2,9 +2,9 @@
 
 We estimate the coefficients $\vb$ of the [logistic regression model](#def-logistic-regression), which has three parts:
 
-- $Y_i|\vX_i \simind \Ber(\pi(\vX_i))$
-- $\pi(\vx) = \expitf{\eta(\vx)}$
-- $\eta(\vx) = \vx \cdot \vb$
+- $\Outvar_i \given \vX_i \simind \Bernoulli(\probf{\vX_i})$
+- $\probf{\vx} = \expitf{\lincomp(\vx)}$
+- $\lincomp(\vx) = \reglincomb$
 
 ## Likelihood function
 
@@ -89,7 +89,7 @@ We estimate the coefficients $\vb$ of the [logistic regression model](#def-logis
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_sec_hessian_linear_vs_logistic.qmd >}}
+{{< include _subfiles/logistic-regression/_rem-hessian-linear-vs-logistic.qmd >}}
 
 {{< slidebreak >}}
 
@@ -111,7 +111,9 @@ We estimate the coefficients $\vb$ of the [logistic regression model](#def-logis
 
 Setting the [score function](@sds:def-score) to zero gives the [score equation](@sds:def-score-equation):
 
-$$\sumin \cb{\ub{\vx_i}_{(p+1) \times 1} \ub{\paren{y_i - \expitf{\tp{\vx_i}\vb}}}_{1 \times 1} } = \mathbf{0}_{(p+1) \times 1}$$ {#eq-score-logistic}
+$$
+\sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\devof{\outvar_i}{\expitf{\tprod{\vx_i}{\vb}}}}{1 \times 1} = \mathbf{0}_{(p+1) \times 1}
+$$ {#eq-score-logistic}
 
 {{< slidebreak >}}
 

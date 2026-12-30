@@ -1,0 +1,25 @@
+:::{#rem-hessian-linear-vs-logistic}
+
+#### The linear and logistic Hessians have the same form
+
+<!-- one-point-remark-ok: both paragraphs compare the same two Hessians -->
+
+The [linear regression Hessian](#eq-lm-hess) is also minus the [transposed](@lads:def-transpose) [design matrix](@sds:def-design-matrix)
+times a [diagonal matrix](@lads:def-diagonal-matrix) times the design matrix:
+
+$$
+\ba
+\llik''(\vb)
+&= -\frac{1}{\ss} \sumin \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}
+\\ &\quad \text{(linear-model Hessian)}
+\\
+&= -\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\paren{\frac{1}{\ss} \idmat_{\nobs}}}{\nobs \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+\\ &\quad \text{(write the sum as a matrix product)}
+\ea
+$$ {#eq-linear-hess}
+
+The diagonal matrix in @eq-linear-hess does not depend on the [coefficients](#def-linear-predictor) $\vb$.
+In @eq-logistic-hess it does,
+because each [conditional variance](@pds:def-cond-variance) $\prob_i \cdot \paren{1 - \prob_i}$ changes with $\vb$. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+
+:::

@@ -1,43 +1,33 @@
 :::{#sol-hess-beetles}
 
-In the `beetles` model, the Hessian is:
+#### The beetles Hessian is a two-by-two matrix of weighted sums
+
+Let $\prob_i$ be the [event probability](@pds:def-probability) of beetle $i$.
+Each beetle has weight $w_i \eqdef \prob_i \cdot \paren{1 - \prob_i}$, <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+its [conditional variance](@pds:def-cond-variance).
+According to @thm-logistic-hess:
 
 $$
 \ba
-\ub{\hess(\beta)}_{2 \times 2} &=
-\sbmat{
-\ub{\derivf{\score}{\beta_0}}_{2 \times 1}
-& \ub{\derivf{\score}{\beta_1}}_{2 \times 1}
+\ubf{\hessf{\vb}}{2 \times 2}
+&= -\sumin \ubf{w_i}{1 \times 1} \ubf{\soprod{\vx_i}}{2 \times 2}
+\\ &\quad \text{(logistic Hessian)}
+\\
+&= -\sumin \ubf{w_i}{1 \times 1} \ubf{\pmat{1 \\ c_i}}{2 \times 1} \ubf{\pmat{1 & c_i}}{1 \times 2}
+\\ &\quad \text{(substitute } \vx_i = \tp{(1, c_i)} \text{)}
+\\
+&= -\sumin w_i \ubf{\pmat{1 & c_i \\ c_i & c_i^2}}{2 \times 2}
+\\ &\quad \text{(multiply the two vectors)}
+\\
+&= \sbmat{
+-\sumin w_i
+& -\sumin w_i c_i
+\\
+-\sumin w_i c_i
+& -\sumin w_i c_i^2
 }
-&& \text{(differentiate column-by-column; here } p+1 = 2 \text{)}
-\\
-&=
-\sbmat{
-\dderivf{\llik}{\beta_0}
-& \xderivf{\llik}{\beta_0}{\beta_1}
-\\
-\xderivf{\llik}{\beta_1}{\beta_0}
-& \dderivf{\llik}{\beta_1}
-}
-&& \text{(each score entry is a partial derivative of } \llik \text{)}
-\\
-&=
--\sumin
-\ub{\pmat{1 \\ c_i}}_{2 \times 1}
-\ub{\pi_i(1-\pi_i)}_{1 \times 1}
-\ub{\pmat{1 & c_i}}_{1 \times 2}
-&& \text{(logistic Hessian with } \vx_i = (1, c_i)\' \text{)}
-\\
-&=
-\sbmat{
--\sumin\pi_i(1-\pi_i)
-& -\sumin c_i \pi_i(1-\pi_i)
-\\
--\sumin c_i \pi_i(1-\pi_i)
-& -\sumin c_i^2 \pi_i(1-\pi_i)
-}
-&& \text{(multiply out the outer products, entry by entry)}
+\\ &\quad \text{(sum each entry)}
 \ea
-$$
+$$ {#eq-sol-hess-beetles}
 
 :::
