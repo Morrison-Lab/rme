@@ -45,40 +45,14 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 
 {{< slidebreak >}}
 
-Because $\sigma^2$ is unknown and must be estimated,
-comparing deviances between two nested Gaussian models uses an **F-test**,
-which is exact under Gaussian assumptions.
-Let model 1 be the smaller model, with $p_1$ [coefficients](#def-linear-predictor),
-and let model 2 be the [larger model](@sds:def-nested-regression-models), with $p_2$ coefficients.
-The F-test uses the [partial F-statistic](#def-partial-F-statistic), which is defined later on this page, where the two models are numbered 0 and 1.
-Dividing its [numerator](@mds:def-numerator) and [denominator](@mds:def-denominator) by $\es^2$ brings in the two [deviances](#def-deviance), by @cor-gaussian-deviance-difference:
-
-$$
-\ba
-F
-&= \frac{(\RSS_1 - \RSS_2) / (p_2 - p_1)}{\RSS_2 / (\nobs - p_2)}
-&& \text{(definition of the partial F-statistic)}
-\\
-&= \frac{\sb{(\RSS_1 - \RSS_2) / \es^2} / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
-&& \text{(divide both parts by } \es^2 \text{)}
-\\
-&= \frac{(D_1 - D_2) / (p_2 - p_1)}{\RSS_2 / \sb{(\nobs - p_2)\,\es^2}}
-&& \text{(substitute } D_1 - D_2 \text{)}
-\ea
-$$ {#eq-gaussian-f-from-deviances}
-
-If the smaller model is correct, this [statistic](@sds:def-test-statistic) has an [F-distribution](@sds:def-f-dist):
-
-$$
-F \dist F_{p_2 - p_1,\; \nobs - p_2}
-$$ {#eq-gaussian-f-dist}
-
-The [denominator](@mds:def-denominator) uses $\RSS_2$ and not $D_2$.
-By @cor-gaussian-deviance-no-replicates, we can replace $\RSS_2/\es^2$ with $D_2$ when the [data](@sds:def-data-set) have no [replicates](#def-replicates).
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-difference-bw.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-f-bw.qmd >}}
+Because $\ss$ is unknown and must be [estimated](@sds:def-estimate),
+we compare two [nested](@sds:def-nested-regression-models) Gaussian models with an [F-test](@sds:def-partial-f-test),
+which is exact under Gaussian assumptions.
+@thm-partial-F-from-deviance writes its [test statistic](@sds:def-test-statistic) in terms of $D_1 - D_2$. <!-- check-forward-crossrefs: allow: names where the test that uses this difference is derived -->
 
 {{< slidebreak >}}
 
