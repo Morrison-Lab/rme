@@ -1,0 +1,21 @@
+:::{#def-one-way-re}
+#### One-way random-effects model
+
+<!-- wiktionary-link: no-entry: one-way random-effects model -->
+
+Suppose that each of $a$ groups has $m$ [outcomes](#def-outcome).
+Let $\Outvar_{ij}$ be outcome $j$ of group $i$.
+The **one-way [random-effects](#def-random-effect) model** is
+
+$$
+\Outvar_{ij} \eqdef \mean + \alpha_i + \epsilon_{ij}
+$$ {#eq-one-way-re}
+
+where:
+
+- $\mean$ is the overall [mean](@pds:def-expectation);
+- $\alpha_i \siid \ndist{0, \sigma_\alpha^2}$ is the random effect of group $i$;
+- $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the within-group [error](@pds:def-deviation-pop-mean);
+- the $\alpha_i$s and the $\epsilon_{ij}$s are [mutually independent](@pds:def-indpt).
+
+:::
