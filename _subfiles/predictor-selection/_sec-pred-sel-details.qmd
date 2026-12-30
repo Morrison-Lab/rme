@@ -59,7 +59,7 @@ Specific problems include:
 - **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have
   overstated estimated effects,
   because we select those that appear large by chance.
-  The definition of this [bias](@sds:def-bias) and a proof of its direction come next.
+  The [definition](@mcs:def-definition) of this [bias](@sds:def-bias) and a proof of its direction come next.
 - **Biased CIs**: confidence intervals are too narrow
   because they do not account for model uncertainty.
 
