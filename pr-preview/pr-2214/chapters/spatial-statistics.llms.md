@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-30: 13:41:33 (UTC)
+Last modified: 2026-12-30: 23:03:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -861,6 +861,89 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > > [![Points show the average product of two counties' scaled residuals in bands of distance up to 300 kilometers. A small point for the few closest pairs is near zero. The other points fall slowly from about 0.35 near 50 kilometers to about 0.05 near 280. The fitted exponential curve falls faster, and the points from about 75 kilometers on lie over it.](spatial-statistics_files/figure-html/radon-gls-plot-1.png)](spatial-statistics_files/figure-html/radon-gls-plot-1.png "Figure 4.3: Average product of the residuals of two counties, each divided by the estimated standard deviation of its error, grouped by the distance between the counties (dots). The curve is the estimated exponential correlation function without a nugget.")
 > >
 > > Figure 4.3: Average product of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of two counties, each divided by the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), grouped by the [distance](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-distance) between the counties (dots). The curve is the estimated [exponential correlation function](#def-exponential-correlation) without a [nugget](#def-nugget).
+
+> **NOTE:**
+>
+> **Theorem 4.1 (The generalized least squares mean of uncorrelated outcomes is a weighted average)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ share one [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$. The [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) is then a single [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) ones, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$. Suppose that the outcomes are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), and that outcome $i$ has the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2/ w_i$ for a known positive number $w_i$. Then the [generalized least squares](#def-gls) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\mu}_{\text{GLS}}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the outcomes with weights $w_i$:
+>
+> $$\hat{\mu}_{\text{GLS}} = \frac{\sum_{i=1}^nw_i Y_i}{\sum_{i=1}^nw_i} \tag{4.4}$$
+
+> **NOTE:**
+>
+> *Proof*. The [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\Sigma$ is [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with entries $\sigma^2/ w_i$, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is diagonal with entries $w_i / \sigma^2$. The first factor in [Equation 4.3](#eq-gls) uses the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the entries of that inverse:
+>
+> $$\begin{aligned}
+> \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} {\Sigma^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}_{1 \times 1}
+> &= \sum_{i=1}^n1 \cdot\frac{w_i}{\sigma^2} \cdot 1
+> \\ &\quad \text{(the inverse is diagonal)}
+> \\ &= \sum_{i=1}^n\frac{w_i}{\sigma^2}
+> \\ &\quad \text{(multiply by 1)}
+> \\ &= \frac{1}{\sigma^2} \sum_{i=1}^nw_i
+> \\ &\quad \text{(factor out } 1 / \sigma^2\text{)}
+> \end{aligned}
+> \tag{4.5}$$
+>
+> The remaining factors in [Equation 4.3](#eq-gls) multiply each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by its entry:
+>
+> $$\begin{aligned}
+> \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} {\Sigma^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{1 \times 1}
+> &= \sum_{i=1}^n1 \cdot\frac{w_i}{\sigma^2} \cdot Y_i
+> \\ &\quad \text{(the inverse is diagonal)}
+> \\ &= \sum_{i=1}^n\frac{w_i}{\sigma^2} Y_i
+> \\ &\quad \text{(multiply by 1)}
+> \\ &= \frac{1}{\sigma^2} \sum_{i=1}^nw_i Y_i
+> \\ &\quad \text{(factor out } 1 / \sigma^2\text{)}
+> \end{aligned}
+> \tag{4.6}$$
+>
+> Substitute both into [Equation 4.3](#eq-gls):
+>
+> $$\begin{aligned}
+> \hat{\mu}_{\text{GLS}}
+> &= {\mathopen{}\left(\frac{1}{\sigma^2} \sum_{i=1}^nw_i\right)\mathclose{}}^{-1} \mathopen{}\left(\frac{1}{\sigma^2} \sum_{i=1}^nw_i Y_i\right)\mathclose{}
+> \\ &\quad \text{(substitute)}
+> \\ &= \frac{\frac{1}{\sigma^2} \sum_{i=1}^nw_i Y_i}{\frac{1}{\sigma^2} \sum_{i=1}^nw_i}
+> \\ &\quad \text{(the inverse of a number is its reciprocal)}
+> \\ &= \frac{\sum_{i=1}^nw_i Y_i}{\sum_{i=1}^nw_i}
+> \\ &\quad \text{(cancel } 1 / \sigma^2\text{)}
+> \end{aligned}
+> \tag{4.7}$$
+
+> **NOTE:**
+>
+> **Example 4.4 (Weighting counties by their houses)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > weighted_radon <- weighted.mean(counties$log_radon, w = counties$houses)
+> > unweighted_radon <- mean(counties$log_radon)
+> > gls_radon <- coef(mean_uncorrelated)[["(Intercept)"]]
+> > stopifnot(abs(weighted_radon - gls_radon) < 1e-8)
+> > tibble::tribble(
+> >   ~Method, ~Mean,
+> >   "Generalized least squares", gls_radon,
+> >   "Average weighted by houses", weighted_radon,
+> >   "Average without weights", unweighted_radon
+> > ) |>
+> >   # adding 0 prints a tiny negative number as 0
+> >   dplyr::mutate(Mean = round(Mean, 6) + 0) |>
+> >   knitr::kable(digits = 3)
+> > ```
+> >
+> > | Method                     |  Mean |
+> > |:---------------------------|------:|
+> > | Generalized least squares  | 0.000 |
+> > | Average weighted by houses | 0.000 |
+> > | Average without weights    | 0.145 |
+> >
+> > Table 4.2: Three [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units.
+>
+> The model for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 4.3](#exm-gls-radon) takes the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a county’s value to be [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to 1 divided by its number of houses. The weight $w_i$ in [Theorem 4.1](#thm-gls-weighted-mean) is therefore the number of houses in county $i$. [Table 4.2](#tbl-gls-weighted-mean) shows that this [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) equals the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from `gls()`.
+>
+> Weighting by houses turns the county [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) back into the average over all 919 houses. The house values are [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so their average is 0 by [Corollary: With an intercept term, the residuals sum to zero](../chapters/linear-model-diagnostics.llms.md#cor-ols-resid-sum-zero). Without weights, the average is 0.15, because a county with few houses then has the same weight as a county with many.
 
 # 5 Explaining the pattern
 

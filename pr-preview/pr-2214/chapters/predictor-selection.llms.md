@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-30: 13:41:33 (UTC)
+Last modified: 2026-12-30: 23:03:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1093,7 +1093,7 @@ A practical approach is **backward selection with a liberal criterion**:
 
 The liberal threshold ($p > 0.2$ rather than $p > 0.05$) is important for confounding control: in small samples, even important confounders may have large p-values, and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
-Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[15, Ch. 8\]](#ref-kleinbaum2010logistic), pp. 194–212, [\[1, p. 409\]](#ref-vittinghoff2e), [\[16, p. 125\]](#ref-MickeyGreenland1989), [\[17, p. 340\]](#ref-Greenland1989Modeling).
+Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[15, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[16, p. 125\]](#ref-MickeyGreenland1989), [\[17, p. 340\]](#ref-Greenland1989Modeling).
 
 > **NOTE:**
 >
@@ -1379,7 +1379,7 @@ retained_covars <- current_covars
 
 > **NOTE:**
 >
-> Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the precision of the primary predictor’s estimate. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
+> Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the primary predictor or its [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[1, p. 408\]](#ref-vittinghoff2e). Later on this page, [Corollary 6.2](#cor-collinear-adjustment) proves this claim for two adjustment variables. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
 
 ## 4.4 Example: backward selection for CHD confounders
 
@@ -1435,7 +1435,7 @@ In randomized trials, participants are allocated to treatment randomly, so the t
 
 However, there are several reasons to include covariates in trial analyses:
 
-1.  **Improving precision** ([continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)). Adjusting for strong predictors of the outcome reduces residual variance and tightens the treatment effect estimate. Because treatment is uncorrelated with the covariates by randomization, [variance inflation](#sec-pred-sel-vif) is negligible.
+1.  **Improving precision** ([continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)). Adjusting for strong predictors of the outcome reduces residual variance and tightens the treatment effect estimate. Because treatment is uncorrelated with the covariates by randomization, [variance inflation](#sec-pred-sel-vif) is negligible. Later on this page, [Corollary 6.1](#cor-adjustment-precision) states exactly when the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) becomes smaller.
 
 2.  **De-attenuation** (binary and survival outcomes). In logistic and [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model), omitting important predictors attenuates the treatment effect estimate. Adjusting for them moves the estimate closer to the true subject-specific effect.
 
@@ -1613,7 +1613,7 @@ How we handle collinearity depends on the inferential goal:
 
 - **Prediction**: If including both collinear predictors reduces PE, include both. [Cross-validation](#def-kfold) determines whether each contributes.
 - **Evaluating a primary predictor**: If the primary predictor remains statistically significant after adjusting for a collinear [confounder](../chapters/causal-inference.llms.md#def-confounder), the evidence for an independent effect is convincing. If collinearity with a *required* confounder inflates the primary predictor’s [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), we may need to accept reduced precision or present sensitivity analyses.
-- **Collinearity among confounders**: Does not affect the precision of the primary predictor’s estimate. Both variables can be retained if needed for confounding control.
+- **Collinearity among confounders**: Does not affect the primary predictor’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) or its [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), as [Corollary 6.2](#cor-collinear-adjustment) shows. Both variables can be retained if needed for confounding control.
 - **Identifying multiple predictors**: Choose among collinear variables on substantive grounds (causal plausibility, measurement quality, fewer missing values).
 
 ## 6.2 Variance inflation factor
@@ -1879,7 +1879,301 @@ How we handle collinearity depends on the inferential goal:
 > >
 > > Figure 6.3: The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the BMI [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is wider when waist circumference is in the model.
 
-## 6.3 Number of predictors
+> **NOTE:**
+>
+> **Theorem 6.2 (Adjustment multiplies the squared standard error by a ratio of residual variances and by the variance inflation factor)** Fit two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) to the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), each with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The first model has only the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The second model has the primary predictor and some adjustment variables. Suppose that the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the second model has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and that there are more observations than [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+>
+> Let $\hat{\sigma}_u^2$ and $\hat{\sigma}_a^2$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [residual variances](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) of the first and the second model, and suppose that both are positive. Let $\hat{\beta}_u$ and $\hat{\beta}_a$ be the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor’s [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_u$ and $\beta_a$ in the two models, and let $\text{VIF}$ be the primary predictor’s [variance inflation factor](#def-vif) in the second model. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is:
+>
+> $$\frac{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_a\right)\mathclose{}}^2}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_u\right)\mathclose{}}^2} = \frac{\hat{\sigma}_a^2}{\hat{\sigma}_u^2} \cdot \text{VIF}
+> \tag{6.10}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $S$ be the [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums) of the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Both models use the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), so $S$ is the same in both.
+>
+> Start from the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Equation 6.3](#eq-vif-variance), and replace $\sigma^2$ with its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in each model. The first model has no other predictors, so its [variance inflation factor](#def-vif) is 1:
+>
+> $$\begin{aligned}
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_u\right)\mathclose{}}^2 &= \frac{\hat{\sigma}_u^2}{S}
+> \\
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_a\right)\mathclose{}}^2 &= \frac{\hat{\sigma}_a^2}{S} \cdot \text{VIF}
+> \end{aligned}
+> \tag{6.11}$$
+>
+> Divide the second equation by the first:
+>
+> $$\begin{aligned}
+> \frac{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_a\right)\mathclose{}}^2}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_u\right)\mathclose{}}^2}
+> &= \frac{\hat{\sigma}_a^2}{S} \cdot \text{VIF} \cdot \frac{S}{\hat{\sigma}_u^2}
+> && \text{(divide)}
+> \\
+> &= \frac{\hat{\sigma}_a^2}{\hat{\sigma}_u^2} \cdot \text{VIF}
+> && \text{(cancel } S \text{)}
+> \end{aligned}
+> \tag{6.12}$$
+
+> **NOTE:**
+>
+> **Corollary 6.1 (Adjustment is more precise exactly when the residual variance shrinks by more than the variance inflation factor)** Under the conditions of [Theorem 6.2](#thm-adjusted-se-ratio), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_a$ with adjustment has a smaller [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) than the estimate $\hat{\beta}_u$ without it [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional):
+>
+> $$\text{VIF} < \frac{\hat{\sigma}_u^2}{\hat{\sigma}_a^2}
+> \tag{6.13}$$
+
+> **NOTE:**
+>
+> *Proof*. Both [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are positive. The second one is therefore smaller exactly when the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in [Equation 6.10](#eq-adjusted-se-ratio) is less than 1. That ratio is $\text{VIF}$ multiplied by $\hat{\sigma}_a^2 / \hat{\sigma}_u^2$. Dividing both sides of the [inequality](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) by the positive number $\hat{\sigma}_a^2 / \hat{\sigma}_u^2$ gives [Equation 6.13](#eq-adjustment-precision).
+
+> **NOTE:**
+>
+> **Example 6.5 (Adjusting the effect of hormone therapy on LDL cholesterol for the baseline value)**
+>
+> HERS assigned women to hormone therapy or placebo [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is LDL cholesterol after one year. A strong [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) of that outcome is the LDL cholesterol measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) started. We fit the model with and without this earlier value:
+>
+> Show R code
+>
+> ``` downlit
+> hers_year1 <- tidyr::drop_na(hers_ldl, LDL1)
+> ldl1_unadjusted <- lm(LDL1 ~ HT, data = hers_year1)
+> ldl1_adjusted <- lm(LDL1 ~ HT + LDL, data = hers_year1)
+>
+> variance_ratio <- (sigma(ldl1_adjusted) / sigma(ldl1_unadjusted))^2
+> ht_vif <- car::vif(ldl1_adjusted)[["HT"]]
+> squared_se_ratio <- variance_ratio * ht_vif
+> squared_se_ratio
+> #> [1] 0.634447
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ht_fits <- list(
+> >   Unadjusted = ldl1_unadjusted,
+> >   Adjusted = ldl1_adjusted
+> > )
+> > ht_sigma <- purrr::map_dbl(ht_fits, sigma)
+> > ht_headings <- c(
+> >   "Model",
+> >   "Difference for hormone therapy (mg/dL)",
+> >   "Standard error (mg/dL)",
+> >   "Residual standard deviation (mg/dL)"
+> > )
+> > ht_format <- list(nsmall = 2)
+> > ht_rows <- ht_fits |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "model") |>
+> >   dplyr::filter(term == "HTHT")
+> > ht_se <- ht_rows$std.error
+> > se_ratio <- ht_se[2] / ht_se[1]
+> > stopifnot(abs(se_ratio^2 - squared_se_ratio) < 1e-8)
+> >
+> > ht_rows |>
+> >   dplyr::mutate(residual_sd = ht_sigma) |>
+> >   dplyr::select(model, estimate, std.error, residual_sd) |>
+> >   knitr::kable(
+> >     digits = 2,
+> >     col.names = ht_headings,
+> >     format.args = ht_format
+> >   )
+> > ```
+> >
+> > | Model | Difference for hormone therapy (mg/dL) | Standard error (mg/dL) | Residual standard deviation (mg/dL) |
+> > |:---|---:|---:|---:|
+> > | Unadjusted | -15.24 | 1.50 | 38.30 |
+> > | Adjusted | -15.45 | 1.20 | 30.51 |
+> >
+> > Table 6.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS), with and without adjustment for baseline LDL cholesterol.
+>
+> In [Table 6.2](#tbl-adjustment-precision-hers), the two [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are close. The [variance inflation factor](#def-vif) of treatment is 1.00002. It is close to 1 because the earlier LDL value is almost [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with treatment. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) with adjustment is 0.63 times the one without it. According to [Theorem 6.2](#thm-adjusted-se-ratio), the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is also multiplied by 0.63. Without adjustment, the trial would need about 1.6 times as many women for the same [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision).
+
+## 6.3 Collinearity among the adjustment variables
+
+> **NOTE:**
+>
+> **Theorem 6.3 (The estimated coefficient of the primary predictor is the same after an invertible change of the adjustment variables)** For each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, let $x_i$ be the value of the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the adjustment variables. Let $\mathbf{M}$ be an [invertible matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ be a vector of constants, and define a new vector of adjustment variables:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}_i \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}+ \mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i
+> \tag{6.14}$$
+>
+> Fit two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the same [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_i$ by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), each with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The first model has the predictors $x_i$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i$, and the second model has the predictors $x_i$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}_i$. Suppose that the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the first model has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank).
+>
+> Let $\hat{\beta}_z$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor’s [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta$ in the first model, let $\hat{\beta}_w$ be the estimate in the second model, and let $\text{VIF}_z$ and $\text{VIF}_w$ be its [variance inflation factors](#def-vif). The estimate $\hat{\beta}_w$, its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_w\right)\mathclose{}}$, and the variance inflation factor $\text{VIF}_w$ of the second model are the same as those of the first model:
+>
+> $$\begin{aligned}
+> \hat{\beta}_w &= \hat{\beta}_z
+> \\
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_w\right)\mathclose{}} &= {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_z\right)\mathclose{}}
+> \\
+> \text{VIF}_w &= \text{VIF}_z
+> \end{aligned}
+> \tag{6.15}$$
+
+> **NOTE:**
+>
+> *Proof*. **Both sets of adjustment variables have the same [linear combinations](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination).** Take any [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $c$ and any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for the new variables:
+>
+> $$\begin{aligned}
+> c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}_i
+> &= c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}+ \mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i\right)\mathclose{}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}_i \text{)}
+> \\
+> &= c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathopen{}\left(\mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i\right)\mathclose{}
+> && \text{(distribute)}
+> \\
+> &= \mathopen{}\left(c + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right)\mathclose{} + \mathopen{}\left({\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i
+> && \text{(move } \mathbf{M} \text{)}
+> \end{aligned}
+> \tag{6.16}$$
+>
+> The last line is an intercept term plus a linear combination of the original variables. Since $\mathbf{M}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), the original variables are $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}_i = {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right)\mathclose{}$. The same steps then turn each linear combination of the original variables into one of the new variables.
+>
+> **The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the same.** Regress the primary predictor on the adjustment variables, with an intercept term. [Least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) picks the linear combination with the smallest [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). Both sets of adjustment variables offer the same linear combinations. Both sets therefore give the same [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{x}_i$ and the same residuals $u_i \stackrel{\text{def}}{=}x_i - \hat{x}_i$.
+>
+> **The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the same.** [Equation 6.7](#eq-vif-coef) holds in each model. Its symbol for these residuals is $u_{ij}$. Dividing both sides by $\sum_{i=1}^nu_i^2$ gives the estimate:
+>
+> $$\begin{aligned}
+> \hat{\beta}_z
+> &= \frac{\sum_{i=1}^nu_i y_i}{\sum_{i=1}^nu_i^2}
+> && \text{(first model)}
+> \\
+> &= \hat{\beta}_w
+> && \text{(second model)}
+> \end{aligned}
+> \tag{6.17}$$
+>
+> **The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is the same.** Adding the primary predictor to both sets of adjustment variables adds the same term to each linear combination. The two [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) models therefore also have the same fitted values, and so the same residual sum of squares. They have the same number of coefficients too. The two models therefore have the same estimate $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error). Replacing $\sigma^2$ with $\hat{\sigma}^2$ in the fourth row of [Equation 6.8](#eq-vif-variance-proof) and taking the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives the estimated standard error in each model:
+>
+> $$\begin{aligned}
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_z\right)\mathclose{}}
+> &= \frac{\hat{\sigma}}{\sqrt{\sum_{i=1}^nu_i^2}}
+> && \text{(first model)}
+> \\
+> &= {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_w\right)\mathclose{}}
+> && \text{(second model)}
+> \end{aligned}
+> \tag{6.18}$$
+>
+> **The [variance inflation factor](#def-vif) is the same.** The factor depends only on the $R^2$ from the [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of the primary predictor on the adjustment variables. That regression has the same residuals for both sets, so it has the same $R^2$.
+
+> **NOTE:**
+>
+> **Corollary 6.2 (Collinearity between two adjustment variables is harmless to the estimate for the primary predictor)** Suppose that the first model of [Theorem 6.3](#thm-recode-adjustment) has two adjustment variables, $z_{i1}$ and $z_{i2}$. Let $r_i$ be the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) from the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of $z_{i2}$ on $z_{i1}$, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
+>
+> In the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), $r_i$ is [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with $z_{i1}$. A model that adjusts for $z_{i1}$ and $r_i$ gives the same [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_r$ of the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors)’s [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta$ and the same [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_r\right)\mathclose{}}$ as the model that adjusts for $z_{i1}$ and $z_{i2}$:
+>
+> $$\begin{aligned}
+> \hat{\beta}_r &= \hat{\beta}_z
+> \\
+> {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_r\right)\mathclose{}} &= {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_z\right)\mathclose{}}
+> \end{aligned}
+> \tag{6.19}$$
+
+> **NOTE:**
+>
+> *Proof*. [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) add up to 0 and are [orthogonal to the covariates in their model](../chapters/linear-model-diagnostics.llms.md#thm-ols-resid-orthogonal), so $r_i$ is [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with $z_{i1}$ in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).
+>
+> Let $a$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) and $b$ the estimate of the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in the [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of $z_{i2}$ on $z_{i1}$. The [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) a residual is $r_i = z_{i2} - a - b z_{i1}$. This equation has the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) form:
+>
+> $$\underbrace{\begin{bmatrix} z_{i1} \\ r_i \end{bmatrix}}_{2 \times 1}
+> = \underbrace{\begin{bmatrix} 0 \\ -a \end{bmatrix}}_{2 \times 1}
+> + \underbrace{\begin{bmatrix} 1 & 0 \\ -b & 1 \end{bmatrix}}_{2 \times 2} \,
+> \underbrace{\begin{bmatrix} z_{i1} \\ z_{i2} \end{bmatrix}}_{2 \times 1}
+> \tag{6.20}$$
+>
+> The $2 \times 2$ matrix is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), because adding $b z_{i1} + a$ to $r_i$ recovers $z_{i2}$. [Theorem 6.3](#thm-recode-adjustment) then gives [Equation 6.19](#eq-collinear-adjustment).
+
+> **NOTE:**
+>
+> **Example 6.6 (Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI)**
+>
+> Vittinghoff et al. [\[1, p. 422\]](#ref-vittinghoff2e) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean HDL cholesterol between women with and without diabetes in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). They adjust for body mass index (BMI) and [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) BMI. We fit their model with three choices for the two adjustment variables:
+>
+> - BMI and squared BMI
+> - centered BMI (BMI minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean)) and squared centered BMI
+> - BMI and the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of squared BMI after a [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) on BMI
+>
+> Show R code
+>
+> ``` downlit
+> hers_bmi <- hers |>
+>   dplyr::filter(!is.na(HDL), !is.na(BMI)) |>
+>   dplyr::mutate(
+>     bmi_square = BMI^2,
+>     bmi_centered = BMI - mean(BMI),
+>     centered_square = bmi_centered^2
+>   )
+> square_on_bmi <- lm(bmi_square ~ BMI, data = hers_bmi)
+> hers_bmi$square_residual <- residuals(square_on_bmi)
+>
+> fit_original <- lm(
+>   HDL ~ diabetes + BMI + bmi_square,
+>   data = hers_bmi
+> )
+> fit_centered <- lm(
+>   HDL ~ diabetes + bmi_centered + centered_square,
+>   data = hers_bmi
+> )
+> fit_residual <- lm(
+>   HDL ~ diabetes + BMI + square_residual,
+>   data = hers_bmi
+> )
+> diabetes_row <- function(model) {
+>   dplyr::filter(broom::tidy(model), term == "diabetes")
+> }
+> row_original <- diabetes_row(fit_original)
+> row_centered <- diabetes_row(fit_centered)
+> row_residual <- diabetes_row(fit_residual)
+> diabetes_rows <- dplyr::bind_rows(
+>   row_original, row_centered, row_residual
+> )
+> same_centered <- all.equal(row_centered, row_original)
+> same_residual <- all.equal(row_residual, row_original)
+> stopifnot(same_centered, same_residual)
+> cor_original <- cor(hers_bmi$BMI, hers_bmi$bmi_square)
+> cor_centered <- cor(hers_bmi$bmi_centered, hers_bmi$centered_square)
+> cor_residual <- cor(hers_bmi$BMI, hers_bmi$square_residual) |>
+>   abs()
+> ```
+>
+> In [Table 6.3](#tbl-collinear-adjustment-hers), the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the two adjustment variables goes from 0.99 to 0.00. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) for diabetes is -3.14 mg/dL in all three models, and its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is 0.58 mg/dL in all three. [Theorem 6.3](#thm-recode-adjustment) explains the agreement for centered BMI, and [Corollary 6.2](#cor-collinear-adjustment) explains it for the residuals.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > adjustment_names <- c(
+> >   "BMI and squared BMI",
+> >   "Centered BMI and squared centered BMI",
+> >   "BMI and the residuals of squared BMI"
+> > )
+> > adjustment_cors <- c(cor_original, cor_centered, cor_residual)
+> > adjustment_headings <- c(
+> >   "Adjustment variables",
+> >   "Correlation between them",
+> >   "Difference for diabetes (mg/dL)",
+> >   "Standard error (mg/dL)"
+> > )
+> > diabetes_rows |>
+> >   dplyr::mutate(
+> >     adjustment = adjustment_names,
+> >     correlation = adjustment_cors
+> >   ) |>
+> >   dplyr::select(adjustment, correlation, estimate, std.error) |>
+> >   knitr::kable(digits = 2, col.names = adjustment_headings)
+> > ```
+> >
+> > | Adjustment variables | Correlation between them | Difference for diabetes (mg/dL) | Standard error (mg/dL) |
+> > |:---|---:|---:|---:|
+> > | BMI and squared BMI | 0.99 | -3.14 | 0.58 |
+> > | Centered BMI and squared centered BMI | 0.46 | -3.14 | 0.58 |
+> > | BMI and the residuals of squared BMI | 0.00 | -3.14 | 0.58 |
+> >
+> > Table 6.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean HDL cholesterol between women with and without diabetes (HERS), for three choices of the two adjustment variables.
+
+## 6.4 Number of predictors
 
 A widely used rule of thumb specifies a minimum number of observations (or events) per predictor:
 
@@ -1894,13 +2188,13 @@ This EPV guideline exists because with too many parameters relative to informati
 
 The rule is best used as a **warning flag**: if the EPV falls below 10, check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large, and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to $p < 0.15$ or $p < 0.10$) and verify that a more parsimonious model gives consistent results.
 
-## 6.4 Alternatives to backward selection
+## 6.5 Alternatives to backward selection
 
 The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure). Computationally intensive for large sets of predictors.
 
-- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.7](#exm-negative-confounding-forward).
+- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.9](#exm-negative-confounding-forward).
 
 - **Stepwise selection**: augments forward selection by also allowing previously added variables to be removed. Better than pure forward but still misses some models that backward selection would find.
 
@@ -1910,18 +2204,18 @@ The main alternatives to backward selection are:
 >
 > **Definition 6.3 (Negative confounding)**
 >
-> Let $\gamma_{x}$ be the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ in a model without a second predictor $Z$. Let $\beta_{x}$ be the slope of $X$ in the model with $Z$. **Negative confounding** of $X$ by $Z$ is the case where the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is closer to 0:
+> Let $\gamma_{x}$ be the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ in a model without a second predictor $Z$. Let $\beta_{x}$ be the slope of $X$ in the model with $Z$. **Negative confounding** of $X$ by $Z$ means that the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is closer to 0:
 >
 > $$\mathopen{}\left|\gamma_{x}\right|\mathclose{} < \mathopen{}\left|\beta_{x}\right|\mathclose{}
-> \tag{6.10}$$
+> \tag{6.21}$$
 >
 > [\[1, p. 90\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 6.5 (Diabetes and diastolic blood pressure in HERS)**
+> **Example 6.7 (Diabetes and diastolic blood pressure in HERS)**
 >
-> [Table 6.2](#tbl-negative-confounding-hers) has two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for diastolic blood pressure in the HERS [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Only the second model includes systolic blood pressure.
+> [Table 6.4](#tbl-negative-confounding-hers) has two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for diastolic blood pressure in the HERS [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Only the second model includes systolic blood pressure.
 >
 > > **NOTE:**
 > >
@@ -1952,7 +2246,7 @@ The main alternatives to backward selection are:
 > > | Without systolic pressure |              0.08 |           0.42 | 0.84    |
 > > | With systolic pressure    |             -1.65 |           0.36 | \<1e-04 |
 > >
-> > Table 6.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
+> > Table 6.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
 >
 > Without systolic pressure, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) diabetes is close to 0, and its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is large. In the second model, compare two women with the same systolic pressure. The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) diastolic pressure is 1.65 mmHg less for the woman with diabetes. Systolic pressure [negatively confounds](#def-negative-confounding) diabetes here.
 
@@ -1962,16 +2256,16 @@ The main alternatives to backward selection are:
 
 > **NOTE:**
 >
-> **Theorem 6.2 (The slope without a second predictor is the adjusted slope plus a shift)** Let $X$ and $Z$ be two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be positive. Suppose that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ of the outcome is linear in the two predictors:
+> **Theorem 6.4 (The slope without a second predictor is the adjusted slope plus a shift)** Let $X$ and $Z$ be two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be positive. Suppose that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ of the outcome is linear in the two predictors:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} = \beta_0 + \beta_{x} X+ \beta_z Z
-> \tag{6.11}$$
+> \tag{6.22}$$
 >
 > Then the [least squares slope](../chapters/causal-inference.llms.md#def-population-slope) $\gamma_{x}$ of $Y$ on $X$ alone is:
 >
 > $$\gamma_{x}
 > = \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
-> \tag{6.12}$$
+> \tag{6.23}$$
 
 > **NOTE:**
 >
@@ -1986,7 +2280,7 @@ The main alternatives to backward selection are:
 > \\ &= \beta_0 + \beta_{x} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
 > \\ &\quad \text{(linearity of expectation)}
 > \end{aligned}
-> \tag{6.13}$$
+> \tag{6.24}$$
 >
 > Next, find the mean of the product $XY$:
 >
@@ -2003,9 +2297,9 @@ The main alternatives to backward selection are:
 > \\ &= \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
 > \\ &\quad \text{(linearity of expectation)}
 > \end{aligned}
-> \tag{6.14}$$
+> \tag{6.25}$$
 >
-> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ combines [Equation 6.13](#eq-unadjusted-slope-mean) and [Equation 6.14](#eq-unadjusted-slope-product):
+> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ combines [Equation 6.24](#eq-unadjusted-slope-mean) and [Equation 6.25](#eq-unadjusted-slope-product):
 >
 > $$\begin{aligned}
 > &{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
@@ -2032,7 +2326,7 @@ The main alternatives to backward selection are:
 > \\ &= \beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + \beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}
 > \\ &\quad \text{(alternative formula for covariance)}
 > \end{aligned}
-> \tag{6.15}$$
+> \tag{6.26}$$
 >
 > Finally, divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which is positive:
 >
@@ -2047,15 +2341,15 @@ The main alternatives to backward selection are:
 > \\ &= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
 > \\ &\quad \text{(cancel } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
 > \end{aligned}
-> \tag{6.16}$$
+> \tag{6.27}$$
 >
 > The proof uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation), the [simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance), and the [alternative formula for covariance](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov).
 
 > **NOTE:**
 >
-> **Example 6.6 (Two correlated predictors with opposite slopes)**
+> **Example 6.8 (Two correlated predictors with opposite slopes)**
 >
-> Suppose that two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $Z$ each have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, and that their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0.9. Suppose also that their [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in the model with both are 1 and $-1$. [Theorem 6.2](#thm-unadjusted-slope) gives the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $X$ alone:
+> Suppose that two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $Z$ each have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, and that their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0.9. Suppose also that their [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in the model with both are 1 and $-1$. [Theorem 6.4](#thm-unadjusted-slope) gives the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $X$ alone:
 >
 > $$\begin{aligned}
 > \gamma_{x}
@@ -2066,20 +2360,20 @@ The main alternatives to backward selection are:
 > \\ &= 0.1
 > \\ &\quad \text{(calculate)}
 > \end{aligned}
-> \tag{6.17}$$
+> \tag{6.28}$$
 >
-> The same steps with the two predictors exchanged give the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone. Each predictor alone loses nine tenths of its slope.
+> The same calculation with the two predictors exchanged gives the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone. Each predictor alone loses nine tenths of its slope.
 
 > **NOTE:**
 >
-> **Corollary 6.1 (Negative confounding is a shift against the sign of the slope)** In the setting of [Theorem 6.2](#thm-unadjusted-slope), suppose that $Z$ [negatively confounds](#def-negative-confounding) $X$. Then the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ and the shift $\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ have opposite signs:
+> **Corollary 6.3 (Negative confounding is a shift against the sign of the slope)** In the setting of [Theorem 6.4](#thm-unadjusted-slope), suppose that $Z$ [negatively confounds](#def-negative-confounding) $X$. Then the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ and the shift $\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ have opposite signs:
 >
 > $$\beta_{x} \cdot \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} < 0
-> \tag{6.18}$$
+> \tag{6.29}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $s$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the shift. The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is $\beta_{x} + s$, according to [Theorem 6.2](#thm-unadjusted-slope). It is closer to 0 than $\beta_{x}$, so its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smaller:
+> *Proof*. Let $s$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the shift. The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is $\beta_{x} + s$, according to [Theorem 6.4](#thm-unadjusted-slope). It is closer to 0 than $\beta_{x}$, so its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smaller:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left(\beta_{x} + s\right)\mathclose{}}^{2} &< \beta_{x}^2
@@ -2093,17 +2387,17 @@ The main alternatives to backward selection are:
 > \\ \beta_{x} s &< - \frac{s^2}{2}
 > \\ &\quad \text{(divide both sides by 2)}
 > \end{aligned}
-> \tag{6.19}$$
+> \tag{6.30}$$
 >
 > The right side is at most 0, so the product $\beta_{x} s$ is negative. Two numbers with a negative product have opposite signs.
 
 > **NOTE:**
 >
-> **Example 6.7 (Forward selection misses two predictors that matter together)**
+> **Example 6.9 (Forward selection misses two predictors that matter together)**
 >
-> [Example 6.6](#exm-unadjusted-slope) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone. Each slope and its shift have opposite signs, as [Corollary 6.1](#cor-negative-confounding-signs) says.
+> [Example 6.8](#exm-unadjusted-slope) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone. Each slope and its shift have opposite signs, as [Corollary 6.3](#cor-negative-confounding-signs) says.
 >
-> [Table 6.3](#tbl-negative-confounding-forward) has the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a constructed [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of 100 people. The sample has exactly the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the slopes of that example.
+> [Table 6.5](#tbl-negative-confounding-forward) has the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a constructed [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of 100 people. The sample has exactly the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the slopes of that example.
 >
 > > **NOTE:**
 > >
@@ -2148,7 +2442,7 @@ The main alternatives to backward selection are:
 > > | Both predictors        | First     |   1.0 | \<1e-04 |
 > > | Both predictors        | Second    |  -1.0 | \<1e-04 |
 > >
-> > Table 6.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) of two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that matter together, in models with one or both of them.
+> > Table 6.5: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) of two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that matter together, in models with one or both of them.
 >
 > Forward selection starts with an empty model. Neither predictor alone has a small [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value), so forward selection adds neither and stops. Backward selection starts with both predictors. Both p-values are small there, so backward selection keeps both.
 
@@ -2156,7 +2450,7 @@ The main alternatives to backward selection are:
 >
 > Backward selection begins with the full set of candidates, so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own [\[1, p. 424\]](#ref-vittinghoff2e).
 
-## 6.5 Model selection complicates inference
+## 6.6 Model selection complicates inference
 
 When predictors are selected from the data, the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) computed as if the model were pre-specified are no longer valid.
 
@@ -2173,18 +2467,18 @@ Specific problems include:
 > Let $\hat{\theta}$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than a chosen number $c$. A [hypothesis test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) that decides which [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) stay in a model is such a rule. The **testimation bias** is the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) among the reported estimates. It is their [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}$ minus $\theta$:
 >
 > $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} - \theta
-> \tag{6.20}$$
+> \tag{6.31}$$
 >
 > [\[1, p. 426\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 6.8 (A coefficient that is one standard error above 0)**
+> **Example 6.10 (A coefficient that is one standard error above 0)**
 >
 > Suppose that the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{x}$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). Suppose also that the true value $\beta_{x}$ is [one standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) above 0. In units of the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
 >
 > $$\hat{\beta}_{x} \sim {\operatorname{N}\mathopen{}\left(1, 1\right)\mathclose{}}
-> \tag{6.21}$$
+> \tag{6.32}$$
 >
 > The [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) stays in the model only if $\hat{\beta}_{x}$ is greater than 1.96. Such an estimate is [significantly](https://morrison-lab.github.io/sds/inference.html#def-significance-level) greater than 0.
 >
@@ -2206,10 +2500,10 @@ Specific problems include:
 
 > **NOTE:**
 >
-> **Theorem 6.3 (Testimation bias is positive for an unbiased estimator)** Let $\hat{\theta}$ be an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than $c$. Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\hat{\theta}> c\right)\mathclose{}}$ of a report is neither 0 nor 1. Then the [testimation bias](#def-testimation-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}}$ is positive:
+> **Theorem 6.5 (Testimation bias is positive for an unbiased estimator)** Let $\hat{\theta}$ be an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than $c$. Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\hat{\theta}> c\right)\mathclose{}}$ of a report is neither 0 nor 1. Then the [testimation bias](#def-testimation-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}}$ is positive:
 >
 > $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} > 0
-> \tag{6.22}$$
+> \tag{6.33}$$
 
 > **NOTE:**
 >
@@ -2218,7 +2512,7 @@ Specific problems include:
 > First, compare the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that are reported with those that are not. Every reported estimate is greater than $c$, so their [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) is greater than $c$ too. No other estimate is greater than $c$, so the mean of the others is at most $c$. Therefore the others have the smaller mean:
 >
 > $${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}\le c\right]\mathclose{}}} < {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
-> \tag{6.23}$$
+> \tag{6.34}$$
 >
 > Now split $\theta$ into these two [means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation):
 >
@@ -2235,15 +2529,15 @@ Specific problems include:
 > \\ &= {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
 > \\ &\quad \text{(add the two weights)}
 > \end{aligned}
-> \tag{6.24}$$
+> \tag{6.35}$$
 >
-> The second step uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie). The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported estimates is therefore greater than $\theta$. The [testimation bias](#def-testimation-bias) is that mean minus $\theta$. It is positive.
+> The second line of [Equation 6.35](#eq-prf-testimation-bias) uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie). The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported estimates is therefore greater than $\theta$. The [testimation bias](#def-testimation-bias) is that mean minus $\theta$. It is positive.
 
 > **NOTE:**
 >
-> **Example 6.9 (Testimation bias for weak and strong predictors)**
+> **Example 6.11 (Testimation bias for weak and strong predictors)**
 >
-> [Table 6.4](#tbl-testimation-bias-size) repeats [Example 6.8](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> [Table 6.6](#tbl-testimation-bias-size) repeats [Example 6.10](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 >
 > > **NOTE:**
 > >
@@ -2275,9 +2569,9 @@ Specific problems include:
 > > |          3 |                   0.851 |             3.27 | 0.27 |              1.09 |
 > > |          4 |                   0.979 |             4.05 | 0.05 |              1.01 |
 > >
-> > Table 6.4: [Testimation bias](#def-testimation-bias) of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The estimate is reported only if it is greater than 1.96 [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). All values except the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are in standard errors.
+> > Table 6.6: [Testimation bias](#def-testimation-bias) of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The estimate is reported only if it is greater than 1.96 [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). All values except the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are in standard errors.
 >
-> The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is greater than the true value in every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as [Theorem 6.3](#thm-testimation-bias) says.
+> The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is greater than the true value in every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as [Theorem 6.5](#thm-testimation-bias) says.
 >
 > The [testimation bias](#def-testimation-bias) is largest for the weakest [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). This predictor rarely passes the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests). Only an unusually large estimate gets it into the model [\[1, p. 426\]](#ref-vittinghoff2e).
 >
@@ -2341,6 +2635,10 @@ After completing this chapter, students should be able to:
 4.  **Describe the [bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)** and explain why cross-validation provides a less optimistic estimate of PE than naive within-sample measures.
 5.  **Identify and handle [collinearity](#def-collinearity)**, including using the VIF and understanding its implications for different inferential goals.
 6.  **Articulate how [model selection](https://morrison-lab.github.io/sds/model-validation.html#def-model-selection) complicates inference** and describe best practices for reporting in each inferential context.
+
+# Further reading
+
+- [Lecture 14](https://artowen.su.domains/courses/305a-2627/lec14_causalinference.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) with an [instrumental variable](#def-instrumental-variable), including two-stage [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and weak instruments. It also covers regression discontinuity designs.
 
 # References
 

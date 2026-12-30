@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-30: 13:41:33 (UTC)
+Last modified: 2026-12-30: 23:03:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2330,44 +2330,49 @@ Conditional odds ratios have the same reversibility property:
 
 #### Odds Ratios in Case-Control Studies
 
-[Table 1.1](#tbl-oc-mi) simulates a follow-up study in which two populations were followed and the number of MI’s was observed. The risks are $P(MI|OC)$ and $P(MI|\neg OC)$ and we can estimate these risks from the data.
+[Table 1.1](#tbl-oc-mi) [simulates](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) a [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) study in which two [populations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) were followed and the number of MIs was [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization). The [risks](#def-risk-epi) are ${{\Pr\mathopen{}\left(MI \mid OC\right)\mathclose{}}}$ and ${{\Pr\mathopen{}\left(MI \mid\neg OC\right)\mathclose{}}}$, and we can [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) these risks from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-But suppose we had a [case-control study](#sec-CC-studies) in which we had 100 women with MI and selected a comparison group of 100 women without MI (matched as groups on age, etc.). Then MI is not random, and we cannot compute P(MI\|OC) and we cannot compute the [risk ratio](#def-RR). However, the [odds ratio](#def-OR) can be computed.
+But suppose we had a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) in which we had 100 women with MI and selected a comparison group of 100 women without MI (matched as groups on age, etc.). Then the investigators chose how many women with MI to include. So we cannot compute ${{\Pr\mathopen{}\left(MI \mid OC\right)\mathclose{}}}$, and we cannot compute the [risk ratio](#def-RR). However, the [odds ratio](#def-OR) can be computed.
 
 > **NOTE:**
 >
 > **Definition 1.13 (Disease odds ratio)** For a disease $D$ and an exposure $E$, the **disease odds ratio** is the [odds](#def-odds) of disease in the exposed group divided by the odds of disease in the unexposed group:
 >
-> $$\text{ϙ}_{\omega}(D|E) \stackrel{\text{def}}{=}\frac{\omega(D|E)}{\omega(D|\neg E)}$$
+> $$\text{ϙ}_{\omega}(D \mid E) \stackrel{\text{def}}{=}\frac{\omega(D \mid E)}{\omega(D \mid\neg E)} \tag{1.99}$$
 
-In a [case-control study](#sec-CC-studies), disease status is not random, so we cannot validly compute or use the separate parts $\omega(D|E)$ and $\omega(D|\neg E)$ of the [disease odds ratio](#def-disease-OR).
+In a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study), the investigators choose how many diseased people to include, so we cannot validly compute or use the separate parts $\omega(D \mid E)$ and $\omega(D \mid\neg E)$ of the [disease odds ratio](#def-disease-OR).
 
 > **NOTE:**
 >
 > **Definition 1.14 (Exposure odds ratio)** For a disease $D$ and an exposure $E$, the **exposure odds ratio** is the [odds](#def-odds) of exposure in the diseased group divided by the odds of exposure in the non-diseased group:
 >
-> $$\text{ϙ}_{\omega}(E|D) \stackrel{\text{def}}{=}\frac{\omega(E|D)}{\omega(E|\neg D)}$$
+> $$\text{ϙ}_{\omega}(E \mid D) \stackrel{\text{def}}{=}\frac{\omega(E \mid D)}{\omega(E \mid\neg D)} \tag{1.100}$$
 
-We can still validly compute and use the [exposure odds ratio](#def-exposure-OR), because exposure can be treated as random.
-
-> **NOTE:**
->
-> **Example 1.32 (Exposure odds ratio in the OC-MI study)** For the OC-MI study, the estimated [exposure odds ratio](#def-exposure-OR) is:
->
-> $$\hat{\text{ϙ}}_{\omega}(OC|MI) =
-> \frac{\hat{\omega}(OC|MI)}{\hat{\omega}(OC|\neg MI)}$$
->
-> And these two [odds ratios](#def-OR), $\hat{\text{ϙ}}_{\omega}(MI|OC)$ and $\hat{\text{ϙ}}_{\omega}(OC|MI)$, are mathematically equivalent, as we saw in [Section 1.3.3.2](#sec-OR-props):
->
-> $$\hat{\text{ϙ}}_{\omega}(MI|OC) = \hat{\text{ϙ}}_{\omega}(OC|MI)$$
+We can still validly compute and use the [exposure odds ratio](#def-exposure-OR), because the investigators do not choose how many exposed people to include.
 
 > **NOTE:**
 >
-> **Exercise 1.24** Calculate the odds ratio of MI with respect to OC use, assuming that [Table 1.1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies). Confirm that the result is the same as in [Example 1.24](#exm-OR).
+> **Example 1.32 (Exposure odds ratio in the OC-MI study)**
+>
+> For the OC-MI study, the estimated [exposure odds ratio](#def-exposure-OR) is:
+>
+> $$\hat{\text{ϙ}}_{\omega}(OC \mid MI) =
+> \frac{\hat{\omega}(OC \mid MI)}{\hat{\omega}(OC \mid\neg MI)}
+> \tag{1.101}$$
+>
+> The [disease odds ratio](#def-disease-OR) has the same value, because [Theorem 1.12](#thm-or-swap) lets us swap the two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event):
+>
+> $$\hat{\text{ϙ}}_{\omega}(MI \mid OC) = \hat{\text{ϙ}}_{\omega}(OC \mid MI) \tag{1.102}$$
 
 > **NOTE:**
 >
-> *Solution*.
+> **Exercise 1.24 (The odds ratio from a case-control study)** Suppose that [Table 1.1](#tbl-oc-mi) comes from a [case-control study](#sec-CC-studies).
+>
+> Calculate the [odds ratio](#def-OR) of OC use with respect to MI, and confirm that it is the same as in [Example 1.24](#exm-OR).
+
+> **NOTE:**
+>
+> *Solution 1.23* (The odds ratio from a case-control study). [Table 1.4](#tbl-oc-mi2) repeats the [counts](https://morrison-lab.github.io/sds/data.html#def-count).
 >
 > > **NOTE:**
 > >
@@ -2383,15 +2388,50 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > > | No OC use |  7  | 9,993  | 10,000 |
 > > |   Total   | 20  | 14,980 | 15,000 |
 > >
-> > Table 1.4: Simulated data from study of oral contraceptive use and heart attack risk
+> > Table 1.4: Simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from a study of oral contraceptive (OC) use and myocardial infarction (MI)
 >
-> - $\omega(OC|MI) = P(OC|MI)/(1 - P(OC|MI)) = \frac{13}{7} = 1.857143$
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds](#def-odds) of OC use among women who had an MI are:
 >
-> - $\omega(OC|\neg MI) = P(OC|\neg MI)/(1 - P(OC|\neg MI)) = \frac{4987}{9993} = 0.499049$
+> $$\begin{aligned}
+> \hat{\omega}(OC \mid MI)
+> &= \frac{13 / 20}{7 / 20}
+> \\ &\quad \text{(proportion of users over proportion of non-users)}
+> \\ &= \frac{13}{7}
+> \\ &\quad \text{(cancel the group size)}
+> \\ &\approx 1.857
+> \\ &\quad \text{(divide)}
+> \end{aligned}
+> \tag{1.103}$$
 >
-> - $\text{ϙ}_{\omega}(OC|MI) = \frac{\omega(OC|MI)}{\omega(OC|\neg MI)} = \frac{13/7}{4987/9993} = 3.721361$
+> The estimated odds of OC use among women who had no MI are:
 >
-> This odds-ratio estimate is the same one we calculated in [Example 1.24](#exm-OR).
+> $$\begin{aligned}
+> \hat{\omega}(OC \mid\neg MI)
+> &= \frac{4987 / 14980}{9993 / 14980}
+> \\ &\quad \text{(proportion of users over proportion of non-users)}
+> \\ &= \frac{4987}{9993}
+> \\ &\quad \text{(cancel the group size)}
+> \\ &\approx 0.499
+> \\ &\quad \text{(divide)}
+> \end{aligned}
+> \tag{1.104}$$
+>
+> The estimated [exposure odds ratio](#def-exposure-OR) is:
+>
+> $$\begin{aligned}
+> \hat{\text{ϙ}}_{\omega}(OC \mid MI)
+> &= \frac{\hat{\omega}(OC \mid MI)}{\hat{\omega}(OC \mid\neg MI)}
+> \\ &\quad \text{(definition of the exposure odds ratio)}
+> \\ &= \frac{13 / 7}{4987 / 9993}
+> \\ &\quad \text{(substitute both odds)}
+> \\ &\approx 3.721
+> \\ &\quad \text{(divide)}
+> \end{aligned}
+> \tag{1.105}$$
+>
+> This [odds ratio](#def-OR) is the same one that we calculated in [Example 1.24](#exm-OR).
+
+The chapter on study designs shows why [sampling](../chapters/study-designs.llms.md#sec-control-sampling) people by their [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) keeps the [odds ratio](#def-OR).
 
 #### Odds Ratios in Cross-Sectional Studies
 
@@ -2399,7 +2439,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 - If the cross-sectional study is a stratified probability sample, then we can estimate prevalence, prevalence differences, prevalence ratios, and prevalence odds ratios using specialized methods for complex surveys [\[16\]](#ref-lumleyComplexSurveys2010).
 
-- If the study has sampling biases that we cannot adjust for with survey weights, such as in a convenience sample, then we need to treat it in the same way as a [case-control study](#sec-CC-studies), and we cannot validly estimate prevalence, prevalence differences, or prevalence ratios; we can only validly estimate prevalence *[odds](#def-odds)* ratios.
+- If the study has sampling biases that we cannot adjust for with survey weights, such as in a convenience sample, then we cannot validly estimate [prevalence](https://morrison-lab.github.io/sds/classification.html#def-prevalence), prevalence differences, or [prevalence ratios](../chapters/study-designs.llms.md#def-prevalence-ratio). We can validly estimate the prevalence *[odds](#def-odds)* [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) if the chance of being sampled depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) but not on the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure), as in a [case-control study](#sec-CC-studies). Otherwise, [the sampling can change the odds ratio too](../chapters/study-designs.llms.md#exm-or-sampled).
 
 ## 1.4 The logit and expit functions
 
@@ -2412,14 +2452,14 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > The **[log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)** of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds](#def-odds) $\omega$ of $A$ [\[17\]](#ref-wikipedia_log-odds). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\eta$ (“eta”):
 >
 > $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}}
-> \tag{1.99}$$
+> \tag{1.106}$$
 
 > **NOTE:**
 >
 > **Theorem 1.15 (The log-odds is the logarithm of the probability divided by one minus the probability)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$, neither 0 nor 1. Then the [log-odds](#def-logodds) $\eta$ of $A$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi$ divided by $1 - \pi$:
 >
 > $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
-> \tag{1.100}$$
+> \tag{1.107}$$
 
 > **NOTE:**
 >
@@ -2431,7 +2471,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
 > && \text{(odds as a function of probability)}
 > \end{aligned}
-> \tag{1.101}$$
+> \tag{1.108}$$
 
 > **NOTE:**
 >
@@ -2440,7 +2480,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > The **logit function**, [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\operatorname{logit}$, is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [odds function](#def-odds-fn) of a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ that is neither 0 nor 1 [\[17\]](#ref-wikipedia_log-odds), [\[18\]](#ref-wiktionary_logit):
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
-> \tag{1.102}$$
+> \tag{1.109}$$
 
 > **NOTE:**
 >
@@ -2452,7 +2492,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 
 > **NOTE:**
 >
-> *Solution 1.23* (Expand the logit function). Using [Definition 1.16](#def-logit-fn) and [Definition 1.10](#def-odds-fn):
+> *Solution 1.24* (Expand the logit function). Using [Definition 1.16](#def-logit-fn) and [Definition 1.10](#def-odds-fn):
 >
 > $$\begin{aligned}
 > {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
@@ -2461,25 +2501,25 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
 > && \text{(definition of the odds function)}
 > \end{aligned}
-> \tag{1.103}$$
+> \tag{1.110}$$
 
 > **NOTE:**
 >
 > **Theorem 1.16 (The logit function is the log of the probability divided by one minus the probability)** For a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ that is neither 0 nor 1, the [logit function](#def-logit-fn) is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi$ divided by $1 - \pi$:
 >
 > $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
-> \tag{1.104}$$
+> \tag{1.111}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof is the solution to [Exercise 1.25](#exr-prove-eq-logit), worked in [Solution 1.23](#sol-prove-eq-logit).
+> *Proof*. This proof is the solution to [Exercise 1.25](#exr-prove-eq-logit), worked in [Solution 1.24](#sol-prove-eq-logit).
 
 > **NOTE:**
 >
 > **Corollary 1.7 (The log-odds is the logit of the probability)** [Theorem 1.16](#thm-logit-function) implies that if $\pi$ is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), neither 0 nor 1, and $\eta$ is the corresponding [log-odds](#def-logodds), then the log-odds is the [logit](#def-logit-fn) of the probability:
 >
 > $$\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
-> \tag{1.105}$$
+> \tag{1.112}$$
 
 > **NOTE:**
 >
@@ -2491,7 +2531,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}
 > && \text{(expanded expression for logit, read right-to-left)}
 > \end{aligned}
-> \tag{1.106}$$
+> \tag{1.113}$$
 
 > **NOTE:**
 >
@@ -2508,7 +2548,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= 3
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.107}$$
+> \tag{1.114}$$
 >
 > [Corollary 1.7](#cor-logodds-logit) and [Theorem 1.16](#thm-logit-function) give the [log-odds](#def-logodds) of $A$:
 >
@@ -2525,7 +2565,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &\approx 1.0986
 > && \text{(evaluate the natural logarithm)}
 > \end{aligned}
-> \tag{1.108}$$
+> \tag{1.115}$$
 
 [Figure 1.4](#fig-logit) shows the [logit function](#def-logit-fn).
 
@@ -2552,7 +2592,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > print(logit_plot)
 > ```
 >
-> [![The logit function rises from left to right as p goes from 0 to 1. It crosses 0 at p = 0.5. It is steep near both ends, where arrows show that it goes to minus infinity at 0 and to infinity at 1.](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png "Figure 1.4: The logit function {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}. It is 0 at \pi= 0.5. It takes every value from -\infty to \infty.")
+> [![The logit function rises from left to right as p goes from 0 to 1. It crosses 0 at p = 0.5. It is steep near both ends, where arrows show that it goes to minus infinity at 0 and to infinity at 1.](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-9-1.png "Figure 1.4: The logit function {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}. It is 0 at \pi= 0.5. It takes every value from -\infty to \infty.")
 >
 > Figure 1.4: The [logit function](#def-logit-fn) ${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}$. It is 0 at $\pi= 0.5$. It takes every value from $-\infty$ to $\infty$.
 
@@ -2563,7 +2603,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > **Lemma 1.3 (The odds are the exponential of the log-odds)** Let $\omega$ be the [odds](#def-odds) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the odds are the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the log-odds:
 >
 > $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
-> \tag{1.109}$$
+> \tag{1.116}$$
 
 > **NOTE:**
 >
@@ -2576,11 +2616,11 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= \omega
 > && \text{(the exponential undoes the logarithm)}
 > \end{aligned}
-> \tag{1.110}$$
+> \tag{1.117}$$
 
 > **NOTE:**
 >
-> **Example 1.34 (Adding 2 to the log-odds multiplies the odds by 7.39)** [Table 1.5](#tbl-odds-from-logodds) uses [Equation 1.109](#eq-odds-from-logodds) to compute the [odds](#def-odds) at five values of the [log-odds](#def-logodds).
+> **Example 1.34 (Adding 2 to the log-odds multiplies the odds by 7.39)** [Table 1.5](#tbl-odds-from-logodds) uses [Equation 1.116](#eq-odds-from-logodds) to compute the [odds](#def-odds) at five values of the [log-odds](#def-logodds).
 >
 > > **NOTE:**
 > >
@@ -2631,7 +2671,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > **Theorem 1.17 (The probability of an event is a function of its log-odds)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the probability is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the log-odds, divided by 1 plus that exponential:
 >
 > $$\pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
-> \tag{1.111}$$
+> \tag{1.118}$$
 
 > **NOTE:**
 >
@@ -2644,13 +2684,13 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
 > && \text{(substitute } \omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{1.112}$$
+> \tag{1.119}$$
 >
 > The first step is [Theorem 1.9](#thm-odds-to-prob), and the second is [Lemma 1.3](#lem-odds-from-logodds).
 
 > **NOTE:**
 >
-> **Example 1.35 (Equal steps in the log-odds are unequal steps in the probability)** [Table 1.6](#tbl-prob-from-logodds) uses [Equation 1.111](#eq-prob-from-logodds) to compute the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at the five values of the [log-odds](#def-logodds) in [Example 1.34](#exm-odds-from-logodds).
+> **Example 1.35 (Equal steps in the log-odds are unequal steps in the probability)** [Table 1.6](#tbl-prob-from-logodds) uses [Equation 1.118](#eq-prob-from-logodds) to compute the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at the five values of the [log-odds](#def-logodds) in [Example 1.34](#exm-odds-from-logodds).
 >
 > > **NOTE:**
 > >
@@ -2703,7 +2743,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > The **[expit function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function)** of a [log-odds](#def-logodds) $\eta$, also known as the **inverse-logit function** or **logistic function**, is the [inverse-odds](#def-inv-odds) of the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of $\eta$ [\[19\]](#ref-wikipedia_expit), [\[20\]](#ref-wiktionary_logistic_function), [\[21\]](#ref-wiktionary_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\operatorname{expit}$:
 >
 > $${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> \tag{1.113}$$
+> \tag{1.120}$$
 
 [Figure 1.7](#fig-expit-plot) graphs the [expit function](#def-expit).
 
@@ -2729,7 +2769,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > print(expit_plot)
 > ```
 >
-> [![The expit function rises in an S shape from near 0 at log-odds -8 to near 1 at log-odds 8. It crosses probability 0.5 at log-odds 0, where it is steepest. Arrows at both ends show that the curve continues.](binary-outcome-associations_files/figure-html/unnamed-chunk-11-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-11-1.png "Figure 1.7: The expit function {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}. It is 0.5 at \eta= 0 and stays between 0 and 1.")
+> [![The expit function rises in an S shape from near 0 at log-odds -8 to near 1 at log-odds 8. It crosses probability 0.5 at log-odds 0, where it is steepest. Arrows at both ends show that the curve continues.](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png)](binary-outcome-associations_files/figure-html/unnamed-chunk-10-1.png "Figure 1.7: The expit function {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}. It is 0.5 at \eta= 0 and stays between 0 and 1.")
 >
 > Figure 1.7: The [expit function](#def-expit) ${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}$. It is 0.5 at $\eta= 0$ and stays between 0 and 1.
 
@@ -2746,11 +2786,11 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 > && \text{(second expression as a power)}
 > \end{aligned}
-> \tag{1.114}$$
+> \tag{1.121}$$
 
 > **NOTE:**
 >
-> *Proof*. We start with the first [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.114](#eq-expit-expressions), which comes from the definitions:
+> *Proof*. We start with the first [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.121](#eq-expit-expressions), which comes from the definitions:
 >
 > $$\begin{aligned}
 > {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
@@ -2759,9 +2799,9 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}
 > && \text{(definition of the inverse odds)}
 > \end{aligned}
-> \tag{1.115}$$
+> \tag{1.122}$$
 >
-> The second expression in [Equation 1.114](#eq-expit-expressions) uses [Lemma 1.1](#lem-invodds-simplified), which applies because ${\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ is positive:
+> The second expression in [Equation 1.121](#eq-expit-expressions) uses [Lemma 1.1](#lem-invodds-simplified), which applies because ${\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ is positive:
 >
 > $$\begin{aligned}
 > {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
@@ -2774,13 +2814,13 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 > && \text{(reciprocal as a power of } -1 \text{)}
 > \end{aligned}
-> \tag{1.116}$$
+> \tag{1.123}$$
 
 > **NOTE:**
 >
 > **Example 1.36 (The second expression also works for very large log-odds)**
 >
-> At $\eta= 2$ the two [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.114](#eq-expit-expressions) give the same number. At $\eta= 800$ the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) ${\operatorname{exp}\mathopen{}\left\{800\right\}\mathclose{}}$ is too large for the computer to store, so R replaces it by infinity:
+> At $\eta= 2$ the two [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 1.121](#eq-expit-expressions) give the same number. At $\eta= 800$ the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) ${\operatorname{exp}\mathopen{}\left\{800\right\}\mathclose{}}$ is too large for the computer to store, so R replaces it by infinity:
 >
 > Show R code
 >
@@ -2804,7 +2844,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > **Theorem 1.19 (The probability of an event is the expit of its log-odds)** Let $\pi$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$ that is neither certain nor impossible, and let $\eta$ be the [log-odds](#def-logodds) of $A$. Then the probability is the [expit](#def-expit) of the log-odds:
 >
 > $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
-> \tag{1.117}$$
+> \tag{1.124}$$
 
 > **NOTE:**
 >
@@ -2815,7 +2855,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}
 > && \text{(first expression for the expit function)}
 > \end{aligned}
-> \tag{1.118}$$
+> \tag{1.125}$$
 >
 > The first step is [Theorem 1.17](#thm-prob-from-logodds), and the second is [Theorem 1.18](#thm-expit-expressions).
 
@@ -2836,7 +2876,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\ &= 0.75
 > && \text{(divide: } 3/4 = 0.75\text{)}
 > \end{aligned}
-> \tag{1.119}$$
+> \tag{1.126}$$
 >
 > [Figure 1.8](#fig-expit-numeric) marks this pair of values on the curve of the [expit](#def-expit) function.
 >
@@ -2876,7 +2916,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > \\
 > {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
 > \end{aligned}
-> \tag{1.120}$$
+> \tag{1.127}$$
 
 > **NOTE:**
 >
@@ -2896,7 +2936,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= \eta
 > && \text{(logarithm inverts exponential)}
 > \end{aligned}
-> \tag{1.121}$$
+> \tag{1.128}$$
 >
 > The expit of the logit of a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is that probability:
 >
@@ -2914,9 +2954,9 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= \pi
 > && \text{(inverse-odds inverts odds)}
 > \end{aligned}
-> \tag{1.122}$$
+> \tag{1.129}$$
 >
-> The third step of [Equation 1.121](#eq-logit-of-expit) and the last step of [Equation 1.122](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
+> The third step of [Equation 1.128](#eq-logit-of-expit) and the last step of [Equation 1.129](#eq-expit-of-logit) use [Corollary 1.4](#cor-invodds-odds-inv). The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) and the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) are [inverses of each other](https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse).
 
 > **NOTE:**
 >
@@ -2932,7 +2972,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= 0.75
 > && \text{(the expit of } {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}} \text{)}
 > \end{aligned}
-> \tag{1.123}$$
+> \tag{1.130}$$
 >
 > In the other order, the starting number is ${\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}$:
 >
@@ -2944,7 +2984,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= {\operatorname{log}\mathopen{}\left\{3\right\}\mathclose{}}
 > && \text{(the logit of 0.75)}
 > \end{aligned}
-> \tag{1.124}$$
+> \tag{1.131}$$
 
 ### 1.4.3 Diagram of expit and logit
 

@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-30: 13:41:33 (UTC)
+Last modified: 2026-12-30: 23:03:44 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -263,42 +263,284 @@ The [Durbin-Watson test](#def-durbin-watson-diagnostic) assumes [AR(1) errors](#
 >
 > This value is well under 2, the value for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) residuals, because consecutive residuals are positively [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
 
-# 3 The Breusch-Godfrey test
+# 3 Standard errors with correlated errors
+
+The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of a [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) assumes [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean). With [autoregressive errors](#def-autoregressive-errors) of order 1, the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [differs from](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the usual one by a factor that we can calculate.
 
 > **NOTE:**
 >
-> **Definition 3.1 (Breusch-Godfrey regression)**
+> **Proposition 3.1 (The correlation of first-order autoregressive errors is a power of their coefficient)** Suppose that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_t$ of a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are [autoregressive of order 1](#def-autoregressive-errors) with a [coefficient](#def-autoregressive-errors) $\rho_1$ whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is less than 1. Suppose also that every error has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and that each new [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) term $u_t$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the errors before it.
 >
-> The **Breusch-Godfrey regression** of order $p$ is the [ordinary least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) regression of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $\hat{\varepsilon}_t$ on the model’s original [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and the $p$ previous residuals $\hat{\varepsilon}_{t-1}, \ldots, \hat{\varepsilon}_{t-p}$ [\[6\]](#ref-wikipedia_breusch-godfrey), [\[7\]](#ref-wiktionary_regression). Residuals from before the first [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are set to zero.
+> For $k = 0, 1, 2, \ldots$, the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) and the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of two errors that are $k$ positions apart are:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(\varepsilon_{t+k}, \varepsilon_t\right)\mathclose{}} &= \sigma^2\rho_1^k
+> \\
+> {\operatorname{Corr}\mathopen{}\left(\varepsilon_{t+k}, \varepsilon_t\right)\mathclose{}} &= \rho_1^k
+> \end{aligned}
+> \tag{3.1}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $v_k$ be the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of $\varepsilon_{t+k}$ and $\varepsilon_t$. The covariance of an [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) with itself is its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance):
+>
+> $$v_0 = \sigma^2 \tag{3.2}$$
+>
+> For $k \ge 1$:
+>
+> $$\begin{aligned}
+> v_k
+> &= {\mathbb{E}\mathopen{}\left[\varepsilon_{t+k} \varepsilon_t\right]\mathclose{}}
+> && \text{(both means are 0)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\rho_1 \varepsilon_{t+k-1} + u_{t+k}\right)\mathclose{} \varepsilon_t\right]\mathclose{}}
+> && \text{(order 1 model)}
+> \\
+> &= \rho_1 {\mathbb{E}\mathopen{}\left[\varepsilon_{t+k-1} \varepsilon_t\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[u_{t+k} \varepsilon_t\right]\mathclose{}}
+> && \text{(linearity of expectation)}
+> \\
+> &= \rho_1 v_{k-1} + {\mathbb{E}\mathopen{}\left[u_{t+k} \varepsilon_t\right]\mathclose{}}
+> && \text{(definition of } v_{k-1} \text{)}
+> \\
+> &= \rho_1 v_{k-1} + {\mathbb{E}\mathopen{}\left[u_{t+k}\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[\varepsilon_t\right]\mathclose{}}
+> && \text{(independence)}
+> \\
+> &= \rho_1 v_{k-1}
+> && \text{(the errors have mean 0)}
+> \end{aligned}
+> \tag{3.3}$$
+>
+> The first step uses [Theorem 1 in Covariance and correlation (Probability for Data Science)](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov). Each step back in time multiplies the covariance by $\rho_1$. After $k$ steps, the covariance is $v_0$ multiplied by $\rho_1^k$:
+>
+> $$\begin{aligned}
+> v_k
+> &= \rho_1^k v_0
+> && \text{(repeat } k \text{ times)}
+> \\
+> &= \sigma^2\rho_1^k
+> && \text{(substitute } v_0 \text{)}
+> \end{aligned}
+> \tag{3.4}$$
+>
+> The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is the covariance divided by the product of the two [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd):
+>
+> $$\begin{aligned}
+> {\operatorname{Corr}\mathopen{}\left(\varepsilon_{t+k}, \varepsilon_t\right)\mathclose{}}
+> &= \frac{\sigma^2\rho_1^k}{\sigma\cdot \sigma}
+> && \text{(definition of correlation)}
+> \\
+> &= \rho_1^k
+> && \text{(cancel } \sigma^2\text{)}
+> \end{aligned}
+> \tag{3.5}$$
+
+> **NOTE:**
+>
+> **Example 3.1 (Correlation of the errors for Nile flows several years apart)**
+>
+> In [Example 2.1](#exm-durbin-watson-nile), the [lag-1 residual autocorrelation](#def-resid-autocorrelation) is $r_1 = 0.375$. Suppose that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [autoregressive of order 1](#def-autoregressive-errors) with $\rho_1 = r_1$. According to [Proposition 3.1](#prp-ar1-error-correlation), the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the errors is:
+>
+> - 0.375 for flows one year apart
+> - $0.375^2 \approx 0.14$ for flows two years apart
+> - $0.375^5 \approx 0.007$ for flows five years apart
+
+> **NOTE:**
+>
+> **Definition 3.1 (Autocorrelation of a covariate)**
+>
+> Let $x_1, \ldots, x_n$ be the values of a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in ordered [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and suppose that they are not all equal. The **autocorrelation of the covariate at lag** $k$ is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) that describes how strongly each value resembles the one $k$ positions later [\[4\]](#ref-wiktionary_autocorrelation):
+>
+> $$a_k \stackrel{\text{def}}{=}\frac{\sum_{t=1}^{n- k} {\mathopen{}\left(x_t - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(x_{t+k} - {\bar{x}}\right)\mathclose{}}}{\sum_{t=1}^n {\mathopen{}\left(x_t - {\bar{x}}\right)\mathclose{}}^2}
+> \tag{3.6}$$
+>
+> Here ${\bar{x}}$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the covariate. The lag $k$ is a whole number from 1 to $n- 1$.
+
+> **NOTE:**
+>
+> **Example 3.2 (Autocorrelation of the years in the Nile data)**
+>
+> The [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in [Example 2.1](#exm-durbin-watson-nile) is the year, from 1871 to 1970. We calculate its [autocorrelation](#def-covariate-autocorrelation) at every lag, and print the ones at lags 1, 2, and 50:
+>
+> Show R code
+>
+> ``` downlit
+> nile_year <- 1871:1970
+> nile_centered <- nile_year - mean(nile_year)
+> nile_spread <- sum(nile_centered^2)
+> year_autocorrelation <- function(lag) {
+>   earlier <- head(nile_centered, -lag)
+>   later <- tail(nile_centered, -lag)
+>   sum(earlier * later) / nile_spread
+> }
+> nile_lag <- 1:99
+> nile_year_ac <- purrr::map_dbl(nile_lag, year_autocorrelation)
+>
+> shown_lags <- c(1, 2, 50)
+> nile_year_ac[shown_lags]
+> #> [1]  0.970000  0.940012 -0.250075
+> ```
+>
+> At short lags, the autocorrelation is close to 1, because the years rise steadily. At lag 50, it is negative, because each early year is paired with a late one.
+
+> **NOTE:**
+>
+> **Theorem 3.1 (The variance of the slope estimate is the usual variance times a factor that depends on the autocorrelation)** In a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) for ordered [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $t = 1, \ldots, n$, suppose that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) satisfy the conditions of [Proposition 3.1](#prp-ar1-error-correlation). Suppose also that the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $x_t$ are constants that are not all equal. Let $S_{xx}$ be their [centered sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-centered-sums), and let $a_k$ be their [autocorrelation](#def-covariate-autocorrelation) at lag $k$.
+>
+> The [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\beta}_{x}$ of the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ has the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(\hat{\beta}_{x}\right)\mathclose{}}$, which is:
+>
+> $${\operatorname{Var}\mathopen{}\left(\hat{\beta}_{x}\right)\mathclose{}} = \frac{\sigma^2}{S_{xx}} \mathopen{}\left(1 + 2 \sum_{k=1}^{n- 1} \rho_1^k a_k\right)\mathclose{}
+> \tag{3.7}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $c_t = {\mathopen{}\left(x_t - {\bar{x}}\right)\mathclose{}}$ be the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of $x_t$ from the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{x}}$. The [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#thm-ols-slr) of the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ is $\hat{\beta}_{x} = S_{xy}/ S_{xx}$. The deviations $c_t$ [add up to 0](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sum-deviations-zero), so the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is $S_{xy}= \sum_{t=1}^n c_t Y_t$. Each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_t$ is a constant plus the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_t$, so two outcomes have the same [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) as their errors:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\hat{\beta}_{x}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\frac{1}{S_{xx}} \sum_{t=1}^n c_t Y_t\right)\mathclose{}}
+> \\
+> &\quad \text{(least squares estimate)}
+> \\
+> &= \frac{1}{S_{xx}^2} \sum_{s=1}^n \sum_{t=1}^n c_s c_t {\operatorname{Cov}\mathopen{}\left(\varepsilon_s, \varepsilon_t\right)\mathclose{}}
+> \\
+> &\quad \text{(variance of a linear combination)}
+> \\
+> &= \frac{\sigma^2}{S_{xx}^2} \sum_{s=1}^n \sum_{t=1}^n c_s c_t \rho_1^{\mathopen{}\left|s - t\right|\mathclose{}}
+> \\
+> &\quad \text{(covariance of the errors)}
+> \\
+> &= \frac{\sigma^2}{S_{xx}^2} \mathopen{}\left(\sum_{t=1}^n c_t^2 + 2 \sum_{k=1}^{n- 1} \rho_1^k \sum_{t=1}^{n- k} c_t c_{t+k}\right)\mathclose{}
+> \\
+> &\quad \text{(group the terms by their lag } k \text{)}
+> \\
+> &= \frac{\sigma^2}{S_{xx}^2} \mathopen{}\left(S_{xx}+ 2 \sum_{k=1}^{n- 1} \rho_1^k a_k S_{xx}\right)\mathclose{}
+> \\
+> &\quad \text{(definitions of } S_{xx}\text{ and } a_k \text{)}
+> \\
+> &= \frac{\sigma^2}{S_{xx}} \mathopen{}\left(1 + 2 \sum_{k=1}^{n- 1} \rho_1^k a_k\right)\mathclose{}
+> \\
+> &\quad \text{(factor out } S_{xx}\text{)}
+> \end{aligned}
+> \tag{3.8}$$
+>
+> The second step uses [Theorem 3 in Covariance matrices (Probability for Data Science)](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom). The third step uses [Equation 3.1](#eq-ar1-error-correlation). In the fourth step, each [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of positions $k$ apart appears twice, once in each order.
+
+> **NOTE:**
+>
+> **Example 3.3 (Standard error of the trend in the Nile river flow)**
+>
+> We continue [Example 3.2](#exm-covariate-autocorrelation-nile). We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the factor in [Theorem 3.1](#thm-slope-variance-ar1) by using the [lag-1 residual autocorrelation](#def-resid-autocorrelation) $r_1$ in place of $\rho_1$. For comparison, [`nlme::gls()`](https://rdrr.io/pkg/nlme/man/gls.html) estimates the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) and $\rho_1$ together:
+>
+> Show R code
+>
+> ``` downlit
+> nile_flow <- as.numeric(Nile)
+> nile_data <- tibble::tibble(
+>   flow = nile_flow,
+>   year = nile_year
+> )
+> nile_factor <- 1 + 2 * sum(nile_r1^nile_lag * nile_year_ac)
+>
+> nile_ols <- lm(flow ~ year, data = nile_data)
+> nile_ols_row <- broom::tidy(nile_ols) |>
+>   dplyr::filter(term == "year")
+> nile_se <- nile_ols_row$std.error
+> nile_se_ar1 <- nile_se * sqrt(nile_factor)
+>
+> nile_ar1 <- nlme::corAR1(form = ~year)
+> nile_gls <- nlme::gls(
+>   flow ~ year,
+>   data = nile_data,
+>   correlation = nile_ar1
+> )
+> nile_gls_table <- summary(nile_gls)$tTable
+> nile_gls_slope <- nile_gls_table["year", "Value"]
+> nile_gls_se <- nile_gls_table["year", "Std.Error"]
+>
+> nile_factor
+> #> [1] 2.14214
+> ```
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) factor is 2.14, so the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from [`lm()`](https://rdrr.io/r/stats/lm.html) is too small by a factor of $\sqrt{2.14} \approx 1.46$. In [Table 3.1](#tbl-slope-variance-ar1-nile), the corrected standard error is close to the one from [`nlme::gls()`](https://rdrr.io/pkg/nlme/man/gls.html).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > nile_methods <- c(
+> >   "Independent errors: lm()",
+> >   "Autoregressive errors: the theorem, with the residuals' autocorrelation",
+> >   "Autoregressive errors: nlme::gls()"
+> > )
+> > nile_ols_slope <- nile_ols_row$estimate
+> > nile_slopes <- c(nile_ols_slope, nile_ols_slope, nile_gls_slope)
+> > nile_ses <- c(nile_se, nile_se_ar1, nile_gls_se)
+> > nile_headings <- c(
+> >   "Assumption and method", "Slope", "Standard error"
+> > )
+> > tibble::tibble(
+> >   method = nile_methods,
+> >   slope = nile_slopes,
+> >   se = nile_ses
+> > ) |>
+> >   knitr::kable(digits = 2, col.names = nile_headings)
+> > ```
+> >
+> > | Assumption and method | Slope | Standard error |
+> > |:---|---:|---:|
+> > | Independent errors: lm() | -2.71 | 0.52 |
+> > | Autoregressive errors: the theorem, with the residuals’ autocorrelation | -2.71 | 0.76 |
+> > | Autoregressive errors: nlme::gls() | -2.76 | 0.79 |
+> >
+> > Table 3.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) yearly change in the flow of the Nile (in 100 million cubic meters), and its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error), under two assumptions about the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
+
+> **NOTE:**
+>
+> *Remark 3.1* (The usual standard error is often too small for data ordered by time).
+>
+> The size of the factor in [Theorem 3.1](#thm-slope-variance-ar1) depends on the signs of $\rho_1$ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) at short lags:
+>
+> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
+> - **No autocorrelation of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean):** $\rho_1$ is 0, so the factor is 1.
+> - **Opposite signs:** the factor can be less than 1.
+
+# 4 The Breusch-Godfrey test
+
+> **NOTE:**
+>
+> **Definition 4.1 (Breusch-Godfrey regression)**
+>
+> The **Breusch-Godfrey regression** of order $p$ is the [ordinary least-squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) regression of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $\hat{\varepsilon}_t$ on the model’s original [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and the $p$ previous residuals $\hat{\varepsilon}_{t-1}, \ldots, \hat{\varepsilon}_{t-p}$ [\[7\]](#ref-wikipedia_breusch-godfrey), [\[8\]](#ref-wiktionary_regression). Residuals from before the first [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are set to zero.
 >
 > $$\hat{\varepsilon}_t = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_t \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} + \sum_{j=1}^{p} \rho_j \hat{\varepsilon}_{t-j} + v_t
-> \tag{3.1}$$
+> \tag{4.1}$$
 >
 > Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$ and $\rho_1, \ldots, \rho_p$ are the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of this regression, and $v_t$ is its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
 
 > **NOTE:**
 >
-> **Definition 3.2 (Breusch-Godfrey statistic)**
+> **Definition 4.2 (Breusch-Godfrey statistic)**
 >
-> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) [\[6\]](#ref-wikipedia_breusch-godfrey), [\[8\]](#ref-breusch1978testing), [\[9\]](#ref-godfrey1978testing), [\[10\]](#ref-wiktionary_statistic):
+> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) [\[7\]](#ref-wikipedia_breusch-godfrey), [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing), [\[11\]](#ref-wiktionary_statistic):
 >
 > $$\text{BG} \stackrel{\text{def}}{=}nR^2_{\text{BG}}
-> \tag{3.2}$$
+> \tag{4.2}$$
 
 > **NOTE:**
 >
-> **Theorem 3.1 (The Breusch-Godfrey statistic is approximately chi-squared when the errors are independent)**
+> **Theorem 4.1 (The Breusch-Godfrey statistic is approximately chi-squared when the errors are independent)**
 >
-> Suppose the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [autoregressive of order](#def-autoregressive-errors) $p$. Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that $\rho_1, \ldots, \rho_p$ are all zero, the [Breusch-Godfrey statistic](#def-breusch-godfrey-diagnostic) has approximately a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $p$ degrees of freedom in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) [\[8\]](#ref-breusch1978testing), [\[9\]](#ref-godfrey1978testing):
+> Suppose the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are [autoregressive of order](#def-autoregressive-errors) $p$. Under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that $\rho_1, \ldots, \rho_p$ are all zero, the [Breusch-Godfrey statistic](#def-breusch-godfrey-diagnostic) has approximately a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $p$ degrees of freedom in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing):
 >
 > $$\text{BG} \ \dot{\sim} \ \chi^2_p
-> \tag{3.3}$$
+> \tag{4.3}$$
 
 The proof uses large-sample theory that is beyond the scope of these notes.
 
 > **NOTE:**
 >
-> **Example 3.1 (Breusch-Godfrey test for the Nile river flow)**
+> **Example 4.1 (Breusch-Godfrey test for the Nile river flow)**
 >
 > We fit the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order 4 to the Nile [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) from [Example 2.1](#exm-durbin-watson-nile), and compare the result with [`lmtest::bgtest()`](https://rdrr.io/pkg/lmtest/man/bgtest.html):
 >
@@ -334,27 +576,27 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > &\approx 15.943
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{3.4}$$
+> \tag{4.4}$$
 >
-> By [Theorem 3.1](#thm-breusch-godfrey-null), we compare this value with a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with 4 degrees of freedom. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.0031, which matches the output of `bgtest()`. This small value suggests that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+> By [Theorem 4.1](#thm-breusch-godfrey-null), we compare this value with a [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with 4 degrees of freedom. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.0031, which matches the output of `bgtest()`. This small value suggests that the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
-# 4 Choosing diagnostics
+# 5 Choosing diagnostics
 
 > **NOTE:**
 >
-> **Definition 4.1 (Common diagnostics for independence)**
+> **Definition 5.1 (Common diagnostics for independence)**
 >
 > 1.  [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus observation order (or time) plots: patterns, runs, or drifts can indicate dependence [\[1, Ch. 12\]](#ref-kutner2005applied).
 >
-> 2.  Correlograms: plot the sample autocorrelation function (ACF), and often the partial autocorrelation function (PACF), to look for serial structure [\[11\]](#ref-venables2002modern).
+> 2.  Correlograms: plot the sample autocorrelation function (ACF), and often the partial autocorrelation function (PACF), to look for serial structure [\[12\]](#ref-venables2002modern).
 >
 > 3.  [Durbin-Watson test](#def-durbin-watson-diagnostic): tests for first-order serial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) in regression residuals [\[1, Ch. 12\]](#ref-kutner2005applied), [\[2, Ch. 8\]](#ref-chatterjee2015regression).
 >
-> 4.  [Breusch-Godfrey test](#def-breusch-godfrey-diagnostic): tests for higher-order serial correlation, and is more flexible than Durbin-Watson in many regression settings [\[8\]](#ref-breusch1978testing), [\[9\]](#ref-godfrey1978testing).
+> 4.  [Breusch-Godfrey test](#def-breusch-godfrey-diagnostic): tests for higher-order serial correlation, and is more flexible than Durbin-Watson in many regression settings [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing).
 
 > **NOTE:**
 >
-> **Example 4.1 (Simulated example for independence diagnostics)** The following simulation generates ordered data with positively autocorrelated errors. This serial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail. We generate [AR(1) errors](#def-autoregressive-errors) with [coefficient](#def-autoregressive-errors) 0.7.
+> **Example 5.1 (Simulated example for independence diagnostics)** The following simulation generates ordered data with positively autocorrelated errors. This serial [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) creates a setting where [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) should fail. We generate [AR(1) errors](#def-autoregressive-errors) with [coefficient](#def-autoregressive-errors) 0.7.
 >
 > ``` downlit
 > set.seed(204)
@@ -393,7 +635,7 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > #> F-statistic: 87.7 on 1 and 118 DF,  p-value: 6.36e-16
 > ```
 >
-> [Figure 4.1](#fig-independence-resid-order) plots the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order. They tend to stay on one side of zero for several observations in succession instead of switching sides often:
+> [Figure 5.1](#fig-independence-resid-order) plots the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order. They tend to stay on one side of zero for several observations in succession instead of switching sides often:
 >
 > > **NOTE:**
 > >
@@ -413,11 +655,11 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > >   )
 > > ```
 > >
-> > [![Line plot of 120 residuals in observation order, with a dashed line at 0. The line stays on one side of 0 for long runs, such as mostly above 0 from about observation 7 to 34 and mostly below 0 from about 36 to 68.](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png "Figure 4.1: Residuals versus observation order for simulated data with AR(1) errors")
+> > [![Line plot of 120 residuals in observation order, with a dashed line at 0. The line stays on one side of 0 for long runs, such as mostly above 0 from about observation 7 to 34 and mostly below 0 from about 36 to 68.](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-resid-order-plot-1.png "Figure 5.1: Residuals versus observation order for simulated data with AR(1) errors")
 > >
-> > Figure 4.1: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order for simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with [AR(1) errors](#def-autoregressive-errors)
+> > Figure 5.1: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) order for simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with [AR(1) errors](#def-autoregressive-errors)
 >
-> [Figure 4.2](#fig-independence-correlogram) shows the correlogram diagnostics. The autocorrelations are positive at short lags and shrink gradually, while the partial autocorrelation is large at lag 1 and small at later lags, the pattern of an AR(1) process:
+> [Figure 5.2](#fig-independence-correlogram) shows the correlogram diagnostics. The autocorrelations are positive at short lags and shrink gradually, while the partial autocorrelation is large at lag 1 and small at later lags, the pattern of an AR(1) process:
 >
 > > **NOTE:**
 > >
@@ -437,9 +679,9 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > > par(old_par)
 > > ```
 > >
-> > [![Two bar plots by lag. The autocorrelations fall gradually from about 0.6 at lag 1 and are inside the dashed limits from lag 5 on. The partial autocorrelation is about 0.6 at lag 1, and at later lags the values stay near or inside the limits.](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png)](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png "Figure 4.2: Autocorrelation function (left) and partial autocorrelation function (right) of the residuals for the simulated data")
+> > [![Two bar plots by lag. The autocorrelations fall gradually from about 0.6 at lag 1 and are inside the dashed limits from lag 5 on. The partial autocorrelation is about 0.6 at lag 1, and at later lags the values stay near or inside the limits.](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png)](independence-diagnostics_files/figure-html/independence-correlogram-plot-1.png "Figure 5.2: Autocorrelation function (left) and partial autocorrelation function (right) of the residuals for the simulated data")
 > >
-> > Figure 4.2: Autocorrelation function (left) and partial autocorrelation function (right) of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for the simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> > Figure 5.2: Autocorrelation function (left) and partial autocorrelation function (right) of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) for the simulated [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 >
 > [Durbin-Watson](#def-durbin-watson-diagnostic) and [Breusch-Godfrey](#def-breusch-godfrey-diagnostic) tests:
 >
@@ -463,7 +705,7 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 
 > **NOTE:**
 >
-> **Example 4.2 (Real-data examples for independence diagnostics)** We can also run the same diagnostics on real ordered data sets.
+> **Example 5.2 (Real-data examples for independence diagnostics)** We can also run the same diagnostics on real ordered data sets.
 >
 > ##### Nile annual river flow
 >
@@ -509,7 +751,7 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > #> LM test = 15.94, df = 4, p-value = 0.0031
 > ```
 >
-> In [Figure 4.3](#fig-independence-real-nile-resid-order), the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are mostly positive in the late 1800s, mostly negative in the early 1900s, and mostly positive again in the most recent years:
+> In [Figure 5.3](#fig-independence-real-nile-resid-order), the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) are mostly positive in the late 1800s, mostly negative in the early 1900s, and mostly positive again in the most recent years:
 >
 > > **NOTE:**
 > >
@@ -529,9 +771,9 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 > >   )
 > > ```
 > >
-> > [![Line plot of residuals against year from 1871 to 1970, with a dashed line at 0. The residuals are mostly positive before 1899, mostly negative until about 1945, and mostly positive until the mid-1960s. The lowest residual, near -480, is in 1913.](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png "Figure 4.3: Residuals versus year for the linear model of annual Nile flow")
+> > [![Line plot of residuals against year from 1871 to 1970, with a dashed line at 0. The residuals are mostly positive before 1899, mostly negative until about 1945, and mostly positive until the mid-1960s. The lowest residual, near -480, is in 1913.](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png)](independence-diagnostics_files/figure-html/independence-real-nile-resid-order-plot-1.png "Figure 5.3: Residuals versus year for the linear model of annual Nile flow")
 > >
-> > Figure 4.3: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus year for the linear model of annual Nile flow
+> > Figure 5.3: [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) versus year for the linear model of annual Nile flow
 >
 > ##### Mauna Loa atmospheric carbon dioxide (`co2`)
 >
@@ -579,7 +821,7 @@ The proof uses large-sample theory that is beyond the scope of these notes.
 >
 > For both real-data examples, the diagnostics indicate residual dependence, consistent with their time-ordered structure.
 
-No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design [\[1, Ch. 12\]](#ref-kutner2005applied), [\[12, Ch. 7\]](#ref-draper2014applied).
+No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design [\[1, Ch. 12\]](#ref-kutner2005applied), [\[13, Ch. 7\]](#ref-draper2014applied).
 
 # References
 
@@ -605,29 +847,33 @@ Wikipedia contributors, “Durbin-watson statistic — Wikipedia, the free encyc
 
 \[6\]
 
-Wikipedia contributors, “Breusch-godfrey — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Breusch-Godfrey>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[7\]
 
-Wiktionary contributors, “Regression — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/regression>
+Wikipedia contributors, “Breusch-godfrey — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Breusch-Godfrey>
 
 \[8\]
 
-T. S. Breusch, “Testing for autocorrelation in dynamic linear models,” *Australian Economic Papers*, vol. 17, no. 31, pp. 334–355, 1978, doi: [10.1111/j.1467-8454.1978.tb00635.x](https://doi.org/10.1111/j.1467-8454.1978.tb00635.x).
+Wiktionary contributors, “Regression — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/regression>
 
 \[9\]
 
-L. G. Godfrey, “Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables,” *Econometrica*, vol. 46, no. 6, pp. 1293–1301, 1978, doi: [10.2307/1913829](https://doi.org/10.2307/1913829).
+T. S. Breusch, “Testing for autocorrelation in dynamic linear models,” *Australian Economic Papers*, vol. 17, no. 31, pp. 334–355, 1978, doi: [10.1111/j.1467-8454.1978.tb00635.x](https://doi.org/10.1111/j.1467-8454.1978.tb00635.x).
 
 \[10\]
 
-Wiktionary contributors, “Statistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/statistic>
+L. G. Godfrey, “Testing against general autoregressive and moving average error models when the regressors include lagged dependent variables,” *Econometrica*, vol. 46, no. 6, pp. 1293–1301, 1978, doi: [10.2307/1913829](https://doi.org/10.2307/1913829).
 
 \[11\]
 
-W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+Wiktionary contributors, “Statistic — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/statistic>
 
 \[12\]
+
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+
+\[13\]
 
 N. R. Draper and H. Smith, *Applied regression analysis*, 3rd ed. John Wiley & Sons, 2014. Available: <https://www.wiley.com/en-us/Applied+Regression+Analysis%2C+3rd+Edition-p-9781118625682>
 
