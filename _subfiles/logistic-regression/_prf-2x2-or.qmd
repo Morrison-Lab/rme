@@ -6,16 +6,16 @@ $$
 \ba
 \eror(Event \given Exposed)
 &= \frac{\eodds(Event \given Exposed)}{\eodds(Event \given \neg Exposed)}
-&& \text{(definition of the odds ratio)}
+\\ &\quad \text{(definition of the odds ratio)}
 \\
 &= \frac{a/b}{c/d}
-&& \text{(events divided by non-events)}
+\\ &\quad \text{(events divided by non-events)}
 \\
 &= \frac{a}{b} \cd \frac{d}{c}
-&& \text{(multiply by the reciprocal)}
+\\ &\quad \text{(multiply by the reciprocal)}
 \\
 &= \frac{a \cd d}{b \cd c}
-&& \text{(multiply the fractions)}
+\\ &\quad \text{(multiply the fractions)}
 \ea
 $$ {#eq-prf-2x2-or}
 

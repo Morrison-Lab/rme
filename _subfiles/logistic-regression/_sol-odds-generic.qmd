@@ -8,13 +8,13 @@ $$
 \ba
 \eodds(Event \given \neg Exposed)
 &= \frac{\eprobf{Event \given \neg Exposed}}{\eprobf{\neg Event \given \neg Exposed}}
-&& \text{(definition of the odds)}
+\\ &\quad \text{(definition of the odds)}
 \\
 &= \frac{c/(c+d)}{d/(c+d)}
-&& \text{(sample proportions)}
+\\ &\quad \text{(sample proportions)}
 \\
 &= \frac{c}{d}
-&& \text{(multiply top and bottom by $c+d$)}
+\\ &\quad \text{(multiply top and bottom by $c+d$)}
 \ea
 $$ {#eq-sol-odds-generic}
 

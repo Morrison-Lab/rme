@@ -2,7 +2,7 @@ The general form of a two-by-two table is shown in @tbl-2x2-generic.
 
 {{< include _subfiles/logistic-regression/_tbl-2x2-generic.qmd >}}
 
-For the exposed group, this table gives three estimates:
+For the exposed group, this table gives three values:
 
 * The [estimated](@sds:def-estimate) [probability](@pds:def-probability) of the [event](@pds:def-event) is $\eprobf{Event \given Exposed} = a/(a+b)$.
 
