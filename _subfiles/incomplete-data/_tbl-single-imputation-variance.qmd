@@ -4,11 +4,14 @@
 #| label: single-imputation-variance
 #| code-fold: true
 n_women_sim <- nrow(hers_sim)
-n_women_hidden <- sum(!hers_sim$observed)
+is_hidden <- !hers_sim$observed
+n_women_hidden <- sum(is_hidden)
 share_hidden <- n_women_hidden / n_women_sim
-residual_variance <- sigma(impute_fit)^2
+squared_errors <- (hers_sim$LDL1_full - ldl_predicted)^2
+hidden_variance <- mean(squared_errors[is_hidden])
+recorded_variance <- mean(squared_errors[hers_sim$observed])
 variance_full <- var(hers_sim$LDL1_full)
-variance_from_theorem <- variance_full - share_hidden * residual_variance
+variance_from_theorem <- variance_full - share_hidden * hidden_variance
 sd_full <- sd(hers_sim$LDL1_full)
 sd_completed <- sd(ldl_single)
 sd_from_theorem <- sqrt(variance_from_theorem)
