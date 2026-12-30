@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 20:54:44 (UTC)
+Last modified: 2026-12-30: 22:27:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -232,6 +232,190 @@ See the [definition of interval censoring](../chapters/nonparametric-survival-an
 > **Example 3.3 (Interval censoring in HIV testing)**
 >
 > - If an individual has a negative HIV test at time $t_1$ and a positive HIV test at time $t_2$, then the infection event is interval censored.
+
+## 3.2 Naive ways to handle censored people
+
+The two naive approaches in [Example: Six patients followed for relapse](../chapters/time-to-event-models.llms.md#exm-tte-overview-censoring-bias) erred in opposite directions. [Proposition 3.1](#prp-observed-event-risk) and [Theorem 3.1](#thm-known-status-risk) show why, for studies of any size.
+
+> **NOTE:**
+>
+> **Proposition 3.1 (The probability of an observed event is at most the risk)** Let $T$ be a person’s [event time](#def-time-to-event), and let $C$ be their [censoring](#def-right-censor) time. Their event is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) by time $t$ if it happens by time $t$ ($T \le t$) and they are not censored before it ($T \le C$). The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}}$ of an observed event by time $t$ is at most the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\Pr\mathopen{}\left(T \le t\right)\mathclose{}}$ by time $t$:
+>
+> $${\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}} \le {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> \tag{3.3}$$
+
+> **NOTE:**
+>
+> *Proof*. Split the people who have the event by time $t$ into two groups: the ones whose event is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) ($T \le C$), and the ones who are [censored](#def-right-censor) first ($T > C$).
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}} + {\Pr\mathopen{}\left(T \le t, T > C\right)\mathclose{}}
+> \\ &\quad \text{(add the probabilities of the two groups)}
+> \\ &\ge {\Pr\mathopen{}\left(T \le t, T \le C\right)\mathclose{}}
+> \\ &\quad \text{(a probability is never negative)}
+> \end{aligned}
+> \tag{3.4}$$
+
+> **NOTE:**
+>
+> **Example 3.4 (Relapse and withdrawal at constant rates)**
+>
+> Show R code
+>
+> ``` downlit
+> # monthly rates, chosen for this example
+> relapse_rate <- 0.05
+> withdraw_rate <- 0.03
+> total_rate <- relapse_rate + withdraw_rate
+> months <- seq(0, 24, by = 0.5)
+> naive_risks <- tibble::tibble(month = months) |>
+>   dplyr::mutate(
+>     risk = 1 - exp(-relapse_rate * month),
+>     observed = relapse_rate * (1 - exp(-total_rate * month)) / total_rate,
+>     event_free = exp(-total_rate * month),
+>     known = observed + event_free,
+>     dropped = observed / known
+>   )
+> at_12 <- dplyr::filter(naive_risks, month == 12)
+> dplyr::select(at_12, month, risk, observed)
+> ```
+>
+> Suppose that the time to relapse $T$ and the time to withdrawal $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and have [exponential distributions](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), with [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) of 0.05 and 0.03 per month. The 12-month [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of relapse is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le 12\right)\mathclose{}}
+> &= 1 - {\operatorname{exp}\mathopen{}\left\{-0.05 \cdot 12\right\}\mathclose{}}
+> && \text{(exponential distribution)}
+> \\ &\approx 0.451
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{3.5}$$
+>
+> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) relapse by month 12 is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T \le 12, T \le C\right)\mathclose{}}
+> &= \int_0^{12} 0.05 {\operatorname{exp}\mathopen{}\left\{-0.05 u\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.03 u\right\}\mathclose{}} \, du
+> \\ &\quad \text{(relapse at month } u \text{, with no withdrawal before then)}
+> \\ &= 0.05 \int_0^{12} {\operatorname{exp}\mathopen{}\left\{-0.08 u\right\}\mathclose{}} \, du
+> \\ &\quad \text{(multiply the exponentials)}
+> \\ &= \frac{0.05}{0.08} \cdot\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{-0.08 \cdot 12\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(integrate)}
+> \\ &\approx 0.386
+> \\ &\quad \text{(evaluate)}
+> \end{aligned}
+> \tag{3.6}$$
+>
+> If we treat the patients who withdraw as relapse-free, then we report this second number, which is less than the true risk.
+
+> **NOTE:**
+>
+> **Theorem 3.1 (The risk among people with a known status is at least the risk among everyone)** Let $T$ be a person’s [event time](#def-time-to-event), and let $C$ be their [censoring](#def-right-censor) time. Their status at time $t$ is known if one of these two conditions holds:
+>
+> - Their event was [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) by time $t$: $T \le t$ and $T \le C$.
+> - They are still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and event-free at time $t$: $T > t$ and $C \ge t$.
+>
+> Let $K_t$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that their status at time $t$ is known. Suppose that $T$ and $C$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(C \ge t\right)\mathclose{}}$ is positive. Then the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the people whose status is known is at least the risk among everyone:
+>
+> $${{\Pr\mathopen{}\left(T \le t \mid K_t\right)\mathclose{}}} \ge {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> \tag{3.7}$$
+
+> **NOTE:**
+>
+> *Proof*. Suppose that a person is not [censored](#def-right-censor) before time $t$. If their event happens by time $t$, then it is [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and the first condition holds. If it does not, then the second condition holds. Either way, their status at time $t$ is known, so the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $C \ge t$ is contained in $K_t$:
+>
+> $${\Pr\mathopen{}\left(C \ge t\right)\mathclose{}} \le {\Pr\mathopen{}\left(K_t\right)\mathclose{}}
+> \tag{3.8}$$
+>
+> Next, find the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being event-free at time $t$ among the people whose status is known:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T > t \mid K_t\right)\mathclose{}}}
+> &= \frac{{\Pr\mathopen{}\left(T > t, K_t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= \frac{{\Pr\mathopen{}\left(T > t, C \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(when } T > t \text{, } K_t \text{ means } C \ge t \text{)}
+> \\ &= {\Pr\mathopen{}\left(T > t\right)\mathclose{}} \cdot\frac{{\Pr\mathopen{}\left(C \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(K_t\right)\mathclose{}}}
+> \\ &\quad \text{(independence)}
+> \\ &\le {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
+> \\ &\quad \text{(} {\Pr\mathopen{}\left(C \ge t\right)\mathclose{}} \text{ is at most } {\Pr\mathopen{}\left(K_t\right)\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{3.9}$$
+>
+> Then subtract both sides from 1:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \le t \mid K_t\right)\mathclose{}}}
+> &= 1 - {{\Pr\mathopen{}\left(T > t \mid K_t\right)\mathclose{}}}
+> && \text{(complement)}
+> \\ &\ge 1 - {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
+> && \text{(previous display)}
+> \\ &= {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
+> && \text{(complement)}
+> \end{aligned}
+> \tag{3.10}$$
+
+> **NOTE:**
+>
+> **Example 3.5 (Dropping the patients who withdraw)** In [Example 3.4](#exm-observed-event-risk), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of an [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) relapse by month 12 was about 0.386. The probability of being [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and relapse-free at month 12 is:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(T > 12, C \ge 12\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T > 12\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(C \ge 12\right)\mathclose{}}
+> \\ &\quad \text{(independence)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{-0.05 \cdot 12\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.03 \cdot 12\right\}\mathclose{}}
+> \\ &\quad \text{(exponential distributions)}
+> \\ &\approx 0.383
+> \\ &\quad \text{(evaluate)}
+> \end{aligned}
+> \tag{3.11}$$
+>
+> The status at month 12 is known for the patients in these two groups, so the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among them is:
+>
+> $$\begin{aligned}
+> {{\Pr\mathopen{}\left(T \le 12 \mid K_{12}\right)\mathclose{}}}
+> &\approx \frac{0.386}{0.386 + 0.383}
+> && \text{(definition of conditional probability)}
+> \\ &\approx 0.502
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> This number is more than the true risk, 0.451. [Figure 3.1](#fig-naive-censoring-bias) shows the same order at every month after month 0.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > approaches <- c(
+> >   dropped = "Drop unknown status",
+> >   risk = "True risk",
+> >   observed = "Count as relapse-free"
+> > )
+> > approach_labels <- unname(approaches)
+> > naive_risks |>
+> >   dplyr::select(month, dropped, risk, observed) |>
+> >   tidyr::pivot_longer(-month, names_to = "approach", values_to = "value") |>
+> >   dplyr::mutate(
+> >     label = approaches[approach],
+> >     label = factor(label, levels = approach_labels)
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = month, y = value, color = label, linetype = label) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(
+> >     x = "Time since remission (months)",
+> >     y = "Risk of relapse",
+> >     color = "Approach",
+> >     linetype = "Approach"
+> >   )
+> > ```
+> >
+> > [![Three curves that rise from 0 over 24 months. The highest is the risk among patients whose status is known, the middle one is the true risk of relapse, and the lowest is the probability of an observed relapse. The gaps between them widen with time.](intro-to-survival-analysis_files/figure-html/naive-censoring-plot-1.png)](intro-to-survival-analysis_files/figure-html/naive-censoring-plot-1.png "Figure 3.1: Risk of relapse by month, and the values that the two naive approaches estimate, when patients relapse at 0.05 per month and withdraw at 0.03 per month.")
+> >
+> > Figure 3.1: [Risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of relapse by month, and the values that the two naive approaches [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), when patients relapse at 0.05 per month and withdraw at 0.03 per month.
 
 # 4 Distribution functions for time-to-event variables
 
@@ -960,7 +1144,7 @@ In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github
 
 ## 4.5 The Hazard Function
 
-For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time $T$, $\mathbb{p}(T = t)$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$. It is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T = t\right)\mathclose{}}$, which is 0.
+For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) time $T$, ${\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $t$. It is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T = t\right)\mathclose{}}$, which is 0.
 
 Another important quantity is the **hazard function**:
 
@@ -1049,16 +1233,25 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 
 > **NOTE:**
 >
-> *Remark 4.2* (The hazard function is not a density function). At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+> *Remark 4.2* (The hazard function is not a density function).
 >
-> $$\mathbb{p}(T = u \mid T \ge t) = \frac{\mathbb{p}(T = u)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+>
+> $${{\mathbb{p}\mathopen{}\left(T = u \mid T \ge t\right)\mathclose{}}} = \frac{{\mathbb{p}\mathopen{}\left(T = u\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \tag{4.31}$$
 >
 > For $u < t$, it is 0.
 >
 > The [hazard](#def-hazard) ${\mathbb{h}}(t)$ is the value of this conditional density at $u = t$:
 >
-> $${\mathbb{h}}(t) = \mathbb{p}(T = t \mid T \ge t) = \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> $$\begin{aligned}
+> {\mathbb{h}}(t)
+> &= {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
+> && \text{(definition of the hazard)}
+> \\
+> &= \frac{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> && \text{(the conditional density at } u = t \text{)}
+> \end{aligned}
 > \tag{4.32}$$
 >
 > Like any density value, it can be larger than 1.
@@ -1179,9 +1372,9 @@ The hazard function has an important relationship to the [density](https://morri
 
 > **NOTE:**
 >
-> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event). Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $t$, $\mathbb{p}(T = t)$, does not change when we add the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $T$ is at least $t$:
+> **Lemma 4.1 (Adding** $T \ge t$ to $T = t$ does not change the density) Let $T$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [event time](#def-time-to-event). Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $t$, ${\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}$, does not change when we add the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $T$ is at least $t$:
 >
-> $$\mathbb{p}(T = t,\ T \ge t) = \mathbb{p}(T = t)
+> $${\mathbb{p}\mathopen{}\left(T = t,\ T \ge t\right)\mathclose{}} = {\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}
 > \tag{4.38}$$
 
 > **NOTE:**
@@ -1215,9 +1408,9 @@ The hazard function has an important relationship to the [density](https://morri
 > {\mathbb{h}}(t)
 > &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(definition of the hazard)}
-> \\ &= \frac{\mathbb{p}(T = t,\ T \ge t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t,\ T \ge t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional density)}
-> \\ &= \frac{\mathbb{p}(T = t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(adding } T \ge t \text{ does not change the density)}
 > \\ &= \frac{\mathbb{f}(t)}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(notation for the density)}
@@ -1382,9 +1575,10 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 
 > **NOTE:**
 >
-> **Definition 4.6 (Hazard ratio)** Let ${\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[20\]](#ref-wiktionary_hazard_ratio):
+> **Definition 4.6 (Hazard ratio)** Let ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ be the [hazard](#def-hazard) at time $t$ among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and suppose that ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} > 0$. The **hazard ratio** at time $t$, comparing covariate pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$, is the hazard at time $t$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ divided by the hazard at the same time $t$ for $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [\[20\]](#ref-wiktionary_hazard_ratio):
 >
-> $$\text{ϙ}_{{\mathbb{h}}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{{\mathbb{h}}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\mathbb{h}}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \tag{4.50}$$
+> $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
+> \tag{4.50}$$
 >
 > Some papers call it the *relative hazard* [\[21\]](#ref-HulleyStephen1998RToE).
 
@@ -1418,8 +1612,8 @@ We can also view the hazard function as the [derivative](https://morrison-lab.gi
 > At age 22, the hazard of death is 142.1 per 100,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) for males and 47.0 per 100,000 person-years for females. The [hazard ratio](#def-hazard-ratio) at age 22, comparing males to females, is:
 >
 > $$\begin{aligned}
-> \text{ϙ}_{{\mathbb{h}}}(22|\text{male} : \text{female})
-> &= \frac{{\mathbb{h}}(22|\text{male})}{{\mathbb{h}}(22|\text{female})}
+> {\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(22 \mid\text{male} : \text{female}\right)\mathclose{}}
+> &= \frac{{{\mathbb{h}}\mathopen{}\left(22 \mid\text{male}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(22 \mid\text{female}\right)\mathclose{}}}
 > && \text{(definition of the hazard ratio)}
 > \\
 > &= \frac{142.1}{47.0}
