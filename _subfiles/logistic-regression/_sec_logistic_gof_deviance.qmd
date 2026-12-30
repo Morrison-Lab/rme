@@ -14,3 +14,15 @@ able to use the [deviance tests](#def-deviance-test) to assess goodness of fit.
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm-deviance-test-wcgs.qmd >}}
+
+The [deviance test](#def-deviance-test) needs grouped [data](@sds:def-data-set).
+According to @thm-ungrouped-deviance-fitted,
+the [deviance](#def-deviance) of ungrouped data cannot replace the grouped one.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-ungrouped-deviance-fitted.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-ungrouped-deviance-fitted.qmd >}}

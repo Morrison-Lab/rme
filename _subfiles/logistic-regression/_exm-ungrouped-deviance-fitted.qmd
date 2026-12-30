@@ -1,0 +1,49 @@
+:::{#exm-ungrouped-deviance-fitted}
+#### A model that fits badly has an unremarkable ungrouped deviance
+<!-- no-figure: the example compares two fits of one model, which its table shows -->
+
+We fit two [logistic regression models](#def-logistic-regression) for coronary heart disease in the WCGS [data](@sds:def-data-set).
+The first model has only an [intercept term](@mds:def-intercept-term),
+so it gives every man the same [predicted probability](@sds:def-predicted-probability).
+The second model is the model of @exm-deviance-test-wcgs, with personality type, age, and their [interaction](#def-interaction).
+We fit each model to the grouped data and to the individual men:
+
+```{r}
+#| label: ungrouped-deviance-fitted
+#| code-fold: show
+
+chd_null_each <- glm(chd69 == "Yes" ~ 1, family = "binomial", data = wcgs)
+chd_null_grouped <- glm(
+  cbind(chd, no_chd) ~ 1,
+  family = "binomial",
+  data = wcgs_gof_grouped
+)
+stopifnot(chd_null_each$converged, chd_null_grouped$converged)
+stopifnot(chd_glm_contrasts$converged, chd_glm_gof_grouped$converged)
+
+deviance_from_fitted <- function(model) {
+  p <- fitted(model)
+  terms <- p * log(p) + (1 - p) * log(1 - p)
+  -2 * sum(terms)
+}
+null_from_fitted <- deviance_from_fitted(chd_null_each)
+full_from_fitted <- deviance_from_fitted(chd_glm_contrasts)
+stopifnot(abs(null_from_fitted - chd_null_each$deviance) < 1e-6)
+stopifnot(abs(full_from_fitted - chd_glm_contrasts$deviance) < 1e-6)
+c(intercept_only = null_from_fitted, interaction = full_from_fitted)
+```
+
+{{< include _subfiles/logistic-regression/_tbl-ungrouped-deviance-fitted.qmd >}}
+
+The two printed numbers come from the [fitted values](#def-fitted-value) alone.
+They equal the ungrouped [deviances](#def-deviance) in @tbl-ungrouped-deviance-fitted,
+as @thm-ungrouped-deviance-fitted says.
+
+The grouped deviance shows that the intercept-only model fits badly.
+Its [p-value](@sds:def-p-value) is `r null_p_text`.
+The ungrouped deviance of the same model is smaller than its residual [degrees of freedom](@sds:def-chi-square-dist),
+and the $\chi^2$ tail probability is close to 1 for both models.
+An ungrouped deviance therefore cannot show that a model fits badly.
+@dunn2018generalized [p. 354] give the same reason:
+for binary data, the residual deviance is "determined entirely by the fitted values".
+:::
