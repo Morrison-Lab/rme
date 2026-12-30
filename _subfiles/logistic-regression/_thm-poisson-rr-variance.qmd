@@ -1,8 +1,9 @@
 :::{#thm-poisson-rr-variance}
 #### The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size
 
+There are two groups of people, group 1 and group 0.
 Suppose that a [binary outcome](@sds:def-binary-var) is [independent](@pds:def-indpt) between people,
-and that group $g$, which is 1 or 0, has $\groupsize{g}$ people.
+and that group $g$ has $\groupsize{g}$ people.
 Suppose that $\nevents_g$ people in group $g$ have the [event](#def-outcome-event),
 and that each group has people with the event and people without it.
 Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](@sds:def-poisson-regression)

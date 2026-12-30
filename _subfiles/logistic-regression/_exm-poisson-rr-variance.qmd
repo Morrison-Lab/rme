@@ -6,7 +6,8 @@
 {{< include _subfiles/logistic-regression/_tbl-poisson-rr-variance.qmd >}}
 
 We refit the three models in @exm-modified-poisson-wcgs without age,
-so that behavior pattern is the only [predictor](#def-predictors), as @thm-poisson-rr-variance assumes.
+so that behavior pattern is the only [predictor](#def-predictors),
+as @thm-poisson-rr-variance assumes.
 All three give a [risk ratio](#def-RR) of `r sprintf("%.2f", crude_rr)`.
 The WCGS has `r format(type_n[["Type A"]], big.mark = ",")` men with Type A behavior
 and `r format(type_n[["Type B"]], big.mark = ",")` men with Type B behavior.
