@@ -20,7 +20,8 @@ $$ {#eq-collinear-adjustment}
 :::
 
 :::{.proof}
-[Residuals](#def-resid-fitted) add up to 0 and are [orthogonal to the covariates in their model](#thm-ols-resid-orthogonal),
+[Residuals](#def-resid-fitted) add up to 0
+and are [orthogonal to the covariates in their model](#thm-ols-resid-orthogonal),
 so $r_i$ is [uncorrelated](@pds:def-uncorrelated) with $z_{i1}$ in the [sample](@sds:def-sample).
 
 Let $a$ be the [estimate](@sds:def-estimate) of the [intercept term](@sds:def-slr-intercept)

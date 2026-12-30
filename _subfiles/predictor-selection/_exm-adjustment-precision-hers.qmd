@@ -25,8 +25,8 @@ squared_se_ratio
 
 In @tbl-adjustment-precision-hers,
 the two [estimates](@sds:def-estimate) are close.
-This agreement is typical of a large randomized trial.
-The [variance inflation factor](#def-vif) of treatment is `r sprintf("%.5f", ht_vif)`,
+The [variance inflation factor](#def-vif) of treatment is `r sprintf("%.5f", ht_vif)`.
+It is close to 1
 because the earlier LDL value is almost [uncorrelated](@pds:def-uncorrelated) with treatment.
 The [estimated](@sds:def-estimate) [residual variance](@sds:def-irreducible-error) with adjustment is `r round(variance_ratio, 2)` times the one without it.
 According to @thm-adjusted-se-ratio,

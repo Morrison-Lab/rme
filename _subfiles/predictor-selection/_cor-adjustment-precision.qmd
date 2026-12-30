@@ -12,7 +12,8 @@ $$ {#eq-adjustment-precision}
 
 :::{.proof}
 Both [estimated standard errors](@sds:def-estimated-standard-error) are positive.
-The second one is therefore smaller exactly when the [ratio](@mds:def-ratio) of their [squares](@mds:def-square) in @eq-adjusted-se-ratio is less than 1.
+The second one is therefore smaller
+exactly when the [ratio](@mds:def-ratio) of their [squares](@mds:def-square) in @eq-adjusted-se-ratio is less than 1.
 That ratio is $\text{VIF}$ multiplied by $\es_a^2 / \es_u^2$.
 Dividing both sides of the [inequality](@mds:def-strict-inequality) by the positive number $\es_a^2 / \es_u^2$ gives @eq-adjustment-precision.
 :::
