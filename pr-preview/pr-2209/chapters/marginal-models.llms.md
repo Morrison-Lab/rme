@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2026-12-30: 18:13:56 (UTC)
+Last modified: 2026-12-30: 22:23:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> *Proof*. **Step 1: the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the average.** The derivative of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) is positive and never more than $1/4$, whatever the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) is. With such a bound, the Leibniz [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) rule [\[2\]](#ref-wikipedia_leibniz_integral_rule) lets us [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) inside the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+> *Proof*. **Part 1: the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the average.** The derivative of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) is positive and never more than $1/4$, whatever the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) is. With such a bound, the Leibniz [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) rule [\[2\]](#ref-wikipedia_leibniz_integral_rule) lets us [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) inside the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 >
 > $$\begin{aligned}
 > \frac{d }{d \eta} \bar{\pi}(\eta)
@@ -219,7 +219,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > The last [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) uses [Corollary: Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit).
 >
-> **Step 2: the average times one minus the average.**
+> **Part 2: the average times one minus the average.**
 >
 > $$\begin{aligned}
 > &\bar{\pi}(\eta) \mathopen{}\left(1 - \bar{\pi}(\eta)\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
@@ -246,7 +246,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > The fourth row uses the [simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance).
 >
-> **Step 3: the derivative of the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) at the average.**
+> **Part 3: the derivative of the [logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn) at the average.**
 >
 > $$\begin{aligned}
 > &\frac{d }{d \eta} {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}
@@ -261,13 +261,13 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > && \text{(one fraction)}
 > \\
 > &\quad = \frac{{\mathbb{E}\mathopen{}\left[\pi_j \mathopen{}\left(1 - \pi_j\right)\mathclose{}\right]\mathclose{}}}{{\mathbb{E}\mathopen{}\left[\pi_j \mathopen{}\left(1 - \pi_j\right)\mathclose{}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\pi_j\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-> && \text{(steps 1 and 2)}
+> && \text{(parts 1 and 2)}
 > \end{aligned}
 > \tag{1.6}$$
 >
 > The third row uses [Corollary: Derivative of logit function](../chapters/logistic-regression.llms.md#cor-deriv-logit).
 >
-> **Step 4: the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is between 0 and 1.** Every $\pi_j$ is greater than 0 and less than 1, so the mean of $\pi_j \mathopen{}\left(1 - \pi_j\right)\mathclose{}$ is positive. The [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect) are not all equal, and different random effects give different [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\pi_j$ is positive too. The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is therefore positive and smaller than the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).
+> **Part 4: the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is between 0 and 1.** Every $\pi_j$ is greater than 0 and less than 1, so the mean of $\pi_j \mathopen{}\left(1 - \pi_j\right)\mathclose{}$ is positive. The [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect) are not all equal, and different random effects give different [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), so the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\pi_j$ is positive too. The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) is therefore positive and smaller than the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).
 
 > **NOTE:**
 >
@@ -343,7 +343,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > >
 > > Table 1.1: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for a new case versus period 1, in each herd and for the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) averaged over herds.
 >
-> Every [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Table 1.1](#tbl-averaged-odds-ratio) is negative, since the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new case is highest in period 1. Comparing period 1 with each later period changes every sign, so [Theorem 1.1](#thm-averaged-odds-ratio) applies to that comparison. In every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), the averaged logarithm is closer to zero than the logarithm for each herd, and the averaged [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is closer to 1.
+> Every [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Table 1.1](#tbl-averaged-odds-ratio) is negative, since the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) is highest in period 1. Comparing period 1 with each later period changes every sign, so [Theorem 1.1](#thm-averaged-odds-ratio) applies to that comparison. In every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), the averaged logarithm is closer to zero than the logarithm for each herd, and the averaged [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is closer to 1.
 >
 > The two sets of odds ratios answer different questions. A farmer who asks about one herd needs the odds ratio in each herd. A veterinary service that plans for the whole region needs the averaged odds ratio.
 
