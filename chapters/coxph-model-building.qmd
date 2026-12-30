@@ -1398,7 +1398,7 @@ with P or not-P occurs in this data set.
 
 {{< slidebreak >}}
 
-#### Records for each patient
+The long-format records have this structure:
 
 -   Different subjects could have 1, 2, 3, or 4 intervals, depending on
     which of acute GVHD, chronic GVHD, and/or platelet recovery

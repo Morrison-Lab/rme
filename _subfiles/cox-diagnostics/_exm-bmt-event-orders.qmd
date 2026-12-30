@@ -23,6 +23,6 @@ $$ {#eq-bmt-event-orders}
 
 {{< include _subfiles/cox-diagnostics/_tbl-bmt-event-orders.qmd >}}
 
-@tbl-bmt-event-orders shows that `r bmt_orders_seen` of the `r nrow(bmt_orders)` possible orders occur in the [data](@sds:def-data-set).
+@tbl-bmt-event-orders shows that `r bmt_orders_seen` of the `r nrow(bmt_orders)` possible orders appear in the [data](@sds:def-data-set).
 In the other `r bmt_orders_unseen`, chronic GVHD comes before acute GVHD or before platelet recovery.
 :::
