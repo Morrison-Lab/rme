@@ -20,9 +20,10 @@ $$ {#eq-exm-poisson-rr-variance}
 The first two variances in @tbl-poisson-rr-variance have that [difference](@mds:def-signed-difference).
 The [modified Poisson](#def-modified-poisson) variance equals the log-binomial variance to five decimal places.
 
-The extra variance matters little here,
+The extra variance is only `r sprintf("%.0f", 100 * extra_share)`% of the Poisson variance here,
 because heart disease is rare in both groups.
-It depends only on the sizes of the groups,
-while the log-binomial variance gets smaller as the [risks](#def-risk-epi) rise.
+For groups of the same sizes with higher [risks](#def-risk-epi),
+the extra variance would stay the same
+and the log-binomial variance would be smaller.
 
 :::

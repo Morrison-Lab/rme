@@ -45,6 +45,7 @@ crude_variances <- tibble::tribble(
   dplyr::select(model, variance)
 variance_gap <- diff(crude_variances$variance)[1]
 stopifnot(abs(variance_gap - extra_variance) < 1e-6)
+extra_share <- extra_variance / crude_variances$variance[2]
 variance_headings <- c("Model", "Estimated variance")
 knitr::kable(crude_variances, digits = 5, col.names = variance_headings)
 ```

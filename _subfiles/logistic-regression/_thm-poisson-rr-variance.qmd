@@ -1,5 +1,5 @@
 :::{#thm-poisson-rr-variance}
-#### The Poisson variance of a log risk ratio is larger than the log-binomial variance
+#### The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size
 
 Suppose that a [binary outcome](@sds:def-binary-var) is [independent](@pds:def-indpt) between people,
 and that group $g$, which is 1 or 0, has $\groupsize{g}$ people.
@@ -10,7 +10,7 @@ with the group as the only [predictor](#def-predictors).
 Both models [estimate](@sds:def-estimate) the same [risk](#def-risk-epi) $\erisk_g = \nevents_g / \groupsize{g}$ in each group.
 Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](@sds:def-estimate) [variances](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
 from the log-binomial model and from the [Poisson model](@sds:def-poisson-regression).
-The Poisson variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$
+The [Poisson](@pds:def-poisson) variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$
 plus 1 divided by the size of each group:
 
 $$V_{\text{P}} = V_{\text{B}} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}}$$ {#eq-poisson-rr-variance}
@@ -107,6 +107,9 @@ $$
 \\ &\quad \text{(definition of } \erisk_g \text{)}
 \ea
 $$ {#eq-prf-logbin-rr-information}
+
+Each score gets smaller as $\lincomp_g$ rises,
+so the value that makes it 0 is the [maximum likelihood estimate](@sds:def-mle).
 
 The estimated [variance](@pds:def-variance) of each group's log risk is 1 divided by the observed information.
 Call it $V_{\text{P}, g}$ for the Poisson model and $V_{\text{B}, g}$ for the log-binomial model:
