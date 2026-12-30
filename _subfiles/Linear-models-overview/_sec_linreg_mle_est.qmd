@@ -1,108 +1,22 @@
 {{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-1.qmd >}}
 
----
-
-## Likelihood
-
-$$
-\ba
-\Lik_i
-&\eqdef p(Y_i=y_i|\vX_i = \vx_i)
-&& \text{(conditional likelihood for observation } i\text{)}
-\\
-&= (2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}
-&& \text{(Gaussian density evaluation)}
-\\
-\noise_i
-&\eqdef \devof{\outvar_i}{\mean_i} % <!-- check-informal-definitions: allow: writes out the error that the density uses -->
-&& \text{(definition of the deviation, or error)}
-\\
-\mu_i
-&\eqdef \mu(\vx_i)
-&& \text{(conditional expectation function)}
-\\
-&= \vx_i \cdot \vb
-&& \text{(linear predictor structure)}
-\ea
-$$ {#eq-linreg-lik-i}
-
----
-
-$$
-\ba
-\Lik
-&\eqdef \Lik(\vy \mid \mx, \vb, \ss)
-&& \text{(definition of joint likelihood)}
-\\
-&\eqdef \p(\vY = \vy \mid \mX = \mx)
-&& \text{(definition via joint density)}
-\\
-&= \prodin \Lik_i
-&& \text{(product over independent observations)}
-\ea
-$$ {#eq-linreg-lik}
-
----
-
 ## Log-likelihood
 
-$$
-\ba
-\llik_i
-&\eqdef \logf{\Lik_i}
-&& \text{(definition of individual log-likelihood)}
-\\
-&= \logf{(2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}}
-&& \text{(substitute individual density)}
-\\
-&= -\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2
-&& \text{(logarithm product rule)}
-\ea
-$$ {#eq-linreg-loglik-i}
+<!-- No slidebreak here: the heading shares its slide with the prp-linreg-loglik-i div. -->
 
----
+{{< include _subfiles/Linear-models-overview/_prp-linreg-loglik-i.qmd >}}
 
-$$
-\ba
-\llik
-&\eqdef \llik(\vy \given \mx, \vb, \ss) % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
-\\ &\quad \text{(definition of total log-likelihood)}
-\\
-&\eqdef \logf{\Lik(\vy \given \mx, \vb, \ss)} % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
-\\ &\quad \text{(logarithm of likelihood function)}
-\\
-&= \logf{\prodin\Lik_i}
-\\ &\quad \text{(substitute product likelihood)}
-\\
-&= \sumin\logf{\Lik_i}
-\\ &\quad \text{(logarithm of product is sum of logs)}
-\\
-&= \sumin \llik_i
-\\ &\quad \text{(substitute individual log-likelihood symbol)}
-\\
-&= \sumin \paren{-\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2}
-\\ &\quad \text{(substitute explicit log-likelihood form)}
-\\
-&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \noise_i^2
-\\ &\quad \text{(distribute summation)}
-\\
-&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{\vnoise \cdot \vnoise}
-\\ &\quad \text{(express sum of squared deviations as dot product)}
-\\
-&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \vm) \cdot (\vy - \vm)}
-\\ &\quad \text{(substitute deviation vector } \vnoise = \vy - \vm\text{)}
-\\
-&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\paren{(\vy - \mX\vb) \cdot (\vy - \mX\vb)}
-\\ &\quad \text{(substitute mean vector } \vm = \mX\vb\text{)}
-\\
-&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \devof{\outvar_i}{\paren{\vxi \cdot \vb}}^2
-\\ &\quad \text{(return to scalar summation form)}
-\ea
-$$ {#eq-linreg-loglik}
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-linreg-loglik.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-linreg-loglik-rss.qmd >}}
 
 ## Derivatives of the log-likelihood
 

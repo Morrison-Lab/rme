@@ -1,0 +1,65 @@
+:::{#prp-linreg-loglik-i}
+
+#### The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance
+
+In a [Gaussian linear regression model](#def-lm-general-form)
+with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
+let $\outvar_i$ be the [observed](@pds:def-realization) [outcome](#def-outcome) of [observation](@sds:def-observation) $i$,
+let $\vx_i$ be its [covariate vector](#def-predictors),
+and let $\noise_i$ be its [error](@pds:def-deviation-pop-mean):
+
+$$
+\noise_i \eqdef \outvar_i - \paren{\dprod{\vx_i}{\vb}} % <!-- check-informal-definitions: allow: writes out the error that the log-likelihood uses -->
+$$ {#eq-linreg-noise-i}
+
+Then the [log-likelihood](@sds:def-loglik) of observation $i$ is a constant minus the squared error divided by $2\ss$,
+where the constant does not depend on $\vb$:
+
+$$
+\llik_i = -\frac{1}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\noise_i^2
+$$ {#eq-linreg-loglik-i}
+
+:::
+
+::: proof
+The outcome is [continuous](@sds:def-continuous-var),
+so the [likelihood](@sds:def-lik-obs) of observation $i$ is its [density](@pds:def-pdf) at $\outvar_i$.
+@def-lm-general-form says that this density is [Gaussian](@pds:def-normal),
+with [mean](@pds:def-cond-expectation) $\mean_i = \dprod{\vx_i}{\vb}$ and [variance](@pds:def-variance) $\ss$:
+
+$$
+\ba
+\Lik_i
+&= \condp{\Outvar_i = \outvar_i}{\vX_i = \vx_i}
+\\ &\quad \text{(definition of the likelihood)}
+\\
+&= \paren{2\pi\ss}^{-1/2} \expf{-\frac{1}{2\ss}\sqf{\outvar_i - \mean_i}}
+\\ &\quad \text{(Gaussian density)}
+\\
+&= \paren{2\pi\ss}^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}
+\\ &\quad \text{(definition of the error)}
+\ea
+$$ {#eq-linreg-lik-i}
+
+Take the [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+\llik_i
+&= \logf{\Lik_i}
+\\ &\quad \text{(definition of the log-likelihood)}
+\\
+&= \logf{\paren{2\pi\ss}^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}}
+\\ &\quad \text{(substitute the likelihood)}
+\\
+&= \logf{\paren{2\pi\ss}^{-1/2}} + \logf{\expf{-\frac{1}{2\ss}\noise_i^2}}
+\\ &\quad \text{(logarithm of a product)}
+\\
+&= -\frac{1}{2}\logf{2\pi\ss} + \logf{\expf{-\frac{1}{2\ss}\noise_i^2}}
+\\ &\quad \text{(logarithm of a power)}
+\\
+&= -\frac{1}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(the logarithm undoes the exponential function)}
+\ea
+$$ {#eq-linreg-loglik-i-proof}
+:::

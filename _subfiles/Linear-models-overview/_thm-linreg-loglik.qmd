@@ -1,0 +1,84 @@
+:::{#thm-linreg-loglik}
+
+#### The linear regression log-likelihood is a constant minus the sum of squared errors, divided by twice the residual variance
+
+In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
+with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
+let $\vy$ be the [vector](@lads:def-column-vector) of the [observed](@pds:def-realization) [outcomes](#def-outcome),
+let $\mX$ be the [design matrix](@sds:def-design-matrix),
+and let $\noise_i$ be the [error](@pds:def-deviation-pop-mean) of observation $i$.
+Then the [log-likelihood](@sds:def-loglik) is a constant minus the [sum](@mds:def-summation) of the squared errors divided by $2\ss$,
+where the constant does not depend on $\vb$:
+
+$$
+\ba
+\llikf{\vb, \ss}
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \noise_i^2
+\\
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss} \ubf{\tp{\paren{\vy - \mX\vb}}}{1 \times \nobs} \ubf{\paren{\vy - \mX\vb}}{\nobs \times 1} % <!-- check-macro-expansions: allow: the vector of errors written out as a derivation step -->
+\ea
+$$ {#eq-linreg-loglik}
+
+:::
+
+::: proof
+The [observations](@sds:def-observation) are [independent](@pds:def-indpt) given their [covariates](#def-predictors),
+so the [likelihood](@sds:def-lik) is the product of the likelihoods $\Lik_i$ of the observations:
+
+$$
+\ba
+\Likf{\vb, \ss}
+&= \condp{\vY = \vy}{\mX}
+\\ &\quad \text{(definition of the likelihood)}
+\\
+&= \prodin \Lik_i
+\\ &\quad \text{(independent observations)}
+\ea
+$$ {#eq-linreg-lik}
+
+Take the [logarithm](@mds:def-natural-log), and use @prp-linreg-loglik-i for each observation:
+
+$$
+\ba
+\llikf{\vb, \ss}
+&= \logf{\Likf{\vb, \ss}}
+\\ &\quad \text{(definition of the log-likelihood)}
+\\
+&= \logf{\prodin\Lik_i}
+\\ &\quad \text{(substitute the product)}
+\\
+&= \sumin\logf{\Lik_i}
+\\ &\quad \text{(logarithm of a product)}
+\\
+&= \sumin \llik_i
+\\ &\quad \text{(definition of one observation's log-likelihood)}
+\\
+&= \sumin \paren{-\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2}
+\\ &\quad \text{(log-likelihood of one observation)}
+\\
+&= \sumin \paren{-\frac{1}{2}\logf{2\pi\ss}} - \sumin \frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(split the sum)}
+\\
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \sumin \frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(add } \nobs \text{ equal terms)}
+\\
+&= -\frac{\nobs}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\sumin \noise_i^2
+\\ &\quad \text{(factor out the constant)}
+\ea
+$$ {#eq-linreg-loglik-proof}
+
+Let $\vnoise$ [denote](@mcs:def-denotes) the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean).
+Its entries are $\noise_i = \outvar_i - \paren{\dprod{\vx_i}{\vb}}$,
+so $\vnoise$ is $\vy - \mX\vb$, and:
+
+$$
+\ba
+\sumin \noise_i^2
+&= \stprod{\vnoise}
+\\ &\quad \text{(definition of the dot product)}
+\\
+&= \ubf{\tp{\paren{\vy - \mX\vb}}}{1 \times \nobs} \ubf{\paren{\vy - \mX\vb}}{\nobs \times 1} % <!-- check-macro-expansions: allow: the vector of errors written out as a derivation step -->
+\\ &\quad \text{(substitute the vector of errors)}
+\ea
+$$ {#eq-linreg-sse-matrix}
+:::

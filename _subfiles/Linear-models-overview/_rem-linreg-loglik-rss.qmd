@@ -1,0 +1,9 @@
+:::{#rem-linreg-loglik-rss}
+
+#### The same result for any mean function
+
+@sds:thm-gaussian-loglik-rss gives this [log-likelihood](@sds:def-loglik)
+for every [Gaussian](@pds:def-normal) model with one shared [variance](@pds:def-variance),
+whether or not its mean is a [linear function](@mds:def-linear-function) of the [coefficients](#def-linear-predictor).
+
+:::
