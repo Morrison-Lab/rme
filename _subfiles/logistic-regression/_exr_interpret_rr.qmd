@@ -1,3 +1,7 @@
 :::{#exr-interpret-rr}
-How can we interpret the preceding relative risk estimate in prose?
+
+#### Interpreting a risk ratio
+
+Write one sentence that interprets the [estimate](@sds:def-estimate) of the [risk ratio](#def-RR) in @sol-exr-RR.
+
 :::

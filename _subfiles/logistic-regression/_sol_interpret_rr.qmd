@@ -1,21 +1,18 @@
 :::{#sol-interpret-rr}
 
-::: notes
-We might summarize this result by saying that:
-:::
+#### "Times as high as" and "times higher than" use different numbers
 
-- "The estimated probability of MI among OC users was 
-`r rr` [times as high as]{.underline} 
-the estimated probability among OC non-users."
+Either sentence is correct:
 
-or
+- "The [estimated](@sds:def-estimate) [probability](@pds:def-probability) of MI among OC users was
+  about `r round(rr, 2)` [times as high as]{.underline}
+  the estimated probability among OC non-users."
+- "The estimated probability of MI among OC users was
+  about `r round(rr - 1, 2)` [times higher than]{.underline}
+  the estimated probability among OC non-users."
 
-- "The estimated probability of MI among OC users was 
-`r rr - 1` [times higher than]{.underline}, 
-the estimated probability among OC non-users."
-
-::: notes
-see also @vittinghoff2e [Section 8.1.4], which uses similar phrasing.
-:::
+@vittinghoff2e [p. 313] interprets a ratio of 1.65 in both ways:
+one rate is "1.65 that of" the other,
+and it is "65% higher".
 
 :::

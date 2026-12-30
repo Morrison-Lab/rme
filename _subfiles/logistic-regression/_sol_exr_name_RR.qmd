@@ -1,5 +1,8 @@
 :::{#sol-exr-name-RR}
 
-See @def-RR.
+#### The ratio of two probabilities is a risk ratio
+
+The [function](@mcs:def-function) $\rho(\prob_1, \prob_2)$ is the [risk ratio](#def-RR) of $\prob_1$ compared to $\prob_2$,
+which is also called the relative risk ratio or the probability ratio.
 
 :::

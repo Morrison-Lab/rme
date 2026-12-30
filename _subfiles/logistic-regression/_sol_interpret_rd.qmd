@@ -1,12 +1,10 @@
 :::{#sol-interpret-rd}
 
-#### interpreting risk differences
+#### Two ways to state a risk difference
 
-"The difference in risk of MI between OC users and non-users was `r rd_OC`."
+Either sentence is correct:
 
-or
-
-"The difference in risk of MI between OC users and non-users was `r rd_OC*100`
-[percentage points](https://en.wikipedia.org/wiki/Percentage_point)."
+- "The [difference](@mds:def-signed-difference) in [risk](#def-risk-epi) of MI between OC users and non-users was `r rd_OC`."
+- "The difference in risk of MI between OC users and non-users was `r rd_OC * 100` [percentage points](https://en.wikipedia.org/wiki/Percentage_point)."
 
 :::

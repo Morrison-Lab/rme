@@ -1,5 +1,4 @@
 ::: notes
-The second approach in @sol-interpret-rr,
-where we subtract 1 from the [risk ratio](#def-RR),
-is actually reporting a slightly different metric:
+The second sentence in @sol-interpret-rr subtracts 1 from the [risk ratio](#def-RR),
+so it reports a different quantity:
 :::

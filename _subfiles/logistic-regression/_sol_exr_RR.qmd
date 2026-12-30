@@ -1,21 +1,31 @@
 :::{#sol-exr-RR}
 
-:::: notes
-The *relative risk* of MI for OC versus non-OC is:
-::::
+#### The estimated risk of MI is about 3.7 times as high for OC users
 
 ```{r}
 #| label: compute-risk-ratio
-rr <- (13 / 5000) / (7 / 10000)
+#| include: false
+# p_MI_OC and p_MI_nOC are made in _sol_compute_probs.qmd
+rr <- p_MI_OC / p_MI_nOC
 ```
 
+The [maximum likelihood estimate](@sds:def-mle) of the [risk ratio](#def-RR) is:
+
 $$
-\begin{aligned}
-\hat\rho(OC, \neg OC)
-&=\frac{\ph(MI|OC)}{\ph(MI|\neg OC)}\\
-&= \frac{`r 13/5000`}{`r 7/10000`}\\
-&= `r rr`
-\end{aligned}
-$$
+\ba
+\est\rho(\probf{OC}, \probf{\neg OC})
+&= \rho(\eprobf{OC}, \eprobf{\neg OC})
+&& \text{(invariance of MLEs)}
+\\
+&= \frac{\eprobf{OC}}{\eprobf{\neg OC}}
+&& \text{(definition of risk ratio)}
+\\
+&= \frac{`r risk_oc_text`}{`r risk_no_oc_text`}
+&& \text{(substitute the estimates)}
+\\
+&\approx `r round(rr, 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-sol-exr-RR}
 
 :::

@@ -1,7 +1,13 @@
 :::{#exr-name-RR}
 
-If $\pi_1$ and $\pi_2$ are two probabilities,
-what do we call the following ratio?
+#### Naming the ratio of two probabilities
 
-$$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2}$$
+Let $\prob_1$ and $\prob_2 > 0$ be two [probabilities](@pds:def-probability).
+
+Name this function of them:
+
+$$
+\rho(\prob_1, \prob_2) = \frac{\prob_1}{\prob_2}
+$$ {#eq-exr-name-RR}
+
 :::
