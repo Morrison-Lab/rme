@@ -10,10 +10,12 @@ format:
 
 Each dot is one definition or [result](@mcs:def-theorem) in these notes.
 An arrow points from it to each one that uses it. <!-- check-term-links: allow: "points" is the verb here, not a mathematical point -->
-In the radial layout, which is shown first,
+In the radial layout,
+which is shown first,
 the dots near the center support the most others. <!-- check-term-links: allow: "support" is the verb here, not the support of a random variable -->
 
-Each wedge is a topic, which is one section of the sidebar.
+Each wedge is a topic,
+which is one section of the sidebar.
 Each shaded part of a wedge is a page.
 The *Group by* menu calls a topic a module.
 
