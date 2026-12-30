@@ -2,7 +2,7 @@
 :::{#exm-backdoor-severity}
 #### Disease severity satisfies the backdoor criterion
 
-Suppose that disease severity $L$ is the only common cause of treatment and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
+Suppose that disease severity $L$ is the only common cause of [treatment](@pds:def-exposure) and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
 @fig-backdoor-severity shows the [DAG](#sec-pred-sel-dag).
 
 ::::{#fig-backdoor-severity}
@@ -23,21 +23,29 @@ severity_nodes <- tibble::tribble(
   0, 0, "Treatment",
   2, 0, "Outcome"
 )
+severity_arrows <- tibble::tribble(
+  ~x, ~y, ~xend, ~yend,
+  0.75, 0.8, 0.2, 0.2,
+  1.25, 0.8, 1.8, 0.2,
+  0.3, 0, 1.75, 0
+)
+x_range <- c(-0.4, 2.4)
+y_range <- c(-0.3, 1.3)
+arrow_length <- grid::unit(0.1, "inches")
+arrow_head <- grid::arrow(length = arrow_length)
 ggplot2::ggplot(severity_nodes) +
   ggplot2::aes(x = x, y = y) +
-  ggplot2::annotate(
-    "segment",
-    x = c(0.75, 1.25, 0.3), y = c(0.8, 0.8, 0),
-    xend = c(0.2, 1.8, 1.75), yend = c(0.2, 0.2, 0),
-    arrow = grid::arrow(length = grid::unit(0.1, "inches"))
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = xend, yend = yend),
+    data = severity_arrows,
+    arrow = arrow_head
   ) +
   ggplot2::geom_text(ggplot2::aes(label = label)) +
-  ggplot2::expand_limits(x = c(-0.4, 2.4), y = c(-0.3, 1.3)) +
+  ggplot2::coord_cartesian(xlim = x_range, ylim = y_range) +
   ggplot2::theme_void()
 ```
 
-[DAG](#sec-pred-sel-dag) for the patients of @exm-exchangeability-strata.
-Disease severity affects both the [treatment](@pds:def-exposure) and the [outcome](#def-outcome).
+Assumed [DAG](#sec-pred-sel-dag), in which disease severity affects both the [treatment](@pds:def-exposure) and the [outcome](#def-outcome).
 
 ::::
 
@@ -49,7 +57,7 @@ The set that holds only $L$ satisfies the [backdoor criterion](#def-backdoor-cri
 
 @prp-backdoor-exchangeability gives [exchangeability](#def-exchangeability) within each severity [stratum](@sds:def-stratum).
 
-The empty set does not satisfy the criterion,
+The [empty set](@mcs:def-empty-set) does not satisfy the criterion,
 because it leaves the backdoor path open.
 @eq-exchangeability-strata shows what can go wrong then:
 without treatment, the treated patients would have had a [mean](@pds:def-expectation) outcome of 15,

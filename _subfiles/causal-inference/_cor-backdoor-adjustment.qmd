@@ -1,10 +1,10 @@
 <!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#cor-backdoor-adjustment}
-#### Adjusting for a set that satisfies the backdoor criterion is enough to identify the mean potential outcome
+#### The mean potential outcome is identified by adjusting for a set that satisfies the backdoor criterion
 
 []{#rem-backdoor-adjustment}
 Suppose that a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) correctly describes the [population](@sds:def-population),
-and that the [discrete](@pds:def-discrete-rv) variables $\vec{L}$ satisfy the [backdoor criterion](#def-backdoor-criterion)
+and that the [discrete variables](@pds:def-discrete-rv) $\vec{L}$ satisfy the [backdoor criterion](#def-backdoor-criterion)
 for the effect of the [treatment](@pds:def-exposure) $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$.
 Suppose also that [consistency](#def-consistency) and [positivity](#def-positivity) hold.
 Then for each treatment level $a \in \cb{0, 1}$,
