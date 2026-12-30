@@ -28,4 +28,4 @@ $$ {#eq-linreg-assumptions}
 
 4. [Independence](@pds:def-indpt){style="color: red;"}:
    given the covariate patterns,
-   the outcomes $\Outvar_1, \ldots, \Outvar_{\nobs}$ are independent.
+   the outcomes $\Outvar_1, \ldots, \Outvar_{\nobs}$ are [independent](@pds:def-indpt).
