@@ -1,6 +1,6 @@
-The odds ratio in the case-noncase [sample](@sds:def-sample) matches the one in the whole cohort,
+The [odds ratio](#def-OR) in the case-noncase [sample](@sds:def-sample) matches the one in the whole cohort,
 although the sample has far fewer men without the disease.
-This property of odds ratios "is central to the wide use of case-control studies" [@vittinghoff2e, p. 170].
+This property of odds ratios explains why investigators often choose [case-control studies](@sds:def-case-control-study) [@vittinghoff2e, p. 170].
 To see where it comes from,
 let $S$ be the [event](@pds:def-event) that a person is in the sample.
 
