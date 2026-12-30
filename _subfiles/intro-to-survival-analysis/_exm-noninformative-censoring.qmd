@@ -3,51 +3,67 @@
 
 <!-- no-figure: the example computes one patient's likelihood at one parameter value, which is a single number -->
 
-A trial enrolls patients at a steady rate over two years
-and ends four years after the first enrollment,
-so each patient's censoring time $C$ is the time from their enrollment to the end of the study,
-$C \sim \text{Uniform}(2, 4)$ years.
-Enrollment dates are set by the recruitment calendar, not by patients' prognoses,
-so $T \ind C$;
-the censoring parameters $\theta_C = (2, 4)$ are unrelated to the event-time parameters,
-so censoring is non-informative (@def-noninformative-censoring).
+```{r}
+#| label: noninformative-censoring-lik
+#| code-fold: true
+rate_event <- 0.2
+time_followup <- 3
+censor_first <- 2
+censor_last <- 4
+factor_event <- exp(-rate_event * time_followup)
+factor_censor <- 1 / (censor_last - censor_first)
+lik_censored <- factor_event * factor_censor
+stopifnot(factor_censor == dunif(time_followup, censor_first, censor_last))
+round(lik_censored, 3)
+```
 
-Suppose $T \sim \text{Exponential}(\rate)$ with $\rate = 0.2$ per year,
-and a patient enrolled 3 years before the end of the study is still event-free at the end,
-so $(y, d) = (3, 0)$.
-The patient's likelihood contribution is
+A trial enrolls patients at a steady [rate](@mds:def-rate) over two years,
+and it ends four years after the first enrollment.
+A patient's [censoring](#def-right-censor) time $C$ is the time from their enrollment to the end of the trial,
+so $C$ has a [uniform distribution](@pds:def-uniform) between `r censor_first` and `r censor_last` years.
+
+[Censoring is non-informative](#def-noninformative-censoring) here, because both conditions hold:
+
+- The recruitment calendar sets the enrollment dates, not the patients' health,
+  so $T \ind C$.
+- The numbers `r censor_first` and `r censor_last` come from the calendar,
+  and they are unrelated to the [parameters](@sds:def-population-parameter) of the [distribution](@pds:def-distribution) of $T$.
+
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with $\rate$ [events](@pds:def-event) per year.
+One patient enrolled `r time_followup` years before the end of the trial,
+and they have had no event when it ends.
+So their [follow-up](@mds:def-follow-up) time is $\outvar = 3$ and their event [indicator](@sds:def-indicator-variable) is $d = 0$.
+The [likelihood](@sds:def-lik-obs) of this patient's $(\outvar, d)$ is:
 
 $$
 \ba
 \Lik(3, 0)
-&= \sb{\p(T=3,C> 3)}^0 \cdot \sb{\p(T>3,C=3)}^{1}
-&& \text{(likelihood of $(Y, D)$ with $d = 0$)}
+&= \sb{\pf{T = 3, C > 3}}^0 \cd \sb{\pf{T > 3, C = 3}}^1
+\\ &\quad \text{(one factor for an event, one for censoring)}
 \\
-&= \p(T>3,C=3)
-&& \text{($x^0 = 1$ and $x^1 = x$)}
+&= \pf{T > 3, C = 3}
+\\ &\quad \text{(powers of 0 and 1)}
 \\
-&= \P(T>3)\,\p(C=3)
-&& \text{(independence of $T$ and $C$)}
+&= \Prf{T > 3} \cd \pdf_C(3)
+\\ &\quad \text{(independence of } T \text{ and } C \text{)}
 \\
-&= \surv_T(3)\,\pdf_C(3)
-&& \text{(definitions of $\surv_T$ and $\pdf_C$)}
+&= \surv_T(3) \cd \pdf_C(3)
+\\ &\quad \text{(definition of the survival function)}
 \\
-&= \ef{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
-&& \text{(exponential survival function, uniform density)}
+&= \expf{-3 \rate} \cd \frac{1}{4 - 2}
+\\ &\quad \text{(exponential survival function, uniform density)}
 \\
-&= \ef{-0.6} \cdot 0.5
-&& \text{(arithmetic)}
-\\
-&\approx 0.5488 \cdot 0.5
-&& \text{($\ef{-0.6} \approx 0.5488$)}
-\\
-&\approx 0.2744.
-&& \text{(arithmetic)}
+&= \expf{-3 \rate} \cd \frac{1}{2}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-noninformative-censoring-lik}
 
-The factor $\pdf_C(3) = 0.5$ does not involve $\rate$,
-so it does not affect which value of $\rate$ maximizes the likelihood.
+At $\rate = `r rate_event`$ per year,
+the first factor is about `r round(factor_event, 3)`,
+and the likelihood is about `r round(lik_censored, 3)`.
+
+The second factor, $\pdf_C(3) = 1/2$, does not involve $\rate$.
+So it does not affect which value of $\rate$ [maximizes](@mds:def-maximum) the likelihood.
 :::
 
 {{< slidebreak >}}

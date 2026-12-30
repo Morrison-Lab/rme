@@ -227,7 +227,8 @@ How we handle collinearity depends on the inferential goal:
   we may need to accept reduced precision or
   present sensitivity analyses.
 - **Collinearity among confounders**: Does not affect
-  the precision of the primary predictor's estimate.
+  the primary predictor's [estimate](@sds:def-estimate) or its [precision](@pds:def-precision),
+  as @cor-collinear-adjustment shows. <!-- check-forward-crossrefs: allow: the last subsection on collinearity states the result -->
   Both variables can be retained if needed for confounding control.
 - **Identifying multiple predictors**: Choose among collinear variables
   on substantive grounds (causal plausibility, measurement quality,
@@ -269,6 +270,31 @@ How we handle collinearity depends on the inferential goal:
 {{< slidebreak >}}
 
 {{< include _subfiles/predictor-selection/_exm-vif-se-hers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-adjusted-se-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-adjustment-precision.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-adjustment-precision-hers.qmd >}}
+
+## Collinearity among the adjustment variables {#sec-pred-sel-collinear-adjustment}
+<!-- No slidebreak here: the heading shares its slide with the thm-recode-adjustment div. -->
+
+{{< include _subfiles/predictor-selection/_thm-recode-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-collinear-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-collinear-adjustment-hers.qmd >}}
 
 ## Number of predictors {#sec-pred-sel-epv}
 
@@ -338,6 +364,14 @@ After completing this chapter, students should be able to:
    for different inferential goals.
 6. **Articulate how [model selection](@sds:def-model-selection) complicates inference**
    and describe best practices for reporting in each inferential context.
+
+# Further reading {#sec-pred-sel-reading .unnumbered}
+
+- [Lecture 14](https://artowen.su.domains/courses/305a-2627/lec14_causalinference.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers [estimation](@sds:def-estimator) with an [instrumental variable](#def-instrumental-variable),
+  including two-stage [least squares](@sds:def-ols) and weak instruments.
+  It also covers regression discontinuity designs. <!-- check-term-links: allow: "regression discontinuity" names a study design, not a regression model -->
 
 # References {.unnumbered}
 

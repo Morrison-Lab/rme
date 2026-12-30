@@ -1,0 +1,32 @@
+Centering a [covariate](@sds:def-covariate), measuring it in another unit, or choosing another [reference level](@sds:def-reference-level)
+changes the [coefficients](#def-linear-predictor) of a model.
+None of these changes affects a [prediction](@pds:def-prediction),
+because each one multiplies the [design matrix](@sds:def-design-matrix) by an [invertible matrix](@lads:def-invertible-matrix).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-ols-invertible-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ols-reference-level-hers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_prp-mean-invertible-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-se-invertible-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-ci-invertible-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-pi-invertible-change.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-pi-centered-hers.qmd >}}

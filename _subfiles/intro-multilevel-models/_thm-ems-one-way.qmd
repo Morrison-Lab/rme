@@ -3,7 +3,7 @@
 #### The expected between-group mean square adds the group size times the between-group variance
 
 In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](#def-outcome) in each group,
-the [mean](@pds:def-expectation) of the [between-group mean square](@sds:def-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [mean](@pds:def-expectation) of the [between-group mean square](#def-one-way-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
 $m$ times the [variance](@pds:def-variance) $\sigma_\alpha^2$ between groups,
 plus the variance $\sigma^2$ within a group:
 
@@ -41,7 +41,7 @@ $$
 \ea
 $$ {#eq-ems-var-group-mean}
 
-The [between-group mean square](@sds:def-mean-squares) is $m$ times the [sample variance](@sds:def-sample-variance) of the $a$ group sample means,
+The [between-group mean square](#def-one-way-mean-squares) is $m$ times the [sample variance](@sds:def-sample-variance) of the $a$ group sample means,
 and a sample variance is an [unbiased estimator](@sds:def-unbiased),
 so:
 

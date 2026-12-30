@@ -1,0 +1,42 @@
+:::{#exm-odds-sampled}
+
+#### Odds of CHD in a case-noncase sample
+
+<!-- no-figure: the example computes two numbers from three others, so there is no curve or data to plot -->
+
+```{r}
+#| label: odds-sampled-numbers
+#| include: false
+# type_a and type_b come from _setup-wcgs-cohort.qmd
+p_controls <- 0.1
+odds_a <- type_a$cases / type_a$noncases
+odds_a_sampled <- odds_a / p_controls
+risk_a <- type_a$cases / type_a$total
+risk_a_sampled <- odds_a_sampled / (1 + odds_a_sampled)
+```
+
+Suppose that a study of the men in @tbl-wcgs-cohort enrolls:
+
+- every man who developed CHD;
+- each man who did not develop CHD, with [probability](@pds:def-probability) `r p_controls`.
+
+According to @prp-odds-sampled, the [odds](#def-odds) of CHD among the sampled Type A men are:
+
+$$
+\ba
+\odds(D \given E, S)
+&= \odds(D \given E) \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}
+\\ &\quad \text{(odds in a sample)}
+\\ &= \frac{`r type_a$cases`}{`r type_a$noncases`} \cd \frac{1}{`r p_controls`}
+\\ &\quad \text{(substitute)}
+\\ &\approx `r round(odds_a_sampled, 2)`
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-odds-sampled-type-a}
+
+These odds are `r 1 / p_controls` times the odds in the whole cohort.
+The [risk](#def-risk-epi) of CHD changes too:
+it is about `r round(risk_a, 2)` among all of the Type A men,
+but about `r round(risk_a_sampled, 2)` among the sampled ones.
+
+:::

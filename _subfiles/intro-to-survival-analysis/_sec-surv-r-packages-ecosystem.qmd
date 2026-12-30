@@ -5,7 +5,7 @@ ranging from core functionality to specialized visualization tools and advanced 
 
 #### ggsurvfit
 
-**[`ggsurvfit`](https://danieldsjoberg.com/ggsurvfit/)** is a modern package for creating publication-ready survival plots using ggplot2.
+**[`ggsurvfit`](https://www.danieldsjoberg.com/ggsurvfit/)** is a modern package for creating publication-ready survival plots using ggplot2.
 
 - Developed by [Daniel D. Sjoberg](https://www.danieldsjoberg.com/) and collaborators
 - Seamlessly integrates with ggplot2,

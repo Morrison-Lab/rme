@@ -1,0 +1,7 @@
+::: notes
+
+We cite @prp-backdoor-exchangeability without a proof.
+A proof needs diagrams that include the [potential outcomes](#def-potential-outcomes),
+which @hernan2020causal [p. 101] introduces.
+
+:::

@@ -1,0 +1,59 @@
+:::{#sol-lm-eoc-main-effects}
+
+#### Interpret the coefficients of a main-effects model
+
+- $\regcoef_0$ is the [mean](@pds:def-expectation) tooth length at dose 0 for guinea pigs given `OJ`:
+
+  $$
+  \ba
+  \condE{\Outvar}{D = 0, V = 0}
+  &= \regcoef_0 + \regcoef_D \cd 0 + \regcoef_V \cd 0
+  \\ &\quad \text{(the model)}
+  \\ &= \regcoef_0
+  \\ &\quad \text{(drop the zeros)}
+  \ea
+  $$ {#eq-lm-eoc-intercept}
+
+  The lowest dose in the [data](@sds:def-data-set) is 0.5 mg per day,
+  so this interpretation extrapolates.
+
+- $\regcoef_D$ is the change in mean tooth length per 1 mg per day increase in dose,
+  with the supplement held constant:
+
+  $$
+  \ba
+  &\condE{\Outvar}{D = d + 1, V = v} - \condE{\Outvar}{D = d, V = v}
+  \\ &= \paren{\regcoef_0 + \regcoef_D (d + 1) + \regcoef_V v} - \paren{\regcoef_0 + \regcoef_D d + \regcoef_V v}
+  \\ &\quad \text{(the model)}
+  \\ &= \regcoef_D (d + 1) - \regcoef_D d
+  \\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_V v \text{)}
+  \\ &= \regcoef_D d + \regcoef_D - \regcoef_D d
+  \\ &\quad \text{(distribute)}
+  \\ &= \regcoef_D
+  \\ &\quad \text{(cancel } \regcoef_D d \text{)}
+  \ea
+  $$ {#eq-lm-eoc-dose-slope}
+
+  This change doesn't involve $v$:
+  it is the same for `OJ` and `VC`.
+  This equality makes the two [fitted lines](@sds:def-fitted-model) in @fig-eoc-lm-main-effects parallel.
+
+- $\regcoef_V$ is the [difference in](@mds:def-signed-difference) mean tooth length between `VC` and `OJ` at the same dose:
+
+  $$
+  \ba
+  &\condE{\Outvar}{D = d, V = 1} - \condE{\Outvar}{D = d, V = 0}
+  \\ &= \paren{\regcoef_0 + \regcoef_D d + \regcoef_V \cd 1} - \paren{\regcoef_0 + \regcoef_D d + \regcoef_V \cd 0}
+  \\ &\quad \text{(the model)}
+  \\ &= \regcoef_V \cd 1 - \regcoef_V \cd 0
+  \\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_D d \text{)}
+  \\ &= \regcoef_V
+  \\ &\quad \text{(simplify)}
+  \ea
+  $$ {#eq-lm-eoc-supplement-gap}
+
+  In @fig-eoc-lm-main-effects,
+  the `VC` line is under the `OJ` line,
+  so the [estimate](@sds:def-estimate) of $\regcoef_V$ is negative.
+
+:::

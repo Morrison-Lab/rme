@@ -2,14 +2,40 @@
 
 ## Reporting an odds ratio as a risk ratio for a common outcome
 
-$\pi_1 = 0.4$, $\pi_2 = 0.2$, odds ratio $= 2.67$:
+The [risks](#def-risk-epi) are $\prob_1 = 0.4$ among exposed participants
+and $\prob_2 = 0.2$ among unexposed participants,
+and the [odds ratio](#def-OR) is 2.67: <!-- check-hardcoded-values: allow: follows from the two chosen risks -->
 "exposed participants had 2.67 times the risk of unexposed participants."
 :::
 
 ::::{.solution}
-The risk ratio is $\frac{\pi_1}{\pi_2} = \frac{0.4}{0.2} = 2$.
-The odds ratio is
-$\frac{0.4/0.6}{0.2/0.8} = \frac{0.667}{0.25} = 2.67$,
-which equals $2 \cdot \frac{0.8}{0.6}$.
+The [risk ratio](#def-RR) is 2:
+
+$$
+\ba
+\frac{\prob_1}{\prob_2}
+&= \frac{0.4}{0.2}
+&& \text{(substitute the risks)}
+\\ &= 2
+&& \text{(divide)}
+\ea
+$$ {#eq-mistake-common-rr}
+
+The [odds ratio](#def-OR) is larger:
+
+$$
+\ba
+\frac{\prob_1 / \paren{1 - \prob_1}}{\prob_2 / \paren{1 - \prob_2}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&= \frac{0.4 / 0.6}{0.2 / 0.8}
+&& \text{(substitute the risks)}
+\\ &\approx \frac{0.667}{0.25}
+&& \text{(divide)}
+\\ &\approx 2.67
+&& \text{(divide)}
+\ea
+$$ {#eq-mistake-common-or}
+
+This odds ratio is the risk ratio times the correction factor, $2 \cd \frac{0.8}{0.6}$.
+
 Report "2.67 times the odds", or estimate the risk ratio directly.
 ::::

@@ -1,0 +1,28 @@
+:::{#exm-or-outcome-sampling}
+
+#### The odds ratio in the case-noncase sample
+
+<!-- no-figure: the example computes one number from four others, so there is no curve or data to plot -->
+
+In the study of @exm-odds-sampled,
+the chance of being enrolled depends on whether a man developed CHD,
+but not on his behavior type.
+So @cor-or-outcome-sampling applies.
+Both [odds](#def-odds) of CHD are `r 1 / p_controls` times as large as in the whole cohort,
+and their [ratio](@mds:def-ratio) stays the same:
+
+$$
+\ba
+\ror(D \given E, S)
+&= \frac{`r 1 / p_controls` \cd \odds(D \given E)}{`r 1 / p_controls` \cd \odds(D \given \neg E)}
+\\ &\quad \text{(odds in a sample)}
+\\ &= \frac{\odds(D \given E)}{\odds(D \given \neg E)}
+\\ &\quad \text{(cancel the common factor)}
+\\ &= \frac{`r type_a$cases` / `r type_a$noncases`}{`r type_b$cases` / `r type_b$noncases`}
+\\ &\quad \text{(counts from the table)}
+\\ &\approx `r round(wcgs_or, 2)`
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-or-outcome-sampling-wcgs}
+
+:::

@@ -1,32 +1,66 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-rct-identification-fails}
 #### Without exchangeability, the naive contrast is biased
 
-In the population of @exm-exchangeability-strata,
-treatment was not randomized,
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
+In the [population](@sds:def-population) of @exm-exchangeability-strata,
+[treatment](@pds:def-exposure) was not randomized,
 so @thm-rct-identification does not apply.
-The observed group means are
+[Consistency](#def-consistency) gives the two groups' [mean](@pds:def-expectation) [outcomes](#def-outcome).
+@eq-exchangeability-strata already has the value for the untreated group:
 
 $$
 \ba
-\E{Y \mid A = 1}
-&= \frac{120 \cdot 10 + 280 \cdot 20}{400}
-&& \text{(consistency; average over the treated)} \\
+\condE{\Outvar}{\Trtvar = 1}
+&= \frac{120 \cd 10 + 280 \cd 20}{400}
+&& \text{(average over the 400 treated)} \\
 &= \frac{1200 + 5600}{400}
 && \text{(multiply)} \\
+&= \frac{6800}{400}
+&& \text{(add)} \\
 &= 17
-&& \text{(add and divide)} \\
-\E{Y \mid A = 0}
+&& \text{(divide)} \\
+\condE{\Outvar}{\Trtvar = 0}
+&= \condE{\Outvar(0)}{\Trtvar = 0}
+&& \text{(consistency)} \\
 &= 10
-&& \text{(consistency; } \E{Y(0) \mid A = 0} = 10 \text{ in that population)}
+&& \text{(already worked out)}
 \ea
-$$
+$$ {#eq-rct-fails-means}
 
-so the naive contrast @eq-rct-ate would give $17 - 10 = 7$.
-But the treatment raises each patient's mean outcome by exactly 2
-in both strata
-($10 - 8 = 20 - 18 = 2$),
-so the true ATE is 2.
-The extra 5 units come from the severe patients' over-representation among the treated:
-[confounding](#def-confounding-obs) by $L$.
+The naive contrast in @eq-rct-ate would give:
+
+$$
+\ba
+\condE{\Outvar}{\Trtvar = 1} - \condE{\Outvar}{\Trtvar = 0}
+&= 17 - 10
+&& \text{(the two group means)} \\
+&= 7
+&& \text{(subtract)}
+\ea
+$$ {#eq-rct-fails-contrast}
+
+But the treatment raises the [mean potential outcome](#def-potential-mean) by 2 in both [strata](@sds:def-stratum):
+
+$$
+\ba
+\condE{\Outvar(1)}{L = 0} - \condE{\Outvar(0)}{L = 0}
+&= 10 - 8
+&& \text{(non-severe patients)} \\
+&= 2
+&& \text{(subtract)} \\
+\condE{\Outvar(1)}{L = 1} - \condE{\Outvar(0)}{L = 1}
+&= 20 - 18
+&& \text{(severe patients)} \\
+&= 2
+&& \text{(subtract)}
+\ea
+$$ {#eq-rct-fails-strata}
+
+The [ATE](#def-ate) is therefore 2.
+The other 5 units come from severity:
+severe patients make up a larger share of the [treatment group](#def-treatment-group) than of the [control group](#def-control-group).
+This [bias](@sds:def-bias) is [confounding](#def-confounding-obs) by $L$.
 
 :::
