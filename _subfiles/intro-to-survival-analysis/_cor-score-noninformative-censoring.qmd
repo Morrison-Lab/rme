@@ -28,9 +28,9 @@ $$
 \ea
 $$ {#eq-loglik-noninformative-censoring}
 
-Let $\th_C$ be the parameters of the distribution of $C$,
+Let $\th_C$ be the [parameters](@sds:def-population-parameter) of the [distribution](@pds:def-distribution) of $C$,
 and let $\th \eqdef (\th_T, \th_C)$ hold all the parameters. <!-- check-informal-definitions: allow: local notation for this proof -->
-The [score function](@sds:def-score) for $\th$ is a [sum](@mds:def-summation) of two derivatives:
+The [score function](@sds:def-score) for $\th$ is a [sum](@mds:def-summation) of two [derivatives](@mds:def-derivative):
 
 $$
 \ba
@@ -45,7 +45,7 @@ $$
 \ea
 $$ {#eq-score-all-parameters}
 
-Now differentiate in $\th_T$ alone.
+Now [differentiate](@mds:def-derivative) in $\th_T$ alone.
 By the second condition in @def-noninformative-censoring,
 the last term does not involve $\th_T$,
 so its [derivative](@mds:def-derivative) is 0:

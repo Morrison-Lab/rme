@@ -2,7 +2,7 @@
 #### The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring
 <!-- check-example-placement: allow: the example after the next theorem works out both factors -->
 
-Let $C$ be the time at which [censoring](#def-right-censor) would occur
+Let $C$ be the time at which [censoring](#def-right-censor) would [occur](@pds:def-occurs)
 if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Suppose that $T$ and $C$ are [continuous random variables](@pds:def-continuous-rv).
 We [observe](@pds:def-realization) the [follow-up](@mds:def-follow-up) time $\Outvar \eqdef \minf{T, C}$ <!-- check-informal-definitions: allow: notation for this section -->
