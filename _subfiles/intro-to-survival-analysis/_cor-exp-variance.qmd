@@ -2,8 +2,8 @@
 #### The variance of the exponential distribution is the square of its mean
 
 Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$.
-According to the [corollary](@mcs:def-corollary) [Variance of the gamma distribution](@pds:cor-gamma-variance),
-the [variance](@pds:def-variance) $\Var{T}$ is the [square](@mds:def-square) of the [mean](@pds:def-expectation) $\E{T} = \invn{\rate}$:
+The [variance](@pds:def-variance) $\Var{T}$ is the [gamma distribution's variance](@pds:cor-gamma-variance) with shape 1.
+It is the [square](@mds:def-square) of the [mean](@pds:def-expectation) $\E{T} = \invn{\rate}$:
 
 $$
 \Var{T} = \frac{1}{\rate^2}
