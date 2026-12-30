@@ -124,6 +124,11 @@ which draws the plots on this page.
 
 ## Reporting the right measure
 
+<!-- No slidebreak here: the heading shares its slide with the thm-three-ratios-order div. -->
+{{< include _subfiles/study-designs/_thm-three-ratios-order.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/study-designs/_exm-three-ratios.qmd >}}
 
 {{< slidebreak >}}
