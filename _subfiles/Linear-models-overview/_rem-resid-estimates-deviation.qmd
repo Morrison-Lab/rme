@@ -6,6 +6,10 @@ Replacing that mean with the [fitted value](#def-fitted-value) $\eoutvar_i$ give
 which is the [residual](#def-resid-fitted) $\resid_i$:
 
 $$
-\est{\devn}\paren{\outvari} = \outvari - \eoutvar_i = \resid_i
+\ba
+\est{\devn}\paren{\outvari} &= \outvari - \eoutvar_i
+\\
+&= \resid_i
+\ea
 $$ {#eq-resid-estimates-deviation}
 :::

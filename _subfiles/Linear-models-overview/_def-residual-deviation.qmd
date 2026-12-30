@@ -5,7 +5,7 @@ Let $\outvari$ [denote](@mcs:def-denotes) the [observed value](@pds:def-realizat
 whose [covariate vector](#def-predictors) is $\vx_i$.
 The **deviation of an observation from its subpopulation mean**
 is the [deviation](@pds:def-deviation-pop-mean) $\devn\paren{\outvari}$ of its observed value
-from the [conditional mean](@pds:def-cond-expectation) that the model gives for its covariates:
+from the [conditional mean](@pds:def-cond-expectation) that the model gives for $\vx_i$:
 
 $$
 \devn\paren{\outvari} \eqdef \outvari - \condE{\Outvar_i}{\vPredvar_i = \vx_i}

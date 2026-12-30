@@ -1,15 +1,15 @@
 ::: proof
 
 Given $\vPredvar = \vx$, the [conditional mean](@pds:def-cond-expectation) $\mean$ is a constant.
-Because [Gaussian distributions are closed under affine transformations](@pds:thm-normal-affine) (pds theorem),
-adding a constant to a [Gaussian](@pds:def-normal) [random variable](@pds:def-random-variable)
-adds it to the mean and leaves the [variance](@pds:def-variance) unchanged.
+[Adding a constant to a Gaussian random variable](@pds:thm-normal-affine) gives another [Gaussian](@pds:def-normal) variable.
+The constant is added to the mean,
+and the [variance](@pds:def-variance) stays the same.
 
-- **If the outcome is Gaussian:**
+- **If the [outcome](#def-outcome) is Gaussian:**
   the [deviation](#def-deviation-subpop-mean) adds $-\mean$ to $\Outvar$,
   so it is Gaussian with mean $\mean - \mean$, which is 0, and variance $\ss$.
 - **If the deviation is Gaussian:**
-  the [outcome](#def-outcome) $\Outvar = \mean + \devn\paren{\Outvar}$ adds $\mean$ to the deviation,
+  the outcome $\Outvar = \mean + \devn\paren{\Outvar}$ adds $\mean$ to the deviation,
   so it is Gaussian with mean $0 + \mean$, which is $\mean$, and variance $\ss$.
 
 :::
