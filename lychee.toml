@@ -64,6 +64,5 @@ exclude = [
   "^https://content\\.sph\\.harvard\\.edu/fitzmaur/ala2e/$",
   # CI runners do not trust the certificate of this one page ("SSL certificate not trusted"),
   # so the check failed every pull request on 2026-12-27 (rme#1882).
-  # The existing /stat504/book/ exclusion above covers a different path.
   "^https://online\\.stat\\.psu\\.edu/stat504/index\\.html$",
 ]
