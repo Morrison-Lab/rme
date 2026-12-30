@@ -5,9 +5,9 @@ primary among which is the type of response variable.
 can usually be modeled using [linear regression](@sds:def-linear-regression),
 possibly after applying a [logarithmic](@mds:def-natural-log) transformation.
 
-* Patient survival times,
+* Patient [survival times](#def-time-to-event), <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
 which may be [right-censored](#def-right-censor), <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
-call for time-to-event methods
+call for [time-to-event](#def-time-to-event) methods <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
 such as [Kaplan-Meier estimation](#def-KM-estimator) <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
 or [Cox proportional hazards regression](#def-ph-model). <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover -->
 
@@ -27,31 +27,36 @@ In generalized linear modeling, we specify a [linear predictor](#def-linear-pred
 In principle, a linear predictor can yield any real value,
 whether positive, negative, or zero.
 
-We then select an appropriate outcome [distribution](@pds:def-distribution) matched to the data type:
+We then select an appropriate [outcome distribution](#def-outcome-distribution) matched to the data type:
 
 - [Gaussian](@pds:def-normal) for unbounded continuous values
 - [gamma](@pds:def-gamma) for positive continuous quantities
-- [binomial](@pds:def-binomial) for binary outcomes
+- [binomial](@pds:def-binomial) for [binary outcomes](@sds:def-binary-var)
 - [Poisson](@pds:def-poisson) for counts
 
 Finally, we specify a [link function](#def-link-function) $\link$
 that takes the [conditional mean](@pds:def-cond-expectation) of the outcome, $\mean(\vx)$,
 to the linear predictor.
 The [inverse link function](#def-inverse-link) $\invlink$
-takes the linear predictor back to the scale of the mean.
+takes the linear predictor back to the mean.
 
-The logit, probit, complementary log-log, and log links take the allowed means onto the whole real line,
+Some [links](#def-link-function) take the allowed [means](@pds:def-cond-expectation) onto the whole real line,
 so every value of the linear predictor gives an allowed mean.
-The inverse, inverse-square, and square-root links produce only positive values,
-so a model with one of these links needs coefficients
+In @tbl-glm-links, these links are the `logit`, `probit`, `cloglog`, and `log` links,
+and the `identity` link for an outcome whose mean can be any real value.
+The `inverse`, `1/mu^2`, and `sqrt` links produce only positive values,
+so a model with one of these links needs [coefficients](#def-linear-predictor)
 that keep the linear predictor positive.
 
-* Standard linear regression uses the [identity link](#def-link-function) $\linkf{\mean} = \mean$
+* Standard linear regression uses the [identity link](#def-link-function)
 and assumes a Gaussian outcome distribution.
+The identity link is $\linkf{\mean} = \mean$.
 
 * When predicting an inherently positive outcome,
-a [log link](#def-link-function) $\linkf{\mean} = \logf{\mean}$ is often appropriate,
-since its inverse $\expf{\lincomp}$ is positive for every real $\lincomp$.
+a [log link](#def-link-function) is often appropriate,
+since its [inverse link function](#def-inverse-link) gives only positive means.
+The log link is $\linkf{\mean} = \logf{\mean}$.
+Its inverse link function is $\invlinkf{\lincomp} = \expf{\lincomp}$.
 
 * An alternative to fitting a generalized linear model with a log link
 is to apply a log transformation directly to the outcome.
