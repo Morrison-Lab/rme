@@ -20,7 +20,7 @@ $$ {#eq-or-sampled}
 :::
 
 ::: proof
-Start from @def-disease-OR, applied to the sampled people:
+Start from the [disease odds ratio](#def-disease-OR) among the sampled people:
 
 $$
 \ba

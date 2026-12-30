@@ -6,7 +6,7 @@
 
 {{< include _subfiles/logistic-regression/_tbl-oc-mi2.qmd >}}
 
-The estimated [odds](#def-odds) of OC use among women who had an MI are:
+The [estimated](@sds:def-estimate) [odds](#def-odds) of OC use among women who had an MI are:
 
 $$
 \ba

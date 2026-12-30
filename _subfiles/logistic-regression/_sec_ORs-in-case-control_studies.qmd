@@ -1,38 +1,16 @@
-::: notes
-@tbl-oc-mi simulates a follow-up study in which two [populations](@sds:def-population) were followed
-and the number of MIs was observed.
-The [risks](#def-risk-epi) are $\condPr{MI}{OC}$ and $\condPr{MI}{\neg OC}$,
-and we can estimate these risks from the [data](@sds:def-data-set).
-
-But suppose we had a [case-control study](@sds:def-case-control-study)
-in which we had 100 women with MI
-and selected a comparison group of 100 women without MI
-(matched as groups on age, etc.).
-Then the investigators chose how many women with MI to include.
-So we cannot compute $\condPr{MI}{OC}$,
-and we cannot compute the [risk ratio](#def-RR).
-However, the [odds ratio](#def-OR) can be computed.
-:::
+{{< include _subfiles/logistic-regression/_notes-or-case-control-risks.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_def-disease-OR.qmd >}}
 
-::: notes
-In a [case-control study](@sds:def-case-control-study),
-the investigators choose how many diseased people to include,
-so we cannot validly compute or use the separate parts
-$\odds(D \given E)$ and $\odds(D \given \neg E)$ of the [disease odds ratio](#def-disease-OR).
-:::
+{{< include _subfiles/logistic-regression/_notes-disease-or-parts.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_def-exposure-OR.qmd >}}
 
-::: notes
-We can still validly compute and use the [exposure odds ratio](#def-exposure-OR),
-because the investigators do not choose how many exposed people to include.
-:::
+{{< include _subfiles/logistic-regression/_notes-exposure-or-valid.qmd >}}
 
 {{< slidebreak >}}
 
@@ -48,29 +26,4 @@ because the investigators do not choose how many exposed people to include.
 
 {{< slidebreak >}}
 
-The next three results show what choosing people by their [outcome](#def-outcome) does to the [odds](#def-odds) and to the [odds ratio](#def-OR).
-This property of odds ratios "is central to the wide use of case-control studies" [@vittinghoff2e, p. 170].
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_prp-odds-sampled.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-odds-sampled.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_thm-or-sampled.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-or-sampled.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_cor-or-outcome-sampling.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_exm-or-outcome-sampling.qmd >}}
+The chapter on study designs shows why [sampling](study-designs.qmd#sec-control-sampling) people by their [outcome](#def-outcome) keeps the [odds ratio](#def-OR). <!-- check-forward-crossrefs: allow: names a later chapter that proves this fact -->

@@ -13,7 +13,7 @@ $$
 $$ {#eq-exposure-or-oc-mi}
 
 The [disease odds ratio](#def-disease-OR) has the same value,
-because @thm-or-swap lets us swap the two events:
+because @thm-or-swap lets us swap the two [events](@pds:def-event):
 
 $$\eror(MI \given OC) = \eror(OC \given MI)$$ {#eq-exposure-or-equals-disease-or}
 

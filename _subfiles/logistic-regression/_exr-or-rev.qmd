@@ -5,6 +5,7 @@
 Suppose that @tbl-oc-mi comes from a [case-control study](#sec-CC-studies).
 
 Calculate the [odds ratio](#def-OR) of OC use with respect to MI.
+
 Confirm that the result is the same as in @exm-OR.
 
 :::

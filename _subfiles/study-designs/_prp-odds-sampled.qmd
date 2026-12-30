@@ -3,7 +3,7 @@
 #### The odds in a sample are the population odds times a ratio of sampling probabilities
 
 Let $D$ and $E$ be two [events](@pds:def-event) in a [population](@sds:def-population),
-such as a disease and an exposure.
+such as a disease and an [exposure](@pds:def-exposure).
 Let $S$ be the event that a person is in the [sample](@sds:def-sample).
 Suppose that $\Prf{D, E, S}$ and $\Prf{\neg D, E, S}$ are positive.
 Then the [odds](#def-odds) of $D$ among the sampled people with $E$
@@ -18,7 +18,7 @@ $$ {#eq-odds-sampled}
 :::
 
 ::: proof
-Start from @def-c-odds:
+Start from the [conditional odds](#def-c-odds) among the sampled people:
 
 $$
 \ba
@@ -33,10 +33,13 @@ $$
 \\ &\quad \text{(multiplication rule)}
 \\ &= \frac{\Prf{D, E}}{\Prf{\neg D, E}} \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}
 \\ &\quad \text{(split the fraction)}
+\\ &= \frac{\Prf{D, E} / \Prf{E}}{\Prf{\neg D, E} / \Prf{E}} \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}
+\\ &\quad \text{(divide both by } \Prf{E} \text{)}
+\\ &= \frac{\condPr{D}{E}}{\condPr{\neg D}{E}} \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}
+\\ &\quad \text{(definition of conditional probability)}
 \\ &= \odds(D \given E) \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}
-\\ &\quad \text{(odds from joint probabilities)}
+\\ &\quad \text{(definition of conditional odds)}
 \ea
 $$ {#eq-prf-odds-sampled}
 
-The last step uses @eq-or-swap-odds with $A = D$ and $B = E$.
 :::

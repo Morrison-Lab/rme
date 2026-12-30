@@ -1,0 +1,15 @@
+::: notes
+@tbl-oc-mi [simulates](@sds:def-simulation-study) a [follow-up](@mds:def-follow-up) study in which two [populations](@sds:def-population) were followed
+and the number of MIs was [observed](@pds:def-realization).
+The [risks](#def-risk-epi) are $\condPr{MI}{OC}$ and $\condPr{MI}{\neg OC}$,
+and we can [estimate](@sds:def-estimate) these risks from the [data](@sds:def-data-set).
+
+But suppose we had a [case-control study](@sds:def-case-control-study)
+in which we had 100 women with MI
+and selected a comparison group of 100 women without MI
+(matched as groups on age, etc.).
+Then the investigators chose how many women with MI to include.
+So we cannot compute $\condPr{MI}{OC}$,
+and we cannot compute the [risk ratio](#def-RR).
+However, the [odds ratio](#def-OR) can be computed.
+:::
