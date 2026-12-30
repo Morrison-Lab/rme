@@ -1,19 +1,38 @@
 :::{#exm-exp-survfn}
-##### exponential distribution
+#### Survival functions of exponential distributions
 
-Since $\surv(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
-distribution family of models is:
+Suppose that the [event time](#def-time-to-event) $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@pds:def-event-rate) $\rate > 0$.
+At each time $t \ge 0$,
+[integrating](@mds:def-riemann-integral) its [density function](@pds:def-pdf) over the times after $t$ gives the [survival function](#def-surv-fn):
 
 $$
-P(T> t) =
+\ba
+\survf{t}
+&= \int_{u=t}^\infty \pdf(u) du
+\\ &\quad \text{(survival function as an integral)}
+\\ &= \int_{u=t}^\infty \rate \ef{-\rate u} du
+\\ &\quad \text{(substitute the exponential density)}
+\\ &= \sb{-\ef{-\rate u}}_{u=t}^{\infty}
+\\ &\quad \text{(antiderivative of } \rate \ef{-\rate u} \text{)}
+\\ &= 0 - \paren{-\ef{-\rate t}}
+\\ &\quad \text{(} \ef{-\rate u} \to 0 \text{ as } u \to \infty \text{)}
+\\ &= \ef{-\rate t}
+\\ &\quad \text{(simplify)}
+\ea
+$$ {#eq-exp-survfn-steps}
+
+At each time $t < 0$ the survival function is 1,
+because $T$ is never negative.
+So the survival function is:
+
+$$
+\survf{t} =
 \begin{cases}
 \ef{-\rate t}, & t \ge 0 \\
-1, & t \le 0
+1, & t < 0
 \end{cases}
 $$ {#eq-exp-survfn}
 
-where $\rate > 0$.
-
-@fig-exp-survfuns shows some examples of exponential survival functions.
+@fig-exp-survfuns shows this function for four rates.
 
 :::
