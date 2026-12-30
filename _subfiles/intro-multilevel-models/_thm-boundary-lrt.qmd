@@ -1,0 +1,22 @@
+::: {#thm-boundary-lrt}
+
+#### Under a null hypothesis on the boundary, the likelihood ratio statistic is 0 half of the time
+
+Suppose that a [parameter](@sds:def-population-parameter) $\param$ cannot be negative.
+Suppose that we [observe](@pds:def-realization) one [random variable](@pds:def-random-variable) $U$ with the [distribution](@pds:def-distribution) $\ndist{\param, \tau^2}$,
+where the [variance](@pds:def-variance) $\tau^2$ is known and positive.
+Let $\lrstat$ be the [likelihood ratio statistic](@sds:def-lrt-stat) for the [null hypothesis](@sds:def-null-hypothesis) $\param = 0$,
+and let $Q$ have the [$\chi^2$ distribution](@sds:def-chi-square-dist) with 1 degree of freedom, $\dchisq_1$.
+If the null hypothesis is true,
+then $\lrstat$ is 0 with [probability](@pds:def-probability) $1/2$,
+and it exceeds a positive number $c$ half as often as $Q$ does:
+
+$$
+\ba
+\Prf{\lrstat = 0} &= \frac{1}{2}
+\\
+\Prf{\lrstat > c} &= \frac{1}{2} \Prf{Q > c}
+\ea
+$$ {#eq-boundary-lrt}
+
+:::

@@ -1,0 +1,21 @@
+Testing whether a [variance component](#def-variance-components) is zero is harder than testing a [fixed effect](#def-fixed-effect),
+<!-- check-literal-math-letters: allow: the subscript L stands for laboratories, as in def-nested-re -->
+because a value such as $\sigma_L^2 = 0$ lies on the boundary of the [parameter space](@sds:def-parameter-space):
+a [variance](@pds:def-variance) cannot be negative,
+so the usual large-sample [distribution](@pds:def-distribution) of the [likelihood ratio statistic](@sds:def-lrt-stat) does not apply
+[@rocke2021epi204].
+One [estimate](@sds:def-estimate) with a [Gaussian distribution](@pds:def-normal) shows what happens instead.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-boundary-lrt.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-boundary-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-boundary-lrt-dyestuff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_rem-boundary-lrt-large-sample.qmd >}}
