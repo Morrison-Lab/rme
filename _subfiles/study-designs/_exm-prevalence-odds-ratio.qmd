@@ -1,5 +1,5 @@
 :::{#exm-prevalence-odds-ratio}
-#### What the bronchitis survey says about new cases
+#### The rate ratio implied by the bronchitis survey
 
 <!-- no-figure: the example computes one number from three others -->
 
@@ -23,7 +23,7 @@ $$
 $$ {#eq-prevalence-odds-ratio-survey}
 
 Suppose that the conditions of @cor-prevalence-odds-ratio hold.
-The survey doesn't measure how long the disease lasts,
+The survey doesn't record how long the disease lasts,
 so the [rate ratio](@sds:def-rate-ratio) depends on what we assume about the mean durations:
 
 - **If the disease lasts equally long in both groups:**
@@ -31,6 +31,7 @@ so the [rate ratio](@sds:def-rate-ratio) depends on what we assume about the mea
 - **If it lasts `r longer_duration` times as long in smokers:**
   the rate ratio is `r sprintf("%.2f", survey_or)` divided by `r longer_duration`,
   which is `r sprintf("%.2f", survey_rate_ratio)`.
-  Almost all of the [association](#def-OR) then comes from the longer duration.
+  Smokers and nonsmokers then get the disease at nearly the same [rate](@mds:def-rate),
+  and the odds ratio comes mostly from the longer duration.
 
 :::
