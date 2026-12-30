@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-rct-identification}
 #### Randomizing the severity example
 
@@ -12,16 +13,20 @@ the two groups' mean [outcomes](#def-outcome) are:
 
 $$
 \ba
-\E{Y \mid A = 1}
-&= 0.6 \cdot 10 + 0.4 \cdot 20
-&& \text{(severity mix of the treated; } \E{Y(1) \mid L} \text{)} \\
+\condE{\Outvar}{\Trtvar = 1}
+&= 0.6 \cd 10 + 0.4 \cd 20
+&& \text{(average } \condE{\Outvar(1)}{L} \text{ over severity)} \\
+&= 6 + 8
+&& \text{(multiply)} \\
 &= 14
-&& \text{(multiply and add)} \\
-\E{Y \mid A = 0}
-&= 0.6 \cdot 8 + 0.4 \cdot 18
-&& \text{(severity mix of the untreated; } \E{Y(0) \mid L} \text{)} \\
+&& \text{(add)} \\
+\condE{\Outvar}{\Trtvar = 0}
+&= 0.6 \cd 8 + 0.4 \cd 18
+&& \text{(average } \condE{\Outvar(0)}{L} \text{ over severity)} \\
+&= 4.8 + 7.2
+&& \text{(multiply)} \\
 &= 12
-&& \text{(multiply and add)}
+&& \text{(add)}
 \ea
 $$ {#eq-rct-severity-means}
 

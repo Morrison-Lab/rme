@@ -1,0 +1,38 @@
+:::{#lem-lik-followup-and-status}
+#### The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring
+<!-- check-example-placement: allow: the example after the next theorem works out both factors -->
+
+Let $C$ be the time at which [censoring](#def-right-censor) would [occur](@pds:def-occurs)
+if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Suppose that $T$ and $C$ are [continuous random variables](@pds:def-continuous-rv).
+We [observe](@pds:def-realization) the [follow-up](@mds:def-follow-up) time $\Outvar \eqdef \minf{T, C}$ <!-- check-informal-definitions: allow: notation for this section -->
+and the [indicator](@sds:def-indicator-variable) $D \eqdef \indicp{T \le C}$ that the event was observed. <!-- check-informal-definitions: allow: notation for this section --> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [likelihood](@sds:def-lik) of $(\Outvar, D) = (\outvar, d)$ is:
+
+$$
+\Lik(\outvar, d) = \sb{\pf{T = \outvar, C > \outvar}}^d \cd \sb{\pf{T > \outvar, C = \outvar}}^{1 - d}
+$$ {#eq-lik-followup-and-status}
+
+Here $\pf{T = \outvar, C > \outvar}$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $\outvar$
+among people whose [censoring](#def-right-censor) time is later than $\outvar$ ($C > \outvar$),
+and $\pf{T > \outvar, C = \outvar}$ is the density of $C$ at $\outvar$
+among people whose [event time](#def-time-to-event) is later than $\outvar$ ($T > \outvar$).
+:::
+
+::: proof
+**If $d = 1$:**
+then $T \le C$,
+so $T = \outvar$ and $C \ge \outvar$.
+Since $C$ is [continuous](@pds:def-continuous-rv),
+$C = \outvar$ has [probability](@pds:def-probability) 0,
+and the [likelihood](@sds:def-lik) is $\pf{T = \outvar, C > \outvar}$.
+This value is @eq-lik-followup-and-status with $d = 1$,
+because the second factor has the [power](@mds:def-power) 0.
+
+**If $d = 0$:**
+then $T > C$,
+so $C = \outvar$ and $T > \outvar$.
+The [likelihood](@sds:def-lik) is $\pf{T > \outvar, C = \outvar}$.
+This value is @eq-lik-followup-and-status with $d = 0$,
+because the first factor has the power 0.
+:::

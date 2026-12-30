@@ -1,6 +1,6 @@
 ::: {#exr-prac-r2}
 #### Coefficient of determination
-(adapted from @kleinbaum2014applied, Chapter 7)
+(adapted from @kleinbaum2014applied, Chapter 6)
 
 In the [simple linear regression](@sds:def-slr) of $\Outvar$ on $\predvar$,
 define:

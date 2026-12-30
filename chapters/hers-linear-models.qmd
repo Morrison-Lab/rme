@@ -75,6 +75,10 @@ with the goodness-of-fit, diagnostic, and model-selection tools from the [Goodne
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified.qmd >}}
 
+## Predictions after rescaling covariates {#sec-rescaling-predictions .smaller}
+
+{{< include _subfiles/Linear-models-overview/_sec_hers_lm_rescaling.qmd >}}
+
 # Comparing and checking the models
 
 ## Goodness of fit {.smaller}

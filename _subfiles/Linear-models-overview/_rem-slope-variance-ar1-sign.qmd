@@ -1,0 +1,20 @@
+:::{#rem-slope-variance-ar1-sign}
+#### The usual standard error is often too small for data ordered by time
+<!-- one-point-remark-ok: the bullets are the cases of one point, how the sign of the autocorrelation decides the direction of the error -->
+
+The size of the factor in @thm-slope-variance-ar1 depends on the signs of $\rho_1$
+and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](@sds:def-covariate) at short lags:
+
+- **Both positive:**
+  the factor is usually greater than 1,
+  and the usual [standard error](@sds:def-SE) is too small.
+  [Confidence intervals](@sds:def-confidence-interval) are then too narrow,
+  and [p-values](@sds:def-p-value) are too small [@james2021islr2e, p. 94].
+  This case is common in [data](@sds:def-data-set) ordered by time,
+  where the covariate often has a trend.
+- **No autocorrelation of the [errors](@pds:def-deviation-pop-mean):**
+  $\rho_1$ is 0,
+  so the factor is 1.
+- **Opposite signs:**
+  the factor can be less than 1.
+:::

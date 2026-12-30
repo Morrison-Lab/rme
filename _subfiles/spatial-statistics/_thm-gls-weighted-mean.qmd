@@ -1,0 +1,60 @@
+:::{#thm-gls-weighted-mean}
+#### The generalized least squares mean of uncorrelated outcomes is a weighted average
+
+Suppose that the [outcomes](#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ share one [mean](@pds:def-expectation) $\mean$.
+The [design matrix](@sds:def-design-matrix) is then a single [column of](@lads:def-matrix-column) ones, $\vone$.
+Suppose that the outcomes are [uncorrelated](@pds:def-uncorrelated),
+and that outcome $i$ has the [variance](@pds:def-variance) $\varpar / w_i$ for a known positive number $w_i$.
+Then the [generalized least squares](#def-gls) [estimator](@sds:def-estimator) $\emean_{\text{GLS}}$ is the [weighted average](@lads:def-weighted-average) of the outcomes with weights $w_i$:
+
+$$\emean_{\text{GLS}} = \frac{\sumin w_i \Outvar_i}{\sumin w_i}$$ {#eq-gls-weighted-mean}
+
+:::
+
+::: proof
+
+The [covariance matrix](@pds:def-cov-vec-x) $\covmat$ is [diagonal](@lads:def-diagonal-matrix) with entries $\varpar / w_i$,
+so its [inverse](@lads:def-matrix-inverse) is diagonal with entries $w_i / \varpar$.
+The first factor in @eq-gls uses the [sum](@mds:def-summation) of the entries of that inverse:
+
+$$
+\ba
+\dims{\bform{\invn{\covmat}}{\vone}{\vone}}{1 \times 1}
+&= \sumin 1 \cd \frac{w_i}{\varpar} \cd 1
+\\ &\quad \text{(the inverse is diagonal)}
+\\ &= \sumin \frac{w_i}{\varpar}
+\\ &\quad \text{(multiply by 1)}
+\\ &= \frac{1}{\varpar} \sumin w_i
+\\ &\quad \text{(factor out } 1 / \varpar \text{)}
+\ea
+$$ {#eq-prf-gls-weighted-mean-denominator}
+
+The remaining factors in @eq-gls multiply each [outcome](#def-outcome) by its entry:
+
+$$
+\ba
+\dims{\bform{\invn{\covmat}}{\vone}{\vOutvar}}{1 \times 1}
+&= \sumin 1 \cd \frac{w_i}{\varpar} \cd \Outvar_i
+\\ &\quad \text{(the inverse is diagonal)}
+\\ &= \sumin \frac{w_i}{\varpar} \Outvar_i
+\\ &\quad \text{(multiply by 1)}
+\\ &= \frac{1}{\varpar} \sumin w_i \Outvar_i
+\\ &\quad \text{(factor out } 1 / \varpar \text{)}
+\ea
+$$ {#eq-prf-gls-weighted-mean-numerator}
+
+Substitute both into @eq-gls:
+
+$$
+\ba
+\emean_{\text{GLS}}
+&= \inv{\frac{1}{\varpar} \sumin w_i} \paren{\frac{1}{\varpar} \sumin w_i \Outvar_i}
+\\ &\quad \text{(substitute)}
+\\ &= \frac{\frac{1}{\varpar} \sumin w_i \Outvar_i}{\frac{1}{\varpar} \sumin w_i}
+\\ &\quad \text{(the inverse of a number is its reciprocal)}
+\\ &= \frac{\sumin w_i \Outvar_i}{\sumin w_i}
+\\ &\quad \text{(cancel } 1 / \varpar \text{)}
+\ea
+$$ {#eq-prf-gls-weighted-mean}
+
+:::

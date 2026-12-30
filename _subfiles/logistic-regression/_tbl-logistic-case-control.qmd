@@ -1,0 +1,29 @@
+::: {#tbl-logistic-case-control}
+
+```{r}
+#| label: logistic-case-control-table
+#| code-fold: true
+coefs_cohort <- summary(fit_cohort)$coefficients
+coefs_cc <- summary(fit_cc)$coefficients
+n_cohort <- nobs(fit_cohort)
+n_cc <- nobs(fit_cc)
+slope_change <- abs(coefs_cc[2, 1] - coefs_cohort[2, 1])
+stopifnot(slope_change < coefs_cc[2, 2] / 2)
+corrected_intercept <- coefs_cc[1, 1] - log_sampling_ratio
+tibble::tribble(
+  ~Fit, ~Men, ~`Intercept term`, ~`Slope for age`, ~`Standard error of slope`,
+  "Whole cohort", n_cohort,
+  coefs_cohort[1, 1], coefs_cohort[2, 1], coefs_cohort[2, 2],
+  "Case-control sample", n_cc,
+  coefs_cc[1, 1], coefs_cc[2, 1], coefs_cc[2, 2],
+  "Case-control sample, corrected", n_cc,
+  corrected_intercept, coefs_cc[2, 1], coefs_cc[2, 2]
+) |>
+  knitr::kable(digits = 3)
+```
+
+[Logistic regression models](#def-logistic-regression) of coronary heart disease (CHD) by age in the WCGS [data](@sds:def-data-set).
+The [intercept term](#def-linear-predictor) is the [log-odds](#def-logodds) of CHD for a 45-year-old man.
+The last [row](@lads:def-matrix-row) subtracts `r round(log_sampling_ratio, 3)` from the intercept term.
+
+:::

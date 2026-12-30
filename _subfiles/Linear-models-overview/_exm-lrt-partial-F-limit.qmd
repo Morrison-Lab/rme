@@ -1,0 +1,45 @@
+:::{#exm-lrt-partial-F-limit}
+#### The likelihood ratio statistic when the partial F-statistic is 4
+
+```{r}
+#| label: lrt-limit-calc
+#| code-fold: true
+lrt_of_n <- function(n, f = 4, q = 1, p2 = 4) {
+  n * log(1 + q * f / (n - p2))
+}
+lrt_24 <- lrt_of_n(24)
+lrt_200 <- lrt_of_n(200)
+c(n_24 = lrt_24, n_200 = lrt_200)
+```
+
+Take $q = 1$ and $p_2 = 4$, as in the birthweight [interaction](#def-interaction) model, and suppose that $F = 4$.
+@fig-lrt-partial-F-limit shows $\lrstat$ from @eq-lrt-from-partial-F for each [number of observations](@sds:def-observation).
+
+::: {#fig-lrt-partial-F-limit}
+
+```{r}
+#| label: lrt-partial-F-limit-plot
+#| fig-height: 3.2
+#| fig-alt: >-
+#|   A curve that falls from about 4.9 at 12 observations
+#|   to about 4.0 at 200 observations,
+#|   always above a dashed horizontal line at 4.
+shown_n <- c(12, 200)
+ggplot2::ggplot() +
+  ggplot2::geom_function(fun = lrt_of_n, xlim = shown_n, color = "blue") +
+  ggplot2::geom_hline(yintercept = 4, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Number of observations",
+    y = "Likelihood ratio statistic"
+  )
+```
+
+[Likelihood ratio statistic](@sds:def-lrt-stat) $\lrstat$ of two [nested linear models](#def-nested-lm) whose [partial F-statistic](#def-partial-F-statistic) is 4 (curve),
+with one extra [coefficient](#def-linear-predictor) in a [full model](#def-nested-lm) of four,
+and its [limit](@mds:def-sequence-limit) $q F$ (dashed line)
+
+:::
+
+With 24 [observations](@sds:def-observation), as in the birthweight [data](@sds:def-data-set), $\lrstat$ is `r round(lrt_24, 2)`.
+With 200, it is `r round(lrt_200, 2)`.
+:::

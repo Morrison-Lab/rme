@@ -4,8 +4,8 @@ followed by a corrected version.
 ## Logistic-regression coefficients are log odds ratios
 
 In a logistic regression model,
-a coefficient $\beta_j$ is a difference in [log-odds](#def-logodds),
-so $\expf{\beta_j}$ is an [odds ratio](#def-OR)
+a [coefficient](#def-linear-predictor) $\regcoef_j$ is a [difference in log-odds](#def-difflogodds),
+so $\expf{\regcoef_j}$ is an [odds ratio](#def-OR)
 (see the [odds ratio theorem for logistic regression](#thm-logistic-OR)),
 not a [risk ratio](#def-RR):
 
@@ -14,7 +14,7 @@ not a [risk ratio](#def-RR):
 ## Odds ratios approximate risk ratios only for rare outcomes
 
 The [odds ratio](#def-OR) equals the [risk ratio](#def-RR)
-times the correction factor $\frac{1-\pi_2}{1-\pi_1}$
+times the correction factor $\frac{1 - \prob_2}{1 - \prob_1}$
 (see the [odds ratio correction-factor theorem](#thm-rare-disease-or-rr)).
 That correction factor is close to 1 only when both risks are small.
 
@@ -27,7 +27,7 @@ a Poisson model for an event rate includes $\logf{t}$ as an [offset](@pds:def-of
 (see the [Poisson rate model's mean](count-regression.qmd#eq-mean-poisson)).
 Without the offset term,
 the model describes expected counts, not rates,
-and $\expf{\beta_j}$ is a ratio of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
+and $\expf{\regcoef_j}$ is a [ratio](@mds:def-ratio) of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
 
 {{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-3.qmd >}}
 
@@ -37,7 +37,7 @@ A [hazard ratio](#def-hazard-ratio) compares [hazards](#def-hazard),
 which are instantaneous event rates,
 not [survival probabilities](#def-surv-fn).
 Under proportional hazards,
-$\surv(t|\vx) = \sb{\basesurvf{t}}^{\hazfactor(\vx)}$
+$\condsurvf{t}{\vx} = \sb{\basesurvf{t}}^{\hazfactor(\vx)}$
 (see the [proportional hazards survival theorem](#thm-ph-surv)),
 so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 

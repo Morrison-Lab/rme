@@ -74,6 +74,10 @@ which draws the plots on this page.
 
 {{< include _subfiles/study-designs/_exm-case-noncase.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_sec-outcome-sampling.qmd >}}
+
 ## Controls from the whole cohort
 
 {{< include _subfiles/study-designs/_def-case-cohort.qmd >}}
@@ -189,6 +193,14 @@ which draws the plots on this page.
 {{< slidebreak >}}
 
 {{< include _subfiles/study-designs/_exm-matched-pairs-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-set-indicator-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-set-indicator-or.qmd >}}
 
 {{< slidebreak >}}
 

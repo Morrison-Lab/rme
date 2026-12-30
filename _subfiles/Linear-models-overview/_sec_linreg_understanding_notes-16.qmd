@@ -1,3 +1,4 @@
-:::{.notes}
-We could re-write the [interaction](#def-interaction) model as a stratified model, with a slope and intercept for each sex:
+::: notes
+Here $f$ is the value of $F$, the [indicator](@sds:def-indicator-variable) for female,
+so $f = 1 - m$.
 :::

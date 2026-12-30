@@ -2,10 +2,10 @@
 
 Name | Symbols | Definition
 :-------------- | ------ | ----------
-[Probability density function (PDF)](@pds:def-pdf) | $\f(t), \p(t)$ | $\p(T=t)$
-[Cumulative distribution function (CDF)](@pds:def-cdf) |$\cdf(t), \P(t)$ | $\P(T\leq t)$
-[Survival function](#def-surv-fn) | $\surv(t), \bar{\cdf}(t)$ | $\P(T > t)$
-[Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\condp{T=t}{T\ge t}$
+[Probability density function (PDF)](@pds:def-pdf) | $\pdf(t), \pf{t}$ | $\pf{T = t}$
+[Cumulative distribution function (CDF)](@pds:def-cdf) |$\cdf(t), \P(t)$ | $\Prf{T \le t}$
+[Survival function](#def-surv-fn) | $\surv(t), \bar{\cdf}(t)$ | $\Prf{T > t}$
+[Hazard function](#def-hazard) | $\haz(t), \lambda(t)$ | $\condp{T = t}{T \ge t}$
 [Cumulative hazard function](#def-cuhaz) | $\cuhaz(t), \Lambda(t)$ | $\int_{u=-\infty}^t \haz(u)du$
 [Log-hazard function](#def-loghaz) | $\loghaz(t)$ | $\logf{\haz(t)}$
 

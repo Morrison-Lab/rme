@@ -26,9 +26,9 @@ $$
 \haz(t)
 &\eqdef \condp{T = t}{T \ge t}
 \\ &\quad \text{(definition of the hazard)}
-\\ &= \frac{\p(T = t,\ T \ge t)}{\Prf{T \ge t}}
+\\ &= \frac{\pf{T = t,\ T \ge t}}{\Prf{T \ge t}}
 \\ &\quad \text{(definition of conditional density)}
-\\ &= \frac{\p(T = t)}{\Prf{T \ge t}}
+\\ &= \frac{\pf{T = t}}{\Prf{T \ge t}}
 \\ &\quad \text{(adding } T \ge t \text{ does not change the density)}
 \\ &= \frac{\pdf(t)}{\Prf{T \ge t}}
 \\ &\quad \text{(notation for the density)}

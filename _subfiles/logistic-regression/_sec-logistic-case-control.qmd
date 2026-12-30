@@ -1,0 +1,12 @@
+A [case-control study](@sds:def-case-control-study) enrolls people because of their [outcomes](#def-outcome).
+So the [risks](#def-risk-epi) among the enrolled people are not the risks in the [population](@sds:def-population).
+Even so, we can fit a [logistic regression model](#def-logistic-regression) to them
+and interpret its [slopes](@mds:def-slope) in the usual way [@vittinghoff2e, p. 170].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-logistic-case-control.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-logistic-case-control.qmd >}}

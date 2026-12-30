@@ -24,7 +24,7 @@ $$
 \\
 &= \condloghaz{t}{\vx} - \condloghaz{t}{\vxs} && \text{(definition of log-hazard)}
 \\
-&= \diffloghaz(t|\vx : \vxs) && \text{(definition of log-hazard difference)}
+&= \conddiffloghaz{t}{\vx : \vxs} && \text{(definition of log-hazard difference)}
 \\
 &= \dprod{(\vx - \vxs)}{\vb} && \text{(log-hazard difference lemma)}
 \ea
