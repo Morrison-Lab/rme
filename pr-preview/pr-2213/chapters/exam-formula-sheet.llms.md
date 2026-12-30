@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 13:24:31 (UTC)
+Last modified: 2026-12-30: 23:02:48 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -696,10 +696,10 @@ $$\begin{aligned}
 >
 > | Name | Symbols | Definition |
 > |:---|----|----|
-> | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\mathbb{f}(t), \mathbb{p}(t)$ | $\mathbb{p}(T=t)$ |
-> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | $\mathbb{F}(t), \mathbb{P}(t)$ | $\mathbb{P}(T\leq t)$ |
-> | [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | $\mathbb{P}(T > t)$ |
-> | [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | ${{\mathbb{p}\mathopen{}\left(T=t \mid T\ge t\right)\mathclose{}}}$ |
+> | [Probability density function (PDF)](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | $\mathbb{f}(t), {\mathbb{p}\mathopen{}\left(t\right)\mathclose{}}$ | ${\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}$ |
+> | [Cumulative distribution function (CDF)](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | $\mathbb{F}(t), \mathbb{P}(t)$ | ${\Pr\mathopen{}\left(T \le t\right)\mathclose{}}$ |
+> | [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | $\mathbb{S}(t), \bar{\mathbb{F}}(t)$ | ${\Pr\mathopen{}\left(T > t\right)\mathclose{}}$ |
+> | [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | ${\mathbb{h}}(t), \lambda(t)$ | ${{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}$ |
 > | [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) | ${\mathbb{H}}(t), \Lambda(t)$ | $\int_{u=-\infty}^t {\mathbb{h}}(u)du$ |
 > | [Log-hazard function](../chapters/proportional-hazards-models.llms.md#def-loghaz) | $\eta(t)$ | ${\operatorname{log}\mathopen{}\left\{{\mathbb{h}}(t)\right\}\mathclose{}}$ |
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 13:24:31 (UTC)
+Last modified: 2026-12-30: 23:02:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -109,15 +109,40 @@ run_graphs <- TRUE
 
 # 1 Parameters versus random variables
 
-The parameters of a probability distribution shouldn’t involve the [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) being modeled:
+The [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of a [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) shouldn’t involve the [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) being modeled. For example, let $Y_1, \ldots, Y_{n}$ be [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) random variables with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\lambda}$:
+
+$$Y_i \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})
+\tag{1.1}$$
+
+The [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{{\lambda}}_{\text{ML}}$ of ${\lambda}$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{Y}}$. As $n$ grows, its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) approaches a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
 
 > **WARNING:**
 >
-> $$X \sim Pois(\lambda)$$ $$\hat{\lambda}_{ML} \rightarrow_D N(\bar{X}, \lambda/n)$$
+> $$\hat{{\lambda}}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\bar{Y}}, \frac{{\lambda}}{n}\right)\mathclose{}}
+> \tag{1.2}$$
 
 > **NOTE:**
 >
-> *Solution*. $$\hat{\lambda}_{ML} \rightarrow_D N(\lambda, \lambda/n)$$
+> *Solution*. The approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is centered at the [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) ${\lambda}$, not at the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) ${\bar{Y}}$:
+>
+> $$\hat{{\lambda}}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}
+> \tag{1.3}$$
+>
+> The sds notes [derive this approximation](https://morrison-lab.github.io/sds/intro-MLEs.html#exm-dist-mle-poisson).
+
+> **WARNING:**
+>
+> $$\hat{{\lambda}}_{\text{ML}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}
+> \tag{1.4}$$
+
+> **NOTE:**
+>
+> *Solution*. A [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) as $n$ grows can’t involve $n$. Either use the symbol $\ \dot{\sim} \$ for an approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), as in [Equation 1.3](#eq-mistake-random-center-fixed), or rescale the [estimation error](https://morrison-lab.github.io/sds/estimation.html#def-estimation-error) ${\mathopen{}\left(\hat{{\lambda}}_{\text{ML}} - {\lambda}\right)\mathclose{}}$, so that its limit doesn’t involve $n$:
+>
+> $$\sqrt{n} {\mathopen{}\left(\hat{{\lambda}}_{\text{ML}} - {\lambda}\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, {\lambda}\right)\mathclose{}}
+> \tag{1.5}$$
+>
+> This limit is the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) for [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) equals their [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
 [Expectations are means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), not [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), despite the similarity of $\Sigma$ and $\mathbb{E}$. Really, we should use $\mu$ instead of $\mathbb{E}$.
 
@@ -127,51 +152,77 @@ Each mistake in this section is shown in a warning callout, followed by a correc
 
 ## 2.1 Logistic-regression coefficients are log odds ratios
 
-In a logistic regression model, a coefficient $\beta_j$ is a difference in [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds), so ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (see the [odds ratio theorem for logistic regression](../chapters/logistic-regression.llms.md#thm-logistic-OR)), not a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
+In a logistic regression model, a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is a [difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds), so ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) (see the [odds ratio theorem for logistic regression](../chapters/logistic-regression.llms.md#thm-logistic-OR)), not a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
 
 > **WARNING:**
 >
-> “${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5$, so a one-unit increase in $x_1$ makes the outcome 50% more likely.”
+> “${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5$, so a one-unit increase in $x_1$ makes the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 50% more likely.”
 
 > **NOTE:**
 >
-> *Solution*. “${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5$, so a one-unit increase in $x_1$ multiplies the **odds** of the outcome by 1.5, holding the other covariates fixed: $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 1.5$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ differ by one unit in $x_1$ only.”
+> *Solution*. “${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5$, so a one-unit increase in $x_1$ multiplies the **[odds](../chapters/binary-outcome-associations.llms.md#def-odds)** of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) by 1.5, holding the other covariates fixed: $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 1.5$ when $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) one unit in $x_1$ only.”
 
 ## 2.2 Odds ratios approximate risk ratios only for rare outcomes
 
-The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) equals the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) times the correction factor $\frac{1-\pi_2}{1-\pi_1}$ (see the [odds ratio correction-factor theorem](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr)). That correction factor is close to 1 only when both risks are small.
+The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) equals the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) times the correction factor $\frac{1 - \pi_2}{1 - \pi_1}$ (see the [odds ratio correction-factor theorem](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr)). That correction factor is close to 1 only when both risks are small.
 
 > **WARNING:**
 >
-> $\pi_1 = 0.4$, $\pi_2 = 0.2$, odds ratio $= 2.67$: “exposed participants had 2.67 times the risk of unexposed participants.”
+> The [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are $\pi_1 = 0.4$ among exposed participants and $\pi_2 = 0.2$ among unexposed participants, and the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is 2.67: “exposed participants had 2.67 times the risk of unexposed participants.”
 
 > **NOTE:**
 >
-> *Solution*. The risk ratio is $\frac{\pi_1}{\pi_2} = \frac{0.4}{0.2} = 2$. The odds ratio is $\frac{0.4/0.6}{0.2/0.8} = \frac{0.667}{0.25} = 2.67$, which equals $2 \cdot \frac{0.8}{0.6}$. Report “2.67 times the odds”, or estimate the risk ratio directly.
+> *Solution*. The [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2:
+>
+> $$\begin{aligned}
+> \frac{\pi_1}{\pi_2}
+> &= \frac{0.4}{0.2}
+> && \text{(substitute the risks)}
+> \\ &= 2
+> && \text{(divide)}
+> \end{aligned}
+> \tag{2.1}$$
+>
+> The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is larger:
+>
+> $$\begin{aligned}
+> \frac{\pi_1 / \mathopen{}\left(1 - \pi_1\right)\mathclose{}}{\pi_2 / \mathopen{}\left(1 - \pi_2\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> &= \frac{0.4 / 0.6}{0.2 / 0.8}
+> && \text{(substitute the risks)}
+> \\ &\approx \frac{0.667}{0.25}
+> && \text{(divide)}
+> \\ &\approx 2.67
+> && \text{(divide)}
+> \end{aligned}
+> \tag{2.2}$$
+>
+> This odds ratio is the risk ratio times the correction factor, $2 \cdot\frac{0.8}{0.6}$.
+>
+> Report “2.67 times the odds”, or estimate the risk ratio directly.
 
 ## 2.3 Poisson rate models need an offset
 
-When subjects have different amounts of follow-up time $t$, a Poisson model for an event rate includes ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) (see the [Poisson rate model’s mean](../chapters/count-regression.llms.md#eq-mean-poisson)). Without the offset term, the model describes expected counts, not rates, and ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is a ratio of expected counts rather than a [rate ratio](../chapters/count-regression.llms.md#thm-poisson-rate-ratio).
+When subjects have different amounts of follow-up time $t$, a Poisson model for an event rate includes ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) (see the [Poisson rate model’s mean](../chapters/count-regression.llms.md#eq-mean-poisson)). Without the offset term, the model describes expected counts, not rates, and ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of expected counts rather than a [rate ratio](../chapters/count-regression.llms.md#thm-poisson-rate-ratio).
 
 > **WARNING:**
 >
-> Group A: 10 events in 1000 person-years; group B: 10 events in 500 person-years. A Poisson model fit to the counts alone gives ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = 10/10 = 1$: “the groups have the same event rate.”
+> Group A had 10 [events](https://morrison-lab.github.io/sds/data.html#def-count) in 1000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). Group B had 10 events in 500 person-years. A [Poisson model](../chapters/count-regression.llms.md#def-poisson-reg) fit to the [counts](https://morrison-lab.github.io/sds/data.html#def-count) alone gives ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = 10/10$, which is 1: “the groups have the same event rate.”
 
 > **NOTE:**
 >
-> *Solution*. Include ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as an offset (in R, `offset(log(t))` in the model formula). The [incidence rates](../chapters/intro-to-survival-analysis.llms.md#def-incidence-rate) are $10/1000 = 0.01$ and $10/500 = 0.02$ events per person-year, so the rate ratio for A versus B is $0.01/0.02 = 0.5$.
+> *Solution*. Include ${\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}$ as an offset (in R, `offset(log(t))` in the model formula). The [incidence rates](../chapters/intro-to-survival-analysis.llms.md#def-incidence-rate) are $10/1000$, or 0.01, [events](https://morrison-lab.github.io/sds/data.html#def-count) per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in group A, and $10/500$, or 0.02, events per person-year in group B. The [rate ratio](../chapters/count-regression.llms.md#def-rate-ratio-patterns) for A versus B is therefore $0.01/0.02$, which is 0.5.
 
 ## 2.4 Hazard ratios are not ratios of survival probabilities
 
-A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
+A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
 > **WARNING:**
 >
-> $\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 2$ and $\mathbb{S}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 0.8$: “the exposed group has half the probability of surviving to $t$, $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.4$.”
+> ${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} = 2$ and ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}} = 0.8$: “the exposed group has half the probability of surviving to $t$, ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = 0.4$.”
 
 > **NOTE:**
 >
-> *Solution*. $\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.8^2 = 0.64$, so the ratio of survival probabilities is $0.64/0.8 = 0.8$, and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$. Neither ratio equals the hazard ratio of 2.
+> *Solution*. ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = 0.8^2$, which is 0.64, so the ratio of survival probabilities is $0.64/0.8 = 0.8$, and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$. Neither ratio equals the hazard ratio of 2.
 
 ## 2.5 Censored observations are not event-free
 
@@ -183,7 +234,7 @@ A [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-cens
 
 > **NOTE:**
 >
-> *Solution*. Counting censored participants as event-free for the whole period biases the estimated risk downward. Use a survival-analysis method that keeps each censored participant in the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) only until their censoring time, such as the [Kaplan-Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) or a proportional hazards model, under the assumption of [non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring).
+> *Solution*. Counting censored participants as event-free for the whole period [biases the estimated risk downward](../chapters/intro-to-survival-analysis.llms.md#prp-observed-event-risk). Use a survival-analysis method that keeps each censored participant in the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) only until their censoring time, such as the [Kaplan-Meier estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) or a proportional hazards model, under the assumption of [non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring).
 
 # 3 Models and likelihoods
 
