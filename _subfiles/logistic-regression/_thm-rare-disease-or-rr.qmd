@@ -1,0 +1,39 @@
+:::{#thm-rare-disease-or-rr}
+
+#### The odds ratio is the risk ratio times a correction factor
+
+Let $\prob_1$ and $\prob_2$ be two [probabilities](@pds:def-probability) that are neither 0 nor 1,
+and let $\odds_1$ and $\odds_2$ be the corresponding [odds](#def-odds).
+The [odds ratio](#def-OR) is the [risk ratio](#def-RR) times a correction factor,
+which is the [ratio](@mds:def-ratio) of the two probabilities of a non-event, in the opposite order:
+
+$$
+\ratio(\odds_1, \odds_2)
+= \rho(\prob_1, \prob_2) \cdot \frac{1-\prob_2}{1-\prob_1}
+$$ {#eq-or-rr-correction}
+
+:::
+
+::: proof
+Express each [odds](#def-odds) in terms of its [probability](@pds:def-probability), using @thm-prob-to-odds:
+
+$$
+\ba
+\ratio(\odds_1, \odds_2)
+&= \frac{\odds_1}{\odds_2}
+&& \text{(definition of odds ratio)}
+\\
+&= \frac{\paren{\frac{\prob_1}{1-\prob_1}}}{\paren{\frac{\prob_2}{1-\prob_2}}}
+&& \text{(odds from probability)}
+\\
+&= \frac{\prob_1}{1-\prob_1} \cdot \frac{1-\prob_2}{\prob_2}
+&& \text{(divide by a fraction)}
+\\
+&= \frac{\prob_1}{\prob_2} \cdot \frac{1-\prob_2}{1-\prob_1}
+&& \text{(reorder the factors)}
+\\
+&= \rho(\prob_1, \prob_2) \cdot \frac{1-\prob_2}{1-\prob_1}
+&& \text{(definition of risk ratio)}
+\ea
+$$ {#eq-or-rr-correction-proof}
+:::

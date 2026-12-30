@@ -1,0 +1,27 @@
+:::{#exm-or-rr-rare}
+
+#### Two rare outcomes have an odds ratio close to their risk ratio
+
+<!-- no-figure: the example computes three numbers from two others, so there is no curve or data to plot -->
+
+Let $\prob_1 = 0.02$ and $\prob_2 = 0.01$. <!-- check-hardcoded-values: allow: two chosen probabilities, not results -->
+
+```{r}
+#| label: exm-or-rr-rare-calc
+#| code-fold: show
+p1_rare <- 0.02
+p2_rare <- 0.01
+rr_rare <- p1_rare / p2_rare
+correction_rare <- (1 - p2_rare) / (1 - p1_rare)
+or_rare <- rr_rare * correction_rare
+c(
+  risk_ratio = rr_rare,
+  correction = correction_rare,
+  odds_ratio = or_rare
+)
+```
+
+The correction factor in @thm-rare-disease-or-rr is close to 1,
+so the [odds ratio](#def-OR) is close to the [risk ratio](#def-RR).
+
+:::

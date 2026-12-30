@@ -1,0 +1,27 @@
+:::{#exm-or-rr-frequent}
+
+#### Two frequent outcomes have an odds ratio far from their risk ratio
+
+<!-- no-figure: the example computes three numbers from two others, so there is no curve or data to plot -->
+
+Let $\prob_1 = 0.5$ and $\prob_2 = 0.4$. <!-- check-hardcoded-values: allow: two chosen probabilities, not results -->
+
+```{r}
+#| label: exm-or-rr-frequent-calc
+#| code-fold: show
+p1_freq <- 0.5
+p2_freq <- 0.4
+rr_freq <- p1_freq / p2_freq
+correction_freq <- (1 - p2_freq) / (1 - p1_freq)
+or_freq <- rr_freq * correction_freq
+c(
+  risk_ratio = rr_freq,
+  correction = correction_freq,
+  odds_ratio = or_freq
+)
+```
+
+The correction factor in @thm-rare-disease-or-rr is farther from 1 than in @exm-or-rr-rare,
+so the [odds ratio](#def-OR) and the [risk ratio](#def-RR) differ more.
+
+:::
