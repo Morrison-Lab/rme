@@ -68,8 +68,9 @@ and with different chromosomal sexes (*covariate* $S$) (@dobson4e Example 2.2.2)
 
 $$
 \ba
-Y|M,A &\sciid N(\mu(M,A), \sigma^2)\\
-\mu(m,a) &= \beta_0 + \beta_M m + \beta_A a
+\Outvar_i \given M_i, A_i &\simind \Normal(\mean(M_i, A_i), \ss)
+\\
+\mean(m,a) &= \regcoef_0 + \regcoef_M m + \regcoef_A a
 \ea
 $$ {#eq-lm-parallel}
 
@@ -204,28 +205,44 @@ $$ {#eq-BW-lm-interact-by-sex}
 
 ## Stratified regression {.smaller}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-16.qmd >}}
-
-$$
-\E{Y|A=a, S=s} = 
-\beta_M m + \beta_{AM} (a \cdot m) + 
-\beta_F f + \beta_{AF} (a \cdot f)
-$$ {#eq-model-strat}
-
-Compare this stratified model (@eq-model-strat) with our interaction model, @eq-BW-lm-interact:
+The stratified model gives each sex its own [intercept term](@mds:def-intercept-term) and its own [slope](@mds:def-slope):
 
 $$
 \condE{\Outvar}{M=m, A=a} =
-\beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
+\g_M m + \g_{AM} (a \cdot m) +
+\g_F f + \g_{AF} (a \cdot f)
+$$ {#eq-model-strat}
+
+::: notes
+Here $f$ is the value of $F$, the [indicator](@sds:def-indicator-variable) for female, so $f = 1 - m$.
+:::
+
+Compare this stratified model with our [interaction](#def-interaction) model (@eq-BW-lm-interact):
+
+$$
+\condE{\Outvar}{M=m, A=a} =
+\regcoef_0 + \regcoef_A a + \regcoef_M m + \regcoef_{AM} (a \cdot m)
 $$ {#eq-BW-lm-interact-again}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-17.qmd >}}
+::: notes
+The two models use different letters for their [coefficients](#def-linear-predictor),
+because the coefficients of $m$ and $a \cdot m$ mean different things in the two models.
+@tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat show the [estimates](@sds:def-estimate).
+:::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-7.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-8.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_column-9.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_prp-stratified-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-stratified-interaction.qmd >}}
 
 ## Curved-line regression
 

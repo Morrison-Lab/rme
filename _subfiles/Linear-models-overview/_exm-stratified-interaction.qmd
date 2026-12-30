@@ -1,0 +1,53 @@
+:::{#exm-stratified-interaction}
+#### The birthweight estimates satisfy the same equations
+<!-- no-figure: the example computes two numbers from four others, so there is no curve or data to plot -->
+
+```{r}
+#| label: stratified-interaction-calc
+#| code-fold: true
+b_int <- round(coef(bw_lm2), 2)
+b_strat <- round(coef(bw_lm_strat), 2)
+intercept_male <- b_int[["(Intercept)"]] + b_int[["sexmale"]]
+slope_male <- b_int[["age"]] + b_int[["sexmale:age"]]
+fit_gap <- max(abs(fitted(bw_lm2) - fitted(bw_lm_strat)))
+tibble::tibble(intercept_male, slope_male, fit_gap)
+```
+
+The [estimates](@sds:def-estimate) for females are the same in @tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat:
+
+- $\hat{\g}_F = \eb_0 = `r b_strat[["sexfemale"]]`$ grams;
+- $\hat{\g}_{AF} = \eb_A = `r b_strat[["sexfemale:age"]]`$ grams per week.
+
+The estimates for males are sums of two estimates from the interaction model:
+
+$$
+\ba
+\hat{\g}_M &= \eb_0 + \eb_M
+&& \text{(male intercept term)}
+\\
+&= `r b_int[["(Intercept)"]]` + `r b_int[["sexmale"]]`
+&& \text{(substitute)}
+\\
+&= `r intercept_male` \text{ grams}
+&& \text{(add)}
+\ea
+$$ {#eq-strat-intercept-male-bw}
+
+$$
+\ba
+\hat{\g}_{AM} &= \eb_A + \eb_{AM}
+&& \text{(male slope)}
+\\
+&= `r b_int[["age"]]` + \paren{`r b_int[["sexmale:age"]]`}
+&& \text{(substitute)}
+\\
+&= `r slope_male` \text{ grams per week}
+&& \text{(add)}
+\ea
+$$ {#eq-strat-slope-male-bw}
+
+Both sums match @tbl-bw-model-coefs-strat.
+The two models also give every baby the same [fitted value](#def-fitted-value),
+apart from rounding in the computer.
+
+:::
