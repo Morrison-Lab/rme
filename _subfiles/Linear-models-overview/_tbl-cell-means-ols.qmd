@@ -13,15 +13,16 @@ cell_means_check <- hers_dm |>
 cell_means_gap <- cell_means_check$coefficient - cell_means_check$sample_mean
 stopifnot(abs(cell_means_gap) < 1e-8)
 
+cell_means_names <- c("Treatment", "Sample mean", "Coefficient")
 cell_means_check |>
   dplyr::select(treatment, sample_mean, coefficient) |>
   knitr::kable(
     digits = 1,
-    col.names = c("Treatment", "Sample mean", "Coefficient")
+    col.names = cell_means_names
   )
 ```
 
-Mean fasting glucose (mg/dL) by diabetes treatment:
+Mean fasting glucose (mg/dL) by diabetes [treatment](@pds:def-exposure):
 the [sample means](@sds:def-sample-mean),
 and the [coefficients](#def-linear-predictor) of the [cell means parametrization](#def-cell-means-parametrization)
 :::

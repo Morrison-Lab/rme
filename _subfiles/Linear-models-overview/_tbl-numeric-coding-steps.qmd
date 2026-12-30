@@ -25,18 +25,19 @@ coding_means <- hers_dm_recoded |>
   ) |>
   dplyr::arrange(treatment)
 
+coding_names <- c(
+  "Treatment", "Women", "Sample mean",
+  "Estimate (insulin = 2, pills = 3)",
+  "Estimate (pills = 2, insulin = 3)"
+)
 coding_means |>
   knitr::kable(
     digits = 1,
-    col.names = c(
-      "Treatment", "Women", "Sample mean",
-      "Estimate (insulin = 2, pills = 3)",
-      "Estimate (pills = 2, insulin = 3)"
-    )
+    col.names = coding_names
   )
 ```
 
-Mean fasting glucose (mg/dL) by diabetes treatment:
+Mean fasting glucose (mg/dL) by diabetes [treatment](@pds:def-exposure):
 the [sample means](@sds:def-sample-mean),
 and the [estimates](@sds:def-estimate) from two numeric codings
 :::

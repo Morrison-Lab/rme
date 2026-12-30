@@ -3,12 +3,12 @@
 <!-- no-figure: the example compares two estimates for each of three groups, which its table shows -->
 
 According to @thm-cell-means-ols,
-the three [coefficients](#def-linear-predictor) in @tbl-hers-dm-no-intcpt are the [sample means](@sds:def-sample-mean) of glucose in the three treatment groups:
+the three [coefficients](#def-linear-predictor) in @tbl-hers-dm-no-intcpt are the [sample means](@sds:def-sample-mean) of glucose for the three [treatments](@pds:def-exposure):
 
 {{< include _subfiles/Linear-models-overview/_tbl-cell-means-ols.qmd >}}
 
 In @tbl-cell-means-ols,
 the coefficients and the sample means are equal.
-The model with an [intercept term](@mds:def-intercept-term) in @tbl-hers-dm-factor gives the same three [estimated](@sds:def-estimate) means,
+The model with an [intercept term](@mds:def-intercept-term) in @tbl-hers-dm-factor gives the same three [estimated](@sds:def-estimate) [means](@pds:def-expectation),
 as @exm-corner-point-parametrization and @exm-cell-means-parametrization show.
 :::
