@@ -32,7 +32,7 @@ The main alternatives to backward selection are:
 - **Forward selection**: starts with an empty model and adds
   the predictor providing the greatest improvement at each step.
   More prone to missing [negatively confounded](#def-negative-confounding) sets of variables
-  (sets where no member appears important unless all are included,
+  (sets where no member appears important unless all are included),
   as in @exm-negative-confounding-forward.
 
 - **Stepwise selection**: augments forward selection by

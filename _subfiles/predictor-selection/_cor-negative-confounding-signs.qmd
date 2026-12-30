@@ -16,7 +16,8 @@ $$ {#eq-negative-confounding-signs}
 ::: proof
 
 Let $s$ [denote](@mcs:def-denotes) the shift.
-The [slope](@sds:def-slr-slope) $\g_{\predvar}$ without $Z$ is $\regcoef_{\predvar} + s$ according to @thm-unadjusted-slope.
+The [slope](@sds:def-slr-slope) $\g_{\predvar}$ without $Z$ is $\regcoef_{\predvar} + s$,
+according to @thm-unadjusted-slope.
 It is closer to 0 than $\regcoef_{\predvar}$,
 so its [square](@mds:def-square) is smaller:
 
