@@ -1,0 +1,5 @@
+::: notes
+This course is about [regression models](#def-regression-model),
+which are [conditional probability](@pds:def-conditional-prob) models.
+Accordingly, we also define [odds](#def-odds) in terms of conditional probabilities.
+:::

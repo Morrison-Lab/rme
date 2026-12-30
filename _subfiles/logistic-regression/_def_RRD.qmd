@@ -2,11 +2,14 @@
 
 #### Relative risk difference
 
-:::: notes
-Sometimes, we divide the [risk difference](#def-RD) by the comparison probability;
-the result is called the **relative risk difference**:
-::::
+<!-- no-graph: a function of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
-$$\xi(\pi_1,\pi_2) \eqdef \frac{\delta(\pi_1,\pi_2)}{\pi_2}$$
+The **relative risk difference** of two [probabilities](@pds:def-probability), $\prob_1$ compared to $\prob_2$,
+is their [risk difference](#def-RD) divided by the comparison probability $\prob_2$,
+which is not 0:
+
+$$
+\xi(\prob_1, \prob_2) \eqdef \frac{\delta(\prob_1, \prob_2)}{\prob_2}
+$$ {#eq-def-RRD}
 
 :::

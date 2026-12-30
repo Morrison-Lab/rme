@@ -24,4 +24,10 @@
 
 {{< include _subfiles/logistic-regression/_thm-odds-minus-probs.qmd >}}
 
-{{< include _subfiles/logistic-regression/_note-odds-of-rare-events.qmd >}}
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-odds-minus-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-odds-of-rare-events.qmd >}}

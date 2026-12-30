@@ -46,11 +46,11 @@ and which of them each study design can estimate
 
 ::: notes
 This chapter reviews measures of association for [binary outcomes](@sds:def-binary-var):
-risks, [risk differences](#def-RD), risk ratios, [odds](#def-odds), and odds ratios,
+[risks](#def-risk-epi), [risk differences](#def-RD), [risk ratios](#def-RR), [odds](#def-odds), and [odds ratios](#def-OR), <!-- check-forward-crossrefs: allow: this list names the topics of the page -->
 along with the [logit](#def-logit-fn) and [expit](#def-expit) functions that connect
 probabilities, odds, and [log-odds](#def-logodds).
-These concepts are the vocabulary for [regression models](#def-regression-model) of binary outcomes;
-the [logistic regression chapter](logistic-regression.qmd) builds on them.
+These concepts are the vocabulary for [regression models](#def-regression-model) of binary outcomes.
+The [logistic regression chapter](logistic-regression.qmd) builds on them.
 :::
 
 {{< include _subfiles/logistic-regression/_sec_intro_bernoulli_models.qmd >}}

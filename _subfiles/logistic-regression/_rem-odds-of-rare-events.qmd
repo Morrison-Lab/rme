@@ -1,0 +1,10 @@
+:::{#rem-odds-of-rare-events}
+
+#### The odds and the probability of a rare event are nearly equal
+
+When $\prob$ is close to 0,
+the [numerator](@mds:def-numerator) in @eq-odds-minus-prob is close to 0 and the [denominator](@mds:def-denominator) is close to 1.
+The [difference](@mds:def-signed-difference) $\odds - \prob$ is then close to 0,
+so the [odds](#def-odds) and the [probability](@pds:def-probability) are nearly equal (@fig-odds-probs).
+
+:::

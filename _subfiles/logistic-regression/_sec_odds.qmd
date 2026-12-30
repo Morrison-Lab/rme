@@ -6,6 +6,10 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_note-conditional-odds.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_def_conditional_odds.qmd >}}
 
 {{< slidebreak >}}
