@@ -1,5 +1,9 @@
 ::: notes
-In the model with an interaction term multiplying $A\times M$, 
-the interpretation of $\b_A$ involves the reference level of $M$, 
-and interpretation of $\beta_M$ involves the reference level of $A$ (@tbl-compare-coef-interps).
+@tbl-compare-coef-interps compares the two birthweight models.
+In the model without an [interaction term](#def-interaction-term),
+the interpretation of $\regcoef_A$ holds for every sex $\teal{m}$,
+and the interpretation of $\regcoef_M$ holds for every age $\teal{a}$.
+In the model with an interaction term that multiplies $A \cdot M$,
+the interpretation of $\regcoef_A$ involves the [reference level](@sds:def-reference-level) of $M$, $\red{0}$,
+and the interpretation of $\regcoef_M$ involves the age $\red{0}$.
 :::
