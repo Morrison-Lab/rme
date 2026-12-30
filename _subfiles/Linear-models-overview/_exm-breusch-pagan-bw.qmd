@@ -1,6 +1,8 @@
 :::{#exm-breusch-pagan-bw}
 #### Breusch--Pagan test for the `birthweight` interaction model
 
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+
 For the [`birthweight` interaction model](Linear-models-overview.qmd#eq-BW-lm-interact),
 $z_i$ holds sex, gestational age, and their [interaction](#def-interaction),
 so $q = 3$.
@@ -73,15 +75,17 @@ for the original statistic,
 which match `bptest()`.
 Neither test gives evidence
 that the error [variance](@pds:def-variance) changes with sex or gestational age.
-The two statistics differ noticeably.
-The original statistic divides the explained sum of squares by 2,
-which is the variance of $\noise_i^2 / \sigma^2$ when the errors are Gaussian,
-and so the variance that $g_i$ approaches in large samples under Gaussian errors;
-the studentized statistic equals the same explained sum of squares
-divided by the mean squared deviation of the $g_i$ values
-(their variance with divisor $n$) instead,
-which here is about
-`r round(mean((bp_data$g - mean(bp_data$g))^2), 2)`.
+The two statistics differ noticeably,
+because they divide the same explained sum of squares by different numbers:
+
+- **Original statistic:** it divides by 2,
+  which is the variance of $\noise_i^2 / \ss$ when the [errors](@sds:def-noise) are [Gaussian](@pds:def-normal),
+  and so the variance that $g_i$ approaches in large samples under Gaussian errors.
+- **Studentized statistic:** it divides by the mean squared deviation of the $g_i$ values
+  (their variance with divisor $n$),
+  which here is about
+  `r round(mean((bp_data$g - mean(bp_data$g))^2), 2)`.
+
 A non-significant result from only `r bp_n` babies
 is weak evidence that the variance is constant,
 so we would still look at the residual plots.

@@ -14,7 +14,7 @@ $$ {#eq-reduced-model-holds}
 
 where $\vnoise$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with positive [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
-such that both [residual sums of squares](@sds:def-rss) are [sums](@mds:def-summation) of [squares](@mds:def-square) of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\vnoise}$.
+such that both [residual sums of squares](@sds:def-rss) are [sums](@mds:def-summation) of [squares](@mds:def-square) of entries of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\vnoise}$.
 For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):
 
 $$
