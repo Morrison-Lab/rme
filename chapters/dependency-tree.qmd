@@ -20,6 +20,7 @@ The *Group by* menu calls a topic a module.
 The [dependency tree with prerequisite sites](dependency-tree-all.qmd) adds the sites that these notes build on.
 The [concept map](concept-map.qmd) ranks the definitions and results in a table, <!-- check-term-links: allow: "ranks" is the verb here, not the rank of a matrix -->
 by how many others use them.
+It leaves out the ones that no other uses.
 
 ::: {#dependency-graph-site}
 :::

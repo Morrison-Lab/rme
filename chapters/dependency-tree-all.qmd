@@ -22,8 +22,8 @@ directly or through another site: <!-- check-serial-comma: allow -->
 
 Each dot is one definition or [result](@mcs:def-theorem).
 Each wedge is one site, and these notes are the wedge named rme.
-A site that only the other sites link to gets a thin wedge, <!-- check-term-links: allow: "link" is a hyperlink here, not a link function -->
-which holds only the definitions that they use.
+The thin wedge named itds holds the few definitions from [Information Theory for Data Science](https://morrison-lab.github.io/itds/)
+that another site uses.
 Click a dot to outline everything that it rests on and everything that uses it, across all the sites.
 Hover over a wedge to see its name.
 The *Full screen* button makes the tree bigger. <!-- check-term-links: allow: "Full" is part of the name of a button -->
