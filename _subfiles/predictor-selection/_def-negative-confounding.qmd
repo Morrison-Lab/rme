@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-negative-confounding}
+#### Negative confounding
+
+<!-- wiktionary-link: no-entry: negative confounding -->
+**Negative confounding** of a [predictor](#def-predictors) $\Predvar$ by another predictor $Z$
+is a difference between two [slopes](@sds:def-slr-slope) of $\Predvar$:
+the slope in the model without $Z$ is closer to 0 than the slope in the model with $Z$
+[@vittinghoff2e, p. 90].
+:::

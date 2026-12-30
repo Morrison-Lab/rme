@@ -31,8 +31,9 @@ The main alternatives to backward selection are:
 
 - **Forward selection**: starts with an empty model and adds
   the predictor providing the greatest improvement at each step.
-  More prone to missing *negatively confounded* sets of variables
-  (sets where no member appears important unless all are included).
+  More prone to missing [negatively confounded](#def-negative-confounding) sets of variables
+  (sets where no member appears important unless all are included,
+  as in @exm-negative-confounding-forward.
 
 - **Stepwise selection**: augments forward selection by
   also allowing previously added variables to be removed.
@@ -42,6 +43,30 @@ The main alternatives to backward selection are:
 - **Bivariate screening**: evaluates each candidate predictor
   individually before multivariable modeling.
   Convenient but shares the limitation of forward selection.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-negative-confounding.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-negative-confounding-hers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-negative-confounding-direction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-unadjusted-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-negative-confounding-signs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-negative-confounding-forward.qmd >}}
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-backward.qmd >}}
 

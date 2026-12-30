@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#cor-negative-confounding-signs}
+#### Negative confounding is a shift against the sign of the slope
+
+In the setting of @thm-unadjusted-slope,
+suppose that $Z$ [negatively confounds](#def-negative-confounding) $\Predvar$.
+Then the [slope](@sds:def-slr-slope) $\regcoef_{\predvar}$
+and the shift $\regcoef_z \Covs{\Predvar}{Z} / \Var{\Predvar}$ have opposite signs.
+
+:::
+
+::: proof
+
+Let $s$ [denote](@mcs:def-denotes) the shift.
+The [slope](@sds:def-slr-slope) without $Z$ is $\regcoef_{\predvar} + s$ according to @thm-unadjusted-slope.
+It is closer to 0 than $\regcoef_{\predvar}$,
+so its [square](@mds:def-square) is smaller:
+
+$$
+\ba
+\sqf{\regcoef_{\predvar} + s} &< \regcoef_{\predvar}^2
+\\ &\quad \text{(closer to 0)}
+\\ \regcoef_{\predvar}^2 + 2 \regcoef_{\predvar} s + s^2 &< \regcoef_{\predvar}^2
+\\ &\quad \text{(expand the square)}
+\\ 2 \regcoef_{\predvar} s + s^2 &< 0
+\\ &\quad \text{(subtract } \regcoef_{\predvar}^2 \text{ from both sides)}
+\\ 2 \regcoef_{\predvar} s &< - s^2
+\\ &\quad \text{(subtract } s^2 \text{ from both sides)}
+\\ \regcoef_{\predvar} s &< - \frac{s^2}{2}
+\\ &\quad \text{(divide both sides by 2)}
+\ea
+$$ {#eq-prf-negative-confounding-signs}
+
+The right side is at most 0,
+so the product $\regcoef_{\predvar} s$ is negative.
+Two numbers with a negative product have opposite signs.
+
+:::
