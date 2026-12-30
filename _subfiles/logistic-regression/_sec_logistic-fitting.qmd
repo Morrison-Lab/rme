@@ -120,15 +120,23 @@ $$\sumin \cb{\ub{\vx_i}_{(p+1) \times 1} \ub{\paren{y_i - \expitf{\tp{\vx_i}\vb}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/logistic-regression/_note_newton_raphson.qmd >}}
+The [Newton-Raphson algorithm](@sds:def-newton-raphson) solves the score equation in steps instead.
+Each step replaces the current guess $\esttmp{\vb}$ by a new one,
+using the [Hessian](@sds:def-hessian) (@eq-logistic-hess) and the score function (@eq-logit-score) at the current guess:
 
 $$
-\esttmp{\theta}
-\leftarrow \esttmp{\theta} - \inv{\hessf{\vec y;\esttmp{\theta}}}
-\scoref{\vec y;\esttmp{\theta}}
-$$
+\esttmp{\vb}
+\leftarrow \esttmp{\vb} - \invf{\llik''(\esttmp{\vb})} \scorev(\esttmp{\vb})
+$$ {#eq-logistic-newton-step}
 
-{{< include _subfiles/logistic-regression/_note_newton_raphson_trace.qmd >}}
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-newton-raphson-beetles.qmd >}}
+
+{{< slidebreak >}}
+
+`glm()` takes [the same kind of step](@sds:thm-irls-newton) from a different starting guess.
+Setting `glm.control(trace = TRUE)` prints the [deviance](#def-deviance) after each iteration:
 
 ```{r}
 #| label: out-glm-fitting-process
@@ -143,7 +151,14 @@ beetles_glm_ungrouped <-
   )
 ```
 
-{{< include _subfiles/logistic-regression/_note_deviance_trace.qmd >}}
+`beetles_long` has one [row](@lads:def-matrix-row) for each beetle,
+so the printed deviance compares the model with a [saturated model](#def-saturated-model)
+that has one mean for each beetle.
+That saturated model fits every 0 and 1 exactly,
+so its [log-likelihood](@sds:def-loglik) is 0,
+and the printed deviance is $-2\llikf{\evb}$.
+The algorithm stops
+once the deviance changes very little between iterations.
 
 {{< slidebreak >}}
 
