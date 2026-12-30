@@ -1,17 +1,44 @@
 :::{#sol-odds-minus-probs}
 
+Start from the [odds](#def-odds) as a [function](@mcs:def-function) of the [probability](@pds:def-probability) (@thm-prob-to-odds):
+
 $$
 \ba
-\odds - \pi
-&= \frac{\pi}{1-\pi} - \pi
-\\ &= \frac{\pi}{1-\pi} - \frac{\pi(1-\pi)}{1-\pi}
-\\ &= \frac{\pi}{1-\pi} - \frac{\pi - \pi^2}{1-\pi}
-\\ &= \frac{\pi - (\pi - \pi^2)}{1-\pi}
-\\ &= \frac{\pi - \pi + \pi^2}{1-\pi}
-\\ &= \frac{\pi^2}{1-\pi}
-\\ &= \frac{\pi}{1-\pi} \pi
-\\ &= \odds \pi
+\odds - \prob
+&= \frac{\prob}{1-\prob} - \prob
+&& \text{(odds from probability)}
+\\
+&= \frac{\prob}{1-\prob} - \frac{\prob \cdot \paren{1-\prob}}{1-\prob} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(common denominator)}
+\\
+&= \frac{\prob}{1-\prob} - \frac{\prob - \prob^2}{1-\prob}
+&& \text{(distribute } \prob \text{)}
+\\
+&= \frac{\prob - \paren{\prob - \prob^2}}{1-\prob} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+&& \text{(subtract the fractions)}
+\\
+&= \frac{\prob - \prob + \prob^2}{1-\prob}
+&& \text{(distribute the minus sign)}
+\\
+&= \frac{0 + \prob^2}{1-\prob}
+&& \text{(subtract } \prob \text{ from itself)}
+\\
+&= \frac{\prob^2}{1-\prob}
+&& \text{(add 0)}
 \ea
 $$ {#eq-odds-minus-prob-steps}
+
+This difference is also the [product](@mds:def-multiplication) of the odds and the probability:
+
+$$
+\ba
+\frac{\prob^2}{1-\prob}
+&= \frac{\prob}{1-\prob} \cdot \prob
+&& \text{(factor out } \prob \text{)}
+\\
+&= \odds \cdot \prob
+&& \text{(odds from probability)}
+\ea
+$$ {#eq-odds-minus-prob-product}
 
 :::

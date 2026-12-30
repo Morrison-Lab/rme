@@ -3,20 +3,19 @@
 
 <!-- local-definition-ok: rme states the odds as Pr(A)/Pr(not A) and introduces the omega symbol for its logistic regression chapter; pds's definition is the general one -->
 
-::: notes
-The **[odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds)** of an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $A$,
-is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the event occurs,
-divided by the probability that it doesn't occur
-[@wiktionary_odds].
-We can represent odds with the Greek letter $\odds$ ("omega").
-^[The name "omega" is a contraction of "o mega", 
+The **[odds](@pds:def-odds)** of an [event](@pds:def-event) $A$
+is the [probability](@pds:def-probability) that the event [occurs](@pds:def-occurs),
+divided by the probability that it does not occur
+[@wiktionary_odds]:
+
+$$
+\odds \eqdef \frac{\Prf{A}}{\Prf{\neg A}}
+$$ {#eq-def-odds}
+
+We [denote](@mcs:def-denotes) odds with the Greek letter $\odds$ ("omega").^[The name "omega" is a contraction of "o mega",
 which means "long o" in Greek,
 in contrast with "omicron" ($\omicron$, "short o").
 See <https://www.etymonline.com/search?q=omega>
 and <https://en.wikipedia.org/wiki/Omega> for more details.]
-Thus, in mathematical notation:
-:::
-
-$$\odds \eqdef \frac{\Pr(A)}{\Pr(\neg A)}$${#eq-def-odds}
 
 :::

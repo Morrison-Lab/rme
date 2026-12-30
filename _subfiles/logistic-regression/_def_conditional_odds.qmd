@@ -1,23 +1,15 @@
-::: notes
-This course is about regression models, 
-which are [conditional probability](@pds:def-conditional-prob) models ([regression models](#def-regression-model)).
-Accordingly, we define conditional odds 
-in terms of conditional probabilities:
-:::
-
 :::{#def-c-odds}
 #### Conditional odds
-::: notes
 
-The **conditional odds** of an event $A$ given a condition $B$,
-is the (conditional) probability that event $A$ occurs (given condition $B$),
-divided by the (conditional) probability that it doesn't occur (given condition $B$).
-In mathematical notation:
-:::
+The **conditional odds** of an [event](@pds:def-event) $A$ given a condition $B$
+is the [conditional probability](@pds:def-conditional-prob) that $A$ [occurs](@pds:def-occurs) given $B$,
+divided by the conditional probability that $A$ does not occur given $B$:
 
-$$\odds(A|B) \eqdef \frac{\Pr(A|B)}{\Pr(\neg A|B)}$${#eq-def-c-odds}
+$$
+\odds(A \given B) \eqdef \frac{\condPr{A}{B}}{\condPr{\neg A}{B}}
+$$ {#eq-def-c-odds}
 
 When the event $A$ is clear from context,
-we abbreviate $\odds(A|B)$ as $\odds(B)$ or $\odds_B$ ("omega bee").
+we abbreviate $\odds(A \given B)$ as $\odds(B)$ or $\odds_B$ ("omega bee").
 
 :::
