@@ -36,7 +36,8 @@ $$
 \ea
 $$ {#eq-cell-means-derivative}
 
-Set this [derivative](@mds:def-derivative) equal to 0 at $\coef{k} = \ecoef{k}$, and solve:
+Set this [derivative](@mds:def-derivative) equal to 0,
+and solve for the [estimate](@sds:def-estimate) $\ecoef{k}$:
 
 $$
 \ba
