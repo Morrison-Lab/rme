@@ -13,3 +13,25 @@ $$
 \paren{\devn\paren{\Outvar} \given \vPredvar = \vx \sim \ndist{0, \ss}}
 $$ {#eq-gaussian-deviation}
 :::
+
+::: proof
+
+Given $\vPredvar = \vx$, the [conditional mean](@pds:def-cond-expectation) $\mean$ is a constant.
+[Adding a constant to a Gaussian random variable](@pds:thm-normal-affine) gives another [Gaussian](@pds:def-normal) variable.
+The constant is added to the mean,
+and the [variance](@pds:def-variance) stays the same.
+
+- **If the [outcome](#def-outcome) is Gaussian:**
+  the [deviation](#def-deviation-subpop-mean) adds $-\mean$ to $\Outvar$,
+  so it is Gaussian.
+  Its mean is $\mean - \mean$,
+  which is 0,
+  and its variance is $\ss$.
+- **If the deviation is Gaussian:**
+  the outcome $\Outvar = \mean + \devn\paren{\Outvar}$ adds $\mean$ to the deviation,
+  so it is Gaussian.
+  Its mean is $0 + \mean$,
+  which is $\mean$,
+  and its variance is $\ss$.
+
+:::
