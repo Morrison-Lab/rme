@@ -1,0 +1,14 @@
+:::{#rem-deviation-error-residual-terms}
+#### Other sources use "error" for a deviation
+
+Sources do not all use the same words for the quantities in this section.
+These notes use the following terms:
+
+- A **[deviation](#def-deviation-subpop-mean)** is an [observed value](@pds:def-realization) minus its [population mean](@pds:def-expectation),
+  usually the mean given the [covariates](#def-predictors).
+  Other sources often call it an **[error](@pds:def-deviation-pop-mean)** [@wikipedia_errors_and_residuals],
+  although no [estimate](@sds:def-estimate) is involved.
+- An **[estimation error](@sds:def-estimation-error)** is an estimate minus its [estimand](@sds:def-estimand).
+- A **[residual](#def-resid-fitted)** is an observed value minus its [fitted value](#def-fitted-value).
+
+:::
