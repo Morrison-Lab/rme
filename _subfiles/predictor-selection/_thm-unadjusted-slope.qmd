@@ -53,7 +53,7 @@ $$
 \ea
 $$ {#eq-unadjusted-slope-product}
 
-The [covariance](@pds:def-cov) $\Covs{\Predvar}{\Outvar}$ combines these two results:
+The [covariance](@pds:def-cov) $\Covs{\Predvar}{\Outvar}$ combines @eq-unadjusted-slope-mean and @eq-unadjusted-slope-product:
 
 $$
 \ba
