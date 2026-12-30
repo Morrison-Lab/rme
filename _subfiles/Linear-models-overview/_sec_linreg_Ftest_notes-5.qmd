@@ -1,4 +1,4 @@
 ::: notes
-The LRT statistic $\lambda$ and $q \cdot F$ are close in value,
-illustrating the asymptotic equivalence @eq-F-LRT-approx.
+The [likelihood ratio statistic](@sds:def-lrt-stat) $\lrstat$ and $q \cd F$ are close in value,
+as @cor-lrt-partial-F-limit leads us to expect.
 :::

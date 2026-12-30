@@ -1,0 +1,50 @@
+:::{#thm-lrt-from-partial-F}
+#### The likelihood ratio statistic of two nested linear models is an increasing function of their partial F-statistic
+
+Let $\lrstat$ be the [likelihood ratio statistic](@sds:def-lrt-stat) that compares the [reduced and full models](#def-nested-lm),
+where each model has its own [maximum likelihood estimate](@sds:def-mle) of $\ss$.
+Suppose that the [residual sum of squares](@sds:def-rss) $\RSS_1$ of the [full model](#def-nested-lm) is positive.
+Then the [partial F-statistic](#def-partial-F-statistic) $F$ determines $\lrstat$,
+and a larger $F$ gives a larger $\lrstat$:
+
+$$
+\lrstat = \nobs \logf{1 + \frac{q}{\nobs - p_2} F}
+$$ {#eq-lrt-from-partial-F}
+:::
+
+::: proof
+First simplify the value inside the [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+1 + \frac{q}{\nobs - p_2} F
+&= 1 + \frac{q}{\nobs - p_2} \cd \frac{(\RSS_0 - \RSS_1)/q}{\RSS_1/(\nobs - p_2)}
+&& \text{(definition of } F \text{)}
+\\
+&= 1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(cancel } q \text{ and } \nobs - p_2 \text{)}
+\\
+&= \frac{\RSS_1 + \RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(add the fractions)}
+\\
+&= \frac{\RSS_0}{\RSS_1}
+&& \text{(subtract)}
+\ea
+$$ {#eq-rss-ratio-from-partial-F}
+
+Substitute this [ratio](@mds:def-ratio) into @eq-gaussian-LRT:
+
+$$
+\ba
+\lrstat
+&= \nobs \logf{\frac{\RSS_0}{\RSS_1}}
+&& \text{(formula from the two models)}
+\\
+&= \nobs \logf{1 + \frac{q}{\nobs - p_2} F}
+&& \text{(substitute the ratio)}
+\ea
+$$ {#eq-lrt-from-partial-F-steps}
+
+The [logarithm](@mds:def-natural-log) is increasing, and $q/(\nobs - p_2)$ is positive,
+so $\lrstat$ increases with $F$.
+:::
