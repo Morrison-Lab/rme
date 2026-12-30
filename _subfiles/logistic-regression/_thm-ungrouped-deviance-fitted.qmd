@@ -44,18 +44,18 @@ The last [sum](@mds:def-summation) is 0.
 To see why,
 let $\predvar_{ij}$ be the value of [covariate](@sds:def-covariate) $j$ for observation $i$,
 with $\predvar_{i0} = 1$ for the [intercept term](@mds:def-intercept-term).
-The model says that $\logitf{\eprob_i}$ is the [linear combination](@lads:def-linear-combination) $\sum_{j=0}^p \predvar_{ij} \ecoef{j}$ of the covariates:
+The model says that $\logitf{\eprob_i}$ is the [linear combination](@lads:def-linear-combination) $\sumover{j=0}^p \predvar_{ij} \ecoef{j}$ of the covariates:
 
 $$
 \ba
 \sumin \resid_i \logitf{\eprob_i}
-&= \sumin \resid_i \sum_{j=0}^p \predvar_{ij} \ecoef{j}
+&= \sumin \resid_i \sumover{j=0}^p \predvar_{ij} \ecoef{j}
 && \text{(logistic regression model)}
 \\
-&= \sum_{j=0}^p \ecoef{j} \sumin \predvar_{ij} \resid_i
+&= \sumover{j=0}^p \ecoef{j} \sumin \predvar_{ij} \resid_i
 && \text{(reorder the sums)}
 \\
-&= \sum_{j=0}^p \ecoef{j} \cd 0
+&= \sumover{j=0}^p \ecoef{j} \cd 0
 && \text{(score equations)}
 \\
 &= 0
