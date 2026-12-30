@@ -24,7 +24,7 @@ $$ {#eq-averaged-logit-slope}
 
 ::: proof
 
-**Step 1: the [derivative of](@mds:def-derivative) the average.**
+**Step 1: the [derivative of](@mds:def-derivative) the average.** <!-- check-term-links: allow: a step of this proof, not a Newton step -->
 The derivative of the [expit function](#def-expit) is positive and never more than $1/4$,
 whatever the [random effect](#def-random-effect) is.
 With such a bound, <!-- check-term-links: allow: the bound is the number 1/4 in the previous sentence -->
