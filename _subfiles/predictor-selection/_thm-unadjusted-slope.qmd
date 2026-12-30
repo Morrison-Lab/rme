@@ -66,9 +66,12 @@ $$
 \\ &= \regcoef_0 \E{\Predvar} + \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
 \\ &\quad - \regcoef_0 \E{\Predvar} - \regcoef_{\predvar} \sqf{\E{\Predvar}} - \regcoef_z \E{\Predvar} \E{Z}
 \\ &\quad \text{(distribute } \E{\Predvar} \text{)}
+\\ &= \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
+- \regcoef_{\predvar} \sqf{\E{\Predvar}} - \regcoef_z \E{\Predvar} \E{Z}
+\\ &\quad \text{(the terms in } \regcoef_0 \text{ add to 0)}
 \\ &= \regcoef_{\predvar} \E{\Predvar^2} - \regcoef_{\predvar} \sqf{\E{\Predvar}}
 + \regcoef_z \E{\Predvar Z} - \regcoef_z \E{\Predvar} \E{Z}
-\\ &\quad \text{(the terms in } \regcoef_0 \text{ add to 0; reorder)}
+\\ &\quad \text{(reorder)}
 \\ &= \regcoef_{\predvar} \paren{\E{\Predvar^2} - \sqf{\E{\Predvar}}}
 + \regcoef_z \paren{\E{\Predvar Z} - \E{\Predvar} \E{Z}}
 \\ &\quad \text{(factor out the coefficients)}
