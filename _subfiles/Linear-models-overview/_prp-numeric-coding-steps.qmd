@@ -1,0 +1,34 @@
+:::{#prp-numeric-coding-steps}
+#### Numeric codes force equal steps between the means
+
+Suppose that $\Predvar$ codes the levels of a [categorical variable](@sds:def-categorical-var) as 1, 2, and 3,
+and that the [mean](@pds:def-expectation) of the [outcome](#def-outcome) $\Outvar$ follows a [simple linear regression model](@sds:def-slr) with the [intercept term](@mds:def-intercept-term) $\coef{0}$ and the [slope](@sds:def-slr-slope) $\coef{1}$.
+The step from the mean at code 1 to the mean at code 2 is equal to the step from code 2 to code 3:
+
+$$
+\condE{\Outvar}{\Predvar = 2} - \condE{\Outvar}{\Predvar = 1}
+= \condE{\Outvar}{\Predvar = 3} - \condE{\Outvar}{\Predvar = 2}
+$$ {#eq-numeric-coding-steps}
+:::
+
+:::{.proof}
+Let $k$ be 1 or 2.
+The step from code $k$ to the next code is:
+
+$$
+\ba
+&\condE{\Outvar}{\Predvar = k + 1} - \condE{\Outvar}{\Predvar = k}
+\\ &\quad = \sb{\coef{0} + \coef{1} \paren{k + 1}} - \sb{\coef{0} + \coef{1} k}
+&& \text{(regression model)}
+\\ &\quad = \coef{1} \paren{k + 1} - \coef{1} k
+&& \text{(cancel the intercept term)}
+\\ &\quad = \coef{1} k + \coef{1} - \coef{1} k
+&& \text{(distribute)}
+\\ &\quad = \coef{1}
+&& \text{(cancel)}
+\ea
+$$ {#eq-numeric-coding-one-step}
+
+This step does not depend on $k$,
+so it is the same for $k = 1$ and $k = 2$.
+:::

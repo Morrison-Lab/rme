@@ -58,6 +58,14 @@ In @fig-hers-dm-numeric, the line passes above the [sample means](@sds:def-sampl
 and below the sample mean of the women taking insulin ($\Predvar=2$).
 We have forced the model to use a straight line for the three estimated means. Maybe not a good idea?
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_prp-numeric-coding-steps.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-numeric-coding-steps.qmd >}}
+
 ### Let's see what R does with categorical variables by default:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_tbl-hers-dm-factor.qmd >}}
@@ -76,7 +84,8 @@ In @fig-hers-dm-no-intcpt,
 the red line connects the three [estimated](@sds:def-estimate) [means](@pds:def-expectation)
 from the model with treatment as a [categorical variable](@sds:def-categorical-var).
 It rises from "none" ($\Predvar=1$) to "insulin" ($\Predvar=2$) and then falls to "pills" ($\Predvar=3$),
-which the black line from the numeric coding cannot do.
+which the black line from the numeric coding cannot do:
+according to @prp-numeric-coding-steps, its two steps are equal.
 Removing the [intercept term](@mds:def-intercept) changes the [coefficients](#def-linear-predictor) but not these estimated means,
 so one red line represents both versions of the model.
 
@@ -113,6 +122,14 @@ See `?options` for more details.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-cell-means-parametrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-cell-means-ols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-cell-means-ols.qmd >}}
 
 There are more options; see @dobson4e §6.4.1 and the 
 [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) 

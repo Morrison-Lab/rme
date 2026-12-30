@@ -1,0 +1,43 @@
+:::{#thm-cell-means-ols}
+#### The least squares estimate of a cell mean is the sample mean of the cell
+
+Suppose that a model for the [outcomes](#def-outcome) $\outvar_1, \ldots, \outvar_{\nobs}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with levels $1, \ldots, K$,
+and has no other [predictors](#def-predictors).
+Let $\groupsize{k}$ be the [number](@sds:def-count) of [observations](@sds:def-observation) with $\predvar_i = k$,
+and suppose that every level has at least one observation.
+
+The [ordinary least squares](@sds:def-ols) [estimate](@sds:def-estimate) of the [coefficient](#def-linear-predictor) $\coef{k}$ is the [sample mean](@sds:def-sample-mean) of the outcomes at level $k$:
+
+$$
+\ecoef{k} = \frac{1}{\groupsize{k}} \sumover{i:\, \predvar_i = k} \outvar_i
+$$ {#eq-cell-means-ols}
+:::
+
+:::{.proof}
+The model's [mean](@pds:def-expectation) for an [observation](@sds:def-observation) at level $k$ is $\coef{k}$.
+Group the [residual sum of squares](@sds:def-rss) by level:
+
+$$
+\RSS = \sumto{k}{K} \sumover{i:\, \predvar_i = k} \paren{\outvar_i - \coef{k}}^2
+$$ {#eq-cell-means-rss}
+
+Each [coefficient](#def-linear-predictor) $\coef{k}$ appears in only one of the $K$ inner [sums](@mds:def-summation),
+so we can [minimize](@mds:def-minimum) each inner sum separately.
+The [derivative](@mds:def-derivative) of the inner sum for level $k$ is:
+
+$$
+\ba
+\deriv{\coef{k}} \sumover{i:\, \predvar_i = k} \paren{\outvar_i - \coef{k}}^2
+&= -2 \sumover{i:\, \predvar_i = k} \paren{\outvar_i - \coef{k}}
+&& \text{(chain rule)}
+\\
+&= -2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \coef{k}}
+&& \text{(add the } \groupsize{k} \text{ terms)}
+\ea
+$$ {#eq-cell-means-derivative}
+
+This derivative is 0 only at the value in @eq-cell-means-ols.
+The second derivative is $2 \groupsize{k}$,
+which is positive,
+so that value is the [minimum](@mds:def-minimum).
+:::
