@@ -10,7 +10,6 @@ is the hazard at time $t$ for $\vx$
 divided by the hazard at the same time $t$ for $\vxs$
 [@wiktionary_hazard_ratio]:
 
-<!-- check-macro-expansions: allow: the definition spells out both sides, so a reader of the source sees the defined symbol -->
 $$
 \hrf{t \given \vx : \vxs} \eqdef \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
 $$ {#eq-def-hazard-ratio}

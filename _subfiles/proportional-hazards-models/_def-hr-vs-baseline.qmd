@@ -8,9 +8,8 @@ for [covariate pattern](@sds:def-covariate-pattern) $\vx$ at time $t$,
 is the [hazard ratio](#def-hazard-ratio)
 comparing $\vx$ to the covariate pattern $\vzero$ of the [baseline hazard](#def-base-hazard):
 
-<!-- check-fform-paren: allow: the definition names the bare symbol, so later pages can use it -->
 $$
-\hazfactor\paren{t \given \vx} \eqdef \hrf{t \given \vx : \vzero}
+\hazfactor\paren{t \given \vx} \eqdef \hrf{t \given \vx : \vzero} % <!-- check-fform-paren: allow: the definition names the bare symbol, so later pages can use it -->
 $$ {#eq-def-hr-vs-0}
 
 :::
