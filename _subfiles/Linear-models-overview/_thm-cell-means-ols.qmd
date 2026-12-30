@@ -1,7 +1,7 @@
 :::{#thm-cell-means-ols}
 #### The least squares estimate of a cell mean is the sample mean of the cell
 
-Suppose that a model for the [outcomes](#def-outcome) $\outvar_1, \ldots, \outvar_{\nobs}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with levels $1, \ldots, K$,
+Suppose that a model for the [outcomes](#def-outcome) $\outvar_1, \ldots, \outvar_{\nobs}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with [levels](@sds:def-categorical-var) $1, \ldots, K$,
 and has no other [predictors](#def-predictors).
 Suppose that every level has at least one [observation](@sds:def-observation).
 Let $\groupsize{k}$ be the [number](@sds:def-count) of observations at level $k$.
@@ -14,7 +14,7 @@ $$ {#eq-cell-means-ols}
 :::
 
 :::{.proof}
-The model's [mean](@pds:def-expectation) for an [observation](@sds:def-observation) at level $k$ is $\coef{k}$.
+The model's [mean](@pds:def-expectation) for an [observation](@sds:def-observation) at [level](@sds:def-categorical-var) $k$ is $\coef{k}$.
 Group the [residual sum of squares](@sds:def-rss) by level:
 
 $$

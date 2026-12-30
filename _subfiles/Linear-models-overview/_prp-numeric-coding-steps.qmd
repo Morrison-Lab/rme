@@ -1,7 +1,7 @@
 :::{#prp-numeric-coding-steps}
 #### Numeric codes force equal steps between the means
 
-Suppose that $\Predvar$ codes the levels of a [categorical variable](@sds:def-categorical-var) as 1, 2, and 3,
+Suppose that $\Predvar$ codes the [levels](@sds:def-categorical-var) of a [categorical variable](@sds:def-categorical-var) as 1, 2, and 3,
 and that the [mean](@pds:def-expectation) of the [outcome](#def-outcome) $\Outvar$ follows a [simple linear regression model](@sds:def-slr) with the [intercept term](@mds:def-intercept-term) $\coef{0}$ and the [slope](@sds:def-slr-slope) $\coef{\predvar}$.
 The step from the mean at code 1 to the mean at code 2 is equal to the step from code 2 to code 3:
 
