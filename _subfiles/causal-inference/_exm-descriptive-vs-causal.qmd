@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example compares two questions, so there is no curve or data to plot -->
 
-Some cows in a herd eat grass all summer, and others eat hay.
+Some cows in a herd eat grass all summer,
+and others eat hay.
 Let $\Predvar$ be a cow's diet,
 and let $\Outvar$ be its weight at the end of the summer.
 
