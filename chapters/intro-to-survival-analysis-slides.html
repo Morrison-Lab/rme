@@ -2432,60 +2432,90 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
       }</style></aside></section><section class="slide level2"><div id="exm-noninformative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Administrative censoring)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one patient's likelihood at one parameter value, which is a single number -->
-<p>A trial enrolls patients at a steady rate over two years and ends four years after the first enrollment, so each patient’s censoring time <span class="math inline">\(C\)</span> is the time from their enrollment to the end of the study, <span class="math inline">\(C \sim \text{Uniform}(2, 4)\)</span> years. Enrollment dates are set by the recruitment calendar, not by patients’ prognoses, so <span class="math inline">\(T \perp\!\!\!\perp C\)</span>; the censoring parameters <span class="math inline">\(\theta_C = (2, 4)\)</span> are unrelated to the event-time parameters, so censoring is non-informative (<a href="#/def-noninformative-censoring" class="quarto-xref">Definition&nbsp;14</a>).</p>
-<p>Suppose <span class="math inline">\(T \sim \text{Exponential}({\lambda})\)</span> with <span class="math inline">\({\lambda}= 0.2\)</span> per year, and a patient enrolled 3 years before the end of the study is still event-free at the end, so <span class="math inline">\((y, d) = (3, 0)\)</span>. The patient’s likelihood contribution is</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>rate_event <span class="ot">&lt;-</span> <span class="fl">0.2</span></span>
+<span id="cb27-2"><a aria-label="2"></a>time_followup <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb27-3"><a aria-label="3"></a>censor_first <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb27-4"><a aria-label="4"></a>censor_last <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb27-5"><a aria-label="5"></a>factor_event <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>rate_event <span class="sc">*</span> time_followup)</span>
+<span id="cb27-6"><a aria-label="6"></a>factor_censor <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (censor_last <span class="sc">-</span> censor_first)</span>
+<span id="cb27-7"><a aria-label="7"></a>lik_censored <span class="ot">&lt;-</span> factor_event <span class="sc">*</span> factor_censor</span>
+<span id="cb27-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(factor_censor <span class="sc">==</span> <span class="fu">dunif</span>(time_followup, censor_first, censor_last))</span>
+<span id="cb27-9"><a aria-label="9"></a><span class="fu">round</span>(lik_censored, <span class="dv">3</span>)</span>
+<span id="cb27-10"><a aria-label="10"></a><span class="co">#&gt; [1] 0.274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A trial enrolls patients at a steady <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> over two years, and it ends four years after the first enrollment. A patient’s <a href="#/def-right-censor">censoring</a> time <span class="math inline">\(C\)</span> is the time from their enrollment to the end of the trial, so <span class="math inline">\(C\)</span> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> between 2 and 4 years.</p>
+<p><a href="#/def-noninformative-censoring">Censoring is non-informative</a> here, because both conditions hold:</p>
+<ul>
+<li>The recruitment calendar sets the enrollment dates, not the patients’ health, so <span class="math inline">\(T \perp\!\!\!\perp C\)</span>.</li>
+<li>The numbers 2 and 4 come from the calendar, and they are unrelated to the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span>.</li>
+</ul>
+<p>Suppose that <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <span class="math inline">\({\lambda}\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> per year. One patient enrolled 3 years before the end of the trial, and they have had no event when it ends. So their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time is <span class="math inline">\(y= 3\)</span> and their event <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is <span class="math inline">\(d = 0\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood</a> of this patient’s <span class="math inline">\((y, d)\)</span> is:</p>
 <p><span id="eq-noninformative-censoring-lik"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(3, 0)
-&amp;= \mathopen{}\left[\mathbb{p}(T=3,C&gt; 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T&gt;3,C=3)\right]\mathclose{}^{1}
-&amp;&amp; \text{(likelihood of $(Y, D)$ with $d = 0$)}
+&amp;= \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = 3, C &gt; 3\right)\mathclose{}}\right]\mathclose{}^0 \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T &gt; 3, C = 3\right)\mathclose{}}\right]\mathclose{}^1
+\\ &amp;\quad \text{(one factor for an event, one for censoring)}
 \\
-&amp;= \mathbb{p}(T&gt;3,C=3)
-&amp;&amp; \text{($x^0 = 1$ and $x^1 = x$)}
+&amp;= {\mathbb{p}\mathopen{}\left(T &gt; 3, C = 3\right)\mathclose{}}
+\\ &amp;\quad \text{(powers of 0 and 1)}
 \\
-&amp;= \mathbb{P}(T&gt;3)\,\mathbb{p}(C=3)
-&amp;&amp; \text{(independence of $T$ and $C$)}
+&amp;= {\Pr\mathopen{}\left(T &gt; 3\right)\mathclose{}} \cdot\mathbb{f}_C(3)
+\\ &amp;\quad \text{(independence of } T \text{ and } C \text{)}
 \\
-&amp;= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
-&amp;&amp; \text{(definitions of $\mathbb{S}_T$ and $\mathbb{f}_C$)}
+&amp;= \mathbb{S}_T(3) \cdot\mathbb{f}_C(3)
+\\ &amp;\quad \text{(definition of the survival function)}
 \\
-&amp;= \text{e}^{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
-&amp;&amp; \text{(exponential survival function, uniform density)}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{4 - 2}
+\\ &amp;\quad \text{(exponential survival function, uniform density)}
 \\
-&amp;= \text{e}^{-0.6} \cdot 0.5
-&amp;&amp; \text{(arithmetic)}
-\\
-&amp;\approx 0.5488 \cdot 0.5
-&amp;&amp; \text{($\text{e}^{-0.6} \approx 0.5488$)}
-\\
-&amp;\approx 0.2744.
-&amp;&amp; \text{(arithmetic)}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{2}
+\\ &amp;\quad \text{(subtract)}
 \end{aligned}
 \tag{78}\]</span></span></p>
-<p>The factor <span class="math inline">\(\mathbb{f}_C(3) = 0.5\)</span> does not involve <span class="math inline">\({\lambda}\)</span>, so it does not affect which value of <span class="math inline">\({\lambda}\)</span> maximizes the likelihood.</p>
+<p>At <span class="math inline">\({\lambda}= 0.2\)</span> per year, the first factor is about 0.549, and the likelihood is about 0.274.</p>
+<p>The second factor, <span class="math inline">\(\mathbb{f}_C(3) = 1/2\)</span>, does not involve <span class="math inline">\({\lambda}\)</span>. So it does not affect which value of <span class="math inline">\({\lambda}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the likelihood.</p>
 </div>
 </section><section class="slide level2"><div id="exm-informative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (Informative censoring (counterexample))</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two probabilities, 0.5 and 1 -->
-<p>Suppose half of a cohort is frail, with event time <span class="math inline">\(T = 1\)</span> year, and half is robust, with <span class="math inline">\(T = 5\)</span> years. Frail patients become too sick to attend follow-up visits and drop out at <span class="math inline">\(C = 0.5\)</span> years, while robust patients stay in the study until it ends at <span class="math inline">\(C = 10\)</span> years. Then <span class="math inline">\({{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1\)</span> but <span class="math inline">\({{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0\)</span>, so <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> are dependent and censoring is informative.</p>
-<p>The true probability of surviving past 2 years is <span class="math inline">\(\mathbb{S}_T(2) = {\Pr\mathopen{}\left(T &gt; 2\right)\mathclose{}} = 0.5\)</span>. Everyone still under observation just after <span class="math inline">\(0.5\)</span> years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute</p>
-<p><span id="eq-informative-censoring-bias"><span class="math display">\[
+<p>Suppose that a study has two kinds of patients, in equal numbers:</p>
+<ul>
+<li>Frail patients have <span class="math inline">\(T = 1\)</span> year. They become too sick to attend visits, and they drop out at <span class="math inline">\(C = 0.5\)</span> years.</li>
+<li>Healthier patients have <span class="math inline">\(T = 5\)</span> years. They stay in the study until it ends, at <span class="math inline">\(C = 10\)</span> years.</li>
+</ul>
+<p>Then <span class="math inline">\({{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1\)</span>, but <span class="math inline">\({{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0\)</span>. So <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> are not <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, and <a href="#/def-noninformative-censoring">censoring is informative</a>.</p>
+<p>Nobody has the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> in the first half-year, and half of the patients have <span class="math inline">\(T = 5\)</span> years, so the true <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of surviving past 2 years is:</p>
+<p><span id="eq-informative-censoring-truth"><span class="math display">\[
 \begin{aligned}
-{\Pr\mathopen{}\left(T &gt; 2\right)\mathclose{}}
-&amp;= {\Pr\mathopen{}\left(T &gt; 0.5\right)\mathclose{}} \cdot {{\Pr\mathopen{}\left(T &gt; 2 \mid T &gt; 0.5\right)\mathclose{}}}
-\\ &amp;\quad \text{(chain rule; $\mathopen{}\left\{T &gt; 2\right\}\mathclose{} \subseteq \mathopen{}\left\{T &gt; 0.5\right\}\mathclose{}$)}
+\mathbb{S}_T(2)
+&amp;= {\Pr\mathopen{}\left(T &gt; 2\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the survival function)}
 \\
-&amp;\approx 1 \cdot {{\Pr\mathopen{}\left(T &gt; 2 \mid T &gt; 0.5,\ C &gt; 0.5\right)\mathclose{}}}
-\\ &amp;\quad \text{(no events before 0.5; treat dropouts as representative)}
+&amp;= {\Pr\mathopen{}\left(T &gt; 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T &gt; 2 \mid T &gt; 0.5\right)\mathclose{}}}
+\\ &amp;\quad \text{(surviving 2 years requires surviving half a year)}
 \\
-&amp;= 1 \cdot 1
-\\ &amp;\quad \text{(all observed patients past 0.5 are robust)}
+&amp;= 1 \cdot\frac{1}{2}
+\\ &amp;\quad \text{(half of the patients have } T = 5 \text{)}
 \\
-&amp;= 1,
-\\ &amp;\quad \text{(arithmetic)}
+&amp;= \frac{1}{2}
+\\ &amp;\quad \text{(multiply)}
 \end{aligned}
 \tag{79}\]</span></span></p>
-<p>which overstates the true value <span class="math inline">\(0.5\)</span>.</p>
+<p>After the frail patients drop out, we follow only the healthier patients. If we assumed that <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> were independent, we would use the patients who are still <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">under observation</a> to stand for everyone:</p>
+<p><span id="eq-informative-censoring-bias"><span class="math display">\[
+\begin{aligned}
+&amp;{\Pr\mathopen{}\left(T &gt; 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T &gt; 2 \mid T &gt; 0.5, C &gt; 0.5\right)\mathclose{}}}
+\\
+&amp;= 1 \cdot 1
+\\ &amp;\quad \text{(all of these patients have } T = 5 \text{)}
+\\
+&amp;= 1
+\\ &amp;\quad \text{(multiply)}
+\end{aligned}
+\tag{80}\]</span></span></p>
+<p>This answer is twice the true value in <a href="#/eq-informative-censoring-truth" class="quarto-xref">Equation&nbsp;79</a>.</p>
 </div>
 </section><section class="slide level2"><p>Analyses of <a href="#/def-time-to-event">event times</a> typically assume that <a href="#/def-noninformative-censoring">censoring is non-informative</a>.</p>
 </section><section class="slide level2"><div id="thm-lik-noninformative-censoring" class="theorem">
@@ -2494,7 +2524,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 \mathcal{L}(y, d)
 = \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{}
 \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
-\tag{80}\]</span></span></p>
+\tag{81}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-likelihood-noninformative-factorization"><span class="math display">\[
@@ -2520,7 +2550,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 \\
 &amp;\quad \text{(group the factors by variable)}
 \end{aligned}
-\tag{81}\]</span></span></p>
+\tag{82}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-lik-constant-hazards" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (The likelihood of 3 years of follow-up when both hazards are constant)</strong></span> &nbsp;</p>
@@ -2539,10 +2569,10 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 <p><span id="eq-score-noninformative-censoring"><span class="math display">\[
 \frac{\partial}{\partial \theta_T} \ell(y, d)
 = \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
-\tag{82}\]</span></span></p>
+\tag{83}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <a href="#/eq-lik-noninformative-censoring" class="quarto-xref">Equation&nbsp;80</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <a href="#/eq-lik-noninformative-censoring" class="quarto-xref">Equation&nbsp;81</a>:</p>
 <p><span id="eq-loglik-noninformative-censoring"><span class="math display">\[
 \begin{aligned}
 \ell(y, d)
@@ -2554,7 +2584,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 \\
 &amp;\quad \text{(log of a product)}
 \end{aligned}
-\tag{83}\]</span></span></p>
+\tag{84}\]</span></span></p>
 <p>Let <span class="math inline">\(\theta_C\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(C\)</span>, and let <span class="math inline">\(\theta\stackrel{\text{def}}{=}(\theta_T, \theta_C)\)</span> hold all the parameters. <!-- check-informal-definitions: allow: local notation for this proof --> The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\theta\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of two <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a>:</p>
 <p><span id="eq-score-all-parameters"><span class="math display">\[
 \begin{aligned}
@@ -2567,7 +2597,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 \\
 &amp;\quad \text{(derivative of a sum)}
 \end{aligned}
-\tag{84}\]</span></span></p>
+\tag{85}\]</span></span></p>
 <p>Now <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> in <span class="math inline">\(\theta_T\)</span> alone. By the second condition in <a href="#/def-noninformative-censoring" class="quarto-xref">Definition&nbsp;14</a>, the last term does not involve <span class="math inline">\(\theta_T\)</span>, so its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is 0:</p>
 <p><span id="eq-score-noninformative-censoring-steps"><span class="math display">\[
 \begin{aligned}
@@ -2584,7 +2614,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 \\
 &amp;\quad \text{(add 0)}
 \end{aligned}
-\tag{85}\]</span></span></p>
+\tag{86}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-score-constant-hazard" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (The score function of a constant hazard after an event at 3 years)</strong></span> &nbsp;</p>
@@ -2602,7 +2632,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 &amp;= \frac{1}{{\lambda}} - 3
 &amp;&amp; \text{(take each derivative)}
 \end{aligned}
-\tag{86}\]</span></span></p>
+\tag{87}\]</span></span></p>
 <p>The <a href="#/def-hazard">hazard</a> of <span class="math inline">\(C\)</span>, 0.1 per year, does not appear.</p>
 </div>
 </section><section class="slide level2"><p>The second factor in <a href="#/thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;11</a> multiplies the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> by the same number for every <span class="math inline">\(\theta_T\)</span>. So the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\(\theta_T\)</span> does not depend on the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> <span class="math inline">\(\theta_C\)</span> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(C\)</span>, and we can ignore that distribution when we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\theta_T\)</span>.</p>
@@ -2612,7 +2642,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 <p>Let <span class="math inline">\(\mathcal{L}_T(y, d) \stackrel{\text{def}}{=}\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the first factor in <a href="#/thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;11</a>, <!-- check-informal-definitions: allow: notation for this section --> and suppose that <span class="math inline">\(\mathbb{S}_T(y)\)</span> is positive. Then this factor is the <a href="#/def-surv-fn">survival function</a> at <span class="math inline">\(y\)</span>, times the <a href="#/def-hazard">hazard</a> at <span class="math inline">\(y\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\(d\)</span>:</p>
 <p><span id="eq-lik-hazard-survival"><span class="math display">\[
 \mathcal{L}_T(y, d) = \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
-\tag{87}\]</span></span></p>
+\tag{88}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;6</a> gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> as <span class="math inline">\(\mathbb{f}_T(y) = {\mathbb{h}}_T(y)\, \mathbb{S}_T(y)\)</span>:</p>
@@ -2634,13 +2664,13 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 &amp;= \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
 &amp;&amp; \text{(reorder the factors)}
 \end{aligned}
-\tag{88}\]</span></span></p>
+\tag{89}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="cor-loglik-hazard-cuhaz" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 3 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)</strong></span> Suppose that the conditions of <a href="#/prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;5</a> and <a href="#/cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;1</a> hold at time <span class="math inline">\(y\)</span>, and that <span class="math inline">\({\mathbb{h}}_T(y)\)</span> is positive. Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the factor <span class="math inline">\(\mathcal{L}_T(y, d)\)</span> in <a href="#/prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;5</a> is minus the <a href="#/def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>, plus <span class="math inline">\(d\)</span> times the logarithm of the <a href="#/def-hazard">hazard</a> at <span class="math inline">\(y\)</span>:</p>
 <p><span id="eq-loglik-hazard-cuhaz"><span class="math display">\[
 \ell_T(y, d) = -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
-\tag{89}\]</span></span></p>
+\tag{90}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-loglik-hazard-cuhaz-steps"><span class="math display">\[
@@ -2658,7 +2688,7 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 &amp;= -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
 &amp;&amp; \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 \end{aligned}
-\tag{90}\]</span></span></p>
+\tag{91}\]</span></span></p>
 <p>The last step uses <a href="#/cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-loglik-hazard-cuhaz" class="theorem example">
@@ -2672,29 +2702,29 @@ Figure&nbsp;20: <a href="#/def-hazard">Hazard</a> in each year and <a href="../c
 </li>
 </ul>
 <p><a href="#/fig-loglik-hazard-cuhaz" class="quarto-xref">Figure&nbsp;21</a> shows both as <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> of <span class="math inline">\({\lambda}\)</span>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>rate_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="fl">1.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb27-2"><a aria-label="2"></a>followup_years <span class="ot">&lt;-</span> <span class="dv">3</span></span>
-<span id="cb27-3"><a aria-label="3"></a>loglik_event <span class="ot">&lt;-</span> <span class="fu">log</span>(rate_grid) <span class="sc">-</span> followup_years <span class="sc">*</span> rate_grid</span>
-<span id="cb27-4"><a aria-label="4"></a>loglik_censored <span class="ot">&lt;-</span> <span class="sc">-</span>followup_years <span class="sc">*</span> rate_grid</span>
-<span id="cb27-5"><a aria-label="5"></a>curve_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Event observed"</span>, <span class="st">"Censored"</span>)</span>
-<span id="cb27-6"><a aria-label="6"></a>n_rates <span class="ot">&lt;-</span> <span class="fu">length</span>(rate_grid)</span>
-<span id="cb27-7"><a aria-label="7"></a>curve_column <span class="ot">&lt;-</span> <span class="fu">rep</span>(curve_labels, <span class="at">each =</span> n_rates)</span>
-<span id="cb27-8"><a aria-label="8"></a>loglik_column <span class="ot">&lt;-</span> <span class="fu">c</span>(loglik_event, loglik_censored)</span>
-<span id="cb27-9"><a aria-label="9"></a>rate_column <span class="ot">&lt;-</span> <span class="fu">rep</span>(rate_grid, <span class="at">times =</span> <span class="dv">2</span>)</span>
-<span id="cb27-10"><a aria-label="10"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb27-11"><a aria-label="11"></a>  <span class="at">rate =</span> rate_column,</span>
-<span id="cb27-12"><a aria-label="12"></a>  <span class="at">loglik =</span> loglik_column,</span>
-<span id="cb27-13"><a aria-label="13"></a>  <span class="at">status =</span> curve_column</span>
-<span id="cb27-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb27-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb27-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> rate, <span class="at">y =</span> loglik, <span class="at">color =</span> status, <span class="at">linetype =</span> status) <span class="sc">+</span></span>
-<span id="cb27-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb27-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb27-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Hazard (per year)"</span>,</span>
-<span id="cb27-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Log-likelihood"</span>,</span>
-<span id="cb27-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
-<span id="cb27-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
-<span id="cb27-23"><a aria-label="23"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>rate_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="fl">1.5</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb28-2"><a aria-label="2"></a>followup_years <span class="ot">&lt;-</span> <span class="dv">3</span></span>
+<span id="cb28-3"><a aria-label="3"></a>loglik_event <span class="ot">&lt;-</span> <span class="fu">log</span>(rate_grid) <span class="sc">-</span> followup_years <span class="sc">*</span> rate_grid</span>
+<span id="cb28-4"><a aria-label="4"></a>loglik_censored <span class="ot">&lt;-</span> <span class="sc">-</span>followup_years <span class="sc">*</span> rate_grid</span>
+<span id="cb28-5"><a aria-label="5"></a>curve_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Event observed"</span>, <span class="st">"Censored"</span>)</span>
+<span id="cb28-6"><a aria-label="6"></a>n_rates <span class="ot">&lt;-</span> <span class="fu">length</span>(rate_grid)</span>
+<span id="cb28-7"><a aria-label="7"></a>curve_column <span class="ot">&lt;-</span> <span class="fu">rep</span>(curve_labels, <span class="at">each =</span> n_rates)</span>
+<span id="cb28-8"><a aria-label="8"></a>loglik_column <span class="ot">&lt;-</span> <span class="fu">c</span>(loglik_event, loglik_censored)</span>
+<span id="cb28-9"><a aria-label="9"></a>rate_column <span class="ot">&lt;-</span> <span class="fu">rep</span>(rate_grid, <span class="at">times =</span> <span class="dv">2</span>)</span>
+<span id="cb28-10"><a aria-label="10"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb28-11"><a aria-label="11"></a>  <span class="at">rate =</span> rate_column,</span>
+<span id="cb28-12"><a aria-label="12"></a>  <span class="at">loglik =</span> loglik_column,</span>
+<span id="cb28-13"><a aria-label="13"></a>  <span class="at">status =</span> curve_column</span>
+<span id="cb28-14"><a aria-label="14"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb28-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb28-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> rate, <span class="at">y =</span> loglik, <span class="at">color =</span> status, <span class="at">linetype =</span> status) <span class="sc">+</span></span>
+<span id="cb28-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb28-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb28-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Hazard (per year)"</span>,</span>
+<span id="cb28-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Log-likelihood"</span>,</span>
+<span id="cb28-21"><a aria-label="21"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
+<span id="cb28-22"><a aria-label="22"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
+<span id="cb28-23"><a aria-label="23"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-loglik-hazard-cuhaz" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-loglik-hazard-cuhaz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">Log-likelihood</a> of a constant <a href="#/def-hazard">hazard</a> from one person’s 3 years of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, if the event was observed at 3 years and if the time was <a href="#/def-right-censor">censored</a> at 3 years <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
@@ -2739,7 +2769,7 @@ Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 <p><span class="theorem-title"><strong>Corollary 4 (The variance of the exponential distribution is the square of its mean)</strong></span> Suppose that <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">gamma distribution’s variance</a> with shape 1. It is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = {{\lambda}^{-1}}\)</span>:</p>
 <p><span id="eq-exp-variance"><span class="math display">\[
 {\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \frac{1}{{\lambda}^2}
-\tag{91}\]</span></span></p>
+\tag{92}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>An <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential" class="cross-site-xref">is a gamma distribution with shape 1</a> and the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>. Let <span class="math inline">\(\alpha\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the shape of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a>. Then:</p>
@@ -2758,7 +2788,7 @@ Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 &amp;= {\mathopen{}\left({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}^{2}
 &amp;&amp; \text{(mean of the exponential distribution)}
 \end{aligned}
-\tag{92}\]</span></span></p>
+\tag{93}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 32 (Survival times with a mean of 10 years)</strong></span> &nbsp;</p>
@@ -2776,14 +2806,14 @@ Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 &amp;= 100 \text{ years}^2
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{93}\]</span></span></p>
+\tag{94}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is 10 years, the same as the mean.</p>
 </div>
 </section><section class="slide level2"><div id="prp-exp-score" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 6 (The score of one observed exponential time is the mean minus the time)</strong></span> Suppose that <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, and that we <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observe</a> <span class="math inline">\(T = t\)</span> without <a href="#/def-right-censor">censoring</a>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> <span class="math inline">\({\ell'\mathopen{}\left({\lambda}\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\({\ell\mathopen{}\left({\lambda}\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}}\)</span> with respect to <span class="math inline">\({\lambda}\)</span>. The score function is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> minus the observed time <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-exp-score"><span class="math display">\[
 {\ell'\mathopen{}\left({\lambda}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} - t
-\tag{94}\]</span></span></p>
+\tag{95}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a>:</p>
@@ -2805,7 +2835,7 @@ Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 &amp;= -{\mathopen{}\left(t - {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}
 &amp;&amp; \text{(factor out $-1$)}
 \end{aligned}
-\tag{95}\]</span></span></p>
+\tag{96}\]</span></span></p>
 <p>Let <span class="math inline">\(\varepsilon\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a> <span class="math inline">\({\mathopen{}\left(t - {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}\)</span>. Then the last line says that the score is <span class="math inline">\(-\varepsilon\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exp-score" class="theorem example">
@@ -2839,31 +2869,31 @@ Figure&nbsp;21: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 </div>
 </section><section class="slide level2"><div id="sol-graph-prediction-intervals" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>At each mean, the 0.025 and 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantiles</a> are the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">endpoints</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction interval</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result --></p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>means <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">19.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a>pred_int <span class="ot">&lt;-</span> <span class="cf">function</span>(distribution, quantile_at) {</span>
-<span id="cb28-3"><a aria-label="3"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb28-4"><a aria-label="4"></a>    distribution,</span>
-<span id="cb28-5"><a aria-label="5"></a>    <span class="at">mean =</span> means,</span>
-<span id="cb28-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">quantile_at</span>(<span class="fl">0.025</span>),</span>
-<span id="cb28-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">quantile_at</span>(<span class="fl">0.975</span>)</span>
-<span id="cb28-8"><a aria-label="8"></a>  )</span>
-<span id="cb28-9"><a aria-label="9"></a>}</span>
-<span id="cb28-10"><a aria-label="10"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb28-11"><a aria-label="11"></a>  <span class="fu">pred_int</span>(<span class="st">"Gaussian (SD 1)"</span>, \(p) <span class="fu">qnorm</span>(p, <span class="at">mean =</span> means)),</span>
-<span id="cb28-12"><a aria-label="12"></a>  <span class="fu">pred_int</span>(<span class="st">"Binomial (20 trials)"</span>, \(p) <span class="fu">qbinom</span>(p, <span class="dv">20</span>, <span class="at">prob =</span> means <span class="sc">/</span> <span class="dv">20</span>)),</span>
-<span id="cb28-13"><a aria-label="13"></a>  <span class="fu">pred_int</span>(<span class="st">"Poisson"</span>, \(p) <span class="fu">qpois</span>(p, <span class="at">lambda =</span> means)),</span>
-<span id="cb28-14"><a aria-label="14"></a>  <span class="fu">pred_int</span>(<span class="st">"Exponential"</span>, \(p) <span class="fu">qexp</span>(p, <span class="at">rate =</span> <span class="dv">1</span> <span class="sc">/</span> means))</span>
-<span id="cb28-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb28-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">distribution =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(distribution)) <span class="sc">|&gt;</span></span>
-<span id="cb28-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb28-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean) <span class="sc">+</span></span>
-<span id="cb28-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
-<span id="cb28-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
-<span id="cb28-21"><a aria-label="21"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span></span>
-<span id="cb28-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb28-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> mean)) <span class="sc">+</span></span>
-<span id="cb28-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>distribution) <span class="sc">+</span></span>
-<span id="cb28-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean"</span>, <span class="at">y =</span> <span class="st">"Outcome value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>means <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="fl">19.9</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb29-2"><a aria-label="2"></a>pred_int <span class="ot">&lt;-</span> <span class="cf">function</span>(distribution, quantile_at) {</span>
+<span id="cb29-3"><a aria-label="3"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb29-4"><a aria-label="4"></a>    distribution,</span>
+<span id="cb29-5"><a aria-label="5"></a>    <span class="at">mean =</span> means,</span>
+<span id="cb29-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">quantile_at</span>(<span class="fl">0.025</span>),</span>
+<span id="cb29-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">quantile_at</span>(<span class="fl">0.975</span>)</span>
+<span id="cb29-8"><a aria-label="8"></a>  )</span>
+<span id="cb29-9"><a aria-label="9"></a>}</span>
+<span id="cb29-10"><a aria-label="10"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb29-11"><a aria-label="11"></a>  <span class="fu">pred_int</span>(<span class="st">"Gaussian (SD 1)"</span>, \(p) <span class="fu">qnorm</span>(p, <span class="at">mean =</span> means)),</span>
+<span id="cb29-12"><a aria-label="12"></a>  <span class="fu">pred_int</span>(<span class="st">"Binomial (20 trials)"</span>, \(p) <span class="fu">qbinom</span>(p, <span class="dv">20</span>, <span class="at">prob =</span> means <span class="sc">/</span> <span class="dv">20</span>)),</span>
+<span id="cb29-13"><a aria-label="13"></a>  <span class="fu">pred_int</span>(<span class="st">"Poisson"</span>, \(p) <span class="fu">qpois</span>(p, <span class="at">lambda =</span> means)),</span>
+<span id="cb29-14"><a aria-label="14"></a>  <span class="fu">pred_int</span>(<span class="st">"Exponential"</span>, \(p) <span class="fu">qexp</span>(p, <span class="at">rate =</span> <span class="dv">1</span> <span class="sc">/</span> means))</span>
+<span id="cb29-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb29-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">distribution =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(distribution)) <span class="sc">|&gt;</span></span>
+<span id="cb29-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb29-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean) <span class="sc">+</span></span>
+<span id="cb29-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb29-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb29-21"><a aria-label="21"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span></span>
+<span id="cb29-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb29-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> mean)) <span class="sc">+</span></span>
+<span id="cb29-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>distribution) <span class="sc">+</span></span>
+<span id="cb29-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean"</span>, <span class="at">y =</span> <span class="st">"Outcome value"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-prediction-intervals-by-mean" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prediction-intervals-by-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> has the widest 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction intervals</a> once the mean is large. Lines show the mean, and bands run from the 0.025 to the 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantile</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
@@ -2908,7 +2938,7 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 <p><span class="theorem-title"><strong>Theorem 12 (The estimated hazard of an exponential distribution is events divided by follow-up time)</strong></span> Suppose <span class="math inline">\(n\)</span> people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> all with the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}\)</span>, so that their <a href="#/def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}(t) = {\lambda}\)</span> at every time <span class="math inline">\(t\)</span>, that censoring is <a href="#/def-noninformative-censoring">non-informative</a>, and that at least one event is observed. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\({\lambda}\)</span> is the number of observed events divided by the follow-up time of all <span class="math inline">\(n\)</span> people together: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-mle-exp"><span class="math display">\[
 \hat{{\lambda}}= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
-\tag{96}\]</span></span></p>
+\tag{97}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With <a href="#/def-noninformative-censoring">non-informative censoring</a>, the factors of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> that involve <span class="math inline">\({\lambda}\)</span> are the ones derived in <a href="#/sec-likelihood-with-censoring" class="quarto-xref">Section&nbsp;4.9</a>. For person <span class="math inline">\(i\)</span>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <span class="math inline">\({\lambda}\)</span> is, up to a constant:</p>
@@ -2923,8 +2953,8 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
 \\ &amp;\quad \text{(the logarithm undoes the exponential)}
 \end{aligned}
-\tag{97}\]</span></span></p>
-<p>The people are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so their log-likelihoods add up, and each person’s part is <a href="#/eq-exp-loglik-i" class="quarto-xref">Equation&nbsp;97</a>:</p>
+\tag{98}\]</span></span></p>
+<p>The people are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, so their log-likelihoods add up, and each person’s part is <a href="#/eq-exp-loglik-i" class="quarto-xref">Equation&nbsp;98</a>:</p>
 <p><span id="eq-exp-loglik"><span class="math display">\[
 \begin{aligned}
 \ell({\lambda})
@@ -2936,14 +2966,14 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} \sum_{i=1}^nd_i - {\lambda}\sum_{i=1}^ny_i
 \\ &amp;\quad \text{(factor out what does not depend on $i$)}
 \end{aligned}
-\tag{98}\]</span></span></p>
+\tag{99}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> with respect to <span class="math inline">\({\lambda}\)</span>:</p>
 <p><span id="eq-exp-cens-score"><span class="math display">\[
 \begin{aligned}
 \ell'({\lambda}) &amp;= \frac{1}{{\lambda}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i
 \\ &amp;\quad \text{(the derivative of ${\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$ is $1/{\lambda}$)}
 \end{aligned}
-\tag{99}\]</span></span></p>
+\tag{100}\]</span></span></p>
 <p>Set the score to 0 and solve for <span class="math inline">\(\hat{{\lambda}}\)</span>:</p>
 <p><span id="eq-exp-cens-solve"><span class="math display">\[
 \begin{aligned}
@@ -2955,7 +2985,7 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ \hat{{\lambda}}&amp;= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % &lt;!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry --&gt;
 \\ &amp;\quad \text{(divide both sides by the follow-up time)}
 \end{aligned}
-\tag{100}\]</span></span></p>
+\tag{101}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> is negative for every <span class="math inline">\({\lambda}&gt; 0\)</span>, because at least one <span class="math inline">\(d_i\)</span> is 1:</p>
 <p><span id="eq-exp-cens-hess"><span class="math display">\[
 \begin{aligned}
@@ -2963,17 +2993,17 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;\quad \text{(the derivative of $1/{\lambda}$ is $-1/{\lambda}^2$)}
 \\ &amp;&lt; 0
 \end{aligned}
-\tag{101}\]</span></span></p>
+\tag{102}\]</span></span></p>
 <p>So the log-likelihood is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave">concave</a>, and <span class="math inline">\(\hat{{\lambda}}\)</span> is its only <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mle-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 34 (Three events in 35 years of follow-up)</strong></span> &nbsp;</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>exp_mle_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">10</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb29-2"><a aria-label="2"></a>exp_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>d)</span>
-<span id="cb29-3"><a aria-label="3"></a>exp_time <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y)</span>
-<span id="cb29-4"><a aria-label="4"></a>exp_time_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y[exp_mle_data<span class="sc">$</span>d <span class="sc">==</span> <span class="dv">1</span>])</span>
-<span id="cb29-5"><a aria-label="5"></a>exp_mle <span class="ot">&lt;-</span> exp_events <span class="sc">/</span> exp_time</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>exp_mle_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">10</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb30-2"><a aria-label="2"></a>exp_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>d)</span>
+<span id="cb30-3"><a aria-label="3"></a>exp_time <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y)</span>
+<span id="cb30-4"><a aria-label="4"></a>exp_time_events <span class="ot">&lt;-</span> <span class="fu">sum</span>(exp_mle_data<span class="sc">$</span>y[exp_mle_data<span class="sc">$</span>d <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb30-5"><a aria-label="5"></a>exp_mle <span class="ot">&lt;-</span> exp_events <span class="sc">/</span> exp_time</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Five people are followed for up to 10 years. Three have the event, at 2, 5, and 8 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> The other two are still event-free at 10 years. So <span class="math inline">\((y_i, d_i)\)</span> is <span class="math inline">\((2, 1)\)</span>, <span class="math inline">\((5, 1)\)</span>, <span class="math inline">\((8, 1)\)</span>, <span class="math inline">\((10, 0)\)</span>, and <span class="math inline">\((10, 0)\)</span>. By <a href="#/thm-mle-exp" class="quarto-xref">Theorem&nbsp;12</a>:</p>
@@ -2986,14 +3016,14 @@ Figure&nbsp;22: The <a href="https://morrison-lab.github.io/pds/random-variables
 \\ &amp;= \frac{3}{35}
 \\ &amp;\approx 0.0857
 \end{aligned}
-\tag{102}\]</span></span></p>
+\tag{103}\]</span></span></p>
 <p>The estimated hazard is 0.0857 events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> or about 8.6 events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <a href="#/fig-mle-exp" class="quarto-xref">Figure&nbsp;23</a> shows that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> peaks there.</p>
 <p>The two <a href="#/def-right-censor">censored</a> people add nothing to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a>, but their 20 years without the event add to the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Leaving them out would give <span class="math inline">\(3/15 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which is more than twice as high.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>exp_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(haz) <span class="fu">log</span>(haz) <span class="sc">*</span> exp_events <span class="sc">-</span> haz <span class="sc">*</span> exp_time</span>
-<span id="cb30-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb30-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> exp_loglik, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.3</span>)) <span class="sc">+</span></span>
-<span id="cb30-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> exp_mle, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb30-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hazard (events per year)"</span>, <span class="at">y =</span> <span class="st">"Log-likelihood"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>exp_loglik <span class="ot">&lt;-</span> <span class="cf">function</span>(haz) <span class="fu">log</span>(haz) <span class="sc">*</span> exp_events <span class="sc">-</span> haz <span class="sc">*</span> exp_time</span>
+<span id="cb31-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb31-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_function</span>(<span class="at">fun =</span> exp_loglik, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.01</span>, <span class="fl">0.3</span>)) <span class="sc">+</span></span>
+<span id="cb31-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> exp_mle, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb31-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Hazard (events per year)"</span>, <span class="at">y =</span> <span class="st">"Log-likelihood"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-mle-exp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mle-exp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">Log-likelihood</a> of the <a href="#/def-hazard">hazard</a> for the five people in <a href="#/exm-mle-exp" class="quarto-xref">Example&nbsp;34</a>. The dotted line is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a>, 0.0857.
@@ -3014,17 +3044,17 @@ Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 <p><span class="theorem-title"><strong>Corollary 5 (The estimated mean survival time is follow-up time divided by events)</strong></span> Under the conditions of <a href="#/thm-mle-exp" class="quarto-xref">Theorem&nbsp;12</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the mean <a href="#/def-surv-fn">survival</a> time <span class="math inline">\(\mu\)</span> is the follow-up time of all <span class="math inline">\(n\)</span> people together divided by the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-mle-exp-mean"><span class="math display">\[
 \hat{\mu}= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
-\tag{103}\]</span></span></p>
+\tag{104}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The mean of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is <span class="math inline">\(\mu= 1/{\lambda}\)</span>. Each <span class="math inline">\({\lambda}&gt; 0\)</span> has its own <span class="math inline">\(\mu\)</span>, so the value of <span class="math inline">\(\mu\)</span> that maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the one that belongs to <span class="math inline">\(\hat{{\lambda}}\)</span> in <a href="#/eq-mle-exp" class="quarto-xref">Equation&nbsp;96</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The mean of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is <span class="math inline">\(\mu= 1/{\lambda}\)</span>. Each <span class="math inline">\({\lambda}&gt; 0\)</span> has its own <span class="math inline">\(\mu\)</span>, so the value of <span class="math inline">\(\mu\)</span> that maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the one that belongs to <span class="math inline">\(\hat{{\lambda}}\)</span> in <a href="#/eq-mle-exp" class="quarto-xref">Equation&nbsp;97</a>:</p>
 <p><span id="eq-prf-mle-exp-mean"><span class="math display">\[
 \begin{aligned}
 \hat{\mu}&amp;= \frac{1}{\hat{{\lambda}}}
 \\ &amp;= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
 \\ &amp;\quad \text{(invert the ratio)}
 \end{aligned}
-\tag{104}\]</span></span></p>
+\tag{105}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-mle-exp-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 35 (The estimated mean can be longer than the study)</strong></span> &nbsp;</p>
@@ -3042,48 +3072,48 @@ Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 </ul>
 <p><a href="#/exm-surv-dist-weibull" class="quarto-xref">Example&nbsp;36</a>, <a href="#/exm-surv-dist-lognormal" class="quarto-xref">Example&nbsp;37</a>, <a href="#/exm-surv-dist-loglogistic" class="quarto-xref">Example&nbsp;38</a>, and <a href="#/exm-surv-dist-gamma" class="quarto-xref">Example&nbsp;39</a> work out the survival and <a href="#/def-hazard">hazard functions</a> of four of these distributions. They all have a <a href="#/def-median-survival">median</a> of 5 years, so the figures can compare each one with the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb31-2"><a aria-label="2"></a></span>
-<span id="cb31-3"><a aria-label="3"></a><span class="co"># survival and hazard of one distribution,</span></span>
-<span id="cb31-4"><a aria-label="4"></a><span class="co"># next to the exponential distribution with the same median (5 years)</span></span>
-<span id="cb31-5"><a aria-label="5"></a>plot_surv_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(surv, haz, name) {</span>
-<span id="cb31-6"><a aria-label="6"></a>  exp_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
-<span id="cb31-7"><a aria-label="7"></a>  curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
-<span id="cb31-8"><a aria-label="8"></a>  exp_name <span class="ot">&lt;-</span> <span class="st">"Exponential"</span></span>
-<span id="cb31-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb31-10"><a aria-label="10"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-11"><a aria-label="11"></a>      curves,</span>
-<span id="cb31-12"><a aria-label="12"></a>      <span class="at">dist =</span> name, <span class="at">survival =</span> <span class="fu">surv</span>(time), <span class="at">hazard =</span> <span class="fu">haz</span>(time)</span>
-<span id="cb31-13"><a aria-label="13"></a>    ),</span>
-<span id="cb31-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-15"><a aria-label="15"></a>      curves,</span>
-<span id="cb31-16"><a aria-label="16"></a>      <span class="at">dist =</span> exp_name, <span class="at">survival =</span> <span class="fu">exp</span>(<span class="sc">-</span>exp_rate <span class="sc">*</span> time), <span class="at">hazard =</span> exp_rate</span>
-<span id="cb31-17"><a aria-label="17"></a>    )</span>
-<span id="cb31-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb31-19"><a aria-label="19"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>), <span class="at">names_to =</span> <span class="st">"fn"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb31-20"><a aria-label="20"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb31-21"><a aria-label="21"></a>      <span class="at">dist =</span> <span class="fu">factor</span>(.data<span class="sc">$</span>dist, <span class="fu">c</span>(name, exp_name)),</span>
-<span id="cb31-22"><a aria-label="22"></a>      <span class="at">fn =</span> <span class="fu">factor</span>(</span>
-<span id="cb31-23"><a aria-label="23"></a>        .data<span class="sc">$</span>fn,</span>
-<span id="cb31-24"><a aria-label="24"></a>        <span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>),</span>
-<span id="cb31-25"><a aria-label="25"></a>        <span class="fu">c</span>(<span class="st">"Survival probability"</span>, <span class="st">"Hazard (events per year)"</span>)</span>
-<span id="cb31-26"><a aria-label="26"></a>      )</span>
-<span id="cb31-27"><a aria-label="27"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb31-28"><a aria-label="28"></a>    <span class="fu">ggplot</span>(</span>
-<span id="cb31-29"><a aria-label="29"></a>      <span class="fu">aes</span>(</span>
-<span id="cb31-30"><a aria-label="30"></a>        <span class="at">x =</span> .data<span class="sc">$</span>time,</span>
-<span id="cb31-31"><a aria-label="31"></a>        <span class="at">y =</span> .data<span class="sc">$</span>value,</span>
-<span id="cb31-32"><a aria-label="32"></a>        <span class="at">color =</span> .data<span class="sc">$</span>dist,</span>
-<span id="cb31-33"><a aria-label="33"></a>        <span class="at">linetype =</span> .data<span class="sc">$</span>dist</span>
-<span id="cb31-34"><a aria-label="34"></a>      )</span>
-<span id="cb31-35"><a aria-label="35"></a>    ) <span class="sc">+</span></span>
-<span id="cb31-36"><a aria-label="36"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb31-37"><a aria-label="37"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">5</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb31-38"><a aria-label="38"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(.data<span class="sc">$</span>fn), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb31-39"><a aria-label="39"></a>    <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb31-40"><a aria-label="40"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Value"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb31-41"><a aria-label="41"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb31-42"><a aria-label="42"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb32-2"><a aria-label="2"></a></span>
+<span id="cb32-3"><a aria-label="3"></a><span class="co"># survival and hazard of one distribution,</span></span>
+<span id="cb32-4"><a aria-label="4"></a><span class="co"># next to the exponential distribution with the same median (5 years)</span></span>
+<span id="cb32-5"><a aria-label="5"></a>plot_surv_dist <span class="ot">&lt;-</span> <span class="cf">function</span>(surv, haz, name) {</span>
+<span id="cb32-6"><a aria-label="6"></a>  exp_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
+<span id="cb32-7"><a aria-label="7"></a>  curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>))</span>
+<span id="cb32-8"><a aria-label="8"></a>  exp_name <span class="ot">&lt;-</span> <span class="st">"Exponential"</span></span>
+<span id="cb32-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb32-10"><a aria-label="10"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb32-11"><a aria-label="11"></a>      curves,</span>
+<span id="cb32-12"><a aria-label="12"></a>      <span class="at">dist =</span> name, <span class="at">survival =</span> <span class="fu">surv</span>(time), <span class="at">hazard =</span> <span class="fu">haz</span>(time)</span>
+<span id="cb32-13"><a aria-label="13"></a>    ),</span>
+<span id="cb32-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb32-15"><a aria-label="15"></a>      curves,</span>
+<span id="cb32-16"><a aria-label="16"></a>      <span class="at">dist =</span> exp_name, <span class="at">survival =</span> <span class="fu">exp</span>(<span class="sc">-</span>exp_rate <span class="sc">*</span> time), <span class="at">hazard =</span> exp_rate</span>
+<span id="cb32-17"><a aria-label="17"></a>    )</span>
+<span id="cb32-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb32-19"><a aria-label="19"></a>    tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>), <span class="at">names_to =</span> <span class="st">"fn"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-20"><a aria-label="20"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb32-21"><a aria-label="21"></a>      <span class="at">dist =</span> <span class="fu">factor</span>(.data<span class="sc">$</span>dist, <span class="fu">c</span>(name, exp_name)),</span>
+<span id="cb32-22"><a aria-label="22"></a>      <span class="at">fn =</span> <span class="fu">factor</span>(</span>
+<span id="cb32-23"><a aria-label="23"></a>        .data<span class="sc">$</span>fn,</span>
+<span id="cb32-24"><a aria-label="24"></a>        <span class="fu">c</span>(<span class="st">"survival"</span>, <span class="st">"hazard"</span>),</span>
+<span id="cb32-25"><a aria-label="25"></a>        <span class="fu">c</span>(<span class="st">"Survival probability"</span>, <span class="st">"Hazard (events per year)"</span>)</span>
+<span id="cb32-26"><a aria-label="26"></a>      )</span>
+<span id="cb32-27"><a aria-label="27"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb32-28"><a aria-label="28"></a>    <span class="fu">ggplot</span>(</span>
+<span id="cb32-29"><a aria-label="29"></a>      <span class="fu">aes</span>(</span>
+<span id="cb32-30"><a aria-label="30"></a>        <span class="at">x =</span> .data<span class="sc">$</span>time,</span>
+<span id="cb32-31"><a aria-label="31"></a>        <span class="at">y =</span> .data<span class="sc">$</span>value,</span>
+<span id="cb32-32"><a aria-label="32"></a>        <span class="at">color =</span> .data<span class="sc">$</span>dist,</span>
+<span id="cb32-33"><a aria-label="33"></a>        <span class="at">linetype =</span> .data<span class="sc">$</span>dist</span>
+<span id="cb32-34"><a aria-label="34"></a>      )</span>
+<span id="cb32-35"><a aria-label="35"></a>    ) <span class="sc">+</span></span>
+<span id="cb32-36"><a aria-label="36"></a>    <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb32-37"><a aria-label="37"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">5</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb32-38"><a aria-label="38"></a>    <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(.data<span class="sc">$</span>fn), <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb32-39"><a aria-label="39"></a>    <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb32-40"><a aria-label="40"></a>    <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time, t (years)"</span>, <span class="at">y =</span> <span class="st">"Value"</span>, <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb32-41"><a aria-label="41"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb32-42"><a aria-label="42"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-weibull" class="theorem example">
@@ -3100,7 +3130,7 @@ Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 \\ &amp;\quad \text{(divide by 25)}
 \\ &amp;\approx 0.0277
 \end{aligned}
-\tag{105}\]</span></span></p>
+\tag{106}\]</span></span></p>
 <p><a href="#/thm-h-logS">The hazard follows from the survival function</a>:</p>
 <p><span id="eq-surv-dist-weibull-haz"><span class="math display">\[
 \begin{aligned}
@@ -3112,7 +3142,7 @@ Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
 \\ &amp;\quad \text{(power rule)}
 \\ &amp;\approx 0.0555 \, t
 \end{aligned}
-\tag{106}\]</span></span></p>
+\tag{107}\]</span></span></p>
 <p>The hazard is a straight line through 0, as <a href="#/fig-surv-dist-weibull" class="quarto-xref">Figure&nbsp;24</a> shows: the longer someone has gone without the event, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the higher their hazard is.</p>
 <aside class="notes"><p>The <a href="../chapters/parametric-survival-models.html">parametric survival chapter</a> writes a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> <a href="#/def-surv-fn">survival function</a> as <span class="math inline">\(\text{e}^{-(\lambda t)^p}\)</span>. In that form, this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> has <span class="math inline">\(p = 2\)</span> and <span class="math inline">\(\lambda = \sqrt{c} \approx 0.167\)</span>.</p>
 <style type="text/css">
@@ -3125,12 +3155,12 @@ Figure&nbsp;23: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>weibull_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span></span>
-<span id="cb32-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb32-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb32-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
-<span id="cb32-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Weibull, shape 2"</span></span>
-<span id="cb32-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+      }</style></aside><details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>weibull_rate <span class="ot">&lt;-</span> <span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">25</span></span>
+<span id="cb33-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb33-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb33-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
+<span id="cb33-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Weibull, shape 2"</span></span>
+<span id="cb33-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-weibull" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-weibull-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;24: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a> in <a href="#/exm-surv-dist-weibull" class="quarto-xref">Example&nbsp;36</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
@@ -3149,7 +3179,7 @@ Figure&nbsp;24: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </section><section class="slide level2"><div id="def-lognormal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Log-normal distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-normal distribution</strong> if its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian (normal) distribution</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 2.5]</a></span>:</p>
-<p><span id="eq-def-lognormal"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{107}\]</span></span></p>
+<p><span id="eq-def-lognormal"><span class="math display">\[{\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{108}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-lognormal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 37 (A log-normal distribution has a hazard that rises and then falls)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#/def-lognormal">log-normal distribution</a> with <span class="math inline">\(\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma = 1\)</span>. Let <span class="math inline">\(\Phi\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>. The <a href="#/def-surv-fn">survival function</a> is:</p>
@@ -3167,15 +3197,15 @@ Figure&nbsp;24: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
 \\ &amp;\quad \text{(difference of logarithms)}
 \end{aligned}
-\tag{108}\]</span></span></p>
+\tag{109}\]</span></span></p>
 <p>The <a href="#/def-median-survival">median</a> is 5 years, because <span class="math inline">\(\mathbb{S}(5) = 1 - \Phi(0) = 1/2\)</span>. <a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>. That <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> has no simpler form here, but R can compute both parts. <a href="#/fig-surv-dist-lognormal" class="quarto-xref">Figure&nbsp;25</a> shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, those who get past the early years have a smaller and smaller hazard.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>lognormal_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
-<span id="cb33-2"><a aria-label="2"></a>  <span class="fu">plnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb33-3"><a aria-label="3"></a>}</span>
-<span id="cb33-4"><a aria-label="4"></a>lognormal_haz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
-<span id="cb33-5"><a aria-label="5"></a>  <span class="fu">dlnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">lognormal_surv</span>(t)</span>
-<span id="cb33-6"><a aria-label="6"></a>}</span>
-<span id="cb33-7"><a aria-label="7"></a><span class="fu">plot_surv_dist</span>(lognormal_surv, lognormal_haz, <span class="at">name =</span> <span class="st">"Log-normal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>lognormal_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb34-2"><a aria-label="2"></a>  <span class="fu">plnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb34-3"><a aria-label="3"></a>}</span>
+<span id="cb34-4"><a aria-label="4"></a>lognormal_haz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) {</span>
+<span id="cb34-5"><a aria-label="5"></a>  <span class="fu">dlnorm</span>(t, <span class="at">meanlog =</span> <span class="fu">log</span>(<span class="dv">5</span>), <span class="at">sdlog =</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">lognormal_surv</span>(t)</span>
+<span id="cb34-6"><a aria-label="6"></a>}</span>
+<span id="cb34-7"><a aria-label="7"></a><span class="fu">plot_surv_dist</span>(lognormal_surv, lognormal_haz, <span class="at">name =</span> <span class="st">"Log-normal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-lognormal" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-lognormal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;25: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-lognormal">log-normal distribution</a> in <a href="#/exm-surv-dist-lognormal" class="quarto-xref">Example&nbsp;37</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
@@ -3194,7 +3224,7 @@ Figure&nbsp;25: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </section><section class="slide level2"><div id="def-loglogistic" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Log-logistic distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-logistic distribution</strong> with <a href="#/def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span> and shape <span class="math inline">\(\alpha &gt; 0\)</span> if its <a href="#/def-surv-fn">survival function</a> is <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 2.5]</a></span>:</p>
-<p><span id="eq-def-loglogistic"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{109}\]</span></span></p>
+<p><span id="eq-def-loglogistic"><span class="math display">\[\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{110}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-loglogistic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 38 (A log-logistic distribution can have its highest hazard at the median)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#/def-loglogistic">log-logistic distribution</a> with <a href="#/def-median-survival">median</a> <span class="math inline">\(m = 5\)</span> and shape <span class="math inline">\(\alpha = 2\)</span>. Its <a href="#/def-surv-fn">survival function</a> is:</p>
@@ -3204,7 +3234,7 @@ Figure&nbsp;25: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{25}{25 + t^2}
 \\ &amp;\quad \text{(multiply the top and bottom by 25)}
 \end{aligned}
-\tag{110}\]</span></span></p>
+\tag{111}\]</span></span></p>
 <p><a href="#/thm-h-logS">The hazard follows from the survival function</a>:</p>
 <p><span id="eq-surv-dist-loglogistic-haz"><span class="math display">\[
 \begin{aligned}
@@ -3217,7 +3247,7 @@ Figure&nbsp;25: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{2t}{25 + t^2}
 \\ &amp;\quad \text{(chain rule)}
 \end{aligned}
-\tag{111}\]</span></span></p>
+\tag{112}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> shows where the hazard peaks:</p>
 <p><span id="eq-surv-dist-loglogistic-peak"><span class="math display">\[
 \begin{aligned}
@@ -3228,13 +3258,13 @@ Figure&nbsp;25: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{50 - 2t^2}{(25 + t^2)^2}
 \\ &amp;\quad \text{(collect terms)}
 \end{aligned}
-\tag{112}\]</span></span></p>
+\tag{113}\]</span></span></p>
 <p>The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where <span class="math inline">\({\mathbb{h}}(5) = 10/50 = 0.2\)</span> events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> as <a href="#/fig-surv-dist-loglogistic" class="quarto-xref">Figure&nbsp;26</a> shows.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb34-2"><a aria-label="2"></a>  <span class="at">surv =</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb34-3"><a aria-label="3"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb34-4"><a aria-label="4"></a>  <span class="at">name =</span> <span class="st">"Log-logistic, shape 2"</span></span>
-<span id="cb34-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb35-2"><a aria-label="2"></a>  <span class="at">surv =</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb35-3"><a aria-label="3"></a>  <span class="at">haz =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb35-4"><a aria-label="4"></a>  <span class="at">name =</span> <span class="st">"Log-logistic, shape 2"</span></span>
+<span id="cb35-5"><a aria-label="5"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-loglogistic" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-loglogistic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;26: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="#/def-loglogistic">log-logistic distribution</a> in <a href="#/exm-surv-dist-loglogistic" class="quarto-xref">Example&nbsp;38</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
@@ -3265,7 +3295,7 @@ Figure&nbsp;26: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= (1 + ct) \text{e}^{-ct}
 \\ &amp;\quad \text{(factor out $\text{e}^{-ct}$)}
 \end{aligned}
-\tag{113}\]</span></span></p>
+\tag{114}\]</span></span></p>
 <p><a href="#/thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>:</p>
 <p><span id="eq-surv-dist-gamma-haz"><span class="math display">\[
 \begin{aligned}
@@ -3273,14 +3303,14 @@ Figure&nbsp;26: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \\ &amp;= \frac{c^2 t}{1 + ct}
 \\ &amp;\quad \text{(cancel the exponentials)}
 \end{aligned}
-\tag{114}\]</span></span></p>
+\tag{115}\]</span></span></p>
 <p>A <a href="#/def-median-survival">median</a> of 5 years needs <span class="math inline">\((1 + 5c) \text{e}^{-5c} = 1/2\)</span>. This equation has no solution in closed form; R gives <span class="math inline">\(c =\)</span> <code>qgamma(0.5, shape = 2) / 5</code> <span class="math inline">\(\approx 0.336\)</span>. As <span class="math inline">\(t\)</span> grows, the 1 in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> matters less and less, and the hazard levels off at <span class="math inline">\(c^2 t / (ct) = c\)</span>, as <a href="#/fig-surv-dist-gamma" class="quarto-xref">Figure&nbsp;27</a> shows.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>gamma_rate <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fl">0.5</span>, <span class="at">shape =</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
-<span id="cb35-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
-<span id="cb35-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t),</span>
-<span id="cb35-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t),</span>
-<span id="cb35-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Gamma, shape 2"</span></span>
-<span id="cb35-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>gamma_rate <span class="ot">&lt;-</span> <span class="fu">qgamma</span>(<span class="fl">0.5</span>, <span class="at">shape =</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span></span>
+<span id="cb36-2"><a aria-label="2"></a><span class="fu">plot_surv_dist</span>(</span>
+<span id="cb36-3"><a aria-label="3"></a>  <span class="at">surv =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t),</span>
+<span id="cb36-4"><a aria-label="4"></a>  <span class="at">haz =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t),</span>
+<span id="cb36-5"><a aria-label="5"></a>  <span class="at">name =</span> <span class="st">"Gamma, shape 2"</span></span>
+<span id="cb36-6"><a aria-label="6"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-gamma" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-gamma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;27: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">hazard</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma">gamma distribution</a> in <a href="#/exm-surv-dist-gamma" class="quarto-xref">Example&nbsp;39</a>, and of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with the same <a href="#/def-median-survival">median</a>. The dotted line is the median, 5 years.
@@ -3299,29 +3329,29 @@ Figure&nbsp;27: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 </div>
 </section><section class="slide level2"><div id="exm-surv-dist-compare" class="theorem example">
 <p><span class="theorem-title"><strong>Example 40 (Distributions with the same median can differ in their tails)</strong></span> <a href="#/fig-surv-dist-compare" class="quarto-xref">Figure&nbsp;28</a> and <a href="#/tbl-surv-dist-compare" class="quarto-xref">Table&nbsp;3</a> put the five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> together. All of them have a <a href="#/def-median-survival">median</a> of 5 years, but the chance of getting past 10 years runs from 6% for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> to 25% for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>. All five chances are 50% at 5 years, so the order at 10 years depends on the area under each <a href="#/def-hazard">hazard</a> between 5 and 10 years. That area is largest for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a>, whose hazard keeps rising, and smallest for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, whose hazard stays at 0.139.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>dist_hazards <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb36-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">rep</span>(<span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span>, <span class="fu">length</span>(t)),</span>
-<span id="cb36-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
-<span id="cb36-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_haz,</span>
-<span id="cb36-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb36-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t)</span>
-<span id="cb36-7"><a aria-label="7"></a>)</span>
-<span id="cb36-8"><a aria-label="8"></a>time_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb36-9"><a aria-label="9"></a>dist_hazards <span class="sc">|&gt;</span></span>
-<span id="cb36-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(</span>
-<span id="cb36-11"><a aria-label="11"></a>    \(haz) tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> time_grid, <span class="at">hazard =</span> <span class="fu">haz</span>(time_grid))</span>
-<span id="cb36-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb36-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"dist"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb36-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dist =</span> <span class="fu">factor</span>(dist, <span class="fu">names</span>(dist_hazards))) <span class="sc">|&gt;</span></span>
-<span id="cb36-15"><a aria-label="15"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> dist, <span class="at">linetype =</span> dist)) <span class="sc">+</span></span>
-<span id="cb36-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb36-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
-<span id="cb36-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
-<span id="cb36-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Hazard (events per year)"</span>,</span>
-<span id="cb36-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
-<span id="cb36-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
-<span id="cb36-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
-<span id="cb36-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>dist_hazards <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb37-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">rep</span>(<span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span>, <span class="fu">length</span>(t)),</span>
+<span id="cb37-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="dv">2</span> <span class="sc">*</span> weibull_rate <span class="sc">*</span> t,</span>
+<span id="cb37-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_haz,</span>
+<span id="cb37-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb37-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) gamma_rate<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t)</span>
+<span id="cb37-7"><a aria-label="7"></a>)</span>
+<span id="cb37-8"><a aria-label="8"></a>time_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="dv">15</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb37-9"><a aria-label="9"></a>dist_hazards <span class="sc">|&gt;</span></span>
+<span id="cb37-10"><a aria-label="10"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(</span>
+<span id="cb37-11"><a aria-label="11"></a>    \(haz) tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">time =</span> time_grid, <span class="at">hazard =</span> <span class="fu">haz</span>(time_grid))</span>
+<span id="cb37-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb37-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"dist"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb37-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">dist =</span> <span class="fu">factor</span>(dist, <span class="fu">names</span>(dist_hazards))) <span class="sc">|&gt;</span></span>
+<span id="cb37-15"><a aria-label="15"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard, <span class="at">color =</span> dist, <span class="at">linetype =</span> dist)) <span class="sc">+</span></span>
+<span id="cb37-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb37-17"><a aria-label="17"></a>  <span class="fu">labs</span>(</span>
+<span id="cb37-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Time, t (years)"</span>,</span>
+<span id="cb37-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Hazard (events per year)"</span>,</span>
+<span id="cb37-20"><a aria-label="20"></a>    <span class="at">color =</span> <span class="cn">NULL</span>,</span>
+<span id="cb37-21"><a aria-label="21"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
+<span id="cb37-22"><a aria-label="22"></a>  ) <span class="sc">+</span></span>
+<span id="cb37-23"><a aria-label="23"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-surv-dist-compare" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;28: <a href="#/def-hazard">Hazards</a> of five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> that all have a <a href="#/def-median-survival">median</a> of 5 years.
@@ -3337,27 +3367,27 @@ Figure&nbsp;28: <a href="#/def-hazard">Hazards</a> of five <a href="https://morr
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>dist_survivals <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb37-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span> <span class="sc">*</span> t),</span>
-<span id="cb37-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb37-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_surv,</span>
-<span id="cb37-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb37-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t)</span>
-<span id="cb37-7"><a aria-label="7"></a>)</span>
-<span id="cb37-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb37-9"><a aria-label="9"></a>  <span class="at">Distribution =</span> <span class="fu">names</span>(dist_survivals),</span>
-<span id="cb37-10"><a aria-label="10"></a>  <span class="st">"Hazard over time"</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb37-11"><a aria-label="11"></a>    <span class="st">"constant"</span>,</span>
-<span id="cb37-12"><a aria-label="12"></a>    <span class="st">"rises along a line"</span>,</span>
-<span id="cb37-13"><a aria-label="13"></a>    <span class="st">"rises, then falls"</span>,</span>
-<span id="cb37-14"><a aria-label="14"></a>    <span class="st">"rises, then falls"</span>,</span>
-<span id="cb37-15"><a aria-label="15"></a>    <span class="st">"rises, then levels off"</span></span>
-<span id="cb37-16"><a aria-label="16"></a>  ),</span>
-<span id="cb37-17"><a aria-label="17"></a>  <span class="st">"S(2)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">2</span>)),</span>
-<span id="cb37-18"><a aria-label="18"></a>  <span class="st">"S(5)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">5</span>)),</span>
-<span id="cb37-19"><a aria-label="19"></a>  <span class="st">"S(10)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">10</span>))</span>
-<span id="cb37-20"><a aria-label="20"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb37-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>dist_survivals <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb38-2"><a aria-label="2"></a>  <span class="at">Exponential =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">log</span>(<span class="dv">2</span>) <span class="sc">/</span> <span class="dv">5</span> <span class="sc">*</span> t),</span>
+<span id="cb38-3"><a aria-label="3"></a>  <span class="at">Weibull =</span> \(t) <span class="fu">exp</span>(<span class="sc">-</span>weibull_rate <span class="sc">*</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb38-4"><a aria-label="4"></a>  <span class="st">"Log-normal"</span> <span class="ot">=</span> lognormal_surv,</span>
+<span id="cb38-5"><a aria-label="5"></a>  <span class="st">"Log-logistic"</span> <span class="ot">=</span> \(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb38-6"><a aria-label="6"></a>  <span class="at">Gamma =</span> \(t) (<span class="dv">1</span> <span class="sc">+</span> gamma_rate <span class="sc">*</span> t) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>gamma_rate <span class="sc">*</span> t)</span>
+<span id="cb38-7"><a aria-label="7"></a>)</span>
+<span id="cb38-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb38-9"><a aria-label="9"></a>  <span class="at">Distribution =</span> <span class="fu">names</span>(dist_survivals),</span>
+<span id="cb38-10"><a aria-label="10"></a>  <span class="st">"Hazard over time"</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb38-11"><a aria-label="11"></a>    <span class="st">"constant"</span>,</span>
+<span id="cb38-12"><a aria-label="12"></a>    <span class="st">"rises along a line"</span>,</span>
+<span id="cb38-13"><a aria-label="13"></a>    <span class="st">"rises, then falls"</span>,</span>
+<span id="cb38-14"><a aria-label="14"></a>    <span class="st">"rises, then falls"</span>,</span>
+<span id="cb38-15"><a aria-label="15"></a>    <span class="st">"rises, then levels off"</span></span>
+<span id="cb38-16"><a aria-label="16"></a>  ),</span>
+<span id="cb38-17"><a aria-label="17"></a>  <span class="st">"S(2)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">2</span>)),</span>
+<span id="cb38-18"><a aria-label="18"></a>  <span class="st">"S(5)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">5</span>)),</span>
+<span id="cb38-19"><a aria-label="19"></a>  <span class="st">"S(10)"</span> <span class="ot">=</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(dist_survivals, \(surv) <span class="fu">surv</span>(<span class="dv">10</span>))</span>
+<span id="cb38-20"><a aria-label="20"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb38-21"><a aria-label="21"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-surv-dist-compare" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-surv-dist-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Shape of the <a href="#/def-hazard">hazard</a>, and chance of getting past 2, 5, and 10 years, for the same five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>.

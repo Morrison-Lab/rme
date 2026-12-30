@@ -70,6 +70,10 @@
      "title": "Multiple Logistic Regression"
     },
     {
+     "page": "odds-ratio-objections",
+     "title": "Objections to Odds Ratios"
+    },
+    {
      "page": "odds-ratio-alternatives",
      "title": "Alternatives to Reporting Odds Ratios"
     },
@@ -6381,7 +6385,7 @@
    "kind": "cor",
    "title": "A constant conditional risk ratio equals the causal marginal risk ratio",
    "external": false,
-   "position": 36
+   "position": 29
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-full-sample-pm",
@@ -6391,47 +6395,7 @@
    "kind": "cor",
    "title": "Full-sample predictive margin estimates the causal marginal risk",
    "external": false,
-   "position": 22
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-difference-independent",
-   "kind": "cor",
-   "title": "Under an identity link, leaving out an independent covariate does not change a difference in means",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-independent",
-   "kind": "cor",
-   "title": "Under an identity link, leaving out an independent covariate does not change the slope",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-nonindep",
-   "kind": "cor",
-   "title": "The marginal slope adds a term for the other covariate",
-   "external": false,
-   "position": 4
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep-interaction",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-nonindep-interaction",
-   "kind": "cor",
-   "title": "An interaction can make the marginal slope change with the covariate",
-   "external": false,
-   "position": 6
+   "position": 15
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-observed-equals-causal",
@@ -6441,7 +6405,7 @@
    "kind": "cor",
    "title": "Observed and causal marginal risks are equal without confounding",
    "external": false,
-   "position": 17
+   "position": 10
   },
   {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
@@ -6451,7 +6415,7 @@
    "kind": "def",
    "title": "Bootstrap algorithm for a marginal risk difference",
    "external": false,
-   "position": 28
+   "position": 21
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rd",
@@ -6461,7 +6425,7 @@
    "kind": "def",
    "title": "Causal marginal risk difference, CMRD, causal risk difference",
    "external": false,
-   "position": 27
+   "position": 20
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-risk",
@@ -6471,7 +6435,7 @@
    "kind": "def",
    "title": "Causal marginal risk, counterfactual risk, potential probability, potential marginal risk",
    "external": false,
-   "position": 14
+   "position": 7
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rr",
@@ -6481,7 +6445,7 @@
    "kind": "def",
    "title": "Causal marginal risk ratio, CMRR, causal risk ratio",
    "external": false,
-   "position": 30
+   "position": 23
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility",
@@ -6491,7 +6455,7 @@
    "kind": "def",
    "title": "Collapsibility",
    "external": false,
-   "position": 31
+   "position": 24
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility-bias",
@@ -6501,7 +6465,7 @@
    "kind": "def",
    "title": "Collapsibility bias",
    "external": false,
-   "position": 32
+   "position": 25
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-predicted-risk",
@@ -6511,7 +6475,7 @@
    "kind": "def",
    "title": "Conditional predicted risk, conditional risk",
    "external": false,
-   "position": 7
+   "position": 0
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-rd",
@@ -6521,7 +6485,7 @@
    "kind": "def",
    "title": "Conditional risk difference",
    "external": false,
-   "position": 9
+   "position": 2
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-rrr",
@@ -6531,7 +6495,7 @@
    "kind": "def",
    "title": "Conditional risk ratio",
    "external": false,
-   "position": 10
+   "position": 3
   },
   {
    "id": "rme/odds-ratio-alternatives#def-full-sample-predictive-margin",
@@ -6541,7 +6505,7 @@
    "kind": "def",
    "title": "Full-sample predictive margin",
    "external": false,
-   "position": 21
+   "position": 14
   },
   {
    "id": "rme/odds-ratio-alternatives#def-g-computation",
@@ -6551,7 +6515,7 @@
    "kind": "def",
    "title": "G-computation, g-formula",
    "external": false,
-   "position": 18
+   "position": 11
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -6561,7 +6525,7 @@
    "kind": "def",
    "title": "Observed marginal risk difference, OMRD, associational risk difference",
    "external": false,
-   "position": 26
+   "position": 19
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-risk",
@@ -6571,7 +6535,7 @@
    "kind": "def",
    "title": "Observed marginal risk",
    "external": false,
-   "position": 11
+   "position": 4
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rr",
@@ -6581,7 +6545,7 @@
    "kind": "def",
    "title": "Observed marginal risk ratio, OMRR, associational risk ratio",
    "external": false,
-   "position": 29
+   "position": 22
   },
   {
    "id": "rme/odds-ratio-alternatives#def-potential-mean",
@@ -6591,7 +6555,7 @@
    "kind": "def",
    "title": "Potential mean, mean potential outcome",
    "external": false,
-   "position": 13
+   "position": 6
   },
   {
    "id": "rme/odds-ratio-alternatives#def-predictive-margins",
@@ -6601,7 +6565,7 @@
    "kind": "def",
    "title": "Predictive margins",
    "external": false,
-   "position": 20
+   "position": 13
   },
   {
    "id": "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
@@ -6611,7 +6575,7 @@
    "kind": "def",
    "title": "Exposed-subgroup predictive margin",
    "external": false,
-   "position": 23
+   "position": 16
   },
   {
    "id": "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
@@ -6621,7 +6585,7 @@
    "kind": "lem",
    "title": "The exposed-subgroup predictive margin is the observed proportion of events",
    "external": false,
-   "position": 25
+   "position": 18
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -6631,7 +6595,7 @@
    "kind": "thm",
    "title": "The causal marginal risk is an expectation over the whole population",
    "external": false,
-   "position": 16
+   "position": 9
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
@@ -6641,7 +6605,7 @@
    "kind": "thm",
    "title": "The causal marginal risk equals the potential mean",
    "external": false,
-   "position": 15
+   "position": 8
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
@@ -6651,7 +6615,7 @@
    "kind": "thm",
    "title": "The causal marginal risk ratio is a weighted average of the conditional risk ratios",
    "external": false,
-   "position": 35
+   "position": 28
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-collapsibility",
@@ -6661,7 +6625,7 @@
    "kind": "thm",
    "title": "The causal marginal risk difference is collapsible",
    "external": false,
-   "position": 33
+   "position": 26
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -6671,7 +6635,7 @@
    "kind": "thm",
    "title": "G-computation is consistent for the causal marginal risk",
    "external": false,
-   "position": 19
+   "position": 12
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
@@ -6681,7 +6645,7 @@
    "kind": "thm",
    "title": "Under logistic regression, the conditional risk is the expit of the linear predictor",
    "external": false,
-   "position": 8
+   "position": 1
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
@@ -6691,37 +6655,7 @@
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
    "external": false,
-   "position": 37
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-identity",
-   "kind": "thm",
-   "title": "Under an identity link, the marginal mean needs only the mean of the other covariate",
-   "external": false,
-   "position": 0
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-nonindep",
-   "kind": "thm",
-   "title": "An identity link keeps the marginal mean linear",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-nonindep-interaction",
-   "kind": "thm",
-   "title": "An interaction can make the marginal mean quadratic",
-   "external": false,
-   "position": 5
+   "position": 30
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
@@ -6731,7 +6665,7 @@
    "kind": "thm",
    "title": "The observed marginal risk is a conditional expectation",
    "external": false,
-   "position": 12
+   "position": 5
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
@@ -6741,7 +6675,7 @@
    "kind": "thm",
    "title": "The observed marginal risk is collapsible over a covariate that is independent of the exposure",
    "external": false,
-   "position": 34
+   "position": 27
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -6751,7 +6685,77 @@
    "kind": "thm",
    "title": "Exposed-subgroup predictive margin estimates the observed marginal risk",
    "external": false,
-   "position": 24
+   "position": 17
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-difference-independent",
+   "kind": "cor",
+   "title": "Under an identity link, leaving out an independent covariate does not change a difference in means",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-independent",
+   "kind": "cor",
+   "title": "Under an identity link, leaving out an independent covariate does not change the slope",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-nonindep",
+   "kind": "cor",
+   "title": "The marginal slope adds a term for the other covariate",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-nonindep-interaction",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-nonindep-interaction",
+   "kind": "cor",
+   "title": "An interaction can make the marginal slope change with the covariate",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-identity",
+   "kind": "thm",
+   "title": "Under an identity link, the marginal mean needs only the mean of the other covariate",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-nonindep",
+   "kind": "thm",
+   "title": "An identity link keeps the marginal mean linear",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-nonindep-interaction",
+   "kind": "thm",
+   "title": "An interaction can make the marginal mean quadratic",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",
@@ -14006,38 +14010,6 @@
    "rme/odds-ratio-alternatives#thm-g-computation-consistency"
   ],
   [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep-interaction",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction"
-  ],
-  [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -14438,42 +14410,6 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/Intro-to-GLMs#def-interaction-term"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -14520,6 +14456,74 @@
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/odds-ratio-objections#thm-marginal-mean-identity"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "rme/odds-ratio-objections#thm-marginal-mean-identity"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep-interaction",
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/Intro-to-GLMs#def-interaction-term"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/binary-outcome-associations#def-risk-epi"
   ],
   [
    "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",

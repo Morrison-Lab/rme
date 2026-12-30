@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:29:44 (UTC)
+Last modified: 2026-12-30: 20:27:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -583,8 +583,8 @@ There are 750 labeled definitions and results in the notes. They use 64 prerequi
 > | [Conditional risk ratio](../chapters/odds-ratio-alternatives.llms.md#def-cond-rrr) | Definition | rme | 2 | 2 |
 > | [Exposed-subgroup predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-subgroup-predictive-margin) | Definition | rme | 2 | 2 |
 > | [G-computation is consistent for the causal marginal risk](../chapters/odds-ratio-alternatives.llms.md#thm-g-computation-consistency) | Theorem | rme | 2 | 2 |
-> | [Under an identity link, the marginal mean needs only the mean of the other covariate](../chapters/odds-ratio-alternatives.llms.md#thm-marginal-mean-identity) | Theorem | rme | 2 | 2 |
 > | [The observed marginal risk is a conditional expectation](../chapters/odds-ratio-alternatives.llms.md#thm-observed-marginal-risk) | Theorem | rme | 2 | 2 |
+> | [Under an identity link, the marginal mean needs only the mean of the other covariate](../chapters/odds-ratio-objections.llms.md#thm-marginal-mean-identity) | Theorem | rme | 2 | 2 |
 > | [Negative binomial regression model](../chapters/overdispersion-excess-zeros.llms.md#def-nb-reg) | Definition | rme | 2 | 2 |
 > | [Quasipoisson regression](../chapters/overdispersion-excess-zeros.llms.md#def-quasipoisson) | Definition | rme | 2 | 2 |
 > | [Sandwich variance estimator, robust variance estimator](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) | Definition | rme | 2 | 2 |
@@ -729,8 +729,8 @@ There are 750 labeled definitions and results in the notes. They use 64 prerequi
 > | [Collapsibility](../chapters/odds-ratio-alternatives.llms.md#def-collapsibility) | Definition | rme | 1 | 1 |
 > | [Conditional risk difference](../chapters/odds-ratio-alternatives.llms.md#def-cond-rd) | Definition | rme | 1 | 1 |
 > | [The causal marginal risk ratio is a weighted average of the conditional risk ratios](../chapters/odds-ratio-alternatives.llms.md#thm-causal-rr-weighted-average) | Theorem | rme | 1 | 1 |
-> | [An identity link keeps the marginal mean linear](../chapters/odds-ratio-alternatives.llms.md#thm-marginal-mean-nonindep) | Theorem | rme | 1 | 1 |
-> | [An interaction can make the marginal mean quadratic](../chapters/odds-ratio-alternatives.llms.md#thm-marginal-mean-nonindep-interaction) | Theorem | rme | 1 | 1 |
+> | [An identity link keeps the marginal mean linear](../chapters/odds-ratio-objections.llms.md#thm-marginal-mean-nonindep) | Theorem | rme | 1 | 1 |
+> | [An interaction can make the marginal mean quadratic](../chapters/odds-ratio-objections.llms.md#thm-marginal-mean-nonindep-interaction) | Theorem | rme | 1 | 1 |
 > | [The variance of a hurdle Poisson model depends on its mean and its untruncated Poisson mean](../chapters/overdispersion-excess-zeros.llms.md#thm-hurdle-variance) | Theorem | rme | 1 | 1 |
 > | [At one covariate pattern, a zero-inflated Poisson model is a hurdle Poisson model with extra zeros](../chapters/overdispersion-excess-zeros.llms.md#thm-zip-as-hurdle) | Theorem | rme | 1 | 1 |
 > | [Gamma regression model](../chapters/parametric-survival-models.llms.md#def-gamma-regression) | Definition | rme | 1 | 1 |

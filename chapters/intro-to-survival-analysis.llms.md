@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:29:44 (UTC)
+Last modified: 2026-12-30: 20:27:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2012,65 +2012,99 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 >
 > **Example 4.23 (Administrative censoring)**
 >
-> A trial enrolls patients at a steady rate over two years and ends four years after the first enrollment, so each patient’s censoring time $C$ is the time from their enrollment to the end of the study, $C \sim \text{Uniform}(2, 4)$ years. Enrollment dates are set by the recruitment calendar, not by patients’ prognoses, so $T \perp\!\!\!\perp C$; the censoring parameters $\theta_C = (2, 4)$ are unrelated to the event-time parameters, so censoring is non-informative ([Definition 4.11](#def-noninformative-censoring)).
+> Show R code
 >
-> Suppose $T \sim \text{Exponential}({\lambda})$ with ${\lambda}= 0.2$ per year, and a patient enrolled 3 years before the end of the study is still event-free at the end, so $(y, d) = (3, 0)$. The patient’s likelihood contribution is
+> ``` downlit
+> rate_event <- 0.2
+> time_followup <- 3
+> censor_first <- 2
+> censor_last <- 4
+> factor_event <- exp(-rate_event * time_followup)
+> factor_censor <- 1 / (censor_last - censor_first)
+> lik_censored <- factor_event * factor_censor
+> stopifnot(factor_censor == dunif(time_followup, censor_first, censor_last))
+> round(lik_censored, 3)
+> #> [1] 0.274
+> ```
+>
+> A trial enrolls patients at a steady [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) over two years, and it ends four years after the first enrollment. A patient’s [censoring](#def-right-censor) time $C$ is the time from their enrollment to the end of the trial, so $C$ has a [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between 2 and 4 years.
+>
+> [Censoring is non-informative](#def-noninformative-censoring) here, because both conditions hold:
+>
+> - The recruitment calendar sets the enrollment dates, not the patients’ health, so $T \perp\!\!\!\perp C$.
+> - The numbers 2 and 4 come from the calendar, and they are unrelated to the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$.
+>
+> Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with ${\lambda}$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) per year. One patient enrolled 3 years before the end of the trial, and they have had no event when it ends. So their [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time is $y= 3$ and their event [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is $d = 0$. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of this patient’s $(y, d)$ is:
 >
 > $$\begin{aligned}
 > \mathcal{L}(3, 0)
-> &= \mathopen{}\left[\mathbb{p}(T=3,C> 3)\right]\mathclose{}^0 \cdot \mathopen{}\left[\mathbb{p}(T>3,C=3)\right]\mathclose{}^{1}
-> && \text{(likelihood of $(Y, D)$ with $d = 0$)}
+> &= \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = 3, C > 3\right)\mathclose{}}\right]\mathclose{}^0 \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}\right]\mathclose{}^1
+> \\ &\quad \text{(one factor for an event, one for censoring)}
 > \\
-> &= \mathbb{p}(T>3,C=3)
-> && \text{($x^0 = 1$ and $x^1 = x$)}
+> &= {\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}
+> \\ &\quad \text{(powers of 0 and 1)}
 > \\
-> &= \mathbb{P}(T>3)\,\mathbb{p}(C=3)
-> && \text{(independence of $T$ and $C$)}
+> &= {\Pr\mathopen{}\left(T > 3\right)\mathclose{}} \cdot\mathbb{f}_C(3)
+> \\ &\quad \text{(independence of } T \text{ and } C \text{)}
 > \\
-> &= \mathbb{S}_T(3)\,\mathbb{f}_C(3)
-> && \text{(definitions of $\mathbb{S}_T$ and $\mathbb{f}_C$)}
+> &= \mathbb{S}_T(3) \cdot\mathbb{f}_C(3)
+> \\ &\quad \text{(definition of the survival function)}
 > \\
-> &= \text{e}^{-0.2 \cdot 3} \cdot \frac{1}{4 - 2}
-> && \text{(exponential survival function, uniform density)}
+> &= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{4 - 2}
+> \\ &\quad \text{(exponential survival function, uniform density)}
 > \\
-> &= \text{e}^{-0.6} \cdot 0.5
-> && \text{(arithmetic)}
-> \\
-> &\approx 0.5488 \cdot 0.5
-> && \text{($\text{e}^{-0.6} \approx 0.5488$)}
-> \\
-> &\approx 0.2744.
-> && \text{(arithmetic)}
+> &= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{2}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{4.75}$$
 >
-> The factor $\mathbb{f}_C(3) = 0.5$ does not involve ${\lambda}$, so it does not affect which value of ${\lambda}$ maximizes the likelihood.
+> At ${\lambda}= 0.2$ per year, the first factor is about 0.549, and the likelihood is about 0.274.
+>
+> The second factor, $\mathbb{f}_C(3) = 1/2$, does not involve ${\lambda}$. So it does not affect which value of ${\lambda}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the likelihood.
 
 > **NOTE:**
 >
 > **Example 4.24 (Informative censoring (counterexample))**
 >
-> Suppose half of a cohort is frail, with event time $T = 1$ year, and half is robust, with $T = 5$ years. Frail patients become too sick to attend follow-up visits and drop out at $C = 0.5$ years, while robust patients stay in the study until it ends at $C = 10$ years. Then ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1$ but ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0$, so $T$ and $C$ are dependent and censoring is informative.
+> Suppose that a study has two kinds of patients, in equal numbers:
 >
-> The true probability of surviving past 2 years is $\mathbb{S}_T(2) = {\Pr\mathopen{}\left(T > 2\right)\mathclose{}} = 0.5$. Everyone still under observation just after $0.5$ years is robust, so if we treated the dropouts as representative of the patients still under observation, as independence would justify, we would compute
+> - Frail patients have $T = 1$ year. They become too sick to attend visits, and they drop out at $C = 0.5$ years.
+> - Healthier patients have $T = 5$ years. They stay in the study until it ends, at $C = 10$ years.
+>
+> Then ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 1\right)\mathclose{}}} = 1$, but ${{\Pr\mathopen{}\left(C = 0.5 \mid T = 5\right)\mathclose{}}} = 0$. So $T$ and $C$ are not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and [censoring is informative](#def-noninformative-censoring).
+>
+> Nobody has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in the first half-year, and half of the patients have $T = 5$ years, so the true [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving past 2 years is:
 >
 > $$\begin{aligned}
-> {\Pr\mathopen{}\left(T > 2\right)\mathclose{}}
-> &= {\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5\right)\mathclose{}}}
-> \\ &\quad \text{(chain rule; $\mathopen{}\left\{T > 2\right\}\mathclose{} \subseteq \mathopen{}\left\{T > 0.5\right\}\mathclose{}$)}
+> \mathbb{S}_T(2)
+> &= {\Pr\mathopen{}\left(T > 2\right)\mathclose{}}
+> \\ &\quad \text{(definition of the survival function)}
 > \\
-> &\approx 1 \cdot {{\Pr\mathopen{}\left(T > 2 \mid T > 0.5,\ C > 0.5\right)\mathclose{}}}
-> \\ &\quad \text{(no events before 0.5; treat dropouts as representative)}
+> &= {\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T > 2 \mid T > 0.5\right)\mathclose{}}}
+> \\ &\quad \text{(surviving 2 years requires surviving half a year)}
 > \\
-> &= 1 \cdot 1
-> \\ &\quad \text{(all observed patients past 0.5 are robust)}
+> &= 1 \cdot\frac{1}{2}
+> \\ &\quad \text{(half of the patients have } T = 5 \text{)}
 > \\
-> &= 1,
-> \\ &\quad \text{(arithmetic)}
+> &= \frac{1}{2}
+> \\ &\quad \text{(multiply)}
 > \end{aligned}
 > \tag{4.76}$$
 >
-> which overstates the true value $0.5$.
+> After the frail patients drop out, we follow only the healthier patients. If we assumed that $T$ and $C$ were independent, we would use the patients who are still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) to stand for everyone:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(T > 0.5\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(T > 2 \mid T > 0.5, C > 0.5\right)\mathclose{}}}
+> \\
+> &= 1 \cdot 1
+> \\ &\quad \text{(all of these patients have } T = 5 \text{)}
+> \\
+> &= 1
+> \\ &\quad \text{(multiply)}
+> \end{aligned}
+> \tag{4.77}$$
+>
+> This answer is twice the true value in [Equation 4.76](#eq-informative-censoring-truth).
 
 Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
 
@@ -2081,7 +2115,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > $$\mathcal{L}(y, d)
 > = \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{}
 > \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
-> \tag{4.77}$$
+> \tag{4.78}$$
 
 > **NOTE:**
 >
@@ -2107,7 +2141,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(group the factors by variable)}
 > \end{aligned}
-> \tag{4.78}$$
+> \tag{4.79}$$
 
 > **NOTE:**
 >
@@ -2126,11 +2160,11 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 >
 > $$\frac{\partial}{\partial \theta_T} \ell(y, d)
 > = \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
-> \tag{4.79}$$
+> \tag{4.80}$$
 
 > **NOTE:**
 >
-> *Proof*. Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 4.77](#eq-lik-noninformative-censoring):
+> *Proof*. Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 4.78](#eq-lik-noninformative-censoring):
 >
 > $$\begin{aligned}
 > \ell(y, d)
@@ -2142,7 +2176,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(log of a product)}
 > \end{aligned}
-> \tag{4.80}$$
+> \tag{4.81}$$
 >
 > Let $\theta_C$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $C$, and let $\theta\stackrel{\text{def}}{=}(\theta_T, \theta_C)$ hold all the parameters. The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
@@ -2156,7 +2190,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(derivative of a sum)}
 > \end{aligned}
-> \tag{4.81}$$
+> \tag{4.82}$$
 >
 > Now [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $\theta_T$ alone. By the second condition in [Definition 4.11](#def-noninformative-censoring), the last term does not involve $\theta_T$, so its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0:
 >
@@ -2174,7 +2208,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(add 0)}
 > \end{aligned}
-> \tag{4.82}$$
+> \tag{4.83}$$
 
 > **NOTE:**
 >
@@ -2193,7 +2227,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > &= \frac{1}{{\lambda}} - 3
 > && \text{(take each derivative)}
 > \end{aligned}
-> \tag{4.83}$$
+> \tag{4.84}$$
 >
 > The [hazard](#def-hazard) of $C$, 0.1 per year, does not appear.
 
@@ -2206,7 +2240,7 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > Let $\mathcal{L}_T(y, d) \stackrel{\text{def}}{=}\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring), and suppose that $\mathbb{S}_T(y)$ is positive. Then this factor is the [survival function](#def-surv-fn) at $y$, times the [hazard](#def-hazard) at $y$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $d$:
 >
 > $$\mathcal{L}_T(y, d) = \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
-> \tag{4.84}$$
+> \tag{4.85}$$
 
 > **NOTE:**
 >
@@ -2229,14 +2263,14 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > &= \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
 > && \text{(reorder the factors)}
 > \end{aligned}
-> \tag{4.85}$$
+> \tag{4.86}$$
 
 > **NOTE:**
 >
 > **Corollary 4.3 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)** Suppose that the conditions of [Proposition 4.5](#prp-lik-hazard-survival) and [Corollary 4.1](#cor-surv-int-haz) hold at time $y$, and that ${\mathbb{h}}_T(y)$ is positive. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the factor $\mathcal{L}_T(y, d)$ in [Proposition 4.5](#prp-lik-hazard-survival) is minus the [cumulative hazard](#def-cuhaz) at $y$, plus $d$ times the logarithm of the [hazard](#def-hazard) at $y$:
 >
 > $$\ell_T(y, d) = -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
-> \tag{4.86}$$
+> \tag{4.87}$$
 
 > **NOTE:**
 >
@@ -2254,7 +2288,7 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > &= -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
 > && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 > \end{aligned}
-> \tag{4.87}$$
+> \tag{4.88}$$
 >
 > The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
