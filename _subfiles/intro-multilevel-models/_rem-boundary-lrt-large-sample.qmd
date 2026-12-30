@@ -5,7 +5,9 @@
 @thm-boundary-lrt is about one [Gaussian](@pds:def-normal) [estimate](@sds:def-estimate).
 @self1987asymptotic prove that [likelihood ratio statistics](@sds:def-lrt-stat) from large [samples](@sds:def-sample) behave in the same way,
 and @stram1994variance apply this [result](@mcs:def-theorem) to [mixed models](#def-mixed-model) with many [independent](@pds:def-indpt) groups.
-A [test](@sds:sec-hypothesis-tests) that sets two [parameters](@sds:def-population-parameter) to 0, such as the one in @exm-radon-slope-lrt, <!-- check-forward-crossrefs: allow: the reader meets the same problem again there -->
-has other weights than one half.
+The [test](@sds:sec-hypothesis-tests) in @exm-radon-slope-lrt adds a varying slope to a varying intercept, <!-- check-forward-crossrefs: allow: the reader meets the same problem again there -->
+which adds a [variance](@pds:def-variance) and a [correlation](@pds:def-correlation).
+Its statistic follows the [$\chi^2$ distributions](@sds:def-chi-square-dist) with 1 and 2 [degrees of freedom](@sds:def-chi-square-dist),
+each with [probability](@pds:def-probability) $1/2$ [@stram1994variance].
 
 :::

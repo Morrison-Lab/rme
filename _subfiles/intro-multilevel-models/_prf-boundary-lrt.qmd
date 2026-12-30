@@ -40,9 +40,9 @@ $$ {#eq-boundary-lrt-positive}
 Suppose now that $\param = 0$,
 and let $Z \eqdef U / \tau$, <!-- check-informal-definitions: allow: a symbol for this proof only -->
 which has the [distribution](@pds:def-distribution) $\ndist{0, 1}$.
-The statistic is 0 exactly when $Z \le 0$, <!-- check-term-links: allow: exactly means if and only if -->
+The statistic is 0 exactly when $Z \le 0$,
 which has [probability](@pds:def-probability) $1/2$,
-because $\ndist{0, 1}$ is symmetric around 0.
+because $\ndist{0, 1}$ is symmetric around 0. <!-- check-term-links: allow: a symmetric distribution, not a symmetric matrix -->
 For $c > 0$:
 
 $$
