@@ -8,6 +8,7 @@ between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
 is the [conditional log-hazard](#def-cond-loghaz) for $\vx$
 minus the conditional log-hazard for $\vxs$:
 
+<!-- check-macro-expansions: allow: the definition names the bare symbol, so later pages can use it -->
 $$
 \diffloghaz\paren{t \given \vx : \vxs} \eqdef \condloghaz{t}{\vx} - \condloghaz{t}{\vxs}
 $$ {#eq-def-diffloghaz}
