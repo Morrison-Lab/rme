@@ -37,6 +37,7 @@ project:
     - chapters/predictor-selection.qmd
     - chapters/automated-predictor-selection.qmd
     - chapters/intro-multilevel-models.qmd
+    - chapters/marginal-models.qmd
     - chapters/generalized-additive-models.qmd
     - chapters/incomplete-data.qmd
     - chapters/spatial-statistics.qmd
@@ -160,6 +161,8 @@ website:
             href: chapters/automated-predictor-selection.qmd
           - text: "Multilevel Models"
             href: chapters/intro-multilevel-models.qmd
+          - text: "Marginal Models and GEE"
+            href: chapters/marginal-models.qmd
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
           - text: "Incomplete Data"
@@ -261,6 +264,7 @@ website:
           - chapters/predictor-selection.qmd
           - chapters/automated-predictor-selection.qmd
           - chapters/intro-multilevel-models.qmd
+          - chapters/marginal-models.qmd
           - chapters/generalized-additive-models.qmd
           - chapters/incomplete-data.qmd
           - chapters/spatial-statistics.qmd

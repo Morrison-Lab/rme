@@ -20,6 +20,7 @@ project:
     - "chapters/count-regression.qmd"
     - "chapters/overdispersion-excess-zeros.qmd"
     - "chapters/intro-multilevel-models.qmd"
+    - "chapters/marginal-models.qmd"
     - "chapters/time-to-event-models.qmd"
     - "chapters/intro-to-survival-analysis.qmd"
     - "chapters/nonparametric-survival-analysis.qmd"

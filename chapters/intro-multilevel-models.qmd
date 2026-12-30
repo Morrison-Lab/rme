@@ -1,7 +1,10 @@
 ---
 title: "Introduction to Multi-level Models"
 format:
-  html: default
+  html:
+    include-in-header:
+      - ../moved-anchors-intro-multilevel-models.html
+      - ../moved-anchors.html
   revealjs:
     output-file: intro-multilevel-models-slides.html
   pdf:
@@ -24,6 +27,9 @@ This chapter adapts
 May 25 -- June 1 lectures from the
 [2021 edition of this course](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
 [@rocke2021epi204].
+
+The next chapter, [Marginal Models and Generalized Estimating Equations](marginal-models.qmd),
+covers models for the average over a whole [population](@sds:def-population) of groups.
 
 # Correlated data
 
@@ -139,82 +145,6 @@ again using [Bayesian inference](@sds:def-bayesian-paradigm)
 # Multilevel logistic regression
 
 {{< include _subfiles/intro-multilevel-models/_sec-glmm.qmd >}}
-
-# Marginal models and generalized estimating equations {#sec-gee}
-
-The [coefficients](#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](#def-logistic-regression) compare [outcomes](#def-outcome) within one group.
-Some questions are about the whole [population](@sds:def-population) instead,
-such as how much an intervention would reduce the average [risk](#def-risk-epi) across all herds.
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_def-marginal-model.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-marginal-model.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_lem-averaged-logit-slope.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_thm-averaged-odds-ratio.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-averaged-odds-ratio.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_def-working-correlation.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-working-correlation.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_def-exchangeable-correlation.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-exchangeable-correlation.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_def-gee.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-gee.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_thm-gee-mean-zero.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-gee-mean-zero.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_rem-gee-robust.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_rem-gee-row-order.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_exm-gee-row-order.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/gee/_rem-gee-packages.qmd >}}
-
-{{< include _subfiles/gee/_tbl-gee-packages.qmd >}}
 
 # Further reading
 
