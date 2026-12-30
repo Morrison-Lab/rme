@@ -70,6 +70,8 @@ when estimating the total causal effect.
 
 {{< include _subfiles/causal-inference/_exm-backdoor-severity.qmd >}}
 
+{{< include _subfiles/causal-inference/_notes-backdoor-exchangeability.qmd >}}
+
 ## HERS study DAG {#sec-pred-sel-hers-dag}
 
 {{< include _subfiles/shared/_sec_hers_intro.qmd >}}

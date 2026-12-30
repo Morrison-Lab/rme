@@ -60,6 +60,7 @@ The set that holds only $L$ satisfies the [backdoor criterion](#def-backdoor-cri
 The [empty set](@mcs:def-empty-set) does not satisfy the criterion,
 because it leaves the backdoor path open.
 @eq-exchangeability-strata shows what can go wrong then:
-without treatment, the treated patients would have had a [mean](@pds:def-expectation) outcome of 15,
-and the untreated patients have a mean outcome of 10. <!-- check-hardcoded-values: allow: the two values worked out in the cited equation -->
+
+- Without treatment, the treated patients would have had a [mean](@pds:def-expectation) outcome of 15.
+- The untreated patients have a mean outcome of 10. <!-- check-hardcoded-values: allow: the two values worked out in the cited equation -->
 :::

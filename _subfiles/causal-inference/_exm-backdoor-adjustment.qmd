@@ -4,7 +4,8 @@
 
 <!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
 
-In @exm-backdoor-severity, disease severity $L$ satisfies the [backdoor criterion](#def-backdoor-criterion),
+In @exm-backdoor-severity,
+disease severity $L$ satisfies the [backdoor criterion](#def-backdoor-criterion),
 and each severity [stratum](@sds:def-stratum) holds both treated and untreated patients.
 @cor-backdoor-adjustment therefore applies if [consistency](#def-consistency) holds.
 @eq-standardization-severity [averages](@lads:def-weighted-average) over $L$ and gives the [ATE](#def-ate),
