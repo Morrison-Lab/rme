@@ -1,13 +1,33 @@
 :::{#sol-compute-probs}
 
-```{r, include = FALSE}
+#### Estimated risks of MI with and without OC use
+
+```{r}
 #| label: calc-prs
+#| include: false
 p_MI_OC <- 13 / 5000 # nolint: object_name_linter
 p_MI_nOC <- 7 / 10000 # nolint: object_name_linter
+risk_oc_text <- format(p_MI_OC, scientific = FALSE)
+risk_no_oc_text <- format(p_MI_nOC, scientific = FALSE)
 ```
 
-$$\ph(MI|OC) = \frac{13}{5000} = `r p_MI_OC`$$
+The [maximum likelihood estimate](@sds:def-mle) of each [probability](@pds:def-probability)
+is the [proportion](@mds:def-proportion) of that group who had an MI:
 
-$$\ph(MI|\neg OC) = \frac{7}{10000} = `r p_MI_nOC`$$
+$$
+\ba
+\eprobf{OC} &= \frac{13}{5000}
+\\
+&= `r risk_oc_text`
+\ea
+$$ {#eq-sol-prob-oc}
+
+$$
+\ba
+\eprobf{\neg OC} &= \frac{7}{10000}
+\\
+&= `r risk_no_oc_text`
+\ea
+$$ {#eq-sol-prob-no-oc}
 
 :::

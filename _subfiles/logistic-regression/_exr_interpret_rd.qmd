@@ -1,5 +1,5 @@
 :::{#exr-interpret-rd}
-#### interpreting risk differences
+#### Interpreting a risk difference
 
-How can we interpret the preceding [risk difference](#def-RD) estimate in prose?
+Write one sentence that interprets the [estimate](@sds:def-estimate) of the [risk difference](#def-RD) in @exm-RD.
 :::

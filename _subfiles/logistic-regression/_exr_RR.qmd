@@ -1,13 +1,11 @@
 :::{#exr-RR}
 
-:::: notes
-In @sol-compute-probs, we estimated that:
-::::
+#### Estimating a risk ratio
 
-$$\ph(MI|OC) = `r 13/5000`$$
+@sol-compute-probs [estimated](@sds:def-estimate) the [risk](#def-risk-epi) of MI
+as $\eprobf{OC} = `r risk_oc_text`$ for OC users
+and as $\eprobf{\neg OC} = `r risk_no_oc_text`$ for non-users.
 
-$$\ph(MI|\neg OC) = `r 7/10000`$$
-
-Now, estimate the *[relative risk](#def-RR)* of MI for OC versus non-OC.
+[Estimate](@sds:def-estimate) the [risk ratio](#def-RR) of MI for OC users compared to non-users.
 
 :::
