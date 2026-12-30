@@ -8,7 +8,7 @@ Suppose that a study has two kinds of patients, in equal numbers:
 - Frail patients have $T = 1$ year.
   They become too sick to attend visits,
   and they drop out at $C = 0.5$ years.
-- Robust patients have $T = 5$ years.
+- Healthier patients have $T = 5$ years.
   They stay in the study until it ends, at $C = 10$ years.
 
 Then $\condPr{C = 0.5}{T = 1} = 1$,
@@ -17,7 +17,7 @@ So $T$ and $C$ are not [independent](@pds:def-indpt),
 and [censoring is informative](#def-noninformative-censoring).
 
 Nobody has the [event](@pds:def-event) in the first half-year,
-and half of the patients are robust,
+and half of the patients are healthier,
 so the true [probability](@pds:def-probability) of surviving past 2 years is:
 
 $$
@@ -30,22 +30,22 @@ $$
 \\ &\quad \text{(surviving 2 years requires surviving half a year)}
 \\
 &= 1 \cd \frac{1}{2}
-\\ &\quad \text{(half of the patients are robust)}
+\\ &\quad \text{(half of the patients are healthier)}
 \\
 &= \frac{1}{2}
 \\ &\quad \text{(multiply)}
 \ea
 $$ {#eq-informative-censoring-truth}
 
-After the frail patients drop out, we follow only robust patients.
+After the frail patients drop out, we follow only healthier patients.
 If we assumed that $T$ and $C$ were independent,
-we would use the patients who are still under observation to stand for everyone:
+we would use the patients who are still [under observation](@mds:def-follow-up) to stand for everyone:
 
 $$
 \ba
 \Prf{T > 0.5} \cd \condPr{T > 2}{T > 0.5, C > 0.5}
 &= 1 \cd 1
-\\ &\quad \text{(everyone still observed is robust)}
+\\ &\quad \text{(everyone still observed is healthier)}
 \\
 &= 1
 \\ &\quad \text{(multiply)}

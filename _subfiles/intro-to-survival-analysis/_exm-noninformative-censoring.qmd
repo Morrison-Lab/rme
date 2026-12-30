@@ -32,8 +32,8 @@ so $C$ has a [uniform distribution](@pds:def-uniform) between `r censor_first` a
 Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with $\rate$ [events](@pds:def-event) per year.
 One patient enrolled `r time_followup` years before the end of the trial,
 and they have had no event when it ends.
-So we [observe](@pds:def-realization) $(\outvar, d) = (3, 0)$,
-and the patient's [likelihood](@sds:def-lik-obs) is:
+So their [follow-up](@mds:def-follow-up) time is $\outvar = 3$ and their event indicator is $d = 0$.
+The [likelihood](@sds:def-lik-obs) of this patient's data is:
 
 $$
 \ba
