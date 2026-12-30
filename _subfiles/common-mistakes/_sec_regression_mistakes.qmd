@@ -4,7 +4,7 @@ followed by a corrected version.
 ## Logistic-regression coefficients are log odds ratios
 
 In a logistic regression model,
-a coefficient $\regcoef_j$ is a difference in [log-odds](#def-logodds),
+a [coefficient](#def-linear-predictor) $\regcoef_j$ is a [difference in log-odds](#def-difflogodds),
 so $\expf{\regcoef_j}$ is an [odds ratio](#def-OR)
 (see the [odds ratio theorem for logistic regression](#thm-logistic-OR)),
 not a [risk ratio](#def-RR):
@@ -27,7 +27,7 @@ a Poisson model for an event rate includes $\logf{t}$ as an [offset](@pds:def-of
 (see the [Poisson rate model's mean](count-regression.qmd#eq-mean-poisson)).
 Without the offset term,
 the model describes expected counts, not rates,
-and $\expf{\regcoef_j}$ is a ratio of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
+and $\expf{\regcoef_j}$ is a [ratio](@mds:def-ratio) of expected counts rather than a [rate ratio](#thm-poisson-rate-ratio).
 
 {{< include _subfiles/common-mistakes/_sec_regression_mistakes_callout-3.qmd >}}
 

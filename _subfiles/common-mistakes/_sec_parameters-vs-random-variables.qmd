@@ -9,7 +9,7 @@ $$ {#eq-mistake-poisson-model}
 
 The [maximum likelihood estimator](@sds:def-mle) $\erate_{\text{ML}}$ of $\rate$ is the [sample mean](@sds:def-sample-mean) $\smean{\Outvar}$.
 As $\nobs$ grows,
-its distribution approaches a [Gaussian](@pds:def-normal) distribution.
+its [distribution](@pds:def-distribution) approaches a [Gaussian distribution](@pds:def-normal).
 
 {{< include _subfiles/common-mistakes/_callout-random-center.qmd >}}
 

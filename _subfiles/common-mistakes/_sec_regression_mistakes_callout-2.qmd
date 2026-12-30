@@ -4,7 +4,7 @@
 
 The [risks](#def-risk-epi) are $\prob_1 = 0.4$ among exposed participants
 and $\prob_2 = 0.2$ among unexposed participants,
-and the [odds ratio](#def-OR) is 2.67:
+and the [odds ratio](#def-OR) is 2.67: <!-- check-hardcoded-values: allow: follows from the two chosen risks -->
 "exposed participants had 2.67 times the risk of unexposed participants."
 :::
 

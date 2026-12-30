@@ -18,6 +18,6 @@ $$
 $$ {#eq-mistake-limit-n-fixed}
 
 This limit is the [central limit theorem](@pds:thm-clt)
-for Poisson [random variables](@pds:def-random-variable),
-whose variance equals their mean.
+for [Poisson](@pds:def-poisson) [random variables](@pds:def-random-variable),
+whose [variance](@pds:def-variance) equals their [mean](@pds:def-expectation).
 ::::
