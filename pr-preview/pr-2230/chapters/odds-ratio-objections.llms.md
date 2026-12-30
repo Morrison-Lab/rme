@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:10:15 (UTC)
+Last modified: 2026-12-30: 19:36:17 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -107,7 +107,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the usual effect measure for a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression). The objections to reporting it follow.
+The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the usual effect measure for a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression). The objections to reporting the odds ratio follow.
 
 > **NOTE:**
 >
