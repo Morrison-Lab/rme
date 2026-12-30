@@ -13,7 +13,7 @@ Including too many predictors
 relative to the effective [sample](@sds:def-sample) size
 causes [overfitting](@sds:def-overfitting).
 
-A good prediction model minimizes the [sum](@mds:def-summation) of the [squared](@mds:def-square) bias and the variance ---
+A good prediction model [minimizes](@mds:def-minimum) the [sum](@mds:def-summation) of the [squared](@mds:def-square) bias and the variance ---
 the **[bias--variance trade-off](@sds:def-bias-variance-tradeoff)**.
 Adding a predictor helps only if
 the reduction in squared bias outweighs the increase in variance.

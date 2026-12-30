@@ -9,7 +9,7 @@ Suppose that:
 
 - the larger model has $p$ [predictors](#def-predictors),
   and the smaller model has $q$ fewer
-- the number of observations $\nobs$ is larger than $p + 1$
+- the [number of observations](@sds:def-observation), $\nobs$, is larger than $p + 1$
 - the larger model does not fit perfectly, so that $\RSS_1$ is positive
 
 Let $F$ be the [partial F-statistic](@sds:def-partial-f-test) that compares the two models.

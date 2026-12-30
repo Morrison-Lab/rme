@@ -22,7 +22,7 @@ the [adjusted $R^2$](@sds:def-adjusted-r-squared) increases exactly when the [F-
 
 The [p-value](@sds:def-p-value) for waist circumference is `r sprintf("%.2f", ldl_gains$p_value[2])`.
 So the adjusted $R^2$ can increase
-even when the F-test is far from rejecting the [null hypothesis](@sds:def-null-hypothesis).
+even when the [F-test](@sds:def-partial-f-test) is far from rejecting the [null hypothesis](@sds:def-null-hypothesis).
 An F-test at the 5% [significance level](@sds:def-significance-level) needs $F$ to be larger than `r sprintf("%.2f", ldl_f_cutoff)` here.
 
 :::
