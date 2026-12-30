@@ -1,0 +1,34 @@
+::: {#tbl-modified-poisson-variance}
+
+```{r}
+#| label: modified-poisson-variance
+#| code-fold: true
+robust_terms <- wcgs_rr |>
+  dplyr::mutate(residual = chd - fitted(crude_poisson)) |>
+  dplyr::summarize(
+    .by = dibpat,
+    men = dplyr::n(),
+    events = sum(chd),
+    squares = sum(residual^2)
+  ) |>
+  dplyr::mutate(term = squares / events^2)
+robust_by_hand <- sum(robust_terms$term)
+stopifnot(
+  abs(robust_by_hand - crude_variances$variance[1]) < 1e-6,
+  abs(robust_by_hand - crude_variances$variance[3]) < 1e-6
+)
+term_headings <- c("Behavior", "Men", "Events", "Sum of squared residuals", "Term")
+term_digits <- c(0, 0, 0, 2, 5)
+knitr::kable(
+  robust_terms,
+  digits = term_digits,
+  col.names = term_headings
+)
+```
+
+The robust [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR) of coronary heart disease in the WCGS,
+as one term per behavior pattern:
+the [sum](@mds:def-summation) of squared [residuals](#def-resid-fitted)
+divided by the [square](@mds:def-square) of the number of events.
+
+:::

@@ -1,0 +1,59 @@
+::: {#cor-modified-poisson-variance}
+#### The robust variance of a log risk ratio is the log-binomial variance
+
+In the setting of @thm-poisson-rr-variance,
+let $V_{\text{R}}$ be the robust [estimate](@sds:def-estimate) of the [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
+from the [modified Poisson regression](#def-modified-poisson).
+The robust variance $V_{\text{R}}$ is the same number as the log-binomial variance $V_{\text{B}}$:
+
+$$V_{\text{R}} = V_{\text{B}}$$ {#eq-modified-poisson-variance}
+
+:::
+
+::: proof
+
+Let $S_g$ [denote](@mcs:def-denotes) the [sum](@mds:def-summation) of the squared [residuals](#def-resid-fitted) in group $g$.
+A person with the [event](#def-outcome-event) has the residual $1 - \erisk_g$,
+and a person without it has the residual $-\erisk_g$:
+
+$$
+\ba
+S_g
+&= \nevents_g \sqf{1 - \erisk_g} + \paren{\groupsize{g} - \nevents_g} \erisk_g^2 % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+\\ &\quad \text{(add the squared residuals)}
+\\ &= \groupsize{g} \erisk_g \sqf{1 - \erisk_g} + \paren{\groupsize{g} - \groupsize{g} \erisk_g} \erisk_g^2 % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+\\ &\quad \text{(substitute } \nevents_g = \groupsize{g} \erisk_g \text{)}
+\\ &= \groupsize{g} \erisk_g \sqf{1 - \erisk_g} + \groupsize{g} \paren{1 - \erisk_g} \erisk_g^2 % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(factor out } \groupsize{g} \text{)}
+\\ &= \groupsize{g} \erisk_g \paren{1 - \erisk_g} \cb{\paren{1 - \erisk_g} + \erisk_g} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(factor out } \groupsize{g} \erisk_g \paren{1 - \erisk_g} \text{)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &= \groupsize{g} \erisk_g \paren{1 - \erisk_g} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(add inside the braces)}
+\\ &= \nevents_g \paren{1 - \erisk_g} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(substitute } \groupsize{g} \erisk_g = \nevents_g \text{)}
+\ea
+$$ {#eq-prf-modified-poisson-squares}
+
+@thm-robust-two-group gives the robust variance of a [Poisson model](@sds:def-poisson-regression) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 -->
+The sum of the [outcomes](#def-outcome) in group $g$ is $\nevents_g$,
+so each group adds $S_g / \nevents_g^2$:
+
+$$
+\ba
+V_{\text{R}}
+&= \frac{S_1}{\nevents_1^2} + \frac{S_0}{\nevents_0^2}
+\\ &\quad \text{(robust variance for two groups)}
+\\ &= \frac{\nevents_1 \paren{1 - \erisk_1}}{\nevents_1^2} + \frac{\nevents_0 \paren{1 - \erisk_0}}{\nevents_0^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(substitute } S_1 \text{ and } S_0 \text{)}
+\\ &= \frac{1 - \erisk_1}{\nevents_1} + \frac{1 - \erisk_0}{\nevents_0}
+\\ &\quad \text{(cancel } \nevents_1 \text{ and } \nevents_0 \text{)}
+\\ &= V_{\text{B}, 1} + V_{\text{B}, 0}
+\\ &\quad \text{(log-binomial variance of each group)}
+\\ &= V_{\text{B}}
+\\ &\quad \text{(add the variances)}
+\ea
+$$ {#eq-prf-modified-poisson-variance}
+
+The fourth line uses the first line of @eq-prf-poisson-rr-group.
+
+:::
