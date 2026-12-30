@@ -18,9 +18,9 @@ format:
 
 <!-- check-sources-record: allow: this page holds two sections of the linear models chapter and adds no topic -->
 
-The [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter codes the two levels of the [categorical variable](@sds:def-categorical-var) `sex`
+The [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter codes the two [levels](@sds:def-categorical-var) of the [categorical variable](@sds:def-categorical-var) `sex`
 with one [indicator variable](@sds:def-indicator-variable).
-A variable with more levels needs more than one such column,
+A variable with more levels needs more than one such [column](@lads:def-matrix-column),
 and an [ordinal variable](@sds:def-ordinal-var) has levels in an order that the coding can use.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
