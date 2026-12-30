@@ -2,7 +2,7 @@
 #### The usual standard error is often too small for data ordered by time
 <!-- one-point-remark-ok: both paragraphs say how the sign of the autocorrelation decides the direction of the error -->
 
-In data ordered by time,
+In [data](@sds:def-data-set) ordered by time,
 $\rho_1$ is often positive,
 and the [covariate](@sds:def-covariate) often has a trend that makes its [autocorrelations](#def-covariate-autocorrelation) $a_k$ at short lags positive too.
 The factor in @thm-slope-variance-ar1 is then usually greater than 1,
@@ -10,7 +10,7 @@ and the usual [standard error](@sds:def-SE) is too small.
 [Confidence intervals](@sds:def-confidence-interval) are then too narrow,
 and [p-values](@sds:def-p-value) are too small [@james2021islr2e, p. 94].
 
-With uncorrelated errors,
+With [uncorrelated](@pds:def-uncorrelated) [errors](@pds:def-deviation-pop-mean),
 $\rho_1$ is 0 and the factor is 1.
 With opposite signs for $\rho_1$ and $a_1$,
 the factor can be less than 1.

@@ -13,6 +13,6 @@ $$
 a_k \eqdef \frac{\sumto{t}{\nobs - k} \devof{\predvar_t}{\predbar} \devof{\predvar_{t+k}}{\predbar}}{\sumn{t} \devof{\predvar_t}{\predbar}^2}
 $$ {#eq-covariate-autocorrelation}
 
-Here $\predbar$ is the [sample mean](@sds:def-sample-mean) of the covariate,
-and $k = 1, \ldots, \nobs - 1$.
+Here $\predbar$ is the [sample mean](@sds:def-sample-mean) of the covariate.
+The lag $k$ is a whole number from 1 to $\nobs - 1$.
 :::
