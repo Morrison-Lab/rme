@@ -4,7 +4,7 @@
 <!-- no-figure: the example names a question, so there is no curve or data to plot -->
 
 Suppose that smokers have lung cancer more often than non-smokers in observational [data](@sds:def-data-set).
-Causal inference asks whether fewer people would get lung cancer if fewer people smoked.
+[Causal inference](#def-causal-inference) asks whether fewer people would get lung cancer if fewer people smoked.
 The association alone does not answer this question.
 We also need assumptions about how the data came about.
 :::

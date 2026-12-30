@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example names a question, so there is no curve or data to plot -->
 
-A clinical prediction model might identify the patients with the highest [risk](#def-risk-epi) of returning to the hospital.
+A clinical [prediction](@pds:def-prediction) model might identify the patients with the highest [probability](@pds:def-probability) of returning to the hospital.
 It can use demographics, diagnoses, and laboratory values.
-None of these [predictors](#def-predictors) has to be a cause of the return.
+None of these [covariates](@sds:def-covariate) has to be a cause of the return.
 :::

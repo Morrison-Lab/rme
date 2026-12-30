@@ -1,0 +1,10 @@
+:::{#def-causal-inference}
+#### Causal inference
+
+<!-- def-prose-ok: the term names a goal of an analysis, which no formula defines -->
+
+**Causal inference** is the use of [data](@sds:def-data-set) and assumptions to find out
+what would happen to an [outcome](#def-outcome) $\Outvar$ if we *set* a [covariate](@sds:def-covariate) $\Predvar$ to a chosen value,
+rather than only [observing](@pds:def-realization) it
+[@wikipedia_causal_inference; @vittinghoff2e, Chapter 9].
+:::

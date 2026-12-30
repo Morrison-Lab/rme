@@ -1,4 +1,4 @@
-A regression analysis can have one of three goals.
+A [regression analysis](@sds:def-linear-regression) can have one of three goals.
 @tbl-pred-inf-causal compares the questions that they answer.
 
 {{< include _subfiles/Intro-to-GLMs/_tbl-pred-inf-causal.qmd >}}
@@ -13,7 +13,7 @@ not what form the model has
 [@james2021islr2e, p. 17].
 
 We want the [prediction errors](@pds:def-prediction-error) to be as small as possible.
-To make them smaller, we can include more informative predictors and combine them flexibly.
+To make them smaller, we can include more predictors that help and combine them flexibly.
 
 {{< slidebreak >}}
 
@@ -39,8 +39,12 @@ We also describe it, for example with [confidence intervals](@sds:def-confidence
 
 {{< slidebreak >}}
 
-**Causal inference** asks what would happen to the [outcome](#def-outcome) $\Outvar$ if we *set* a [predictor](#def-predictors) $\Predvar$ to a chosen value,
-rather than only [observing](@pds:def-realization) it [@vittinghoff2e, Chapter 9].
+The third goal, [causal inference](#def-causal-inference), asks about a change that we make.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_def-causal-inference.qmd >}}
+
 An association between $\Predvar$ and $\Outvar$ does not imply that changing $\Predvar$ would change $\Outvar$.
 
 {{< slidebreak >}}
@@ -49,13 +53,15 @@ An association between $\Predvar$ and $\Outvar$ does not imply that changing $\P
 
 {{< slidebreak >}}
 
-Causal inference is also a kind of [prediction](@pds:def-prediction), about **counterfactual** worlds:
-it predicts the [outcomes](#def-outcome) that would have happened under treatments that people did not receive.
+Causal inference is also a kind of [prediction](@pds:def-prediction), about **[counterfactual](#def-potential-outcomes)** worlds: <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+it [predicts](@pds:def-prediction) the [outcomes](#def-outcome) that would have happened under [treatments](@pds:def-exposure) that people did not receive.
 The [potential outcomes](#def-potential-outcomes) framework makes this idea precise <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-[@neyman1923application; @rubin1974estimating, pp. 688--701; @vittinghoff2e, p. 332]:
+[@neyman1923application;
+@rubin1974estimating, pp. 688--701;
+@vittinghoff2e, p. 332]:
 
-- Each person has one fixed potential outcome for each treatment, <!-- check-term-links: allow: "fixed" here means "not random", not a fixed effect -->
-  so their [individual causal effect](#def-individual-causal-effect) is also a fixed number. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+- Each person has one potential outcome for each treatment, and it is not random.
+  So their [individual causal effect](#def-individual-causal-effect) is not random either. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
 - We are uncertain about that effect because we can observe only one potential outcome per person,
   and because the effect can vary from person to person.
 
@@ -63,9 +69,9 @@ The [potential outcomes](#def-potential-outcomes) framework makes this idea prec
 
 Causal inference usually has to account for **[confounding](#def-confounding-obs)**. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
 In observational [data](@sds:def-data-set),
-the people who receive a treatment often differ from the people who do not,
+the people who receive a treatment are often unlike the people who do not,
 in ways that also affect the [outcome](#def-outcome).
-These differences can make an association misleading as an answer to a causal question.
+Then confounding can make an association misleading as an answer to a causal question.
 
 To read more:
 
