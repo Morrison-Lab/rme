@@ -31,6 +31,5 @@ $$
 $$ {#eq-lm-eoc-vc-line}
 
 The slope for `VC` is $\regcoef_D + \regcoef_{DV}$.
-In @fig-eoc-lm-interaction, the `VC` line is steeper.
 
 :::

@@ -15,6 +15,5 @@ $$ {#eq-lm-eoc-interaction}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-interaction.qmd >}}
 
-Find the slope with respect to $d$ for `OJ` and for `VC`,
-and say which line in the plot is steeper.
+Find the slope with respect to $d$ for `OJ` and for `VC`.
 :::
