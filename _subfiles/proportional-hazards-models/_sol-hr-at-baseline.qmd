@@ -6,7 +6,7 @@
 Everyone is still [at risk](#def-number-at-risk) at time 0,
 so conditioning on $T \ge 0$ changes nothing.
 Randomization gives both arms the same mix of the $K$ [risk](#def-risk-epi) groups.
-Together, these two facts give the same weights in both arms, $a = 1$ and $a = 0$:
+So the weights do not depend on the arm $a$:
 
 $$
 \condPr{G = g}{T \ge 0, A = a} = \Prf{G = g}

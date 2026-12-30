@@ -8,8 +8,8 @@ let $A$ be the [treatment](@pds:def-exposure),
 and let $G$ be a [risk](#def-risk-epi) group with values $1, \ldots, K$.
 Let $\condhaz{t}{g, a}$ be the [hazard](#def-hazard) among people with $G = g$ and $A = a$,
 and let $\condhaz{t}{a}$ be the [hazard](#def-hazard) among everyone with $A = a$.
-Assume that some people with treatment $a$ are still [at risk](#def-number-at-risk) at time $t$:
-$\condPr{T \ge t}{A = a} > 0$.
+Assume that every group with treatment $a$ still has people [at risk](#def-number-at-risk) at time $t$:
+$\condPr{T \ge t}{G = g, A = a} > 0$ for every $g$.
 
 Then the [hazard](#def-hazard) among everyone with treatment $a$ is the [weighted average](@lads:def-weighted-average) of the group hazards,
 and the weight of a group is its share of the people still [at risk](#def-number-at-risk):
