@@ -70,6 +70,14 @@
 
 {{< include _subfiles/logistic-regression/_note_compare_probs_4.qmd >}}
 
+<!-- No slidebreak here: the heading shares its slide with the def-reference-prob div. -->
+
+{{< include _subfiles/logistic-regression/_def-reference-prob.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-reference-prob.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exr_change_ref_group.qmd >}}

@@ -1,0 +1,14 @@
+:::{#def-reference-prob}
+
+#### Reference probability, baseline probability
+
+<!-- wiktionary-link: no-entry: reference probability -->
+<!-- wiktionary-link: no-entry: baseline probability -->
+<!-- def-prose-ok: names one of the two probabilities in a comparison, which has no formula of its own -->
+
+In a comparison of one [probability](@pds:def-probability), $\prob_1$, with another, $\prob_2$,
+the **reference probability** is $\prob_2$,
+the probability that the other one is compared with.
+It is also called the **baseline probability**.
+
+:::

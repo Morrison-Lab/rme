@@ -1,0 +1,15 @@
+:::{#exm-reference-prob}
+
+#### The risk of MI without OC use is the reference probability
+
+<!-- no-figure: the example names one of two numbers, so there is no curve or data to plot -->
+
+@exm-RD and @exm-RRD compare the [risk](#def-risk-epi) of MI for OC users, $\probf{OC}$,
+with the risk for non-users, $\probf{\neg OC}$.
+The [reference probability](#def-reference-prob) is $\probf{\neg OC}$, which is:
+
+- the term that is subtracted in the [risk difference](#def-RD) $\delta(\probf{OC}, \probf{\neg OC})$
+- the [denominator](@mds:def-denominator) of the [risk ratio](#def-RR) $\rho(\probf{OC}, \probf{\neg OC})$
+- the denominator of the [relative risk difference](#def-RRD) $\xi(\probf{OC}, \probf{\neg OC})$
+
+:::
