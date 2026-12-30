@@ -1,6 +1,7 @@
 :::{#sol-odds-minus-probs}
 
-Start from the [odds](#def-odds) as a [function](@mcs:def-function) of the [probability](@pds:def-probability) (@thm-prob-to-odds):
+Start from @thm-prob-to-odds,
+which expresses the [odds](#def-odds) as a [function](@mcs:def-function) of the [probability](@pds:def-probability):
 
 $$
 \ba
@@ -28,7 +29,7 @@ $$
 \ea
 $$ {#eq-odds-minus-prob-steps}
 
-This difference is also the [product](@mds:def-multiplication) of the odds and the probability:
+This [difference](@mds:def-signed-difference) is also the odds times the probability:
 
 $$
 \ba

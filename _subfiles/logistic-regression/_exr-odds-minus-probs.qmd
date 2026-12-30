@@ -2,6 +2,6 @@
 
 Let $\odds$ be the [odds](#def-odds) that correspond to a [probability](@pds:def-probability) $\prob$, which is less than 1.
 
-Express the difference $\odds - \prob$ as a [function](@mcs:def-function) of $\prob$.
+Express the [difference](@mds:def-signed-difference) $\odds - \prob$ as a [function](@mcs:def-function) of $\prob$.
 
 :::

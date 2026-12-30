@@ -1,3 +1,4 @@
 ::: notes
-The simplest comparison of two probabilities, $\prob_1$ and $\prob_2$, is the difference of their values:
+One way to compare two [probabilities](@pds:def-probability) is to subtract one from the other.
+This comparison is the simplest one.
 :::

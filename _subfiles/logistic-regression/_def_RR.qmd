@@ -12,7 +12,7 @@ $$
 $$ {#eq-def-RR}
 
 It is also called the **relative risk ratio** or the **probability ratio**.
-Some texts call it a rate ratio,
-which is a different quantity in count regression.
+Some texts call it a [rate ratio](#def-rate-ratio-patterns), <!-- check-forward-crossrefs: allow: names a quantity that readers may confuse with this one -->
+which is a different quantity in [count regression](count-regression.qmd).
 
 :::

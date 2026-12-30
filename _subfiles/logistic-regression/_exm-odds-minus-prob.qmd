@@ -1,0 +1,19 @@
+:::{#exm-odds-minus-prob}
+
+#### The odds of an MI for OC users barely exceed the probability
+
+<!-- no-figure: the example computes one number in two ways, so there is no curve or data to plot -->
+
+In @exm-odds, the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of an MI for OC users is `r pi_OC`.
+This code computes the [difference](@mds:def-signed-difference) $\odds - \prob$ directly and from @thm-odds-minus-probs:
+
+```{r}
+#| label: exm-odds-minus-prob-calc
+#| code-fold: show
+c(
+  direct = odds_OC - pi_OC,
+  theorem = pi_OC^2 / (1 - pi_OC)
+)
+```
+
+:::
