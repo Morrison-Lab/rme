@@ -200,6 +200,14 @@
     {
      "page": "concept-map",
      "title": "Concept Map: Definitions and Results"
+    },
+    {
+     "page": "dependency-tree",
+     "title": "Dependency Tree"
+    },
+    {
+     "page": "dependency-tree-all",
+     "title": "Dependency Tree with Prerequisite Sites"
     }
    ]
   }

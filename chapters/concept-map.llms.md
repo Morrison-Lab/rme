@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 0:41:58 (UTC)
+Last modified: 2026-12-30: 2:14:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ We say result $B$ is a **descendant** of result $A$ if $A$ is referenced inside 
 
 The map also includes the prerequisites that the notes cite on other sites, such as [Probability for Data Science](https://morrison-lab.github.io/pds/) (pds) and [Statistics for Data Science](https://morrison-lab.github.io/sds/) (sds). For a prerequisite on another site, the descendants are only the ones in these notes, and the name comes from its web address, so some names are short.
 
-Each render reads the map from `chapters/dependency-graph.json`, which `tools/build_dependency_graph.py` builds from the cross-references in the source files. The same file draws the foldable “Dependencies” diagram under each definition and result.
+Each render reads the map from `chapters/dependency-graph.json`, which `tools/build_dependency_graph.py` builds from the cross-references in the source files. The same file draws the foldable “Dependencies” diagram under each definition and result, and the interactive [dependency tree](../chapters/dependency-tree.llms.md) of the whole site.
 
 Show R code
 

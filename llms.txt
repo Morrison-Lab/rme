@@ -4,6 +4,7 @@
 
 ## Pages
 
+- [Dependency Tree](https://morrison-lab.github.io/rme/chapters/dependency-tree.llms.md)
 - [Package Versions](https://morrison-lab.github.io/rme/chapters/package-versions.llms.md)
 - [Contributing to rme](https://morrison-lab.github.io/rme/chapters/CONTRIBUTING.llms.md)
 - [Common Mistakes](https://morrison-lab.github.io/rme/chapters/common-mistakes.llms.md)
@@ -49,3 +50,4 @@
 - [Statistical Computing in R](https://morrison-lab.github.io/rme/chapters/intro-to-R.llms.md)
 - [Exam Formula Sheet](https://morrison-lab.github.io/rme/chapters/exam-formula-sheet.llms.md)
 - [Concept Map: Definitions and Results](https://morrison-lab.github.io/rme/chapters/concept-map.llms.md)
+- [Dependency Tree with Prerequisite Sites](https://morrison-lab.github.io/rme/chapters/dependency-tree-all.llms.md)
