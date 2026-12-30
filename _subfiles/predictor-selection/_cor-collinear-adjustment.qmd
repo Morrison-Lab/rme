@@ -6,7 +6,7 @@ Let $r_i$ be the [residuals](#def-resid-fitted) from the [least squares](@sds:de
 
 In the [sample](@sds:def-sample), $r_i$ is [uncorrelated](@pds:def-uncorrelated) with $z_{i1}$.
 A model that adjusts for $z_{i1}$ and $r_i$
-gives the same [estimate](@sds:def-estimate) $\eb_r$ of the primary [predictor](#def-predictors)'s [coefficient](#def-linear-predictor)
+gives the same [estimate](@sds:def-estimate) $\eb_r$ of the primary [predictor](#def-predictors)'s [coefficient](#def-linear-predictor) $\b$
 and the same [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\eb_r}$
 as the model that adjusts for $z_{i1}$ and $z_{i2}$:
 

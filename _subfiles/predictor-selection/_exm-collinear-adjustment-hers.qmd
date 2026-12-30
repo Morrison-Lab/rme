@@ -1,5 +1,5 @@
 :::{#exm-collinear-adjustment-hers}
-#### Diabetes and HDL cholesterol, adjusted for BMI and squared BMI
+#### Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI
 <!-- no-figure: the example compares three fits of one model, which its table shows -->
 
 @vittinghoff2e [p. 422] [estimate](@sds:def-estimate) the [difference in](@mds:def-signed-difference) mean HDL cholesterol

@@ -18,7 +18,7 @@ The first model has the predictors $\predvar_i$ and $\vz_i$,
 and the second model has the predictors $\predvar_i$ and $\vw_i$.
 Suppose that the [design matrix](@sds:def-design-matrix) of the first model has [full column rank](@lads:def-full-column-rank).
 
-Let $\eb_z$ be the [estimate](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) in the first model,
+Let $\eb_z$ be the [estimate](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) $\b$ in the first model,
 let $\eb_w$ be the estimate in the second model,
 and let $\text{VIF}_z$ and $\text{VIF}_w$ be its [variance inflation factors](#def-vif).
 The estimate $\eb_w$, its [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\eb_w}$,
