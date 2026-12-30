@@ -51,7 +51,7 @@ $$
 \\ &\quad \text{(sampling probabilities)}
 \\ &= \frac{s_1}{s_0} \cd \frac{\condPr{\Outvar = 1}{\vX = \vx}}{\condPr{\Outvar = 0}{\vX = \vx}}
 \\ &\quad \text{(split the fraction)}
-\\ &= \frac{s_1}{s_0} \cd \odds(\vx)
+\\ &= \frac{s_1}{s_0} \cd \oddsf{\vx}
 \\ &\quad \text{(definition of the odds)}
 \ea
 $$ {#eq-prf-logistic-sampled-odds}
@@ -61,9 +61,9 @@ Then take the [logarithm](@mds:def-natural-log) of both sides:
 $$
 \ba
 \logf{\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}}
-&= \logf{\frac{s_1}{s_0} \cd \odds(\vx)}
+&= \logf{\frac{s_1}{s_0} \cd \oddsf{\vx}}
 \\ &\quad \text{(logarithm of the odds)}
-\\ &= \logf{\frac{s_1}{s_0}} + \logf{\odds(\vx)}
+\\ &= \logf{\frac{s_1}{s_0}} + \logf{\oddsf{\vx}}
 \\ &\quad \text{(logarithm of a product)}
 \\ &= \logf{\frac{s_1}{s_0}} + \logoddsf{\vx}
 \\ &\quad \text{(definition of the log-odds)}

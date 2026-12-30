@@ -16,6 +16,8 @@ wcgs_draws <- wcgs_age |>
   runif()
 wcgs_cc <- wcgs_age |>
   dplyr::filter(chd == 1 | wcgs_draws < p_noncase)
+n_with_chd <- sum(wcgs_cc$chd)
+n_without_chd <- nrow(wcgs_cc) - n_with_chd
 fit_cohort <- glm(chd ~ age_45, data = wcgs_age, family = "binomial")
 fit_cc <- glm(chd ~ age_45, data = wcgs_cc, family = "binomial")
 stopifnot(fit_cohort$converged, fit_cc$converged)

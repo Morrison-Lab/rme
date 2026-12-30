@@ -11,6 +11,8 @@ It then fits the same model to the whole cohort and to the enrolled men:
 
 {{< include _subfiles/logistic-regression/_setup-logistic-case-control.qmd >}}
 
+The case-control [sample](@sds:def-sample) has all `r n_with_chd` men who developed CHD,
+and `r n_without_chd` of the other men.
 Each man who did not develop CHD had [probability](@pds:def-probability) `r p_noncase` of being enrolled.
 The [ratio](@mds:def-ratio) of the two sampling probabilities, $s_1 / s_0$, is `r sampling_ratio`.
 So @thm-logistic-case-control gives two conclusions:
@@ -25,7 +27,7 @@ and @fig-logistic-case-control shows their [log-odds](#def-logodds) of CHD.
 {{< include _subfiles/logistic-regression/_tbl-logistic-case-control.qmd >}}
 
 The two slopes are close,
-and the [difference between](@mds:def-signed-difference) them is less than half of the [standard error](@sds:def-SE) in the [sample](@sds:def-sample).
+and the [difference between](@mds:def-signed-difference) them is less than half of the [standard error](@sds:def-SE) in the sample.
 The intercept terms are far apart.
 Subtracting `r round(log_sampling_ratio, 2)` from the sample's intercept term brings it close to the cohort's.
 
