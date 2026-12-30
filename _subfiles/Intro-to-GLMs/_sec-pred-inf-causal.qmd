@@ -22,7 +22,8 @@ To make them smaller, we can include more predictors that help and combine them 
 {{< slidebreak >}}
 
 **[Statistical inference](@sds:def-inference)** also studies how $\Outvar$ depends on $\Predvar_1, \ldots, \Predvar_p$,
-but its goal is to understand the association, not to forecast [outcomes](#def-outcome).
+but its goal is to understand the association,
+not to forecast [outcomes](#def-outcome).
 It asks these questions
 [@james2021islr2e, p. 19]:
 
@@ -60,7 +61,8 @@ The [potential outcomes](#def-potential-outcomes) framework makes this idea prec
 @rubin1974estimating, pp. 688--701;
 @vittinghoff2e, p. 332]:
 
-- Each person has one potential outcome for each treatment, and it is not [random](@pds:def-random-variable).
+- Each person has one potential outcome for each treatment,
+  and it is not [random](@pds:def-random-variable).
   So their [individual causal effect](#def-individual-causal-effect) is not random either. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
 - We are uncertain about that effect because we can [observe](@pds:def-realization) only one potential outcome per person,
   and because the effect can vary from person to person.
