@@ -1,16 +1,17 @@
 ::: {#tbl-glm-links}
 
-Name     | Domain              | Range               | Link Function               | Inverse Link Function
----------| ------------------- | ------------------- | --------------------------- | --------------------------------
-identity | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\eta = \mu$                | $\mu = \eta$
-log      | $(0,\infty)$        | $(-\infty, \infty)$ | $\eta = \logf{\mu}$          | $\mu = \exp{\eta}$
-inverse  | $(0, \infty)$       | $(0,\infty)$        | $\eta = 1/\mu$              | $\mu = 1/\eta$
-logit    | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \logf{\mu/(1-\mu)}$ | $\mu = \exp{\eta}/(1+\exp{\eta})$
-probit   | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \Phi^{-1}(\mu)$     | $\mu = \Phi(\eta)$
-cloglog  | $(0,1)$             | $(-\infty, \infty)$ | $\eta = \logf{-\logf{1-\mu}}$ | $\mu = {1-\exp{-\exp{\eta}}}$
-1/mu^2   | $(0,\infty)$        | $(0, \infty)$       | $\eta = 1/\mu^2$            | $\mu = 1/\sqrt{\eta}$
-sqrt     | $(0,\infty)$        | $(0,\infty)$        | $\eta = \sqrt{\mu}$         | $\mu = \eta^2$
+Name       | [Domain](@mcs:def-domain) | [Range](@mcs:def-range) | [Link Function](#def-link-function) | [Inverse Link Function](#def-inverse-link)
+---------- | ------------------- | ------------------- | ----------------------------------- | ---------------------------------------------
+`identity` | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\lincomp = \mean$                  | $\mean = \lincomp$
+`log`      | $(0,\infty)$        | $(-\infty, \infty)$ | $\lincomp = \logf{\mean}$           | $\mean = \expf{\lincomp}$
+`inverse`  | $(0, \infty)$       | $(0,\infty)$        | $\lincomp = 1/\mean$                | $\mean = 1/\lincomp$
+`logit`    | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \logf{\mean/(1-\mean)}$ | $\mean = \expf{\lincomp}/(1+\expf{\lincomp})$
+`probit`   | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \invn{\Phi}(\mean)$     | $\mean = \Phi(\lincomp)$
+`cloglog`  | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \logf{-\logf{1-\mean}}$ | $\mean = 1-\expf{-\expf{\lincomp}}$
+`1/mu^2`   | $(0,\infty)$        | $(0, \infty)$       | $\lincomp = 1/\mean^2$              | $\mean = 1/\sqrt{\lincomp}$
+`sqrt`     | $(0,\infty)$        | $(0,\infty)$        | $\lincomp = \sqrt{\mean}$           | $\mean = \lincomp^2$
 
-Link functions available in R's `glm()`, where $\eta \eqdef \reglincomb = g(\mu)$
+Link functions available in R's `glm()`.
+Each one takes the [mean](@pds:def-cond-expectation) $\mean$ to the [linear predictor](#def-linear-predictor) $\lincomp$.
 
 :::
