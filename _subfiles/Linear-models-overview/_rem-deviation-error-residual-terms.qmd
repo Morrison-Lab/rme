@@ -1,8 +1,8 @@
 :::{#rem-deviation-error-residual-terms}
 #### Other sources use "error" for a deviation
 
-Sources do not all use the words "deviation", "error", and "residual" in the same way.
-These notes use them as follows:
+Sources do not all use the same words for the quantities in this section.
+These notes use the following terms:
 
 - A **[deviation](#def-deviation-subpop-mean)** is an [observed value](@pds:def-realization) minus its [population mean](@pds:def-expectation),
   usually the mean given the [covariates](#def-predictors).
