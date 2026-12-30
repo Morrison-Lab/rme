@@ -1,0 +1,11 @@
+:::{#rem-conditional-coefficients}
+#### Conditional coefficients
+
+The [fixed-effect](#def-fixed-effect) [coefficients](#def-linear-predictor) in a [GLMM](#def-glmm) are **conditional** on the [random effect](#def-random-effect):
+according to @prp-within-group-or, they compare [odds](#def-odds) within the same group.
+Because the [logit](#def-logit-fn) [link](#def-link-function) is nonlinear,
+these coefficients are not in general the [logarithms](@mds:def-natural-log) of population-averaged [odds ratios](#def-OR)
+[@dobson4e, Chapter 11].
+@exm-marginal-model computes both odds ratios for the herds in @exm-cbpp.
+
+:::

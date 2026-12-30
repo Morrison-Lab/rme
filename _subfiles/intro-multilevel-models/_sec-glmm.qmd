@@ -6,56 +6,36 @@
 
 {{< slidebreak >}}
 
-For a [binary outcome](@sds:def-binary) with [random intercept terms](#def-one-way-re),
-the [GLMM](#def-glmm) is
-
-$$
-\logf{\frac{\pi_{ij}}{1 - \pi_{ij}}} = \tp{\vx_{ij}}\vb + \alpha_j,
-\qquad
-\alpha_j \siid \ndist{0, \sigma_\alpha^2}
-$$ {#eq-glmm}
-
-[@dobson4e, Chapter 11; @gelman2006data, Chapter 14].
-Each group's [odds](#def-odds) are multiplied by $\expf{\alpha_j}$,
-so about 95% of groups have odds within a factor of
-$\expf{\pm 2\sigma_\alpha}$ of the odds for a typical group
-[@rocke2021epi204].
+{{< include _subfiles/intro-multilevel-models/_def-random-intercept-logistic.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-cbpp}
-#### Contagious bovine pleuropneumonia
+{{< include _subfiles/intro-multilevel-models/_exm-cbpp.qmd >}}
 
-The `cbpp` data in the `lme4` package [@bates2015lme4]
-record the number of new cases of contagious bovine pleuropneumonia
-in 15 herds of zebu cattle in Ethiopia,
-each observed in up to four periods.
-The herds are a sample of all herds,
-so we model herd as a random effect and period as a [fixed effect](#def-fixed-effect):
+{{< slidebreak >}}
 
-```{r}
-#| label: cbpp-glmer
-#| code-fold: show
-cbpp_glmer <- glmer(
-  cbind(incidence, size - incidence) ~ period + (1 | herd),
-  family = binomial,
-  data = cbpp
-)
-summary(cbpp_glmer)$coefficients
-VarCorr(cbpp_glmer)
-```
+{{< include _subfiles/intro-multilevel-models/_prp-group-odds.qmd >}}
 
-The estimated herd [standard deviation](@pds:def-sd) is $\est\sigma_\alpha \approx 0.642$,
-so about 95% of herds have odds of a new case between
-$\expf{-2 \times 0.642} \approx 0.28$ and $\expf{2 \times 0.642} \approx 3.6$
-times those of a typical herd.
-Holding herd fixed,
-the odds of a new case in period 4 are
-$\expf{-1.58} \approx 0.21$ times the odds in period 1.
-:::
+{{< slidebreak >}}
 
-The fixed-effect coefficients in a GLMM are **conditional** on the random effect:
-they compare odds within the same group.
-Because the [logit](#def-logit-fn) link is nonlinear,
-these coefficients are not the same as population-averaged [odds ratios](#def-OR)
-[@dobson4e, Chapter 11].
+{{< include _subfiles/intro-multilevel-models/_exm-group-odds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_prp-group-odds-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-group-odds-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_prp-within-group-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-within-group-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_rem-conditional-coefficients.qmd >}}

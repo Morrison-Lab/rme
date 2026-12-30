@@ -1,0 +1,36 @@
+:::{#prp-within-group-or}
+#### The odds ratio within a group is free of the random effect
+
+In the [random-intercept logistic regression model](#def-random-intercept-logistic),
+take two [observations](@sds:def-observation) $i$ and $k$ from the same group $j$.
+Their [odds ratio](#def-OR) depends on their [covariate patterns](@sds:def-covariate-pattern) $\vx_{ij}$ and $\vx_{kj}$,
+but not on the [random effect](#def-random-effect) $\alpha_j$ of the group:
+
+$$
+\frac{\odds_{ij}}{\odds_{kj}} = \expf{\dprod{\paren{\vx_{ij} - \vx_{kj}}}{\vb}} % <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference -->
+$$ {#eq-within-group-or}
+
+:::
+
+::: proof
+
+$$
+\ba
+\frac{\odds_{ij}}{\odds_{kj}}
+&= \frac{\expf{\alpha_j} \cd \expf{\dprod{\vx_{ij}}{\vb}}}{\expf{\alpha_j} \cd \expf{\dprod{\vx_{kj}}{\vb}}}
+&& \text{(odds in group } j\text{)}
+\\
+&= \frac{\expf{\dprod{\vx_{ij}}{\vb}}}{\expf{\dprod{\vx_{kj}}{\vb}}}
+&& \text{(cancel } \expf{\alpha_j}\text{)}
+\\
+&= \expf{\dprod{\vx_{ij}}{\vb} - \dprod{\vx_{kj}}{\vb}}
+&& \text{(ratio of exponentials)}
+\\
+&= \expf{\dprod{\paren{\vx_{ij} - \vx_{kj}}}{\vb}} % <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference -->
+&& \text{(factor out } \vb\text{)}
+\ea
+$$ {#eq-within-group-or-proof}
+
+The first line of @eq-within-group-or-proof uses @prp-group-odds for both [observations](@sds:def-observation).
+
+:::
