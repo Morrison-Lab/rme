@@ -10,7 +10,8 @@ without the adjustment for baseline LDL. <!-- check-term-links: allow: "baseline
 The hormone therapy arm has `r sum(missing_ht)` missing values among its `r format(length(missing_ht), big.mark = ",")` women.
 According to @thm-delta-shift,
 adding 50 mg/dL to those values moves the arm's [mean](@sds:def-sample-mean) by
-50 × `r sum(missing_ht)` / `r length(missing_ht)` = `r sprintf("%.1f", 50 * missing_share)` mg/dL.
+50 mg/dL times the [proportion](@mds:def-proportion) missing,
+which is `r sprintf("%.1f", 50 * missing_share)` mg/dL.
 The placebo arm keeps its mean,
 so the [difference](@mds:def-signed-difference) between the arms moves by the same amount.
 
