@@ -21,7 +21,7 @@ $$
 && \text{(definition of } \Lik_T \text{)}
 \\
 &= \sb{\haz_T(\outvar)\, \surv_T(\outvar)}^d \cd \surv_T(\outvar)^{1-d}
-&& \text{(density as hazard times survival)}
+&& \text{(hazard times survival)}
 \\
 &= \haz_T(\outvar)^d \cd \surv_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}
 && \text{(power of a product)}

@@ -29,7 +29,8 @@ $$
 $$ {#eq-loglik-noninformative-censoring}
 
 By the second condition in @def-noninformative-censoring,
-the last term does not involve $\th_T$, so its [derivative](@mds:def-derivative) is 0:
+the last term does not involve $\th_T$,
+so its [derivative](@mds:def-derivative) is 0:
 
 $$
 \ba

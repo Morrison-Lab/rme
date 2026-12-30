@@ -18,13 +18,18 @@ and $\pf{T > \outvar, C = \outvar}$ is the density of $C$ at $\outvar$ among peo
 
 ::: proof
 **If $d = 1$:**
-then $T \le C$, so $T = \outvar$ and $C \ge \outvar$.
-Since $C$ is [continuous](@pds:def-continuous-rv), $C = \outvar$ has [probability](@pds:def-probability) 0,
+then $T \le C$,
+so $T = \outvar$ and $C \ge \outvar$.
+Since $C$ is [continuous](@pds:def-continuous-rv),
+$C = \outvar$ has [probability](@pds:def-probability) 0,
 and the [likelihood](@sds:def-lik) is $\pf{T = \outvar, C > \outvar}$.
-This value is @eq-lik-followup-and-status with $d = 1$, because the second factor has the [power](@mds:def-power) 0.
+This value is @eq-lik-followup-and-status with $d = 1$,
+because the second factor has the [power](@mds:def-power) 0.
 
 **If $d = 0$:**
-then $T > C$, so $C = \outvar$ and $T > \outvar$.
+then $T > C$,
+so $C = \outvar$ and $T > \outvar$.
 The [likelihood](@sds:def-lik) is $\pf{T > \outvar, C = \outvar}$.
-This value is @eq-lik-followup-and-status with $d = 0$, because the first factor has the power 0.
+This value is @eq-lik-followup-and-status with $d = 0$,
+because the first factor has the power 0.
 :::
