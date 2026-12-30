@@ -14,7 +14,7 @@ $$ {#eq-one-way-re}
 where:
 
 - $\mean$ is the overall [mean](@pds:def-expectation);
-- $\alpha_i \siid \ndist{0, \sigma_\alpha^2}$ is the random effect of group $i$;
+- $\alpha_i \siid \ndist{0, \sigma_\alpha^2}$ is the [random effect](#def-random-effect) of group $i$;
 - $\epsilon_{ij} \siid \ndist{0, \sigma^2}$ is the within-group [error](@pds:def-deviation-pop-mean);
 - the $\alpha_i$s and the $\epsilon_{ij}$s are [mutually independent](@pds:def-indpt).
 

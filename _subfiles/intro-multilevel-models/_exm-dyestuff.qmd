@@ -1,7 +1,7 @@
 :::{#exm-dyestuff}
 #### Batches of dyestuff
 
-<!-- no-figure: @fig-dyestuff-vc plots these yields -->
+<!-- no-figure: the example prints six means -->
 
 The `Dyestuff` [data](@sds:def-data-set) in the `lme4` package [@bates2015lme4]
 record the yield of dyestuff (in grams of standard color)
