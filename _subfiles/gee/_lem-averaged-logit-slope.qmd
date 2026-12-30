@@ -28,7 +28,7 @@ $$ {#eq-averaged-logit-slope}
 The derivative of the [expit function](#def-expit) is positive and never more than $1/4$,
 whatever the [random effect](#def-random-effect) is.
 With such a bound, <!-- check-term-links: allow: the bound is the number 1/4 in the previous sentence -->
-the Leibniz integral rule [@wikipedia_leibniz_integral_rule] lets us [differentiate](@mds:def-derivative) inside the [expectation](@pds:def-expectation):
+the Leibniz [integral](@mds:def-riemann-integral) rule [@wikipedia_leibniz_integral_rule] lets us [differentiate](@mds:def-derivative) inside the [expectation](@pds:def-expectation):
 
 $$
 \ba
