@@ -13,12 +13,16 @@ with body mass index as its only [predictor](#def-predictors).
 According to @thm-adjusted-r2-f,
 the [adjusted $R^2$](@sds:def-adjusted-r-squared) increases exactly when the [F-statistic](@sds:def-partial-f-test) is larger than 1:
 
-- Adding glucose makes it smaller, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[1])`.
-- Adding waist circumference makes it larger, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[2])`.
-- Adding systolic blood pressure makes it larger too, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[3])`.
+- Adding glucose makes it smaller,
+  because $F$ is `r sprintf("%.2f", ldl_gains$f_value[1])`.
+- Adding waist circumference makes it larger,
+  because $F$ is `r sprintf("%.2f", ldl_gains$f_value[2])`.
+- Adding systolic blood pressure makes it larger too,
+  because $F$ is `r sprintf("%.2f", ldl_gains$f_value[3])`.
 
 The [p-value](@sds:def-p-value) for waist circumference is `r sprintf("%.2f", ldl_gains$p_value[2])`.
-So the adjusted $R^2$ can increase even when the F-test is far from rejecting the [null hypothesis](@sds:def-null-hypothesis).
+So the adjusted $R^2$ can increase
+even when the F-test is far from rejecting the [null hypothesis](@sds:def-null-hypothesis).
 An F-test at the 5% [significance level](@sds:def-significance-level) needs $F$ to be larger than `r sprintf("%.2f", ldl_f_cutoff)` here.
 
 :::

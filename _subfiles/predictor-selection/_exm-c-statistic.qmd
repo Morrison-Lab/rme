@@ -43,7 +43,8 @@ $$ {#eq-c-statistic-estimate}
 
 - There are `r format(n_pairs, big.mark = ",")` pairs.
 - The man with the event has the larger [predicted probability](@sds:def-predicted-probability) in `r format(n_larger, big.mark = ",")` pairs.
-- The two men have the same age in `r format(n_equal, big.mark = ",")` pairs, and so the same predicted probability.
+- The two men have the same age in `r format(n_equal, big.mark = ",")` pairs,
+  and so the same predicted probability.
 
 The [estimated](@sds:def-estimate) C-statistic is `r sprintf("%.3f", c_age)`.
 

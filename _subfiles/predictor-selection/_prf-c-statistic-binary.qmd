@@ -7,14 +7,17 @@ and it predicts 0 for person $j$ with probability $\spec$.
 The two people are [independent](@pds:def-indpt),
 so the probabilities multiply.
 
-The [prediction](@pds:def-prediction) for person $i$ is larger only if it is 1 and the prediction for person $j$ is 0:
+The [prediction](@pds:def-prediction) for person $i$ is larger
+only if it is 1
+and the prediction for person $j$ is 0:
 
 $$
 \condPr{\est{\Outvar}_i > \est{\Outvar}_j}{\Outvar_i = 1, \Outvar_j = 0}
 = \sens \cdot \spec
 $$ {#eq-c-statistic-binary-larger}
 
-The two predictions are equal if both are 1 or both are 0:
+The two predictions are equal
+if both are 1 or both are 0:
 
 $$
 \condPr{\est{\Outvar}_i = \est{\Outvar}_j}{\Outvar_i = 1, \Outvar_j = 0}

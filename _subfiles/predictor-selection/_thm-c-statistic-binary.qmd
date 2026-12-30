@@ -4,7 +4,7 @@
 
 Suppose that a rule [predicts](@pds:def-prediction) a [binary outcome](@sds:def-binary) by $\est{\Outvar}$,
 which is 1 or 0,
-and use $\est{\Outvar}$ as the [predicted probability](@sds:def-predicted-probability) $\eprob$.
+and let its [predicted probability](@sds:def-predicted-probability) $\eprob$ be $\est{\Outvar}$.
 Then the [C-statistic](#def-c-statistic) $C$ of the rule is the average of its [sensitivity](@sds:def-sensitivity) and its [specificity](@sds:def-specificity),
 which is its [balanced accuracy](@lds:def-balanced-accuracy) $\balacc$:
 

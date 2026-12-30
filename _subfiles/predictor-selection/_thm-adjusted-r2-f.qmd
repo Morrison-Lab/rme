@@ -7,7 +7,8 @@ be [fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols) to 
 Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the smaller and the [larger model](@sds:def-nested-regression-models).
 Suppose that:
 
-- the larger model has $p$ [predictors](#def-predictors), and the smaller model has $q$ fewer
+- the larger model has $p$ [predictors](#def-predictors),
+  and the smaller model has $q$ fewer
 - the number of observations $\nobs$ is larger than $p + 1$
 - the larger model does not fit perfectly, so that $\RSS_1$ is positive
 

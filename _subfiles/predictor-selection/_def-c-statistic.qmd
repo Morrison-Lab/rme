@@ -19,5 +19,5 @@ C \eqdef {} & \condPr{\eprob_i > \eprob_j}{\Outvar_i = 1, \Outvar_j = 0}
 \ea
 $$ {#eq-c-statistic}
 
-[@vittinghoff2e, p. 397].
+[@vittinghoff2e, p. 397; @wikipedia_receiver_operating_characteristic].
 :::
