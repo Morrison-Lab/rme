@@ -1,0 +1,42 @@
+:::{#exm-or-sampled}
+
+#### A sample that changes the odds ratio
+
+<!-- no-figure: the example computes one number from four others, so there is no curve or data to plot -->
+
+Suppose that a [case-control study](@sds:def-case-control-study) of the women in @exm-oc-mi
+finds every OC user who had an MI,
+but only half of the non-users who had one.
+Suppose also that it enrolls each woman who had no MI
+with [probability](@pds:def-probability) `r p_sample_controls`.
+
+```{r}
+#| label: or-sampled-numbers
+#| include: false
+# p_sample_controls comes from _exm-odds-sampled.qmd,
+# and ror_MI_given_OC comes from _exm-or-inv-MI.qmd
+p_sample_cases_nonusers <- 0.5
+or_sampling_factor <-
+  (1 * p_sample_controls) / (p_sample_controls * p_sample_cases_nonusers)
+or_sampled_biased <- ror_MI_given_OC * or_sampling_factor
+```
+
+According to @thm-or-sampled, the [odds ratio](#def-OR) in this [sample](@sds:def-sample) is:
+
+$$
+\ba
+\ror(MI \given OC, S)
+&= \ror(MI \given OC) \cd
+\frac{1 \cd `r p_sample_controls`}{`r p_sample_controls` \cd `r p_sample_cases_nonusers`}
+\\ &\quad \text{(substitute the four probabilities)}
+\\ &= \ror(MI \given OC) \cd `r or_sampling_factor`
+\\ &\quad \text{(divide)}
+\\ &\approx `r round(or_sampled_biased, 2)`
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-or-sampled-biased}
+
+The odds ratio in the population is about `r round(ror_MI_given_OC, 2)`,
+so this sample doubles it.
+
+:::

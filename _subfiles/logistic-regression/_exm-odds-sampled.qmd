@@ -1,0 +1,43 @@
+:::{#exm-odds-sampled}
+
+#### Odds of MI in a case-control sample
+
+<!-- no-figure: the example computes two numbers from three others, so there is no curve or data to plot -->
+
+Treat the women of @exm-oc-mi as the [population](@sds:def-population).
+Suppose that a [case-control study](@sds:def-case-control-study) enrolls:
+
+- every woman who had an MI;
+- each woman who had no MI with [probability](@pds:def-probability) `r p_sample_controls`.
+
+```{r}
+#| label: odds-sampled-numbers
+#| include: false
+# odds_MI_OC comes from _exm-or-inv-MI.qmd
+p_sample_controls <- 0.01
+odds_MI_OC_sampled <- odds_MI_OC * 1 / p_sample_controls # nolint: object_name_linter
+risk_MI_OC <- odds_MI_OC / (1 + odds_MI_OC) # nolint: object_name_linter
+risk_MI_OC_sampled <- odds_MI_OC_sampled / (1 + odds_MI_OC_sampled) # nolint: object_name_linter
+```
+
+By @eq-odds-sampled, the [odds](#def-odds) of MI among the sampled OC users are:
+
+$$
+\ba
+\odds(MI \given OC, S)
+&= \odds(MI \given OC) \cd \frac{\condPr{S}{MI, OC}}{\condPr{S}{\neg MI, OC}}
+\\ &\quad \text{(odds in a sample)}
+\\ &= \frac{`r n_MI_OC`}{`r n_nMI_OC`} \cd \frac{1}{`r p_sample_controls`}
+\\ &\quad \text{(substitute)}
+\\ &\approx `r round(odds_MI_OC_sampled, 3)`
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-odds-sampled-oc}
+
+These odds are `r 1 / p_sample_controls` times the odds in the population.
+The [risk](#def-risk-epi) changes too:
+it is about `r round(risk_MI_OC, 4)` among all OC users
+but about `r round(risk_MI_OC_sampled, 2)` among the sampled ones.
+So the risk in the sample says little about the risk in the population.
+
+:::

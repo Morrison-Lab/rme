@@ -1,0 +1,20 @@
+:::{#exm-exposure-OR-oc-mi}
+
+#### Exposure odds ratio in the OC-MI study
+
+<!-- no-figure: the example names a ratio and computes no curve or data to plot -->
+
+For the OC-MI study,
+the estimated [exposure odds ratio](#def-exposure-OR) is:
+
+$$
+\eror(OC \given MI) =
+\frac{\eodds(OC \given MI)}{\eodds(OC \given \neg MI)}
+$$ {#eq-exposure-or-oc-mi}
+
+The [disease odds ratio](#def-disease-OR) has the same value,
+because @thm-or-swap lets us swap the two events:
+
+$$\eror(MI \given OC) = \eror(OC \given MI)$$ {#eq-exposure-or-equals-disease-or}
+
+:::

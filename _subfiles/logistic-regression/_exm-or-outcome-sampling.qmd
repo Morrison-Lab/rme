@@ -1,0 +1,25 @@
+:::{#exm-or-outcome-sampling}
+
+#### The odds ratio in the case-control sample
+
+<!-- no-figure: the example computes one number from four others, so there is no curve or data to plot -->
+
+In the study of @exm-odds-sampled,
+the chance of being enrolled depends on whether a woman had an MI,
+but not on whether she used OCs.
+Both [odds](#def-odds) of MI are `r 1 / p_sample_controls` times as large as in the [population](@sds:def-population),
+so their [ratio](@mds:def-ratio) stays the same:
+
+$$
+\ba
+\ror(MI \given OC, S)
+&= \frac{`r 1 / p_sample_controls` \cd \odds(MI \given OC)}{`r 1 / p_sample_controls` \cd \odds(MI \given \neg OC)}
+\\ &\quad \text{(odds in a sample)}
+\\ &= \frac{\odds(MI \given OC)}{\odds(MI \given \neg OC)}
+\\ &\quad \text{(cancel the common factor)}
+\\ &\approx `r round(ror_MI_given_OC, 2)`
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-or-outcome-sampling-oc}
+
+:::

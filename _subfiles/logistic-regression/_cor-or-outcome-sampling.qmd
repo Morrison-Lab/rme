@@ -1,0 +1,41 @@
+:::{#cor-or-outcome-sampling}
+
+#### The odds ratio is unchanged when sampling depends only on the outcome
+
+In @thm-or-sampled,
+suppose also that the [probability](@pds:def-probability) of being sampled
+depends on whether a person has the disease,
+but not on whether the person was exposed:
+
+- $\condPr{S}{D, E} = \condPr{S}{D, \neg E}$;
+- $\condPr{S}{\neg D, E} = \condPr{S}{\neg D, \neg E}$.
+
+Then the [disease odds ratio](#def-disease-OR) among the sampled people
+is the disease odds ratio in the [population](@sds:def-population):
+
+$$
+\ror(D \given E, S) = \ror(D \given E)
+$$ {#eq-or-outcome-sampling}
+
+:::
+
+::: proof
+Start from @eq-or-sampled:
+
+$$
+\ba
+\ror(D \given E, S)
+&= \ror(D \given E) \cd
+\frac{\condPr{S}{D, E} \cd \condPr{S}{\neg D, \neg E}}{\condPr{S}{\neg D, E} \cd \condPr{S}{D, \neg E}}
+\\ &\quad \text{(odds ratio in a sample)}
+\\ &= \ror(D \given E) \cd
+\frac{\condPr{S}{D, \neg E} \cd \condPr{S}{\neg D, \neg E}}{\condPr{S}{\neg D, \neg E} \cd \condPr{S}{D, \neg E}}
+\\ &\quad \text{(sampling ignores exposure)}
+\\ &= \ror(D \given E) \cd 1
+\\ &\quad \text{(numerator equals denominator)}
+\\ &= \ror(D \given E)
+\\ &\quad \text{(multiply by 1)}
+\ea
+$$ {#eq-prf-or-outcome-sampling}
+
+:::

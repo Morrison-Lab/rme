@@ -1,0 +1,50 @@
+:::{#thm-or-sampled}
+
+#### The odds ratio in a sample is the population odds ratio times a sampling factor
+
+Let $D$ and $E$ be two [events](@pds:def-event) in a [population](@sds:def-population),
+and let $S$ be the event that a person is in the [sample](@sds:def-sample).
+Suppose that sampled people of all four kinds
+($D$ or not, with $E$ or not)
+have positive [probability](@pds:def-probability).
+Then the [disease odds ratio](#def-disease-OR) among the sampled people
+is the disease odds ratio in the population,
+times a factor made of the four probabilities of being sampled:
+
+$$
+\ror(D \given E, S)
+= \ror(D \given E) \cd
+\frac{\condPr{S}{D, E} \cd \condPr{S}{\neg D, \neg E}}{\condPr{S}{\neg D, E} \cd \condPr{S}{D, \neg E}}
+$$ {#eq-or-sampled}
+
+:::
+
+::: proof
+Start from @def-disease-OR, applied to the sampled people:
+
+$$
+\ba
+\ror(D \given E, S)
+&= \frac{\odds(D \given E, S)}{\odds(D \given \neg E, S)}
+\\ &\quad \text{(definition of the disease odds ratio)}
+\\ &= \frac{
+  \odds(D \given E) \cd \condPr{S}{D, E} / \condPr{S}{\neg D, E}
+}{
+  \odds(D \given \neg E) \cd \condPr{S}{D, \neg E} / \condPr{S}{\neg D, \neg E}
+}
+\\ &\quad \text{(odds in a sample, with } E \text{ and with } \neg E \text{)}
+\\ &= \frac{\odds(D \given E)}{\odds(D \given \neg E)} \cd
+\frac{\condPr{S}{D, E} / \condPr{S}{\neg D, E}}{\condPr{S}{D, \neg E} / \condPr{S}{\neg D, \neg E}}
+\\ &\quad \text{(split the fraction)}
+\\ &= \frac{\odds(D \given E)}{\odds(D \given \neg E)} \cd
+\frac{\condPr{S}{D, E} \cd \condPr{S}{\neg D, \neg E}}{\condPr{S}{\neg D, E} \cd \condPr{S}{D, \neg E}}
+\\ &\quad \text{(multiply by the reciprocal)}
+\\ &= \ror(D \given E) \cd
+\frac{\condPr{S}{D, E} \cd \condPr{S}{\neg D, \neg E}}{\condPr{S}{\neg D, E} \cd \condPr{S}{D, \neg E}}
+\\ &\quad \text{(definition of the disease odds ratio)}
+\ea
+$$ {#eq-prf-or-sampled}
+
+The second step uses @prp-odds-sampled twice:
+once as stated, and once with $\neg E$ in place of $E$.
+:::
