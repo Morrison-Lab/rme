@@ -2,7 +2,7 @@
 Now, let's define ***how*** the hazard function depends on covariates.
 We typically use a log link to model the relationship between
 the hazard function, $\condhaz{t}{\vx}$, and
-the linear component, $\condloghaz{t}{\vx}$,
+the [linear component](#def-linear-predictor), $\condloghaz{t}{\vx}$,
 as in Poisson models ([models for count outcomes](count-regression.qmd));
 specifically:
 

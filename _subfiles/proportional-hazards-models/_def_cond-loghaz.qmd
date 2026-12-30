@@ -8,7 +8,7 @@
 The **conditional log-hazard function**,
 or **conditional log-hazard**,
 is the [natural logarithm](@mds:def-natural-log) of the [conditional hazard function](#def-cond-hazard).
-It is denoted $\condloghaz{t}{\vx}$:
+It is [denoted](@mcs:def-denotes) $\condloghaz{t}{\vx}$:
 
 $$
 \condloghaz{t}{\vx} \eqdef \logf{\condhaz{t}{\vx}}

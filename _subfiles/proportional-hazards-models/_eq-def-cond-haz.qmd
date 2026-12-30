@@ -1,3 +1,0 @@
-$$
-\condhaz{t}{\vx} \eqdef \condp{T = t}{T \ge t, \vX = \vx}
-$$ {#eq-def-cond-haz}

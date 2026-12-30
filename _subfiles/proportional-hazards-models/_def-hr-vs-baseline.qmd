@@ -4,12 +4,12 @@
 <!-- wiktionary-link: no-entry: hazard ratio versus baseline, hazard factor -->
 The **hazard ratio versus baseline**, or **hazard factor**,
 for [covariate pattern](@sds:def-covariate-pattern) $\vx$ at time $t$,
-denoted $\hazfactorf{t \given \vx}$,
+[denoted](@mcs:def-denotes) $\hazfactorf{t \given \vx}$,
 is the [hazard ratio](#def-hazard-ratio)
 comparing $\vx$ to the covariate pattern $\vzero$ of the [baseline hazard](#def-base-hazard):
 
 $$
-\hazfactorf{t \given \vx} \eqdef \hrf{t \given \vx : \vzero}
+\hazfactor\paren{t \given \vx} \eqdef \hrf{t \given \vx : \vzero}
 $$ {#eq-def-hr-vs-0}
 
 :::
