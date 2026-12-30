@@ -14,7 +14,7 @@ $$
 \end{cases}
 $$ {#eq-exp-survfn}
 
-If the rate is $0.5$ events per year,
+If the rate is $0.5$ per year,
 then the [probability](@pds:def-probability) of surviving for more than 2 years is $\survf{2} = \ef{-0.5 \cd 2}$,
 which is about `r round(exp(-0.5 * 2), 2)`.
 

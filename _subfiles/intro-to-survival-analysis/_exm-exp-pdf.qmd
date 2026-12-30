@@ -39,7 +39,7 @@ ggplot() +
     aes(col = "5"),
     fun = \(x) dexp(x, rate = 5)
   ) +
-  ylab("Density,\np(T=t)") +
+  ylab("Density,\nf(t)") +
   guides(col = guide_legend(title = expr(lambda))) +
   xlab("Time (t)") +
   xlim(0, 2.5) +
