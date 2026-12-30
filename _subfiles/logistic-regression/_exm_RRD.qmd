@@ -31,7 +31,7 @@ $$
 \ea
 $$ {#eq-exm-RRD}
 
-The [numerator](@mds:def-numerator) `r rd_OC` is the [risk difference](#def-RD) that @exm-RD estimates,
+The [numerator](@mds:def-numerator) `r rd_OC` is the [risk difference](#def-RD) that @exm-RD [estimates](@sds:def-estimate),
 and the [denominator](@mds:def-denominator) `r risk_no_oc_text` is the estimate $\eprobf{\neg OC}$ from @sol-compute-probs.
 
 @thm-rrd-vs-rr gives the same number from the [risk ratio](#def-RR) that @sol-exr-RR estimates:

@@ -16,10 +16,18 @@ is the [proportion](@mds:def-proportion) of that group who had an MI:
 
 $$
 \ba
-\eprobf{OC} &= \frac{13}{5000} = `r risk_oc_text`
+\eprobf{OC} &= \frac{13}{5000}
 \\
-\eprobf{\neg OC} &= \frac{7}{10000} = `r risk_no_oc_text`
+&= `r risk_oc_text`
 \ea
-$$ {#eq-sol-compute-probs}
+$$ {#eq-sol-prob-oc}
+
+$$
+\ba
+\eprobf{\neg OC} &= \frac{7}{10000}
+\\
+&= `r risk_no_oc_text`
+\ea
+$$ {#eq-sol-prob-no-oc}
 
 :::

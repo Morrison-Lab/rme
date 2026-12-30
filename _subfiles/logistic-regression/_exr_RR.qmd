@@ -6,6 +6,6 @@
 as $\eprobf{OC} = `r risk_oc_text`$ for OC users
 and as $\eprobf{\neg OC} = `r risk_no_oc_text`$ for non-users.
 
-Estimate the [risk ratio](#def-RR) of MI for OC users compared to non-users.
+[Estimate](@sds:def-estimate) the [risk ratio](#def-RR) of MI for OC users compared to non-users.
 
 :::
