@@ -1,0 +1,3 @@
+::: notes
+We can create [ordinal variables](@sds:def-ordinal-var) in R using the `ordered()` function^[or equivalently, `factor(ordered = TRUE)`].
+:::

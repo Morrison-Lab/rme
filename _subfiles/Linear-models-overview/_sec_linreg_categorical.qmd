@@ -72,7 +72,7 @@ We have forced the model to use a straight line for the three estimated means. M
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_categorical_notes-2.qmd >}}
 
-## Re-parametrize with no intercept
+## Re-parametrize with no intercept term {#re-parametrize-with-no-intercept}
 
 If you don't want the default and offset option, you can use "-1" like we've seen previously:
 

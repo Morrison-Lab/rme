@@ -1,0 +1,5 @@
+::: notes
+For ordinal variables, 
+we might want to use contrasts that respect the ordering of the categories.
+The default treatment contrasts don't account for ordering.
+:::

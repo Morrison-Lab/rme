@@ -18,18 +18,17 @@ format:
 
 <!-- check-sources-record: allow: this page holds two sections of the linear models chapter and adds no topic -->
 
-The [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter uses the variable `sex`,
-which has two levels.
-This page covers [categorical variables](@sds:def-categorical-var) with more than two levels,
-and [ordinal variables](@sds:def-ordinal-var),
-whose levels have an order.
+The [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter codes the two levels of the [categorical variable](@sds:def-categorical-var) `sex`
+with one [indicator variable](@sds:def-indicator-variable).
+A variable with more levels needs more than one such column,
+and an [ordinal variable](@sds:def-ordinal-var) has levels in an order that the coding can use.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
-- the [Gaussian linear regression model](Linear-models-overview.qmd#sec-understand-LMs)
+- the [Gaussian linear regression model](#sec-understand-LMs)
   and its [coefficients](#def-linear-predictor)
-- how to [fit it](Linear-models-overview.qmd#sec-est-LMs)
+- how to [fit it](#sec-est-LMs)
 :::
 
 # Categorical covariates with more than two levels

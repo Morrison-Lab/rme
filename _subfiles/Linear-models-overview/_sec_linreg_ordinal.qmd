@@ -1,86 +1,15 @@
-
 (c.f. @dobson4e §2.4.4)
 
 {{< slidebreak >}}
 
-::: notes
-We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) in R using the `ordered()` function^[or equivalently, `factor(ordered = TRUE)`].
-:::
-
-:::{#exm-ordinal-variable}
-
-The `hers` data [@vittinghoff2e] is available in the `rmb` package:
-
-```{r}
-hers <- rmb::hers |> haven::zap_labels()
-```
-
-::: {#tbl-hers-ordinal}
-
-```{r}
-#| code-fold: true
-hers |> head()
-```
-
-HERS data
-:::
-
-The `physact` variable records each participant's self-reported physical activity,
-relative to other women her age,
-on an ordered five-level scale
-(1 = much less active, …, 5 = much more active).
-We make it an ordered factor so that `lm()` uses polynomial contrasts,
-which respect the ordering,
-instead of the default treatment contrasts:
-
-```{r}
-hers <- hers |>
-  dplyr::mutate(physact_ord = ordered(physact))
-
-lm_physact <- lm(LDL ~ physact_ord, data = hers)
-```
-
-::: {#tbl-hers-ordinal-fit}
-
-```{r}
-#| code-fold: true
-lm_physact |>
-  parameters::model_parameters() |>
-  parameters::print_md()
-```
-
-Mean LDL by physical-activity level, using polynomial contrasts
-:::
-
-With polynomial contrasts,
-each coefficient summarizes a trend component across the ordered levels:
-the linear term measures the strength and direction of a straight-line (monotone) trend in mean LDL across the levels,
-and the quadratic and higher terms capture curvature.
-The contrasts are orthonormal, so the linear coefficient is scaled by the contrast normalization;
-it is not the raw change in mean LDL per level.
-Here the linear-trend coefficient is small and not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant),
-so these data show little evidence of a monotone association
-between physical-activity level and mean LDL cholesterol.
-
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_ordinal_notes-1.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-For ordinal variables, 
-we might want to use contrasts that respect the ordering of the categories.
-The default treatment contrasts don't account for ordering.
-:::
+{{< include _subfiles/Linear-models-overview/_exm-ordinal-variable.qmd >}}
 
-::: {.callout-note}
-## Working with ordinal variables
+{{< slidebreak >}}
 
-When working with [ordinal covariates](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) in linear models:
+{{< include _subfiles/Linear-models-overview/_sec_linreg_ordinal_notes-2.qmd >}}
 
-1. Use `ordered()` or `factor(ordered = TRUE)` to create the variable
-2. Consider using polynomial contrasts (`contr.poly`) which respect ordering
-3. Alternatively, treat the ordinal variable as numeric if equal spacing is reasonable
-4. Check `?codingMatrices::contr.diff` for additional contrast options
-
-See @dobson4e §2.4.4 for more details on contrasts for ordinal variables.
-:::
+{{< include _subfiles/Linear-models-overview/_sec_linreg_ordinal_callout.qmd >}}
