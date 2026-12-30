@@ -1,0 +1,31 @@
+:::{#exm-descriptive-vs-causal}
+#### Two questions about cows that eat grass
+
+<!-- no-figure: the example compares two questions, so there is no curve or data to plot -->
+
+Some cows in a herd eat grass all summer, and others eat hay.
+Let $\Predvar$ be a cow's diet,
+and let $\Outvar$ be its weight at the end of the summer.
+
+**Descriptive question.**
+How heavy will a cow be if it eats grass all summer?
+The answer is the [conditional distribution](@pds:def-cond-density) of weight among the cows that eat grass:
+
+$$
+\condp{\Outvar = \outvar}{\Predvar = \text{grass}}
+$$ {#eq-descriptive-cow-weight}
+
+We can [estimate](@sds:def-estimate) this distribution,
+because we can weigh the cows that eat grass.
+
+**Causal question.**
+How heavy would a cow be if we made it eat grass all summer?
+@eq-descriptive-cow-weight does not answer this question.
+We can weigh the cows that eat grass and the cows that eat hay,
+but we cannot see what the first group would have weighed on a diet of hay.
+They might not have weighed the same as the cows that we found eating hay:
+
+- The two groups might be of different breeds.
+- The way that each cow came to its diet might matter.
+  Perhaps the bigger cows chased the smaller ones off the grass.
+:::
