@@ -28,7 +28,7 @@ X^2
 && \text{(definition of the Pearson statistic)}
 \\
 &= \nevents \cd \frac{1}{\eodds} + \paren{\nobs - \nevents} \cd \eodds % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-&& \text{(add the squares for each outcome value)}
+&& \text{(square and add)}
 \\
 &= \nevents \cd \frac{\nobs - \nevents}{\nevents} + \paren{\nobs - \nevents} \cd \frac{\nevents}{\nobs - \nevents} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 && \text{(substitute for } \eodds \text{)}
