@@ -1,0 +1,18 @@
+:::{#cor-adjustment-precision}
+#### Adjustment is more precise exactly when the residual variance shrinks by more than the variance inflation factor
+
+Under the conditions of @thm-adjusted-se-ratio,
+the adjusted [estimate](@sds:def-estimate) $\eb_1$ has a smaller [estimated standard error](@sds:def-estimated-standard-error) than the unadjusted estimate $\eb_0$
+[if and only if](@mcs:def-biconditional):
+
+$$
+\text{VIF} < \frac{\es_0^2}{\es_1^2}
+$$ {#eq-adjustment-precision}
+:::
+
+:::{.proof}
+Standard errors are positive,
+so the adjusted one is smaller exactly when the squared [ratio](@mds:def-ratio) in @eq-adjusted-se-ratio is less than 1.
+That ratio is $\text{VIF}$ multiplied by $\es_1^2 / \es_0^2$.
+Dividing both sides of the inequality by $\es_1^2 / \es_0^2$, which is positive, gives @eq-adjustment-precision.
+:::

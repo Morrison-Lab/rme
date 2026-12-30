@@ -1,0 +1,35 @@
+::: {#tbl-adjustment-precision-hers}
+
+```{r}
+#| label: adjustment-precision-hers
+#| code-fold: true
+
+ht_fits <- list(
+  Unadjusted = ldl1_unadjusted,
+  Adjusted = ldl1_adjusted
+)
+ht_sigma <- purrr::map_dbl(ht_fits, sigma)
+ht_headings <- c(
+  "Model",
+  "Difference for hormone therapy (mg/dL)",
+  "Standard error (mg/dL)",
+  "Residual standard deviation (mg/dL)"
+)
+ht_rows <- ht_fits |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "model") |>
+  dplyr::filter(term == "HTHT")
+ht_se <- ht_rows$std.error
+se_ratio <- ht_se[2] / ht_se[1]
+stopifnot(abs(se_ratio^2 - squared_se_ratio) < 1e-8)
+
+ht_rows |>
+  dplyr::mutate(residual_sd = ht_sigma) |>
+  dplyr::select(model, estimate, std.error, residual_sd) |>
+  knitr::kable(digits = 2, col.names = ht_headings)
+```
+
+[Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS),
+with and without adjustment for baseline LDL cholesterol.
+
+:::

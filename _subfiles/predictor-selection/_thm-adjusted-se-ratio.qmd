@@ -1,0 +1,54 @@
+:::{#thm-adjusted-se-ratio}
+#### Adjustment multiplies the squared standard error by a ratio of residual variances and by the variance inflation factor
+
+Fit two [linear regression models](#def-lm-general-form) to the same [observations](@sds:def-observation) by [least squares](@sds:def-ols),
+each with an [intercept term](@sds:def-slr-intercept).
+The unadjusted model has only the primary [predictor](#def-predictors).
+The adjusted model has the primary predictor and some adjustment variables.
+Suppose that the [design matrix](@sds:def-design-matrix) of the adjusted model has [full column rank](@lads:def-full-column-rank),
+and that there are more observations than columns.
+
+Let $\es_0^2$ and $\es_1^2$ be the [estimated](@sds:def-estimate) [residual variances](@sds:def-irreducible-error) of the unadjusted and the adjusted model,
+and suppose that both are positive.
+Let $\eb_0$ and $\eb_1$ be the two estimates of the primary predictor's [coefficient](#def-linear-predictor) $\b$,
+and let $\text{VIF}$ be its [variance inflation factor](#def-vif) in the adjusted model.
+The squared [ratio](@mds:def-ratio) of the two [estimated standard errors](@sds:def-estimated-standard-error) is:
+
+$$
+\paren{\frac{\eSEf{\eb_1}}{\eSEf{\eb_0}}}^2 = \frac{\es_1^2}{\es_0^2} \cdot \text{VIF}
+$$ {#eq-adjusted-se-ratio}
+
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+:::
+
+:::{.proof}
+Let $S$ be the [centered sum of squares](@sds:def-centered-sums) of the primary [predictor](#def-predictors).
+Both models use the same [observations](@sds:def-observation),
+so $S$ is the same in both.
+
+Take the [variance](@pds:def-variance) formula in @eq-vif-variance,
+and replace $\ss$ with its [estimate](@sds:def-estimate) in each model.
+The unadjusted model has no other predictors,
+so its [variance inflation factor](#def-vif) is 1:
+
+$$
+\ba
+\eSEf{\eb_0}^2 &= \frac{\es_0^2}{S}
+\\
+\eSEf{\eb_1}^2 &= \frac{\es_1^2}{S} \cdot \text{VIF}
+\ea
+$$ {#eq-adjusted-se-two}
+
+Divide the second equation by the first:
+
+$$
+\ba
+\paren{\frac{\eSEf{\eb_1}}{\eSEf{\eb_0}}}^2
+&= \frac{\es_1^2}{S} \cdot \text{VIF} \cdot \frac{S}{\es_0^2}
+&& \text{(divide)}
+\\
+&= \frac{\es_1^2}{\es_0^2} \cdot \text{VIF}
+&& \text{(cancel } S \text{)}
+\ea
+$$ {#eq-adjusted-se-ratio-proof}
+:::

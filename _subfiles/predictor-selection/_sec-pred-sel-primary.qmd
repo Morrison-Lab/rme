@@ -203,4 +203,18 @@ in trial analyses:
    Adjusted analyses demonstrate that the main inference
    is not materially affected by any such imbalance.
 
+The first reason has an exact form in linear regression.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-adjusted-se-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-adjustment-precision.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-adjustment-precision-hers.qmd >}}
+
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary_callout-prespecify.qmd >}}
