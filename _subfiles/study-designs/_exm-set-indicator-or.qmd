@@ -10,8 +10,8 @@ and compare it with `clogit()`:
 In @tbl-set-indicator-or,
 the [estimated](@sds:def-estimate) [odds ratio](#def-OR) from the [set indicators](@sds:def-indicator-variable) is `r round(pairs_glm_or, 1)`,
 which is the [square](@mds:def-square) of `r only_case`/`r only_control`.
-The estimated [log odds ratio](#def-logodds) is twice as large as the one from `clogit()`.
-More pairs would not help:
+The estimated [log](@mds:def-natural-log) odds ratio is twice as large as the one from `clogit()`.
+A larger study would not remove this problem:
 @eq-set-indicator-or depends only on the [ratio](@mds:def-ratio) of $a$ to $b$.
 
 <!-- no-figure: the example compares two pairs of numbers, which its table shows -->

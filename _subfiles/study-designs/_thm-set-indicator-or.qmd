@@ -2,13 +2,13 @@
 #### With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate
 
 Take the [matched sets](#def-matched-set) and the binary [exposure](@pds:def-exposure) of @thm-matched-pairs-or,
-with the same two positive counts $a$ and $b$.
+with the same positive numbers $a$ and $b$.
 Fit the [logistic model for matched sets](#def-set-logistic) by [maximum likelihood](@sds:def-mle),
 with one [estimated](@sds:def-estimate) [intercept term](@sds:def-slr-intercept) $\est{\alpha}_s$ for each pair. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 The [estimate](@sds:def-estimate) $\expf{\eb}$ of the [odds ratio](#def-OR) is the [square](@mds:def-square) of the [conditional logistic regression](#def-conditional-logistic) estimate $a / b$:
 
 $$
-\expf{\eb} = \paren{\frac{a}{b}}^2
+\expf{\eb} = {\paren{\frac{a}{b}}}^2
 $$ {#eq-set-indicator-or}
 
 :::
@@ -42,7 +42,7 @@ $$
 \\
 \expitf{\est{\alpha}_s + \eb} &= \expitf{-\est{\alpha}_s} && \text{(expit of the negative)}
 \\
-\est{\alpha}_s + \eb &= -\est{\alpha}_s && \text{(apply the logit function)}
+\est{\alpha}_s + \eb &= -\est{\alpha}_s && \text{(invert expit)}
 \\
 2 \est{\alpha}_s &= -\eb && \text{(collect terms)}
 \\
@@ -89,9 +89,9 @@ $$
 \ba
 \expf{\frac{\eb}{2}} &= \frac{a}{b} && \text{(two forms of the odds)}
 \\
-\expf{\frac{\eb}{2}}^2 &= \paren{\frac{a}{b}}^2 && \text{(square both sides)}
+\expf{\frac{\eb}{2}}^2 &= {\paren{\frac{a}{b}}}^2 && \text{(square both sides)}
 \\
-\expf{\eb} &= \paren{\frac{a}{b}}^2 && \text{(add the exponents)}
+\expf{\eb} &= {\paren{\frac{a}{b}}}^2 && \text{(add the exponents)}
 \ea
 $$ {#eq-prf-set-indicator-solve}
 
@@ -99,7 +99,7 @@ According to @cor-deriv-expit, <!-- check-forward-crossrefs: allow: the derivati
 the [derivative of](@mds:def-derivative) @eq-prf-set-indicator-person is $-\expitf{\lincomp} \paren{1 - \expitf{\lincomp}}$,
 which is negative.
 Each person's term is therefore [concave](@mds:def-concave) in $\lincomp$,
-and $\lincomp$ is a [linear combination](@lads:def-linear-combination) of the intercept terms and $\regcoef$.
+and $\lincomp$ is a [linear combination](@lads:def-linear-combination) of the [intercept terms](@sds:def-slr-intercept) and $\regcoef$.
 The log-likelihood is therefore concave in them too,
 so the solution is its [maximum](@mds:def-maximum).
 :::
