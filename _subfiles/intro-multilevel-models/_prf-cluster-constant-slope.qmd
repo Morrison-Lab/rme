@@ -1,6 +1,6 @@
 ::: proof
 
-All $\nreps$ [observations](@sds:def-observation) of cluster $i$ have the same deviation $\devof{\predvar_i}{\predbar}$.
+All $\nreps$ [observations](@sds:def-observation) of cluster $i$ have the same [deviation](@pds:def-deviation) $\devof{\predvar_i}{\predbar}$.
 The [centered sum of squares](@sds:def-centered-sums) is therefore:
 
 $$
@@ -38,7 +38,7 @@ $$
 &= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sspred + \rho \cdot \nreps \cdot \sspred} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 && \text{(substitute)}
 \\
-&= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho + \rho \cdot \nreps}
+&= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho + \rho \cdot \nreps} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 && \text{(divide by the centered sum)}
 \\
 &= \frac{\varpar}{\sspred} \cdot \paren{1 + \paren{\nreps - 1} \rho} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->

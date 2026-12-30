@@ -4,7 +4,7 @@
 
 Suppose that the assumptions of @lem-clustered-slope-variance hold,
 and that the [covariate](@sds:def-covariate) has one value $\predvar_i$ for the whole of cluster $i$.
-Then the [variance](@pds:def-variance) of the [slope](@sds:def-slr-slope) is:
+Then the [slope](@sds:def-slr-slope) $\ecoef{\predvar}$ has the [variance](@pds:def-variance) $\condVar{\ecoef{\predvar}}{\vx}$, which is:
 
 $$
 \condVar{\ecoef{\predvar}}{\vx} = \frac{\varpar}{\sspred} \cdot \paren{1 + \paren{\nreps - 1} \rho} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->

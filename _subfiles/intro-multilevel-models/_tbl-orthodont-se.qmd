@@ -11,8 +11,9 @@ orthodont_se_columns <- c(
   "Factor for the variance",
   "Uses the correlation"
 )
+orthodont_covariates <- c("Age (per year)", "Sex (girls minus boys)")
 tibble::tibble(
-  covariate = c("Age (per year)", "Sex (girls minus boys)"),
+  covariate = orthodont_covariates,
   naive = orthodont_se_naive,
   factor = orthodont_factors,
   cluster = orthodont_se_cluster
@@ -20,7 +21,7 @@ tibble::tibble(
   knitr::kable(digits = 3, col.names = orthodont_se_columns)
 ```
 
-[Standard errors](@sds:def-SE) of two [slopes](@sds:def-slr-slope) for jaw distance in millimeters,
+[Standard errors](@sds:def-SE) of two [slopes](@sds:def-slr-slope) for skull length in millimeters,
 with and without the [correlation](@pds:def-correlation) between a child's four measurements.
 
 :::

@@ -24,7 +24,7 @@ The direction depends on what we compare.
 
 The same two directions hold in clusters of any size,
 if $\rho$ is positive.
-Four results prove them for the [slope](@sds:def-slr-slope) of one [covariate](@sds:def-covariate).
+Two lemmas and two theorems prove them for one [covariate](@sds:def-covariate)'s [slope](@sds:def-slr-slope).
 
 {{< slidebreak >}}
 
@@ -53,7 +53,7 @@ Four results prove them for the [slope](@sds:def-slr-slope) of one [covariate](@
 If the [observations](@sds:def-observation) were [independent](@pds:def-indpt),
 $\rho$ would be 0,
 and both [variances](@pds:def-variance) would be $\varpar / \sspred$.
-When $\rho$ is positive, the two kinds of covariate differ from that case in opposite directions:
+When $\rho$ is positive, one kind of covariate has a larger variance than that, and the other kind has a smaller one:
 
 - **A [covariate](@sds:def-covariate) that is the same for a whole cluster**, such as the hospital's size:
   the [standard error](@sds:def-SE) of its [coefficient](#def-linear-predictor) is too small if we ignore the [correlation](@pds:def-correlation),

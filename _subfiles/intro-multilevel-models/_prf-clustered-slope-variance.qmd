@@ -1,7 +1,7 @@
 ::: proof
 
 Start from [the least squares slope](@sds:thm-ols-slr),
-and write it as a weighted sum of the [outcomes](#def-outcome):
+and write it as a weighted [sum](@mds:def-summation) of the [outcomes](#def-outcome):
 
 $$
 \ba
@@ -20,7 +20,7 @@ $$
 \ea
 $$ {#eq-clustered-slope-weights}
 
-The third row uses [the sum of deviations from a sample mean](@sds:lem-sum-deviations-zero).
+The third [row](@lads:def-matrix-row) uses [the sum of deviations from a sample mean](@sds:lem-sum-deviations-zero).
 Now take the [variance](@pds:def-variance) of this weighted sum:
 
 $$
