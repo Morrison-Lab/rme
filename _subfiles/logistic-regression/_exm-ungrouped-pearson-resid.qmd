@@ -9,7 +9,7 @@
 
 The largest [residual](#def-pearson-residual) in the figure is `r round(max(strat_pearson), 2)`.
 It belongs to a man who developed coronary heart disease
-although his predicted probability was only `r round(min(strat_prob), 3)`.
+although his predicted probability was only `r round(strat_prob[which.max(strat_pearson)], 3)`.
 A small predicted probability always gives such a man a large residual,
 even if the model is correct.
 :::

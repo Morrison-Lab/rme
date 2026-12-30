@@ -3,8 +3,9 @@
 :::{#prp-ungrouped-pearson-resid}
 #### The Pearson residual of one binary outcome is determined by the outcome and the estimated odds
 
-Suppose that a [logistic regression model](#def-logistic-regression) treats each [binary outcome](@sds:def-binary-var) $\outvar_i$ as its own group,
-so that $\nobs_i = 1$.
+Suppose that a [logistic regression model](#def-logistic-regression) treats each [binary outcome](@sds:def-binary-var) $\outvar_i$ as its own group.
+The index $i$ then has the role of the pattern index $k$ in @eq-pearson-residual,
+and the group size is $\nobs_i = 1$.
 Let $\eprob_i$ be the [predicted probability](@sds:def-predicted-probability) that $\outvar_i = 1$,
 and let $\eodds_i = \eprob_i / \paren{1 - \eprob_i}$ be the [estimated](@sds:def-estimate) [odds](#def-odds). <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 The [Pearson residual](#def-pearson-residual) $X_i$ has one of two values:
