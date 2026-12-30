@@ -2,9 +2,11 @@
 
 #### The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance
 
+<!-- check-example-placement: allow: the example after the theorem computes this term for one observation and then the total -->
+
 In a [Gaussian linear regression model](#def-lm-general-form)
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
-let $\outvar_i$ be the [observed](@pds:def-realization) [outcome](#def-outcome) of [observation](@sds:def-observation) $i$,
+let $\outvar_i$ be the [observed outcome](@pds:def-realization) of [observation](@sds:def-observation) $i$,
 let $\vx_i$ be its [covariate vector](#def-predictors),
 and let $\noise_i$ be its [error](@pds:def-deviation-pop-mean):
 
@@ -12,7 +14,7 @@ $$
 \noise_i \eqdef \outvar_i - \paren{\dprod{\vx_i}{\vb}} % <!-- check-informal-definitions: allow: writes out the error that the log-likelihood uses -->
 $$ {#eq-linreg-noise-i}
 
-Then the [log-likelihood](@sds:def-loglik) of observation $i$ is a constant minus the squared error divided by $2\ss$,
+Then the [log-likelihood](@sds:def-loglik) of observation $i$ is a constant minus $\noise_i^2$ divided by $2\ss$,
 where the constant does not depend on $\vb$:
 
 $$
@@ -22,8 +24,8 @@ $$ {#eq-linreg-loglik-i}
 :::
 
 ::: proof
-The outcome is [continuous](@sds:def-continuous-var),
-so the [likelihood](@sds:def-lik-obs) of observation $i$ is its [density](@pds:def-pdf) at $\outvar_i$.
+The [outcome](#def-outcome) is [continuous](@sds:def-continuous-var),
+so the [likelihood](@sds:def-lik-obs) of [observation](@sds:def-observation) $i$ is its [density](@pds:def-pdf) at $\outvar_i$.
 @def-lm-general-form says that this density is [Gaussian](@pds:def-normal),
 with [mean](@pds:def-cond-expectation) $\mean_i = \dprod{\vx_i}{\vb}$ and [variance](@pds:def-variance) $\ss$:
 

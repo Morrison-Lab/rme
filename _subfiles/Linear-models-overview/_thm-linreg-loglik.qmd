@@ -4,10 +4,10 @@
 
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
-let $\vy$ be the [vector](@lads:def-column-vector) of the [observed](@pds:def-realization) [outcomes](#def-outcome),
+let $\vy$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization),
 let $\mX$ be the [design matrix](@sds:def-design-matrix),
 and let $\noise_i$ be the [error](@pds:def-deviation-pop-mean) of observation $i$.
-Then the [log-likelihood](@sds:def-loglik) is a constant minus the [sum](@mds:def-summation) of the squared errors divided by $2\ss$,
+Then the [log-likelihood](@sds:def-loglik) is a constant minus the [sum](@mds:def-summation) of the $\noise_i^2$ divided by $2\ss$,
 where the constant does not depend on $\vb$:
 
 $$
