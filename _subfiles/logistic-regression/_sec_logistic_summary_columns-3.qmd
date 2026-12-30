@@ -1,38 +1,45 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Log-odds, and log-odds from probability** ([def](#def-logodds), [thm](#thm-logodds-pi))
-$$\logodds \eqdef \logf{\omega},
-\qquad \logodds = \logf{\frac{\prob}{1-\prob}}$$
+**[Log-odds](#def-logodds)**
+$$\logodds = \logf{\odds}$$ {#eq-summary-logodds}
 
-**Logit function, and expanded form** ([def](#def-logit-fn), [thm](#thm-logit-function))
-$$\logit(\prob) \eqdef \logf{\oddsf{\prob}} = \logf{\frac{\prob}{1-\prob}}$$
+[Log-odds from the probability](#thm-logodds-pi)
+$$\logodds = \logf{\frac{\prob}{1-\prob}}$$ {#eq-summary-logodds-prob}
 
-**Log-odds equals logit** ([cor](#cor-logodds-logit))
-$$\logodds = \logitf{\prob}$$
+**[Logit function](#def-logit-fn)**
+$$\logitf{\prob} = \logf{\oddsf{\prob}}$$ {#eq-summary-logit}
 
-**Odds and probability from log-odds** ([lem](#lem-odds-from-logodds), [thm](#thm-prob-from-logodds))
-$$\odds = \expf{\logodds},
-\qquad \prob = \frac{\expf{\eta}}{1+\expf{\eta}}$$
+[Logit function, expanded](#thm-logit-function)
+$$\logitf{\prob} = \logf{\frac{\prob}{1-\prob}}$$ {#eq-summary-logit-expanded}
+
+[Log-odds as the logit of the probability](#cor-logodds-logit)
+$$\logodds = \logitf{\prob}$$ {#eq-summary-logodds-logit}
+
+[Odds from the log-odds](#lem-odds-from-logodds)
+$$\odds = \expf{\logodds}$$ {#eq-summary-odds-from-logodds}
+
+[Probability from the log-odds](#thm-prob-from-logodds)
+$$\prob = \frac{\expf{\logodds}}{1+\expf{\logodds}}$$ {#eq-summary-prob-from-logodds}
 
 **[Expit / inverse-logit function](#def-expit)**
-$$\expit(\logodds) = \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit}
+$$\expitf{\logodds} = \invoddsf{\expf{\logodds}}$$ {#eq-summary-expit}
 
-**[Expit, expanded](#thm-expit-expressions)**
+[Expit, expanded](#thm-expit-expressions)
 $$
 \ba
-\expitf{\logodds} &= \frac{\exp{\logodds}}{1+\exp{\logodds}} \\
-&= \invn{\paren{1 + \exp{-\logodds}}}
+\expitf{\logodds} &= \frac{\expf{\logodds}}{1+\expf{\logodds}} \\
+&= \invf{1 + \expf{-\logodds}}
 \ea
 $$ {#eq-summary-expit-expanded}
 
-**Probability as expit** ([thm](#thm-expit-prob-logodds))
+[Probability as the expit of the log-odds](#thm-expit-prob-logodds)
 $$\prob = \expitf{\logodds}$$ {#eq-prob-as-expit}
 
-**Logit and expit are inverses** ([thm](#thm-logit-expit))
+[Logit and expit are inverses](#thm-logit-expit)
 $$
 \ba
 \logitf{\expitf{\logodds}} &= \logodds \\
-\expitf{\logitf{\pi}} &= \pi
+\expitf{\logitf{\prob}} &= \prob
 \ea
 $$ {#eq-summary-logit-expit-inverse}
 

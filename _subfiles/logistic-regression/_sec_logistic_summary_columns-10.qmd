@@ -1,25 +1,27 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**General OR formula** ([lem](#lem-logistic-OR))
-$$\ror(\vx,\vxs) = \expf{\logodds(\vx) - \logodds(\vxs)}$$
+[Odds ratio from two log-odds](#lem-logistic-OR)
+$$\ror(\vx,\vxs) = \expf{\logodds(\vx) - \logodds(\vxs)}$$ {#eq-summary-or-logodds}
 
 **[Difference in log-odds](#def-difflogodds)**
 $$\difflogodds = \logodds(\vx) - \logodds(\vxs)$$ {#eq-summary-difflogodds}
 
-[OR in terms of $\difflogodds$](#cor-logistic-OR)
+[Odds ratio in terms of $\difflogodds$](#cor-logistic-OR)
 $$\ror(\vx,\vxs) = \expf{\difflogodds}$$ {#eq-summary-or-difflogodds}
 
-**$\difflogodds$ from covariates** ([lem](#lem-diff-logodds))
-$$\difflogodds = (\vx - \vxs)\cdot\vb$$
+[$\difflogodds$ from the covariate patterns](#lem-diff-logodds)
+$$\difflogodds = \dprodf{\paren{\vx - \vxs}}{\vb}$$ {#eq-summary-difflogodds-patterns} <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference -->
 
-**Difference in covariate patterns; $\difflogodds$ from $\diffvx$** ([def](#def-diff-covs), [cor](#cor-diff-logodds))
-$$\diffvx \eqdef \vx - \vxs,
-\qquad \difflogodds = \diffvx \cdot \vb$$
+**[Difference in covariate patterns](#def-diff-covs)**
+$$\diffvx = \vx - \vxs$$ {#eq-summary-diffvx}
 
-**OR in terms of $\diffvx$** ([thm](#thm-logistic-OR))
-$$\ror(\vx,\vxs) = \expf{(\diffvx) \cdot \vb}$$
+[$\difflogodds$ from $\diffvx$](#cor-diff-logodds)
+$$\difflogodds = \dprodf{\diffvx}{\vb}$$ {#eq-summary-difflogodds-diffvx}
 
-**Log OR equals $\difflogodds$** ([cor](#cor-log-or))
-$$\logf{\ror(\vx,\vxs)} = \difflogodds$$
+[Odds ratio in terms of $\diffvx$](#thm-logistic-OR)
+$$\ror(\vx,\vxs) = \expf{\dprodf{\diffvx}{\vb}}$$ {#eq-summary-or-diffvx}
+
+[Log of the odds ratio](#cor-log-or)
+$$\logf{\ror(\vx,\vxs)} = \difflogodds$$ {#eq-summary-log-or}
 
 :::

@@ -1,45 +1,49 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Odds** ([def](#def-odds))
-$$\odds \eqdef \frac{\Pr(A)}{\Pr(\neg A)}$$
+**[Odds](#def-odds)**
+$$\odds = \frac{\Pr(A)}{\Pr(\neg A)}$$ {#eq-summary-odds}
 
-**Conditional odds** ([def](#def-c-odds))
-$$\odds(A|B) \eqdef \frac{\Pr(A|B)}{\Pr(\neg A|B)}$$
+**[Conditional odds](#def-c-odds)**
+$$\odds(A \given B) = \frac{\Pr(A \given B)}{\Pr(\neg A \given B)}$$ {#eq-summary-conditional-odds}
 
-**Odds function** ([def](#def-odds-fn))
-$$\oddsf{\pi} \eqdef \frac{\pi}{1-\pi}$$
+**[Odds function](#def-odds-fn)**
+$$\oddsf{\prob} = \frac{\prob}{1-\prob}$$ {#eq-summary-odds-fn}
 
-**Probability to odds** ([thm](#thm-prob-to-odds), [cor](#cor-oddsf-to-odds))
-$$\odds = \frac{\prob}{1-\prob} = \oddsf{\prob}$$
+[Odds from the probability](#thm-prob-to-odds), and [from the odds function](#cor-oddsf-to-odds)
+$$
+\ba
+\odds &= \frac{\prob}{1-\prob} \\
+&= \oddsf{\prob}
+\ea
+$$ {#eq-summary-prob-to-odds}
 
 [Simplified odds expressions](#thm-odds-simplified)
 $$
 \ba
-\oddsf{\pi} &= \frac{1}{\invn{\pi}-1} \\
-&= \invf{\invn{\pi}-1}
+\oddsf{\prob} &= \frac{1}{\invn{\prob}-1} \\
+&= \invf{\invn{\prob}-1}
 \ea
 $$ {#eq-summary-odds-simplified}
 
 [Odds of a non-event](#cor-odds-neg)
 $$
 \ba
-\odds(\neg A) &= \frac{1-\pi}{\pi} \\
-&= \invn{\pi}-1
+\odds(\neg A) &= \frac{1-\prob}{\prob} \\
+&= \invn{\prob}-1
 \ea
 $$ {#eq-summary-odds-neg}
 
-**Odds ratio** ([def](#def-OR))
-$$\ratio(\odds_1, \odds_2) \eqdef \frac{\odds_1}{\odds_2}$$
+**[Odds ratio](#def-OR)**
+$$\ratio(\odds_1, \odds_2) = \frac{\odds_1}{\odds_2}$$ {#eq-summary-or}
 
-**OR as ratio of probability ratios** ([thm](#thm-or-ratio-ratio))
+[Odds ratio as a ratio of ratios of probabilities](#thm-or-ratio-ratio)
 $$\ratio(\odds_1, \odds_2)
-= \frac{\odds_1}{\odds_2}
-= \frac{\paren{\frac{\pi_1}{1-\pi_1}}}{\paren{\frac{\pi_2}{1-\pi_2}}}$$
+= \frac{\paren{\frac{\prob_1}{1-\prob_1}}}{\paren{\frac{\prob_2}{1-\prob_2}}}$$ {#eq-summary-or-probs}
 
 [Odds ratios are reversible](#thm-or-swap)
-$$\ror(A|B) = \ror(B|A)$$ {#eq-summary-or-swap}
+$$\ror(A \given B) = \ror(B \given A)$$ {#eq-summary-or-swap}
 
 [Reversing a conditional odds ratio](#thm-conditional-OR-swap)
-$$\ror(A|B,C) = \ror(B|A,C)$$ {#eq-summary-conditional-or-swap}
+$$\ror(A \given B, C) = \ror(B \given A, C)$$ {#eq-summary-conditional-or-swap}
 
 :::
