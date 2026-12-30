@@ -2,7 +2,7 @@
 #### In large samples, the likelihood ratio statistic is close to the partial F-statistic times the number of extra coefficients
 
 Let the [partial F-statistic](#def-partial-F-statistic) have the value $f \ge 0$,
-and let $f$, $q$, and $p_2$ stay the same as the number $\nobs$ of [observations](@sds:def-observation) grows.
+and let $f$, $q$, and $p_2$ stay the same as $\nobs$ grows.
 Then the [likelihood ratio statistic](@sds:def-lrt-stat) in @thm-lrt-from-partial-F [converges](@mds:def-sequence-limit) to $q f$:
 
 $$
@@ -17,7 +17,7 @@ So the [limit](@mds:def-sequence-limit) is 0, which is $q f$.
 
 **If $f > 0$:**
 let $u \eqdef q f / (\nobs - p_2)$. <!-- check-informal-definitions: allow: local notation for this proof -->
-It is positive for $\nobs > p_2$, and it converges to 0 as $\nobs$ grows.
+It is positive, and it [converges](@mds:def-sequence-limit) to 0 as $\nobs$ grows.
 Multiply and divide by $u$:
 
 $$
@@ -32,7 +32,7 @@ $$
 $$ {#eq-F-LRT-approx-steps}
 
 The first factor converges to 1, because $p_2$ stays the same.
-Since $\logf{1} = 0$, the last factor is the [slope](@mds:def-slope) of the [logarithm](@mds:def-natural-log) between 1 and $1 + u$.
+Since $\logf{1} = 0$, the last factor is the [slope of](@mds:def-slope) the [logarithm](@mds:def-natural-log) between 1 and $1 + u$.
 It converges to the [derivative of the logarithm](@mds:thm-deriv-log) at 1, which is 1.
 So the product converges to $1 \cd q f \cd 1$, which is $q f$.
 :::

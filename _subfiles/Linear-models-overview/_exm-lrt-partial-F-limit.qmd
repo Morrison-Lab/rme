@@ -24,8 +24,9 @@ Take $q = 1$ and $p_2 = 4$, as in the birthweight [interaction](#def-interaction
 #|   A curve that falls from about 4.9 at 12 observations
 #|   to about 4.0 at 200 observations,
 #|   always above a dashed horizontal line at 4.
+shown_n <- c(12, 200)
 ggplot2::ggplot() +
-  ggplot2::geom_function(fun = lrt_of_n, xlim = c(12, 200), color = "blue") +
+  ggplot2::geom_function(fun = lrt_of_n, xlim = shown_n, color = "blue") +
   ggplot2::geom_hline(yintercept = 4, linetype = "dashed") +
   ggplot2::labs(
     x = "Number of observations",
@@ -35,7 +36,7 @@ ggplot2::ggplot() +
 
 [Likelihood ratio statistic](@sds:def-lrt-stat) $\lrstat$ of two [nested linear models](#def-nested-lm) whose [partial F-statistic](#def-partial-F-statistic) is 4 (curve),
 with one extra [coefficient](#def-linear-predictor) in a [full model](#def-nested-lm) of four,
-and its limit $q F$ (dashed line)
+and its [limit](@mds:def-sequence-limit) $q F$ (dashed line)
 
 :::
 

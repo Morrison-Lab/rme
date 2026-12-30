@@ -1,4 +1,4 @@
 ::: notes
 The [likelihood ratio statistic](@sds:def-lrt-stat) $\lrstat$ and $q \cd F$ are close in value,
-as @cor-lrt-partial-F-limit leads us to expect.
+in agreement with @cor-lrt-partial-F-limit.
 :::

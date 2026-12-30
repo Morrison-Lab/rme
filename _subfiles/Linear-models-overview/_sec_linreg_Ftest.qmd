@@ -97,10 +97,10 @@ under both $H_0$ and $H_A$.
 
 The **approximate [likelihood ratio test](@sds:sec-lrt-mles)** (LRT) for [MLEs](@sds:def-mle)
 (see the [table of Gaussian and MLE-based tests](@sds:tbl-gaussian-vs-mle-tests)
-and @sec-compare-lm-glm-deviance) uses the [likelihood ratio statistic](@sds:def-lrt-stat) of the two maximized [log-likelihoods](@sds:def-loglik) $\llik_0$ and $\llik_1$:
+and @sec-compare-lm-glm-deviance) uses the [likelihood ratio statistic](@sds:def-lrt-stat) of the two [maximized](@mds:def-maximum) [log-likelihoods](@sds:def-loglik) $\llik_0$ and $\llik_1$:
 
 $$
-\lrstat = 2\paren{\llik_1 - \llik_0}
+\lrstat = 2\paren{\llik_1 - \llik_0} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
 $$ {#eq-LRT-stat}
 
 If $H_0$ is true and $\nobs$ is large, [Wilks' theorem](@sds:thm-wilks) gives its approximate [distribution](@pds:def-distribution):
@@ -118,7 +118,7 @@ $$
 $$ {#eq-gaussian-loglik-at-MLE}
 
 Substituting it into @eq-LRT-stat leaves only the [ratio](@mds:def-ratio) of the two [residual sums of squares](@sds:def-rss).
-The statistics prerequisites [prove this step](@sds:thm-nested-lrt):
+The sds notes [prove this step](@sds:thm-nested-lrt):
 
 $$
 \lrstat = \nobs \logf{\frac{\RSS_0}{\RSS_1}}
