@@ -30,6 +30,6 @@ ht_rows |>
 ```
 
 [Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS),
-with and without adjustment for baseline LDL cholesterol.
+with and without adjustment for baseline LDL cholesterol. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 
 :::

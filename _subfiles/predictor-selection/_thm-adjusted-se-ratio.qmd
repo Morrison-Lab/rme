@@ -3,16 +3,16 @@
 
 Fit two [linear regression models](#def-lm-general-form) to the same [observations](@sds:def-observation) by [least squares](@sds:def-ols),
 each with an [intercept term](@sds:def-slr-intercept).
-The unadjusted model has only the primary [predictor](#def-predictors).
-The adjusted model has the primary predictor and some adjustment variables.
-Suppose that the [design matrix](@sds:def-design-matrix) of the adjusted model has [full column rank](@lads:def-full-column-rank),
-and that there are more observations than columns.
+The first model has only the primary [predictor](#def-predictors).
+The second model has the primary predictor and some adjustment variables.
+Suppose that the [design matrix](@sds:def-design-matrix) of the second model has [full column rank](@lads:def-full-column-rank),
+and that there are more observations than [columns](@lads:def-matrix-column).
 
-Let $\es_0^2$ and $\es_1^2$ be the [estimated](@sds:def-estimate) [residual variances](@sds:def-irreducible-error) of the unadjusted and the adjusted model,
+Let $\es_0^2$ and $\es_1^2$ be the [estimated](@sds:def-estimate) [residual variances](@sds:def-irreducible-error) of the first and the second model,
 and suppose that both are positive.
-Let $\eb_0$ and $\eb_1$ be the two estimates of the primary predictor's [coefficient](#def-linear-predictor) $\b$,
-and let $\text{VIF}$ be its [variance inflation factor](#def-vif) in the adjusted model.
-The squared [ratio](@mds:def-ratio) of the two [estimated standard errors](@sds:def-estimated-standard-error) is:
+Let $\eb_0$ and $\eb_1$ be the two [estimates](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) $\b$,
+and let $\text{VIF}$ be its [variance inflation factor](#def-vif) in the second model.
+The [squared](@mds:def-square) [ratio](@mds:def-ratio) of the two [estimated standard errors](@sds:def-estimated-standard-error) is:
 
 $$
 \paren{\frac{\eSEf{\eb_1}}{\eSEf{\eb_0}}}^2 = \frac{\es_1^2}{\es_0^2} \cdot \text{VIF}
@@ -26,9 +26,9 @@ Let $S$ be the [centered sum of squares](@sds:def-centered-sums) of the primary 
 Both models use the same [observations](@sds:def-observation),
 so $S$ is the same in both.
 
-Take the [variance](@pds:def-variance) formula in @eq-vif-variance,
+Start from the [variance](@pds:def-variance) in @eq-vif-variance,
 and replace $\ss$ with its [estimate](@sds:def-estimate) in each model.
-The unadjusted model has no other predictors,
+The first model has no other predictors,
 so its [variance inflation factor](#def-vif) is 1:
 
 $$

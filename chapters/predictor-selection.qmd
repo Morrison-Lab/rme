@@ -271,6 +271,18 @@ How we handle collinearity depends on the inferential goal:
 
 {{< include _subfiles/predictor-selection/_exm-vif-se-hers.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-adjusted-se-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_cor-adjustment-precision.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-adjustment-precision-hers.qmd >}}
+
 ## Collinearity among the adjustment variables {#sec-pred-sel-collinear-adjustment}
 <!-- No slidebreak here: the heading shares its slide with the thm-recode-adjustment div. -->
 
