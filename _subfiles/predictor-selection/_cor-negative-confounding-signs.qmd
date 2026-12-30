@@ -5,14 +5,18 @@
 In the setting of @thm-unadjusted-slope,
 suppose that $Z$ [negatively confounds](#def-negative-confounding) $\Predvar$.
 Then the [slope](@sds:def-slr-slope) $\regcoef_{\predvar}$
-and the shift $\regcoef_z \Covs{\Predvar}{Z} / \Var{\Predvar}$ have opposite signs.
+and the shift $\regcoef_z \Covs{\Predvar}{Z} / \Var{\Predvar}$ have opposite signs:
+
+$$
+\regcoef_{\predvar} \cdot \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}} < 0
+$$ {#eq-negative-confounding-signs}
 
 :::
 
 ::: proof
 
 Let $s$ [denote](@mcs:def-denotes) the shift.
-The [slope](@sds:def-slr-slope) without $Z$ is $\regcoef_{\predvar} + s$ according to @thm-unadjusted-slope.
+The [slope](@sds:def-slr-slope) $\g_{\predvar}$ without $Z$ is $\regcoef_{\predvar} + s$ according to @thm-unadjusted-slope.
 It is closer to 0 than $\regcoef_{\predvar}$,
 so its [square](@mds:def-square) is smaller:
 

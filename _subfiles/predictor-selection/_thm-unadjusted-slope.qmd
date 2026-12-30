@@ -4,16 +4,16 @@
 
 Let $\Predvar$ and $Z$ be two [predictors](#def-predictors) of an [outcome](#def-outcome) $\Outvar$,
 and let the [variance](@pds:def-variance) $\Var{\Predvar}$ be positive.
-Suppose that the [conditional mean](@pds:def-cond-expectation) of the outcome is linear in the two predictors:
+Suppose that the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar, Z}$ of the outcome is linear in the two predictors:
 
 $$
 \condE{\Outvar}{\Predvar, Z} = \regcoef_0 + \regcoef_{\predvar} \Predvar + \regcoef_z Z
 $$ {#eq-unadjusted-slope-model}
 
-Then the [least squares slope](#def-population-slope) of $\Outvar$ on $\Predvar$ alone is:
+Then the [least squares slope](#def-population-slope) $\g_{\predvar}$ of $\Outvar$ on $\Predvar$ alone is:
 
 $$
-\frac{\Covs{\Predvar}{\Outvar}}{\Var{\Predvar}}
+\g_{\predvar}
 = \regcoef_{\predvar} + \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}}
 $$ {#eq-unadjusted-slope}
 
@@ -53,7 +53,7 @@ $$
 \ea
 $$ {#eq-unadjusted-slope-product}
 
-The [covariance](@pds:def-cov) combines these two means:
+The [covariance](@pds:def-cov) $\Covs{\Predvar}{\Outvar}$ combines these two results:
 
 $$
 \ba
@@ -80,12 +80,14 @@ $$
 \ea
 $$ {#eq-unadjusted-slope-cov}
 
-Finally, divide by the [variance](@pds:def-variance), which is positive:
+Finally, divide by the [variance](@pds:def-variance) $\Var{\Predvar}$, which is positive:
 
 $$
 \ba
-\frac{\Covs{\Predvar}{\Outvar}}{\Var{\Predvar}}
-&= \frac{\regcoef_{\predvar} \Var{\Predvar} + \regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
+\g_{\predvar}
+&= \frac{\Covs{\Predvar}{\Outvar}}{\Var{\Predvar}}
+\\ &\quad \text{(definition of the least squares slope)}
+\\ &= \frac{\regcoef_{\predvar} \Var{\Predvar} + \regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
 \\ &\quad \text{(substitute the covariance)}
 \\ &= \frac{\regcoef_{\predvar} \Var{\Predvar}}{\Var{\Predvar}} + \frac{\regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
 \\ &\quad \text{(split the fraction)}

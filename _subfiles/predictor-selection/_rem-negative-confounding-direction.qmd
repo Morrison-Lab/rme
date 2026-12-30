@@ -1,7 +1,7 @@
 :::{#rem-negative-confounding-direction}
 #### Negative confounding has a second meaning in causal inference
 
-@hernan2020causal [p. 96] name confounding by the direction of the [bias](@sds:def-bias) instead.
-In their terms, negative confounding pulls the [estimated](@sds:def-estimate) effect downwards, whatever the sign of the true effect.
+@hernan2020causal [p. 96] name [confounding](#def-confounding-obs) by the direction of the [bias](@sds:def-bias) instead.
+In their terms, [negative confounding](#def-negative-confounding) pulls the [estimated](@sds:def-estimate) effect downwards, whatever the sign of the true effect.
 In @def-negative-confounding, it pulls the [slope](@sds:def-slr-slope) toward 0.
 :::

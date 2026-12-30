@@ -62,6 +62,10 @@ The main alternatives to backward selection are:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/predictor-selection/_exm-unadjusted-slope.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/predictor-selection/_cor-negative-confounding-signs.qmd >}}
 
 {{< slidebreak >}}

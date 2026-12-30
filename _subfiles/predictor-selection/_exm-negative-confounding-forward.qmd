@@ -4,29 +4,11 @@
 
 <!-- no-figure: the example compares four pairs of numbers, which its table shows -->
 
-Suppose that two [predictors](#def-predictors) $\Predvar$ and $Z$ each have [variance](@pds:def-variance) 1,
-and that their [covariance](@pds:def-cov) is 0.9.
-Suppose also that their [slopes](@sds:def-slr-slope) in the model with both are 1 and $-1$.
-The shift of the slope of $\Predvar$ has the opposite sign, as @cor-negative-confounding-signs says.
-@thm-unadjusted-slope gives the slope of $\Predvar$ alone:
-
-$$
-\ba
-\frac{\Covs{\Predvar}{\Outvar}}{\Var{\Predvar}}
-&= \regcoef_{\predvar} + \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}}
-\\ &\quad \text{(slope without } Z \text{)}
-\\ &= 1 + (-1) \cdot \frac{0.9}{1}
-\\ &\quad \text{(substitute)}
-\\ &= 0.1
-\\ &\quad \text{(calculate)}
-\ea
-$$ {#eq-exm-negative-confounding-forward}
-
-The same steps with the two predictors exchanged give the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone.
-Each predictor alone loses nine tenths of its slope.
+@exm-unadjusted-slope has two [predictors](#def-predictors) with [slopes](@sds:def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone.
+Each slope and its shift have opposite signs, as @cor-negative-confounding-signs says.
 
 @tbl-negative-confounding-forward has the [fitted models](@sds:def-fitted-model) for a constructed [sample](@sds:def-sample) of 100 people.
-The sample has exactly these variances, covariances, and slopes.
+The sample has exactly the [variances](@pds:def-variance), the [covariance](@pds:def-cov), and the slopes of that example.
 
 {{< include _subfiles/predictor-selection/_tbl-negative-confounding-forward.qmd >}}
 

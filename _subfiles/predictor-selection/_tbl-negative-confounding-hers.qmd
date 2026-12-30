@@ -22,6 +22,6 @@ dbp_slope_columns <- c("Model", "Slope of diabetes", "Standard error", "p-value"
 knitr::kable(dbp_slopes, digits = 2, col.names = dbp_slope_columns)
 ```
 
-[Estimated](@sds:def-estimate) [slope](@sds:def-slr-slope) of diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
+[Estimated](@sds:def-estimate) [slope of](@sds:def-slr-slope) diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
 
 :::

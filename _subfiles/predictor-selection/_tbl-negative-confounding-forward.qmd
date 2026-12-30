@@ -4,22 +4,23 @@
 ```{r}
 #| label: negative-confounding-forward
 #| code-fold: true
-pair_cov <- rbind(
-  x = c(1, 0.9, 0.1),
-  z = c(0.9, 1, -0.1),
-  y = c(0.1, -0.1, 1.2)
-)
-colnames(pair_cov) <- rownames(pair_cov)
+x_cov <- c(x = 1, z = 0.9, y = 0.1)
+z_cov <- c(x = 0.9, z = 1, y = -0.1)
+y_cov <- c(x = 0.1, z = -0.1, y = 1.2)
+pair_cov <- rbind(x = x_cov, z = z_cov, y = y_cov)
 pair_means <- c(x = 0, z = 0, y = 0)
 set.seed(1)
 pair_sample <- MASS::mvrnorm(
   n = 100, mu = pair_means, Sigma = pair_cov, empirical = TRUE
 ) |>
   tibble::as_tibble()
+fit_first <- lm(y ~ x, data = pair_sample)
+fit_second <- lm(y ~ z, data = pair_sample)
+fit_pair <- lm(y ~ x + z, data = pair_sample)
 pair_models <- list(
-  "First predictor alone" = lm(y ~ x, data = pair_sample),
-  "Second predictor alone" = lm(y ~ z, data = pair_sample),
-  "Both predictors" = lm(y ~ x + z, data = pair_sample)
+  "First predictor alone" = fit_first,
+  "Second predictor alone" = fit_second,
+  "Both predictors" = fit_pair
 )
 pair_slopes <- pair_models |>
   purrr::map(broom::tidy) |>
