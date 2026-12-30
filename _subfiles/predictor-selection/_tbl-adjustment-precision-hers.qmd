@@ -15,6 +15,7 @@ ht_headings <- c(
   "Standard error (mg/dL)",
   "Residual standard deviation (mg/dL)"
 )
+ht_format <- list(nsmall = 2)
 ht_rows <- ht_fits |>
   purrr::map(broom::tidy) |>
   dplyr::bind_rows(.id = "model") |>
@@ -26,7 +27,11 @@ stopifnot(abs(se_ratio^2 - squared_se_ratio) < 1e-8)
 ht_rows |>
   dplyr::mutate(residual_sd = ht_sigma) |>
   dplyr::select(model, estimate, std.error, residual_sd) |>
-  knitr::kable(digits = 2, col.names = ht_headings)
+  knitr::kable(
+    digits = 2,
+    col.names = ht_headings,
+    format.args = ht_format
+  )
 ```
 
 [Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups (HERS),

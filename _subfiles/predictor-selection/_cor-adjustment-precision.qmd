@@ -2,17 +2,17 @@
 #### Adjustment is more precise exactly when the residual variance shrinks by more than the variance inflation factor
 
 Under the conditions of @thm-adjusted-se-ratio,
-the [estimate](@sds:def-estimate) $\eb_1$ with adjustment has a smaller [estimated standard error](@sds:def-estimated-standard-error) than the estimate $\eb_0$ without it
+the [estimate](@sds:def-estimate) $\eb_a$ with adjustment has a smaller [estimated standard error](@sds:def-estimated-standard-error) than the estimate $\eb_u$ without it
 [if and only if](@mcs:def-biconditional):
 
 $$
-\text{VIF} < \frac{\es_0^2}{\es_1^2}
+\text{VIF} < \frac{\es_u^2}{\es_a^2}
 $$ {#eq-adjustment-precision}
 :::
 
 :::{.proof}
 Both [estimated standard errors](@sds:def-estimated-standard-error) are positive.
-The second one is therefore smaller exactly when the [squared](@mds:def-square) [ratio](@mds:def-ratio) in @eq-adjusted-se-ratio is less than 1.
-That ratio is $\text{VIF}$ multiplied by $\es_1^2 / \es_0^2$.
-Dividing both sides of the [inequality](@mds:def-strict-inequality) by the positive number $\es_1^2 / \es_0^2$ gives @eq-adjustment-precision.
+The second one is therefore smaller exactly when the [ratio](@mds:def-ratio) of their [squares](@mds:def-square) in @eq-adjusted-se-ratio is less than 1.
+That ratio is $\text{VIF}$ multiplied by $\es_a^2 / \es_u^2$.
+Dividing both sides of the [inequality](@mds:def-strict-inequality) by the positive number $\es_a^2 / \es_u^2$ gives @eq-adjustment-precision.
 :::

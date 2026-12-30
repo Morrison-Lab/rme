@@ -8,14 +8,14 @@ The second model has the primary predictor and some adjustment variables.
 Suppose that the [design matrix](@sds:def-design-matrix) of the second model has [full column rank](@lads:def-full-column-rank),
 and that there are more observations than [columns](@lads:def-matrix-column).
 
-Let $\es_0^2$ and $\es_1^2$ be the [estimated](@sds:def-estimate) [residual variances](@sds:def-irreducible-error) of the first and the second model,
+Let $\es_u^2$ and $\es_a^2$ be the [estimated](@sds:def-estimate) [residual variances](@sds:def-irreducible-error) of the first and the second model,
 and suppose that both are positive.
-Let $\eb_0$ and $\eb_1$ be the two [estimates](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) $\b$,
-and let $\text{VIF}$ be its [variance inflation factor](#def-vif) in the second model.
-The [squared](@mds:def-square) [ratio](@mds:def-ratio) of the two [estimated standard errors](@sds:def-estimated-standard-error) is:
+Let $\eb_u$ and $\eb_a$ be the [estimates](@sds:def-estimate) of the primary predictor's [coefficients](#def-linear-predictor) $\b_u$ and $\b_a$ in the two models,
+and let $\text{VIF}$ be the primary predictor's [variance inflation factor](#def-vif) in the second model.
+The [ratio](@mds:def-ratio) of the two [squared](@mds:def-square) [estimated standard errors](@sds:def-estimated-standard-error) is:
 
 $$
-\paren{\frac{\eSEf{\eb_1}}{\eSEf{\eb_0}}}^2 = \frac{\es_1^2}{\es_0^2} \cdot \text{VIF}
+\frac{\eSEf{\eb_a}^2}{\eSEf{\eb_u}^2} = \frac{\es_a^2}{\es_u^2} \cdot \text{VIF}
 $$ {#eq-adjusted-se-ratio}
 
 <!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
@@ -33,9 +33,9 @@ so its [variance inflation factor](#def-vif) is 1:
 
 $$
 \ba
-\eSEf{\eb_0}^2 &= \frac{\es_0^2}{S}
+\eSEf{\eb_u}^2 &= \frac{\es_u^2}{S}
 \\
-\eSEf{\eb_1}^2 &= \frac{\es_1^2}{S} \cdot \text{VIF}
+\eSEf{\eb_a}^2 &= \frac{\es_a^2}{S} \cdot \text{VIF}
 \ea
 $$ {#eq-adjusted-se-two}
 
@@ -43,11 +43,11 @@ Divide the second equation by the first:
 
 $$
 \ba
-\paren{\frac{\eSEf{\eb_1}}{\eSEf{\eb_0}}}^2
-&= \frac{\es_1^2}{S} \cdot \text{VIF} \cdot \frac{S}{\es_0^2}
+\frac{\eSEf{\eb_a}^2}{\eSEf{\eb_u}^2}
+&= \frac{\es_a^2}{S} \cdot \text{VIF} \cdot \frac{S}{\es_u^2}
 && \text{(divide)}
 \\
-&= \frac{\es_1^2}{\es_0^2} \cdot \text{VIF}
+&= \frac{\es_a^2}{\es_u^2} \cdot \text{VIF}
 && \text{(cancel } S \text{)}
 \ea
 $$ {#eq-adjusted-se-ratio-proof}
