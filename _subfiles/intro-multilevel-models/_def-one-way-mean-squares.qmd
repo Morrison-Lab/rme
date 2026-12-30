@@ -1,0 +1,22 @@
+:::{#def-one-way-mean-squares}
+#### Mean squares of a one-way random-effects model
+
+<!-- wiktionary-link: no-entry: mean squares of a one-way random-effects model -->
+
+In the [one-way random-effects model](#def-one-way-re),
+let $\samplemean{\Outvar}{i\cdot}$ [denote](@mcs:def-denotes) the [sample mean](@sds:def-sample-mean) of group $i$,
+and let $\samplemean{\Outvar}{\cdot\cdot}$ denote the sample mean of all $am$ [outcomes](#def-outcome).
+The **[mean squares](@sds:def-mean-squares) of the one-way random-effects model**
+are the between-group mean square $\text{MSA}$
+and the within-group mean square $\MSEt$
+[@rocke2021epi204]:
+
+$$
+\ba
+\text{MSA} &\eqdef \frac{m}{a-1}\sumto{i}{a} \sqf{\samplemean{\Outvar}{i\cdot} - \samplemean{\Outvar}{\cdot\cdot}}
+\\
+\MSEt &\eqdef \frac{1}{a(m-1)}\sumto{i}{a}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}}
+\ea
+$$ {#eq-mean-squares}
+
+:::

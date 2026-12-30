@@ -1,16 +1,9 @@
 ::: {#exr-lm-eoc-main-effects-reference}
-[Reference-level](@sds:def-reference-level) dependence.
 
-Consider the additive model of
-[Exercise @exr-lm-eoc-main-effects].
+#### Find the interpretations that depend on the reference level
 
-Which of the interpretations of
-$\b_0$,
-<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
-$\b_X$,
-and
-<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
-$\b_Z$
-depend on the reference level
-`OJ`?
+Consider the additive model of [Exercise @exr-lm-eoc-main-effects],
+with [reference level](@sds:def-reference-level) `OJ`.
+
+Which of the interpretations of $\regcoef_0$, $\regcoef_D$, and $\regcoef_V$ depend on that choice of reference level?
 :::

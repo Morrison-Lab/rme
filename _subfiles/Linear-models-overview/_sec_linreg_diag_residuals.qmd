@@ -81,18 +81,9 @@
 
 {{< include _subfiles/Linear-models-overview/_rem-resid-estimates-deviation.qmd >}}
 
-Different sources are not fully consistent
-about these terms.
-For terminology in this course,
-we use:
+{{< slidebreak >}}
 
-- **deviation**
-  for deviation of an observation from its population mean (typically conditional on [covariates](#def-predictors)).
-  This quantity is often called **error** in other sources,
-  even though it doesn't directly involve an estimate;
-  cf., <https://en.wikipedia.org/wiki/Errors_and_residuals>;
-- **[estimation error](@sds:def-estimation-error)** for deviation of an estimate from its [estimand](@sds:def-estimand);
-- **residual** for deviation of an observed value from a [fitted value](#def-fitted-value).
+{{< include _subfiles/Linear-models-overview/_rem-deviation-error-residual-terms.qmd >}}
 
 ---
 

@@ -116,8 +116,10 @@ $p$ is the number of model parameters,
 and $n$ is the sample size.
 
 Lower values of AIC or BIC indicate a better model.
-BIC applies a larger penalty for model complexity,
-especially for large $n$.
+With at least 8 [observations](@sds:def-observation), $\logf{\nobs}$ is greater than 2,
+so BIC adds more per [parameter](@sds:def-population-parameter) than AIC does
+[@james2021islr2e, p. 234].
+The [difference](@mds:def-signed-difference) $\logf{\nobs} - 2$ grows with $\nobs$.
 
 {{< slidebreak >}}
 
@@ -263,6 +265,19 @@ for the `r nobs(models_ldl[[1]])` participants with recorded body mass index.
 [AIC](@sds:def-aic), [PRESS](#def-press), $C_p$, and adjusted $R^2$ all favor the model with all seven [predictors](#def-predictors).
 [BIC](@sds:def-bic) charges more per predictor,
 and it favors the model with only hormone therapy and statins.
+@thm-bic-aic-size shows that this order is not specific to these [data](@sds:def-data-set).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-bic-aic-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-bic-aic-size-ldl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-bic-aic-size-small.qmd >}}
 
 ## Other ways to validate a model {#sec-pred-sel-validation-methods}
 

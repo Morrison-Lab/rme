@@ -17,11 +17,13 @@ prevalence ratios, <!-- check-forward-crossrefs: allow: this list only names the
 and prevalence odds ratios
 using specialized methods for complex surveys [@lumleyComplexSurveys2010].
 
-* If the study has sampling biases that we cannot adjust for with survey weights, 
+* If the study has sampling biases that we cannot adjust for with survey weights,
 such as in a convenience sample,
-then we need to treat it in the same way as a [case-control study](#sec-CC-studies),
-and we cannot validly estimate 
-prevalence, 
-prevalence differences, 
-or prevalence ratios; <!-- check-forward-crossrefs: allow: this list only names them --> <!-- joined-ok: the second statement is the exception to the first -->
-we can only validly estimate prevalence *[odds](#def-odds)* ratios.
+then we cannot validly estimate
+[prevalence](@sds:def-prevalence),
+prevalence differences,
+or [prevalence ratios](#def-prevalence-ratio). <!-- check-forward-crossrefs: allow: this list only names them -->
+We can validly estimate the prevalence *[odds](#def-odds)* [ratio](@mds:def-ratio)
+if the chance of being sampled depends on the [outcome](#def-outcome) but not on the [exposure](@pds:def-exposure),
+as in a [case-control study](#sec-CC-studies).
+Otherwise, [the sampling can change the odds ratio too](#exm-or-sampled). <!-- check-forward-crossrefs: allow: the worked example is on a later page -->

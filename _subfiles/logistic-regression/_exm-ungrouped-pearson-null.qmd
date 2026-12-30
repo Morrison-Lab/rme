@@ -1,0 +1,16 @@
+:::{#exm-ungrouped-pearson-null}
+#### Pearson statistics of an intercept-only model for the WCGS data
+<!-- no-figure: the example compares two fits of one model, which its table shows -->
+
+A model with only an [intercept term](@mds:def-intercept-term) ignores personality type and age.
+We fit it to the grouped [data](@sds:def-data-set) and to the individual men:
+
+{{< include _subfiles/logistic-regression/_tbl-ungrouped-pearson-null.qmd >}}
+
+In @tbl-ungrouped-pearson-null,
+the grouped [statistic](#def-pearson-chisq-logistic) shows that the model fits badly.
+The ungrouped statistic is the number of men,
+as @cor-ungrouped-pearson-null says,
+so it cannot show any lack of fit.
+@dunn2018generalized [p. 354] warn that goodness-of-fit [tests](@sds:sec-hypothesis-tests) "are not meaningful" for binary data.
+:::

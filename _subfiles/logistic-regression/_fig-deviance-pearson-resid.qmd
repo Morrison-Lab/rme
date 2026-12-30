@@ -1,0 +1,41 @@
+:::{#fig-deviance-pearson-resid}
+
+```{r}
+#| label: deviance-pearson-resid
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Deviance residuals against Pearson residuals, both from about -2 to 3.
+#|   The points lie close to the diagonal line near 0.
+#|   At both ends the points fall below the line.
+resid_pairs <- wcgs_grouped
+resid_pairs$predicted <- fitted(chd_glm_contrasts_grouped)
+resid_pairs$pearson <- resid(chd_glm_contrasts_grouped, type = "pearson")
+resid_pairs$deviance <- resid(chd_glm_contrasts_grouped, type = "deviance")
+resid_pairs$both_outcomes <- resid_pairs$chd > 0 & resid_pairs$no_chd > 0
+stopifnot(chd_glm_contrasts_grouped$converged)
+
+outcome_colors <- c(`TRUE` = "#0072B2", `FALSE` = "#D55E00")
+outcome_labels <- c(`TRUE` = "Yes", `FALSE` = "No")
+
+ggplot(resid_pairs) +
+  aes(x = pearson, y = deviance, color = both_outcomes) +
+  geom_abline(slope = 1, intercept = 0) +
+  geom_point() +
+  scale_color_manual(
+    values = outcome_colors,
+    labels = outcome_labels
+  ) +
+  labs(
+    x = "Pearson residual",
+    y = "Deviance residual",
+    color = "Events and\nnon-events"
+  )
+```
+
+[Deviance residuals](#def-deviance-residual-logistic) and [Pearson residuals](#def-pearson-residual) of the CHD model for the grouped WCGS [data](@sds:def-data-set).
+Each [point](@sds:def-scatterplot) is one [covariate pattern](@sds:def-covariate-pattern).
+The two [residuals](#def-resid-fitted) are equal on the line.
+The color shows whether the pattern has both [events](#def-outcome-event) and non-events.
+
+:::

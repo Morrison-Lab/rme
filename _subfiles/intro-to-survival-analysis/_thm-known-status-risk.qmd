@@ -1,0 +1,69 @@
+:::{#thm-known-status-risk}
+
+#### The risk among people with a known status is at least the risk among everyone
+
+Let $T$ be a person's [event time](#def-time-to-event),
+and let $C$ be their [censoring](#def-right-censor) time.
+Their status at time $t$ is known if one of these two conditions holds:
+
+- Their event was [observed](@pds:def-realization) by time $t$: <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+  $T \le t$ and $T \le C$.
+- They are still [under observation](@mds:def-follow-up) and event-free at time $t$:
+  $T > t$ and $C \ge t$.
+
+Let $K_t$ be the [event](@pds:def-event) that their status at time $t$ is known.
+Suppose that $T$ and $C$ are [independent](@pds:def-indpt),
+and that the [probability](@pds:def-probability) $\Prf{C \ge t}$ is positive.
+Then the [risk](#def-risk-epi) among the people whose status is known is at least the risk among everyone:
+
+$$
+\condPr{T \le t}{K_t} \ge \Prf{T \le t}
+$$ {#eq-known-status-risk}
+
+:::
+
+::: proof
+Suppose that a person is not [censored](#def-right-censor) before time $t$.
+If their event happens by time $t$, <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+then it is [observed](@pds:def-realization)
+and the first condition holds.
+If it does not,
+then the second condition holds.
+Either way, their status at time $t$ is known,
+so the [event](@pds:def-event) $C \ge t$ is contained in $K_t$:
+
+$$
+\Prf{C \ge t} \le \Prf{K_t}
+$$ {#eq-prf-known-status-contains}
+
+Next, find the [probability](@pds:def-probability) of being event-free at time $t$ among the people whose status is known:
+
+$$
+\ba
+\condPr{T > t}{K_t}
+&= \frac{\Prf{T > t, K_t}}{\Prf{K_t}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\Prf{T > t, C \ge t}}{\Prf{K_t}}
+\\ &\quad \text{(when } T > t \text{, } K_t \text{ means } C \ge t \text{)}
+\\ &= \Prf{T > t} \cd \frac{\Prf{C \ge t}}{\Prf{K_t}}
+\\ &\quad \text{(independence)}
+\\ &\le \Prf{T > t}
+\\ &\quad \text{(} \Prf{C \ge t} \text{ is at most } \Prf{K_t} \text{)}
+\ea
+$$ {#eq-prf-known-status-event-free}
+
+Then subtract both sides from 1:
+
+$$
+\ba
+\condPr{T \le t}{K_t}
+&= 1 - \condPr{T > t}{K_t}
+&& \text{(complement)}
+\\ &\ge 1 - \Prf{T > t}
+&& \text{(previous display)}
+\\ &= \Prf{T \le t}
+&& \text{(complement)}
+\ea
+$$ {#eq-prf-known-status-risk}
+
+:::

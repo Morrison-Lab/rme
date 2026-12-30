@@ -1,0 +1,62 @@
+:::{#exm-pi-centered-hers}
+#### Centering age and BMI in the interaction model
+
+<!-- no-figure: the example compares three numbers with three others, so there is no curve or data to plot -->
+
+In [Model @eq-hers-interact], the [coefficient](#def-linear-predictor) of BMI is the [slope](@mds:def-slope) for BMI at age 0.
+Subtracting 65 years from age and 25 kg/m² from BMI makes it the slope at age 65.
+These subtractions multiply each [row of](@lads:def-matrix-row) the [design matrix](@sds:def-design-matrix)
+by one $4 \times 4$ [matrix](@lads:def-matrix):
+
+$$
+\ba
+&\pmat{1 & a & b & ab} \pmat{1 & -65 & -25 & 1625 \\ 0 & 1 & 0 & -25 \\ 0 & 0 & 1 & -65 \\ 0 & 0 & 0 & 1}
+\\ &= \pmat{1 & a - 65 & b - 25 & (a - 65)(b - 25)}
+\ea
+$$ {#eq-centered-hers-matrix}
+
+Adding 65 and 25 back gives the original design matrix,
+so this matrix is [invertible](@lads:def-invertible-matrix).
+
+This code computes the 95% [prediction interval](@sds:def-prediction-interval) for the LDL cholesterol
+of a new 70-year-old participant with a BMI of 30 kg/m²,
+with and without centering:
+
+```{r}
+#| label: pi-centered-hers
+#| code-fold: show
+hers_centered <- dplyr::mutate(
+  hers,
+  age_from_65 = age - 65,
+  bmi_from_25 = BMI - 25
+)
+hers_lm2_centered <- lm(
+  LDL ~ age_from_65 + bmi_from_25 + age_from_65:bmi_from_25,
+  data = hers_centered
+)
+new_participant <- data.frame(
+  age = 70,
+  BMI = 30,
+  age_from_65 = 5,
+  bmi_from_25 = 5
+)
+pi_original <- predict(
+  hers_lm2,
+  newdata = new_participant,
+  interval = "prediction"
+)
+pi_centered <- predict(
+  hers_lm2_centered,
+  newdata = new_participant,
+  interval = "prediction"
+)
+pi_both <- rbind(pi_original, pi_centered)
+rownames(pi_both) <- c("original", "centered")
+pi_both
+```
+
+As @cor-pi-invertible-change states,
+both models give the same [predicted value](#def-predicted-value), `r round(pi_original[1, "fit"], 1)` mg/dL,
+and the same [interval](@mcs:def-interval),
+from `r round(pi_original[1, "lwr"], 1)` to `r round(pi_original[1, "upr"], 1)` mg/dL.
+:::
