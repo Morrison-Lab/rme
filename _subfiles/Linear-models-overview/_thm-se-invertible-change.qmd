@@ -1,0 +1,46 @@
+:::{#thm-se-invertible-change}
+#### The estimated standard error of each estimated mean is the same after an invertible change of the covariates
+
+Suppose that the conditions of @prp-mean-invertible-change hold,
+and that the number $\nobs$ of [observations](@sds:def-observation) is larger than the number $p$ of [coefficients](#def-linear-predictor).
+
+The [estimated standard error](@sds:def-estimated-standard-error) of the [estimated](@sds:def-estimate) [mean](@pds:def-expectation)
+in the new model is equal to the one in the original model:
+
+$$
+\eSEf{\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}}} = \eSEf{\dprodf{\vx}{\evb}}
+$$ {#eq-se-invertible-change}
+:::
+
+::: proof
+*The residual variance.*
+According to @prp-mean-invertible-change, the two models have the same [fitted values](#def-fitted-value).
+They then have the same [residual sum of squares](@sds:def-rss) $\RSS$.
+They also have the same numbers $\nobs$ and $p$,
+so the [estimate](@sds:def-estimate) $\es^2 = \RSS / (\nobs - p)$ of the [residual variance](@sds:def-irreducible-error) $\ss$ is the same.
+
+*The standard error.*
+The estimated [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficients](@sds:def-ols)
+is $\es^2 \inv{\tprod{\mX}{\mX}}$ in the original model.
+In the new model it has $\mX\matr{M}$ in place of $\mX$.
+According to @thm-est-se-mean, the square of the new estimated standard error is a [quadratic form](@lads:def-quadratic-form) in the new pattern $\tp{\matr{M}}\vx$:
+
+$$
+\ba
+&\sqf{\eSEf{\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}}}}
+\\ &= \es^2 \, \tp{\paren{\tp{\matr{M}}\vx}} \, \inv{\tprod{\paren{\mX\matr{M}}}{\mX\matr{M}}} \, \tp{\matr{M}}\vx
+\\ &\quad \text{(quadratic form)}
+\\ &= \es^2 \, \tp{\vx} \, \matr{M} \, \inv{\tp{\matr{M}} \, \tprod{\mX}{\mX} \, \matr{M}} \, \tp{\matr{M}} \vx
+\\ &\quad \text{(transpose of a product)}
+\\ &= \es^2 \, \tp{\vx} \, \matr{M} \, \inv{\matr{M}} \, \inv{\tprod{\mX}{\mX}} \, \inv{\tp{\matr{M}}} \, \tp{\matr{M}} \vx
+\\ &\quad \text{(inverse of a product)}
+\\ &= \es^2 \, \tp{\vx} \, \inv{\tprod{\mX}{\mX}} \, \vx
+\\ &\quad \text{(each matrix times its inverse)}
+\\ &= \sqf{\eSEf{\dprodf{\vx}{\evb}}}
+\\ &\quad \text{(quadratic form in the original model)}
+\ea
+$$ {#eq-se-invertible-change-proof}
+
+Both estimated standard errors are nonnegative,
+so taking the [square root](@mds:def-square-root) of both sides gives @eq-se-invertible-change.
+:::

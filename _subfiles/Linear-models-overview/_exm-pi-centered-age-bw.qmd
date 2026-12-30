@@ -1,0 +1,24 @@
+:::{#exm-pi-centered-age-bw}
+#### Birthweight at 40 weeks, with and without centering
+
+<!-- no-figure: the example compares three numbers with three others, so there is no curve or data to plot -->
+
+This code computes the 95% [prediction interval](@sds:def-prediction-interval) for a baby born at 40 weeks
+from the two [fitted models](@sds:def-fitted-model) of @exm-ols-centered-age-bw:
+
+```{r}
+#| label: pi-centered-age-bw
+#| code-fold: show
+baby_40 <- data.frame(age = 40, age_from_36 = 4)
+pi_original <- predict(bw_slr, newdata = baby_40, interval = "prediction")
+pi_centered <- predict(bw_slr_36, newdata = baby_40, interval = "prediction")
+pi_both <- rbind(pi_original, pi_centered)
+rownames(pi_both) <- c("age", "age - 36")
+pi_both
+```
+
+As @cor-pi-invertible-change states, the two rows are the same:
+a predicted birthweight of `r format(round(pi_original[1, "fit"]), big.mark = ",")` g,
+with an interval from `r format(round(pi_original[1, "lwr"]), big.mark = ",")` g
+to `r format(round(pi_original[1, "upr"]), big.mark = ",")` g.
+:::

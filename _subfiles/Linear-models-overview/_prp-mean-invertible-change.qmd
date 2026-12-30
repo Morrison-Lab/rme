@@ -1,0 +1,38 @@
+:::{#prp-mean-invertible-change}
+#### The estimated mean at each covariate pattern is the same after an invertible change of the covariates
+
+Under the conditions of @thm-ols-invertible-change,
+let $\vx$ be a [covariate pattern](@sds:def-covariate-pattern) in the original model.
+The same pattern in the new model is $\tp{\matr{M}}\vx$,
+since the new [row](@lads:def-matrix-row) for $\vx$ is $\tp{\vx}\matr{M}$.
+
+The [estimated](@sds:def-estimate) [mean](@pds:def-expectation) in the new model is equal to the estimated mean in the original model:
+
+$$
+\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}} = \dprodf{\vx}{\evb}
+$$ {#eq-mean-invertible-change}
+:::
+
+::: proof
+$$
+\ba
+\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}}
+&= \tprod{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}}
+&& \text{(dot product as a matrix product)}
+\\
+&= \tp{\vx} \, \matr{M} \, \est{\vec{\g}}
+&& \text{(transpose of a product)}
+\\
+&= \tp{\vx} \, \matr{M} \, \inv{\matr{M}} \, \evb
+&& \text{(the new estimate)}
+\\
+&= \tprod{\vx}{\evb}
+&& \text{(a matrix times its inverse)}
+\\
+&= \dprodf{\vx}{\evb}
+&& \text{(matrix product as a dot product)}
+\ea
+$$ {#eq-mean-invertible-change-proof}
+
+The third row uses @eq-ols-invertible-change.
+:::

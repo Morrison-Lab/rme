@@ -1,0 +1,74 @@
+Centering gestational age changes the [coefficients](#def-linear-predictor),
+but it does not change the [fitted values](#def-fitted-value),
+the [confidence bands](@sds:def-confidence-interval),
+or the [prediction bands](@sds:def-prediction-interval).
+The [linear model inference chapter](#sec-rescaling-predictions) proves this fact. <!-- check-forward-crossrefs: allow: the proof needs the standard errors of the next chapter -->
+
+This code computes the largest absolute difference between the uncentered and centered models
+in each of these quantities.
+All five are zero, apart from floating-point rounding:
+
+```{r}
+#| label: centering-max-differences
+bw_centered <-
+  bw |>
+  dplyr::mutate(
+    age_mean_centered = age - mean(age)
+  )
+
+bw_lm2_centered <-
+  lm(
+    weight ~ sex + age_mean_centered + sex:age_mean_centered,
+    data = bw_centered
+  )
+
+pred_uncentered_ci <-
+  predict(
+    bw_lm2,
+    newdata = bw_centered,
+    interval = "confidence"
+  ) |>
+  tibble::as_tibble()
+
+pred_centered_ci <-
+  predict(
+    bw_lm2_centered,
+    newdata = bw_centered,
+    interval = "confidence"
+  ) |>
+  tibble::as_tibble()
+
+pred_uncentered_pi <-
+  predict(
+    bw_lm2,
+    newdata = bw_centered,
+    interval = "predict"
+  ) |>
+  tibble::as_tibble()
+
+pred_centered_pi <-
+  predict(
+    bw_lm2_centered,
+    newdata = bw_centered,
+    interval = "predict"
+  ) |>
+  tibble::as_tibble()
+
+max_abs_difference <- function(first, second) {
+  difference <- first - second
+  max(abs(difference))
+}
+
+tibble::tibble(
+  fitted = max_abs_difference(pred_uncentered_ci$fit, pred_centered_ci$fit),
+  ci_lower = max_abs_difference(pred_uncentered_ci$lwr, pred_centered_ci$lwr),
+  ci_upper = max_abs_difference(pred_uncentered_ci$upr, pred_centered_ci$upr),
+  pi_lower = max_abs_difference(pred_uncentered_pi$lwr, pred_centered_pi$lwr),
+  pi_upper = max_abs_difference(pred_uncentered_pi$upr, pred_centered_pi$upr)
+)
+```
+
+@fig-pred-int-centered-comparison shows the same result graphically:
+the lines and bands are the same in both panels.
+
+{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_fig-pred-int-centered-comparison.qmd >}}

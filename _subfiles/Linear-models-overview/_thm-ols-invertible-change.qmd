@@ -1,0 +1,48 @@
+:::{#thm-ols-invertible-change}
+#### The estimated coefficients after an invertible change of the covariates are the inverse matrix times the original estimates
+
+In a [linear regression model](@sds:def-linear-regression) with $p$ [coefficients](#def-linear-predictor),
+let $\vy$ be the vector of $\nobs$ [observed outcomes](@pds:def-realization),
+and let $\mX$ be the $\nobs \times p$ [design matrix](@sds:def-design-matrix).
+Suppose that $\mX$ has [full column rank](@lads:def-full-column-rank).
+Let $\evb$ be the [ordinary least squares estimate](@sds:def-ols) from the design matrix $\mX$.
+Let $\matr{M}$ be an [invertible](@lads:def-invertible-matrix) $p \times p$ matrix,
+and let $\est{\vec{\g}}$ be the ordinary least squares estimate from the design matrix $\mX\matr{M}$.
+
+The new estimate is the [inverse](@lads:def-matrix-inverse) of $\matr{M}$ times the original estimate:
+
+$$
+\underbrace{\est{\vec{\g}}}_{p \times 1} = \underbrace{\inv{\matr{M}}}_{p \times p} \, \underbrace{\evb}_{p \times 1}
+$$ {#eq-ols-invertible-change}
+:::
+
+::: proof
+First we show that $\mX\matr{M}$ has [full column rank](@lads:def-full-column-rank),
+so that $\est{\vec{\g}}$ exists.
+Let $\vec{u}$ be a [vector](@lads:def-column-vector) with $\mX\matr{M}\vec{u} = \vzero$.
+Since $\mX$ has full column rank, $\matr{M}\vec{u} = \vzero$.
+Since $\matr{M}$ is [invertible](@lads:def-invertible-matrix), $\vec{u} = \vzero$.
+Only the [zero vector](@lads:def-zero-vector) solves the first equation,
+which means that $\mX\matr{M}$ has full column rank.
+
+Then we compute the new estimate:
+
+$$
+\ba
+\est{\vec{\g}}
+&= \inv{\tprod{\paren{\mX\matr{M}}}{\mX\matr{M}}} \, \tprod{\paren{\mX\matr{M}}}{\vy}
+\\ &\quad \text{(ordinary least squares estimate)}
+\\ &= \inv{\tp{\matr{M}} \, \tprod{\mX}{\mX} \, \matr{M}} \, \tp{\matr{M}} \, \tprod{\mX}{\vy}
+\\ &\quad \text{(transpose of a product)}
+\\ &= \inv{\matr{M}} \, \inv{\tprod{\mX}{\mX}} \, \inv{\tp{\matr{M}}} \, \tp{\matr{M}} \, \tprod{\mX}{\vy}
+\\ &\quad \text{(inverse of a product)}
+\\ &= \inv{\matr{M}} \, \inv{\tprod{\mX}{\mX}} \, \tprod{\mX}{\vy}
+\\ &\quad \text{(a matrix times its inverse is the identity matrix)}
+\\ &= \inv{\matr{M}} \, \evb
+\\ &\quad \text{(ordinary least squares estimate)}
+\ea
+$$ {#eq-ols-invertible-change-proof}
+
+The second and third rows use the rules for [the transpose of a product](@lads:thm-transpose-product)
+and for [the inverse of a product](@lads:thm-inverse-product).
+:::

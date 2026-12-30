@@ -1,0 +1,40 @@
+:::{#cor-pi-invertible-change}
+#### The prediction interval for each new observation is the same after an invertible change of the covariates
+
+Suppose that the conditions of @thm-se-invertible-change and @thm-prediction-interval hold.
+Let $\eoutvar^*$ be the [predicted value](#def-predicted-value) of a [new observation](@pds:def-new-observation) $\Outvar^*$ from the original model,
+and let $\est{\outvar}_{\matr{M}}^*$ be the predicted value from the new model.
+According to @thm-se-invertible-change,
+the $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) is the same [interval](@mcs:def-interval) in both models:
+
+$$
+\est{\outvar}_{\matr{M}}^* \pm t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} \cd \HSE{\Outvar^* - \est{\outvar}_{\matr{M}}^*} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+= \eoutvar^* \pm t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} \cd \HSE{\Outvar^* - \eoutvar^*} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+$$ {#eq-pi-invertible-change}
+:::
+
+::: proof
+A predicted value is the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the new [covariate pattern](@sds:def-covariate-pattern) $\vxs$,
+so the two predicted values are equal because of @eq-mean-invertible-change.
+
+The square of the [estimated standard error](@sds:def-estimated-standard-error) of the [prediction error](@pds:def-prediction-error) in @eq-prediction-se
+is $\es^2$ plus the square of the estimated standard error of the estimated mean:
+
+$$
+\ba
+\sqf{\HSE{\Outvar^* - \eoutvar^*}}
+&= \es^2 \paren{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
+&& \text{(square)}
+\\
+&= \es^2 + \es^2 \, \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
+&& \text{(distribute)}
+\\
+&= \es^2 + \sqf{\eSEf{\dprodf{\vxs}{\evb}}}
+&& \text{(quadratic form)}
+\ea
+$$ {#eq-pi-invertible-change-proof}
+
+Both terms are the same in the new model,
+as the proof of @thm-se-invertible-change shows.
+The quantile is the same because both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
+:::

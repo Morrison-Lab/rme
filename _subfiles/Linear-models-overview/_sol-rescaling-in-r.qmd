@@ -1,0 +1,33 @@
+:::{#sol-rescaling-in-r}
+#### Rescaled interaction model in R
+
+This code [fits](@sds:def-fitted-model) the rescaled model:
+
+```{r}
+#| label: rescaled-interaction-fit
+bw <-
+  bw |>
+  mutate(
+    `age - mean` = age - mean(age),
+    `age - 36wks` = age - 36
+  )
+
+lm1_c <- lm(weight ~ sex + `age - 36wks`, data = bw)
+
+lm2_c <- lm(weight ~ sex + `age - 36wks` + sex:`age - 36wks`, data = bw)
+
+parameters(lm2_c, ci_method = "wald") |> print_md()
+```
+
+Compare with what we got without rescaling:
+
+```{r}
+#| label: unscaled-interaction-fit
+parameters(bw_lm2, ci_method = "wald") |> print_md()
+```
+
+The [slope](@mds:def-slope) [coefficients](#def-linear-predictor) (`age - 36wks` and `sexmale:age - 36wks`)
+remain the same.
+The [intercept term](@mds:def-intercept-term) and the `sexmale` coefficient have changed:
+they now describe [means](@pds:def-expectation) at age = 36 weeks rather than age = 0 weeks.
+:::

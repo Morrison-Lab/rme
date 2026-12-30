@@ -1,0 +1,19 @@
+:::{#cor-ci-invertible-change}
+#### The confidence interval for each mean is the same after an invertible change of the covariates
+
+Suppose that the conditions of @thm-se-invertible-change hold in a [Gaussian linear regression model](#def-lm-general-form).
+According to @thm-se-invertible-change and @prp-mean-invertible-change,
+the 95% [confidence interval](@sds:def-confidence-interval) of @thm-ci-mean is the same [interval](@mcs:def-interval) in both models:
+
+$$
+\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}} \pm \quantilef{0.975} \cd \eSEf{\dprodf{\paren{\tp{\matr{M}}\vx}}{\est{\vec{\g}}}}
+= \dprodf{\vx}{\evb} \pm \quantilef{0.975} \cd \eSEf{\dprodf{\vx}{\evb}}
+$$ {#eq-ci-invertible-change}
+:::
+
+::: proof
+The two centers are equal because of @eq-mean-invertible-change.
+The two [estimated standard errors](@sds:def-estimated-standard-error) are equal because of @eq-se-invertible-change.
+Both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist),
+so the [quantile](@pds:def-quantile-function) $\quantilef{0.975}$ is also the same. <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
+:::
