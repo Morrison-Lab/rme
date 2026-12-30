@@ -13,10 +13,10 @@ Including too many predictors
 relative to the effective [sample](@sds:def-sample) size
 causes [overfitting](@sds:def-overfitting).
 
-A good prediction model minimizes the sum of bias and variance ---
+A good prediction model [minimizes](@mds:def-minimum) the [sum](@mds:def-summation) of the [squared](@mds:def-square) bias and the variance ---
 the **[bias--variance trade-off](@sds:def-bias-variance-tradeoff)**.
 Adding a predictor helps only if
-the reduction in bias outweighs the increase in variance.
+the reduction in squared bias outweighs the increase in variance.
 
 ## Numerical example of overfitting {#sec-pred-sel-overfit-example}
 
@@ -41,19 +41,39 @@ with the number of predictors.
 
 For **[continuous outcomes](@sds:def-continuous-var)**:
 
-- **Adjusted $R^2$** penalizes the number of predictors:
-$$\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)$$
-Adding a variable increases $\bar R^2$ only if it reduces
-the residual variance more than the penalty.
+- **[Adjusted $R^2$](@sds:def-adjusted-r-squared)** penalizes the number $p$ of [predictors](#def-predictors):
 
-- **[AIC](@sds:def-aic)** and **[BIC](@sds:def-bic)** impose steeper penalties:
-$$\text{AIC} = -2\est{\llik} + 2p, \quad
-  \text{BIC} = -2\est{\llik} + p\log n$$
-(see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+  $$
+  R^2_{\text{adj}} = 1 - \frac{\nobs - 1}{\nobs - p - 1} \paren{1 - R^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+  $$ {#eq-adjusted-r2}
+
+  Adding a predictor increases the adjusted $R^2$ only if its [partial F-statistic](@sds:def-partial-f-test) is larger than 1,
+  as @thm-adjusted-r2-f says.
+
+- **[AIC](@sds:def-aic)** and **[BIC](@sds:def-bic)** impose steeper penalties [@vittinghoff2e, p. 398].
+  For a model with $k$ [parameters](@sds:def-population-parameter) and the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\est{\llik}$:
+
+  $$
+  \ba
+  \text{AIC} &= -2 \est{\llik} + 2 k
+  \\
+  \text{BIC} &= -2 \est{\llik} + k \logf{\nobs}
+  \ea
+  $$ {#eq-pred-sel-aic-bic}
+
+  (see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-adjusted-r2-f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-adjusted-r2-f.qmd >}}
 
 For **[binary outcomes](@sds:def-binary)**,
 common measures include
-**balanced accuracy** and the **C-statistic**.
+**[balanced accuracy](@lds:def-balanced-accuracy)** and the **[C-statistic](#def-c-statistic)**.
 
 [Balanced accuracy](@lds:def-balanced-accuracy) is the [average](@sds:def-sample-mean) of [sensitivity](@sds:def-sensitivity) and [specificity](@sds:def-specificity):
 
@@ -96,27 +116,27 @@ $$ {#eq-pred-sel-sens-spec}
 
 {{< include _subfiles/predictor-selection/_exm-balanced-accuracy-ranking.qmd >}}
 
-**C-statistic** (area under the ROC curve, AUC):
-$$
-\ba
-C \eqdef {} & \Pr(\hat{\pi}_i > \hat{\pi}_j \mid Y_i = 1, Y_j = 0) \\
-& + \frac{1}{2}\Pr(\hat{\pi}_i = \hat{\pi}_j \mid Y_i = 1, Y_j = 0)
-\ea
-$$
-where $\hat{\pi}$ is the predicted event probability.
-An empirical estimator is
-$$
-\hat{C}
-= \frac{1}{n_1 n_0}
-\sum_{i:Y_i=1}
-\sum_{j:Y_j=0}
-\sb{
-I(\hat{\pi}_i > \hat{\pi}_j)
-+ \frac{1}{2}I(\hat{\pi}_i = \hat{\pi}_j)
-}.
-$$
-It measures discrimination:
-the model's ability to rank events above non-events.
+Another measure compares [pairs](@mcs:def-ordered-pair) of people.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-c-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-c-statistic.qmd >}}
+
+The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](@lds:def-roc-auc) (AUC) [@vittinghoff2e, p. 397].
+The C-statistic measures discrimination:
+the model's ability to rank [events](#def-outcome-event) above non-events.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-c-statistic-binary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-c-statistic-binary.qmd >}}
 
 For [time-to-event](#def-time-to-event) [outcomes](#def-outcome), <!-- check-forward-crossrefs: allow: the time-to-event chapter defines this term -->
 the analogous measure compares two people at a time [@vittinghoff2e, p. 397].

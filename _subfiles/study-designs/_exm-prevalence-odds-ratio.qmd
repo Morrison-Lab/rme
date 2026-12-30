@@ -1,0 +1,37 @@
+:::{#exm-prevalence-odds-ratio}
+#### The rate ratio implied by the bronchitis survey
+
+<!-- no-figure: the example computes one number from three others -->
+
+```{r}
+#| label: prevalence-odds-ratio-survey
+#| include: false
+well_exposed <- survey_exposed[["total"]] - survey_exposed[["sick"]]
+well_unexposed <- survey_unexposed[["total"]] - survey_unexposed[["sick"]]
+odds_exposed <- survey_exposed[["sick"]] / well_exposed
+odds_unexposed <- survey_unexposed[["sick"]] / well_unexposed
+survey_or <- odds_exposed / odds_unexposed
+longer_duration <- 1.5
+survey_rate_ratio <- survey_or / longer_duration
+```
+
+In the survey of @exm-prevalence-ratio,
+the [estimated](@sds:def-estimate) [odds ratio](#def-OR) for having chronic bronchitis is:
+
+$$
+\frac{`r survey_exposed[["sick"]]` / `r well_exposed`}{`r survey_unexposed[["sick"]]` / `r well_unexposed`} = `r sprintf("%.2f", survey_or)`
+$$ {#eq-prevalence-odds-ratio-survey}
+
+Suppose that the conditions of @cor-prevalence-odds-ratio hold.
+The survey doesn't record how long the disease lasts,
+so the [rate ratio](@sds:def-rate-ratio) depends on what we assume about the mean durations:
+
+- **If the disease lasts equally long in both groups:**
+  the rate ratio is also `r sprintf("%.2f", survey_or)`.
+- **If it lasts `r longer_duration` times as long in smokers:**
+  the rate ratio is `r sprintf("%.2f", survey_or)` divided by `r longer_duration`,
+  which is `r sprintf("%.2f", survey_rate_ratio)`.
+  Smokers and nonsmokers then get the disease at nearly the same [rate](@mds:def-rate),
+  and the odds ratio comes mostly from the longer duration.
+
+:::

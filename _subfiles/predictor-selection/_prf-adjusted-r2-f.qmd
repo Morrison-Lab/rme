@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file -->
+::: proof
+
+Let $\nu$ [denote](@mcs:def-denotes) the [degrees of freedom](@sds:def-chi-square-dist) $\nobs - p - 1$ of the [larger model](@sds:def-nested-regression-models)'s [residual sum of squares](@sds:def-rss).
+The smaller model has $q$ fewer [predictors](#def-predictors),
+so its residual sum of squares has $\nu + q$ degrees of freedom.
+Both models have the same [outcomes](#def-outcome),
+so they have the same [total sum of squares](@sds:def-tss) $\TSS$.
+It is positive,
+because it is at least as large as $\RSS_1$.
+Compare the two values of the [adjusted $R^2$](@sds:def-adjusted-r-squared):
+
+$$
+\ba
+& R^2_{\text{adj}, 1} > R^2_{\text{adj}, 0}
+\\ &\iff 1 - \frac{\RSS_1 / \nu}{\TSS / (\nobs - 1)} > 1 - \frac{\RSS_0 / (\nu + q)}{\TSS / (\nobs - 1)}
+\\ &\qquad \text{(definition of adjusted } R^2 \text{)}
+\\ &\iff -\frac{\RSS_1 / \nu}{\TSS / (\nobs - 1)} > -\frac{\RSS_0 / (\nu + q)}{\TSS / (\nobs - 1)}
+\\ &\qquad \text{(subtract 1)}
+\\ &\iff \frac{\RSS_1}{\nu} < \frac{\RSS_0}{\nu + q}
+\\ &\qquad \text{(multiply by the negative number } -\TSS / (\nobs - 1) \text{)}
+\\ &\iff \RSS_1 (\nu + q) < \RSS_0 \nu
+\\ &\qquad \text{(multiply by the positive number } \nu (\nu + q) \text{)}
+\\ &\iff \RSS_1 \nu + \RSS_1 q < \RSS_0 \nu
+\\ &\qquad \text{(distribute)}
+\\ &\iff \RSS_1 q < \RSS_0 \nu - \RSS_1 \nu
+\\ &\qquad \text{(subtract } \RSS_1 \nu \text{)}
+\\ &\iff \RSS_1 q < \paren{\RSS_0 - \RSS_1} \nu % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+\\ &\qquad \text{(factor out } \nu \text{)}
+\\ &\iff 1 < \frac{\paren{\RSS_0 - \RSS_1} \nu}{q \RSS_1} % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+\\ &\qquad \text{(divide by the positive number } q \RSS_1 \text{)}
+\\ &\iff 1 < \frac{\paren{\RSS_0 - \RSS_1} / q}{\RSS_1 / \nu} % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+\\ &\qquad \text{(divide top and bottom by } q \nu \text{)}
+\\ &\iff 1 < F
+\\ &\qquad \text{(definition of } F \text{)}
+\ea
+$$ {#eq-prf-adjusted-r2-f}
+
+:::

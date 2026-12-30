@@ -1,0 +1,15 @@
+::: {#thm-within-cluster-slope}
+
+#### Correlation multiplies the variance of the slope of a balanced within-cluster covariate by $1 - \rho$
+
+Suppose that the assumptions of @lem-clustered-slope-variance hold,
+and that the [covariate](@sds:def-covariate) has the same [average](@sds:def-sample-mean) in every cluster.
+Then the [slope](@sds:def-slr-slope) $\ecoef{\predvar}$ has the [variance](@pds:def-variance) $\condVar{\ecoef{\predvar}}{\vx}$, which is:
+
+$$
+\condVar{\ecoef{\predvar}}{\vx} = \frac{\varpar}{\sspred} \cdot \paren{1 - \rho} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-within-cluster-slope}
+
+<!-- check-example-placement: allow: the example at the end of this section uses all four results -->
+
+:::
