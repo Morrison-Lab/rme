@@ -34,11 +34,13 @@ We solve for the rate times the length of the period:
 
 $$
 \ba
-1 - \prob_j &= \expf{-\rate_j t}
-&& \text{(rearrange)}
-\\ \logf{1 - \prob_j} &= -\rate_j t
+\prob_j + \expf{-\rate_j t} &= 1
+&& \text{(add } \expf{-\rate_j t} \text{)}
+\\ \expf{-\rate_j t} &= 1 - \prob_j
+&& \text{(subtract } \prob_j \text{)}
+\\ -\rate_j t &= \logf{1 - \prob_j}
 && \text{(take logarithms)}
-\\ -\logf{1 - \prob_j} &= \rate_j t
+\\ \rate_j t &= -\logf{1 - \prob_j}
 && \text{(multiply by } -1 \text{)}
 \ea
 $$ {#eq-prf-three-ratios-rate}
@@ -87,7 +89,7 @@ $$
 \frac{\rate_j t}{\odds_j} = \int_0^1 \frac{1 - \prob_j}{1 - \prob_j u} \, \diffl u
 $$ {#eq-prf-three-ratios-per-odds}
 
-The [fraction](@mds:def-fraction) inside that integral, turned upside down, is a sum of two terms:
+The [fraction](@mds:def-fraction) inside that integral, turned upside down, is a [sum](@mds:def-summation) of two terms:
 
 $$
 \ba
@@ -102,7 +104,7 @@ $$
 $$ {#eq-prf-three-ratios-flip}
 
 For each $u$ less than 1,
-the first row of @eq-prf-three-ratios-flip is larger for the larger risk $\prob_1$.
+the first [row of](@lads:def-matrix-row) @eq-prf-three-ratios-flip is larger for the larger risk $\prob_1$.
 The fraction inside the integral is therefore smaller for $\prob_1$,
 and so is the integral:
 
