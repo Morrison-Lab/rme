@@ -75,7 +75,7 @@ for the original statistic,
 which match `bptest()`.
 Neither test gives evidence
 that the error [variance](@pds:def-variance) changes with sex or gestational age.
-The two statistics [differ](@mds:def-signed-difference) noticeably,
+The two statistics are far apart,
 because they divide the same explained [sum](@mds:def-summation) of [squares](@mds:def-square) by different numbers:
 
 - **Original statistic:** it divides by 2,
