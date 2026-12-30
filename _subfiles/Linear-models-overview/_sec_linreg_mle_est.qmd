@@ -216,7 +216,7 @@ $$
 \ea
 $$ {#eq-linreg-score-scaled}
 
-This expression is the [score function](@sds:def-score) of @thm-linreg-score.
+This gradient is the [score function](@sds:def-score) of @thm-linreg-score.
 
 ## Maximum likelihood estimates {#solving-the-score-equation}
 

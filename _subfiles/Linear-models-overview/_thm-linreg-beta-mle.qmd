@@ -40,7 +40,7 @@ $$
 &\iff \tprod{\mX}{\vnoise} = \vzero
 && \text{(multiply by } \ss > 0 \text{)}
 \\
-&\iff \tprod{\mX}{\paren{\vy - \mX\vb}} = \vzero
+&\iff \tprod{\mX}{\paren{\vy - \mX\vb}} = \vzero % <!-- check-macro-expansions: allow: a vector of errors written out as a derivation step -->
 && \text{(substitute the errors)}
 \\
 &\iff \tprod{\mX}{\vy} - \stprod{\mX}\vb = \vzero
@@ -85,7 +85,7 @@ and the log-likelihood is [concave](@mds:def-concave)
 by the [second-derivative test for concavity](@vcods:thm-concave-hessian).
 [Every stationary point of a convex function minimizes it](@vcods:cor-convex-stationary),
 so $\evb$ minimizes $-\llik$,
-and $\evb$ maximizes $\llik$.
+and $\evb$ [maximizes](@mds:def-maximum) $\llik$.
 
 The [gradient](@vcods:def-vector-derivative) of $\llik$ is $\vzero$ at every vector that maximizes $\llik$,
 so every such vector solves the score equation.
