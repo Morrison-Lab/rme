@@ -11,7 +11,8 @@
 relapse_rate <- 0.05
 withdraw_rate <- 0.03
 total_rate <- relapse_rate + withdraw_rate
-naive_risks <- tibble::tibble(month = seq(0, 24, by = 0.5)) |>
+months <- seq(0, 24, by = 0.5)
+naive_risks <- tibble::tibble(month = months) |>
   dplyr::mutate(
     risk = 1 - exp(-relapse_rate * month),
     observed = relapse_rate * (1 - exp(-total_rate * month)) / total_rate,
@@ -38,7 +39,7 @@ $$
 \ea
 $$ {#eq-exm-relapse-risk}
 
-The [probability](@pds:def-probability) of an observed relapse by month 12 is:
+The [probability](@pds:def-probability) of an [observed](@pds:def-realization) relapse by month 12 is:
 
 $$
 \ba
@@ -47,15 +48,15 @@ $$
 \\ &\quad \text{(relapse at month } u \text{, with no withdrawal before then)}
 \\ &= `r relapse_rate` \int_0^{12} \expf{-`r total_rate` u} \, du
 \\ &\quad \text{(multiply the exponentials)}
-\\ &= \frac{`r relapse_rate`}{`r total_rate`} \cd \paren{1 - \expf{-`r total_rate` \cd 12}}
+\\ &= \frac{`r relapse_rate`}{`r total_rate`} \cd \paren{1 - \expf{-`r total_rate` \cd 12}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(integrate)}
 \\ &\approx `r round(at_12$observed, 3)`
 \\ &\quad \text{(evaluate)}
 \ea
 $$ {#eq-exm-observed-relapse}
 
-So if we count the patients who withdraw as relapse-free,
-we expect to report a risk of about `r round(at_12$observed, 3)`,
+Treating the patients who withdraw as relapse-free means
+that we report this second number, about `r round(at_12$observed, 3)`,
 which is less than the true risk.
 
 :::

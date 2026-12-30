@@ -3,8 +3,8 @@
 #### Dropping the patients who withdraw
 
 In @exm-observed-event-risk,
-the [probability](@pds:def-probability) of an observed relapse by month 12 was about `r round(at_12$observed, 3)`.
-The probability of being under observation and relapse-free at month 12 is:
+the [probability](@pds:def-probability) of an [observed](@pds:def-realization) relapse by month 12 was about `r round(at_12$observed, 3)`.
+The probability of being [under observation](@mds:def-follow-up) and relapse-free at month 12 is:
 
 $$
 \ba

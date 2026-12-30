@@ -38,10 +38,6 @@ The survival analysis framework provides the foundation for the topics covered i
 
 {{< include _subfiles/time-to-event-models/_sec_censoring-example.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include _subfiles/time-to-event-models/_sec_naive-censoring-bias.qmd >}}
-
 # Module roadmap
 
 {{< include _subfiles/time-to-event-models/_sec_roadmap.qmd >}}

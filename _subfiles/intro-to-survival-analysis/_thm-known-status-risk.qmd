@@ -1,15 +1,15 @@
 :::{#thm-known-status-risk}
 
-#### Dropping people whose status is unknown is an overstatement of the risk
+#### The risk among people with a known status is at least the risk among everyone
 
 Let $T$ be a person's [event time](#def-time-to-event),
 and let $C$ be their [censoring](#def-right-censor) time.
-Their status at time $t$ is known in two cases:
+Their status at time $t$ is known if one of these two conditions holds:
 
-- Their event is observed by time $t$, <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
-  so $T \le t$ and $T \le C$.
-- They are still under observation and event-free at time $t$,
-  so $T > t$ and $C \ge t$.
+- Their event was [observed](@pds:def-realization) by time $t$: <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+  $T \le t$ and $T \le C$.
+- They are still [under observation](@mds:def-follow-up) and event-free at time $t$:
+  $T > t$ and $C \ge t$.
 
 Let $K_t$ be the [event](@pds:def-event) that their status at time $t$ is known.
 Suppose that $T$ and $C$ are [independent](@pds:def-indpt),
@@ -23,12 +23,17 @@ $$ {#eq-known-status-risk}
 :::
 
 ::: proof
-If a person is still under observation at time $t$,
-then their status at time $t$ is known,
-whether or not they have had the event. <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
-So $\Prf{K_t} \ge \Prf{C \ge t}$.
+Suppose that $C \ge t$.
+If $T \le t$, then $T \le C$, and the first condition holds.
+If $T > t$, then the second condition holds.
+In both situations the person's status is known,
+so the [event](@pds:def-event) $C \ge t$ is contained in $K_t$:
 
-First, find the [probability](@pds:def-probability) of being event-free at time $t$ among the people whose status is known:
+$$
+\Prf{C \ge t} \le \Prf{K_t}
+$$ {#eq-prf-known-status-contains}
+
+Next, find the [probability](@pds:def-probability) of being event-free at time $t$ among the people whose status is known:
 
 $$
 \ba
