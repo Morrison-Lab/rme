@@ -11,7 +11,7 @@ The [matrix](@lads:def-matrix) form of @thm-logistic-score-fn gives:
 $$
 \ba
 \scorev(\vb)
-&= \tprod{\mX}{\veps}
+&= \tprod{\mX}{\vnoise}
 && \text{(logistic-model score function)}
 \\
 &= \ubf{\pmat{1 & 1 \\ 2 & 3}}{2 \times 2} \ubf{\pmat{1/2 \\ -1/2}}{2 \times 1}
