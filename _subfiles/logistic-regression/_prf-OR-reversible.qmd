@@ -1,59 +1,70 @@
-Using @def-OR,
-@def-c-odds,
-the [law of conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob),
-and the [definition of conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob):
+Start from @def-c-odds for the [odds](#def-odds) of $A$ given $B$:
 
 $$
 \ba
-\ror(A|B) &\eqdef \frac{\odds(A|B)}{\odds(A|\neg B)}
-&& \text{(definition of odds ratio)}
-\\ &= \frac
-{\paren{\frac{\p(A|B)}{\p(\neg A|B)}}}
-{\paren{\frac{\p(A|\neg B)}{\p(\neg A| \neg B)}}}
+\odds(A \given B)
+&= \frac{\condPr{A}{B}}{\condPr{\neg A}{B}}
 && \text{(definition of conditional odds)}
-\\ &=
-\paren{\frac{\p(A|B)}{\p(\neg A|B)}}
-\inv{\frac{\p(A|\neg B)}{\p(\neg A| \neg B)}}
-&& \text{(division is multiplication by the reciprocal)}
-\\ &=
-\paren{\frac{\p(A|B)}{\p(\neg A|B)}}
-\paren{\frac{\p(\neg A| \neg B)}{\p(A|\neg B)}}
-&& \text{(the reciprocal of a fraction flips it)}
-\\ &=
-\paren{\frac{\p(A|B)}{\p(\neg A|B)} \cd \frac{\p(B)}{\p(B)}}
-\paren{\frac{\p(\neg A| \neg B)}{\p(A|\neg B)} \cd \frac{\p(\neg B)}{\p(\neg B)}}
-&& \text{(multiply each factor by 1)}
-\\ &=
-\paren{\frac{\p(A,B)}{\p(\neg A,B)}}
-\paren{\frac{\p(\neg A, \neg B)}{\p(A, \neg B)}}
-&& \text{(law of conditional probability, in each of the four terms)}
-\\ &=
-\paren{\frac{\p(B,A)}{\red{\p(B,\neg A)}}}
-\paren{\frac{\p(\neg B, \neg A)}{\teal{\p(\neg B, A)}}}
-&& \text{(joint probabilities are symmetric in their arguments)}
-\\ &=
-\paren{\frac{\p(B,A)}{\teal{\p(\neg B, A)}}}
-\paren{\frac{\p(\neg B, \neg A)}{\red{\p(B,\neg A)}}}
-&& \text{(swap the two highlighted denominators)}
-\\ &=
-\paren{\frac{\p(B,A) / \p(A)}{\p(\neg B, A) / \p(A)}}
-\paren{\frac{\p(\neg B, \neg A) / \p(\neg A)}{\p(B,\neg A) / \p(\neg A)}}
-&& \text{(divide the top and bottom of each factor by the same quantity)}
-\\ &=
-\paren{\frac{\p(B|A)}{\p(\neg B|A)}}
-\paren{\frac{\p(\neg B| \neg A)}{\p(B|\neg A)}}
-&& \text{(definition of conditional probability, in each of the four terms)}
-\\ &=
-\paren{\frac{\p(B|A)}{\p(\neg B|A)}}
-\inv{\frac{\p(B|\neg A)}{\p(\neg B| \neg A)}}
-&& \text{(a flipped fraction is the reciprocal of the original)}
-\\ &= \frac
-{\paren{\frac{\p(B|A)}{\p(\neg B|A)}}}
-{\paren{\frac{\p(B|\neg A)}{\p(\neg B| \neg A)}}}
-&& \text{(multiplication by the reciprocal is division)}
-\\ &= \frac{\odds(B|A)}{\odds(B|\neg A)}
-&& \text{(definition of conditional odds)}
-\\ &\eqdef \ror(B|A)
-&& \text{(definition of odds ratio)}
+\\
+&= \frac{\Prf{A, B} / \Prf{B}}{\Prf{\neg A, B} / \Prf{B}}
+&& \text{(definition of conditional probability)}
+\\
+&= \frac{\Prf{A, B}}{\Prf{\neg A, B}}
+&& \text{(cancel } \Prf{B} \text{)}
 \ea
+$$ {#eq-or-swap-odds}
+
+The odds of $A$ given $\neg B$ are:
+
 $$
+\ba
+\odds(A \given \neg B)
+&= \frac{\condPr{A}{\neg B}}{\condPr{\neg A}{\neg B}}
+\\ &\quad \text{(definition of conditional odds)}
+\\
+&= \frac{\Prf{A, \neg B} / \Prf{\neg B}}{\Prf{\neg A, \neg B} / \Prf{\neg B}}
+\\ &\quad \text{(definition of conditional probability)}
+\\
+&= \frac{\Prf{A, \neg B}}{\Prf{\neg A, \neg B}}
+\\ &\quad \text{(cancel } \Prf{\neg B} \text{)}
+\ea
+$$ {#eq-or-swap-odds-not}
+
+The [odds ratio](#def-OR) of $A$ is therefore:
+
+$$
+\ba
+\ror(A \given B)
+&= \frac{\odds(A \given B)}{\odds(A \given \neg B)}
+\\ &\quad \text{(definition of odds ratio)}
+\\
+&= \frac{\Prf{A, B} / \Prf{\neg A, B}}{\Prf{A, \neg B} / \Prf{\neg A, \neg B}}
+\\ &\quad \text{(substitute both odds)}
+\\
+&= \frac{\Prf{A, B}}{\Prf{\neg A, B}} \cd \frac{\Prf{\neg A, \neg B}}{\Prf{A, \neg B}}
+\\ &\quad \text{(multiply by the reciprocal)}
+\\
+&= \frac{\Prf{A, B} \cd \Prf{\neg A, \neg B}}{\red{\Prf{\neg A, B}} \cd \teal{\Prf{A, \neg B}}}
+\\ &\quad \text{(multiply the fractions)}
+\ea
+$$ {#eq-or-swap-a}
+
+@eq-or-swap-a holds for any two [events](@pds:def-event) whose four combinations all have positive [probability](@pds:def-probability),
+so it also holds with $A$ and $B$ exchanged:
+
+$$
+\ba
+\ror(B \given A)
+&= \frac{\Prf{B, A} \cd \Prf{\neg B, \neg A}}{\Prf{\neg B, A} \cd \Prf{B, \neg A}}
+\\ &\quad \text{(exchange } A \text{ and } B \text{)}
+\\
+&= \frac{\Prf{A, B} \cd \Prf{\neg A, \neg B}}{\teal{\Prf{A, \neg B}} \cd \red{\Prf{\neg A, B}}}
+\\ &\quad \text{(the order of two events does not matter)}
+\\
+&= \frac{\Prf{A, B} \cd \Prf{\neg A, \neg B}}{\red{\Prf{\neg A, B}} \cd \teal{\Prf{A, \neg B}}}
+\\ &\quad \text{(reorder the factors)}
+\\
+&= \ror(A \given B)
+\\ &\quad \text{(odds ratio of } A \text{)}
+\ea
+$$ {#eq-or-swap-b}
