@@ -5,7 +5,7 @@ Unlike [collinearity](#def-collinearity) between a predictor of primary interest
 and other covariates (which inflates its standard error),
 collinearity *among* adjustment variables does not affect
 the [estimate](@sds:def-estimate) for the primary predictor or its [precision](@pds:def-precision) [@vittinghoff2e, p. 408].
-@cor-collinear-adjustment proves this claim for two adjustment variables. <!-- check-forward-crossrefs: allow: the section on collinearity later on this page states the result -->
+Later on this page, @cor-collinear-adjustment proves this claim for two adjustment variables. <!-- check-forward-crossrefs: allow: the section on collinearity later on this page states the result -->
 Thus, two collinear confounders can both be retained
 if both are judged necessary on substantive grounds.
 :::

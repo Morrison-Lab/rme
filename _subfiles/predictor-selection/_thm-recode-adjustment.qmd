@@ -5,14 +5,14 @@ For each [observation](@sds:def-observation) $i$,
 let $\predvar_i$ be the value of the primary [predictor](#def-predictors),
 and let $\vz_i$ be the [vector](@lads:def-column-vector) of the adjustment variables.
 Let $\matr{M}$ be an [invertible matrix](@lads:def-invertible-matrix),
-let $\vu$ be a vector of constants,
+let $\va$ be a vector of constants,
 and define a new vector of adjustment variables:
 
 $$
-\vw_i \eqdef \vu + \matr{M} \vz_i
+\vw_i \eqdef \va + \matr{M} \vz_i
 $$ {#eq-recode-adjustment}
 
-Fit two [linear regression models](#def-lm-general-form) for the same [outcome](#def-outcome) by [least squares](@sds:def-ols),
+Fit two [linear regression models](#def-lm-general-form) for the same [outcomes](#def-outcome) $\outvar_i$ by [least squares](@sds:def-ols),
 each with an [intercept term](@sds:def-slr-intercept).
 The first model has the predictors $\predvar_i$ and $\vz_i$,
 and the second model has the predictors $\predvar_i$ and $\vw_i$.
@@ -40,26 +40,26 @@ $$ {#eq-recode-same}
 :::{.proof}
 
 **Both sets of adjustment variables have the same [linear combinations](@lads:def-linear-combination).**
-Take any [intercept term](@sds:def-slr-intercept) $a$
+Take any [intercept term](@sds:def-slr-intercept) $c$
 and any [vector](@lads:def-column-vector) $\vv$ of [coefficients](#def-linear-predictor) for the new variables:
 
 $$
 \ba
-a + \dprod{\vv}{\vw_i}
-&= a + \dprod{\vv}{\paren{\vu + \matr{M} \vz_i}}
+c + \dprod{\vv}{\vw_i}
+&= c + \dprod{\vv}{\paren{\va + \matr{M} \vz_i}}
 && \text{(definition of } \vw_i \text{)}
 \\
-&= a + \dprod{\vv}{\vu} + \dprod{\vv}{\paren{\matr{M} \vz_i}}
+&= c + \dprod{\vv}{\va} + \dprod{\vv}{\paren{\matr{M} \vz_i}}
 && \text{(distribute)}
 \\
-&= \paren{a + \dprod{\vv}{\vu}} + \dprod{\paren{\tprod{\matr{M}}{\vv}}}{\vz_i}
+&= \paren{c + \dprod{\vv}{\va}} + \dprod{\paren{\tprod{\matr{M}}{\vv}}}{\vz_i}
 && \text{(move } \matr{M} \text{)}
 \ea
 $$ {#eq-recode-combination}
 
 The last line is an intercept term plus a linear combination of the original variables.
 Since $\matr{M}$ is [invertible](@lads:def-invertible-matrix),
-the original variables are $\vz_i = \inv{\matr{M}} \paren{\vw_i - \vu}$. <!-- check-macro-expansions: allow: this step undoes the added constant, so it is not a deviation -->
+the original variables are $\vz_i = \inv{\matr{M}} \paren{\vw_i - \va}$. <!-- check-macro-expansions: allow: this step undoes the added constant, so it is not a deviation -->
 The same steps then turn each linear combination of the original variables
 into one of the new variables.
 
@@ -68,17 +68,17 @@ Regress the primary predictor on the adjustment variables, with an intercept ter
 [Least squares](@sds:def-ols) picks the linear combination with the smallest [residual sum of squares](@sds:def-rss).
 Both sets of adjustment variables offer the same linear combinations,
 so both give the same [fitted values](#def-fitted-value) $\est{\predvar}_i$
-and the same residuals $\resid_i \eqdef \predvar_i - \est{\predvar}_i$.
+and the same residuals $u_i \eqdef \predvar_i - \est{\predvar}_i$.
 
 **The [estimate](@sds:def-estimate) is the same.**
 @eq-vif-coef holds in each model,
-with the residuals $\resid_i$ in place of $u_{ij}$.
-Dividing both sides by $\sumin \resid_i^2$ gives the estimate:
+where it calls these residuals $u_{ij}$.
+Dividing both sides by $\sumin u_i^2$ gives the estimate:
 
 $$
 \ba
 \eb_z
-&= \frac{\sumin \resid_i \outvar_i}{\sumin \resid_i^2}
+&= \frac{\sumin u_i \outvar_i}{\sumin u_i^2}
 && \text{(first model)}
 \\
 &= \eb_w
@@ -99,7 +99,7 @@ and taking the [square root](@mds:def-square-root) gives the estimated standard 
 $$
 \ba
 \eSEf{\eb_z}
-&= \frac{\es}{\sqrt{\sumin \resid_i^2}}
+&= \frac{\es}{\sqrt{\sumin u_i^2}}
 && \text{(first model)}
 \\
 &= \eSEf{\eb_w}
