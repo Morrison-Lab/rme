@@ -24,21 +24,23 @@ covariance_uncorrelated <- error_covariance(mean_uncorrelated, no_correlation)
 covariance_correlated <- error_covariance(
   mean_correlated, correlation_by_distance
 )
-se_from_theorem <- c(
-  theorem_se(covariance_uncorrelated),
-  theorem_se(covariance_correlated)
+theorem_uncorrelated <- theorem_se(covariance_uncorrelated)
+theorem_correlated <- theorem_se(covariance_correlated)
+gls_uncorrelated <- gls_se(mean_uncorrelated)
+gls_correlated <- gls_se(mean_correlated)
+stopifnot(
+  abs(theorem_uncorrelated - gls_uncorrelated) < 1e-6,
+  abs(theorem_correlated - gls_correlated) < 1e-6
 )
-se_from_gls <- c(gls_se(mean_uncorrelated), gls_se(mean_correlated))
-stopifnot(abs(se_from_theorem - se_from_gls) < 1e-6)
-tibble::tibble(
-  Errors = c("uncorrelated", "exponential"),
-  Theorem = se_from_theorem,
-  `gls()` = se_from_gls
+tibble::tribble(
+  ~Errors, ~`Theorem SE`, ~`gls() SE`,
+  "uncorrelated", theorem_uncorrelated, gls_uncorrelated,
+  "exponential", theorem_correlated, gls_correlated
 ) |>
   knitr::kable(digits = 4)
 ```
 
-[Standard errors](@sds:def-standard-error) of the [estimated](@sds:def-estimate) mean county radon value,
-from the theorem and from `gls()`.
+[Standard errors](@sds:def-standard-error) (SE) of the [estimated](@sds:def-estimate) mean county radon value,
+from @thm-gls-cov and from `gls()`.
 
 :::

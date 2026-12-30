@@ -1,5 +1,5 @@
 :::{#exm-gls-cov}
-#### Where the standard errors of the mean radon come from
+#### Computing the standard errors of the mean radon
 
 <!-- no-figure: the example compares two pairs of numbers, which its table shows -->
 
@@ -11,11 +11,11 @@ The [matrix](@lads:def-matrix) $\bform{\invn{\covmat}}{\mX}{\mX}$ in @thm-gls-co
 the [sum](@mds:def-summation) of every entry of $\invn{\covmat}$.
 The [standard error](@sds:def-standard-error) is 1 divided by the [square root](@mds:def-square-root) of that sum.
 
-The theorem takes $\covmat$ as known,
+@thm-gls-cov takes $\covmat$ as known,
 but `gls()` [estimates](@sds:def-estimate) it.
-For a [maximum likelihood](@sds:def-mle) fit,
-`gls()` also multiplies the estimated [variance](@pds:def-variance) by $\nobs / (\nobs - 1)$ when the model has one [coefficient](#def-linear-predictor).
+When it uses [maximum likelihood](@sds:def-mle),
+`gls()` also multiplies the [estimated](@sds:def-estimate) [variance](@pds:def-variance) by $\nobs / (\nobs - 1)$ when the model has one [coefficient](#def-linear-predictor).
 With the same factor for the `r nrow(counties)` counties,
-@tbl-gls-cov shows that the theorem gives the standard errors from `gls()`.
+@tbl-gls-cov shows that @thm-gls-cov gives the standard errors from `gls()`.
 
 :::

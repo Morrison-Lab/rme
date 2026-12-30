@@ -1,7 +1,7 @@
 :::{#thm-gls-cov}
 #### The covariance matrix of generalized least squares uses the inverse of the error covariance matrix
 
-Suppose that the [covariance matrix](@pds:def-cov-vec-x) $\covmat$ of the [errors](@pds:def-deviation-pop-mean) in @def-gls is known.
+Suppose that the [covariance matrix](@pds:def-cov-vec-x) $\covmat$ of the [errors](@pds:def-deviation-pop-mean) $\vNoise$ in @def-gls is known.
 Then the [generalized least squares](#def-gls) [estimator](@sds:def-estimator) $\evb_{\text{GLS}}$ has the covariance matrix:
 
 $$
@@ -15,6 +15,7 @@ $$ {#eq-gls-cov}
 
 Name two [matrices](@lads:def-matrix) from @eq-gls:
 
+<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
 \dims{\matr{M}}{(p+1) \times (p+1)} &\eqdef \bform{\invn{\covmat}}{\mX}{\mX}
@@ -22,13 +23,14 @@ $$
 \ea
 $$ {#eq-prf-gls-cov-names}
 
-The estimator is then $\evb_{\text{GLS}} = \matr{A} \vOutvar$.
+The [estimator](@sds:def-estimator) is then $\evb_{\text{GLS}} = \matr{A} \vOutvar$.
 The matrix $\covmat$ is [symmetric](@lads:def-symmetric-matrix),
 so its [inverse](@lads:cor-inverse-symmetric) is symmetric.
 The matrix $\matr{M}$ is therefore symmetric too,
 and so is $\invn{\matr{M}}$.
 The [transpose](@lads:def-transpose) of $\matr{A}$ is:
 
+<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
 \dims{\tp{\matr{A}}}{\nobs \times (p+1)}
@@ -43,10 +45,12 @@ $$
 \ea
 $$ {#eq-prf-gls-cov-transpose}
 
-The outcomes $\vOutvar$ have the same covariance matrix as the errors, $\covmat$,
+The [outcomes](#def-outcome) $\vOutvar$ have the same [covariance matrix](@pds:def-cov-vec-x) as the [errors](@pds:def-deviation-pop-mean) $\vNoise$,
 because their mean $\mX \vb$ is constant.
-Multiplying a random vector by a constant matrix $\matr{A}$ multiplies its covariance matrix by $\matr{A}$ on the left and by $\tp{\matr{A}}$ on the right:
+When a constant matrix $\matr{A}$ multiplies a [random vector](@pds:def-random-variable),
+the covariance matrix gains the factor $\matr{A}$ on the left and the factor $\tp{\matr{A}}$ on the right:
 
+<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
 \Cov{\evb_{\text{GLS}}}
