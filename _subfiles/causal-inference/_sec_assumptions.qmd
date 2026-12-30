@@ -50,6 +50,10 @@ from observed data [@hernan2020causal]:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/causal-inference/_exm-positivity.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/causal-inference/_rem-positivity-consequences.qmd >}}
 
 {{< slidebreak >}}
@@ -58,7 +62,7 @@ from observed data [@hernan2020causal]:
 
 {{< slidebreak >}}
 
-{{< include _subfiles/causal-inference/_exm-positivity.qmd >}}
+{{< include _subfiles/causal-inference/_exm-positivity-violation.qmd >}}
 
 {{< slidebreak >}}
 
