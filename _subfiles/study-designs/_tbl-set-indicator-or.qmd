@@ -15,7 +15,7 @@ stopifnot(pairs_glm$converged)
 stopifnot(abs(pairs_glm_or - squared_or) < 1e-6)
 pairs_clogit_logor <- coef(pairs_fit)[["any_spontaneous"]]
 pairs_columns <- c(
-  "Method", "Estimated log odds ratio", "Estimated odds ratio"
+  "Method", "Estimated difference in log-odds", "Estimated odds ratio"
 )
 tibble::tribble(
   ~method, ~log_or,

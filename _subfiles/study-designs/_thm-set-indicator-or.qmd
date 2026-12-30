@@ -26,13 +26,28 @@ $$
 \ea
 $$ {#eq-prf-set-indicator-person}
 
+One minus an expit is the expit of the negative:
+
+$$
+\ba
+1 - \expitf{\lincomp}
+&= \frac{1 + \expf{\lincomp}}{1 + \expf{\lincomp}} - \frac{\expf{\lincomp}}{1 + \expf{\lincomp}} && \text{(common denominator)}
+\\
+&= \frac{1}{1 + \expf{\lincomp}} && \text{(subtract)}
+\\
+&= \frac{\expf{-\lincomp}}{\expf{-\lincomp} + 1} && \text{(multiply by } \expf{-\lincomp} / \expf{-\lincomp} \text{)}
+\\
+&= \expitf{-\lincomp} && \text{(expit function)}
+\ea
+$$ {#eq-prf-set-indicator-negative}
+
 The [score equation](@sds:def-score-equation) for the intercept term of a pair adds @eq-prf-set-indicator-person over its two members. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 One member is a case,
 so the two outcomes add up to 1.
 
 - **If one member is exposed:**
   the log-odds are $\est{\alpha}_s + \eb$ for the exposed member and $\est{\alpha}_s$ for the other member.
-  The score equation gives:
+  The score equation and @eq-prf-set-indicator-negative give:
 
 $$
 \ba
@@ -40,7 +55,7 @@ $$
 \\
 \expitf{\est{\alpha}_s + \eb} &= 1 - \expitf{\est{\alpha}_s} && \text{(add to both sides)}
 \\
-\expitf{\est{\alpha}_s + \eb} &= \expitf{-\est{\alpha}_s} && \text{(expit of the negative)}
+\expitf{\est{\alpha}_s + \eb} &= \expitf{-\est{\alpha}_s} && \text{(change the sign)}
 \\
 \est{\alpha}_s + \eb &= -\est{\alpha}_s && \text{(invert expit)}
 \\
