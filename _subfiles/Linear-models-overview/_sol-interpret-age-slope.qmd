@@ -25,7 +25,7 @@ $$
 \ea
 $$ {#eq-lm-parallel-age-slope}
 
-This slope does not depend on $m$.
+This [slope](@mds:def-slope) does not depend on $m$.
 Males and females have the same slope,
 so their lines are parallel.
 

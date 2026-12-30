@@ -5,7 +5,7 @@
 $\regcoef_M$ is the [difference](@mds:def-signed-difference) in [mean](@pds:def-expectation) birthweight
 between males and females with the same gestational age.
 
-The model defines the mean only for the two values that the sex indicator can take:
+The model defines the mean only for the two values that the sex [indicator](@sds:def-indicator-variable) can take:
 
 $$
 \mean(m,a) =
