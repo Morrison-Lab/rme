@@ -45,13 +45,13 @@ The third goal, [causal inference](#def-causal-inference), asks about a change t
 
 {{< include _subfiles/Intro-to-GLMs/_def-causal-inference.qmd >}}
 
-An association between $\Predvar$ and $\Outvar$ does not imply that changing $\Predvar$ would change $\Outvar$.
-
 {{< slidebreak >}}
 
 {{< include _subfiles/Intro-to-GLMs/_exm-causal-smoking-reduction.qmd >}}
 
 {{< slidebreak >}}
+
+An association between $\Predvar$ and $\Outvar$ does not imply that changing $\Predvar$ would change $\Outvar$.
 
 Causal inference is also a kind of [prediction](@pds:def-prediction), about **[counterfactual](#def-potential-outcomes)** worlds: <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
 it [predicts](@pds:def-prediction) the [outcomes](#def-outcome) that would have happened under [treatments](@pds:def-exposure) that people did not receive.
@@ -60,9 +60,9 @@ The [potential outcomes](#def-potential-outcomes) framework makes this idea prec
 @rubin1974estimating, pp. 688--701;
 @vittinghoff2e, p. 332]:
 
-- Each person has one potential outcome for each treatment, and it is not random.
+- Each person has one potential outcome for each treatment, and it is not [random](@pds:def-random-variable).
   So their [individual causal effect](#def-individual-causal-effect) is not random either. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
-- We are uncertain about that effect because we can observe only one potential outcome per person,
+- We are uncertain about that effect because we can [observe](@pds:def-realization) only one potential outcome per person,
   and because the effect can vary from person to person.
 
 {{< slidebreak >}}
