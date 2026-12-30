@@ -3,7 +3,8 @@
 #### Choose a next step after the diagnostics
 
 A practical next step is to fit a model with a nonlinear term for weight (`wt`),
-such as a [spline](#def-spline) or a [polynomial](@mds:def-polynomial),
+such as a [polynomial](@mds:def-polynomial)
+or a [spline](#def-spline), <!-- check-forward-crossrefs: allow: a pointer to a later chapter for readers who want to try one -->
 and then to check the diagnostic plots of that model.
 
 :::

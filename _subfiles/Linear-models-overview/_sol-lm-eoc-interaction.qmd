@@ -8,9 +8,9 @@ $$
 \ba
 \condE{\Outvar}{D = d, V = 0}
 &= \regcoef_0 + \regcoef_D d + \regcoef_V \cd 0 + \regcoef_{DV} d \cd 0
-&& \text{(the model)}
+\\ &\quad \text{(the model)}
 \\ &= \regcoef_0 + \teal{\regcoef_D} d
-&& \text{(drop the zeros)}
+\\ &\quad \text{(drop the zeros)}
 \ea
 $$ {#eq-lm-eoc-oj-line}
 
@@ -31,5 +31,6 @@ $$
 $$ {#eq-lm-eoc-vc-line}
 
 The slope for `VC` is $\regcoef_D + \regcoef_{DV}$.
+In @fig-eoc-lm-interaction, the `VC` line is steeper.
 
 :::

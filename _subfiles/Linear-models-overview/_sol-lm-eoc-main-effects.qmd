@@ -8,9 +8,9 @@
   \ba
   \condE{\Outvar}{D = 0, V = 0}
   &= \regcoef_0 + \regcoef_D \cd 0 + \regcoef_V \cd 0
-  && \text{(the model)}
+  \\ &\quad \text{(the model)}
   \\ &= \regcoef_0
-  && \text{(drop the zeros)}
+  \\ &\quad \text{(drop the zeros)}
   \ea
   $$ {#eq-lm-eoc-intercept}
 
