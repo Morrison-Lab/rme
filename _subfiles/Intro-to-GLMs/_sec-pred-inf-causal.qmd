@@ -1,85 +1,82 @@
-The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)** is to forecast an outcome $Y$ for new observations,
-given observed predictor variables $X_1, \ldots, X_p$.
-In a prediction problem,
-the model is often treated as a "black box":
-we care about predictive accuracy,
-not about the exact form or interpretation of the relationship between predictors and outcome
-[@james2021islr2e, Chapter 2].
+A [regression analysis](@sds:def-linear-regression) can have one of three goals.
+@tbl-pred-inf-causal compares the questions that they answer.
+
+{{< include _subfiles/Intro-to-GLMs/_tbl-pred-inf-causal.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-prediction-readmission}
-For example,
-a clinical prediction model might identify which patients are at highest risk of hospital readmission,
-using demographics, diagnoses, and laboratory values,
-without requiring that each predictor be causally related to readmission.
-:::
+The goal of **[prediction](@pds:def-prediction)** is to forecast an [outcome](#def-outcome) $\Outvar$ for [new observations](@pds:def-new-observation),
+given their [predictors](#def-predictors) $\Predvar_1, \ldots, \Predvar_p$.
+We often treat the model as a "black box":
+we care whether its predictions are accurate,
+not what form the model has
+[@james2021islr2e, p. 17].
 
-At its core, prediction aspires to minimize uncertainty:
-the goal is that,
-by including enough informative predictors and combining them flexibly,
-we can reduce as much as possible the residual randomness in our forecasts.
-
-**[Statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference)** also studies the relationship between $Y$ and $X_1, \ldots, X_p$,
-but the goal shifts from accuracy to understanding:
-which predictors are associated with the response,
-in what direction,
-and by how much
-[@james2021islr2e, Chapter 2]?
+We want the [prediction errors](@pds:def-prediction-error) to be as small as possible.
+To make them smaller, we can include more predictors that help and combine them flexibly.
 
 {{< slidebreak >}}
 
-:::{#exm-inference-smoking-cohort}
-For example,
-a cohort study might estimate the association between smoking and lung cancer incidence,
-along with a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) quantifying uncertainty about the magnitude of that association.
-:::
-
-Unlike prediction,
-statistical inference treats the uncertainty in outcomes as a meaningful quantity to characterize,
-not merely residual noise to be minimized.
-
-**Causal inference** asks a distinct third question.
-A predictive association between a predictor $X$ and an outcome $Y$
-does not imply that intervening to change $X$ will change $Y$.
-Causal inference addresses this gap:
-it asks what would happen to $Y$ if we were to actively *set* $X$ to a particular value,
-rather than passively observe it [@vittinghoff2e, Chapter 12].
+{{< include _subfiles/Intro-to-GLMs/_exm-prediction-readmission.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-causal-smoking-reduction}
-For example,
-even if smoking is strongly associated with lung cancer in observational data,
-causal inference asks whether reducing smoking rates would *cause* a reduction in lung cancer incidence ---
-a question that requires additional assumptions about the data-generating process.
-:::
+**[Statistical inference](@sds:def-inference)** also studies how $\Outvar$ depends on $\Predvar_1, \ldots, \Predvar_p$,
+but its goal is to understand the association,
+not to forecast [outcomes](#def-outcome).
+It asks these questions
+[@james2021islr2e, p. 19]:
 
-One useful framing of causal inference is as a prediction problem in **counterfactual** worlds:
-predicting what outcomes would have occurred
-under treatment conditions that were not actually administered.
-Under the **[potential outcomes](causal-inference.qmd#def-potential-outcomes) framework**
-[@neyman1923application; @rubin1974estimating, pp. 688--701; @vittinghoff2e, Chapter 12],
-[individual causal effects](causal-inference.qmd#def-individual-causal-effect) are treated as deterministic in principle ---
-each person has a fixed potential outcome under each treatment condition ---
-and uncertainty arises from the fact that we can observe only one potential outcome per person,
-and from heterogeneity in effects across individuals.
+- Which [predictors](#def-predictors) are associated with the outcome?
+- Is each association positive or negative?
+- How large is each association?
 
-Accurate causal inference typically requires accounting for **[confounding](causal-inference.qmd#def-confounding-obs)**:
-in observational data,
-people who receive a treatment are often systematically different from those who do not
-in ways that also affect the outcome.
-These differences can make predictive associations misleading for causal questions.
+Here we do not only try to make the uncertainty small.
+We also describe it, for example with [confidence intervals](@sds:def-confidence-interval).
 
-A useful informal distinction:
-*prediction* asks which individuals are at highest risk,
-while *causal inference* asks what is the effect of a particular intervention,
-and *statistical inference* asks what the association is
-without necessarily specifying an intervention.
+{{< slidebreak >}}
 
-For an accessible introduction to the distinction between prediction and statistical inference,
-see @james2021islr2e [Chapter 2].
-For coverage of causal inference methods in an epidemiological setting,
-see @vittinghoff2e [Chapter 12] and @hernan2020causal [Part I].
-For an in-depth treatment,
-see [the causal inference chapter](causal-inference.qmd).
+{{< include _subfiles/Intro-to-GLMs/_exm-inference-smoking-cohort.qmd >}}
+
+{{< slidebreak >}}
+
+The third goal, [causal inference](#def-causal-inference), asks about a change that we make.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_def-causal-inference.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-causal-smoking-reduction.qmd >}}
+
+{{< slidebreak >}}
+
+An association between $\Predvar$ and $\Outvar$ does not imply that changing $\Predvar$ would change $\Outvar$.
+
+Causal inference is also a kind of [prediction](@pds:def-prediction), about **[counterfactual](#def-potential-outcomes)** worlds: <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+it [predicts](@pds:def-prediction) the [outcomes](#def-outcome) that would have happened under [treatments](@pds:def-exposure) that people did not receive.
+The [potential outcomes](#def-potential-outcomes) framework makes this idea precise <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+[@neyman1923application;
+@rubin1974estimating, pp. 688--701;
+@vittinghoff2e, p. 332]:
+
+- Each person has one potential outcome for each treatment,
+  and it is not [random](@pds:def-random-variable).
+  So their [individual causal effect](#def-individual-causal-effect) is not random either. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+- We are uncertain about that effect because we can [observe](@pds:def-realization) only one potential outcome per person,
+  and because the effect can vary from person to person.
+
+{{< slidebreak >}}
+
+Causal inference usually has to account for **[confounding](#def-confounding-obs)**. <!-- check-forward-crossrefs: allow: the Causal Inference chapter defines this term -->
+In observational [data](@sds:def-data-set),
+the people who receive a treatment are often unlike the people who do not,
+in ways that also affect the [outcome](#def-outcome).
+Then confounding can make an association misleading as an answer to a causal question.
+
+To read more:
+
+- @james2021islr2e [Chapter 2] introduces prediction and statistical inference.
+- @vittinghoff2e [Chapter 9] and @hernan2020causal [Part I] cover causal inference for epidemiology.
+- [The Causal Inference chapter](causal-inference.qmd) of these notes covers it in depth.

@@ -468,6 +468,15 @@ The [Poisson regression model](#def-poisson-reg) and its predicted [counts](@sds
 
 {{< include _subfiles/count-regression/_fig-needles-count-fit.qmd >}}
 
+# Further reading {#sec-overdispersion-reading .unnumbered}
+
+- [Lecture 12](https://artowen.su.domains/courses/305a-2627/lec12_bootstrapandrobustvariance.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers, for [linear regression](@sds:def-linear-regression),
+  the kind of [sandwich variance estimator](#def-sandwich-variance) that this chapter defines for [Poisson regression](#def-poisson-reg).
+  It also covers [bootstrap](@sds:sec-bootstrap-procedure) methods
+  that allow unequal [error](@pds:def-deviation-pop-mean) [variances](@pds:def-variance).
+
 # References {.unnumbered}
 
 ::: {#refs}

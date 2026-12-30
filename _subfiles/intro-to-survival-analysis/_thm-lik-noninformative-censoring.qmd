@@ -1,0 +1,42 @@
+:::{#thm-lik-noninformative-censoring}
+#### The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative
+
+Suppose that the conditions of @lem-lik-followup-and-status hold,
+and that [censoring is non-informative](#def-noninformative-censoring).
+Let $\pdf_T$ and $\pdf_C$ be the [densities](@pds:def-pdf) of $T$ and $C$,
+and let $\surv_T$ and $\surv_C$ be their [survival functions](#def-surv-fn).
+Then the [likelihood](@sds:def-lik) of $(\Outvar, D) = (\outvar, d)$ has one factor for the [distribution](@pds:def-distribution) of $T$ and one for that of $C$:
+
+$$
+\Lik(\outvar, d)
+= \sb{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}}
+\cd \sb{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
+$$ {#eq-lik-noninformative-censoring}
+:::
+
+::: proof
+$$
+\ba
+\Lik(\outvar, d)
+&= \sb{\pf{T = \outvar, C > \outvar}}^d \cd \sb{\pf{T > \outvar, C = \outvar}}^{1-d}
+\\
+&\quad \text{(likelihood of } \Outvar \text{ and } D \text{)}
+\\
+&= \sb{\pdf_T(\outvar)\, \Prf{C > \outvar}}^d \cd \sb{\Prf{T > \outvar}\, \pdf_C(\outvar)}^{1-d}
+\\
+&\quad \text{(} T \text{ and } C \text{ are independent)}
+\\
+&= \sb{\pdf_T(\outvar)\, \surv_C(\outvar)}^d \cd \sb{\surv_T(\outvar)\, \pdf_C(\outvar)}^{1-d}
+\\
+&\quad \text{(definition of the survival functions)}
+\\
+&= \pdf_T(\outvar)^d\, \surv_C(\outvar)^d \cd \surv_T(\outvar)^{1-d}\, \pdf_C(\outvar)^{1-d}
+\\
+&\quad \text{(power of a product)}
+\\
+&= \sb{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} \cd \sb{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
+\\
+&\quad \text{(group the factors by variable)}
+\ea
+$$ {#eq-likelihood-noninformative-factorization}
+:::

@@ -1,0 +1,8 @@
+:::{#exm-inference-smoking-cohort}
+#### Statistical inference: smoking and lung cancer
+
+<!-- no-figure: the example names a question, so there is no curve or data to plot -->
+
+A study that follows smokers and non-smokers might [estimate](@sds:def-estimate) the association between smoking and the [incidence rate](#def-incidence-rate) of lung cancer. <!-- check-forward-crossrefs: allow: this example only names the rate -->
+A [confidence interval](@sds:def-confidence-interval) would show how uncertain that [estimate](@sds:def-estimate) is.
+:::

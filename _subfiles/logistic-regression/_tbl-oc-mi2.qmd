@@ -1,0 +1,11 @@
+:::{#tbl-oc-mi2}
+
+```{r}
+#| label: oc-mi-case-control-counts
+#| code-fold: true
+tbl_oc_mi |> pander::pander()
+```
+
+Simulated [data](@sds:def-data-set) from a study of oral contraceptive (OC) use and myocardial infarction (MI)
+
+:::

@@ -1,0 +1,10 @@
+:::{#exm-variance-components-dyestuff}
+#### Variance components of the dyestuff batches
+
+<!-- no-figure: the example names two variances -->
+
+In @exm-dyestuff,
+$\sigma_\alpha^2$ is the [variance](@pds:def-variance) of the batch [means](@pds:def-expectation) around the overall mean $\mean$,
+and $\sigma^2$ is the variance of the yields within a batch.
+
+:::

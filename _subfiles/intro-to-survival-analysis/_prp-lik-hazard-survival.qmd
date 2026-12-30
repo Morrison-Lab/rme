@@ -1,0 +1,36 @@
+:::{#prp-lik-hazard-survival}
+#### The event time's factor of the likelihood is its survival function, times its hazard if the event was observed
+<!-- check-example-placement: allow: the example after the next corollary uses this factor -->
+
+Let $\Lik_T(\outvar, d) \eqdef \pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}$ [denote](@mcs:def-denotes) the first factor in @thm-lik-noninformative-censoring, <!-- check-informal-definitions: allow: notation for this section -->
+and suppose that $\surv_T(\outvar)$ is positive.
+Then this factor is the [survival function](#def-surv-fn) at $\outvar$, times the [hazard](#def-hazard) at $\outvar$ to the [power](@mds:def-power) $d$:
+
+$$
+\Lik_T(\outvar, d) = \surv_T(\outvar) \cd \haz_T(\outvar)^d
+$$ {#eq-lik-hazard-survival}
+:::
+
+::: proof
+@thm-hazard-dens-surv gives the [density](@pds:def-pdf) as $\pdf_T(\outvar) = \haz_T(\outvar)\, \surv_T(\outvar)$:
+
+$$
+\ba
+\Lik_T(\outvar, d)
+&= \pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}
+&& \text{(definition of } \Lik_T \text{)}
+\\
+&= \sb{\haz_T(\outvar)\, \surv_T(\outvar)}^d \cd \surv_T(\outvar)^{1-d}
+&& \text{(hazard times survival)}
+\\
+&= \haz_T(\outvar)^d \cd \surv_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}
+&& \text{(power of a product)}
+\\
+&= \haz_T(\outvar)^d \cd \surv_T(\outvar)
+&& \text{(add the exponents)}
+\\
+&= \surv_T(\outvar) \cd \haz_T(\outvar)^d
+&& \text{(reorder the factors)}
+\ea
+$$ {#eq-lik-hazard-survival-steps}
+:::

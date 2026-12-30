@@ -1,0 +1,35 @@
+:::{#prp-observed-event-risk}
+
+#### The probability of an observed event is at most the risk
+
+Let $T$ be a person's [event time](#def-time-to-event),
+and let $C$ be their [censoring](#def-right-censor) time.
+Their event is [observed](@pds:def-realization) by time $t$ <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+if it happens by time $t$ ($T \le t$)
+and they are not censored before it ($T \le C$).
+The [probability](@pds:def-probability) $\Prf{T \le t, T \le C}$ of an observed event by time $t$ <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+is at most the [risk](#def-risk-epi) $\Prf{T \le t}$ by time $t$:
+
+$$
+\Prf{T \le t, T \le C} \le \Prf{T \le t}
+$$ {#eq-observed-event-risk}
+
+:::
+
+::: proof
+Split the people who have the event by time $t$ into two groups: <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+the ones whose event is <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+[observed](@pds:def-realization) ($T \le C$),
+and the ones who are [censored](#def-right-censor) first ($T > C$).
+
+$$
+\ba
+\Prf{T \le t}
+&= \Prf{T \le t, T \le C} + \Prf{T \le t, T > C}
+\\ &\quad \text{(add the probabilities of the two groups)}
+\\ &\ge \Prf{T \le t, T \le C}
+\\ &\quad \text{(a probability is never negative)}
+\ea
+$$ {#eq-prf-observed-event-risk}
+
+:::

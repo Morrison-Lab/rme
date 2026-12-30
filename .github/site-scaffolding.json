@@ -3,27 +3,27 @@
     {
       "path": "chapters/dependency-graph.js",
       "source_path": "build-dependency-graph/dependency-graph.js",
-      "commit": "4756010713d4a24834f8a1847e306be7e54fc76b",
-      "sha256": "9a700d732f9bc4697a9a9bfcbdfd645a6598b3575003403e59e7852ce5f695a0",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/4756010713d4a24834f8a1847e306be7e54fc76b/build-dependency-graph/dependency-graph.js",
+      "commit": "0357951ec1c9e4ae9436388ffa4a67ad5f3e76e9",
+      "sha256": "1c132e58a44744f7c9105874ae8dcd1bff026b440609ec4749e9204ea3c316ea",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/0357951ec1c9e4ae9436388ffa4a67ad5f3e76e9/build-dependency-graph/dependency-graph.js",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
     {
       "path": "tools/build_dependency_graph.py",
       "source_path": "build-dependency-graph/build_dependency_graph.py",
-      "commit": "e0d4d01bd31debd0d3e6d2d986d615863e4813ab",
-      "sha256": "ae281f4067f16e02ca9bc7e90fe06efe5dbb82bdb9f50de36e38262f9ebf3681",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/e0d4d01bd31debd0d3e6d2d986d615863e4813ab/build-dependency-graph/build_dependency_graph.py",
+      "commit": "90c89a7f096872486b534c9afb064e2a122f3cf8",
+      "sha256": "28b8f64809f9b411ed7413f66ba124fb7beac8b95918c5f16bbae70dbb49141f",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/90c89a7f096872486b534c9afb064e2a122f3cf8/build-dependency-graph/build_dependency_graph.py",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
     {
       "path": "tools/tests/test_build_dependency_graph.py",
       "source_path": "build-dependency-graph/tests/test_build_dependency_graph.py",
-      "commit": "e0d4d01bd31debd0d3e6d2d986d615863e4813ab",
-      "sha256": "9886ee0479b74058cc0996d806d0b32a62787dcf90006c0a55da823f27adba16",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/e0d4d01bd31debd0d3e6d2d986d615863e4813ab/build-dependency-graph/tests/test_build_dependency_graph.py",
+      "commit": "90c89a7f096872486b534c9afb064e2a122f3cf8",
+      "sha256": "3b00c4f2822a522516749032c3a51206ae9bed5481bf40e48dd7342f071e1f85",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/90c89a7f096872486b534c9afb064e2a122f3cf8/build-dependency-graph/tests/test_build_dependency_graph.py",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
@@ -39,9 +39,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/_extension.yml",
       "source_path": "_extensions/qwx/_extension.yml",
-      "commit": "0cd37aee642aa26bb3c30f5d5299c621fac6171c",
-      "sha256": "9cbad8e9d08cd0ba7d9798fc0abdf8ae2b1725c65369718fb9f0d76856a1883e",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/0cd37aee642aa26bb3c30f5d5299c621fac6171c/_extensions/qwx/_extension.yml",
+      "commit": "f745dfc811e027b1d336b518a90403cf9896c2c4",
+      "sha256": "e2e23d921a9857bd7c55fbe125f1996f7e72d372d945839dd5c647113a1af02a",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f745dfc811e027b1d336b518a90403cf9896c2c4/_extensions/qwx/_extension.yml",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -66,9 +66,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/a11y.lua",
       "source_path": "_extensions/qwx/a11y.lua",
-      "commit": "cbe1207f0bb5c285e767b3fca94e32b44d57378c",
-      "sha256": "45abffc7ed6840a73dea53757f4128e8d678505923c6e5a73ae959e7af9c5481",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/cbe1207f0bb5c285e767b3fca94e32b44d57378c/_extensions/qwx/a11y.lua",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "5d74c575f8382946eb82156b46602e85b15ebfc039fede99831976d83b4c6e33",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/a11y.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -111,9 +111,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/collapse-all.lua",
       "source_path": "_extensions/qwx/collapse-all.lua",
-      "commit": "ae55aacd493aaeceee679dbe7342c61aa45337ad",
-      "sha256": "1176eed1717608bb797d4eb9132939183230c1dbefe27e327efbc4a01a38921c",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/ae55aacd493aaeceee679dbe7342c61aa45337ad/_extensions/qwx/collapse-all.lua",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "60c82ea0eef67d63366f81763636fc0ca75afb2b004de71fa7f597645edc656a",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/collapse-all.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -165,9 +165,9 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/handout-symbols.lua",
       "source_path": "_extensions/qwx/handout-symbols.lua",
-      "commit": "5a849e3a42bad2618b6f0ee14ffa867fd8abb61e",
-      "sha256": "789ce9cd7e888f7bc8022f8009b97754252846002c9611231ee01037358e50c9",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/5a849e3a42bad2618b6f0ee14ffa867fd8abb61e/_extensions/qwx/handout-symbols.lua",
+      "commit": "f745dfc811e027b1d336b518a90403cf9896c2c4",
+      "sha256": "e92b82acaece6bb613618028477ddcd7ed18ed4e435824ee94b22c7117c75214",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/f745dfc811e027b1d336b518a90403cf9896c2c4/_extensions/qwx/handout-symbols.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -201,9 +201,18 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/slide-room.lua",
       "source_path": "_extensions/qwx/slide-room.lua",
-      "commit": "dc828f85e86b56670ec64f2f8f10a042ecc7771b",
-      "sha256": "a4f8a905ad23dfcc7639ca6a1cdf91b37269492f08b71b36756f0efa45fa1545",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/dc828f85e86b56670ec64f2f8f10a042ecc7771b/_extensions/qwx/slide-room.lua",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "f285bf238418a66107ab283673b05c50533b24407ae2ef2660f21b778c5ed4a5",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/slide-room.lua",
+      "source_repo": "Morrison-Lab/qwx",
+      "source_ref": "main"
+    },
+    {
+      "path": "_extensions/Morrison-Lab/qwx/version.lua",
+      "source_path": "_extensions/qwx/version.lua",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "b3427c47664e0cbc498be2204b12e81eef82a027c49d38ab502ac07037597466",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/version.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -228,18 +237,18 @@
     {
       "path": "_extensions/Morrison-Lab/qwx/zoom-equations.js",
       "source_path": "_extensions/qwx/zoom-equations.js",
-      "commit": "e462eb7da63b6bc0e765117f7326fc9d288892f0",
-      "sha256": "0e2702ae4519e5ea4c77a7bb6bd941c1db04411538aae3d946813f6901288693",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e462eb7da63b6bc0e765117f7326fc9d288892f0/_extensions/qwx/zoom-equations.js",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "321c263144acf6e9d8cf8162dfe1429b825ebce3676952f05b47058b5230d92f",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/zoom-equations.js",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
     {
       "path": "_extensions/Morrison-Lab/qwx/zoom-equations.lua",
       "source_path": "_extensions/qwx/zoom-equations.lua",
-      "commit": "e93bff2e8547d0b0f7cbef56fec738866bb0ad31",
-      "sha256": "26f82617a5b7d31618a6c9021c55969c383ac40cce49a83f62e483867e95cc18",
-      "source_url": "https://github.com/Morrison-Lab/qwx/blob/e93bff2e8547d0b0f7cbef56fec738866bb0ad31/_extensions/qwx/zoom-equations.lua",
+      "commit": "834ea6482435081b025cb41b5b6f0adff4b8967c",
+      "sha256": "d0183be29a1f699b41c77690a0e623ec2a14f0f8e313f349e86f8b3f1cffe312",
+      "source_url": "https://github.com/Morrison-Lab/qwx/blob/834ea6482435081b025cb41b5b6f0adff4b8967c/_extensions/qwx/zoom-equations.lua",
       "source_repo": "Morrison-Lab/qwx",
       "source_ref": "main"
     },
@@ -255,9 +264,9 @@
     {
       "path": "_extensions/d-morrison/code-language-labels/_extension.yml",
       "source_path": "_extensions/code-language-labels/_extension.yml",
-      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
-      "sha256": "bf12eaa61858645eec318259c465098d8b4cc4ff670adbfeb007ff8fa1727a02",
-      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/_extension.yml",
+      "commit": "94870799c4d805be99105175c5544291fcebd9cf",
+      "sha256": "f8d926263f7a050aa22891b7290e0af386291dfd8e02a9d7824c186483482c66",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/94870799c4d805be99105175c5544291fcebd9cf/_extensions/code-language-labels/_extension.yml",
       "source_repo": "d-morrison/code-language-labels",
       "source_ref": "main"
     },
@@ -273,9 +282,9 @@
     {
       "path": "_extensions/d-morrison/code-language-labels/code-language-labels.lua",
       "source_path": "_extensions/code-language-labels/code-language-labels.lua",
-      "commit": "3affb1c0b9d79d37748fe63cc28e59416b810848",
-      "sha256": "455366ffe0199c76c4ad766aaa111c66ea4989457d30e5c42c2e6e95cc3f6207",
-      "source_url": "https://github.com/d-morrison/code-language-labels/blob/3affb1c0b9d79d37748fe63cc28e59416b810848/_extensions/code-language-labels/code-language-labels.lua",
+      "commit": "94870799c4d805be99105175c5544291fcebd9cf",
+      "sha256": "8ac753a593a81b97f3213527f122b0611b1a3474897a181402395dba3853266f",
+      "source_url": "https://github.com/d-morrison/code-language-labels/blob/94870799c4d805be99105175c5544291fcebd9cf/_extensions/code-language-labels/code-language-labels.lua",
       "source_repo": "d-morrison/code-language-labels",
       "source_ref": "main"
     },

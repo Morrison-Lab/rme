@@ -10,7 +10,7 @@ by its [expected value](@pds:def-expectation) in the [fitted model](@sds:def-fit
 @wiktionary_pooling]:
 
 $$
-\emean_j^{\text{partial}} \eqdef \E{\mean + \alpha_j \given \text{data}}
+\emean_j^{\text{partial}} \eqdef \condE{\mean + \alpha_j}{\text{data}}
 $$ {#eq-def-partial-pooling}
 
 :::

@@ -1,0 +1,9 @@
+::: notes
+
+If a substantial and biologically plausible interaction is found,
+the analysis must account for it.
+However, exploratory interaction tests are susceptible to
+false-positive findings,
+and unexpected interactions should be interpreted cautiously.
+
+:::
