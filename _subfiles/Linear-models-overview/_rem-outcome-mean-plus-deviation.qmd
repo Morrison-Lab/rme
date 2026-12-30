@@ -1,0 +1,10 @@
+:::{#rem-outcome-mean-plus-deviation}
+#### An observed outcome is its mean plus its deviation
+
+Adding the [conditional mean](@pds:def-cond-expectation) to both sides of @eq-def-deviation-subpop-mean
+writes the [observed value](@pds:def-realization) $\outvari$ as the [sum](@mds:def-summation) of its mean and its [deviation](#def-deviation-subpop-mean):
+
+$$
+\outvari = \condE{\Outvar_i}{\vPredvar_i = \vx_i} + \devn\paren{\outvari}
+$$ {#eq-outcome-mean-plus-deviation}
+:::

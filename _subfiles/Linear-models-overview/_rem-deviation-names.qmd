@@ -1,0 +1,5 @@
+:::{#rem-deviation-names}
+#### Other names for the deviation
+
+Many sources call the [deviation from the subpopulation mean](#def-deviation-subpop-mean) $\devn\paren{\outvari}$ the "[error](@pds:def-deviation-pop-mean)" or the "[noise](@sds:def-noise)".
+:::

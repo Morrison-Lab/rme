@@ -1,0 +1,17 @@
+:::{#rem-deviation-obs-error}
+#### The deviation is the estimation error of a single observation
+
+Let $\mean_i$ [denote](@mcs:def-denotes) the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar_i}{\vPredvar_i = \vx_i}$.
+We can use the [observed value](@pds:def-realization) $\outvari$ as a nonparametric [estimate](@sds:def-estimate) of $\mean_i$,
+although an imprecise one,
+because it uses only one [observation](@sds:def-observation).
+The [deviation](#def-deviation-subpop-mean) is the [estimation error](@sds:def-estimation-error) of this estimate:
+
+$$
+\ba
+\erf{\outvari} &= \outvari - \mean_i
+\\
+&= \devn\paren{\outvari}
+\ea
+$$ {#eq-deviation-obs-error}
+:::

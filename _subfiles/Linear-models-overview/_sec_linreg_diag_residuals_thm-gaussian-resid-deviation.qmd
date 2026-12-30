@@ -1,24 +1,37 @@
 :::{#thm-gaussian-resid-deviation}
-#### Deviations in Gaussian models
+#### An outcome is Gaussian exactly when its deviation is Gaussian
 
-If $Y$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), 
-then $\devn(Y)$ also has a Gaussian distribution, and vice versa.
+Let $\mean$ [denote](@mcs:def-denotes) the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vPredvar = \vx}$ of an [outcome](#def-outcome) $\Outvar$,
+and let $\ss$ be a positive number.
+Given $\vPredvar = \vx$,
+the outcome is [Gaussian](@pds:def-normal) with mean $\mean$ and [variance](@pds:def-variance) $\ss$
+[if and only if](@mcs:def-biconditional) its [deviation](#def-deviation-subpop-mean) $\devn\paren{\Outvar} = \Outvar - \mean$ is Gaussian with mean 0 and variance $\ss$:
+
+$$
+\paren{\Outvar \given \vPredvar = \vx \sim \ndist{\mean, \ss}}
+\iff
+\paren{\devn\paren{\Outvar} \given \vPredvar = \vx \sim \ndist{0, \ss}}
+$$ {#eq-gaussian-deviation}
 :::
 
-:::{.proof}
+::: proof
 
-By @def-deviation-subpop-mean, $\devn(Y \mid X = x) = Y - \E{Y \mid X = x}$.
-Let $\mu(x) = \E{Y \mid X = x}$.
-Since $\devn(Y \mid X = x) = Y - \mu(x)$ is an affine function of $Y$,
-and Gaussian distributions are closed under affine transformations,
-if $Y \mid X = x \sim \Normal(\mu(x), \ss)$, then:
+Given $\vPredvar = \vx$, the [conditional mean](@pds:def-cond-expectation) $\mean$ is a constant.
+[Adding a constant to a Gaussian random variable](@pds:thm-normal-affine) gives another [Gaussian](@pds:def-normal) variable.
+The constant is added to the mean,
+and the [variance](@pds:def-variance) stays the same.
 
-$$
-\devn(Y \mid X = x) = Y - \mu(x) \sim \Normal(\mu(x) - \mu(x), \ss) = \Normal(0, \ss)
-$$
-
-Conversely, since $Y = \E{Y \mid X = x} + \devn(Y \mid X = x) = \mu(x) + \devn(Y \mid X = x)$,
-if $\devn(Y \mid X = x) \sim \Normal(0, \ss)$,
-then $Y \mid X = x = \mu(x) + \devn(Y \mid X = x) \sim \Normal(\mu(x), \ss)$.
+- **If the [outcome](#def-outcome) is Gaussian:**
+  the [deviation](#def-deviation-subpop-mean) adds $-\mean$ to $\Outvar$,
+  so it is Gaussian.
+  Its mean is $\mean - \mean$,
+  which is 0,
+  and its variance is $\ss$.
+- **If the deviation is Gaussian:**
+  the outcome $\Outvar = \mean + \devn\paren{\Outvar}$ adds $\mean$ to the deviation,
+  so it is Gaussian.
+  Its mean is $0 + \mean$,
+  which is $\mean$,
+  and its variance is $\ss$.
 
 :::

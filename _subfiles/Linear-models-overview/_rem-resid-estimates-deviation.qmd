@@ -1,0 +1,15 @@
+:::{#rem-resid-estimates-deviation}
+#### A residual estimates a deviation
+
+The [deviation](#def-deviation-subpop-mean) $\devn\paren{\outvari}$ depends on the unknown [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar_i}{\vPredvar_i = \vx_i}$.
+Replacing that mean with the [fitted value](#def-fitted-value) $\eoutvar_i$ gives a plug-in [estimate](@sds:def-estimate) of the deviation,
+which is the [residual](#def-resid-fitted) $\resid_i$:
+
+$$
+\ba
+\est{\devn}\paren{\outvari} &= \outvari - \eoutvar_i
+\\
+&= \resid_i
+\ea
+$$ {#eq-resid-estimates-deviation}
+:::
