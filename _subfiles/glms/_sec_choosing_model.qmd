@@ -48,8 +48,8 @@ In @tbl-glm-links, these links are:
 - `log`, for a mean that can be any positive value
 - `identity`, for a mean that can be any real value
 
-The `inverse`, `1/mu^2`, and `sqrt` links produce only positive values,
-so a model with one of these links needs [coefficients](#def-linear-predictor)
+For a positive mean, the `inverse`, `1/mu^2`, and `sqrt` links produce only positive values.
+A model with one of these links needs [coefficients](#def-linear-predictor)
 that keep the linear predictor positive.
 
 * Standard linear regression uses the [identity link](#def-link-function)
