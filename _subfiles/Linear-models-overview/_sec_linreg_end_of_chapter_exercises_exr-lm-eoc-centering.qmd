@@ -3,9 +3,9 @@
 #### Find how centering changes the coefficients
 
 Adapted from the discussion of centering in @kleinbaum2014applied [Section 14.5.2].
-The data are from @dobson4e [Section 6.7.1].
+The [data](@sds:def-data-set) are from @dobson4e [Section 6.7.1].
 
-The `PLOS` dataset contains one row per paper.
+The `PLOS` [dataset](@sds:def-data-set) contains one [row](@lads:def-matrix-row) per paper.
 The variables are:
 
 - $\Outvar$: title length, in characters (`nchar`)

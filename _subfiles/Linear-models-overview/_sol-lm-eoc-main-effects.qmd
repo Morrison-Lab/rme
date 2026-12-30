@@ -36,7 +36,7 @@
 
   This change doesn't involve $v$:
   it is the same for `OJ` and `VC`.
-  That is why the two [fitted](@sds:def-fitted-model) lines in @fig-eoc-lm-main-effects are parallel.
+  This equality makes the two [fitted lines](@sds:def-fitted-model) in @fig-eoc-lm-main-effects parallel.
 
 - $\regcoef_V$ is the [difference in](@mds:def-signed-difference) mean tooth length between `VC` and `OJ` at the same dose:
 

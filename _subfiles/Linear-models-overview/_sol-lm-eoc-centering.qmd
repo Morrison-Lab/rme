@@ -2,7 +2,10 @@
 
 #### Find how centering changes the coefficients
 
-The centered variable $A^*$ equals $a^*$ exactly when $A$ equals $a^* + 10$:
+<!-- restated-ok: this answer is about one model, and the exercise asks readers to find it -->
+
+Since $A^*$ is $A - 10$,
+$A^*$ equals $a^*$ exactly when $A$ equals $a^* + 10$:
 
 $$
 \ba
@@ -31,7 +34,7 @@ $$ {#eq-lm-eoc-centering-coefs}
 Centering changes the [intercept term](@sds:def-slr-intercept),
 which is now the [mean](@pds:def-expectation) title length for a paper with 10 authors.
 It doesn't change the [slope](@sds:def-slr-slope).
-The two parametrizations give the same [fitted](@sds:def-fitted-model) line,
+The two parametrizations give the same [fitted line](@sds:def-fitted-model),
 so their lines coincide in @fig-eoc-lm-centering.
 
 :::

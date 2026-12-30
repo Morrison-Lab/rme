@@ -1,4 +1,4 @@
-These paper-and-pencil exercises use actual datasets.
+Each exercise in this section is a paper-and-pencil exercise about an actual [dataset](@sds:def-data-set).
 No numerical computation is required.
 
 {{< slidebreak >}}

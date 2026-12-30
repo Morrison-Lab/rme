@@ -14,7 +14,7 @@ $$
 \ea
 $$ {#eq-lm-eoc-slope-difference}
 
-So $\regcoef_{DV}$ is the difference in dose slopes between `VC` and `OJ`.
+So $\regcoef_{DV}$ is the [difference in](@mds:def-signed-difference) dose slopes between `VC` and `OJ`.
 In @fig-eoc-lm-interaction,
 the `VC` line is steeper than the `OJ` line,
 so the [estimate](@sds:def-estimate) of $\regcoef_{DV}$ is positive.

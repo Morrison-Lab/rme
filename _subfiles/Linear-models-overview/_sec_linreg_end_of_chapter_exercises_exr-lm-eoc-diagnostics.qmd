@@ -4,7 +4,7 @@
 
 Adapted from the residual-diagnostics example in @dunn2018generalized [Chapter 3].
 
-The `mtcars` dataset contains one row per car model.
+The `mtcars` [dataset](@sds:def-data-set) contains one [row](@lads:def-matrix-row) per car model.
 The variables are:
 
 - $\Outvar$: fuel economy, in miles per gallon (`mpg`)

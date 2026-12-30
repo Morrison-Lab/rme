@@ -4,7 +4,7 @@
 
 Adapted from the main-effects interpretation exercise in @vittinghoff2e [Chapter 4].
 
-The `ToothGrowth` dataset contains one row per guinea pig.
+The `ToothGrowth` [dataset](@sds:def-data-set) contains one [row](@lads:def-matrix-row) per guinea pig.
 The variables are:
 
 - $\Outvar$: tooth length (`len`)

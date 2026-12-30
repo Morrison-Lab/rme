@@ -4,14 +4,14 @@
 
 Adapted from the comparison of two [slopes](@sds:def-slr-slope) in @dobson4e [Section 2.2.2].
 
-Use the `ToothGrowth` dataset and the variables $\Outvar$, $D$, and $V$ of [Exercise @exr-lm-eoc-main-effects].
+Use the `ToothGrowth` [dataset](@sds:def-data-set) and the variables $\Outvar$, $D$, and $V$ of [Exercise @exr-lm-eoc-main-effects].
 Consider the [interaction](#def-interaction) model:
 
 $$
 \condE{\Outvar}{D = d, V = v} = \regcoef_0 + \regcoef_D d + \regcoef_V v + \regcoef_{DV} d v
 $$ {#eq-lm-eoc-interaction}
 
-@fig-eoc-lm-interaction plots the [data](@sds:def-data-set) with the [fitted](@sds:def-fitted-model) lines from this model.
+@fig-eoc-lm-interaction plots the data with the [fitted](@sds:def-fitted-model) lines from this model.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-interaction.qmd >}}
 
