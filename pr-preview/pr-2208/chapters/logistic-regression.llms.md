@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-30: 11:53:01 (UTC)
+Last modified: 2026-12-30: 22:21:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1235,6 +1235,8 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 # 4 Understanding logistic regression models
 
+## 4.1 Interpreting the coefficients
+
 > **TIP:**
 >
 > Josh Starmer’s StatQuest video [*Logistic Regression Details Pt1: Coefficients*](https://www.youtube.com/watch?v=vN5cNN2-HWE) explains how [logistic regression](#def-logistic-regression) coefficients are interpreted on the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) scale, for both continuous and [categorical predictors](https://morrison-lab.github.io/sds/data.html#def-categorical-var) [\[6\]](#ref-starmer-statquest).
@@ -1718,15 +1720,187 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > *Remark 4.1* (The odds multiplier). The factor ${\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in [Equation 4.23](#eq-odds-multiplier) is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
+## 4.2 Logistic regression in case-control studies
+
+A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Theorem 4.2 (In a case-control study, only the intercept term of the logistic regression model is different)** Let $Y$ be a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), and suppose that a [logistic regression model](#def-logistic-regression) with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ holds in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
+>
+> $${\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+> \tag{4.25}$$
+>
+> Let $S$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person is in the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of being sampled depends on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), but not on the covariates:
+>
+> - ${{\Pr\mathopen{}\left(S \mid Y= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = s_1$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, where $s_1$ is positive;
+> - ${{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = s_0$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, where $s_0$ is positive.
+>
+> Then a logistic regression model also holds among the sampled people. Its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) are the same, and its [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is $\beta_0 + {\operatorname{log}\mathopen{}\left\{s_1 / s_0\right\}\mathclose{}}$:
+>
+> $${\operatorname{log}\mathopen{}\left\{\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}\right\}\mathclose{}}
+> = \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
+> \tag{4.26}$$
+
+> **NOTE:**
+>
+> *Proof*. First, find the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) among the sampled people with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $$\begin{aligned}
+> &\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}
+> \\ &= \frac{
+>   {{\Pr\mathopen{}\left(S \mid Y= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} / {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> }{
+>   {{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} / {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> }
+> \\ &\quad \text{(Bayes' theorem, given } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\ &= \frac{
+>   {{\Pr\mathopen{}\left(S \mid Y= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> }{
+>   {{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+> }
+> \\ &\quad \text{(cancel } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
+> \\ &= \frac{s_1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{s_0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> \\ &\quad \text{(sampling probabilities)}
+> \\ &= \frac{s_1}{s_0} \cdot\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+> \\ &\quad \text{(split the fraction)}
+> \\ &= \frac{s_1}{s_0} \cdot{\operatorname{odds}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the odds)}
+> \end{aligned}
+> \tag{4.27}$$
+>
+> Then take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of both sides:
+>
+> $$\begin{aligned}
+> {\operatorname{log}\mathopen{}\left\{\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, S\right)\mathclose{}}}}\right\}\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0} \cdot{\operatorname{odds}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of the odds)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a product)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}} + {\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> \\ &\quad \text{(definition of the log-odds)}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}} + \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p
+> \\ &\quad \text{(model in the population)}
+> \\ &= \mathopen{}\left(\beta_0 + {\operatorname{log}\mathopen{}\left\{\frac{s_1}{s_0}\right\}\mathclose{}}\right)\mathclose{} + \beta_1 x_1 + \dots + \beta_p x_p
+> \\ &\quad \text{(regroup)}
+> \end{aligned}
+> \tag{4.28}$$
+
+> **NOTE:**
+>
+> **Example 4.6 (A case-control sample from the WCGS cohort)** Rosenman et al. [\[10\]](#ref-rosenman1975coronary) describes the Western Collaborative Group Study (WCGS), which followed 3,154 men and recorded who developed coronary heart disease (CHD). This code enrolls every man who developed CHD, and a [random sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) of the other men. It then fits the same model to the whole cohort and to the enrolled men:
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_file <- here::here("Data", "wcgs.rda")
+> load(wcgs_file)
+> # chance of enrolling a man who did not develop CHD (chosen for this example)
+> p_noncase <- 0.1
+> sampling_ratio <- 1 / p_noncase
+> log_sampling_ratio <- log(sampling_ratio)
+> # center age at 45 years, so that the intercept term describes a 45-year-old
+> wcgs_age <- wcgs |>
+>   dplyr::mutate(age_45 = age - 45, chd = as.integer(chd69 == "Yes"))
+> set.seed(204)
+> wcgs_draws <- wcgs_age |>
+>   nrow() |>
+>   runif()
+> wcgs_cc <- wcgs_age |>
+>   dplyr::filter(chd == 1 | wcgs_draws < p_noncase)
+> n_with_chd <- sum(wcgs_cc$chd)
+> n_without_chd <- nrow(wcgs_cc) - n_with_chd
+> fit_cohort <- glm(chd ~ age_45, data = wcgs_age, family = "binomial")
+> fit_cc <- glm(chd ~ age_45, data = wcgs_cc, family = "binomial")
+> stopifnot(fit_cohort$converged, fit_cc$converged)
+> dplyr::count(wcgs_cc, chd69)
+> ```
+>
+> The case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) has all 257 men who developed CHD, and 309 of the other men. Each man who did not develop CHD had [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.1 of being enrolled. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two sampling probabilities, $s_1 / s_0$, is 10. So [Theorem 4.2](#thm-logistic-case-control) gives two conclusions:
+>
+> - The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for age stays the same.
+> - The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) increases by the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of 10, which is about 2.3.
+>
+> [Table 4.1](#tbl-logistic-case-control) compares the two [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), and [Figure 4.3](#fig-logistic-case-control) shows their [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > coefs_cohort <- summary(fit_cohort)$coefficients
+> > coefs_cc <- summary(fit_cc)$coefficients
+> > n_cohort <- nobs(fit_cohort)
+> > n_cc <- nobs(fit_cc)
+> > slope_change <- abs(coefs_cc[2, 1] - coefs_cohort[2, 1])
+> > stopifnot(slope_change < coefs_cc[2, 2] / 2)
+> > corrected_intercept <- coefs_cc[1, 1] - log_sampling_ratio
+> > tibble::tribble(
+> >   ~Fit, ~Men, ~`Intercept term`, ~`Slope for age`, ~`Standard error of slope`,
+> >   "Whole cohort", n_cohort,
+> >   coefs_cohort[1, 1], coefs_cohort[2, 1], coefs_cohort[2, 2],
+> >   "Case-control sample", n_cc,
+> >   coefs_cc[1, 1], coefs_cc[2, 1], coefs_cc[2, 2],
+> >   "Case-control sample, corrected", n_cc,
+> >   corrected_intercept, coefs_cc[2, 1], coefs_cc[2, 2]
+> > ) |>
+> >   knitr::kable(digits = 3)
+> > ```
+> >
+> > | Fit | Men | Intercept term | Slope for age | Standard error of slope |
+> > |:---|---:|---:|---:|---:|
+> > | Whole cohort | 3154 | -2.591 | 0.074 | 0.011 |
+> > | Case-control sample | 566 | -0.348 | 0.070 | 0.015 |
+> > | Case-control sample, corrected | 566 | -2.651 | 0.070 | 0.015 |
+> >
+> > Table 4.1: [Logistic regression models](#def-logistic-regression) of coronary heart disease (CHD) by age in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of CHD for a 45-year-old man. The last [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) subtracts 2.303 from the intercept term.
+>
+> The two slopes are close, and the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) them is less than half of the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) in the sample. The intercept terms are far apart. Subtracting 2.3 from the sample’s intercept term brings it close to the cohort’s.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ages <- tibble::tibble(age = 39:59) |>
+> >   dplyr::mutate(age_45 = age - 45)
+> > lines_cohort <- ages |>
+> >   dplyr::mutate(
+> >     fit = "Whole cohort",
+> >     logodds = predict(fit_cohort, newdata = ages)
+> >   )
+> > lines_cc <- ages |>
+> >   dplyr::mutate(
+> >     fit = "Case-control sample",
+> >     logodds = predict(fit_cc, newdata = ages)
+> >   )
+> > dplyr::bind_rows(lines_cohort, lines_cc) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = logodds, color = fit, linetype = fit) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(
+> >     x = "Age (years)",
+> >     y = "Fitted log-odds of CHD",
+> >     color = "Men in the fit",
+> >     linetype = "Men in the fit"
+> >   )
+> > ```
+> >
+> > [![Two almost parallel rising lines of the fitted log-odds of coronary heart disease against age, from 39 to 59 years. The line for the case-control sample lies about 2.3 above the line for the whole cohort.](logistic-regression_files/figure-html/logistic-case-control-plot-1.png)](logistic-regression_files/figure-html/logistic-case-control-plot-1.png "Figure 4.3: Fitted log-odds of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control sample from it. The sampling moves the line up and leaves its slope almost the same.")
+> >
+> > Figure 4.3: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
+>
+> In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
+
 # 5 Further reading
 
-- Hosmer et al. [\[10\]](#ref-hosmer2013applied) is a classic textbook on logistic regression
+- Hosmer et al. [\[11\]](#ref-hosmer2013applied) is a classic textbook on logistic regression
 
 # Exercises
 
 > **NOTE:**
 >
-> **Exercise 5.1 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[11\]](#ref-dunn2018generalized), Chapter 3)
+> **Exercise 5.1 (Choosing a link function for binary outcomes)** (adapted from Dunn and Smyth [\[12\]](#ref-dunn2018generalized), §9.3)
 >
 > Two researchers are modeling the probability that a patient experiences a side effect, a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), as a function of dose. The notation is:
 >
@@ -2033,9 +2207,13 @@ C. I. Bliss, “The calculation of the dosage-mortality curve,” *Annals of App
 
 \[10\]
 
-D. W. Hosmer, S. Lemeshow, and R. X. Sturdivant, *Applied logistic regression*. John Wiley & Sons, 2013. Available: <https://onlinelibrary.wiley.com/doi/book/10.1002/9781118548387>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[11\]
+
+D. W. Hosmer, S. Lemeshow, and R. X. Sturdivant, *Applied logistic regression*. John Wiley & Sons, 2013. Available: <https://onlinelibrary.wiley.com/doi/book/10.1002/9781118548387>
+
+\[12\]
 
 P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
