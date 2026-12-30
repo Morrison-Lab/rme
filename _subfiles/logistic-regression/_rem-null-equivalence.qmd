@@ -6,9 +6,9 @@
 
 According to @prp-null-equivalence,
 the [null hypothesis](@sds:def-null-hypothesis) of no effect is the same hypothesis
-for the risk difference, the risk ratio, and the odds ratio.
+for the [risk difference](#def-RD), the [risk ratio](#def-RR), and the [odds ratio](#def-OR).
 So in testing that hypothesis,
-we can shift between [risk differences](#def-RD), [risk ratios](#def-RR), and [odds ratios](#def-OR).
+we can shift between the three.
 
 [Point estimates](@sds:def-estimate) and [confidence intervals](@sds:def-confidence-interval) are different.
 We need to restrict our conclusions to the ones that we [estimated](@sds:def-estimate),
