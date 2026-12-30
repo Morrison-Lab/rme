@@ -1,0 +1,29 @@
+:::{#exm-poisson-rr-variance}
+#### The extra variance for behavior pattern in the WCGS
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+{{< include _subfiles/logistic-regression/_tbl-poisson-rr-variance.qmd >}}
+
+We refit the three models in @exm-modified-poisson-wcgs without age,
+so that behavior pattern is the only [predictor](#def-predictors), as @thm-poisson-rr-variance assumes.
+All three give a [risk ratio](#def-RR) of `r sprintf("%.2f", crude_rr)`.
+The WCGS has `r format(type_n[["Type A"]], big.mark = ",")` men with Type A behavior
+and `r format(type_n[["Type B"]], big.mark = ",")` men with Type B behavior.
+According to @thm-poisson-rr-variance,
+the Poisson [variance](@pds:def-variance) is larger than the log-binomial variance by:
+
+$$
+\frac{1}{`r type_n[["Type A"]]`} + \frac{1}{`r type_n[["Type B"]]`} = `r sprintf("%.5f", extra_variance)`
+$$ {#eq-exm-poisson-rr-variance}
+
+The first two rows of @tbl-poisson-rr-variance differ by that amount.
+The modified Poisson model replaces the Poisson variance with a robust one,
+which equals the log-binomial variance to five decimal places.
+
+The extra variance matters little here,
+because heart disease is rare in both groups.
+It depends only on the sizes of the groups,
+while the log-binomial variance gets smaller as the [risks](#def-risk-epi) rise.
+
+:::

@@ -1,0 +1,50 @@
+:::{#tbl-poisson-rr-variance}
+
+```{r}
+#| label: poisson-rr-variance
+#| code-fold: true
+crude_log_binomial <- glm(
+  chd ~ dibpat,
+  family = binomial(link = "log"),
+  data = wcgs_rr
+)
+crude_poisson <- glm(
+  chd ~ dibpat,
+  family = poisson(link = "log"),
+  data = wcgs_rr
+)
+crude_modified <- geepack::geeglm(
+  chd ~ dibpat,
+  family = poisson(link = "log"),
+  id = person,
+  data = wcgs_rr
+)
+stopifnot(crude_log_binomial$converged, crude_poisson$converged)
+
+type_n <- table(wcgs_rr$dibpat)
+extra_variance <- sum(1 / type_n)
+crude_coef <- coef(crude_poisson)
+crude_rr <- exp(crude_coef[["dibpatType A"]])
+variance_of <- function(fit) {
+  fit_summary <- summary(fit)
+  fit_summary$coefficients["dibpatType A", 2]^2
+}
+crude_variances <- tibble::tribble(
+  ~model, ~fit,
+  "Log-binomial", crude_log_binomial,
+  "Poisson", crude_poisson,
+  "Modified Poisson", crude_modified
+) |>
+  dplyr::mutate(variance = purrr::map_dbl(fit, variance_of)) |>
+  dplyr::select(model, variance)
+variance_gap <- diff(crude_variances$variance)[1]
+stopifnot(abs(variance_gap - extra_variance) < 1e-6)
+variance_headings <- c("Model", "Estimated variance")
+knitr::kable(crude_variances, digits = 5, col.names = variance_headings)
+```
+
+[Estimated](@sds:def-estimate) [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR) of coronary heart disease
+for Type A against Type B behavior in the WCGS,
+from three models with a [log link](#def-link-function).
+
+:::

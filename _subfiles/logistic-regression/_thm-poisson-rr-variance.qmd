@@ -1,0 +1,146 @@
+:::{#thm-poisson-rr-variance}
+#### Poisson regression overstates the variance of a log risk ratio
+
+Suppose that a [binary outcome](@sds:def-binary-var) is [independent](@pds:def-indpt) between people,
+and that group $g$, which is 1 or 0, has $\groupsize{g}$ people.
+Suppose that $\nevents_g$ people in group $g$ have the [event](#def-outcome-event),
+and that each group has people with the event and people without it.
+Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](@sds:def-poisson-regression)
+with the group as the only [predictor](#def-predictors).
+Both models [estimate](@sds:def-estimate) the same [risk](#def-risk-epi) $\erisk_g = \nevents_g / \groupsize{g}$ in each group.
+Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](@sds:def-estimate) [variances](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
+from the log-binomial model and from the Poisson model.
+Then:
+
+$$V_{\text{P}} = V_{\text{B}} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}}$$ {#eq-poisson-rr-variance}
+
+:::
+
+::: proof
+
+Let $\lincomp_g$ [denote](@mcs:def-denotes) the [log](@mds:def-natural-log) [risk](#def-risk-epi) in group $g$.
+Each group has its own $\lincomp_g$,
+so each group can be fitted alone.
+
+**The Poisson model.**
+A person with [outcome](#def-outcome) $\outvar$ adds $\outvar \lincomp_g - \expf{\lincomp_g} - \logf{\outvar!}$ to the [log-likelihood](@sds:def-loglik).
+The last term is 0,
+because $\outvar$ is 0 or 1.
+Add over the $\groupsize{g}$ people:
+
+$$\llik_{\text{P}}(\lincomp_g) = \nevents_g \lincomp_g - \groupsize{g} \expf{\lincomp_g}$$ {#eq-prf-poisson-rr-llik}
+
+The [score function](@sds:def-score) is the [derivative](@mds:def-derivative) of @eq-prf-poisson-rr-llik:
+
+$$\score_{\text{P}}(\lincomp_g) = \nevents_g - \groupsize{g} \expf{\lincomp_g}$$ {#eq-prf-poisson-rr-score}
+
+The score is 0 when $\expf{\lincomp_g} = \nevents_g / \groupsize{g}$,
+so the estimated risk is $\erisk_g = \nevents_g / \groupsize{g}$.
+The [observed information](@sds:def-oinf) is the negative of the derivative of the score,
+at the estimate:
+
+$$
+\ba
+\oinf_{\text{P}, g}
+&= \groupsize{g} \erisk_g
+&& \text{(differentiate, then negate)}
+\\ &= \nevents_g
+&& \text{(definition of } \erisk_g \text{)}
+\ea
+$$ {#eq-prf-poisson-rr-information}
+
+**The log-binomial model.**
+A person with the event adds $\lincomp_g$ to the log-likelihood,
+and a person without it adds $\logf{1 - \expf{\lincomp_g}}$:
+
+$$\llik_{\text{B}}(\lincomp_g) = \nevents_g \lincomp_g + \paren{\groupsize{g} - \nevents_g} \logf{1 - \expf{\lincomp_g}}$$ {#eq-prf-logbin-rr-llik}
+
+The [chain rule](@mds:thm-chain-rule) gives the score:
+
+$$\score_{\text{B}}(\lincomp_g) = \nevents_g - \paren{\groupsize{g} - \nevents_g} \frac{\expf{\lincomp_g}}{1 - \expf{\lincomp_g}}$$ {#eq-prf-logbin-rr-score}
+
+Set the score to 0 and solve for $\expf{\lincomp_g}$:
+
+$$
+\ba
+\paren{\groupsize{g} - \nevents_g} \frac{\expf{\lincomp_g}}{1 - \expf{\lincomp_g}} &= \nevents_g % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+&& \text{(set the score to 0)}
+\\ \paren{\groupsize{g} - \nevents_g} \expf{\lincomp_g} &= \nevents_g \paren{1 - \expf{\lincomp_g}} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+&& \text{(multiply by } 1 - \expf{\lincomp_g} \text{)}
+\\ \groupsize{g} \expf{\lincomp_g} - \nevents_g \expf{\lincomp_g} &= \nevents_g - \nevents_g \expf{\lincomp_g}
+&& \text{(distribute)}
+\\ \groupsize{g} \expf{\lincomp_g} &= \nevents_g
+&& \text{(add } \nevents_g \expf{\lincomp_g} \text{)}
+\\ \expf{\lincomp_g} &= \frac{\nevents_g}{\groupsize{g}}
+&& \text{(divide by } \groupsize{g} \text{)}
+\ea
+$$ {#eq-prf-logbin-rr-solve}
+
+The estimated risk is $\erisk_g$ again.
+The [quotient rule](@mds:thm-quotient-rule) gives the derivative of the fraction in @eq-prf-logbin-rr-score:
+
+$$
+\ba
+\dif{}{\lincomp_g} \frac{\expf{\lincomp_g}}{1 - \expf{\lincomp_g}}
+&= \frac{\expf{\lincomp_g} \paren{1 - \expf{\lincomp_g}} + \expf{\lincomp_g} \expf{\lincomp_g}}{\paren{1 - \expf{\lincomp_g}}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(quotient rule)}
+\\ &= \frac{\expf{\lincomp_g} - \expf{\lincomp_g} \expf{\lincomp_g} + \expf{\lincomp_g} \expf{\lincomp_g}}{\paren{1 - \expf{\lincomp_g}}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(distribute)}
+\\ &= \frac{\expf{\lincomp_g}}{\paren{1 - \expf{\lincomp_g}}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-prf-logbin-rr-quotient}
+
+The observed information uses this derivative at the estimate:
+
+$$
+\ba
+\oinf_{\text{B}, g}
+&= \paren{\groupsize{g} - \nevents_g} \frac{\erisk_g}{\paren{1 - \erisk_g}^2} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+\\ &\quad \text{(differentiate, then negate)}
+\\ &= \groupsize{g} \paren{1 - \erisk_g} \frac{\erisk_g}{\paren{1 - \erisk_g}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(definition of } \erisk_g \text{)}
+\\ &= \frac{\groupsize{g} \erisk_g}{1 - \erisk_g}
+\\ &\quad \text{(cancel } 1 - \erisk_g \text{)}
+\\ &= \frac{\nevents_g}{1 - \erisk_g}
+\\ &\quad \text{(definition of } \erisk_g \text{)}
+\ea
+$$ {#eq-prf-logbin-rr-information}
+
+**Compare the variances.**
+The estimated variance of each group's log risk is 1 divided by the observed information.
+Call it $V_{\text{P}, g}$ for the Poisson model and $V_{\text{B}, g}$ for the log-binomial model:
+
+$$
+\ba
+V_{\text{B}, g}
+&= \frac{1 - \erisk_g}{\nevents_g}
+&& \text{(invert the information)}
+\\ &= \frac{1}{\nevents_g} - \frac{\erisk_g}{\nevents_g}
+&& \text{(split the fraction)}
+\\ &= \frac{1}{\nevents_g} - \frac{1}{\groupsize{g}}
+&& \text{(definition of } \erisk_g \text{)}
+\\ &= V_{\text{P}, g} - \frac{1}{\groupsize{g}}
+&& \text{(invert the Poisson information)}
+\ea
+$$ {#eq-prf-poisson-rr-group}
+
+The log risk ratio is the [difference between](@mds:def-signed-difference) the two log risks.
+The groups are independent,
+so the [variance of the difference](@pds:thm-var-lincom) is the [sum](@mds:def-summation) of the two variances:
+
+$$
+\ba
+V_{\text{P}}
+&= V_{\text{P}, 1} + V_{\text{P}, 0}
+\\ &\quad \text{(add the variances)}
+\\ &= V_{\text{B}, 1} + \frac{1}{\groupsize{1}} + V_{\text{B}, 0} + \frac{1}{\groupsize{0}}
+\\ &\quad \text{(substitute for each group)}
+\\ &= V_{\text{B}, 1} + V_{\text{B}, 0} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}}
+\\ &\quad \text{(reorder)}
+\\ &= V_{\text{B}} + \frac{1}{\groupsize{1}} + \frac{1}{\groupsize{0}}
+\\ &\quad \text{(add the variances)}
+\ea
+$$ {#eq-prf-poisson-rr-variance}
+
+:::
