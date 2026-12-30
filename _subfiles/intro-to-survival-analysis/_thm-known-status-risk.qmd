@@ -23,10 +23,10 @@ $$ {#eq-known-status-risk}
 :::
 
 ::: proof
-Suppose that $C \ge t$.
-If $T \le t$, then $T \le C$, and the first condition holds.
-If $T > t$, then the second condition holds.
-In both situations the person's status is known,
+Suppose that a person is not censored before time $t$.
+If their event happens by time $t$, then it is observed, and the first condition holds. <!-- check-term-links: allow: a happening such as a relapse, not a probability event -->
+If it does not, then the second condition holds.
+Either way, their status at time $t$ is known,
 so the [event](@pds:def-event) $C \ge t$ is contained in $K_t$:
 
 $$

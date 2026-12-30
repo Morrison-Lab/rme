@@ -55,8 +55,8 @@ $$
 \ea
 $$ {#eq-exm-observed-relapse}
 
-Treating the patients who withdraw as relapse-free means
-that we report this second number, about `r round(at_12$observed, 3)`,
+If we treat the patients who withdraw as relapse-free,
+then we report this second number,
 which is less than the true risk.
 
 :::
