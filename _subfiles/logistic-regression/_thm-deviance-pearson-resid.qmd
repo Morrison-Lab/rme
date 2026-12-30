@@ -26,7 +26,7 @@ The [difference between](@mds:def-signed-difference) the two parts of the [log-l
 $$
 \ba
 &\satllik(\vx_k) - \llik(\evb; \vx_k)
-\\
+\\[1ex]
 &= \nobs_k \sb{\outbar_k \logf{\outbar_k} + \paren{1 - \outbar_k} \logf{1 - \outbar_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad - \nobs_k \sb{\outbar_k \logf{\eprob_k} + \paren{1 - \outbar_k} \logf{1 - \eprob_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(binomial log-likelihoods, whose constants cancel)}
@@ -48,12 +48,18 @@ Its first two [derivatives](@mds:def-derivative) are:
 $$
 \ba
 g'(t)
+&= \sb{\logf{t} - \logf{\eprob_k}} + 1 - \sb{\logf{1 - t} - \logf{1 - \eprob_k}} - 1
+\\ &\quad \text{(product rule and chain rule)}
+\\
+&= \sb{\logf{t} - \logf{1 - t}} - \sb{\logf{\eprob_k} - \logf{1 - \eprob_k}}
+\\ &\quad \text{(cancel the 1s and reorder)}
+\\
 &= \logitf{t} - \logitf{\eprob_k}
-&& \text{(product rule)}
+\\ &\quad \text{(definition of the logit function)}
 \\
 g''(t)
 &= \frac{1}{t \paren{1 - t}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-&& \text{(derivative of the logit function)}
+\\ &\quad \text{(derivative of the logit function)}
 \ea
 $$ {#eq-deviance-part-derivatives}
 
