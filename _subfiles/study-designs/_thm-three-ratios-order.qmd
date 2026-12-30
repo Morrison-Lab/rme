@@ -104,7 +104,7 @@ $$
 $$ {#eq-prf-three-ratios-flip}
 
 For each $u$ less than 1,
-the first [row of](@lads:def-matrix-row) @eq-prf-three-ratios-flip is larger for the larger risk $\prob_1$.
+the left side of @eq-prf-three-ratios-flip is larger for the larger risk $\prob_1$.
 The fraction inside the integral is therefore smaller for $\prob_1$,
 and so is the integral:
 
