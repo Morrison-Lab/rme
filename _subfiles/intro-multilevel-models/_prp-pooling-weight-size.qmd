@@ -2,7 +2,8 @@
 #### The partial-pooling weight is larger for a larger group
 
 In the setting of @thm-partial-pooling,
-let group $j$ have $\groupsize{j}$ [outcomes](#def-outcome) and group $k$ have $\groupsize{k}$ outcomes,
+let group $j$ have $\groupsize{j}$ [outcomes](#def-outcome)
+and group $k$ have $\groupsize{k}$ outcomes,
 where the number of outcomes $\groupsize{j}$ is larger than the number of outcomes $\groupsize{k}$.
 Then the weight $w_j$ on the [sample mean](@sds:def-sample-mean) $\samplemean{\outvar}{j}$ of group $j$
 is larger than the weight $w_k$ on the sample mean $\samplemean{\outvar}{k}$ of group $k$:

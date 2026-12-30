@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example compares three pairs of numbers, which its table shows -->
 
-@tbl-pooling-weight-size gives the weight in @thm-partial-pooling for the three counties of @exm-partial-pooling,
+@tbl-pooling-weight-size gives the weight in @thm-partial-pooling
+for the three counties of @exm-partial-pooling,
 with the [estimated](@sds:def-estimate) [variances](@pds:def-variance) in place of the true ones.
 
 {{< include _subfiles/intro-multilevel-models/_tbl-pooling-weight-size.qmd >}}

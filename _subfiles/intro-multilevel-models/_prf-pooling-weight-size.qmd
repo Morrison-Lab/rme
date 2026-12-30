@@ -15,7 +15,8 @@ w_j
 \ea
 $$ {#eq-prf-pooling-weight-size-form}
 
-Both [variances](@pds:def-variance) are positive, and group $j$ is larger than group $k$.
+Both [variances](@pds:def-variance) are positive,
+and group $j$ is larger than group $k$.
 The rewritten weight in @eq-prf-pooling-weight-size-form therefore gives:
 
 $$
