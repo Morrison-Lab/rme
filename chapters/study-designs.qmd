@@ -192,6 +192,14 @@ which draws the plots on this page.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/study-designs/_thm-set-indicator-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-set-indicator-or.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/study-designs/_rem-clogit-cox.qmd >}}
 
 # Cross-sectional studies {#sec-prevalence-vs-risk}

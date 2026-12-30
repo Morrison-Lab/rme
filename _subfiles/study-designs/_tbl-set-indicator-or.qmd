@@ -1,0 +1,32 @@
+:::{#tbl-set-indicator-or}
+
+```{r}
+#| label: set-indicator-or
+#| code-fold: true
+pairs_glm <- glm(
+  case ~ any_spontaneous + factor(stratum),
+  family = "binomial",
+  data = infert_pairs
+)
+pairs_glm_logor <- coef(pairs_glm)[["any_spontaneous"]]
+pairs_glm_or <- exp(pairs_glm_logor)
+squared_or <- (only_case / only_control)^2
+stopifnot(pairs_glm$converged)
+stopifnot(abs(pairs_glm_or - squared_or) < 1e-6)
+pairs_clogit_logor <- coef(pairs_fit)[["any_spontaneous"]]
+pairs_columns <- c(
+  "Method", "Estimated log odds ratio", "Estimated odds ratio"
+)
+tibble::tribble(
+  ~method, ~log_or,
+  "Conditional logistic regression", pairs_clogit_logor,
+  "Logistic regression with set indicators", pairs_glm_logor
+) |>
+  mutate(odds_ratio = exp(log_or)) |>
+  knitr::kable(digits = 2, col.names = pairs_columns)
+```
+
+[Conditional logistic regression](#def-conditional-logistic) and [logistic regression](#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each set,
+fitted to one [control](@sds:def-control) per case from the infertility study.
+
+:::
