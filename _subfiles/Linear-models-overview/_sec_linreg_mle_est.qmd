@@ -104,7 +104,9 @@ $$ {#eq-linreg-loglik}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-loglik.qmd >}}
 
-## Score function
+## Derivatives of the log-likelihood
+
+### Score function
 
 <!-- No slidebreak here: the heading shares its slide with the thm-linreg-score div. -->
 
@@ -114,7 +116,7 @@ $$ {#eq-linreg-loglik}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-score.qmd >}}
 
-## Hessian
+### Hessian
 
 <!-- No slidebreak here: the heading shares its slide with the thm-linreg-hess div. -->
 
@@ -124,31 +126,7 @@ $$ {#eq-linreg-loglik}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-hessian.qmd >}}
 
-## Maximum likelihood estimates {#solving-the-score-equation}
-
-<!-- No slidebreak here: the heading shares its slide with the thm-linreg-beta-mle div. -->
-
-{{< include _subfiles/Linear-models-overview/_thm-linreg-beta-mle.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_rem-linreg-normal-sums.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_thm-linreg-var-mle.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-linreg-var-mle.qmd >}}
-
----
-
-## Alternative approach using matrix derivatives
+### Alternative approach using matrix derivatives
 
 We can obtain the score function and Hessian directly in matrix-vector form without differentiating and summing term-by-term for each observation.
 
@@ -238,5 +216,26 @@ $$
 \ea
 $$ {#eq-linreg-score-scaled}
 
-This is the score function of @thm-linreg-score,
-so setting it equal to the zero vector gives the [estimate](@sds:def-estimate) in @thm-linreg-beta-mle.
+This expression is the [score function](@sds:def-score) of @thm-linreg-score.
+
+## Maximum likelihood estimates {#solving-the-score-equation}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-beta-mle div. -->
+
+{{< include _subfiles/Linear-models-overview/_thm-linreg-beta-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-linreg-normal-sums.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-linreg-var-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-linreg-var-mle.qmd >}}

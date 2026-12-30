@@ -5,10 +5,10 @@
 In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
 let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
-and let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed](@pds:def-realization) [outcomes](#def-outcome).
+and let $\ubf{\vy}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [observed outcomes](@pds:def-realization).
 Suppose that $\mX$ has [full column rank](@lads:def-full-column-rank).
 Then, whatever the [residual variance](@sds:def-irreducible-error) $\ss > 0$ is,
-exactly one [coefficient vector](#def-linear-predictor) maximizes the [log-likelihood](@sds:def-loglik).
+exactly one [coefficient vector](#def-linear-predictor) [maximizes](@mds:def-maximum) the [log-likelihood](@sds:def-loglik).
 This [maximum likelihood estimate](@sds:def-mle) is the only [solution of](@mds:def-equation-solution) the [normal equations](@lads:def-normal-equations):
 
 $$
@@ -20,15 +20,15 @@ $$ {#eq-linreg-normal-solution}
 :::
 
 ::: proof
-Hold $\ss > 0$ fixed.
-The [score equation](@sds:def-score-equation) sets the [score function](@sds:def-score) equal to the zero [vector](@lads:def-column-vector):
+Let $\ss$ be any positive number.
+The [score equation](@sds:def-score-equation) sets the [score function](@sds:def-score) equal to the [zero vector](@lads:def-zero-vector):
 
 $$
 \scorev(\vb) = \ubf{\vzero}{(p+1) \times 1}
 $$ {#eq-linreg-score-equation}
 
 The [vector of errors](@pds:def-deviation-pop-mean) is $\vnoise = \vy - \mX\vb$,
-so the score equation is equivalent to the [normal equations](@lads:def-normal-equations):
+so the score equation is [equivalent](@mcs:def-biconditional) to the [normal equations](@lads:def-normal-equations):
 
 $$
 \ba
@@ -40,7 +40,7 @@ $$
 &\iff \tprod{\mX}{\vnoise} = \vzero
 && \text{(multiply by } \ss > 0 \text{)}
 \\
-&\iff \tp{\mX}\paren{\vy - \mX\vb} = \vzero
+&\iff \tprod{\mX}{\paren{\vy - \mX\vb}} = \vzero
 && \text{(substitute the errors)}
 \\
 &\iff \tprod{\mX}{\vy} - \stprod{\mX}\vb = \vzero
@@ -58,7 +58,7 @@ the score equation has exactly one [solution](@mds:def-equation-solution),
 which is $\evb = \inv{\stprod{\mX}} \tprod{\mX}{\vy}$.
 
 To show that $\evb$ is a [maximum](@mds:def-maximum),
-let $\vv$ be any vector of length $p+1$.
+let $\vv$ be any [vector](@lads:def-column-vector) of length $p+1$.
 @thm-linreg-hess gives the [Hessian](@sds:def-hessian) $\hess$ of the [log-likelihood](@sds:def-loglik),
 which is the same at every $\vb$.
 The [quadratic form](@lads:def-quadratic-form) of $-\hess$ at $\vv$ is:
@@ -69,7 +69,7 @@ $$
 &= \frac{1}{\ss} \qform{\stprod{\mX}}{\vv}
 && \text{(Hessian of linear regression)}
 \\
-&= \frac{1}{\ss} \tp{\paren{\mX\vv}} \paren{\mX\vv}
+&= \frac{1}{\ss} \stprod{\paren{\mX\vv}}
 && \text{(transpose of a product)}
 \\
 &= \frac{1}{\ss} \normsq{\mX\vv}

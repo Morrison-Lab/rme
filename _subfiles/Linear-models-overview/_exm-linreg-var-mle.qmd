@@ -5,8 +5,8 @@
 
 For the birthweight [model with interactions](Linear-models-overview.qmd#eq-BW-lm-interact),
 we compute the [maximum likelihood estimate](@sds:def-mle) of the [residual variance](@sds:def-irreducible-error) $\ss$
-from the [residuals](#def-resid-fitted),
-and compare it with the square of what `sigma()` returns:
+from the [residual sum of squares](@sds:def-rss),
+and compare it with the [square](@mds:def-square) of what `sigma()` returns:
 
 ```{r}
 #| label: exm-linreg-var-mle-calc
@@ -19,7 +19,7 @@ c(ml = var_ml, sigma_squared = var_sigma)
 
 The maximum likelihood estimate is `r format(round(var_ml), scientific = FALSE)` g$^2$,
 which is the value of $\ss$ in @exm-linreg-loglik.
-R's estimate is larger, `r format(round(var_sigma), scientific = FALSE)` g$^2$,
-because `sigma()` divides the [residual sum of squares](@sds:def-rss)
+R's [estimate](@sds:def-estimate) is larger, `r format(round(var_sigma), scientific = FALSE)` g$^2$,
+because `sigma()` divides the residual sum of squares
 by $\nobs - (p+1) = `r df.residual(bw_lm2)`$ instead of by $\nobs = `r nobs(bw_lm2)`$.
 :::
