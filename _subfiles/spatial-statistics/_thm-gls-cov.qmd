@@ -15,11 +15,10 @@ $$ {#eq-gls-cov}
 
 Name two [matrices](@lads:def-matrix) from @eq-gls:
 
-<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
 \dims{\matr{M}}{(p+1) \times (p+1)} &\eqdef \bform{\invn{\covmat}}{\mX}{\mX}
-\\ \dims{\matr{A}}{(p+1) \times \nobs} &\eqdef \invn{\matr{M}} \tp{\mX} \invn{\covmat}
+\\ \dims{\matr{A}}{(p+1) \times \nobs} &\eqdef \invn{\matr{M}} \tp{\mX} \invn{\covmat} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 \ea
 $$ {#eq-prf-gls-cov-names}
 
@@ -30,15 +29,14 @@ The matrix $\matr{M}$ is therefore symmetric too,
 and so is $\invn{\matr{M}}$.
 The [transpose](@lads:def-transpose) of $\matr{A}$ is:
 
-<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
-\dims{\tp{\matr{A}}}{\nobs \times (p+1)}
-&= \tp{\paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}}}
+\dims{\tp{\matr{A}}}{\nobs \times (p+1)} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&= \tp{\paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(definition of } \matr{A} \text{)}
 \\ &= \tp{\paren{\invn{\covmat}}} \tp{\paren{\tp{\mX}}} \tp{\paren{\invn{\matr{M}}}}
 && \text{(transpose of a product)}
-\\ &= \invn{\covmat} \, \tp{\paren{\tp{\mX}}} \invn{\matr{M}}
+\\ &= \invn{\covmat} \, \tp{\paren{\tp{\mX}}} \invn{\matr{M}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(symmetric matrices)}
 \\ &= \invn{\covmat} \mX \invn{\matr{M}}
 && \text{(transpose twice)}
@@ -50,19 +48,18 @@ because their mean $\mX \vb$ is constant.
 When a constant matrix $\matr{A}$ multiplies a [random vector](@pds:def-random-variable),
 the covariance matrix gains the factor $\matr{A}$ on the left and the factor $\tp{\matr{A}}$ on the right:
 
-<!-- check-macro-expansions: allow: each row regroups the separate factors, which one macro would hide -->
 $$
 \ba
 \Cov{\evb_{\text{GLS}}}
 &= \matr{A} \covmat \tp{\matr{A}}
 && \text{(multiply by a constant matrix)}
-\\ &= \paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}} \covmat \paren{\invn{\covmat} \mX \invn{\matr{M}}}
+\\ &= \paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}} \covmat \paren{\invn{\covmat} \mX \invn{\matr{M}}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(substitute)}
-\\ &= \invn{\matr{M}} \tp{\mX} \paren{\invn{\covmat} \covmat} \invn{\covmat} \mX \invn{\matr{M}}
+\\ &= \invn{\matr{M}} \tp{\mX} \paren{\invn{\covmat} \covmat} \invn{\covmat} \mX \invn{\matr{M}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(regroup)}
-\\ &= \invn{\matr{M}} \tp{\mX} \idmat_{\nobs} \invn{\covmat} \mX \invn{\matr{M}}
+\\ &= \invn{\matr{M}} \tp{\mX} \idmat_{\nobs} \invn{\covmat} \mX \invn{\matr{M}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(inverse times matrix)}
-\\ &= \invn{\matr{M}} \paren{\tp{\mX} \invn{\covmat} \mX} \invn{\matr{M}}
+\\ &= \invn{\matr{M}} \paren{\tp{\mX} \invn{\covmat} \mX} \invn{\matr{M}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(identity matrix)}
 \\ &= \invn{\matr{M}} \matr{M} \invn{\matr{M}}
 && \text{(definition of } \matr{M} \text{)}
