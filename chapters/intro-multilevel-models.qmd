@@ -89,6 +89,10 @@ and [nested random effects](#def-nested-re)
 
 {{< include _subfiles/intro-multilevel-models/_exm-crossed-re-cov.qmd >}}
 
+## Testing a variance component {#sec-variance-component-test}
+
+{{< include _subfiles/intro-multilevel-models/_sec-variance-test.qmd >}}
+
 # Multilevel models: complete, no, and partial pooling
 
 ::: {.callout-tip title="Video lecture"}
