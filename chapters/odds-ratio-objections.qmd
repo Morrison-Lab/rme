@@ -35,7 +35,9 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 {{< include _subfiles/logistic-regression/_sec_OR_objections.qmd >}}
 
-{{< slidebreak >}}
+# The odds ratio depends on the scale and on the covariates
+
+<!-- No slidebreak here: the heading shares its slide with the rem-logistic-scale div. -->
 
 {{< include _subfiles/logistic-regression/_rem-logistic-scale.qmd >}}
 
