@@ -18,10 +18,20 @@ $$
 \ea
 $$ {#eq-conditional-or-swap-odds}
 
-The same steps with $\neg B$ in place of $B$ give the odds of $A$ given $\neg B$ and $C$:
+The odds of $A$ given $\neg B$ and $C$ are:
 
 $$
-\odds(A \given \neg B, C) = \frac{\condPr{A, \neg B}{C}}{\condPr{\neg A, \neg B}{C}}
+\ba
+\odds(A \given \neg B, C)
+&= \frac{\condPr{A}{\neg B, C}}{\condPr{\neg A}{\neg B, C}}
+\\ &\quad \text{(definition of conditional odds)}
+\\
+&= \frac{\condPr{A, \neg B}{C} / \condPr{\neg B}{C}}{\condPr{\neg A, \neg B}{C} / \condPr{\neg B}{C}}
+\\ &\quad \text{(definition of conditional probability)}
+\\
+&= \frac{\condPr{A, \neg B}{C}}{\condPr{\neg A, \neg B}{C}}
+\\ &\quad \text{(cancel } \condPr{\neg B}{C} \text{)}
+\ea
 $$ {#eq-conditional-or-swap-odds-not}
 
 The [odds ratio](#def-OR) of $A$ is therefore:
@@ -43,7 +53,7 @@ $$
 \ea
 $$ {#eq-conditional-or-swap-a}
 
-@eq-conditional-or-swap-a holds for any two [events](@pds:def-event) that satisfy the assumptions,
+@eq-conditional-or-swap-a holds for any two [events](@pds:def-event) whose four combinations all have positive probability given $C$,
 so it also holds with $A$ and $B$ exchanged:
 
 $$

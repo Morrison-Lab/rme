@@ -14,10 +14,20 @@ $$
 \ea
 $$ {#eq-or-swap-odds}
 
-The same steps with $\neg B$ in place of $B$ give the odds of $A$ given $\neg B$:
+The odds of $A$ given $\neg B$ are:
 
 $$
-\odds(A \given \neg B) = \frac{\Prf{A, \neg B}}{\Prf{\neg A, \neg B}}
+\ba
+\odds(A \given \neg B)
+&= \frac{\condPr{A}{\neg B}}{\condPr{\neg A}{\neg B}}
+\\ &\quad \text{(definition of conditional odds)}
+\\
+&= \frac{\Prf{A, \neg B} / \Prf{\neg B}}{\Prf{\neg A, \neg B} / \Prf{\neg B}}
+\\ &\quad \text{(definition of conditional probability)}
+\\
+&= \frac{\Prf{A, \neg B}}{\Prf{\neg A, \neg B}}
+\\ &\quad \text{(cancel } \Prf{\neg B} \text{)}
+\ea
 $$ {#eq-or-swap-odds-not}
 
 The [odds ratio](#def-OR) of $A$ is therefore:
@@ -39,7 +49,7 @@ $$
 \ea
 $$ {#eq-or-swap-a}
 
-@eq-or-swap-a holds for any two [events](@pds:def-event) that satisfy the assumptions,
+@eq-or-swap-a holds for any two [events](@pds:def-event) whose four combinations all have positive probability,
 so it also holds with $A$ and $B$ exchanged:
 
 $$
