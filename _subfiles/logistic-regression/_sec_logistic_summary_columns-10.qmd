@@ -10,7 +10,7 @@ $$\difflogodds = \logodds(\vx) - \logodds(\vxs)$$ {#eq-summary-difflogodds}
 $$\ror(\vx,\vxs) = \expf{\difflogodds}$$ {#eq-summary-or-difflogodds}
 
 [$\difflogodds$ from the covariate patterns](#lem-diff-logodds)
-$$\difflogodds = \dprodf{\paren{\vx - \vxs}}{\vb}$$ {#eq-summary-difflogodds-patterns}
+$$\difflogodds = \dprodf{\paren{\vx - \vxs}}{\vb}$$ {#eq-summary-difflogodds-patterns} <!-- check-macro-expansions: allow: a difference of two covariate patterns, neither a fixed reference -->
 
 **[Difference in covariate patterns](#def-diff-covs)**
 $$\diffvx = \vx - \vxs$$ {#eq-summary-diffvx}
