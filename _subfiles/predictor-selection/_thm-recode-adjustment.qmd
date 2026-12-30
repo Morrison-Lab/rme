@@ -71,7 +71,9 @@ so both give the same [fitted values](#def-fitted-value) $\est{\predvar}_i$
 and the same residuals $\resid_i \eqdef \predvar_i - \est{\predvar}_i$.
 
 **The [estimate](@sds:def-estimate) is the same.**
-Dividing both sides of @eq-vif-coef by $\sumin \resid_i^2$ gives the estimate in each model:
+@eq-vif-coef holds in each model,
+with the residuals $\resid_i$ in place of $u_{ij}$.
+Dividing both sides by $\sumin \resid_i^2$ gives the estimate:
 
 $$
 \ba
