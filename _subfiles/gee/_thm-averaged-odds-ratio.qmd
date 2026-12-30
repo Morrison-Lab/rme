@@ -1,0 +1,52 @@
+:::{#thm-averaged-odds-ratio}
+#### The population-averaged log odds ratio is closer to zero than the cluster-specific one
+
+Compare two [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$ in the model of @lem-averaged-logit-slope.
+Let $\lincomp$ and $\lincomp^*$ be their [linear components](#def-linear-predictor),
+and suppose that $\lincomp$ is greater than $\lincomp^*$.
+
+- In every cluster,
+  the [logarithm](@mds:def-natural-log) of the [odds ratio](#def-OR) is $\lincomp - \lincomp^*$.
+- For the averaged [probabilities](@pds:def-probability),
+  the logarithm of the odds ratio is $\logitf{\bar{\prob}(\lincomp)} - \logitf{\bar{\prob}(\lincomp^*)}$.
+
+The second logarithm is positive,
+and it is less than the first:
+
+$$\logitf{\bar{\prob}(\lincomp)} - \logitf{\bar{\prob}(\lincomp^*)} < \lincomp - \lincomp^*$$ {#eq-averaged-odds-ratio}
+
+[@neuhaus1991comparison].
+:::
+
+::: proof
+
+In cluster $j$,
+the [logit](#def-logit-fn) of the [probability](@pds:def-probability) is $\lincomp + \alpha_j$ for $\vx$ and $\lincomp^* + \alpha_j$ for $\vxs$.
+The [random effect](#def-random-effect) cancels from their [difference](@mds:def-signed-difference),
+which leaves $\lincomp - \lincomp^*$.
+
+For the averaged probabilities,
+let $h(t)$ be the [derivative](@mds:def-derivative) of $\logitf{\bar{\prob}(t)}$ with respect to $t$.
+According to @lem-averaged-logit-slope,
+$h(t)$ is greater than 0 and less than 1 for every $t$.
+
+$$
+\ba
+&\logitf{\bar{\prob}(\lincomp)} - \logitf{\bar{\prob}(\lincomp^*)}
+\\
+&\quad = \int_{\lincomp^*}^{\lincomp} h(t) \, \diffl t
+&& \text{(integral of a derivative)}
+\\
+&\quad < \int_{\lincomp^*}^{\lincomp} 1 \, \diffl t
+&& \text{(} h(t) \text{ is less than 1)}
+\\
+&\quad = \lincomp - \lincomp^*
+&& \text{(integral of a constant)}
+\ea
+$$ {#eq-averaged-odds-ratio-proof}
+
+The first row uses the [fundamental theorem of calculus](@mds:cor-ftc-integral-of-deriv).
+The integral in that row is positive,
+because $h(t)$ is positive.
+
+:::

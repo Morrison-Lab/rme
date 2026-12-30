@@ -1,0 +1,102 @@
+:::{#lem-averaged-logit-slope}
+#### The averaged log-odds have a slope between 0 and 1
+
+<!-- check-example-placement: allow: the example after the next theorem uses this lemma -->
+
+Suppose that in every cluster $j$,
+the [probability](@pds:def-probability) of the [outcome](#def-outcome) at the [linear component](#def-linear-predictor) $\lincomp$ is $\expitf{\lincomp + \alpha_j}$,
+as in the [mixed model](#def-mixed-model) of @eq-glmm.
+The [random effects](#def-random-effect) $\alpha_j$ may have any [distribution](@pds:def-distribution) with a positive [variance](@pds:def-variance).
+Let $\bar{\prob}(\lincomp)$ be the average of this probability over the [population](@sds:def-population) of clusters:
+
+$$\bar{\prob}(\lincomp) = \E{\expitf{\lincomp + \alpha_j}}$$ {#eq-averaged-probability}
+
+Write $\prob_j$ for the probability $\expitf{\lincomp + \alpha_j}$ in cluster $j$.
+Then the [logit](#def-logit-fn) of the average has this [derivative](@mds:def-derivative),
+which is greater than 0 and less than 1:
+
+$$
+\dif{}{\lincomp} \logitf{\bar{\prob}(\lincomp)}
+= \frac{\E{\prob_j \paren{1 - \prob_j}}}{\E{\prob_j \paren{1 - \prob_j}} + \Var{\prob_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-averaged-logit-slope}
+
+:::
+
+::: proof
+
+**Step 1: the [derivative](@mds:def-derivative) of the average.**
+The derivative of the [expit function](#def-expit) is never more than $1/4$,
+so we can differentiate inside the [expectation](@pds:def-expectation):
+
+$$
+\ba
+\dif{}{\lincomp} \bar{\prob}(\lincomp)
+&= \dif{}{\lincomp} \E{\expitf{\lincomp + \alpha_j}}
+&& \text{(the average)}
+\\
+&= \E{\dif{}{\lincomp} \expitf{\lincomp + \alpha_j}}
+&& \text{(differentiate inside)}
+\\
+&= \E{\prob_j \paren{1 - \prob_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(derivative of expit)}
+\ea
+$$ {#eq-averaged-probability-deriv}
+
+The last row uses @cor-deriv-expit.
+
+**Step 2: the average times one minus the average.**
+
+$$
+\ba
+&\bar{\prob}(\lincomp) \paren{1 - \bar{\prob}(\lincomp)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\
+&\quad = \E{\prob_j} - \sqf{\E{\prob_j}}
+&& \text{(expand the product)}
+\\
+&\quad = \E{\prob_j} - \paren{\E{\prob_j^2} - \Var{\prob_j}}
+&& \text{(formula for the variance)}
+\\
+&\quad = \E{\prob_j} - \E{\prob_j^2} + \Var{\prob_j}
+&& \text{(remove the parentheses)}
+\\
+&\quad = \E{\prob_j - \prob_j^2} + \Var{\prob_j}
+&& \text{(the mean is linear)}
+\\
+&\quad = \E{\prob_j \paren{1 - \prob_j}} + \Var{\prob_j} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(take out the factor } \prob_j \text{)}
+\ea
+$$ {#eq-averaged-probability-spread}
+
+The second row uses the [simplified expression for variance](@pds:thm-variance).
+
+**Step 3: the [derivative](@mds:def-derivative) of the [logit](#def-logit-fn).**
+
+$$
+\ba
+&\dif{}{\lincomp} \logitf{\bar{\prob}(\lincomp)}
+\\
+&\quad = \logit'\paren{\bar{\prob}(\lincomp)} \cd \dif{}{\lincomp} \bar{\prob}(\lincomp)
+&& \text{(chain rule)}
+\\
+&\quad = \frac{1}{\bar{\prob}(\lincomp) \paren{1 - \bar{\prob}(\lincomp)}} \cd \dif{}{\lincomp} \bar{\prob}(\lincomp) % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(derivative of logit)}
+\\
+&\quad = \frac{\dif{}{\lincomp} \bar{\prob}(\lincomp)}{\bar{\prob}(\lincomp) \paren{1 - \bar{\prob}(\lincomp)}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(one fraction)}
+\\
+&\quad = \frac{\E{\prob_j \paren{1 - \prob_j}}}{\E{\prob_j \paren{1 - \prob_j}} + \Var{\prob_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(steps 1 and 2)}
+\ea
+$$ {#eq-averaged-logit-slope-proof}
+
+The third row uses @cor-deriv-logit.
+
+**Step 4: the bounds.**
+Every $\prob_j$ is greater than 0 and less than 1,
+so the mean of $\prob_j \paren{1 - \prob_j}$ is positive. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+The [random effects](#def-random-effect) are not all equal,
+and different random effects give different probabilities,
+so the [variance](@pds:def-variance) of $\prob_j$ is positive too.
+The numerator is therefore positive and smaller than the denominator.
+
+:::

@@ -156,6 +156,18 @@ such as how much an intervention would reduce the average [risk](#def-risk-epi) 
 
 {{< slidebreak >}}
 
+{{< include _subfiles/gee/_lem-averaged-logit-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-averaged-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-averaged-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/gee/_def-working-correlation.qmd >}}
 
 {{< slidebreak >}}

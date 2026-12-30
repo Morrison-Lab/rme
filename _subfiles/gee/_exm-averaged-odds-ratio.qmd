@@ -1,0 +1,48 @@
+:::{#exm-averaged-odds-ratio}
+#### Two sets of odds ratios for the cattle data
+
+<!-- no-figure: the example compares three pairs of numbers, which its table shows -->
+
+@tbl-averaged-odds-ratio compares periods 2 to 4 with period 1 in the fitted [mixed model](#def-mixed-model) from @exm-cbpp.
+It uses the averaged [probabilities](@pds:def-probability) from @exm-marginal-model.
+
+::::{#tbl-averaged-odds-ratio}
+
+```{r}
+#| label: averaged-odds-ratio
+#| code-fold: true
+herd_log_or <- unname(cbpp_eta[-1] - cbpp_eta[1])
+averaged_logit <- qlogis(unname(cbpp_average))
+averaged_log_or <- averaged_logit[-1] - averaged_logit[1]
+stopifnot(abs(averaged_log_or) < abs(herd_log_or))
+averaged_or_columns <- c(
+  "Period", "Log odds ratio in each herd", "Averaged log odds ratio",
+  "Odds ratio in each herd", "Averaged odds ratio"
+)
+averaged_or_table <- tibble::tibble(
+  period = 2:4,
+  herd = herd_log_or,
+  averaged = averaged_log_or,
+  herd_or = exp(herd_log_or),
+  averaged_or = exp(averaged_log_or)
+)
+knitr::kable(averaged_or_table, digits = 3, col.names = averaged_or_columns)
+```
+
+[Odds ratios](#def-OR) for a new case versus period 1,
+in each herd and for the [probabilities](@pds:def-probability) averaged over herds.
+
+::::
+
+Every [logarithm](@mds:def-natural-log) in @tbl-averaged-odds-ratio is negative,
+since the [probability](@pds:def-probability) of a new case is highest in period 1.
+Comparing period 1 with each later period changes every sign,
+so @thm-averaged-odds-ratio applies to that comparison.
+In every row,
+the averaged logarithm is closer to zero than the logarithm for each herd,
+and the averaged [odds ratio](#def-OR) is closer to 1.
+
+The two sets of odds ratios answer different questions.
+A farmer who asks about one herd needs the odds ratio in each herd.
+A veterinary service that plans for all herds needs the averaged odds ratio.
+:::
