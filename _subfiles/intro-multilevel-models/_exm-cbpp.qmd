@@ -33,6 +33,9 @@ cbpp_herd_sd <- round(cbpp_varcorr$sdcor, 3)
 cbpp_period4 <- round(fixef(cbpp_glmer)[["period4"]], 3)
 cbpp_herd_effects <- ranef(cbpp_glmer)$herd[["(Intercept)"]]
 cbpp_herd14 <- round(cbpp_herd_effects[14], 3)
+# exm-group-odds says that herd 14 has the largest effect
+cbpp_largest_herd <- which.max(cbpp_herd_effects)
+stopifnot(cbpp_largest_herd == 14)
 ```
 
 The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) of the herd effects is

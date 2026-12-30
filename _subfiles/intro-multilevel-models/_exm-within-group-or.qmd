@@ -5,7 +5,7 @@
 
 In @exm-cbpp, the [covariate patterns](@sds:def-covariate-pattern) of period 4 and period 1
 [differ](@mds:def-signed-difference) only in the [indicator](@sds:def-indicator-variable) of period 4.
-Its [estimated coefficient](@sds:def-ols) is $`r cbpp_period4`$.
+The [estimate](@sds:def-estimate) of its [coefficient](#def-linear-predictor) is $`r cbpp_period4`$.
 According to @prp-within-group-or,
 the [estimated](@sds:def-estimate) [odds](#def-odds) of a new case in period 4 are
 $\expf{`r cbpp_period4`} \approx `r round(exp(cbpp_period4), 2)`$ times the odds in period 1 for the same herd.
