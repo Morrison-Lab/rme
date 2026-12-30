@@ -1,0 +1,59 @@
+<!-- check-example-placement: allow: two examples follow, one for each side of the size condition -->
+:::{#thm-bic-aic-size}
+#### BIC never chooses a larger model than AIC
+
+Suppose that several candidate models are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same $\nobs$ [observations](@sds:def-observation),
+and that $\nobs$ is at least 8.
+The models do not need to be [nested](@sds:def-nested-regression-models).
+Let $p_a$ be the number of [parameters](@sds:def-population-parameter) in the model with the smallest [AIC](@sds:def-aic),
+and let $p_b$ be the number of parameters in the model with the smallest [BIC](@sds:def-bic).
+Then $p_b$ is no greater than $p_a$:
+
+$$p_b \le p_a$$ {#eq-bic-aic-size}
+
+:::
+
+::: proof
+
+Let $\est{\llik}_a$ and $\est{\llik}_b$ be the maximized [log-likelihoods](@sds:def-loglik) of the two chosen models.
+The first model has the smallest AIC,
+so its AIC is no greater than the AIC of the second model:
+
+$$-2 \est{\llik}_a + 2 p_a \le -2 \est{\llik}_b + 2 p_b$$ {#eq-prf-bic-aic-size-aic}
+
+The second model has the smallest BIC,
+so its BIC is no greater than the BIC of the first model:
+
+$$-2 \est{\llik}_b + p_b \logf{\nobs} \le -2 \est{\llik}_a + p_a \logf{\nobs}$$ {#eq-prf-bic-aic-size-bic}
+
+Add the left sides of @eq-prf-bic-aic-size-aic and @eq-prf-bic-aic-size-bic,
+and add their right sides:
+
+$$
+\ba
+-2 \est{\llik}_a + 2 p_a - 2 \est{\llik}_b + p_b \logf{\nobs}
+&\le -2 \est{\llik}_b + 2 p_b - 2 \est{\llik}_a + p_a \logf{\nobs}
+\\ &\quad \text{(add the two inequalities)}
+\\ 2 p_a + p_b \logf{\nobs}
+&\le 2 p_b + p_a \logf{\nobs}
+\\ &\quad \text{(add } 2 \est{\llik}_a + 2 \est{\llik}_b \text{ to both sides)}
+\\ p_b \logf{\nobs}
+&\le 2 p_b + p_a \logf{\nobs} - 2 p_a
+\\ &\quad \text{(subtract } 2 p_a \text{ from both sides)}
+\\ p_b \logf{\nobs} - 2 p_b
+&\le p_a \logf{\nobs} - 2 p_a
+\\ &\quad \text{(subtract } 2 p_b \text{ from both sides)}
+\\ p_b \paren{\logf{\nobs} - 2} % <!-- check-macro-expansions: allow: a difference of two penalties, not a deviation -->
+&\le p_a \paren{\logf{\nobs} - 2} % <!-- check-macro-expansions: allow: a difference of two penalties, not a deviation -->
+\\ &\quad \text{(factor each side)}
+\ea
+$$ {#eq-prf-bic-aic-size-sum}
+
+The [natural logarithm](@mds:def-natural-log) is an increasing [function](@mcs:def-function),
+and $\nobs$ is at least 8,
+so $\logf{\nobs}$ is at least $\logf{8}$,
+about 2.08.
+The common factor in the last row of @eq-prf-bic-aic-size-sum is therefore positive.
+Dividing both sides by it gives @eq-bic-aic-size.
+
+:::
