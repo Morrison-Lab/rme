@@ -80,7 +80,7 @@ It is less straightforward in models with lagged [outcomes](#def-outcome)
 
 The usual [standard error](@sds:def-SE) of a [least squares estimate](@sds:def-ols) assumes [uncorrelated](@pds:def-uncorrelated) [errors](@pds:def-deviation-pop-mean).
 With [autoregressive errors](#def-autoregressive-errors) of order 1,
-the true [variance](@pds:def-variance) differs from the usual one by a factor that we can calculate.
+the true [variance](@pds:def-variance) [differs from](@mds:def-signed-difference) the usual one by a factor that we can calculate.
 
 {{< slidebreak >}}
 

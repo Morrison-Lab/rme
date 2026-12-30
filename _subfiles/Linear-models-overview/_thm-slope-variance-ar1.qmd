@@ -12,7 +12,8 @@ $$
 a_k \eqdef \frac{1}{\sspred} \sumto{t}{\nobs - k} c_t c_{t+k}
 $$ {#eq-covariate-autocorrelation}
 
-The [least squares estimate](@sds:def-ols) $\ecoef{\predvar}$ of the [slope](@sds:def-slr-slope) $\coef{\predvar}$ has the [variance](@pds:def-variance):
+The [least squares estimate](@sds:def-ols) $\ecoef{\predvar}$ of the [slope](@sds:def-slr-slope) $\coef{\predvar}$
+has the [variance](@pds:def-variance) $\Var{\ecoef{\predvar}}$, which is:
 
 $$
 \Var{\ecoef{\predvar}} = \frac{\ss}{\sspred} \paren{1 + 2 \sumto{k}{\nobs - 1} \rho_1^k a_k}
