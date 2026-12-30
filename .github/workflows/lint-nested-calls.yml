@@ -40,7 +40,7 @@ jobs:
         run: |
           install.packages("remotes")
           remotes::install_github(
-            "Morrison-Lab/psc/lms@444560d96b06e3b066688c5f47ac72ab60767f66",
+            "Morrison-Lab/psc/lms@c28f96f46f4ee368ca20dd4c219ec3f24e76303e", # lms-v0.5.0
             upgrade = "never"
           )
         shell: Rscript {0}
