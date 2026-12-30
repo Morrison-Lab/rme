@@ -1,0 +1,21 @@
+:::{#tbl-pooling-weight-size}
+
+```{r}
+#| label: radon-pooling-weight-size
+#| code-fold: true
+radon_own <- radon_n_three / radon_sigma^2
+radon_overall <- 1 / radon_sigma_county^2
+radon_weights <- radon_own / (radon_own + radon_overall)
+stopifnot(order(radon_weights) == order(radon_n_three))
+stopifnot(radon_weights[1] < 0.5, radon_weights[3] > 0.95)
+tibble::tibble(
+  County = radon_three,
+  Houses = radon_n_three,
+  Weight = radon_weights
+) |>
+  knitr::kable(digits = 3)
+```
+
+[Partial-pooling](#def-partial-pooling) weight on the [sample mean](@sds:def-sample-mean) of each of three counties, with the number of houses in the county.
+
+:::

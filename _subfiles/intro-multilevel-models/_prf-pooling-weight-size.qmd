@@ -1,0 +1,40 @@
+:::{.proof}
+Rewrite the weight in @eq-partial-pooling-precision-weight so that the group size appears once:
+
+$$
+\ba
+w_j
+&= \frac{\groupsize{j} / \varpar}{\groupsize{j} / \varpar + 1 / \sigma_\alpha^2}
+&& \text{(definition of $w_j$)}
+\\
+&= \frac{1}{1 + \frac{1 / \sigma_\alpha^2}{\groupsize{j} / \varpar}}
+&& \text{(divide top and bottom by $\groupsize{j} / \varpar$)}
+\\
+&= \frac{1}{1 + \frac{\varpar}{\groupsize{j}\sigma_\alpha^2}}
+&& \text{(simplify the inner fraction)}
+\ea
+$$ {#eq-prf-pooling-weight-size-form}
+
+Both [variances](@pds:def-variance) are positive and $\groupsize{j} > \groupsize{k}$, so:
+
+$$
+\ba
+\frac{\varpar}{\groupsize{j}\sigma_\alpha^2}
+&< \frac{\varpar}{\groupsize{k}\sigma_\alpha^2}
+&& \text{(the larger denominator)}
+\\
+1 + \frac{\varpar}{\groupsize{j}\sigma_\alpha^2}
+&< 1 + \frac{\varpar}{\groupsize{k}\sigma_\alpha^2}
+&& \text{(add 1 to both sides)}
+\\
+\frac{1}{1 + \frac{\varpar}{\groupsize{j}\sigma_\alpha^2}}
+&> \frac{1}{1 + \frac{\varpar}{\groupsize{k}\sigma_\alpha^2}}
+&& \text{(reciprocals of positive numbers)}
+\\
+w_j
+&> w_k
+&& \text{(@eq-prf-pooling-weight-size-form, for each group)}
+\ea
+$$ {#eq-prf-pooling-weight-size-order}
+
+:::

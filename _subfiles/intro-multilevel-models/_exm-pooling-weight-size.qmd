@@ -1,0 +1,17 @@
+:::{#exm-pooling-weight-size}
+#### Weights of three counties
+
+<!-- no-figure: the example compares three pairs of numbers, which its table shows -->
+
+@tbl-pooling-weight-size gives the weight in @thm-partial-pooling for the three counties of @exm-partial-pooling,
+with the [estimated](@sds:def-estimate) [variances](@pds:def-variance) in place of the true ones.
+
+{{< include _subfiles/intro-multilevel-models/_tbl-pooling-weight-size.qmd >}}
+
+The weight is larger for a county with more houses.
+In Hennepin County,
+the [partial-pooling](#def-partial-pooling) estimate is almost the county's own [sample mean](@sds:def-sample-mean).
+In Lac Qui Parle County,
+it is closer to the overall mean.
+
+:::
