@@ -9,13 +9,14 @@ The models in @exm-gls-radon have only an [intercept term](@sds:def-slr-intercep
 so $\mX$ is one [column of](@lads:def-matrix-column) ones.
 The [matrix](@lads:def-matrix) $\bform{\invn{\covmat}}{\mX}{\mX}$ in @thm-gls-cov is then a single number,
 the [sum](@mds:def-summation) of every entry of $\invn{\covmat}$.
-The [standard error](@sds:def-standard-error) is 1 divided by the [square root](@mds:def-square-root) of that sum.
+For a known $\covmat$,
+the [standard error](@sds:def-standard-error) is 1 divided by the [square root](@mds:def-square-root) of that sum.
 
 @thm-gls-cov takes $\covmat$ as known,
 but `gls()` [estimates](@sds:def-estimate) it.
 When it uses [maximum likelihood](@sds:def-mle),
 `gls()` also multiplies the [estimated](@sds:def-estimate) [variance](@pds:def-variance) by $\nobs / (\nobs - 1)$ when the model has one [coefficient](#def-linear-predictor).
-With the same factor for the `r nrow(counties)` counties,
-@tbl-gls-cov shows that @thm-gls-cov gives the standard errors from `gls()`.
+The standard errors in @tbl-gls-cov include that factor for the `r nrow(counties)` counties,
+and they equal the ones from `gls()`.
 
 :::

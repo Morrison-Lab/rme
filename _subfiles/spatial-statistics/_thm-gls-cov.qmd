@@ -13,7 +13,7 @@ $$ {#eq-gls-cov}
 
 ::: proof
 
-Name two [matrices](@lads:def-matrix) from @eq-gls:
+Let $\matr{M}$ and $\matr{A}$ [denote](@mcs:def-denotes) two [matrices](@lads:def-matrix) from @eq-gls:
 
 $$
 \ba
