@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#exm-backdoor-severity}
+#### Disease severity satisfies the backdoor criterion
+
+Suppose that disease severity $L$ is the only common cause of treatment and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
+@fig-backdoor-severity shows the [DAG](#sec-pred-sel-dag).
+
+::::{#fig-backdoor-severity}
+
+```{r}
+#| label: backdoor-severity-dag
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Diagram with three nodes.
+#|   One arrow goes from disease severity to treatment,
+#|   one arrow goes from disease severity to the outcome,
+#|   and one arrow goes from treatment to the outcome.
+severity_nodes <- tibble::tribble(
+  ~x, ~y, ~label,
+  1, 1, "Disease\nseverity",
+  0, 0, "Treatment",
+  2, 0, "Outcome"
+)
+ggplot2::ggplot(severity_nodes) +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::annotate(
+    "segment",
+    x = c(0.75, 1.25, 0.3), y = c(0.8, 0.8, 0),
+    xend = c(0.2, 1.8, 1.75), yend = c(0.2, 0.2, 0),
+    arrow = grid::arrow(length = grid::unit(0.1, "inches"))
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label)) +
+  ggplot2::expand_limits(x = c(-0.4, 2.4), y = c(-0.3, 1.3)) +
+  ggplot2::theme_void()
+```
+
+[DAG](#sec-pred-sel-dag) for the patients of @exm-exchangeability-strata.
+Disease severity affects both the [treatment](@pds:def-exposure) and the [outcome](#def-outcome).
+
+::::
+
+The set that holds only $L$ satisfies the [backdoor criterion](#def-backdoor-criterion):
+
+1. No arrow leads from treatment to severity.
+2. The only [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path) goes from treatment through severity to the outcome,
+   and $L$ [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) it.
+
+@prp-backdoor-exchangeability gives [exchangeability](#def-exchangeability) within each severity [stratum](@sds:def-stratum).
+
+The empty set does not satisfy the criterion,
+because it leaves the backdoor path open.
+@eq-exchangeability-strata shows what can go wrong then:
+without treatment, the treated patients would have had a [mean](@pds:def-expectation) outcome of 15,
+and the untreated patients have a mean outcome of 10. <!-- check-hardcoded-values: allow: the two values worked out in the cited equation -->
+:::
