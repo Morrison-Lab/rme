@@ -2,15 +2,16 @@
 #### The deviance of ungrouped binary data is determined by the fitted probabilities
 
 Suppose that a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [binary outcomes](@sds:def-binary-var) $\outvar_1, \ldots, \outvar_{\nobs}$ has the [maximum likelihood estimate](@sds:def-mle) $\evb$.
-Let $\eprob_i$ be the [fitted value](#def-fitted-value) for [observation](@sds:def-observation) $i$,
-which is its [estimated](@sds:def-estimate) [probability](@pds:def-probability) that $\outvar_i = 1$.
+For [observation](@sds:def-observation) $i$,
+let $\eprob_i$ be the [fitted value](#def-fitted-value),
+which [estimates](@sds:def-estimate) the [probability](@pds:def-probability) $\Prf{\Outvar_i = 1}$.
 
 The [deviance](#def-deviance) against the [subject-specific saturated model](#def-subject-specific-saturated-model) is a [function](@mcs:def-function) of the fitted values alone:
 
 $$
 -2\llikf{\evb}
-= -2 \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}}
-$$ {#eq-ungrouped-deviance-fitted} <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+= -2 \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}} % <!-- check-macro-expansions: allow: one minus a probability or an outcome, not a deviation -->
+$$ {#eq-ungrouped-deviance-fitted}
 :::
 
 :::{.proof}
@@ -23,19 +24,19 @@ Substitute $\outvar_i = \eprob_i + \resid_i$ into the [log-likelihood](@sds:def-
 $$
 \ba
 \llikf{\evb}
-&= \sumin \sb{\outvar_i \logf{\eprob_i} + \paren{1 - \outvar_i} \logf{1 - \eprob_i}}
+&= \sumin \sb{\outvar_i \logf{\eprob_i} + \paren{1 - \outvar_i} \logf{1 - \eprob_i}} % <!-- check-macro-expansions: allow: one minus a probability or an outcome, not a deviation -->
 \\ &\quad \text{(add the log-likelihoods of the observations)}
 \\
-&= \sumin \sb{\paren{\eprob_i + \resid_i} \logf{\eprob_i} + \paren{1 - \eprob_i - \resid_i} \logf{1 - \eprob_i}}
+&= \sumin \sb{\paren{\eprob_i + \resid_i} \logf{\eprob_i} + \paren{1 - \eprob_i - \resid_i} \logf{1 - \eprob_i}} % <!-- check-macro-expansions: allow: one minus a probability or an outcome, not a deviation -->
 \\ &\quad \text{(substitute for } \outvar_i \text{)}
 \\
-&= \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}}
+&= \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}} % <!-- check-macro-expansions: allow: one minus a probability or an outcome, not a deviation -->
 + \sumin \resid_i \sb{\logf{\eprob_i} - \logf{1 - \eprob_i}}
 \\ &\quad \text{(collect the terms with } \resid_i \text{)}
 \\
-&= \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}}
+&= \sumin \sb{\eprob_i \logf{\eprob_i} + \paren{1 - \eprob_i} \logf{1 - \eprob_i}} % <!-- check-macro-expansions: allow: one minus a probability or an outcome, not a deviation -->
 + \sumin \resid_i \logitf{\eprob_i}
-\\ &\quad \text{(definition of the logit)}
+\\ &\quad \text{(definition of the logit function)}
 \ea
 $$ {#eq-ungrouped-loglik-split}
 
@@ -63,5 +64,6 @@ $$
 $$ {#eq-ungrouped-resid-logit}
 
 The third row uses @thm-logistic-score-equations. <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
-Multiplying what is left of @eq-ungrouped-loglik-split by $-2$ gives @eq-ungrouped-deviance-fitted.
+So only the first sum in the last row of @eq-ungrouped-loglik-split is left, <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
+and $-2$ times that sum is the right side of @eq-ungrouped-deviance-fitted.
 :::

@@ -34,7 +34,7 @@ deviance_fits |>
 ```
 
 [Deviances](#def-deviance) of two [logistic regression models](#def-logistic-regression) for coronary heart disease in the WCGS [data](@sds:def-data-set),
-with the upper tail [probability](@pds:def-probability) of the [$\chi^2$ distribution](@sds:def-chi-square-dist) with the residual degrees of freedom (df).
+with the upper tail [probability](@pds:def-probability) of the [$\chi^2$ distribution](@sds:def-chi-square-dist) with the [residual degrees of freedom](@sds:def-chi-square-dist) (df).
 The grouped data have one deviance term for each [covariate pattern](@sds:def-covariate-pattern).
 The ungrouped data have one for each man.
 

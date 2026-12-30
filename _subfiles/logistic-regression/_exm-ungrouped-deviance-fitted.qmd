@@ -41,9 +41,9 @@ as @thm-ungrouped-deviance-fitted says.
 
 The grouped deviance shows that the intercept-only model fits badly.
 Its [p-value](@sds:def-p-value) is `r null_p_text`.
-The ungrouped deviance of the same model is smaller than its residual [degrees of freedom](@sds:def-chi-square-dist),
-and the $\chi^2$ tail probability is close to 1 for both models.
+The ungrouped deviance of the same model is smaller than its [residual degrees of freedom](@sds:def-chi-square-dist),
+and the $\chi^2$ tail [probability](@pds:def-probability) is close to 1 for both models.
 An ungrouped deviance therefore cannot show that a model fits badly.
 @dunn2018generalized [p. 354] give the same reason:
-for binary data, the residual deviance is "determined entirely by the fitted values".
+for binary data, the [residual deviance](#def-deviance) is "determined entirely by the fitted values".
 :::
