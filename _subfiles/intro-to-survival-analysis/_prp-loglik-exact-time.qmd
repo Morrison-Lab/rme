@@ -1,0 +1,47 @@
+:::{#prp-loglik-exact-time}
+#### An event time that is observed exactly contributes its log-hazard minus its cumulative hazard
+<!-- check-example-placement: allow: the example after the next result works out both contributions -->
+
+Suppose that we observe the [event time](#def-time-to-event) $T$ exactly, as $T = t$.
+Suppose also that the conditions of @cor-surv-int-haz hold,
+and that the [density](@pds:def-pdf) $\pdf_T(t)$ is positive.
+Then the [log-likelihood](@sds:def-loglik) of this [observation](@sds:def-observation) is the [log-hazard](#def-loghaz) at $t$ minus the [cumulative hazard](#def-cuhaz) at $t$:
+
+$$
+\llik(t) = \logf{\haz_T(t)} - \cuhaz_T(t)
+$$ {#eq-loglik-exact-time}
+:::
+
+::: proof
+The [likelihood of one observation](@sds:def-lik-obs) of a [continuous random variable](@pds:def-continuous-rv) is its [density](@pds:def-pdf),
+and @thm-hazard-dens-surv writes the density as the [hazard](#def-hazard) times the [survival function](#def-surv-fn):
+
+$$
+\ba
+\Lik(t)
+&= \pdf_T(t)
+&& \text{(likelihood of an exact time)}
+\\
+&= \haz_T(t)\, \surv_T(t)
+&& \text{(density as hazard times survival)}
+\ea
+$$ {#eq-lik-exact-time}
+
+Take the [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+\llik(t)
+&= \logf{\haz_T(t)\, \surv_T(t)}
+&& \text{(log of the likelihood)}
+\\
+&= \logf{\haz_T(t)} + \logf{\surv_T(t)}
+&& \text{(log of a product)}
+\\
+&= \logf{\haz_T(t)} - \cuhaz_T(t)
+&& \text{(log-survival is minus } \cuhaz_T \text{)}
+\ea
+$$ {#eq-loglik-exact-time-steps}
+
+The last step uses @cor-surv-int-haz.
+:::

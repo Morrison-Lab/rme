@@ -1,0 +1,13 @@
+:::{#exm-loglik-exact-and-censored}
+#### An event at 3 years, and 3 years without the event
+
+<!-- no-figure: the example computes two numbers from two others, so there is no curve or data to plot -->
+
+Suppose that $T$ has a constant [hazard](#def-hazard) of 0.2 per year,
+so that its [cumulative hazard](#def-cuhaz) at 3 years is $\cuhaz_T(3) = 0.6$.
+
+- **If the event happens at 3 years:** <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  by @prp-loglik-exact-time, the [log-likelihood](@sds:def-loglik) is $\logf{0.2} - 0.6 \approx `r round(log(0.2) - 0.6, 2)`$.
+- **If we know only that the event happens later than 3 years:** <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  by @prp-loglik-censored-time, the log-likelihood is $-0.6$.
+:::

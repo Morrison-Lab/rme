@@ -1,49 +1,21 @@
-If an event time $T$ is observed exactly as $T=t$, then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs)
-of that observation is just its [probability density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+{{< include _subfiles/intro-to-survival-analysis/_prp-loglik-exact-time.qmd >}}
 
-$$
-\begin{aligned}
-\Lik(t)
-&= \pdf(T=t)\\
-&\eqdef  \pdf_T(t)\\
-&= \haz_T(t)\surv_T(t)\\
-\llik(t)
-&\eqdef \logf{\Lik(t)}\\
-&= \logf{\haz_T(t) \surv_T(t)}\\
-&= \logf{\haz_T(t)} + \logf{\surv_T(t)}\\
-&= \logf{\haz_T(t)} - \cuhaz_T(t)\\
-\end{aligned}
-$$
+{{< slidebreak >}}
 
----
+{{< include _subfiles/intro-to-survival-analysis/_prp-loglik-censored-time.qmd >}}
 
-If instead the event time $T$ is [censored](#def-right-censor) and only known to be after
-time $y$, then the likelihood of that censored observation is instead
-the [survival function](#def-surv-fn) evaluated at the censoring time:
+{{< slidebreak >}}
 
-$$
-\begin{aligned}
-\Lik(y)
-&=p_T(T>y)\\
-&\eqdef  \surv_T(y)\\
-\llik(y)
-&\eqdef \logf{\Lik(y)}\\
-&=\logf{\surv(y)}\\
-&=-\cuhaz(y)\\
-\end{aligned}
-$$
+{{< include _subfiles/intro-to-survival-analysis/_exm-loglik-exact-and-censored.qmd >}}
 
----
+{{< slidebreak >}}
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-1.qmd >}}
+These likelihoods leave out how the [censoring](#def-right-censor) happens.
+We also observe whether each time was censored.
 
-$$
-\begin{aligned}
-\Lik(y,d)
-&= \p(Y=y, D=d)\\
-&= \sb{\p(T=y,C> y)}^d \cdot \sb{\p(T>y,C=y)}^{1-d}\\
-\end{aligned}
-$$
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_lem-lik-followup-and-status.qmd >}}
 
 {{< slidebreak >}}
 
@@ -55,154 +27,30 @@ $$
 
 {{< slidebreak >}}
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-2.qmd >}}
+Survival analyses typically assume that [censoring is non-informative](#def-noninformative-censoring).
 
-$$
-\begin{aligned}
-\Lik(\outvar,d)
-&= \sb{\p(T=\outvar,C> \outvar)}^d\cdot
-\sb{\p(T>\outvar,C=\outvar)}^{1-d}
-&& \text{(joint likelihood from the previous display)}\\
-&= \sb{\p(T=\outvar)\P(C> \outvar)}^d\cdot
-\sb{\P(T>\outvar)\p(C=\outvar)}^{1-d}
-&& \text{(independence of $T$ and $C$)}\\
-&= \sb{\pdf_T(\outvar)\surv_C(\outvar)}^d\cdot
-\sb{\surv(\outvar)\pdf_C(\outvar)}^{1-d}
-&& \text{(definitions of the density and survival functions)}\\
-&= \sb{\pdf_T(\outvar)^d \surv_C(\outvar)^d}\cdot
-\sb{\surv_T(\outvar)^{1-d} \pdf_C(\outvar)^{1-d}}
-&& \text{(power of a product)}\\
-&= \paren{\pdf_T(\outvar)^d \cdot \surv_T(\outvar)^{1-d}}\cdot
-\paren{\pdf_C(\outvar)^{1-d} \cdot \surv_C(\outvar)^{d}}
-&& \text{(regroup factors by variable)}
-\end{aligned}
-$$ {#eq-likelihood-noninformative-factorization}
+{{< slidebreak >}}
 
----
+{{< include _subfiles/intro-to-survival-analysis/_thm-lik-noninformative-censoring.qmd >}}
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-3.qmd >}}
+{{< slidebreak >}}
 
-$$
-\begin{aligned}
-\llik(y,d)
-&= \logf{\Lik(y,d)}\\
-&= \logf{
-\paren{f_T(y)^d \cdot S_T(y)^{1-d}}
-\cdot
-\paren{f_C(y)^{1-d} \cdot S_C(y)^{d}}
-}
-\\
-&= \logf{f_T(y)^d \cdot S_T(y)^{1-d}}
-+
-\logf{f_C(y)^{1-d} \cdot S_C(y)^{d}}
-\end{aligned}
-$$ Let
+{{< include _subfiles/intro-to-survival-analysis/_cor-score-noninformative-censoring.qmd >}}
 
--   $\theta_T$ represent the parameters of $p_T(t)$,
--   $\theta_C$ represent the parameters of $p_C(c)$,
--   $\theta = (\theta_T, \theta_C)$ be the combined vector of all
-parameters.
+{{< slidebreak >}}
 
----
+The second factor in @thm-lik-noninformative-censoring multiplies the [likelihood](@sds:def-lik) by the same number for every $\th_T$.
+So the [maximum likelihood estimate](@sds:def-mle) of $\th_T$ does not depend on the parameters $\th_C$ of the distribution of $C$,
+and we can ignore that [distribution](@pds:def-distribution) when we [estimate](@sds:def-estimate) $\th_T$.
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-4.qmd >}}
+{{< slidebreak >}}
 
-$$
-\begin{aligned}
-\score(y,d)
-&= \deriv{\theta}
-\sb{
-\logf{f_T(y)^d \cdot S_T(y)^{1-d}}
-+
-\logf{f_C(y)^{1-d} \cdot S_C(y)^{d}}
-}
-\\
-&=
-\paren{
-\deriv{\theta}
-\logf{
-f_T(y)^d \cdot S_T(y)^{1-d}
-}
-}
-+
-\paren{
-\deriv{\theta}
-\logf{
-f_C(y)^{1-d} \cdot S_C(y)^{d}
-}
-}
-\end{aligned}
-$$
+{{< include _subfiles/intro-to-survival-analysis/_prp-lik-hazard-survival.qmd >}}
 
----
+{{< slidebreak >}}
 
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-5.qmd >}}
+{{< include _subfiles/intro-to-survival-analysis/_cor-loglik-hazard-cuhaz.qmd >}}
 
-$$
-\begin{aligned}
-\score_{\theta_T}(y,d)
-&\eqdef  \deriv{\theta_T}\llik(y,d)\\
-&=
-\paren{
-\deriv{\theta_T}
-\text{log}\set{
-f_T(y)^d \cdot S_T(y)^{1-d}
-}
-}
-+
-\paren{
-\deriv{\theta_T}
-\text{log}\set{
-f_C(y)^{1-d} \cdot S_C(y)^{d}
-}
-}\\
-&=
-\paren{
-\deriv{\theta_T}
-\text{log}\set{
-f_T(y)^d \cdot S_T(y)^{1-d}
-}
-} + 0\\
-&=
-\deriv{\theta_T}
-\text{log}\set{
-f_T(y)^d \cdot S_T(y)^{1-d}
-}\\
-\end{aligned}
-$$
+{{< slidebreak >}}
 
----
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-6.qmd >}}
-
-Then:
-
-$$
-\begin{aligned}
-\Lik(y,d)
-&= f_T(y)^d \cdot S_T(y)^{1-d}\\
-&= \paren{h_T(y)^d  S_T(y)^d} \cdot S_T(y)^{1-d}\\
-&= h_T(y)^d  \cdot S_T(y)^d \cdot S_T(y)^{1-d}\\
-&= h_T(y)^d \cdot S_T(y)\\
-&= S_T(y) \cdot h_T(y)^d \\
-\end{aligned}
-$$
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-7.qmd >}}
-
----
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-8.qmd >}}
-
-$$
-\begin{aligned}
-\llik(y,d)
-&=\text{log}\set{\Lik(y,d)}\\
-&= \text{log}\set{S_T(y) \cdot h_T(y)^d}\\
-&= \text{log}\set{S_T(y)} + \text{log}\set{h_T(y)^d}\\
-&= \text{log}\set{S_T(y)} + d\cdot \text{log}\set{h_T(y)}\\
-&= -H_T(y) + d\cdot \text{log}\set{h_T(y)}\\
-\end{aligned}
-$$
-
-{{< include _subfiles/intro-to-survival-analysis/_sec-likelihood-with-censoring_notes-9.qmd >}}
+{{< include _subfiles/intro-to-survival-analysis/_exm-loglik-hazard-cuhaz.qmd >}}

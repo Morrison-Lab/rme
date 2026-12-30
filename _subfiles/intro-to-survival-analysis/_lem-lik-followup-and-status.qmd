@@ -1,0 +1,29 @@
+:::{#lem-lik-followup-and-status}
+#### The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring
+
+Let $C$ be the time at which [censoring](#def-right-censor) would occur if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Suppose that $T$ and $C$ are [continuous random variables](@pds:def-continuous-rv).
+We observe the [follow-up](@mds:def-follow-up) time $Y \eqdef \minf{T, C}$ <!-- check-informal-definitions: allow: notation for this section -->
+and the [indicator](@sds:def-indicator-variable) $D \eqdef \indicp{T \le C}$ that the event was observed. <!-- check-informal-definitions: allow: notation for this section --> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Then the [likelihood](@sds:def-lik) of $(Y, D) = (y, d)$ is:
+
+$$
+\Lik(y, d) = \sb{\pf{T = y, C > y}}^d \cd \sb{\pf{T > y, C = y}}^{1 - d}
+$$ {#eq-lik-followup-and-status}
+
+Here $\pf{T = y, C > y}$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $y$ for people with $C > y$, <!-- check-term-links: allow: the density counts only outcomes with C > y -->
+and $\pf{T > y, C = y}$ is the density of $C$ at $y$ for people with $T > y$.
+:::
+
+::: proof
+**If $d = 1$:**
+then $T \le C$, so $T = y$ and $C \ge y$.
+Since $C$ is [continuous](@pds:def-continuous-rv), $C = y$ has [probability](@pds:def-probability) 0,
+and the [likelihood](@sds:def-lik) is $\pf{T = y, C > y}$.
+This value is @eq-lik-followup-and-status with $d = 1$, because the second factor has the [exponent](@mds:def-exponent) 0.
+
+**If $d = 0$:**
+then $T > C$, so $C = y$ and $T > y$.
+The [likelihood](@sds:def-lik) is $\pf{T > y, C = y}$.
+This value is @eq-lik-followup-and-status with $d = 0$, because the first factor has the exponent 0.
+:::

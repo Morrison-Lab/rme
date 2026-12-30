@@ -1,0 +1,33 @@
+:::{#cor-loglik-hazard-cuhaz}
+#### The log of the event time's factor is minus the cumulative hazard, plus the log-hazard if the event was observed
+
+Suppose that the conditions of @prp-lik-hazard-survival and @cor-surv-int-haz hold at time $y$,
+and that $\haz_T(y)$ is positive.
+Then the [logarithm](@mds:def-natural-log) of the factor $\Lik_T(y, d)$ in @prp-lik-hazard-survival is minus the [cumulative hazard](#def-cuhaz) at $y$,
+plus $d$ times the [log-hazard](#def-loghaz) at $y$:
+
+$$
+\llik_T(y, d) = -\cuhaz_T(y) + d \cd \logf{\haz_T(y)}
+$$ {#eq-loglik-hazard-cuhaz}
+:::
+
+::: proof
+$$
+\ba
+\llik_T(y, d)
+&= \logf{\surv_T(y) \cd \haz_T(y)^d}
+&& \text{(log of the factor)}
+\\
+&= \logf{\surv_T(y)} + \logf{\haz_T(y)^d}
+&& \text{(log of a product)}
+\\
+&= \logf{\surv_T(y)} + d \cd \logf{\haz_T(y)}
+&& \text{(log of a power)}
+\\
+&= -\cuhaz_T(y) + d \cd \logf{\haz_T(y)}
+&& \text{(log-survival is minus } \cuhaz_T \text{)}
+\ea
+$$ {#eq-loglik-hazard-cuhaz-steps}
+
+The last step uses @cor-surv-int-haz.
+:::

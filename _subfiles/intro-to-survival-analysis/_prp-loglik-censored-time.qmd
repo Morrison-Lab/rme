@@ -1,0 +1,42 @@
+:::{#prp-loglik-censored-time}
+#### An event time known only to be later than $y$ contributes minus the cumulative hazard at $y$
+
+Suppose that the [event time](#def-time-to-event) $T$ is [censored](#def-right-censor),
+so that we know only that $T > y$.
+Suppose also that the conditions of @cor-surv-int-haz hold at time $y$.
+Then the [log-likelihood](@sds:def-loglik) of this [observation](@sds:def-observation) is minus the [cumulative hazard](#def-cuhaz) at $y$:
+
+$$
+\llik(y) = -\cuhaz_T(y)
+$$ {#eq-loglik-censored-time}
+:::
+
+::: proof
+The [likelihood](@sds:def-lik) is the [probability](@pds:def-probability) of what we observed:
+
+$$
+\ba
+\Lik(y)
+&= \Prf{T > y}
+&& \text{(probability of the observation)}
+\\
+&= \surv_T(y)
+&& \text{(definition of the survival function)}
+\ea
+$$ {#eq-lik-censored-time}
+
+Take the [logarithm](@mds:def-natural-log):
+
+$$
+\ba
+\llik(y)
+&= \logf{\surv_T(y)}
+&& \text{(log of the likelihood)}
+\\
+&= -\cuhaz_T(y)
+&& \text{(log-survival is minus } \cuhaz_T \text{)}
+\ea
+$$ {#eq-loglik-censored-time-steps}
+
+The last step uses @cor-surv-int-haz.
+:::

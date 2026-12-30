@@ -1,5 +1,0 @@
-::: notes
-As long as $\theta_C$ and $\theta_T$ don't share any parameters, then if
-censoring is non-informative, the [partial derivative](https://morrison-lab.github.io/mds/vector-calculus.html#def-partial-derivative) with respect to
-$\theta_T$ is:
-:::
