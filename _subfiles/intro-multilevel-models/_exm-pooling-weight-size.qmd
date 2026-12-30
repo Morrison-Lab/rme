@@ -10,7 +10,7 @@ with the [estimated](@sds:def-estimate) [variances](@pds:def-variance) in place 
 
 The weight is larger for a county with more houses.
 In Hennepin County,
-the [partial-pooling](#def-partial-pooling) estimate is almost the county's own [sample mean](@sds:def-sample-mean).
+the [partial-pooling](#def-partial-pooling) [estimate](@sds:def-estimate) is close to the county's own [sample mean](@sds:def-sample-mean).
 In Lac Qui Parle County,
 it is closer to the overall mean.
 
