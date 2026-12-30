@@ -11,7 +11,7 @@ Let $\bar{\prob}(\lincomp)$ be the average of this probability over the [populat
 
 $$\bar{\prob}(\lincomp) = \E{\expitf{\lincomp + \alpha_j}}$$ {#eq-averaged-probability}
 
-Let $\prob_j$ denote the probability $\expitf{\lincomp + \alpha_j}$ in cluster $j$.
+Let $\prob_j$ [denote](@mcs:def-denotes) the probability $\expitf{\lincomp + \alpha_j}$ in cluster $j$.
 Then the [logit](#def-logit-fn) of the average has this [derivative](@mds:def-derivative),
 which is greater than 0 and less than 1:
 
@@ -67,7 +67,7 @@ $$
 \ea
 $$ {#eq-averaged-probability-spread}
 
-The second row uses the [simplified expression for variance](@pds:thm-variance).
+The third row uses the [simplified expression for variance](@pds:thm-variance).
 
 **Step 3: the derivative of the [logit function](#def-logit-fn) at the average.**
 
@@ -91,7 +91,7 @@ $$ {#eq-averaged-logit-slope-proof}
 
 The third row uses @cor-deriv-logit.
 
-**Step 4: the derivative is between 0 and 1.**
+**Step 4: the [derivative](@mds:def-derivative) is between 0 and 1.**
 Every $\prob_j$ is greater than 0 and less than 1,
 so the mean of $\prob_j \paren{1 - \prob_j}$ is positive. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 The [random effects](#def-random-effect) are not all equal,
