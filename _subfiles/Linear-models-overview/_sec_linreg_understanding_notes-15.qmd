@@ -1,5 +1,5 @@
 ::: notes
-@tbl-compare-coef-interps compares the two birthweight models.
+@tbl-compare-coef-interps compares the birthweight models in @eq-lm-parallel and @eq-BW-lm-interact.
 In the model without an [interaction term](#def-interaction-term),
 the interpretation of $\regcoef_A$ holds for every sex $\teal{m}$,
 and the interpretation of $\regcoef_M$ holds for every age $\teal{a}$.

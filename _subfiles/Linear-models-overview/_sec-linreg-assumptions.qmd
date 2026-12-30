@@ -27,5 +27,5 @@ $$ {#eq-linreg-assumptions}
    the [conditional variance](@pds:def-cond-variance) $\ss$ is the same for every covariate pattern $\vx$.
 
 4. [Independence](@pds:def-indpt){style="color: red;"}:
-   given the covariate patterns,
+   given the covariate patterns $\vX_1 = \vx_1, \ldots, \vX_{\nobs} = \vx_{\nobs}$,
    the outcomes $\Outvar_1, \ldots, \Outvar_{\nobs}$ are [independent](@pds:def-indpt).
