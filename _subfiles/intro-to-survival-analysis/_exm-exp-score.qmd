@@ -1,0 +1,27 @@
+:::{#exm-exp-score}
+#### Scores of a short and a long survival time
+
+<!-- no-figure: the example computes two numbers from two others, so there is no curve or data to plot -->
+
+```{r}
+#| label: exp-score-data
+#| include: false
+exp_score_rate <- 0.1
+exp_score_mean <- 1 / exp_score_rate
+exp_score_short <- 4
+exp_score_long <- 15
+```
+
+Suppose that survival times have an [exponential distribution](@pds:def-exponential)
+with [rate](@mds:def-rate) $\rate = `r exp_score_rate`$ deaths per person-year,
+so the [mean](@pds:def-expectation) survival time is `r exp_score_mean` years.
+@prp-exp-score gives the [score](@sds:def-score) of each observed death:
+
+- **Death at `r exp_score_short` years**:
+  the score is $`r exp_score_mean` - `r exp_score_short` = `r exp_score_mean - exp_score_short`$.
+  A slightly higher rate would raise the [log-likelihood](@sds:def-loglik).
+- **Death at `r exp_score_long` years**:
+  the score is $`r exp_score_mean` - `r exp_score_long` = `r exp_score_mean - exp_score_long`$.
+  A slightly lower rate would raise the log-likelihood.
+
+:::
