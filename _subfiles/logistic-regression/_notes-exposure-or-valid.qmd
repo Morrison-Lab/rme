@@ -1,0 +1,4 @@
+::: notes
+We can still validly compute and use the [exposure odds ratio](#def-exposure-OR),
+because the investigators do not choose how many exposed people to include.
+:::

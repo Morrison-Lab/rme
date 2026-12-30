@@ -1,0 +1,6 @@
+::: notes
+In a [case-control study](@sds:def-case-control-study),
+the investigators choose how many diseased people to include,
+so we cannot validly compute or use the separate parts
+$\odds(D \given E)$ and $\odds(D \given \neg E)$ of the [disease odds ratio](#def-disease-OR).
+:::
