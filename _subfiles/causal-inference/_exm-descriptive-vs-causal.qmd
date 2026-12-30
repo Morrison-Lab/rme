@@ -15,7 +15,7 @@ $$
 \condp{\Outvar = \outvar}{\Predvar = \text{grass}}
 $$ {#eq-descriptive-cow-weight}
 
-We can [estimate](@sds:def-estimate) this distribution,
+We can [estimate](@sds:def-estimate) this [distribution](@pds:def-distribution),
 because we can weigh the cows that eat grass.
 
 **Causal question.**

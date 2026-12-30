@@ -1,8 +1,8 @@
 Before turning to causal questions,
 it helps to separate them from descriptive ones:
 
-- A descriptive question asks how an [outcome](#def-outcome) varies among the people, animals, or things that we observe.
-- A causal question asks what the outcome would be if we intervened to change something.
+- A descriptive question asks how an [outcome](#def-outcome) varies among the people or animals that we [observe](@pds:def-realization).
+- A causal question asks what the outcome would be if we intervened to change a variable.
 
 {{< slidebreak >}}
 
@@ -12,8 +12,8 @@ it helps to separate them from descriptive ones:
 
 We can answer causal questions,
 but we generally need to answer the descriptive questions first.
-Descriptive questions do not require [covariates](#def-predictors) that we *could* intervene on;
-they only require covariates that we can observe.
+Descriptive questions do not require [covariates](#def-predictors) that we *could* intervene on.
+They only require covariates that we can observe.
 The [potential outcomes](#def-potential-outcomes) framework of this chapter makes this distinction precise.
 
 The same distinction arises with [binary outcomes](@sds:def-binary-var),

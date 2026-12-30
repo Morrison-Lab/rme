@@ -1,7 +1,7 @@
 :::{#exm-collider-bias}
 #### A regression coefficient that comes only from collider bias
 
-Let the exposure $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $U$
+Let the [exposure](@pds:def-exposure) $\Predvar$, the [outcome](#def-outcome) $\Outvar$, and a third variable $U$
 be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables.
 Then $\Predvar$ has no effect on $\Outvar$.
 Their [sum](@mds:def-summation),
@@ -19,9 +19,7 @@ Given $\Predvar = \predvar$ and $L = l$,
 $\Outvar + U$ equals $l - \predvar$:
 
 <!-- check-literal-math-letters: allow: L and U are this example's own collider and third variable -->
-$$
-\ba
-\condE{\Outvar}{\Predvar = \predvar, L = l}
+$$ \ba \condE{\Outvar}{\Predvar = \predvar, L = l}
 &= \condE{\Outvar}{\Predvar = \predvar, \Outvar + U = l - \predvar}
 && \text{(subtract } \predvar \text{)}
 \\
