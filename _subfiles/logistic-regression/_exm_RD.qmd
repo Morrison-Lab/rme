@@ -25,7 +25,7 @@ $$
 &= \eprob(OC) - \eprob(\neg OC)
 && \text{(definition of risk difference)}
 \\
-&= `r p_MI_OC` - `r p_MI_nOC`
+&= `r p_MI_OC` - `r format(p_MI_nOC, scientific = FALSE)`
 && \text{(substitute the estimates)}
 \\
 &= `r rd_OC`
