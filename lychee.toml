@@ -47,16 +47,9 @@ exclude = [
   "https://webhomes.maths.ed.ac.uk/~swood34/RCdebug/RCdebug.html",
   "http://www-cs-students.stanford.edu/~blynn/gitmagic/.*",
   "https://www.caut.ca/content/guide-acknowledging-first-peoples-traditional-territory",
-  # Links already dead (404 or an untrusted certificate) when this check was
-  # added. Fix each in its own content PR, then delete its line here.
-  "http://web1.sph.emory.edu/dkleinb/allDatasets.*",
-  "https://drtomasaragon.github.io/",
-  "https://www.r4epi.com/.*",
-  "https://online.stat.psu.edu/stat504/book/",
-  "https://resources.rstudio.com/webinars/a-gentle-introduction-to-tidy-statistics-in-r",
-  "https://www.routledge.com/Generalized-Linear-Mixed-Models-.*",
+  # This address is not a link: the wcgs.dta example code pastes it together
+  # with the rest of a data file's address, so by itself it leads to no page.
   "https://regression.ucsf.edu/sites/g/files.*",
-  "https://danieldsjoberg.com/ggsurvfit/",
   # CI runners do not trust this host's certificate, so every pull request
   # got a warning about a link it did not change (2026-12-24).
   "^https://content\\.sph\\.harvard\\.edu/fitzmaur/ala2e/",
