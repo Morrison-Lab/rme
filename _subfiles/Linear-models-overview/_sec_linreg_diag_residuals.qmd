@@ -251,6 +251,8 @@ near the middle of the [fitted values](#def-fitted-value):
 
 {{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_rem-stred-dist-approx.qmd >}}
 
 {{< slidebreak >}}

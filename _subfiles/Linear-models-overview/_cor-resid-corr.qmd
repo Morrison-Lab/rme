@@ -3,9 +3,11 @@
 
 Under the assumptions of @thm-resid-variance,
 suppose also that $\ss$ is positive,
-and that two different [observations](@sds:def-observation) $i$ and $j$ have [leverages](@sds:def-leverage) less than 1.
+and that two different [observations](@sds:def-observation) $i$ and $j$
+have [leverages](@sds:def-leverage) less than 1.
 According to @cor-resid-cov,
-the [correlation](@pds:def-correlation) $\Cor{\resid_i, \resid_j \given \mX}$ of their [residuals](#def-resid-fitted) $\resid_i$ and $\resid_j$ depends only on the [hat matrix](@sds:def-hat-matrix):
+the [correlation](@pds:def-correlation) $\Cor{\resid_i, \resid_j \given \mX}$ of their [residuals](#def-resid-fitted) $\resid_i$ and $\resid_j$
+depends only on the [hat matrix](@sds:def-hat-matrix):
 
 $$
 \Cor{\resid_i, \resid_j \given \mX}

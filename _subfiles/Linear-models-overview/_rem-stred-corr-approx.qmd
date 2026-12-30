@@ -4,8 +4,10 @@
 <!-- one-point-remark-ok: the last paragraph reads the point off the display -->
 
 When $\es^2$ is close to $\ss$,
-each [standardized residual](#def-stred) is close to its [residual](#def-resid-fitted) divided by that residual's true [standard deviation](@pds:def-sd).
-Then the [covariance](@pds:def-cov) of two standardized residuals is approximately the [correlation](@pds:def-correlation) of the two residuals (@eq-resid-corr):
+each [standardized residual](#def-stred) is close to
+its [residual](#def-resid-fitted) divided by that residual's true [standard deviation](@pds:def-sd).
+Then the [covariance](@pds:def-cov) of two standardized residuals
+is approximately the [correlation](@pds:def-correlation) of the two residuals (@eq-resid-corr):
 
 $$
 \condCov{\stdresid_i}{\stdresid_j}{\mX}
