@@ -4,8 +4,9 @@
 
 <!-- no-figure: the example names one of two numbers, so there is no curve or data to plot -->
 
-@exm-RD and @exm-RRD compare the [risk](#def-risk-epi) of MI for OC users, $\probf{OC}$,
-with the risk for non-users, $\probf{\neg OC}$.
+Recall from @exr-probs that $\probf{OC}$ is the [risk](#def-risk-epi) of a myocardial infarction (MI) for women who use oral contraceptives (OC),
+and that $\probf{\neg OC}$ is the risk for women who do not.
+@exm-RD and @exm-RRD compare $\probf{OC}$ with $\probf{\neg OC}$.
 The [reference probability](#def-reference-prob) is $\probf{\neg OC}$, which is:
 
 - the term that is subtracted in the [risk difference](#def-RD) $\delta(\probf{OC}, \probf{\neg OC})$
