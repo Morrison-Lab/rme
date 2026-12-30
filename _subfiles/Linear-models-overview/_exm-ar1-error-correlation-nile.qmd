@@ -8,7 +8,7 @@ Suppose that the [errors](@pds:def-deviation-pop-mean) are [autoregressive of or
 According to @prp-ar1-error-correlation,
 the [correlation](@pds:def-correlation) between the errors is:
 
-- `r round(nile_r1, 2)` for flows one year apart
+- `r round(nile_r1, 3)` for flows one year apart
 - $`r round(nile_r1, 3)`^2 \approx `r round(nile_r1^2, 2)`$ for flows two years apart
 - $`r round(nile_r1, 3)`^5 \approx `r sprintf("%.3f", nile_r1^5)`$ for flows five years apart
 :::
