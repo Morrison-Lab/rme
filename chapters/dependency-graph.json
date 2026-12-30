@@ -2753,7 +2753,7 @@
    "kind": "cor",
    "title": "A logistic model with full column rank has at most one maximum likelihood estimate",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/fitting-logistic-regression-models#cor-logistic-score-global-max",
@@ -2763,7 +2763,7 @@
    "kind": "cor",
    "title": "Every solution of the logistic score equation is a global maximum",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/fitting-logistic-regression-models#lem-d_logodds-d_vb",
@@ -2813,7 +2813,7 @@
    "kind": "thm",
    "title": "Exponentiating an interval for the log odds ratio gives an interval for the odds ratio",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-log-OR",
@@ -2823,7 +2823,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log odds ratio is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-logodds",
@@ -2833,7 +2833,7 @@
    "kind": "thm",
    "title": "An approximate interval for the log-odds is the estimate plus or minus 1.96 standard errors",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-ci-prob",
@@ -2843,7 +2843,7 @@
    "kind": "thm",
    "title": "Applying expit to an interval for the log-odds gives an interval for the probability",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-d_odds_d_beta",
@@ -2873,7 +2873,7 @@
    "kind": "thm",
    "title": "The estimated standard error of a difference in log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-est-se-logodds",
@@ -2883,7 +2883,27 @@
    "kind": "thm",
    "title": "The estimated standard error of log-odds is the square root of a quadratic form",
    "external": false,
-   "position": 17
+   "position": 19
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-hess",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-hess",
+   "kind": "thm",
+   "title": "The logistic Hessian is minus a matrix product of the design matrix and the outcome variances",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "site": "rme",
+   "page": "fitting-logistic-regression-models",
+   "div": "thm-logistic-hess-comp",
+   "kind": "thm",
+   "title": "The Hessian of one observation's log-likelihood is minus its variance times an outer product",
+   "external": false,
+   "position": 11
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-loglik-concave",
@@ -2893,7 +2913,7 @@
    "kind": "thm",
    "title": "The logistic log-likelihood is concave",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-logistic-score-comp",
@@ -2933,7 +2953,7 @@
    "kind": "thm",
    "title": "The variance of an estimated difference in log-odds is a quadratic form",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "rme/fitting-logistic-regression-models#thm-var-logodds",
@@ -2943,7 +2963,7 @@
    "kind": "thm",
    "title": "The variance of the estimated log-odds is a quadratic form in the covariate pattern",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-breslow-nelson-aalen",
@@ -10595,6 +10615,46 @@
   ],
   [
    "rme/fitting-logistic-regression-models#thm-est-se-logodds",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess",
+   "rme/fitting-logistic-regression-models#lem-score-logistic"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess",
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "rme/fitting-logistic-regression-models#thm-d_pi_d_beta"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
+   "rme/fitting-logistic-regression-models#thm-logistic-score-comp"
+  ],
+  [
+   "rme/fitting-logistic-regression-models#thm-logistic-hess-comp",
    "rme/logistic-regression#def-logistic-regression"
   ],
   [

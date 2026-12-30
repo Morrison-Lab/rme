@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 23:58:14 (UTC)
+Last modified: 2026-12-30: 0:41:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3163,15 +3163,15 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 > >
 > > Figure 5.2: Empirical inverse survival function $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ for 6-MP patients from the KM and Nelson-Aalen estimators.
 >
-> The rightmost step is drawn out to $p = 1$ for visual continuity only. The [inverse survival function](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) is defined for $0 < p < 1$; at the boundary, $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(1) = \inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le 1\right\}\mathclose{} = 0$, since $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$.
+> The rightmost step is drawn out to $p = 1$ for visual continuity only. The [inverse survival function](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) is defined for a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $p$ that is neither 0 nor 1. If we applied its rule at $p = 1$, we would get 0 weeks, because $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$ and so 0 is the smallest time $t \ge 0$ with $\mathop{\hat{\mathbb{S}}}\nolimits(t) \le 1$.
 >
 > The empirical [median survival time](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) is the smallest event time $t$ at which the estimated survival probability falls to or below 0.5.
 >
 > From [Table 5.1](#tbl-emp-surv-drug6mp):
 >
-> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ weeks.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.538 > 0.5$, but ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.448 \le 0.5$. So $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(0.5) = 23$ weeks.
 >
-> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.557 > 0.5$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.471 \le 0.5$, so $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(0.5) = 23$ weeks.
+> - ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(22\right)\mathclose{}} \approx 0.557 > 0.5$, but ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(23\right)\mathclose{}} \approx 0.471 \le 0.5$. So $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(0.5) = 23$ weeks.
 >
 > In R:
 >
@@ -3433,7 +3433,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-33-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-33-1.png "Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times")
+> > [![Four horizontal lines, one for each patient, from entry to the end of follow-up. Patient A is observed from 0 to 4, B from 0 to 9, C from 2 to 6, and D from 7 to 8. A, C, and D end in death, and B is censored. Vertical dashed lines mark the death times 4, 6, and 8. The line at 6 crosses only patients B and C.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-34-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-34-1.png "Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times")
 > >
 > > Figure 7.1: Time from entry to exit for four patients, with dashed lines at the three death times
 >
@@ -3620,7 +3620,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-35-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-35-1.png "Figure 7.2: Kaplan-Meier curves for four patients, with and without their entry times")
+> > [![Two Kaplan-Meier step curves from 0 to 9 years that both start at 1. The curve that ignores the entry times drops to 0.75, 0.50, and 0.25 at years 4, 6, and 8. The curve with delayed entry drops to 0.67, 0.33, and 0.17 at the same times, so it is lower after year 4.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-36-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-36-1.png "Figure 7.2: Kaplan-Meier curves for four patients, with and without their entry times")
 > >
 > > Figure 7.2: [Kaplan-Meier curves](#def-KM-estimator) for four patients, with and without their entry times
 
@@ -3680,7 +3680,7 @@ Survival times are measured from some initial time, with more than one possible 
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-37-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-37-1.png "Figure 7.3: Kaplan-Meier estimates of survival by age in the PBC study, with and without the ages at enrollment")
+> > [![Two Kaplan-Meier curves by age, from about 30 to 83 years. The curve that ignores the entry ages stays near 1 until age 40 and is about 0.65 at age 60. The curve with delayed entry falls much earlier, to about 0.8 at age 40 and 0.22 at age 60. It is the lower curve at every age after the first death.](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-38-1.png)](nonparametric-survival-analysis_files/figure-revealjs/unnamed-chunk-38-1.png "Figure 7.3: Kaplan-Meier estimates of survival by age in the PBC study, with and without the ages at enrollment")
 > >
 > > Figure 7.3: [Kaplan-Meier estimates](#def-KM-estimator) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) by age in the PBC study, with and without the ages at enrollment
 >

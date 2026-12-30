@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-29: 23:58:14 (UTC)
+Last modified: 2026-12-30: 0:41:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -756,15 +756,18 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 >
 > **Exercise 4.1 (Canonical link of the Poisson distribution)** (adapted from Dobson and Barnett [\[1\]](#ref-dobson4e), Chapter 3, and Dunn and Smyth [\[2\]](#ref-dunn2018generalized), Chapter 5)
 >
-> The *canonical link* for a distribution in the exponential family is the [link](../chapters/Intro-to-GLMs.llms.md#def-link-function) ${g\mathopen{}\left(\cdot\right)\mathclose{}}$ such that ${g\mathopen{}\left(\mu\right)\mathclose{}} = \theta$, where $\theta$ is the [natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter) (see [Canonical links](../chapters/canonical-links.llms.md#sec-canonical-link)).
+> The [canonical link](#def-canonical-link) of a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) is the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g$ for which ${g\mathopen{}\left(\mu\right)\mathclose{}} = \theta$, where $\theta$ is the [natural parameter](#def-natural-parameter) (see [Canonical links](#sec-canonical-link)).
 >
-> Consider $Y\sim \operatorname{Pois}(\mu)$.
+> Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ have a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$, $Y\sim \operatorname{Pois}(\mu)$.
 >
-> State the [canonical link function](#def-canonical-link).
+> Find the canonical link.
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$.
+> *Solution 4.1*. In the [exponential dispersion form of the Poisson distribution](#eq-edf-poisson-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by ${\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$. That factor is the [natural parameter](#def-natural-parameter), so the [canonical link](#def-canonical-link) is the [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}
+> \tag{4.5}$$
 
 > **NOTE:**
 >
@@ -781,19 +784,22 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) equals its mean, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = \mu
-> \tag{4.5}$$
+> \tag{4.6}$$
 >
 > Overdispersion occurs when the empirical variance exceeds the mean.
 
 > **NOTE:**
 >
-> **Exercise 4.3 (Canonical link of the Bernoulli distribution)** Consider $Y\sim \operatorname{Bernoulli}(\pi)$.
+> **Exercise 4.3 (Canonical link of the Bernoulli distribution)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ have a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) with [event probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$, $Y\sim \operatorname{Bernoulli}(\pi)$.
 >
-> State the [canonical link function](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
+> Find the [canonical link](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is the logit function, ${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$.
+> *Solution 4.2*. In the [exponential dispersion form of the Bernoulli distribution](#eq-edf-bernoulli-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi/ (1 - \pi)$. That logarithm is the [natural parameter](#def-natural-parameter), so the [canonical link](#def-canonical-link) is the [logit link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> $${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
+> \tag{4.7}$$
 
 > **NOTE:**
 >
@@ -806,19 +812,22 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) is $\pi(1-\pi)$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\pi) = \pi(1-\pi)
-> \tag{4.6}$$
+> \tag{4.8}$$
 >
 > The variance is largest at $\pi= 0.5$.
 
 > **NOTE:**
 >
-> **Exercise 4.5 (Canonical link of the Gaussian distribution)** Consider $Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$.
+> **Exercise 4.5 (Canonical link of the Gaussian distribution)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ have a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, $Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$.
 >
-> State the [canonical link function](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
+> Find the [canonical link](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$ (identity).
+> *Solution 4.3*. In the last line of the [exponential dispersion form of the Gaussian distribution](#eq-edf-gaussian-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by $\mu$, and the product is divided by $\sigma^2$. That divisor is the [dispersion parameter](#def-dispersion-parameter), and the [natural parameter](#def-natural-parameter) is the mean itself. The [canonical link](#def-canonical-link) is therefore the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
+> \tag{4.9}$$
 
 > **NOTE:**
 >
@@ -831,23 +840,39 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) is $\sigma^2$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = 1
-> \tag{4.7}$$
+> \tag{4.10}$$
 >
 > The variance does not depend on the mean.
 
 > **NOTE:**
 >
-> **Exercise 4.7 (Canonical link of the gamma distribution)** Consider $Y\sim \text{Gamma}(\mu, \phi)$ with mean $\mu$ and shape $1/\phi$.
+> **Exercise 4.7 (Canonical link of the gamma distribution)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and shape $1/\phi$. Its [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) is then its shape divided by its mean, $1/(\phi\mu)$.
 >
-> State the [canonical link function](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
+> Find the [canonical link](#def-canonical-link), as in [Exercise 4.1](#exr-prac-canonical-link).
 
 > **NOTE:**
 >
-> *Solution*. The [canonical link](#def-canonical-link) is ${g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu$ (inverse).
+> *Solution 4.4*. We rewrite the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family). Let $\Gamma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function). When $y> 0$:
 >
-> The sign of the [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) [canonical link](#def-canonical-link) is a convention: $\theta= -1/\mu$ in the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)’s natural parameterization, while R’s [`Gamma()`](https://rdrr.io/r/stats/family.html) family uses $1/\mu$ as its default [inverse link](../chapters/Intro-to-GLMs.llms.md#def-inverse-link). Either way, the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) can produce a negative $\mu$.
+> $$\begin{aligned}
+> &{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y; \mu, \phi\right)\mathclose{}\right\}\mathclose{}}
+> \\ &= \frac{1}{\phi}{\operatorname{log}\mathopen{}\left\{\frac{1}{\phi\mu}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}} + \mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{y}{\phi\mu}
+> \\ &\quad \text{(logarithm of the gamma density)}
+> \\ &= -\frac{{\operatorname{log}\mathopen{}\left\{\phi\right\}\mathclose{}}}{\phi} - \frac{{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}}{\phi} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}} + \mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{y}{\phi\mu}
+> \\ &\quad \text{(logarithm of a reciprocal and of a product)}
+> \\ &= \frac{{{\color{red}{y\mathopen{}\left(-1/\mu\right)\mathclose{}}}} - {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}}{\phi} + {{\color{teal}{\mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{{\operatorname{log}\mathopen{}\left\{\phi\right\}\mathclose{}}}{\phi} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}}}}}
+> \\ &\quad \text{(collect the terms that contain } \mu\text{ over } \phi \text{)}
+> \end{aligned}
+> \tag{4.11}$$
 >
-> The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures a positive mean and gives interpretable multiplicative effects.
+> The terms in teal do not contain $\mu$. They are the term $c(y, \phi)$ of the [general form](#eq-edf-density). The [natural parameter](#def-natural-parameter) is the factor $-1/\mu$ that multiplies the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$. The [canonical link](#def-canonical-link) is therefore:
+>
+> $${g\mathopen{}\left(\mu\right)\mathclose{}} = -\frac{1}{\mu}
+> \tag{4.12}$$
+>
+> The minus sign is often dropped, which changes only the sign of each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). R’s [`Gamma()`](https://rdrr.io/r/stats/family.html) family uses $1/\mu$ as its default [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) and calls it `"inverse"`. Either way, the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) can produce a negative $\mu$.
+>
+> The [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) is often used for [gamma regression](../chapters/parametric-survival-models.llms.md#def-gamma-regression) in practice instead, because it ensures a positive [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and gives interpretable multiplicative effects.
 
 > **NOTE:**
 >
@@ -860,7 +885,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 > *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is its squared mean divided by its shape, so here ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$. The [dispersion parameter](#def-dispersion-parameter) is $\phi$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
 > $$V(\mu) = \mu^2
-> \tag{4.8}$$
+> \tag{4.13}$$
 >
 > The coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}$ does not depend on the mean.
 

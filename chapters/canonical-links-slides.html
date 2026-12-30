@@ -1100,12 +1100,15 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 
 </section><section class="slide level2"><div id="exr-prac-canonical-link" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Canonical link of the Poisson distribution)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 3, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 5)</p>
-<p>The <em>canonical link</em> for a distribution in the exponential family is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a> <span class="math inline">\({g\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> such that <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \theta\)</span>, where <span class="math inline">\(\theta\)</span> is the <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter" class="cross-site-xref">natural parameter</a> (see <a href="../chapters/canonical-links.html#sec-canonical-link">Canonical links</a>).</p>
-<p>Consider <span class="math inline">\(Y\sim \operatorname{Pois}(\mu)\)</span>.</p>
-<p>State the <a href="#/def-canonical-link">canonical link function</a>.</p>
+<p>The <a href="#/def-canonical-link">canonical link</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> in the <a href="#/def-exponential-dispersion-family">exponential dispersion family</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g\)</span> for which <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \theta\)</span>, where <span class="math inline">\(\theta\)</span> is the <a href="#/def-natural-parameter">natural parameter</a> (see <a href="#/sec-canonical-link">Canonical links</a>).</p>
+<p>Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span>, <span class="math inline">\(Y\sim \operatorname{Pois}(\mu)\)</span>.</p>
+<p>Find the canonical link.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="#/def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>.</p>
+</section><section class="slide level2"><div id="sol-prac-canonical-link" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>In the <a href="#/eq-edf-poisson-form">exponential dispersion form of the Poisson distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. That factor is the <a href="#/def-natural-parameter">natural parameter</a>, so the <a href="#/def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>:</p>
+<p><span id="eq-prac-canonical-link-poisson"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}
+\tag{31}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-variance-function-poisson" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Variance function of the Poisson distribution)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 3, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 5)</p>
@@ -1117,15 +1120,18 @@ Table&nbsp;3: Two hypothetical <a href="https://morrison-lab.github.io/sds/explo
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> equals its mean, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-poisson"><span class="math display">\[
 V(\mu) = \mu
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>Overdispersion occurs when the empirical variance exceeds the mean.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-bernoulli" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Canonical link of the Bernoulli distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
-<p>State the <a href="#/def-canonical-link">canonical link function</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Canonical link of the Bernoulli distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">event probability</a> <span class="math inline">\(\pi\)</span>, <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
+<p>Find the <a href="#/def-canonical-link">canonical link</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="#/def-canonical-link">canonical link</a> is the logit function, <!-- check-term-links: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <!-- check-forward-crossrefs: allow: the logit function is defined in a later chapter, which this exercise anticipates --> <span class="math inline">\({g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}\)</span>.</p>
+</section><section class="slide level2"><div id="sol-prac-canonical-link-bernoulli" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>In the <a href="#/eq-edf-bernoulli-form">exponential dispersion form of the Bernoulli distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <span class="math inline">\(\pi/ (1 - \pi)\)</span>. That logarithm is the <a href="#/def-natural-parameter">natural parameter</a>, so the <a href="#/def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">logit link</a>:</p>
+<p><span id="eq-prac-canonical-link-bernoulli"><span class="math display">\[
+{g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
+\tag{33}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-variance-function-bernoulli" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Variance function of the Bernoulli distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
@@ -1135,15 +1141,18 @@ V(\mu) = \mu
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> is <span class="math inline">\(\pi(1-\pi)\)</span>, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-bernoulli"><span class="math display">\[
 V(\pi) = \pi(1-\pi)
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>The variance is largest at <span class="math inline">\(\pi= 0.5\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-normal" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Canonical link of the Gaussian distribution)</strong></span> Consider <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
-<p>State the <a href="#/def-canonical-link">canonical link function</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Canonical link of the Gaussian distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
+<p>Find the <a href="#/def-canonical-link">canonical link</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="#/def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \mu\)</span> (identity). <!-- check-term-links: allow: "identity" names the identity link, not an algebraic identity --></p>
+</section><section class="slide level2"><div id="sol-prac-canonical-link-normal" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>In the last line of the <a href="#/eq-edf-gaussian-form">exponential dispersion form of the Gaussian distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by <span class="math inline">\(\mu\)</span>, and the product is divided by <span class="math inline">\(\sigma^2\)</span>. That divisor is the <a href="#/def-dispersion-parameter">dispersion parameter</a>, and the <a href="#/def-natural-parameter">natural parameter</a> is the mean itself. The <a href="#/def-canonical-link">canonical link</a> is therefore the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>:</p>
+<p><span id="eq-prac-canonical-link-normal"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
+\tag{35}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-variance-function-normal" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Variance function of the Gaussian distribution)</strong></span> Consider <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
@@ -1153,17 +1162,32 @@ V(\pi) = \pi(1-\pi)
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> is <span class="math inline">\(\sigma^2\)</span>, and its <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = \sigma^2\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-normal"><span class="math display">\[
 V(\mu) = 1
-\tag{33}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The variance does not depend on the mean.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-canonical-link-gamma" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Canonical link of the gamma distribution)</strong></span> Consider <span class="math inline">\(Y\sim \text{Gamma}(\mu, \phi)\)</span> with mean <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --></p>
-<p>State the <a href="#/def-canonical-link">canonical link function</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Canonical link of the gamma distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --> Its <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">rate</a> is then its shape divided by its mean, <span class="math inline">\(1/(\phi\mu)\)</span>.</p>
+<p>Find the <a href="#/def-canonical-link">canonical link</a>, as in <a href="#/exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="#/def-canonical-link">canonical link</a> is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = -1/\mu\)</span> (inverse). <!-- check-term-links: allow: "inverse" here means the reciprocal --></p>
-<p>The sign of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">Gamma</a> <a href="#/def-canonical-link">canonical link</a> is a convention: <span class="math inline">\(\theta= -1/\mu\)</span> in the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>’s natural parameterization, while R’s <code><a href="https://rdrr.io/r/stats/family.html">Gamma()</a></code> family uses <span class="math inline">\(1/\mu\)</span> as its default <a href="../chapters/Intro-to-GLMs.html#def-inverse-link">inverse link</a>. Either way, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> can produce a negative <span class="math inline">\(\mu\)</span>.</p>
-<p>The log link (not the canonical inverse link) is often used for Gamma regression in practice, because it ensures a positive mean and gives interpretable multiplicative effects.</p>
+</section><section class="slide level2"><div id="sol-prac-canonical-link-gamma" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>We rewrite the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma density</a> in the <a href="#/def-exponential-dispersion-family">exponential dispersion form</a>. Let <span class="math inline">\(\Gamma\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>. When <span class="math inline">\(y&gt; 0\)</span>:</p>
+<p><span id="eq-prac-canonical-link-gamma-edf"><span class="math display">\[
+\begin{aligned}
+&amp;{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y; \mu, \phi\right)\mathclose{}\right\}\mathclose{}}
+\\ &amp;= \frac{1}{\phi}{\operatorname{log}\mathopen{}\left\{\frac{1}{\phi\mu}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}} + \mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{y}{\phi\mu}
+\\ &amp;\quad \text{(logarithm of the gamma density)}
+\\ &amp;= -\frac{{\operatorname{log}\mathopen{}\left\{\phi\right\}\mathclose{}}}{\phi} - \frac{{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}}{\phi} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}} + \mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{y}{\phi\mu}
+\\ &amp;\quad \text{(logarithm of a reciprocal and of a product)}
+\\ &amp;= \frac{{{\color{red}{y\mathopen{}\left(-1/\mu\right)\mathclose{}}}} - {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}}{\phi} + {{\color{teal}{\mathopen{}\left(\frac{1}{\phi} - 1\right)\mathclose{}{\operatorname{log}\mathopen{}\left\{y\right\}\mathclose{}} - \frac{{\operatorname{log}\mathopen{}\left\{\phi\right\}\mathclose{}}}{\phi} - {\operatorname{log}\mathopen{}\left\{\Gamma\mathopen{}\left(\frac{1}{\phi}\right)\mathclose{}\right\}\mathclose{}}}}}
+\\ &amp;\quad \text{(collect the terms that contain } \mu\text{ over } \phi \text{)}
+\end{aligned}
+\tag{37}\]</span></span></p>
+<p>The terms in teal do not contain <span class="math inline">\(\mu\)</span>. They are the term <span class="math inline">\(c(y, \phi)\)</span> of the <a href="#/eq-edf-density">general form</a>. The <a href="#/def-natural-parameter">natural parameter</a> is the factor <span class="math inline">\(-1/\mu\)</span> that multiplies the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span>. The <a href="#/def-canonical-link">canonical link</a> is therefore:</p>
+<p><span id="eq-prac-canonical-link-gamma"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = -\frac{1}{\mu}
+\tag{38}\]</span></span></p>
+<p>The minus sign is often dropped, which changes only the sign of each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>. R’s <code><a href="https://rdrr.io/r/stats/family.html">Gamma()</a></code> family uses <span class="math inline">\(1/\mu\)</span> as its default <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> and calls it <code>"inverse"</code>. Either way, the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> can produce a negative <span class="math inline">\(\mu\)</span>.</p>
+<p>The <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a> is often used for <a href="../chapters/parametric-survival-models.html#def-gamma-regression">gamma regression</a> in practice instead, <!-- check-forward-crossrefs: allow: this note only names the model that a later chapter defines --> because it ensures a positive <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> and gives interpretable multiplicative effects.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-variance-function-gamma" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Variance function of the gamma distribution)</strong></span> Consider <span class="math inline">\(Y\sim \text{Gamma}(\mu, \phi)\)</span> with mean <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --></p>
@@ -1173,7 +1197,7 @@ V(\mu) = 1
 <p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is its squared mean divided by its shape, so here <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span>. The <a href="#/def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#/def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-gamma"><span class="math display">\[
 V(\mu) = \mu^2
-\tag{34}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>The coefficient of variation <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}\)</span> does not depend on the mean. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient --></p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 23:58:14 (UTC)
+Last modified: 2026-12-30: 0:41:58 (UTC)
 
 # 1 Introduction
 
@@ -1470,13 +1470,24 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 
 > **NOTE:**
 >
-> **Example 7.18 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z \in \{0, 1\}$ a binary covariate. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has [linear predictor](#def-linear-predictor)
+> **Example 7.18 (Differences in the mean without an interaction term)** Let $x$ be a numeric [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) and $z$ a [binary covariate](https://morrison-lab.github.io/sds/data.html#def-binary-var) that equals 0 or 1. Suppose a [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) has no [interaction term](#def-interaction-term), and its [linear predictor](#def-linear-predictor) is:
 >
-> $$\eta(x, z) = -2 + x + z, \tag{7.26}$$
+> $$\eta(x, z) = -2 + x+ z
+> \tag{7.26}$$
 >
-> with no [interaction term](#def-interaction-term), so that the [outcome](#def-outcome) mean is $\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}$, the [inverse](#def-inverse-link) of the [logit](../chapters/binary-outcome-associations.llms.md#def-logodds) link applied to $\eta(x, z)$.
+> The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome) is the [inverse logit link](#def-inverse-link) applied to the linear predictor:
 >
-> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$. The difference in the mean per unit difference in $x$ is not the same for both values of $z$: it is 0.150 when $z = 0$ (from 0.119 to 0.269) and 0.231 when $z = 1$ (from 0.269 to 0.500). On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 7.10](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
+> $$\mu(x, z) = {\operatorname{expit}\mathopen{}\left\{\eta(x, z)\right\}\mathclose{}}
+> \tag{7.27}$$
+>
+> The difference in $\eta$ per unit difference in $x$ is 1 for both values of $z$, so this model has no [interaction](#def-interaction) between $x$ and $z$ on the scale of $\eta$.
+>
+> The difference in the mean between $x= 0$ and $x= 1$ is not the same for both values of $z$:
+>
+> - **For** $z = 0$: the mean rises from 0.119 to 0.269, an increase of 0.150.
+> - **For** $z = 1$: the mean rises from 0.269 to 0.500, an increase of 0.231.
+>
+> On the scale of the mean, then, the curves for $z = 0$ and $z = 1$ in [Figure 7.10](#fig-interaction-mean-scale) are not parallel, although the linear predictor has no interaction term.
 >
 > > **NOTE:**
 > >
@@ -1491,7 +1502,7 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >   ggplot2::labs(x = "Covariate x", y = "Mean of the outcome")
 > > ```
 > >
-> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-4-1.png "Figure 7.10: Mean of the outcome against x for each value of z")
+> > [![Two S-shaped curves of the outcome mean rising from near 0 to near 1 as x increases, the curve for z = 1 lying to the left of the curve for z = 0, with a different vertical gap between them at different values of x.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-5-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-5-1.png "Figure 7.10: Mean of the outcome against x for each value of z")
 > >
 > > Figure 7.10: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
 
@@ -2055,7 +2066,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   labs(x = "Residence", y = "Pearson residual")
 > > ```
 > >
-> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-7-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-8-1.png)](Intro-to-GLMs_files/figure-revealjs/unnamed-chunk-8-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
 > > Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
