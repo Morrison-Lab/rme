@@ -7,6 +7,6 @@ The **variance components** of the [one-way random-effects model](#def-one-way-r
 are its two [variances](@pds:def-variance):
 the variance $\sigma_\alpha^2$ of the [random effects](#def-random-effect) $\alpha_i$
 and the variance $\sigma^2$ of the [errors](@pds:def-deviation-pop-mean) $\epsilon_{ij}$
-[@wikipedia_random_effect].
+[@wikipedia_random_effects_model].
 
 :::
