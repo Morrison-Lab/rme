@@ -1,8 +1,9 @@
 :::{#thm-single-imputation-variance}
 #### Imputing the conditional mean lowers the variance
 
-Suppose that some values of the [outcome](#def-outcome) $\Outvar$ are [missing at random](#def-mar) given the [predictors](#def-predictors) $\Predvar$,
-and that its [observation indicator](#def-observation-indicator) is $R$.
+Suppose that the values of the [outcome](#def-outcome) $\Outvar$ are [missing at random](#def-mar) given the [predictors](#def-predictors) $\Predvar$.
+Let $R$ be the [observation indicator](#def-observation-indicator) of $\Outvar$,
+and suppose that a value can be missing: $\Prf{R = 0} > 0$.
 Suppose that the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar}{\Predvar}$ is positive for every value of $\Predvar$.
 Each missing value is [imputed](#def-imputation) by its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar}$.
 
@@ -22,11 +23,13 @@ Compare the recorded values with the [imputed](#def-imputation) ones:
 
 - **If $R = 1$:**
   the completed value $\tilde{\Outvar}$ is $\Outvar$.
-  Given $\Predvar$, its mean is $\condE{\Outvar}{\Predvar}$ and its [variance](@pds:def-variance) is $\condVar{\Outvar}{\Predvar}$.
+  Given $\Predvar$, its mean is $\condE{\Outvar}{\Predvar}$
+  and its [variance](@pds:def-variance) is $\condVar{\Outvar}{\Predvar}$.
 - **If $R = 0$:**
   the completed value $\tilde{\Outvar}$ is $\condE{\Outvar}{\Predvar}$.
   Given $\Predvar$, it is a constant,
-  so its mean is $\condE{\Outvar}{\Predvar}$ and its variance is 0.
+  so its mean is $\condE{\Outvar}{\Predvar}$
+  and its variance is 0.
 
 For both values of $R$:
 
@@ -86,7 +89,9 @@ $$
 \ea
 $$ {#eq-prf-single-groups}
 
-Both factors are positive,
-so the completed outcome has the smaller variance.
+The [probability](@pds:def-probability) $\Prf{R = 0}$ is positive.
+The other factor is the mean of a positive quantity,
+so it is positive too.
+The completed outcome therefore has the smaller variance.
 
 :::
