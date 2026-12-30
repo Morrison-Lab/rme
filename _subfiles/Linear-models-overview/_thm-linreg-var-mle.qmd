@@ -1,0 +1,41 @@
+:::{#thm-linreg-var-mle}
+
+#### The maximum likelihood estimate of the residual variance is the average squared residual
+
+In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
+let the [design matrix](@sds:def-design-matrix) $\mX$ have [full column rank](@lads:def-full-column-rank),
+and let $\evb$ be the [maximum likelihood estimate](@sds:def-mle) of the [coefficient vector](#def-linear-predictor).
+Suppose that at least one [residual](#def-resid-fitted) is not 0.
+Then the maximum likelihood estimate of the [residual variance](@sds:def-irreducible-error) $\ss$
+is the [residual sum of squares](@sds:def-rss) divided by the number of observations:
+
+$$
+\es^2_{\text{ML}} = \frac{1}{\nobs} \ubf{\tp{\paren{\vy - \mX\evb}}}{1 \times \nobs} \ubf{\paren{\vy - \mX\evb}}{\nobs \times 1}
+$$ {#eq-linreg-var-mle}
+
+:::
+
+::: proof
+@thm-linreg-beta-mle says that $\evb$ maximizes the [log-likelihood](@sds:def-loglik) for every $\ss > 0$,
+so hold the [coefficients](#def-linear-predictor) at $\evb$ and maximize over $\ss$.
+Let $\RSS$ [denote](@mcs:def-denotes) the [residual sum of squares](@sds:def-rss) $\tp{\paren{\vy - \mX\evb}}\paren{\vy - \mX\evb}$,
+which is positive because at least one [residual](#def-resid-fitted) is not 0.
+@eq-linreg-loglik gives the log-likelihood at $\evb$,
+and its [derivative](@mds:def-derivative) is:
+
+$$
+\ba
+\deriv{\ss} \paren{-\frac{\nobs}{2}\logf{2\pi\ss} - \frac{\RSS}{2\ss}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= -\frac{\nobs}{2\ss} + \frac{\RSS}{2\paren{\ss}^2}
+\\ &\quad \text{(differentiate each term)}
+\\
+&= \frac{\nobs}{2\paren{\ss}^2} \paren{\frac{\RSS}{\nobs} - \ss} % <!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation -->
+\\ &\quad \text{(factor out } \nobs / (2 (\ss)^2) \text{)}
+\ea
+$$ {#eq-linreg-loglik-var-derivative}
+
+This derivative is positive when $\ss$ is less than $\RSS / \nobs$,
+and negative when $\ss$ is greater than $\RSS / \nobs$.
+So the log-likelihood is largest at $\ss = \RSS / \nobs$,
+which is @eq-linreg-var-mle.
+:::

@@ -1,0 +1,27 @@
+:::{#rem-linreg-normal-sums}
+
+#### The normal equations as sums over observations
+
+The [score equation](@sds:def-score-equation) of linear regression can also be written one [observation](@sds:def-observation) at a time.
+It says that the [covariate vectors](#def-predictors),
+each times its observation's [error](@pds:def-deviation-pop-mean),
+add up to the zero vector:
+
+$$
+\sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1} = \ubf{\vzero}{(p+1) \times 1}
+$$ {#eq-linreg-score-equation-noise}
+
+The [normal equations](@lads:def-normal-equations) are the same statement with $\noise_i = \devof{\outvar_i}{\dprod{\vx_i}{\vb}}$ substituted:
+
+$$
+\sumin \vx_i \paren{\dprod{\vx_i}{\vb}} = \sumin \vx_i \outvar_i
+$$ {#eq-linreg-normal-sums}
+
+Because $\vx_i \paren{\dprod{\vx_i}{\vb}} = \soprod{\vx_i} \vb$,
+the [maximum likelihood estimate](@sds:def-mle) of @thm-linreg-beta-mle is also:
+
+$$
+\evb = \inv{\sumin \soprod{\vx_i}} \sumin \vx_i \outvar_i
+$$ {#eq-linreg-beta-sums}
+
+:::
