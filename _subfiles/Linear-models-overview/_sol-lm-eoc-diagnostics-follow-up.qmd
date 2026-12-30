@@ -1,0 +1,9 @@
+:::{#sol-lm-eoc-diagnostics-follow-up}
+
+#### Choose a next step after the diagnostics
+
+A practical next step is to fit a model with a nonlinear term for weight (`wt`),
+such as a spline or a [polynomial](@mds:def-polynomial),
+and then to check the diagnostic plots of that model.
+
+:::

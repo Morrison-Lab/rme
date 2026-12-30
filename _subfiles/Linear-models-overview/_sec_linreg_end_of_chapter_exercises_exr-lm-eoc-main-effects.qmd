@@ -1,41 +1,22 @@
 ::: {#exr-lm-eoc-main-effects}
-Main-effects model interpretation.
 
-Adapted from
-the main-effects interpretation exercise in
-[@vittinghoff2e, Chapter 4].
+#### Interpret the coefficients of a main-effects model
 
-Dataset summary:
-The
-`ToothGrowth`
-dataset contains one row per guinea pig.
-Variable definitions:
+Adapted from the main-effects interpretation exercise in @vittinghoff2e [Chapter 4].
 
-- $Y$:
-  tooth length (`len`)
-- $X$:
-  dose (`dose`)
-- $Z$:
-  supplement indicator (`supp`)
-  with
-  $Z=1$
-  for
-  `VC`
-  and
-  $Z=0$
-  for
-  `OJ`
+The `ToothGrowth` dataset contains one row per guinea pig.
+The variables are:
 
-Consider the additive model
+- $\Outvar$: tooth length (`len`)
+- $D$: dose of vitamin C, in mg per day (`dose`)
+- $V$: [indicator](@sds:def-indicator-variable) of the supplement (`supp`),
+  with $V = 1$ for ascorbic acid (`VC`) and $V = 0$ for orange juice (`OJ`)
+
+Consider the additive [model](#def-lm-general-form):
 
 $$
-\E{Y|X=x,Z=z}
-= \b_0 + \b_X x + \b_Z z.
-$$
+\condE{\Outvar}{D = d, V = v} = \regcoef_0 + \regcoef_D d + \regcoef_V v
+$$ {#eq-lm-eoc-additive}
 
-State the interpretation of
-$\b_0$,
-$\b_X$,
-and
-$\b_Z$.
+State the interpretation of $\regcoef_0$, $\regcoef_D$, and $\regcoef_V$.
 :::

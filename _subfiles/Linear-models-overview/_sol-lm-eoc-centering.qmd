@@ -1,0 +1,37 @@
+:::{#sol-lm-eoc-centering}
+
+#### Find how centering changes the coefficients
+
+The centered variable $A^*$ equals $a^*$ exactly when $A$ equals $a^* + 10$:
+
+$$
+\ba
+\condE{\Outvar}{A^* = a^*}
+&= \condE{\Outvar}{A = a^* + 10}
+\\ &\quad \text{(definition of } A^* \text{)}
+\\ &= \regcoef_0 + \regcoef_A \paren{a^* + 10}
+\\ &\quad \text{(the original model)}
+\\ &= \regcoef_0 + \regcoef_A a^* + 10 \regcoef_A
+\\ &\quad \text{(distribute)}
+\\ &= \paren{\regcoef_0 + 10 \regcoef_A} + \regcoef_A a^*
+\\ &\quad \text{(group the constant terms)}
+\ea
+$$ {#eq-lm-eoc-centering-steps}
+
+Match the constant term and the [coefficient](#def-linear-predictor) of $a^*$ with @eq-lm-eoc-centered:
+
+$$
+\ba
+\g_0 &= \regcoef_0 + 10 \regcoef_A
+\\
+\g_A &= \regcoef_A
+\ea
+$$ {#eq-lm-eoc-centering-coefs}
+
+Centering changes the [intercept term](@sds:def-slr-intercept),
+which is now the [mean](@pds:def-expectation) title length for a paper with 10 authors.
+It doesn't change the [slope](@sds:def-slr-slope).
+The two parametrizations give the same [fitted](@sds:def-fitted-model) line,
+so their lines coincide in @fig-eoc-lm-centering.
+
+:::

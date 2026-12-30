@@ -1,29 +1,21 @@
 ::: {#exr-lm-eoc-diagnostics}
-Diagnostics from observed residual patterns.
 
-Adapted from
-the residual-diagnostics example in
-[@dunn2018generalized, Chapter 3].
+#### Find questionable assumptions in diagnostic plots
 
-Dataset summary:
-The
-`mtcars`
-dataset contains one row per car model.
-Variable definitions:
+Adapted from the residual-diagnostics example in @dunn2018generalized [Chapter 3].
 
-- $Y$:
-  fuel economy (`mpg`)
-- $X$:
-  vehicle weight (`wt`)
-- $H$:
-  horsepower (`hp`)
+The `mtcars` dataset contains one row per car model.
+The variables are:
 
-Consider the model
+- $\Outvar$: fuel economy, in miles per gallon (`mpg`)
+- $W$: vehicle weight, in 1000 pounds (`wt`)
+- $H$: gross horsepower (`hp`)
+
+Consider this model:
 
 $$
-\E{Y|X=x,H=h}
-= \b_0 + \b_Xx + \b_Hh.
-$$
+\condE{\Outvar}{W = w, H = h} = \regcoef_0 + \regcoef_W w + \regcoef_H h
+$$ {#eq-lm-eoc-mtcars}
 
 ```{r}
 eoc_mtcars <-
