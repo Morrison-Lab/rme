@@ -58,7 +58,7 @@ $$
 \ea
 $$ {#eq-noninformative-censoring-lik}
 
-At $\rate$ = `r rate_event` per year,
+At $\rate = `r rate_event`$ per year,
 the first factor is about `r round(factor_event, 3)`,
 and the likelihood is about `r round(lik_censored, 3)`.
 
