@@ -6,14 +6,16 @@
 Let $\Outvar_{ij}$ be the [binary outcome](@sds:def-binary) of [observation](@sds:def-observation) $i$ in group $j$,
 and let $\vx_{ij}$ be its [covariate vector](#def-predictors).
 The **random-intercept logistic regression model** is the [GLMM](#def-glmm)
-in which $\Outvar_{ij} \given \alpha_j \simind \Bernoulli(\prob_{ij})$ and
+[@dobson4e, Chapter 11; @gelman2006data, Chapter 14]:
 
 $$
-\logf{\frac{\prob_{ij}}{1 - \prob_{ij}}} = \dprod{\vx_{ij}}{\vb} + \alpha_j,
-\qquad
-\alpha_j \siid \ndist{0, \sigma_\alpha^2}
+\ba
+\Outvar_{ij} \given \alpha_j &\simind \Bernoulli(\prob_{ij})
+\\
+\logf{\frac{\prob_{ij}}{1 - \prob_{ij}}} &= \dprod{\vx_{ij}}{\vb} + \alpha_j
+\\
+\alpha_j &\siid \ndist{0, \sigma_\alpha^2}
+\ea
 $$ {#eq-glmm}
-
-[@dobson4e, Chapter 11; @gelman2006data, Chapter 14].
 
 :::

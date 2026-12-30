@@ -2,7 +2,7 @@
 #### The odds ratio between a group and a typical group is the exponential of its random effect
 
 In the [random-intercept logistic regression model](#def-random-intercept-logistic),
-call a group with [random effect](#def-random-effect) 0 a typical group.
+call a group with [random effect](#def-random-effect) $\alpha_j = 0$ a typical group.
 For the same [covariate pattern](@sds:def-covariate-pattern) $\vx_{ij}$,
 the [odds](#def-odds) $\odds_{ij}$ in group $j$ are $\expf{\alpha_j}$ times the odds in a typical group:
 
@@ -31,8 +31,8 @@ $$
 \ea
 $$ {#eq-group-odds-proof}
 
-In a typical group, $\alpha_j = 0$.
-Then $\expf{\alpha_j} = 1$,
-and the odds are $\expf{\dprod{\vx_{ij}}{\vb}}$.
+In a typical group, the [random effect](#def-random-effect) is 0,
+and the [exponential](@mds:def-exponential-function) of 0 is 1.
+So the [odds](#def-odds) in a typical group are the second factor, $\expf{\dprod{\vx_{ij}}{\vb}}$.
 
 :::

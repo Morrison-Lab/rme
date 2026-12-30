@@ -1,8 +1,10 @@
 :::{#prp-group-odds-range}
-#### About 95% of groups have odds within two standard deviations of a typical group on the log scale
+#### The odds in about 95% of groups are within a factor of $\expf{2\sigma_\alpha}$ of the odds in a typical group
 
-In the [random-intercept logistic regression model](#def-random-intercept-logistic) with $\sigma_\alpha > 0$,
-the [probability](@pds:def-probability) is about 0.95 that the [odds](#def-odds) in group $j$
+In the [random-intercept logistic regression model](#def-random-intercept-logistic),
+suppose that the [standard deviation](@pds:def-sd) $\sigma_\alpha$ of the [random effects](#def-random-effect) is positive.
+The [probability](@pds:def-probability) is about 0.95 <!-- check-prose-symbols: allow: the display equation shows it -->
+that the [odds](#def-odds) in group $j$
 are between $\expf{-2\sigma_\alpha}$ and $\expf{2\sigma_\alpha}$ times the odds in a typical group
 [@rocke2021epi204]:
 
@@ -14,9 +16,9 @@ $$ {#eq-group-odds-range}
 
 ::: proof
 
-According to @prp-group-odds, the odds in group $j$ are $\expf{\alpha_j}$ times the odds in a typical group.
+According to @prp-group-odds, the [odds](#def-odds) in group $j$ are $\expf{\alpha_j}$ times the odds in a typical group.
 Let $Z \eqdef \alpha_j / \sigma_\alpha$. <!-- check-informal-definitions: allow: Z is used only in this proof -->
-It has a [standard Gaussian distribution](@pds:def-standard-normal),
+It has a [standard Gaussian distribution](@pds:def-normal),
 because $\alpha_j$ is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) 0 and [standard deviation](@pds:def-sd) $\sigma_\alpha$.
 Then:
 
