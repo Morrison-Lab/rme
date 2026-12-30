@@ -29,9 +29,9 @@ Then the [variance](@pds:def-variance) of the [prediction error](@pds:def-predic
 and its [estimated standard error](@sds:def-estimated-standard-error) in @eq-prediction-se is $\es\sqrt{1 + h^*}$.
 
 *The [numerator](@mds:def-numerator).*
-Since $\eps^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
+Since $\noise^* \sim \ndist{0, \ss}$ and $\evb \sim \ndist{\vb, \ss\inv{\stprod{\mX}}}$
 are both [Gaussian](@pds:def-normal) and are [independent](@pds:def-indpt),
-the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^* = \eps^* - \tp{(\vxs)}\devof{\evb}{\vb}$
+the [prediction error](@pds:def-prediction-error) $\Outvar^* - \hat{\Outvar}^* = \noise^* - \tp{(\vxs)}\devof{\evb}{\vb}$
 is also Gaussian,
 with [mean](@pds:def-expectation) 0 and variance $\ss(1 + h^*)$.
 Dividing by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
@@ -51,11 +51,11 @@ $$
 V \eqdef \frac{(\nobs-p)\,\es^2}{\ss} \sim \dchisq_{\nobs-p}
 $$ {#eq-prediction-chisq}
 
-The [noise](@sds:def-noise) $\eps^*$ is independent of the [training data](@sds:def-training-set),
+The [noise](@sds:def-noise) $\noise^*$ is independent of the [training data](@sds:def-training-set),
 so it is independent of the pair $(\evb, \es^2)$.
 Since $\evb$ and $\es^2$ are also independent of each other,
-$\eps^*$, $\evb$, and $\es^2$ are [mutually independent](@pds:def-indpt).
-$Z$ depends only on $\eps^*$ and $\evb$, and $V$ depends only on $\es^2$,
+$\noise^*$, $\evb$, and $\es^2$ are [mutually independent](@pds:def-indpt).
+$Z$ depends only on $\noise^*$ and $\evb$, and $V$ depends only on $\es^2$,
 so $V$ is independent of $Z$.
 
 *Putting them together.*
