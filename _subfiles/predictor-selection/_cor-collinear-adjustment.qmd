@@ -1,0 +1,41 @@
+:::{#cor-collinear-adjustment}
+#### Collinearity between two adjustment variables is harmless to the estimate for the primary predictor
+
+Suppose that the first model of @thm-recode-adjustment has two adjustment variables, $z_{i1}$ and $z_{i2}$.
+Let $r_i$ be the [residuals](#def-resid-fitted) from the [least squares](@sds:def-ols) [regression](@sds:def-linear-regression) of $z_{i2}$ on $z_{i1}$, with an [intercept term](@sds:def-slr-intercept).
+
+In the [sample](@sds:def-sample), $r_i$ is [uncorrelated](@pds:def-uncorrelated) with $z_{i1}$.
+A model that adjusts for $z_{i1}$ and $r_i$
+gives the same [estimate](@sds:def-estimate) $\eb_r$ of the primary [predictor](#def-predictors)'s [coefficient](#def-linear-predictor) $\b$
+and the same [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\eb_r}$
+as the model that adjusts for $z_{i1}$ and $z_{i2}$:
+
+$$
+\ba
+\eb_r &= \eb_z
+\\
+\eSEf{\eb_r} &= \eSEf{\eb_z}
+\ea
+$$ {#eq-collinear-adjustment}
+:::
+
+:::{.proof}
+[Residuals](#def-resid-fitted) add up to 0 and are [orthogonal to the covariates in their model](#thm-ols-resid-orthogonal),
+so $r_i$ is [uncorrelated](@pds:def-uncorrelated) with $z_{i1}$ in the [sample](@sds:def-sample).
+
+Let $a$ be the [estimate](@sds:def-estimate) of the [intercept term](@sds:def-slr-intercept)
+and $b$ the estimate of the [slope](@sds:def-slr-slope) in the [regression](@sds:def-linear-regression) of $z_{i2}$ on $z_{i1}$.
+The [definition of](@mcs:def-definition) a residual is $r_i = z_{i2} - a - b z_{i1}$.
+This equation has the [matrix](@lads:def-matrix) form:
+
+$$
+\dims{\begin{bmatrix} z_{i1} \\ r_i \end{bmatrix}}{2 \times 1}
+= \dims{\begin{bmatrix} 0 \\ -a \end{bmatrix}}{2 \times 1}
++ \dims{\begin{bmatrix} 1 & 0 \\ -b & 1 \end{bmatrix}}{2 \times 2} \,
+\dims{\begin{bmatrix} z_{i1} \\ z_{i2} \end{bmatrix}}{2 \times 1}
+$$ {#eq-collinear-adjustment-matrix}
+
+The $2 \times 2$ matrix is [invertible](@lads:def-invertible-matrix),
+because adding $b z_{i1} + a$ to $r_i$ recovers $z_{i2}$.
+@thm-recode-adjustment then gives @eq-collinear-adjustment.
+:::
