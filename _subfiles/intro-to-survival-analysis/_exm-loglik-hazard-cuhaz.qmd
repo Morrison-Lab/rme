@@ -50,6 +50,7 @@ if the event was observed at 3 years and if the time was [censored](#def-right-c
 
 :::
 
-An observed event is most likely when $\rate$ is one per 3 years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-Three years without the event are more likely the lower the [hazard](#def-hazard) is. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+An observed event is most likely <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+when $\rate$ is one per 3 years.
+The [likelihood](@sds:def-lik) of three years without the event is higher at a lower [hazard](#def-hazard). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 :::

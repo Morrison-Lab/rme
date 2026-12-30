@@ -2,7 +2,8 @@
 #### The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring
 <!-- check-example-placement: allow: the example after the next theorem works out both factors -->
 
-Let $C$ be the time at which [censoring](#def-right-censor) would occur if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+Let $C$ be the time at which [censoring](#def-right-censor) would occur
+if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Suppose that $T$ and $C$ are [continuous random variables](@pds:def-continuous-rv).
 We [observe](@pds:def-realization) the [follow-up](@mds:def-follow-up) time $\Outvar \eqdef \minf{T, C}$ <!-- check-informal-definitions: allow: notation for this section -->
 and the [indicator](@sds:def-indicator-variable) $D \eqdef \indicp{T \le C}$ that the event was observed. <!-- check-informal-definitions: allow: notation for this section --> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
@@ -12,8 +13,10 @@ $$
 \Lik(\outvar, d) = \sb{\pf{T = \outvar, C > \outvar}}^d \cd \sb{\pf{T > \outvar, C = \outvar}}^{1 - d}
 $$ {#eq-lik-followup-and-status}
 
-Here $\pf{T = \outvar, C > \outvar}$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $\outvar$ among people whose [censoring](#def-right-censor) time is later than $\outvar$ ($C > \outvar$),
-and $\pf{T > \outvar, C = \outvar}$ is the density of $C$ at $\outvar$ among people whose [event time](#def-time-to-event) is later than $\outvar$ ($T > \outvar$).
+Here $\pf{T = \outvar, C > \outvar}$ [denotes](@mcs:def-denotes) the [density](@pds:def-pdf) of $T$ at $\outvar$
+among people whose [censoring](#def-right-censor) time is later than $\outvar$ ($C > \outvar$),
+and $\pf{T > \outvar, C = \outvar}$ is the density of $C$ at $\outvar$
+among people whose [event time](#def-time-to-event) is later than $\outvar$ ($T > \outvar$).
 :::
 
 ::: proof

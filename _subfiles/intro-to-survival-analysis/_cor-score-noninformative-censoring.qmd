@@ -28,6 +28,24 @@ $$
 \ea
 $$ {#eq-loglik-noninformative-censoring}
 
+Let $\th_C$ be the parameters of the distribution of $C$,
+and let $\th \eqdef (\th_T, \th_C)$ hold all the parameters. <!-- check-informal-definitions: allow: local notation for this proof -->
+The [score function](@sds:def-score) for $\th$ is a [sum](@mds:def-summation) of two derivatives:
+
+$$
+\ba
+\deriv{\th} \llik(\outvar, d)
+&= \deriv{\th} \sb{\logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} + \logf{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}}
+\\
+&\quad \text{(substitute the log-likelihood)}
+\\
+&= \deriv{\th} \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} + \deriv{\th} \logf{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
+\\
+&\quad \text{(derivative of a sum)}
+\ea
+$$ {#eq-score-all-parameters}
+
+Now differentiate in $\th_T$ alone.
 By the second condition in @def-noninformative-censoring,
 the last term does not involve $\th_T$,
 so its [derivative](@mds:def-derivative) is 0:
