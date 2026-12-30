@@ -19,10 +19,10 @@ between OC users and OC non-users is:
 $$
 \ba
 \est\delta(\probf{OC}, \probf{\neg OC})
-&= \delta(\eprob(OC), \eprob(\neg OC))
+&= \delta(\eprobf{OC}, \eprobf{\neg OC})
 && \text{(invariance of MLEs)}
 \\
-&= \eprob(OC) - \eprob(\neg OC)
+&= \eprobf{OC} - \eprobf{\neg OC}
 && \text{(definition of risk difference)}
 \\
 &= `r p_MI_OC` - `r format(p_MI_nOC, scientific = FALSE)`

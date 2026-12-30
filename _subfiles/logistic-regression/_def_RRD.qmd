@@ -5,7 +5,8 @@
 <!-- no-graph: a function of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
 The **relative risk difference** of two [probabilities](@pds:def-probability), $\prob_1$ compared to $\prob_2$,
-is their [risk difference](#def-RD) divided by the comparison probability $\prob_2$, which is not 0:
+is their [risk difference](#def-RD) divided by the comparison probability $\prob_2$,
+which is not 0:
 
 $$
 \xi(\prob_1, \prob_2) \eqdef \frac{\delta(\prob_1, \prob_2)}{\prob_2}

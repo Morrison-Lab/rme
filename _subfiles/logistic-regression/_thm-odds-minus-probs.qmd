@@ -2,7 +2,8 @@
 
 #### The odds minus the probability is the squared probability divided by 1 minus the probability
 
-Let $\odds$ be the [odds](#def-odds) that correspond to a [probability](@pds:def-probability) $\prob$, which is less than 1.
+Let $\odds$ be the [odds](#def-odds) that correspond to a [probability](@pds:def-probability) $\prob$,
+which is less than 1.
 The odds minus the probability is the [square](@mds:def-square) of the probability divided by 1 minus the probability:
 
 $$

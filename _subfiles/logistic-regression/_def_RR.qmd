@@ -5,14 +5,15 @@
 <!-- no-graph: a ratio of two numbers; the worked examples later in this chapter compute it for specific groups -->
 
 The **[risk ratio](@sds:def-risk-ratio)** of two [probabilities](@pds:def-probability), $\prob_1$ compared to $\prob_2$,
-is the [ratio](@mds:def-ratio) of their values, where $\prob_2$ is not 0:
+is the [ratio](@mds:def-ratio) of their values [@wikipedia_risk_ratio],
+where $\prob_2$ is not 0:
 
 $$
 \rho(\prob_1, \prob_2) \eqdef \frac{\prob_1}{\prob_2}
 $$ {#eq-def-RR}
 
 It is also called the **relative risk ratio** or the **probability ratio**.
-Some texts call it a [rate ratio](#def-rate-ratio-patterns), <!-- check-forward-crossrefs: allow: names a quantity that readers may confuse with this one -->
+Some texts call it a [rate ratio](#def-rate-ratio-patterns), <!-- check-forward-crossrefs: allow: names a different quantity -->
 which is a different quantity in [count regression](count-regression.qmd).
 
 :::
