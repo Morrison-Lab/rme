@@ -1,41 +1,28 @@
 ::: {#exr-lm-eoc-centering}
-Centering and coefficient changes.
 
-Adapted from
-the centering/reparameterization exercise in
-[@kleinbaum2014applied, Chapter 14].
+#### Find how centering changes the coefficients
 
-Dataset summary:
-The
-`PLOS`
-dataset contains one row per paper.
-Variable definitions:
+Adapted from the discussion of centering in @kleinbaum2014applied [Section 14.5.2].
+The [data](@sds:def-data-set) are from @dobson4e [Section 6.7.1].
 
-- $Y$:
-  title length (`nchar`)
-- $X$:
-  number of authors (`authors`)
-- $X^*$:
-  centered author count (`authors_centered`),
-  constructed from `authors`,
-  defined as
-  $X^* = X - 10$
+The `PLOS` [dataset](@sds:def-data-set) contains one [row](@lads:def-matrix-row) per paper.
+The variables are:
 
-Start from
+- $\Outvar$: title length, in characters (`nchar`)
+- $A$: number of authors (`authors`)
+- $A^* \eqdef A - 10$: centered number of authors (`authors_centered`) <!-- check-informal-definitions: allow: a variable of this exercise only -->
+
+Start from this model:
 
 $$
-\E{Y|X=x}
-= \b_0 + \b_Xx.
-$$
+\condE{\Outvar}{A = a} = \regcoef_0 + \regcoef_A a
+$$ {#eq-lm-eoc-uncentered}
 
-Rewrite the model in terms of
-$X^*$.
-Express
-$\g_0$
-and
-$\g_X$
-in terms of
-$\b_0$
-and
-$\b_X$.
+Rewrite it in terms of the centered variable:
+
+$$
+\condE{\Outvar}{A^* = a^*} = \g_0 + \g_A a^*
+$$ {#eq-lm-eoc-centered}
+
+Express $\g_0$ and $\g_A$ in terms of $\regcoef_0$ and $\regcoef_A$.
 :::

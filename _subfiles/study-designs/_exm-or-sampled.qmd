@@ -1,0 +1,39 @@
+:::{#exm-or-sampled}
+
+#### A sample that changes the odds ratio
+
+<!-- no-figure: the example computes one number from four others, so there is no curve or data to plot -->
+
+```{r}
+#| label: or-sampled-numbers
+#| include: false
+# p_controls comes from _exm-odds-sampled.qmd,
+# and wcgs_or comes from _setup-wcgs-cohort.qmd
+p_type_b_cases <- 0.5
+or_sampling_factor <- p_controls / (p_controls * p_type_b_cases)
+or_biased <- wcgs_or * or_sampling_factor
+```
+
+Suppose that a study of the men in @tbl-wcgs-cohort finds every Type A man who developed CHD,
+but only half of the Type B men who did.
+Suppose also that it enrolls each man who did not develop CHD
+with [probability](@pds:def-probability) `r p_controls`.
+According to @thm-or-sampled, the [odds ratio](#def-OR) among the sampled men is:
+
+$$
+\ba
+\ror(D \given E, S)
+&= \ror(D \given E) \cd
+\frac{1 \cd `r p_controls`}{`r p_controls` \cd `r p_type_b_cases`}
+\\ &\quad \text{(substitute the four probabilities)}
+\\ &= \ror(D \given E) \cd `r or_sampling_factor`
+\\ &\quad \text{(divide)}
+\\ &\approx `r round(or_biased, 2)`
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-or-sampled-biased}
+
+The odds ratio in the whole cohort is about `r round(wcgs_or, 2)`,
+so this way of choosing the men doubles it.
+
+:::

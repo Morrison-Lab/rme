@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#exm-positivity-violation}
+#### Treating every severe patient
+
+<!-- no-figure: the example names one probability, so there is no curve or data to plot -->
+
+Suppose that every severe patient in the [population](@sds:def-population) of @exm-exchangeability-strata were [treated](@pds:def-exposure):
+
+$$
+\condPr{\Trtvar = 1}{L = 1} = 1
+$$ {#eq-positivity-violation-severe}
+
+This population has a [positivity violation](#def-positivity-violation).
+It would contain no untreated severe patients,
+so its [data](@sds:def-data-set) could not tell us the [mean potential outcome](#def-potential-mean) $\condE{\Outvar(0)}{L = 1}$.
+:::

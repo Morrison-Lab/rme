@@ -1,0 +1,22 @@
+:::{#sol-lm-eoc-interaction-coefficient}
+
+#### Interpret the interaction coefficient
+
+According to @sol-lm-eoc-interaction,
+the dose [slope](@sds:def-slr-slope) is $\regcoef_D$ for `OJ` and $\regcoef_D + \regcoef_{DV}$ for `VC`.
+Subtract the slope for `OJ` from the slope for `VC`:
+
+$$
+\ba
+\paren{\regcoef_D + \regcoef_{DV}} - \regcoef_D
+&= \regcoef_{DV}
+&& \text{(cancel } \regcoef_D \text{)}
+\ea
+$$ {#eq-lm-eoc-slope-difference}
+
+So $\regcoef_{DV}$ is the [difference in](@mds:def-signed-difference) dose slopes between `VC` and `OJ`.
+In @fig-eoc-lm-interaction,
+the `VC` line is steeper than the `OJ` line,
+so the [estimate](@sds:def-estimate) of $\regcoef_{DV}$ is positive.
+
+:::

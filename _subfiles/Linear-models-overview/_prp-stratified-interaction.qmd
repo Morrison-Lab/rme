@@ -1,0 +1,87 @@
+:::{#prp-stratified-interaction}
+#### The stratified model is the interaction model with other coefficients
+
+Let $m$ be the [indicator](@sds:def-indicator-variable) for male,
+and let $f = 1 - m$ be the indicator for female.
+The stratified model in @eq-model-strat and the [interaction](#def-interaction) model in @eq-BW-lm-interact
+give the same [mean](@pds:def-cond-expectation) $\condE{\Outvar}{M=m, A=a}$ for both sexes at every age $a$
+exactly when their [coefficients](#def-linear-predictor) satisfy four equations:
+
+$$
+\ba
+\g_F &= \regcoef_0
+\\
+\g_{AF} &= \regcoef_A
+\\
+\g_M &= \regcoef_0 + \regcoef_M
+\\
+\g_{AM} &= \regcoef_A + \regcoef_{AM}
+\ea
+$$ {#eq-strat-coefs}
+
+:::
+
+:::{.proof}
+Two straight lines agree at every age $a$
+exactly when they have the same [intercept term](@mds:def-intercept-term) and the same [slope](@mds:def-slope).
+So we write each model as one line per sex,
+and compare the two lines.
+
+- For females, $m = 0$ and $f = 1$.
+
+  The stratified model gives the line
+
+  $$
+  \ba
+  & \g_M \cdot 0 + \g_{AM} (a \cdot 0) + \g_F \cdot 1 + \g_{AF} (a \cdot 1)
+  \\
+  &= \g_F + \g_{AF} a
+  && \text{(multiply)}
+  \ea
+  $$ {#eq-strat-line-females}
+
+  The [interaction](#def-interaction) model gives the line
+
+  $$
+  \ba
+  & \regcoef_0 + \regcoef_A a + \regcoef_M \cdot 0 + \regcoef_{AM} (a \cdot 0)
+  \\
+  &= \regcoef_0 + \regcoef_A a
+  && \text{(multiply)}
+  \ea
+  $$ {#eq-interact-line-females}
+
+  The intercept terms agree when $\g_F = \regcoef_0$,
+  and the slopes agree when $\g_{AF} = \regcoef_A$.
+
+- For males, $m = 1$ and $f = 0$.
+
+  The stratified model gives the line
+
+  $$
+  \ba
+  & \g_M \cdot 1 + \g_{AM} (a \cdot 1) + \g_F \cdot 0 + \g_{AF} (a \cdot 0)
+  \\
+  &= \g_M + \g_{AM} a
+  && \text{(multiply)}
+  \ea
+  $$ {#eq-strat-line-males}
+
+  The interaction model gives the line
+
+  $$
+  \ba
+  & \regcoef_0 + \regcoef_A a + \regcoef_M \cdot 1 + \regcoef_{AM} (a \cdot 1)
+  \\
+  &= \regcoef_0 + \regcoef_A a + \regcoef_M + \regcoef_{AM} a
+  && \text{(multiply)}
+  \\
+  &= \paren{\regcoef_0 + \regcoef_M} + \paren{\regcoef_A + \regcoef_{AM}} a
+  && \text{(collect terms)}
+  \ea
+  $$ {#eq-interact-line-males}
+
+  The intercept terms agree when $\g_M = \regcoef_0 + \regcoef_M$,
+  and the slopes agree when $\g_{AM} = \regcoef_A + \regcoef_{AM}$.
+
+:::

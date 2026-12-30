@@ -4,7 +4,9 @@
 Suppose that the [baseline hazard](#def-base-hazard) in @eq-semi-parametric-cox
 is a constant, $\rate_0$:
 
-$$\haz(t|\predvar) = \rate_0 \expf{\regcoef \predvar}$$ {#eq-exponential-ph-relapse}
+$$
+\condhaz{t}{\predvar} = \rate_0 \expf{\regcoef \predvar}
+$$ {#eq-exponential-ph-relapse}
 
 The two parameters of this [exponential model](@pds:def-exponential) are $\rate_0$ and $\regcoef$.
 The model leaves no function unspecified,

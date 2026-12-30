@@ -1,13 +1,13 @@
 ::: proof
-First, express the [density](@pds:def-pdf) $\f_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+First, express the [density](@pds:def-pdf) $\pdf_k(t)$ of events of type $k$ in terms of the [cause-specific hazard](#def-cause-specific-hazard): <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$
 \ba
-\f_k(t)
-&= \p(T = t, \text{ type } k)
+\pdf_k(t)
+&= \pf{T = t, \text{ type } k}
 && \text{(density of type } k)
 \\
-&= \p(T = t, \text{ type } k, T \ge t)
+&= \pf{T = t, \text{ type } k, T \ge t}
 && (T = t \text{ gives } T \ge t)
 \\
 &= \condp{T = t, \text{ type } k}{T \ge t} \cd \Prf{T \ge t}
@@ -26,7 +26,7 @@ Then divide by the [survival function](#def-surv-fn) of $T_k^*$, as in @eq-subdi
 $$
 \ba
 \subdisthazf{k}{t}
-&= \frac{\f_k(t)}{1 - \cumincf{k}{t}}
+&= \frac{\pdf_k(t)}{1 - \cumincf{k}{t}}
 && \text{(density over survival)}
 \\
 &= \frac{\haz_k(t) \cd \surv(t)}{1 - \cumincf{k}{t}}

@@ -5,5 +5,7 @@ When a [predictor](#def-predictors) has missing values,
 include the [outcome](#def-outcome) in the model
 that [imputes](#def-imputation) it.
 Leaving the outcome out [biases](@sds:def-bias) the [estimates](@sds:def-estimate) of the predictor's association with the outcome
-[@vittinghoff2e, Section 11.5.1].
+[@vittinghoff2e, p. 447].
+@thm-impute-without-outcome gives the size of that bias
+for one [predictor](#def-predictors) with values [missing completely at random](#def-mcar).
 :::

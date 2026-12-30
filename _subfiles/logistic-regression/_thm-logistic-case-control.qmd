@@ -1,0 +1,77 @@
+:::{#thm-logistic-case-control}
+
+#### In a case-control study, only the intercept term of the logistic regression model is different
+
+Let $\Outvar$ be a [binary outcome](@sds:def-binary-var),
+and suppose that a [logistic regression model](#def-logistic-regression) with [covariates](#def-predictors) $\vX$ holds in the [population](@sds:def-population):
+
+$$
+\logoddsf{\vx} = \b_0 + \b_1 \predvar_1 + \dots + \b_p \predvar_p
+$$ {#eq-logistic-population}
+
+Let $S$ be the [event](@pds:def-event) that a person is in the [sample](@sds:def-sample).
+Suppose that the [probability](@pds:def-probability) of being sampled depends on the [outcome](#def-outcome), <!-- check-prose-symbols: allow: the two equations in the list show it -->
+but not on the covariates:
+
+- $\condPr{S}{\Outvar = 1, \vX = \vx} = s_1$ for every $\vx$,
+  where $s_1$ is positive;
+- $\condPr{S}{\Outvar = 0, \vX = \vx} = s_0$ for every $\vx$,
+  where $s_0$ is positive.
+
+Then a logistic regression model also holds among the sampled people.
+Its [slopes](@mds:def-slope) are the same,
+and its [intercept term](#def-linear-predictor) is $\b_0 + \logf{s_1 / s_0}$:
+
+$$
+\logf{\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}}
+= \paren{\b_0 + \logf{\frac{s_1}{s_0}}} + \b_1 \predvar_1 + \dots + \b_p \predvar_p
+$$ {#eq-logistic-sampled}
+
+:::
+
+::: proof
+First, find the [odds](#def-odds) of the [outcome](#def-outcome) among the sampled people with [covariates](#def-predictors) $\vx$:
+
+$$
+\ba
+&\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}
+\\ &= \frac{
+  \condPr{S}{\Outvar = 1, \vX = \vx} \cd \condPr{\Outvar = 1}{\vX = \vx} / \condPr{S}{\vX = \vx}
+}{
+  \condPr{S}{\Outvar = 0, \vX = \vx} \cd \condPr{\Outvar = 0}{\vX = \vx} / \condPr{S}{\vX = \vx}
+}
+\\ &\quad \text{(Bayes' theorem, given } \vX = \vx \text{)}
+\\ &= \frac{
+  \condPr{S}{\Outvar = 1, \vX = \vx} \cd \condPr{\Outvar = 1}{\vX = \vx}
+}{
+  \condPr{S}{\Outvar = 0, \vX = \vx} \cd \condPr{\Outvar = 0}{\vX = \vx}
+}
+\\ &\quad \text{(cancel } \condPr{S}{\vX = \vx} \text{)}
+\\ &= \frac{s_1 \cd \condPr{\Outvar = 1}{\vX = \vx}}{s_0 \cd \condPr{\Outvar = 0}{\vX = \vx}}
+\\ &\quad \text{(sampling probabilities)}
+\\ &= \frac{s_1}{s_0} \cd \frac{\condPr{\Outvar = 1}{\vX = \vx}}{\condPr{\Outvar = 0}{\vX = \vx}}
+\\ &\quad \text{(split the fraction)}
+\\ &= \frac{s_1}{s_0} \cd \oddsf{\vx}
+\\ &\quad \text{(definition of the odds)}
+\ea
+$$ {#eq-prf-logistic-sampled-odds}
+
+Then take the [logarithm](@mds:def-natural-log) of both sides:
+
+$$
+\ba
+\logf{\frac{\condPr{\Outvar = 1}{\vX = \vx, S}}{\condPr{\Outvar = 0}{\vX = \vx, S}}}
+&= \logf{\frac{s_1}{s_0} \cd \oddsf{\vx}}
+\\ &\quad \text{(logarithm of the odds)}
+\\ &= \logf{\frac{s_1}{s_0}} + \logf{\oddsf{\vx}}
+\\ &\quad \text{(logarithm of a product)}
+\\ &= \logf{\frac{s_1}{s_0}} + \logoddsf{\vx}
+\\ &\quad \text{(definition of the log-odds)}
+\\ &= \logf{\frac{s_1}{s_0}} + \b_0 + \b_1 \predvar_1 + \dots + \b_p \predvar_p
+\\ &\quad \text{(model in the population)}
+\\ &= \paren{\b_0 + \logf{\frac{s_1}{s_0}}} + \b_1 \predvar_1 + \dots + \b_p \predvar_p
+\\ &\quad \text{(regroup)}
+\ea
+$$ {#eq-prf-logistic-sampled}
+
+:::

@@ -1,0 +1,21 @@
+:::{#tbl-bic-aic-size-small}
+
+```{r}
+#| label: bic-aic-size-small
+#| code-fold: true
+small_sample_choice <- tibble::tribble(
+  ~Parameters, ~`Log-likelihood`,
+  2, -10,
+  4, -8.02
+) |>
+  dplyr::mutate(
+    AIC = -2 * `Log-likelihood` + 2 * Parameters,
+    BIC = -2 * `Log-likelihood` + log(7) * Parameters
+  )
+knitr::kable(small_sample_choice, digits = 2)
+```
+
+[AIC](@sds:def-aic) and [BIC](@sds:def-bic) of two models with chosen [maximized](@mds:def-maximum) [log-likelihoods](@sds:def-loglik),
+for 7 [observations](@sds:def-observation).
+
+:::

@@ -1,6 +1,5 @@
 ::: notes
-
-In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$.
-@tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat show the [estimates](@sds:def-estimate) of the two models.
-
+The two models use different letters for their [coefficients](#def-linear-predictor),
+because the coefficients of $m$ and $a \cdot m$ have different interpretations in the two models.
+@tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat show the [estimates](@sds:def-estimate).
 :::
