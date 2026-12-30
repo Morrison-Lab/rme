@@ -14,7 +14,7 @@ $$
 \condE{\eparam}{\eparam \le c} < \condE{\eparam}{\eparam > c}
 $$ {#eq-testimation-bias-compare}
 
-Now split $\param$ into these two means:
+Now split $\param$ into these two [means](@pds:def-cond-expectation):
 
 $$
 \ba
@@ -33,5 +33,8 @@ $$
 $$ {#eq-prf-testimation-bias}
 
 The second step uses the [law of iterated expectations](@pds:thm-lie).
+The reported estimates have a larger mean than $\param$,
+and the [testimation bias](#def-testimation-bias) is that mean minus $\param$.
+It is therefore positive.
 
 :::
