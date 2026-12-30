@@ -92,15 +92,23 @@ local function latex_label(name)
   )
 end
 
+-- Quarto's layout (`layout-ncol` and its kin) gives every block a cell of its
+-- own, except the ones it lifts above the panel: an executed chunk's code and
+-- a div of class `cell-annotation`. So the label of a chunk's code takes that
+-- class, or it fills the first cell and moves each figure one cell on; and a
+-- plain fence shares a div, so a cell, with its label.
 local function label_blocks(block)
   local name = label_for(block)
   if name == nil then
     return nil
   end
-  if quarto.doc.is_format("latex") then
-    return { latex_label(name), block }
+  local label = quarto.doc.is_format("latex") and latex_label(name)
+    or pandoc.Plain({ pandoc.Emph({ pandoc.Str(name) }) })
+  if block.classes:includes("cell-code") then
+    return { pandoc.Div({ label }, pandoc.Attr("", { "cell-annotation" })), block }
   end
-  return { pandoc.Plain({ pandoc.Emph({ pandoc.Str(name) }) }), block }
+  -- `false` stops the walk, which would label the block inside the div again.
+  return pandoc.Div({ label, block }), false
 end
 
 -- EPUB counts as an HTML format to Quarto, but the stylesheet dependency
@@ -111,7 +119,7 @@ if quarto.doc.is_format("html") and not quarto.doc.is_format("epub") then
       Pandoc = function(doc)
         quarto.doc.add_html_dependency({
           name = "code-language-labels",
-          version = "1.2.1",
+          version = "1.2.2",
           stylesheets = { "code-language-labels.css" }
         })
         return doc
