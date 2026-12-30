@@ -1,0 +1,51 @@
+---
+title: "Objections to Odds Ratios"
+format:
+  html: default
+  revealjs:
+    output-file: odds-ratio-objections-slides.html
+  pdf:
+    output-file: odds-ratio-objections-handout.pdf
+    df-print: tibble
+  docx:
+    output-file: odds-ratio-objections-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+<!-- check-sources-record: allow: this page holds the objections section of the odds ratio alternatives chapter and adds no topic -->
+
+```{r}
+options(digits = 6)
+```
+
+The [odds ratio](#def-OR) is the usual effect measure for a [logistic regression model](#def-logistic-regression),
+and some authors object to reporting it.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
+
+- the [logistic regression model](#def-logistic-regression)
+  and how to interpret its [coefficients](#def-linear-predictor)
+:::
+
+# Objections to odds ratios
+
+{{< include _subfiles/logistic-regression/_sec_OR_objections.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-logistic-scale.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-or-added-covariate.qmd >}}
+
+The [Alternatives to Reporting Odds Ratios](odds-ratio-alternatives.qmd) chapter shows how to report
+[risk differences](#def-RD) and [risk ratios](#def-RR) from a [logistic regression model](#def-logistic-regression) instead.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
