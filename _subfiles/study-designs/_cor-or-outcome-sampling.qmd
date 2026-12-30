@@ -3,7 +3,7 @@
 #### The odds ratio is unchanged when sampling depends only on the outcome
 
 In @thm-or-sampled,
-suppose also that the [probability](@pds:def-probability) of being sampled, such as $\condPr{S}{D, E}$,
+suppose also that the [probability](@pds:def-probability) of being sampled <!-- check-prose-symbols: allow: the two equations in the list show it -->
 depends on whether a person has the disease,
 but not on whether the person was exposed:
 
