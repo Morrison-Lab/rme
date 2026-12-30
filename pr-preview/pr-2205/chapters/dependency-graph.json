@@ -70,6 +70,10 @@
      "title": "Multiple Logistic Regression"
     },
     {
+     "page": "odds-ratio-objections",
+     "title": "Objections to Odds Ratios"
+    },
+    {
      "page": "odds-ratio-alternatives",
      "title": "Alternatives to Reporting Odds Ratios"
     },
@@ -574,6 +578,16 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
   },
   {
+   "id": "rme/Intro-to-GLMs#def-causal-inference",
+   "site": "rme",
+   "page": "Intro-to-GLMs",
+   "div": "def-causal-inference",
+   "kind": "def",
+   "title": "Causal inference",
+   "external": false,
+   "position": 0
+  },
+  {
    "id": "rme/Intro-to-GLMs#def-cloglog-link",
    "site": "rme",
    "page": "Intro-to-GLMs",
@@ -581,7 +595,7 @@
    "kind": "def",
    "title": "Complementary log-log link, cloglog link",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/Intro-to-GLMs#def-glm",
@@ -591,7 +605,7 @@
    "kind": "def",
    "title": "Generalized linear model, GLM",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction",
@@ -601,7 +615,7 @@
    "kind": "def",
    "title": "Interaction",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction-coefficient",
@@ -611,7 +625,7 @@
    "kind": "def",
    "title": "Interaction coefficient",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/Intro-to-GLMs#def-interaction-term",
@@ -621,7 +635,7 @@
    "kind": "def",
    "title": "Interaction term",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/Intro-to-GLMs#def-inverse-link",
@@ -631,7 +645,7 @@
    "kind": "def",
    "title": "Inverse link, inverse link function",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/Intro-to-GLMs#def-linear-predictor",
@@ -641,7 +655,7 @@
    "kind": "def",
    "title": "Linear predictor (linear component)",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/Intro-to-GLMs#def-link-function",
@@ -651,7 +665,7 @@
    "kind": "def",
    "title": "Link function",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/Intro-to-GLMs#def-outcome",
@@ -661,7 +675,7 @@
    "kind": "def",
    "title": "Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/Intro-to-GLMs#def-outcome-distribution",
@@ -671,7 +685,7 @@
    "kind": "def",
    "title": "Outcome distribution, random component",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/Intro-to-GLMs#def-outcome-event",
@@ -681,7 +695,7 @@
    "kind": "def",
    "title": "Outcome event",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/Intro-to-GLMs#def-pearson-chisq-glm",
@@ -691,7 +705,7 @@
    "kind": "def",
    "title": "Pearson chi-squared statistic",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/Intro-to-GLMs#def-pearson-residual-glm",
@@ -701,7 +715,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/Intro-to-GLMs#def-predictors",
@@ -711,7 +725,7 @@
    "kind": "def",
    "title": "Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/Intro-to-GLMs#def-regression-model",
@@ -721,7 +735,7 @@
    "kind": "def",
    "title": "Regression model",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
@@ -731,7 +745,7 @@
    "kind": "prp",
    "title": "The slope of the mean is the coefficient times the derivative of the inverse link",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/Intro-to-GLMs#thm-linear-predictor-product",
@@ -741,7 +755,7 @@
    "kind": "thm",
    "title": "The linear predictor is a product of two vectors",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/Linear-models-overview#def-cell-means-parametrization",
@@ -751,7 +765,7 @@
    "kind": "def",
    "title": "Cell means parametrization",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "rme/Linear-models-overview#def-coef-interp-procedure",
@@ -771,7 +785,7 @@
    "kind": "def",
    "title": "Corner-point parametrization",
    "external": false,
-   "position": 2
+   "position": 4
   },
   {
    "id": "rme/Linear-models-overview#def-fitted-value",
@@ -781,7 +795,7 @@
    "kind": "def",
    "title": "Fitted value",
    "external": false,
-   "position": 13
+   "position": 18
   },
   {
    "id": "rme/Linear-models-overview#def-lm-general-form",
@@ -801,7 +815,17 @@
    "kind": "def",
    "title": "Predicted value",
    "external": false,
-   "position": 11
+   "position": 16
+  },
+  {
+   "id": "rme/Linear-models-overview#lem-linreg-ssd-expanded",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "lem-linreg-ssd-expanded",
+   "kind": "lem",
+   "title": "The sum of squared errors is a quadratic polynomial in the coefficients",
+   "external": false,
+   "position": 12
   },
   {
    "id": "rme/Linear-models-overview#prp-linreg-loglik-i",
@@ -811,7 +835,27 @@
    "kind": "prp",
    "title": "The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance",
    "external": false,
-   "position": 5
+   "position": 8
+  },
+  {
+   "id": "rme/Linear-models-overview#prp-linreg-ssd-gradient",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "prp-linreg-ssd-gradient",
+   "kind": "prp",
+   "title": "The gradient of the sum of squared errors is minus two times the transposed design matrix times the errors",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "rme/Linear-models-overview#prp-numeric-coding-steps",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "prp-numeric-coding-steps",
+   "kind": "prp",
+   "title": "Numeric codes force equal steps between the means",
+   "external": false,
+   "position": 3
   },
   {
    "id": "rme/Linear-models-overview#prp-predicted-value-linear",
@@ -821,7 +865,27 @@
    "kind": "prp",
    "title": "The predicted value of a linear regression model is a linear combination of the covariate values",
    "external": false,
-   "position": 12
+   "position": 17
+  },
+  {
+   "id": "rme/Linear-models-overview#prp-stratified-interaction",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "prp-stratified-interaction",
+   "kind": "prp",
+   "title": "The stratified model is the interaction model with other coefficients",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-cell-means-ols",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-cell-means-ols",
+   "kind": "thm",
+   "title": "The least squares estimate of a cell mean is the sample mean of the cell",
+   "external": false,
+   "position": 6
   },
   {
    "id": "rme/Linear-models-overview#thm-intxn-two-readings",
@@ -831,7 +895,7 @@
    "kind": "thm",
    "title": "The interaction coefficient is a difference of slopes and a slope of differences",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-beta-mle",
@@ -841,7 +905,7 @@
    "kind": "thm",
    "title": "The maximum likelihood estimate of the linear regression coefficients solves the normal equations",
    "external": false,
-   "position": 9
+   "position": 14
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-hess",
@@ -851,7 +915,7 @@
    "kind": "thm",
    "title": "The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance",
    "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-loglik",
@@ -861,7 +925,7 @@
    "kind": "thm",
    "title": "The linear regression log-likelihood is a constant minus the sum of squared errors, divided by twice the residual variance",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-score",
@@ -871,7 +935,7 @@
    "kind": "thm",
    "title": "The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-var-mle",
@@ -881,7 +945,7 @@
    "kind": "thm",
    "title": "The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations",
    "external": false,
-   "position": 10
+   "position": 15
   },
   {
    "id": "rme/additive-hazards-models#def-aalen-est",
@@ -961,7 +1025,7 @@
    "kind": "def",
    "title": "LASSO estimate",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/automated-predictor-selection#def-press",
@@ -982,6 +1046,16 @@
    "title": "AIC compares nested models as a likelihood ratio test does",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/automated-predictor-selection#thm-bic-aic-size",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-bic-aic-size",
+   "kind": "thm",
+   "title": "BIC never chooses a larger model than AIC",
+   "external": false,
+   "position": 6
   },
   {
    "id": "rme/automated-predictor-selection#thm-bic-lrt",
@@ -1011,7 +1085,7 @@
    "kind": "thm",
    "title": "The LASSO with one predictor soft-thresholds",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/automated-predictor-selection#thm-penalized-leave-one-out",
@@ -1021,7 +1095,7 @@
    "kind": "thm",
    "title": "The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/automated-predictor-selection#thm-press-shortcut",
@@ -1521,7 +1595,7 @@
    "kind": "def",
    "title": "Additive risk model",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/binary-outcome-link-functions#def-log-binomial-model",
@@ -1551,7 +1625,7 @@
    "kind": "def",
    "title": "Quasibinomial regression",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/binary-outcome-link-functions#thm-additive-risk-rd",
@@ -1561,7 +1635,7 @@
    "kind": "thm",
    "title": "In an additive risk model, coefficients are risk differences",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/binary-outcome-link-functions#thm-log-binomial-rr",
@@ -1574,6 +1648,16 @@
    "position": 1
   },
   {
+   "id": "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "thm-poisson-rr-variance",
+   "kind": "thm",
+   "title": "The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "rme/building-cox-models#cor-fine-gray-cif",
    "site": "rme",
    "page": "building-cox-models",
@@ -1581,7 +1665,7 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/building-cox-models#cor-stratified-cox-within",
@@ -1681,7 +1765,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -1751,7 +1835,7 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "rme/building-cox-models#def-time-dependent-covariate",
@@ -1834,6 +1918,26 @@
    "position": 10
   },
   {
+   "id": "rme/building-cox-models#thm-naive-cause-risk",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-naive-cause-risk",
+   "kind": "thm",
+   "title": "The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence",
+   "external": false,
+   "position": 28
+  },
+  {
+   "id": "rme/building-cox-models#thm-naive-km-cif",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-naive-km-cif",
+   "kind": "thm",
+   "title": "The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence",
+   "external": false,
+   "position": 27
+  },
+  {
    "id": "rme/building-cox-models#thm-ph-time-interaction-hr",
    "site": "rme",
    "page": "building-cox-models",
@@ -1881,7 +1985,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -1891,7 +1995,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 28
+   "position": 30
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -2084,6 +2188,16 @@
    "position": 0
   },
   {
+   "id": "rme/causal-inference#cor-backdoor-adjustment",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "cor-backdoor-adjustment",
+   "kind": "cor",
+   "title": "The mean potential outcome is identified by adjusting for a set that satisfies the backdoor criterion",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/causal-inference#def-ate",
    "site": "rme",
    "page": "causal-inference",
@@ -2131,7 +2245,7 @@
    "kind": "def",
    "title": "Balancing score",
    "external": false,
-   "position": 44
+   "position": 46
   },
   {
    "id": "rme/causal-inference#def-classical-error",
@@ -2141,7 +2255,7 @@
    "kind": "def",
    "title": "Classical measurement error",
    "external": false,
-   "position": 36
+   "position": 38
   },
   {
    "id": "rme/causal-inference#def-collider",
@@ -2211,7 +2325,7 @@
    "kind": "def",
    "title": "Estimated propensity score",
    "external": false,
-   "position": 47
+   "position": 49
   },
   {
    "id": "rme/causal-inference#def-exchangeability",
@@ -2241,7 +2355,7 @@
    "kind": "def",
    "title": "G-computation estimator of the average treatment effect",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/causal-inference#def-g-computation-estimator",
@@ -2251,7 +2365,7 @@
    "kind": "def",
    "title": "G-computation estimator, direct standardization estimator",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/causal-inference#def-identified",
@@ -2291,7 +2405,7 @@
    "kind": "def",
    "title": "Inverse probability weight",
    "external": false,
-   "position": 48
+   "position": 50
   },
   {
    "id": "rme/causal-inference#def-ipw-ate-estimator",
@@ -2301,7 +2415,7 @@
    "kind": "def",
    "title": "Inverse probability weighted estimator of the average treatment effect",
    "external": false,
-   "position": 50
+   "position": 52
   },
   {
    "id": "rme/causal-inference#def-ipw-estimator",
@@ -2311,7 +2425,7 @@
    "kind": "def",
    "title": "Inverse probability weighted estimator",
    "external": false,
-   "position": 49
+   "position": 51
   },
   {
    "id": "rme/causal-inference#def-mediator",
@@ -2341,7 +2455,7 @@
    "kind": "def",
    "title": "Population least squares slope",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "rme/causal-inference#def-positivity",
@@ -2391,7 +2505,7 @@
    "kind": "def",
    "title": "Propensity score",
    "external": false,
-   "position": 43
+   "position": 45
   },
   {
    "id": "rme/causal-inference#def-pseudo-population",
@@ -2401,7 +2515,7 @@
    "kind": "def",
    "title": "Pseudo-population",
    "external": false,
-   "position": 51
+   "position": 53
   },
   {
    "id": "rme/causal-inference#def-regression-dilution",
@@ -2411,7 +2525,7 @@
    "kind": "def",
    "title": "Regression dilution bias",
    "external": false,
-   "position": 37
+   "position": 39
   },
   {
    "id": "rme/causal-inference#def-reliability-ratio",
@@ -2421,7 +2535,7 @@
    "kind": "def",
    "title": "Reliability ratio",
    "external": false,
-   "position": 38
+   "position": 40
   },
   {
    "id": "rme/causal-inference#def-unconditional-exchangeability",
@@ -2441,7 +2555,17 @@
    "kind": "lem",
    "title": "The reliability ratio is at most 1",
    "external": false,
-   "position": 39
+   "position": 41
+  },
+  {
+   "id": "rme/causal-inference#prp-backdoor-exchangeability",
+   "site": "rme",
+   "page": "causal-inference",
+   "div": "prp-backdoor-exchangeability",
+   "kind": "prp",
+   "title": "Treatment is exchangeable given a set that satisfies the backdoor criterion",
+   "external": false,
+   "position": 29
   },
   {
    "id": "rme/causal-inference#prp-pseudo-population-balance",
@@ -2451,7 +2575,7 @@
    "kind": "prp",
    "title": "Weighting by the true propensity score gives both treatment groups the covariate distribution of the population",
    "external": false,
-   "position": 52
+   "position": 54
   },
   {
    "id": "rme/causal-inference#thm-ate-weighted",
@@ -2511,7 +2635,7 @@
    "kind": "thm",
    "title": "The G-computation estimate is a weighted average of the fitted stratum means",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/causal-inference#thm-individual-effect-not-identified",
@@ -2531,7 +2655,7 @@
    "kind": "thm",
    "title": "Weighting by the inverse probability of treatment gives the mean potential outcome",
    "external": false,
-   "position": 53
+   "position": 55
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment",
@@ -2541,7 +2665,7 @@
    "kind": "thm",
    "title": "Without interactions, the treatment coefficient is the average treatment effect",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/causal-inference#thm-linear-adjustment-interaction",
@@ -2551,7 +2675,7 @@
    "kind": "thm",
    "title": "With interactions, the average treatment effect also depends on the covariate means",
    "external": false,
-   "position": 34
+   "position": 36
   },
   {
    "id": "rme/causal-inference#thm-outcome-error",
@@ -2561,7 +2685,7 @@
    "kind": "thm",
    "title": "The slope does not change when the outcome has classical error",
    "external": false,
-   "position": 41
+   "position": 43
   },
   {
    "id": "rme/causal-inference#thm-ps-balances",
@@ -2571,7 +2695,7 @@
    "kind": "thm",
    "title": "The propensity score is a balancing score",
    "external": false,
-   "position": 45
+   "position": 47
   },
   {
    "id": "rme/causal-inference#thm-ps-exchangeability",
@@ -2581,7 +2705,7 @@
    "kind": "thm",
    "title": "Exchangeability holds given the propensity score",
    "external": false,
-   "position": 46
+   "position": 48
   },
   {
    "id": "rme/causal-inference#thm-rct-identification",
@@ -2601,7 +2725,7 @@
    "kind": "thm",
    "title": "Classical error multiplies the slope by the reliability ratio",
    "external": false,
-   "position": 40
+   "position": 42
   },
   {
    "id": "rme/causal-inference#thm-reliability-correlation",
@@ -2611,7 +2735,7 @@
    "kind": "thm",
    "title": "The correlation between repeated measurements equals the reliability ratio",
    "external": false,
-   "position": 42
+   "position": 44
   },
   {
    "id": "rme/causal-inference#thm-standardization",
@@ -2621,7 +2745,7 @@
    "kind": "thm",
    "title": "Averaging the stratum means over the population gives the mean potential outcome",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/common-mistakes#def-equation-cascade",
@@ -3634,6 +3758,26 @@
    "position": 10
   },
   {
+   "id": "rme/hers-linear-models#cor-ci-invertible-change",
+   "site": "rme",
+   "page": "hers-linear-models",
+   "div": "cor-ci-invertible-change",
+   "kind": "cor",
+   "title": "The confidence interval for each mean is the same after an invertible change of the covariates",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/hers-linear-models#cor-pi-invertible-change",
+   "site": "rme",
+   "page": "hers-linear-models",
+   "div": "cor-pi-invertible-change",
+   "kind": "cor",
+   "title": "The prediction interval for each new observation is the same after an invertible change of the covariates",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/hers-linear-models#def-emmean",
    "site": "rme",
    "page": "hers-linear-models",
@@ -3641,7 +3785,7 @@
    "kind": "def",
    "title": "Estimated marginal mean, least-squares mean",
    "external": false,
-   "position": 1
+   "position": 6
   },
   {
    "id": "rme/hers-linear-models#def-reference-grid",
@@ -3651,7 +3795,17 @@
    "kind": "def",
    "title": "Reference grid",
    "external": false,
-   "position": 0
+   "position": 5
+  },
+  {
+   "id": "rme/hers-linear-models#prp-mean-invertible-change",
+   "site": "rme",
+   "page": "hers-linear-models",
+   "div": "prp-mean-invertible-change",
+   "kind": "prp",
+   "title": "The estimated mean at each covariate pattern is the same after an invertible change of the covariates",
+   "external": false,
+   "position": 1
   },
   {
    "id": "rme/hers-linear-models#thm-emmean-lincom",
@@ -3660,6 +3814,26 @@
    "div": "thm-emmean-lincom",
    "kind": "thm",
    "title": "An estimated marginal mean is the fitted mean at the average covariate pattern",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/hers-linear-models#thm-ols-invertible-change",
+   "site": "rme",
+   "page": "hers-linear-models",
+   "div": "thm-ols-invertible-change",
+   "kind": "thm",
+   "title": "The estimated coefficients after an invertible change of the covariates are the inverse matrix times the original estimates",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/hers-linear-models#thm-se-invertible-change",
+   "site": "rme",
+   "page": "hers-linear-models",
+   "div": "thm-se-invertible-change",
+   "kind": "thm",
+   "title": "The estimated standard error of each estimated mean is the same after an invertible change of the covariates",
    "external": false,
    "position": 2
   },
@@ -3701,7 +3875,7 @@
    "kind": "def",
    "title": "Delta adjustment",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "rme/incomplete-data#def-imputation",
@@ -3741,7 +3915,7 @@
    "kind": "def",
    "title": "Missing at random sensitivity analysis",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/incomplete-data#def-mcar",
@@ -3874,6 +4048,36 @@
    "position": 11
   },
   {
+   "id": "rme/incomplete-data#thm-delta-shift",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-delta-shift",
+   "kind": "thm",
+   "title": "A delta adjustment moves a mean by the missing share of the added amount",
+   "external": false,
+   "position": 25
+  },
+  {
+   "id": "rme/incomplete-data#thm-impute-with-outcome",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-impute-with-outcome",
+   "kind": "thm",
+   "title": "Imputing a predictor from its distribution given the outcome keeps its slope",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "rme/incomplete-data#thm-impute-without-outcome",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-impute-without-outcome",
+   "kind": "thm",
+   "title": "Imputing a predictor without the outcome shrinks its slope",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "rme/incomplete-data#thm-ipw-missing",
    "site": "rme",
    "page": "incomplete-data",
@@ -3911,7 +4115,7 @@
    "kind": "def",
    "title": "Breusch-Godfrey statistic",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "rme/independence-diagnostics#def-breusch-godfrey-regression",
@@ -3921,7 +4125,17 @@
    "kind": "def",
    "title": "Breusch-Godfrey regression",
    "external": false,
-   "position": 4
+   "position": 7
+  },
+  {
+   "id": "rme/independence-diagnostics#def-covariate-autocorrelation",
+   "site": "rme",
+   "page": "independence-diagnostics",
+   "div": "def-covariate-autocorrelation",
+   "kind": "def",
+   "title": "Autocorrelation of a covariate",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/independence-diagnostics#def-durbin-watson-diagnostic",
@@ -3941,7 +4155,7 @@
    "kind": "def",
    "title": "Common diagnostics for independence",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/independence-diagnostics#def-resid-autocorrelation",
@@ -3954,6 +4168,16 @@
    "position": 1
   },
   {
+   "id": "rme/independence-diagnostics#prp-ar1-error-correlation",
+   "site": "rme",
+   "page": "independence-diagnostics",
+   "div": "prp-ar1-error-correlation",
+   "kind": "prp",
+   "title": "The correlation of first-order autoregressive errors is a power of their coefficient",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "site": "rme",
    "page": "independence-diagnostics",
@@ -3961,7 +4185,7 @@
    "kind": "thm",
    "title": "The Breusch-Godfrey statistic is approximately chi-squared when the errors are independent",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
@@ -3972,6 +4196,16 @@
    "title": "The Durbin-Watson statistic is about twice one minus the lag-1 autocorrelation",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "rme/independence-diagnostics#thm-slope-variance-ar1",
+   "site": "rme",
+   "page": "independence-diagnostics",
+   "div": "thm-slope-variance-ar1",
+   "kind": "thm",
+   "title": "The variance of the slope estimate is the usual variance times a factor that depends on the autocorrelation",
+   "external": false,
+   "position": 6
   },
   {
    "id": "rme/intro-multilevel-models#cor-icc",
@@ -3991,7 +4225,7 @@
    "kind": "cor",
    "title": "The method-of-moments estimators of the variance components are unbiased",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/intro-multilevel-models#cor-nested-f-denominator",
@@ -4001,7 +4235,7 @@
    "kind": "cor",
    "title": "The laboratory and batch mean squares have equal means exactly when laboratories do not vary",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/intro-multilevel-models#def-complete-pooling",
@@ -4011,7 +4245,7 @@
    "kind": "def",
    "title": "Complete pooling",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/intro-multilevel-models#def-crossed-effects",
@@ -4031,7 +4265,7 @@
    "kind": "def",
    "title": "Two-way crossed random-effects model",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/intro-multilevel-models#def-exchangeable-correlation",
@@ -4041,7 +4275,7 @@
    "kind": "def",
    "title": "Exchangeable working correlation",
    "external": false,
-   "position": 42
+   "position": 44
   },
   {
    "id": "rme/intro-multilevel-models#def-fixed-effect",
@@ -4061,7 +4295,7 @@
    "kind": "def",
    "title": "Generalized estimating equations",
    "external": false,
-   "position": 43
+   "position": 45
   },
   {
    "id": "rme/intro-multilevel-models#def-glmm",
@@ -4071,7 +4305,7 @@
    "kind": "def",
    "title": "Generalized linear mixed model, GLMM",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "rme/intro-multilevel-models#def-group-level-predictor",
@@ -4081,7 +4315,7 @@
    "kind": "def",
    "title": "Group-level predictor",
    "external": false,
-   "position": 34
+   "position": 36
   },
   {
    "id": "rme/intro-multilevel-models#def-icc",
@@ -4101,7 +4335,7 @@
    "kind": "def",
    "title": "Marginal model, population-averaged model",
    "external": false,
-   "position": 40
+   "position": 42
   },
   {
    "id": "rme/intro-multilevel-models#def-mixed-model",
@@ -4121,7 +4355,7 @@
    "kind": "def",
    "title": "Method-of-moments estimators of the variance components",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/intro-multilevel-models#def-nested-effects",
@@ -4141,7 +4375,7 @@
    "kind": "def",
    "title": "Mean squares of a nested analysis of variance",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/intro-multilevel-models#def-nested-re",
@@ -4151,7 +4385,7 @@
    "kind": "def",
    "title": "Two-level nested random-effects model",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/intro-multilevel-models#def-no-pooling",
@@ -4161,7 +4395,17 @@
    "kind": "def",
    "title": "No pooling",
    "external": false,
-   "position": 27
+   "position": 28
+  },
+  {
+   "id": "rme/intro-multilevel-models#def-one-way-mean-squares",
+   "site": "rme",
+   "page": "intro-multilevel-models",
+   "div": "def-one-way-mean-squares",
+   "kind": "def",
+   "title": "Mean squares of a one-way random-effects model",
+   "external": false,
+   "position": 13
   },
   {
    "id": "rme/intro-multilevel-models#def-one-way-re",
@@ -4181,7 +4425,7 @@
    "kind": "def",
    "title": "Partial pooling",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/intro-multilevel-models#def-random-effect",
@@ -4201,7 +4445,7 @@
    "kind": "def",
    "title": "Random-intercept logistic regression model",
    "external": false,
-   "position": 36
+   "position": 38
   },
   {
    "id": "rme/intro-multilevel-models#def-shrinkage",
@@ -4211,7 +4455,7 @@
    "kind": "def",
    "title": "Shrinkage, shrunk estimate",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/intro-multilevel-models#def-variance-components",
@@ -4231,7 +4475,7 @@
    "kind": "def",
    "title": "Varying-intercept model",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/intro-multilevel-models#def-varying-slope",
@@ -4241,7 +4485,7 @@
    "kind": "def",
    "title": "Varying-intercept, varying-slope model",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/intro-multilevel-models#def-working-correlation",
@@ -4251,7 +4495,7 @@
    "kind": "def",
    "title": "Working correlation",
    "external": false,
-   "position": 41
+   "position": 43
   },
   {
    "id": "rme/intro-multilevel-models#lem-partial-pooling-blp",
@@ -4261,7 +4505,7 @@
    "kind": "lem",
    "title": "The partial-pooling weight minimizes the mean squared error",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/intro-multilevel-models#prp-group-odds",
@@ -4271,7 +4515,7 @@
    "kind": "prp",
    "title": "The odds ratio between a group and a typical group is the exponential of its random effect",
    "external": false,
-   "position": 37
+   "position": 39
   },
   {
    "id": "rme/intro-multilevel-models#prp-group-odds-range",
@@ -4281,7 +4525,17 @@
    "kind": "prp",
    "title": "The odds in about 95% of groups are within a factor of $\\expf{2\\sigma_\\alpha}$ of the odds in a typical group",
    "external": false,
-   "position": 38
+   "position": 40
+  },
+  {
+   "id": "rme/intro-multilevel-models#prp-pooling-weight-size",
+   "site": "rme",
+   "page": "intro-multilevel-models",
+   "div": "prp-pooling-weight-size",
+   "kind": "prp",
+   "title": "The partial-pooling weight is larger for a larger group",
+   "external": false,
+   "position": 31
   },
   {
    "id": "rme/intro-multilevel-models#prp-re-indpt",
@@ -4311,7 +4565,7 @@
    "kind": "prp",
    "title": "The odds ratio within a group is free of the random effect",
    "external": false,
-   "position": 39
+   "position": 41
   },
   {
    "id": "rme/intro-multilevel-models#thm-cluster-pair-variance",
@@ -4331,7 +4585,7 @@
    "kind": "thm",
    "title": "The covariance in the crossed model depends on which effects two measurements share",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-nested-batch",
@@ -4341,7 +4595,7 @@
    "kind": "thm",
    "title": "The expected batch mean square adds the batch variance times the batch size",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-nested-error",
@@ -4351,7 +4605,7 @@
    "kind": "thm",
    "title": "The expected mean square between the measurements of a batch is their variance",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-nested-top",
@@ -4361,7 +4615,7 @@
    "kind": "thm",
    "title": "The expected laboratory mean square adds the measurements per laboratory times the laboratory variance",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-one-way",
@@ -4371,7 +4625,7 @@
    "kind": "thm",
    "title": "The expected between-group mean square adds the group size times the between-group variance",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/intro-multilevel-models#thm-ems-within",
@@ -4381,7 +4635,7 @@
    "kind": "thm",
    "title": "The expected within-group mean square is the within-group variance",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/intro-multilevel-models#thm-gee-mean-zero",
@@ -4391,7 +4645,7 @@
    "kind": "thm",
    "title": "The generalized estimating equations have mean zero under any working correlation",
    "external": false,
-   "position": 44
+   "position": 46
   },
   {
    "id": "rme/intro-multilevel-models#thm-nested-re-cov",
@@ -4401,7 +4655,7 @@
    "kind": "thm",
    "title": "The covariance in the nested model depends on whether two measurements share a laboratory and a batch",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/intro-multilevel-models#thm-partial-pooling",
@@ -4411,7 +4665,7 @@
    "kind": "thm",
    "title": "The partial-pooling estimate of a group mean is a weighted average",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/intro-multilevel-models#thm-re-cov",
@@ -4441,7 +4695,17 @@
    "kind": "cor",
    "title": "The variance of the exponential distribution is the square of its mean",
    "external": false,
-   "position": 29
+   "position": 38
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-loglik-hazard-cuhaz",
+   "kind": "cor",
+   "title": "The log of the event time's factor is minus the cumulative hazard, plus the log of the hazard if the event was observed",
+   "external": false,
+   "position": 37
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-mle-exp-mean",
@@ -4451,7 +4715,17 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 32
+   "position": 41
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-score-noninformative-censoring",
+   "kind": "cor",
+   "title": "Under non-informative censoring, the score function for the event time's parameters does not involve the censoring distribution",
+   "external": false,
+   "position": 35
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4461,7 +4735,7 @@
    "kind": "cor",
    "title": "Survival function from the cumulative hazard",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/intro-to-survival-analysis#def-cuhaz",
@@ -4471,7 +4745,7 @@
    "kind": "def",
    "title": "Cumulative hazard function, cumulative hazard",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-haz-risk",
@@ -4481,7 +4755,7 @@
    "kind": "def",
    "title": "Discrete-time hazard",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "rme/intro-to-survival-analysis#def-discrete-risk",
@@ -4491,7 +4765,7 @@
    "kind": "def",
    "title": "Discrete-time risk",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard",
@@ -4501,7 +4775,7 @@
    "kind": "def",
    "title": "Hazard function, hazard rate, hazard rate function",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/intro-to-survival-analysis#def-hazard-ratio",
@@ -4511,7 +4785,7 @@
    "kind": "def",
    "title": "Hazard ratio",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "rme/intro-to-survival-analysis#def-incidence-rate",
@@ -4521,7 +4795,7 @@
    "kind": "def",
    "title": "Incidence rate",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/intro-to-survival-analysis#def-inv-surv-fn",
@@ -4531,7 +4805,7 @@
    "kind": "def",
    "title": "Inverse survival function (survival quantile function)",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "rme/intro-to-survival-analysis#def-kappa",
@@ -4541,7 +4815,7 @@
    "kind": "def",
    "title": "Conditional survival probability at an event time",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "rme/intro-to-survival-analysis#def-left-censor",
@@ -4561,7 +4835,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 34
+   "position": 43
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4571,7 +4845,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 33
+   "position": 42
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -4581,7 +4855,7 @@
    "kind": "def",
    "title": "Median survival time",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/intro-to-survival-analysis#def-noninformative-censoring",
@@ -4591,7 +4865,7 @@
    "kind": "def",
    "title": "Non-informative censoring",
    "external": false,
-   "position": 28
+   "position": 33
   },
   {
    "id": "rme/intro-to-survival-analysis#def-right-censor",
@@ -4611,7 +4885,7 @@
    "kind": "def",
    "title": "Survival function, survivor function",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "rme/intro-to-survival-analysis#def-time-to-event",
@@ -4631,7 +4905,7 @@
    "kind": "lem",
    "title": "An interval that starts at time $t$ is part of the event $T \\ge t$",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/intro-to-survival-analysis#lem-joint-prob-same-var",
@@ -4641,7 +4915,17 @@
    "kind": "lem",
    "title": "Adding $T \\ge t$ to $T = t$ does not change the density",
    "external": false,
-   "position": 15
+   "position": 17
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "lem-lik-followup-and-status",
+   "kind": "lem",
+   "title": "The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring",
+   "external": false,
+   "position": 32
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-exp-score",
@@ -4651,7 +4935,7 @@
    "kind": "prp",
    "title": "The score of one observed exponential time is the mean minus the time",
    "external": false,
-   "position": 30
+   "position": 39
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-inv-surv-exp",
@@ -4661,7 +4945,37 @@
    "kind": "prp",
    "title": "The inverse survival function of an exponential distribution is the negative logarithm divided by the rate",
    "external": false,
-   "position": 8
+   "position": 10
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-lik-hazard-survival",
+   "kind": "prp",
+   "title": "The event time's factor of the likelihood is its survival function, times its hazard if the event was observed",
+   "external": false,
+   "position": 36
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-loglik-censored-time",
+   "kind": "prp",
+   "title": "An event time known only to be later than $\\outvar$ contributes minus the cumulative hazard at $\\outvar$",
+   "external": false,
+   "position": 31
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-loglik-exact-time",
+   "kind": "prp",
+   "title": "The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard",
+   "external": false,
+   "position": 30
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-median-survival-continuous",
@@ -4671,7 +4985,17 @@
    "kind": "prp",
    "title": "A continuous, strictly decreasing survival function equals one half only at the median survival time",
    "external": false,
-   "position": 10
+   "position": 12
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-observed-event-risk",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-observed-event-risk",
+   "kind": "prp",
+   "title": "The probability of an observed event is at most the risk",
+   "external": false,
+   "position": 3
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-h-logS",
@@ -4681,7 +5005,7 @@
    "kind": "thm",
    "title": "The hazard is minus the derivative of the log of survival",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-hazard-dens-surv",
@@ -4691,7 +5015,7 @@
    "kind": "thm",
    "title": "Hazard equals density over survival",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-homogenous-incidence",
@@ -4701,7 +5025,7 @@
    "kind": "thm",
    "title": "The incidence rate in a homogeneous population is the common hazard rate",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-inv-surv-is-quantile",
@@ -4711,7 +5035,7 @@
    "kind": "thm",
    "title": "The inverse survival function is a reversed quantile function",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-kappa-complement",
@@ -4721,7 +5045,27 @@
    "kind": "thm",
    "title": "Conditional survival is the complement of the discrete-time hazard",
    "external": false,
-   "position": 27
+   "position": 29
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#thm-known-status-risk",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "thm-known-status-risk",
+   "kind": "thm",
+   "title": "The risk among people with a known status is at least the risk among everyone",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "thm-lik-noninformative-censoring",
+   "kind": "thm",
+   "title": "The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative",
+   "external": false,
+   "position": 34
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -4731,7 +5075,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 31
+   "position": 40
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -4741,7 +5085,7 @@
    "kind": "thm",
    "title": "Risk in terms of discrete-time hazards",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-and-mean",
@@ -4751,7 +5095,7 @@
    "kind": "thm",
    "title": "Mean as the integral of the survival function",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-deriv",
@@ -4761,7 +5105,7 @@
    "kind": "thm",
    "title": "The derivative of the survival function is minus the density",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-surv-fn-as-mean-status",
@@ -4771,7 +5115,7 @@
    "kind": "thm",
    "title": "Survival function as expected survival status",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-survival-expressions-1",
@@ -4781,7 +5125,7 @@
    "kind": "thm",
    "title": "Equivalent expressions for the survival function",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "rme/linear-model-diagnostics#cor-ols-resid-fitted-orthogonal",
@@ -5009,7 +5353,7 @@
    "page": "linear-model-diagnostics",
    "div": "def-signal",
    "kind": "def",
-   "title": "Signal (statistical sense)",
+   "title": "Signal",
    "external": false,
    "position": 1
   },
@@ -5132,6 +5476,26 @@
    "title": "Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#cor-lrt-partial-F-limit",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "cor-lrt-partial-F-limit",
+   "kind": "cor",
+   "title": "In large samples, the likelihood ratio statistic is close to the partial F-statistic times the number of extra coefficients",
+   "external": false,
+   "position": 24
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#cor-partial-F-from-deviance-no-replicates",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "cor-partial-F-from-deviance-no-replicates",
+   "kind": "cor",
+   "title": "Without replicates, the partial F-statistic depends only on the two deviances",
+   "external": false,
+   "position": 22
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-r2-added-predictors",
@@ -5271,7 +5635,7 @@
    "kind": "lem",
    "title": "Setting one coefficient to a chosen value raises the residual sum of squares",
    "external": false,
-   "position": 21
+   "position": 25
   },
   {
    "id": "rme/linear-models-fit-and-selection#lem-rss-rotated",
@@ -5294,6 +5658,26 @@
    "position": 6
   },
   {
+   "id": "rme/linear-models-fit-and-selection#thm-lrt-from-partial-F",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "thm-lrt-from-partial-F",
+   "kind": "thm",
+   "title": "The likelihood ratio statistic of two nested linear models is an increasing function of their partial F-statistic",
+   "external": false,
+   "position": 23
+  },
+  {
+   "id": "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "site": "rme",
+   "page": "linear-models-fit-and-selection",
+   "div": "thm-partial-F-from-deviance",
+   "kind": "thm",
+   "title": "The partial F-statistic is the deviance drop per extra coefficient, divided by the full model's scaled residual sum of squares",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "rme/linear-models-fit-and-selection#thm-partial-F-null-dist",
    "site": "rme",
    "page": "linear-models-fit-and-selection",
@@ -5311,7 +5695,7 @@
    "kind": "thm",
    "title": "With one extra coefficient, the partial F-statistic is the squared t-statistic",
    "external": false,
-   "position": 22
+   "position": 26
   },
   {
    "id": "rme/linear-models-fit-and-selection#thm-rss-added-predictors",
@@ -5784,6 +6168,36 @@
    "position": 23
   },
   {
+   "id": "rme/logistic-regression#thm-logistic-case-control",
+   "site": "rme",
+   "page": "logistic-regression",
+   "div": "thm-logistic-case-control",
+   "kind": "thm",
+   "title": "In a case-control study, only the intercept term of the logistic regression model is different",
+   "external": false,
+   "position": 26
+  },
+  {
+   "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-deviance-pearson-ratio",
+   "kind": "cor",
+   "title": "The ratio of the deviance residual to the Pearson residual approaches 1 as the observed proportion approaches the predicted probability",
+   "external": false,
+   "position": 26
+  },
+  {
+   "id": "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "cor-ungrouped-pearson-null",
+   "kind": "cor",
+   "title": "The ungrouped Pearson statistic of an intercept-only model is the sample size",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "rme/multiple-logistic-regression#cor-wcgs-age-or",
    "site": "rme",
    "page": "multiple-logistic-regression",
@@ -5831,7 +6245,7 @@
    "kind": "def",
    "title": "Binned residual",
    "external": false,
-   "position": 24
+   "position": 29
   },
   {
    "id": "rme/multiple-logistic-regression#def-cooks-distance-glm",
@@ -5841,7 +6255,7 @@
    "kind": "def",
    "title": "Cook's distance for a GLM",
    "external": false,
-   "position": 23
+   "position": 28
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-residual-logistic",
@@ -5851,7 +6265,7 @@
    "kind": "def",
    "title": "Deviance residual",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/multiple-logistic-regression#def-deviance-test",
@@ -5871,7 +6285,7 @@
    "kind": "def",
    "title": "dfbeta",
    "external": false,
-   "position": 27
+   "position": 32
   },
   {
    "id": "rme/multiple-logistic-regression#def-dfbetas",
@@ -5881,7 +6295,7 @@
    "kind": "def",
    "title": "Standardized dfbeta, dfbetas",
    "external": false,
-   "position": 28
+   "position": 33
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow",
@@ -5891,7 +6305,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow test",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/multiple-logistic-regression#def-hosmer-lemeshow-stat",
@@ -5901,7 +6315,7 @@
    "kind": "def",
    "title": "Hosmer-Lemeshow statistic",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/multiple-logistic-regression#def-leverage-glm",
@@ -5911,7 +6325,7 @@
    "kind": "def",
    "title": "Leverage for a GLM",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt",
@@ -5921,7 +6335,7 @@
    "kind": "def",
    "title": "Likelihood ratio test (LRT)",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/multiple-logistic-regression#def-lrt-statistic",
@@ -5931,7 +6345,7 @@
    "kind": "def",
    "title": "Likelihood ratio test statistic",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/multiple-logistic-regression#def-nested-regression",
@@ -5941,7 +6355,7 @@
    "kind": "def",
    "title": "Nested regression models",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/multiple-logistic-regression#def-partial-residual",
@@ -5951,7 +6365,7 @@
    "kind": "def",
    "title": "Partial residual",
    "external": false,
-   "position": 26
+   "position": 31
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-chisq-logistic",
@@ -5961,7 +6375,7 @@
    "kind": "def",
    "title": "Pearson chi-squared statistic for covariate patterns",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/multiple-logistic-regression#def-pearson-residual",
@@ -5971,7 +6385,7 @@
    "kind": "def",
    "title": "Pearson residual, chi-squared residual",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/multiple-logistic-regression#def-response-residual-logistic",
@@ -5981,7 +6395,7 @@
    "kind": "def",
    "title": "Response residual",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-deviance-residual",
@@ -5991,7 +6405,7 @@
    "kind": "def",
    "title": "Standardized deviance residual",
    "external": false,
-   "position": 22
+   "position": 27
   },
   {
    "id": "rme/multiple-logistic-regression#def-standardized-pearson-residual",
@@ -6001,7 +6415,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/multiple-logistic-regression#def-weighted-hat-matrix-glm",
@@ -6010,6 +6424,16 @@
    "div": "def-weighted-hat-matrix-glm",
    "kind": "def",
    "title": "Weighted hat matrix for a GLM",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "prp-ungrouped-pearson-resid",
+   "kind": "prp",
+   "title": "The Pearson residual of one binary outcome is determined by the outcome and the estimated odds",
    "external": false,
    "position": 18
   },
@@ -6021,7 +6445,27 @@
    "kind": "thm",
    "title": "The variance of a binned residual is the sum of the outcomes' variances over the squared bin size",
    "external": false,
+   "position": 30
+  },
+  {
+   "id": "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "thm-deviance-pearson-resid",
+   "kind": "thm",
+   "title": "The deviance residual is a Pearson residual with another probability in its standard error",
+   "external": false,
    "position": 25
+  },
+  {
+   "id": "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "site": "rme",
+   "page": "multiple-logistic-regression",
+   "div": "thm-ungrouped-deviance-fitted",
+   "kind": "thm",
+   "title": "The deviance of ungrouped binary data is determined by the fitted probabilities",
+   "external": false,
+   "position": 10
   },
   {
    "id": "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -6351,7 +6795,7 @@
    "kind": "cor",
    "title": "A constant conditional risk ratio equals the causal marginal risk ratio",
    "external": false,
-   "position": 36
+   "position": 29
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-full-sample-pm",
@@ -6361,47 +6805,7 @@
    "kind": "cor",
    "title": "Full-sample predictive margin estimates the causal marginal risk",
    "external": false,
-   "position": 22
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-difference-independent",
-   "kind": "cor",
-   "title": "Under an identity link, leaving out an independent covariate does not change a difference in means",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-independent",
-   "kind": "cor",
-   "title": "Under an identity link, leaving out an independent covariate does not change the slope",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-nonindep",
-   "kind": "cor",
-   "title": "The marginal slope adds a term for the other covariate",
-   "external": false,
-   "position": 4
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep-interaction",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "cor-marginal-slope-nonindep-interaction",
-   "kind": "cor",
-   "title": "An interaction can make the marginal slope change with the covariate",
-   "external": false,
-   "position": 6
+   "position": 15
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-observed-equals-causal",
@@ -6411,7 +6815,7 @@
    "kind": "cor",
    "title": "Observed and causal marginal risks are equal without confounding",
    "external": false,
-   "position": 17
+   "position": 10
   },
   {
    "id": "rme/odds-ratio-alternatives#def-bootstrap-marginal-rd",
@@ -6421,7 +6825,7 @@
    "kind": "def",
    "title": "Bootstrap algorithm for a marginal risk difference",
    "external": false,
-   "position": 28
+   "position": 21
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rd",
@@ -6431,7 +6835,7 @@
    "kind": "def",
    "title": "Causal marginal risk difference, CMRD, causal risk difference",
    "external": false,
-   "position": 27
+   "position": 20
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-risk",
@@ -6441,7 +6845,7 @@
    "kind": "def",
    "title": "Causal marginal risk, counterfactual risk, potential probability, potential marginal risk",
    "external": false,
-   "position": 14
+   "position": 7
   },
   {
    "id": "rme/odds-ratio-alternatives#def-causal-marginal-rr",
@@ -6451,7 +6855,7 @@
    "kind": "def",
    "title": "Causal marginal risk ratio, CMRR, causal risk ratio",
    "external": false,
-   "position": 30
+   "position": 23
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility",
@@ -6461,7 +6865,7 @@
    "kind": "def",
    "title": "Collapsibility",
    "external": false,
-   "position": 31
+   "position": 24
   },
   {
    "id": "rme/odds-ratio-alternatives#def-collapsibility-bias",
@@ -6471,7 +6875,7 @@
    "kind": "def",
    "title": "Collapsibility bias",
    "external": false,
-   "position": 32
+   "position": 25
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-predicted-risk",
@@ -6481,7 +6885,7 @@
    "kind": "def",
    "title": "Conditional predicted risk, conditional risk",
    "external": false,
-   "position": 7
+   "position": 0
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-rd",
@@ -6491,7 +6895,7 @@
    "kind": "def",
    "title": "Conditional risk difference",
    "external": false,
-   "position": 9
+   "position": 2
   },
   {
    "id": "rme/odds-ratio-alternatives#def-cond-rrr",
@@ -6501,7 +6905,7 @@
    "kind": "def",
    "title": "Conditional risk ratio",
    "external": false,
-   "position": 10
+   "position": 3
   },
   {
    "id": "rme/odds-ratio-alternatives#def-full-sample-predictive-margin",
@@ -6511,7 +6915,7 @@
    "kind": "def",
    "title": "Full-sample predictive margin",
    "external": false,
-   "position": 21
+   "position": 14
   },
   {
    "id": "rme/odds-ratio-alternatives#def-g-computation",
@@ -6521,7 +6925,7 @@
    "kind": "def",
    "title": "G-computation, g-formula",
    "external": false,
-   "position": 18
+   "position": 11
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rd",
@@ -6531,7 +6935,7 @@
    "kind": "def",
    "title": "Observed marginal risk difference, OMRD, associational risk difference",
    "external": false,
-   "position": 26
+   "position": 19
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-risk",
@@ -6541,7 +6945,7 @@
    "kind": "def",
    "title": "Observed marginal risk",
    "external": false,
-   "position": 11
+   "position": 4
   },
   {
    "id": "rme/odds-ratio-alternatives#def-observed-marginal-rr",
@@ -6551,7 +6955,7 @@
    "kind": "def",
    "title": "Observed marginal risk ratio, OMRR, associational risk ratio",
    "external": false,
-   "position": 29
+   "position": 22
   },
   {
    "id": "rme/odds-ratio-alternatives#def-potential-mean",
@@ -6561,7 +6965,7 @@
    "kind": "def",
    "title": "Potential mean, mean potential outcome",
    "external": false,
-   "position": 13
+   "position": 6
   },
   {
    "id": "rme/odds-ratio-alternatives#def-predictive-margins",
@@ -6571,7 +6975,7 @@
    "kind": "def",
    "title": "Predictive margins",
    "external": false,
-   "position": 20
+   "position": 13
   },
   {
    "id": "rme/odds-ratio-alternatives#def-subgroup-predictive-margin",
@@ -6581,7 +6985,7 @@
    "kind": "def",
    "title": "Exposed-subgroup predictive margin",
    "external": false,
-   "position": 23
+   "position": 16
   },
   {
    "id": "rme/odds-ratio-alternatives#lem-subgroup-pm-proportion",
@@ -6591,7 +6995,7 @@
    "kind": "lem",
    "title": "The exposed-subgroup predictive margin is the observed proportion of events",
    "external": false,
-   "position": 25
+   "position": 18
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk",
@@ -6601,7 +7005,7 @@
    "kind": "thm",
    "title": "The causal marginal risk is an expectation over the whole population",
    "external": false,
-   "position": 16
+   "position": 9
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-marginal-risk-equals-mean",
@@ -6611,7 +7015,7 @@
    "kind": "thm",
    "title": "The causal marginal risk equals the potential mean",
    "external": false,
-   "position": 15
+   "position": 8
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-causal-rr-weighted-average",
@@ -6621,7 +7025,7 @@
    "kind": "thm",
    "title": "The causal marginal risk ratio is a weighted average of the conditional risk ratios",
    "external": false,
-   "position": 35
+   "position": 28
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-collapsibility",
@@ -6631,7 +7035,7 @@
    "kind": "thm",
    "title": "The causal marginal risk difference is collapsible",
    "external": false,
-   "position": 33
+   "position": 26
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-g-computation-consistency",
@@ -6641,7 +7045,7 @@
    "kind": "thm",
    "title": "G-computation is consistent for the causal marginal risk",
    "external": false,
-   "position": 19
+   "position": 12
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-cond-risk",
@@ -6651,7 +7055,7 @@
    "kind": "thm",
    "title": "Under logistic regression, the conditional risk is the expit of the linear predictor",
    "external": false,
-   "position": 8
+   "position": 1
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
@@ -6661,37 +7065,7 @@
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
    "external": false,
-   "position": 37
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-identity",
-   "kind": "thm",
-   "title": "Under an identity link, the marginal mean needs only the mean of the other covariate",
-   "external": false,
-   "position": 0
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-nonindep",
-   "kind": "thm",
-   "title": "An identity link keeps the marginal mean linear",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "site": "rme",
-   "page": "odds-ratio-alternatives",
-   "div": "thm-marginal-mean-nonindep-interaction",
-   "kind": "thm",
-   "title": "An interaction can make the marginal mean quadratic",
-   "external": false,
-   "position": 5
+   "position": 30
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
@@ -6701,7 +7075,7 @@
    "kind": "thm",
    "title": "The observed marginal risk is a conditional expectation",
    "external": false,
-   "position": 12
+   "position": 5
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-observed-risk-collapsible",
@@ -6711,7 +7085,7 @@
    "kind": "thm",
    "title": "The observed marginal risk is collapsible over a covariate that is independent of the exposure",
    "external": false,
-   "position": 34
+   "position": 27
   },
   {
    "id": "rme/odds-ratio-alternatives#thm-subgroup-pm",
@@ -6721,7 +7095,77 @@
    "kind": "thm",
    "title": "Exposed-subgroup predictive margin estimates the observed marginal risk",
    "external": false,
-   "position": 24
+   "position": 17
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-difference-independent",
+   "kind": "cor",
+   "title": "Under an identity link, leaving out an independent covariate does not change a difference in means",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-independent",
+   "kind": "cor",
+   "title": "Under an identity link, leaving out an independent covariate does not change the slope",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-nonindep",
+   "kind": "cor",
+   "title": "The marginal slope adds a term for the other covariate",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/odds-ratio-objections#cor-marginal-slope-nonindep-interaction",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "cor-marginal-slope-nonindep-interaction",
+   "kind": "cor",
+   "title": "An interaction can make the marginal slope change with the covariate",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-identity",
+   "kind": "thm",
+   "title": "Under an identity link, the marginal mean needs only the mean of the other covariate",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-nonindep",
+   "kind": "thm",
+   "title": "An identity link keeps the marginal mean linear",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "site": "rme",
+   "page": "odds-ratio-objections",
+   "div": "thm-marginal-mean-nonindep-interaction",
+   "kind": "thm",
+   "title": "An interaction can make the marginal mean quadratic",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",
@@ -7264,6 +7708,16 @@
    "position": 4
   },
   {
+   "id": "rme/predictor-selection#cor-adjustment-precision",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "cor-adjustment-precision",
+   "kind": "cor",
+   "title": "Adjustment is more precise exactly when the residual variance shrinks by more than the variance inflation factor",
+   "external": false,
+   "position": 17
+  },
+  {
    "id": "rme/predictor-selection#cor-balanced-accuracy-ranking",
    "site": "rme",
    "page": "predictor-selection",
@@ -7272,6 +7726,16 @@
    "title": "The model with the larger Youden's J has the larger balanced accuracy",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "rme/predictor-selection#cor-collinear-adjustment",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "cor-collinear-adjustment",
+   "kind": "cor",
+   "title": "Collinearity between two adjustment variables is harmless to the estimate for the primary predictor",
+   "external": false,
+   "position": 19
   },
   {
    "id": "rme/predictor-selection#def-c-index",
@@ -7394,6 +7858,16 @@
    "position": 3
   },
   {
+   "id": "rme/predictor-selection#thm-adjusted-se-ratio",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "thm-adjusted-se-ratio",
+   "kind": "thm",
+   "title": "Adjustment multiplies the squared standard error by a ratio of residual variances and by the variance inflation factor",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "rme/predictor-selection#thm-balanced-accuracy-youden",
    "site": "rme",
    "page": "predictor-selection",
@@ -7412,6 +7886,16 @@
    "title": "Leaving out a covariate with a small slope improves prediction",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "rme/predictor-selection#thm-recode-adjustment",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "thm-recode-adjustment",
+   "kind": "thm",
+   "title": "The estimated coefficient of the primary predictor is the same after an invertible change of the adjustment variables",
+   "external": false,
+   "position": 18
   },
   {
    "id": "rme/predictor-selection#thm-vif-variance",
@@ -7924,6 +8408,16 @@
    "position": 4
   },
   {
+   "id": "rme/spatial-statistics#thm-gls-weighted-mean",
+   "site": "rme",
+   "page": "spatial-statistics",
+   "div": "thm-gls-weighted-mean",
+   "kind": "thm",
+   "title": "The generalized least squares mean of uncorrelated outcomes is a weighted average",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "rme/spatial-statistics#thm-morans-i-mean",
    "site": "rme",
    "page": "spatial-statistics",
@@ -7934,6 +8428,16 @@
    "position": 3
   },
   {
+   "id": "rme/study-designs#cor-or-outcome-sampling",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "cor-or-outcome-sampling",
+   "kind": "cor",
+   "title": "The odds ratio is unchanged when sampling depends only on the outcome",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/study-designs#def-case-cohort",
    "site": "rme",
    "page": "study-designs",
@@ -7941,7 +8445,7 @@
    "kind": "def",
    "title": "Case-cohort sampling",
    "external": false,
-   "position": 2
+   "position": 5
   },
   {
    "id": "rme/study-designs#def-case-noncase",
@@ -7961,7 +8465,7 @@
    "kind": "def",
    "title": "Conditional logistic regression",
    "external": false,
-   "position": 10
+   "position": 13
   },
   {
    "id": "rme/study-designs#def-incidence-density-sampling",
@@ -7971,7 +8475,7 @@
    "kind": "def",
    "title": "Incidence-density sampling",
    "external": false,
-   "position": 4
+   "position": 7
   },
   {
    "id": "rme/study-designs#def-matched-conditional-lik",
@@ -7981,7 +8485,7 @@
    "kind": "def",
    "title": "Conditional likelihood for matched sets",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "rme/study-designs#def-matched-set",
@@ -7991,7 +8495,7 @@
    "kind": "def",
    "title": "Matched set",
    "external": false,
-   "position": 6
+   "position": 9
   },
   {
    "id": "rme/study-designs#def-prevalence-ratio",
@@ -8001,7 +8505,7 @@
    "kind": "def",
    "title": "Prevalence ratio",
    "external": false,
-   "position": 12
+   "position": 16
   },
   {
    "id": "rme/study-designs#def-set-logistic",
@@ -8011,7 +8515,7 @@
    "kind": "def",
    "title": "Logistic model for matched sets",
    "external": false,
-   "position": 7
+   "position": 10
   },
   {
    "id": "rme/study-designs#def-swimmer-plot",
@@ -8024,6 +8528,16 @@
    "position": 0
   },
   {
+   "id": "rme/study-designs#prp-odds-sampled",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "prp-odds-sampled",
+   "kind": "prp",
+   "title": "The odds in a sample are the population odds times a ratio of sampling probabilities",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "rme/study-designs#thm-case-cohort",
    "site": "rme",
    "page": "study-designs",
@@ -8031,7 +8545,7 @@
    "kind": "thm",
    "title": "Case-cohort sampling gives the risk ratio",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "rme/study-designs#thm-incidence-density-sampling",
@@ -8041,7 +8555,7 @@
    "kind": "thm",
    "title": "Incidence-density sampling gives the rate ratio",
    "external": false,
-   "position": 5
+   "position": 8
   },
   {
    "id": "rme/study-designs#thm-matched-pairs-or",
@@ -8051,7 +8565,7 @@
    "kind": "thm",
    "title": "The conditional odds ratio for matched pairs is a ratio of discordant pairs",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/study-designs#thm-matched-set-prob",
@@ -8061,7 +8575,17 @@
    "kind": "thm",
    "title": "Given one case per set, the case probabilities don't depend on the set intercept term",
    "external": false,
-   "position": 8
+   "position": 11
+  },
+  {
+   "id": "rme/study-designs#thm-or-sampled",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "thm-or-sampled",
+   "kind": "thm",
+   "title": "The odds ratio in a sample is the population odds ratio times a sampling factor",
+   "external": false,
+   "position": 3
   },
   {
    "id": "rme/study-designs#thm-prevalence-odds",
@@ -8071,7 +8595,17 @@
    "kind": "thm",
    "title": "Prevalence odds are the rate of new cases times the mean duration",
    "external": false,
-   "position": 13
+   "position": 17
+  },
+  {
+   "id": "rme/study-designs#thm-set-indicator-or",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "thm-set-indicator-or",
+   "kind": "thm",
+   "title": "With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate",
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/categorical-tests#def-odds-ratio",
@@ -8356,6 +8890,10 @@
  ],
  "edges": [
   [
+   "rme/Intro-to-GLMs#def-causal-inference",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
    "rme/Intro-to-GLMs#def-cloglog-link",
    "rme/Intro-to-GLMs#def-link-function"
   ],
@@ -8560,6 +9098,10 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
+   "rme/Linear-models-overview#lem-linreg-ssd-expanded",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
    "rme/Linear-models-overview#prp-linreg-loglik-i",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -8576,8 +9118,40 @@
    "rme/Linear-models-overview#def-lm-general-form"
   ],
   [
+   "rme/Linear-models-overview#prp-linreg-ssd-gradient",
+   "rme/Linear-models-overview#lem-linreg-ssd-expanded"
+  ],
+  [
+   "rme/Linear-models-overview#prp-numeric-coding-steps",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
    "rme/Linear-models-overview#prp-predicted-value-linear",
    "rme/Linear-models-overview#def-predicted-value"
+  ],
+  [
+   "rme/Linear-models-overview#prp-stratified-interaction",
+   "rme/Intro-to-GLMs#def-interaction"
+  ],
+  [
+   "rme/Linear-models-overview#prp-stratified-interaction",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-cell-means-ols",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-cell-means-ols",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Linear-models-overview#thm-cell-means-ols",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Linear-models-overview#thm-cell-means-ols",
+   "rme/Linear-models-overview#def-cell-means-parametrization"
   ],
   [
    "rme/Linear-models-overview#thm-intxn-two-readings",
@@ -9176,6 +9750,30 @@
    "rme/binary-outcome-link-functions#def-log-binomial-model"
   ],
   [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance",
+   "rme/binary-outcome-link-functions#def-log-binomial-model"
+  ],
+  [
    "rme/building-cox-models#cor-fine-gray-cif",
    "rme/building-cox-models#def-cumulative-incidence"
   ],
@@ -9442,6 +10040,58 @@
   [
    "rme/building-cox-models#thm-martingale-sum",
    "rme/proportional-hazards-models#def-base-cuhaz"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/building-cox-models#def-cause-specific-hazard"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/building-cox-models#def-cumulative-incidence"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/building-cox-models#def-cumulative-incidence"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-km-cif",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
    "rme/building-cox-models#thm-ph-time-interaction-hr",
@@ -9836,6 +10486,46 @@
    "rme/proportional-hazards-models#thm-ph-surv"
   ],
   [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#def-backdoor-criterion"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#def-consistency"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#def-exchangeability"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#def-positivity"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#def-potential-outcomes"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#prp-backdoor-exchangeability"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/causal-inference#thm-standardization"
+  ],
+  [
+   "rme/causal-inference#cor-backdoor-adjustment",
+   "rme/odds-ratio-alternatives#def-potential-mean"
+  ],
+  [
    "rme/causal-inference#def-ate",
    "rme/causal-inference#def-individual-causal-effect"
   ],
@@ -10130,6 +10820,22 @@
   [
    "rme/causal-inference#lem-reliability-ratio",
    "rme/causal-inference#def-reliability-ratio"
+  ],
+  [
+   "rme/causal-inference#prp-backdoor-exchangeability",
+   "cie/causal-diagrams#def-dag"
+  ],
+  [
+   "rme/causal-inference#prp-backdoor-exchangeability",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/causal-inference#prp-backdoor-exchangeability",
+   "rme/causal-inference#def-backdoor-criterion"
+  ],
+  [
+   "rme/causal-inference#prp-backdoor-exchangeability",
+   "rme/causal-inference#def-potential-outcomes"
   ],
   [
    "rme/causal-inference#prp-pseudo-population-balance",
@@ -11576,6 +12282,30 @@
    "rme/generalized-additive-models#def-spline"
   ],
   [
+   "rme/hers-linear-models#cor-ci-invertible-change",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/hers-linear-models#cor-ci-invertible-change",
+   "rme/hers-linear-models#thm-se-invertible-change"
+  ],
+  [
+   "rme/hers-linear-models#cor-ci-invertible-change",
+   "rme/linear-models-inference#thm-ci-mean"
+  ],
+  [
+   "rme/hers-linear-models#cor-pi-invertible-change",
+   "rme/hers-linear-models#cor-ci-invertible-change"
+  ],
+  [
+   "rme/hers-linear-models#cor-pi-invertible-change",
+   "rme/hers-linear-models#thm-se-invertible-change"
+  ],
+  [
+   "rme/hers-linear-models#cor-pi-invertible-change",
+   "rme/linear-models-inference#thm-prediction-interval"
+  ],
+  [
    "rme/hers-linear-models#def-emmean",
    "rme/Linear-models-overview#def-fitted-value"
   ],
@@ -11592,12 +12322,36 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
+   "rme/hers-linear-models#prp-mean-invertible-change",
+   "rme/hers-linear-models#thm-ols-invertible-change"
+  ],
+  [
    "rme/hers-linear-models#thm-emmean-lincom",
    "rme/Linear-models-overview#def-fitted-value"
   ],
   [
    "rme/hers-linear-models#thm-emmean-lincom",
    "rme/hers-linear-models#def-emmean"
+  ],
+  [
+   "rme/hers-linear-models#thm-ols-invertible-change",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/hers-linear-models#thm-se-invertible-change",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/hers-linear-models#thm-se-invertible-change",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/hers-linear-models#thm-se-invertible-change",
+   "rme/hers-linear-models#prp-mean-invertible-change"
+  ],
+  [
+   "rme/hers-linear-models#thm-se-invertible-change",
+   "rme/linear-models-inference#thm-est-se-mean"
   ],
   [
    "rme/incomplete-data#def-between-variance",
@@ -11692,6 +12446,66 @@
    "rme/incomplete-data#def-complete-case"
   ],
   [
+   "rme/incomplete-data#thm-delta-shift",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-delta-shift",
+   "rme/incomplete-data#def-delta-adjustment"
+  ],
+  [
+   "rme/incomplete-data#thm-delta-shift",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/causal-inference#def-population-slope"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/incomplete-data#def-mcar"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-with-outcome",
+   "rme/incomplete-data#def-observation-indicator"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/causal-inference#def-population-slope"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/incomplete-data#def-imputation"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/incomplete-data#def-mcar"
+  ],
+  [
+   "rme/incomplete-data#thm-impute-without-outcome",
+   "rme/incomplete-data#def-observation-indicator"
+  ],
+  [
    "rme/incomplete-data#thm-ipw-missing",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -11760,6 +12574,14 @@
    "rme/linear-model-diagnostics#def-resid-fitted"
   ],
   [
+   "rme/independence-diagnostics#prp-ar1-error-correlation",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/independence-diagnostics#prp-ar1-error-correlation",
+   "rme/independence-diagnostics#def-autoregressive-errors"
+  ],
+  [
    "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "pds/random-variables#def-distribution"
   ],
@@ -11802,6 +12624,18 @@
   [
    "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "rme/independence-diagnostics#thm-slope-variance-ar1",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/independence-diagnostics#thm-slope-variance-ar1",
+   "rme/independence-diagnostics#def-covariate-autocorrelation"
+  ],
+  [
+   "rme/independence-diagnostics#thm-slope-variance-ar1",
+   "rme/independence-diagnostics#prp-ar1-error-correlation"
   ],
   [
    "rme/intro-multilevel-models#cor-icc",
@@ -11921,7 +12755,7 @@
   ],
   [
    "rme/intro-multilevel-models#def-icc",
-   "pds/variance-covariance#def-correlation"
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/intro-multilevel-models#def-icc",
@@ -11984,8 +12818,16 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
+   "rme/intro-multilevel-models#def-one-way-mean-squares",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/intro-multilevel-models#def-one-way-mean-squares",
+   "rme/intro-multilevel-models#def-one-way-re"
+  ],
+  [
    "rme/intro-multilevel-models#def-one-way-re",
-   "pds/independence#def-indpt"
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/intro-multilevel-models#def-one-way-re",
@@ -12022,6 +12864,10 @@
   [
    "rme/intro-multilevel-models#def-variance-components",
    "rme/intro-multilevel-models#def-one-way-re"
+  ],
+  [
+   "rme/intro-multilevel-models#def-variance-components",
+   "rme/intro-multilevel-models#def-random-effect"
   ],
   [
    "rme/intro-multilevel-models#def-varying-intercept",
@@ -12094,6 +12940,14 @@
   [
    "rme/intro-multilevel-models#prp-group-odds-range",
    "rme/intro-multilevel-models#prp-group-odds"
+  ],
+  [
+   "rme/intro-multilevel-models#prp-pooling-weight-size",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/intro-multilevel-models#prp-pooling-weight-size",
+   "rme/intro-multilevel-models#thm-partial-pooling"
   ],
   [
    "rme/intro-multilevel-models#prp-re-indpt",
@@ -12177,11 +13031,19 @@
   ],
   [
    "rme/intro-multilevel-models#thm-ems-one-way",
+   "rme/intro-multilevel-models#def-one-way-mean-squares"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-ems-one-way",
    "rme/intro-multilevel-models#def-one-way-re"
   ],
   [
    "rme/intro-multilevel-models#thm-ems-within",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/intro-multilevel-models#thm-ems-within",
+   "rme/intro-multilevel-models#def-one-way-mean-squares"
   ],
   [
    "rme/intro-multilevel-models#thm-ems-within",
@@ -12232,6 +13094,22 @@
    "rme/intro-multilevel-models#def-random-effect"
   ],
   [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival"
+  ],
+  [
    "rme/intro-to-survival-analysis#cor-mle-exp-mean",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -12242,6 +13120,14 @@
   [
    "rme/intro-to-survival-analysis#cor-mle-exp-mean",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring"
   ],
   [
    "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -12336,6 +13222,14 @@
    "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
    "rme/intro-to-survival-analysis#prp-exp-score",
    "rme/intro-to-survival-analysis#def-right-censor"
   ],
@@ -12348,6 +13242,62 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#thm-hazard-dens-surv"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#thm-hazard-dens-surv"
+  ],
+  [
    "rme/intro-to-survival-analysis#prp-median-survival-continuous",
    "rme/intro-to-survival-analysis#def-median-survival"
   ],
@@ -12357,6 +13307,18 @@
   ],
   [
    "rme/intro-to-survival-analysis#prp-median-survival-continuous",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-observed-event-risk",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-observed-event-risk",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-observed-event-risk",
    "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
@@ -12406,6 +13368,30 @@
   [
    "rme/intro-to-survival-analysis#thm-kappa-complement",
    "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-known-status-risk",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-known-status-risk",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-known-status-risk",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status"
   ],
   [
    "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -12601,7 +13587,15 @@
   ],
   [
    "rme/linear-model-diagnostics#def-signal",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-signal",
    "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-signal",
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/linear-model-diagnostics#def-stred",
@@ -12776,6 +13770,26 @@
    "rme/linear-models-fit-and-selection#thm-gaussian-deviance"
   ],
   [
+   "rme/linear-models-fit-and-selection#cor-lrt-partial-F-limit",
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-lrt-partial-F-limit",
+   "rme/linear-models-fit-and-selection#thm-lrt-from-partial-F"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-partial-F-from-deviance-no-replicates",
+   "rme/linear-models-fit-and-selection#cor-gaussian-deviance-no-replicates"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-partial-F-from-deviance-no-replicates",
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#cor-partial-F-from-deviance-no-replicates",
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance"
+  ],
+  [
    "rme/linear-models-fit-and-selection#cor-r2-added-predictors",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -12853,7 +13867,19 @@
   ],
   [
    "rme/linear-models-fit-and-selection#def-partial-F-statistic",
-   "sds/correlation-regression#def-rss"
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic",
+   "rme/linear-models-fit-and-selection#def-full-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic",
+   "rme/linear-models-fit-and-selection#def-reduced-model"
   ],
   [
    "rme/linear-models-fit-and-selection#def-reduced-model",
@@ -12921,6 +13947,42 @@
   ],
   [
    "rme/linear-models-fit-and-selection#thm-gaussian-deviance",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-lrt-from-partial-F",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-lrt-from-partial-F",
+   "rme/linear-models-fit-and-selection#def-nested-lm"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-lrt-from-partial-F",
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "rme/linear-models-fit-and-selection#def-nested-lm"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
+   "rme/linear-models-fit-and-selection#def-partial-F-statistic"
+  ],
+  [
+   "rme/linear-models-fit-and-selection#thm-partial-F-from-deviance",
    "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
   [
@@ -13380,6 +14442,62 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
+   "rme/logistic-regression#thm-logistic-case-control",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/logistic-regression#thm-logistic-case-control",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/logistic-regression#thm-logistic-case-control",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/logistic-regression#thm-logistic-case-control",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/logistic-regression#thm-logistic-case-control",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
+   "rme/multiple-logistic-regression#def-deviance-residual-logistic"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
+   "rme/multiple-logistic-regression#def-pearson-residual"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
+   "rme/multiple-logistic-regression#thm-deviance-pearson-resid"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/binary-outcome-associations#thm-est-odds"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/multiple-logistic-regression#def-pearson-chisq-logistic"
+  ],
+  [
+   "rme/multiple-logistic-regression#cor-ungrouped-pearson-null",
+   "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid"
+  ],
+  [
    "rme/multiple-logistic-regression#cor-wcgs-age-or",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -13632,12 +14750,76 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
+   "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#prp-ungrouped-pearson-resid",
+   "rme/multiple-logistic-regression#def-pearson-residual"
+  ],
+  [
    "rme/multiple-logistic-regression#thm-binned-residual-variance",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/multiple-logistic-regression#thm-binned-residual-variance",
    "rme/multiple-logistic-regression#def-binned-residual"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
+   "rme/linear-models-fit-and-selection#def-saturated-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-deviance-pearson-resid",
+   "rme/multiple-logistic-regression#def-deviance-residual-logistic"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/fitting-logistic-regression-models#thm-logistic-score-equations"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/linear-models-fit-and-selection#def-deviance"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/linear-models-fit-and-selection#def-subject-specific-saturated-model"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/linear-models-fit-and-selection#thm-ungrouped-binary-deviance"
+  ],
+  [
+   "rme/multiple-logistic-regression#thm-ungrouped-deviance-fitted",
+   "rme/logistic-regression#def-logistic-regression"
   ],
   [
    "rme/multiple-logistic-regression#thm-wcgs-age-slope",
@@ -13926,38 +15108,6 @@
   [
    "rme/odds-ratio-alternatives#cor-full-sample-pm",
    "rme/odds-ratio-alternatives#thm-g-computation-consistency"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/Intro-to-GLMs#def-outcome"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-difference-independent",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-independent",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep"
-  ],
-  [
-   "rme/odds-ratio-alternatives#cor-marginal-slope-nonindep-interaction",
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction"
   ],
   [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
@@ -14360,42 +15510,6 @@
    "rme/logistic-regression#def-logistic-regression"
   ],
   [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-identity",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/Intro-to-GLMs#def-predictors"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/Intro-to-GLMs#def-interaction-term"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/Intro-to-GLMs#def-link-function"
-  ],
-  [
-   "rme/odds-ratio-alternatives#thm-marginal-mean-nonindep-interaction",
-   "rme/binary-outcome-associations#def-risk-epi"
-  ],
-  [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -14442,6 +15556,74 @@
   [
    "rme/odds-ratio-alternatives#thm-subgroup-pm",
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-difference-independent",
+   "rme/odds-ratio-objections#thm-marginal-mean-identity"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-independent",
+   "rme/odds-ratio-objections#thm-marginal-mean-identity"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep",
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep"
+  ],
+  [
+   "rme/odds-ratio-objections#cor-marginal-slope-nonindep-interaction",
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-identity",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/Intro-to-GLMs#def-interaction-term"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/Intro-to-GLMs#def-link-function"
+  ],
+  [
+   "rme/odds-ratio-objections#thm-marginal-mean-nonindep-interaction",
+   "rme/binary-outcome-associations#def-risk-epi"
   ],
   [
    "rme/overdispersion-excess-zeros#cor-hurdle-dispersion",
@@ -15024,12 +16206,36 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/predictor-selection#cor-adjustment-precision",
+   "rme/predictor-selection#thm-adjusted-se-ratio"
+  ],
+  [
    "rme/predictor-selection#cor-balanced-accuracy-ranking",
    "rme/predictor-selection#def-youden-j"
   ],
   [
    "rme/predictor-selection#cor-balanced-accuracy-ranking",
    "rme/predictor-selection#thm-balanced-accuracy-youden"
+  ],
+  [
+   "rme/predictor-selection#cor-collinear-adjustment",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/predictor-selection#cor-collinear-adjustment",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/predictor-selection#cor-collinear-adjustment",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/predictor-selection#cor-collinear-adjustment",
+   "rme/linear-model-diagnostics#thm-ols-resid-orthogonal"
+  ],
+  [
+   "rme/predictor-selection#cor-collinear-adjustment",
+   "rme/predictor-selection#thm-recode-adjustment"
   ],
   [
    "rme/predictor-selection#def-c-index",
@@ -15128,12 +16334,56 @@
    "rme/Linear-models-overview#def-lm-general-form"
   ],
   [
+   "rme/predictor-selection#thm-adjusted-se-ratio",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/predictor-selection#thm-adjusted-se-ratio",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/predictor-selection#thm-adjusted-se-ratio",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/predictor-selection#thm-adjusted-se-ratio",
+   "rme/predictor-selection#def-vif"
+  ],
+  [
    "rme/predictor-selection#thm-balanced-accuracy-youden",
    "rme/predictor-selection#def-youden-j"
   ],
   [
    "rme/predictor-selection#thm-omit-weak-covariate",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/predictor-selection#thm-recode-adjustment",
+   "rme/predictor-selection#def-vif"
   ],
   [
    "rme/predictor-selection#thm-vif-variance",
@@ -15593,6 +16843,14 @@
   ],
   [
    "rme/proportional-hazards-models#thm-population-hazard",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-population-hazard",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/proportional-hazards-models#thm-population-hazard",
    "rme/intro-to-survival-analysis#thm-hazard-dens-surv"
   ],
   [
@@ -15636,12 +16894,28 @@
    "rme/spatial-statistics#def-exponential-correlation"
   ],
   [
+   "rme/spatial-statistics#thm-gls-weighted-mean",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/spatial-statistics#thm-gls-weighted-mean",
+   "rme/spatial-statistics#def-gls"
+  ],
+  [
    "rme/spatial-statistics#thm-morans-i-mean",
    "rme/spatial-statistics#def-morans-i"
   ],
   [
    "rme/spatial-statistics#thm-morans-i-mean",
    "rme/spatial-statistics#def-spatial-weights"
+  ],
+  [
+   "rme/study-designs#cor-or-outcome-sampling",
+   "rme/binary-outcome-associations#def-disease-OR"
+  ],
+  [
+   "rme/study-designs#cor-or-outcome-sampling",
+   "rme/study-designs#thm-or-sampled"
   ],
   [
    "rme/study-designs#def-conditional-logistic",
@@ -15682,6 +16956,14 @@
   [
    "rme/study-designs#def-set-logistic",
    "rme/study-designs#def-matched-set"
+  ],
+  [
+   "rme/study-designs#prp-odds-sampled",
+   "rme/binary-outcome-associations#def-c-odds"
+  ],
+  [
+   "rme/study-designs#prp-odds-sampled",
+   "rme/binary-outcome-associations#def-odds"
   ],
   [
    "rme/study-designs#thm-case-cohort",
@@ -15732,10 +17014,63 @@
    "rme/study-designs#def-set-logistic"
   ],
   [
+   "rme/study-designs#thm-or-sampled",
+   "rme/binary-outcome-associations#def-disease-OR"
+  ],
+  [
+   "rme/study-designs#thm-or-sampled",
+   "rme/study-designs#prp-odds-sampled"
+  ],
+  [
    "rme/study-designs#thm-prevalence-odds",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/binary-outcome-associations#def-expit"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/binary-outcome-associations#def-logodds"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/logistic-regression#cor-deriv-expit"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/study-designs#def-conditional-logistic"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/study-designs#def-matched-set"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/study-designs#def-set-logistic"
+  ],
+  [
+   "rme/study-designs#thm-set-indicator-or",
+   "rme/study-designs#thm-matched-pairs-or"
   ]
  ],
  "cycles": [],
- "forwardReferences": []
+ "forwardReferences": [
+  [
+   "rme/Intro-to-GLMs#def-causal-inference",
+   "rme/Intro-to-GLMs#def-outcome"
+  ]
+ ]
 }

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 11:08:22 (UTC)
+Last modified: 2026-12-30: 22:38:04 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -366,6 +366,192 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > > [![Three points with horizontal 95% confidence intervals, one for each model. All three points sit at a risk ratio of about 2.1. The Poisson interval is slightly wider than the log-binomial and modified Poisson intervals, which look the same.](binary-outcome-link-functions_files/figure-html/unnamed-chunk-10-1.png)](binary-outcome-link-functions_files/figure-html/unnamed-chunk-10-1.png "Figure 2.1: Age-adjusted risk ratios of coronary heart disease for Type A against Type B behavior, with 95% confidence intervals. The horizontal axis is logarithmic, so that each estimate sits in the middle of its interval,  and its tick marks are half a unit apart, which keeps the numbers from crowding.")
 > >
 > > Figure 2.1: Age-adjusted [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The horizontal axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so that each estimate sits in the middle of its interval, and its tick marks are half a unit apart, which keeps the numbers from crowding.
+
+> **NOTE:**
+>
+> **Theorem 2.1 (The Poisson variance of a log risk ratio is the log-binomial variance plus 1 over each group size)** There are two groups of people, group 1 and group 0. Suppose that a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) between people, and that group $g$ has ${n_{g}}$ people. Suppose that $s_g$ people in group $g$ have the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), and that each group has people with the event and people without it. Fit a [log-binomial model](#def-log-binomial-model) and a [Poisson regression model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) with the group as the only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Both models [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the same [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\hat{\pi}_g = s_g / {n_{g}}$ in each group. Let $V_{\text{B}}$ and $V_{\text{P}}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) from the log-binomial model and from the [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression). The [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) variance $V_{\text{P}}$ is the log-binomial variance $V_{\text{B}}$ plus 1 divided by the size of each group:
+>
+> $$V_{\text{P}} = V_{\text{B}} + \frac{1}{{n_{1}}} + \frac{1}{{n_{0}}} \tag{2.1}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\eta_g$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in group $g$. Each group has its own $\eta_g$, so each group can be [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) alone.
+>
+> The [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) comes first. A person with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ adds $y\eta_g - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y!\right\}\mathclose{}}$ to the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). The last term is 0, because $y$ is 0 or 1. Add over the ${n_{g}}$ people:
+>
+> $$\ell_{\text{P}}(\eta_g) = s_g \eta_g - {n_{g}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \tag{2.2}$$
+>
+> The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.2](#eq-prf-poisson-rr-llik):
+>
+> $$\ell'_{\text{P}}(\eta_g) = s_g - {n_{g}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \tag{2.3}$$
+>
+> The score is 0 when ${\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} = s_g / {n_{g}}$, so the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) risk is $\hat{\pi}_g = s_g / {n_{g}}$. The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the derivative of the score, at the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate):
+>
+> $$\begin{aligned}
+> I_{\text{P}, g}
+> &= {n_{g}} \hat{\pi}_g
+> && \text{(differentiate, then negate)}
+> \\ &= s_g
+> && \text{(definition of } \hat{\pi}_g \text{)}
+> \end{aligned}
+> \tag{2.4}$$
+>
+> The [log-binomial model](#def-log-binomial-model) comes second. A person with the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) adds $\eta_g$ to the log-likelihood, and a person without it adds ${\operatorname{log}\mathopen{}\left\{1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right\}\mathclose{}}$:
+>
+> $$\ell_{\text{B}}(\eta_g) = s_g \eta_g + \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right\}\mathclose{}} \tag{2.5}$$
+>
+> The [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule) gives the score:
+>
+> $$\ell'_{\text{B}}(\eta_g) = s_g - \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}} \tag{2.6}$$
+>
+> Set the score to 0 and solve for ${\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}$:
+>
+> $$\begin{aligned}
+> \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}} &= s_g % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+> && \text{(set the score to 0)}
+> \\ \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} &= s_g \mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+> && \text{(multiply by } 1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \text{)}
+> \\ {n_{g}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - s_g {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} &= s_g - s_g {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}
+> && \text{(distribute)}
+> \\ {n_{g}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} &= s_g
+> && \text{(add } s_g {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \text{)}
+> \\ {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} &= \frac{s_g}{{n_{g}}}
+> && \text{(divide by } {n_{g}} \text{)}
+> \end{aligned}
+> \tag{2.7}$$
+>
+> The estimated risk is $\hat{\pi}_g$ again. The [quotient rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-quotient-rule) gives the derivative of the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) in [Equation 2.6](#eq-prf-logbin-rr-score):
+>
+> $$\begin{aligned}
+> \frac{d }{d \eta_g} \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} \mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{} + {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(quotient rule)}
+> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(distribute)}
+> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(cancel)}
+> \end{aligned}
+> \tag{2.8}$$
+>
+> The observed information uses [Equation 2.8](#eq-prf-logbin-rr-quotient) at the estimate:
+>
+> $$\begin{aligned}
+> I_{\text{B}, g}
+> &= \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} \frac{\hat{\pi}_g}{\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
+> \\ &\quad \text{(differentiate, then negate)}
+> \\ &= {n_{g}} \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \frac{\hat{\pi}_g}{\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(definition of } \hat{\pi}_g \text{)}
+> \\ &= \frac{{n_{g}} \hat{\pi}_g}{1 - \hat{\pi}_g}
+> \\ &\quad \text{(cancel } 1 - \hat{\pi}_g \text{)}
+> \\ &= \frac{s_g}{1 - \hat{\pi}_g}
+> \\ &\quad \text{(definition of } \hat{\pi}_g \text{)}
+> \end{aligned}
+> \tag{2.9}$$
+>
+> Each score gets smaller as $\eta_g$ rises, so the value that makes it 0 is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+>
+> The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of each group’s log risk is 1 divided by the observed information. Call it $V_{\text{P}, g}$ for the Poisson model and $V_{\text{B}, g}$ for the log-binomial model:
+>
+> $$\begin{aligned}
+> V_{\text{B}, g}
+> &= \frac{1 - \hat{\pi}_g}{s_g}
+> && \text{(invert the information)}
+> \\ &= \frac{1}{s_g} - \frac{\hat{\pi}_g}{s_g}
+> && \text{(split the fraction)}
+> \\ &= \frac{1}{s_g} - \frac{1}{{n_{g}}}
+> && \text{(definition of } \hat{\pi}_g \text{)}
+> \\ &= V_{\text{P}, g} - \frac{1}{{n_{g}}}
+> && \text{(invert the Poisson information)}
+> \end{aligned}
+> \tag{2.10}$$
+>
+> The log [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two log risks. The groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the [variance of the difference](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the two variances:
+>
+> $$\begin{aligned}
+> V_{\text{P}}
+> &= V_{\text{P}, 1} + V_{\text{P}, 0}
+> \\ &\quad \text{(add the variances)}
+> \\ &= V_{\text{B}, 1} + \frac{1}{{n_{1}}} + V_{\text{B}, 0} + \frac{1}{{n_{0}}}
+> \\ &\quad \text{(substitute for each group)}
+> \\ &= V_{\text{B}, 1} + V_{\text{B}, 0} + \frac{1}{{n_{1}}} + \frac{1}{{n_{0}}}
+> \\ &\quad \text{(reorder)}
+> \\ &= V_{\text{B}} + \frac{1}{{n_{1}}} + \frac{1}{{n_{0}}}
+> \\ &\quad \text{(add the variances)}
+> \end{aligned}
+> \tag{2.11}$$
+
+> **NOTE:**
+>
+> **Example 2.2 (The extra variance for behavior pattern in the WCGS)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > binomial_log <- binomial(link = "log")
+> > poisson_log <- poisson(link = "log")
+> > # a small tolerance, so that the standard errors match the formula closely
+> > tight_control <- glm.control(epsilon = 1e-12)
+> > crude_log_binomial <- glm(
+> >   chd ~ dibpat,
+> >   family = binomial_log,
+> >   control = tight_control,
+> >   data = wcgs_rr
+> > )
+> > crude_poisson <- glm(
+> >   chd ~ dibpat,
+> >   family = poisson_log,
+> >   control = tight_control,
+> >   data = wcgs_rr
+> > )
+> > crude_modified <- geepack::geeglm(
+> >   chd ~ dibpat,
+> >   family = poisson_log,
+> >   id = person,
+> >   data = wcgs_rr
+> > )
+> > stopifnot(crude_log_binomial$converged, crude_poisson$converged)
+> >
+> > type_n <- table(wcgs_rr$dibpat)
+> > extra_variance <- sum(1 / type_n)
+> > crude_coef <- coef(crude_poisson)
+> > crude_rr <- exp(crude_coef[["dibpatType A"]])
+> > variance_of <- function(fit) {
+> >   fit_summary <- summary(fit)
+> >   fit_summary$coefficients["dibpatType A", 2]^2
+> > }
+> > crude_variances <- tibble::tribble(
+> >   ~model, ~fit,
+> >   "Log-binomial", crude_log_binomial,
+> >   "Poisson", crude_poisson,
+> >   "Modified Poisson", crude_modified
+> > ) |>
+> >   dplyr::mutate(variance = purrr::map_dbl(fit, variance_of)) |>
+> >   dplyr::select(model, variance)
+> > variance_gap <- diff(crude_variances$variance)[1]
+> > stopifnot(abs(variance_gap - extra_variance) < 1e-6)
+> > extra_share <- extra_variance / crude_variances$variance[2]
+> > variance_headings <- c("Model", "Estimated variance")
+> > knitr::kable(crude_variances, digits = 5, col.names = variance_headings)
+> > ```
+> >
+> > | Model            | Estimated variance |
+> > |:-----------------|-------------------:|
+> > | Log-binomial     |            0.01701 |
+> > | Poisson          |            0.01828 |
+> > | Modified Poisson |            0.01701 |
+> >
+> > Table 2.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) of coronary heart disease for Type A against Type B behavior in the WCGS, from three models with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function).
+>
+> We refit the three models in [Example 2.1](#exm-modified-poisson-wcgs) without age, so that behavior pattern is the only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), as [Theorem 2.1](#thm-poisson-rr-variance) assumes. All three give a [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) of 2.22. The WCGS has 1,589 men with Type A behavior and 1,565 men with Type B behavior. According to [Theorem 2.1](#thm-poisson-rr-variance), the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is larger than the log-binomial variance by:
+>
+> $$\frac{1}{1589} + \frac{1}{1565} = 0.00127
+> \tag{2.12}$$
+>
+> The first two variances in [Table 2.1](#tbl-poisson-rr-variance) have that [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference). The [modified Poisson](#def-modified-poisson) variance equals the log-binomial variance to five decimal places.
+>
+> The extra variance is only 7% of the Poisson variance here, because heart disease is rare in both groups. For groups of the same sizes with higher [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi), the extra variance would stay the same and the log-binomial variance would be smaller.
 
 # 3 Estimating risk differences with an identity link
 
