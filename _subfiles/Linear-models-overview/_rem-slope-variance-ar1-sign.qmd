@@ -12,8 +12,9 @@ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [cova
   and [p-values](@sds:def-p-value) are too small [@james2021islr2e, p. 94].
   This case is common in [data](@sds:def-data-set) ordered by time,
   where the covariate often has a trend.
-- **No autocorrelation of the errors:**
-  the factor is 1, because $\rho_1$ is 0.
+- **No autocorrelation of the [errors](@pds:def-deviation-pop-mean):**
+  $\rho_1$ is 0,
+  so the factor is 1.
 - **Opposite signs:**
   the factor can be less than 1.
 :::
