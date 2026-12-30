@@ -4,6 +4,7 @@
 Suppose that the conditions of @thm-prevalence-odds hold among exposed people and among unexposed people.
 Let $\lambda_1$ and $\lambda_0$ be the [rates](@mds:def-rate) of new [cases](@sds:def-case) in the two groups,
 and let $m_1$ and $m_0$ be the mean durations of the disease.
+Let $E$ [denote](@mcs:def-denotes) being exposed and let $S$ denote having the disease.
 The [odds ratio](#def-OR) for having the disease is the [rate ratio](@sds:def-rate-ratio)
 times the [ratio](@mds:def-ratio) of the mean durations:
 
