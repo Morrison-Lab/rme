@@ -1,0 +1,23 @@
+```{r}
+#| label: logistic-case-control-fits
+#| code-fold: true
+wcgs_file <- here::here("Data", "wcgs.rda")
+load(wcgs_file)
+# chance of enrolling a man who did not develop CHD (chosen for this example)
+p_noncase <- 0.1
+sampling_ratio <- 1 / p_noncase
+log_sampling_ratio <- log(sampling_ratio)
+# center age at 45 years, so that the intercept term describes a 45-year-old
+wcgs_age <- wcgs |>
+  dplyr::mutate(age_45 = age - 45, chd = as.integer(chd69 == "Yes"))
+set.seed(204)
+wcgs_draws <- wcgs_age |>
+  nrow() |>
+  runif()
+wcgs_cc <- wcgs_age |>
+  dplyr::filter(chd == 1 | wcgs_draws < p_noncase)
+fit_cohort <- glm(chd ~ age_45, data = wcgs_age, family = "binomial")
+fit_cc <- glm(chd ~ age_45, data = wcgs_cc, family = "binomial")
+stopifnot(fit_cohort$converged, fit_cc$converged)
+dplyr::count(wcgs_cc, chd69)
+```

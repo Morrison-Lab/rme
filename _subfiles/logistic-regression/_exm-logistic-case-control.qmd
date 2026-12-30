@@ -1,0 +1,33 @@
+:::{#exm-logistic-case-control}
+
+#### A case-control sample from the WCGS cohort
+
+The Western Collaborative Group Study (WCGS) followed 3,154 men
+and recorded who developed coronary heart disease (CHD) [@rosenman1975coronary].
+Suppose that we had enrolled every man who developed CHD,
+and a [random sample](@sds:def-random-sample) of the other men,
+each with [probability](@pds:def-probability) `r p_noncase`.
+Here $s_1 = 1$ and $s_0 = `r p_noncase`$,
+so @thm-logistic-case-control says that the [intercept term](#def-linear-predictor) increases by
+$\logf{1 / `r p_noncase`} \approx `r round(log_sampling_ratio, 2)`$
+and that the slope for age stays the same.
+
+@tbl-logistic-case-control compares two [fitted](@sds:def-fitted-model) models,
+and @fig-logistic-case-control shows their [log-odds](#def-logodds) of CHD.
+
+{{< include _subfiles/logistic-regression/_tbl-logistic-case-control.qmd >}}
+
+The two slopes are close,
+and the [difference between](@mds:def-signed-difference) them is small next to the [standard error](@sds:def-SE) in the sample.
+The intercept terms are far apart.
+Subtracting `r round(log_sampling_ratio, 2)` from the sample's intercept term brings it close to the cohort's.
+
+{{< include _subfiles/logistic-regression/_fig-logistic-case-control.qmd >}}
+
+In a real [case-control study](@sds:def-case-control-study),
+the investigators often do not know $s_1$ and $s_0$.
+Then they cannot correct the intercept term,
+so they cannot [estimate](@sds:def-estimate) the [risk](#def-risk-epi) of CHD.
+They can still estimate the [odds ratios](#def-OR), which depend only on the slopes.
+
+:::
