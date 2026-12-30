@@ -11,7 +11,7 @@ The reduced model (@eq-lm-reduced) has $p_1$ parameters:
 $$
 \ba
 \condE{\Outvar}{\vx}
-&= \tp{\vx}\vb
+&= \tprod{\vx}{\vb}
 \\
 &= \regcoef_0 + \regcoef_1 \predvar_1 + \cdots + \regcoef_{p_1 - 1} \predvar_{p_1 - 1}
 \ea
