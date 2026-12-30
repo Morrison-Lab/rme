@@ -1,0 +1,21 @@
+:::{#exm-resid-cov-bw}
+#### Covariances of the first baby's residual
+
+<!-- no-figure: @fig-hat-matrix-bw plots the hat matrix entries of the same baby -->
+
+```{r}
+#| label: exm-resid-cov-bw-calc
+#| include: false
+# hat_bw comes from _exm-hat-matrix-bw.qmd
+bw_ss <- sigma(bw_lm2)^2
+bw_h12 <- hat_bw[1, 2]
+```
+
+In the birthweight [model with interactions](#eq-BW-lm-interact),
+the first two babies are girls with $\leverage{12} = `r round(bw_h12, 3)`$.
+With the [estimate](@sds:def-estimate) $\es^2 = `r round(bw_ss)`$ in place of $\ss$,
+@cor-resid-cov gives an estimated [covariance](@pds:def-cov) of $-`r round(bw_ss)` \cd `r round(bw_h12, 3)` = `r round(-round(bw_ss) * round(bw_h12, 3))`$ g².
+Every boy has $\leverage{1j} = 0$,
+so the first girl's [residual](#def-resid-fitted) is [uncorrelated](@pds:def-uncorrelated) with the residuals of all the boys.
+
+:::

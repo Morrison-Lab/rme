@@ -1,0 +1,12 @@
+:::{#rem-stred-dist-approx}
+#### An approximate distribution for the standardized residuals
+
+Suppose that the [Gaussian linear regression model](#def-lm-general-form) is correct,
+and that there are enough [data](@sds:def-data-set) for $\es$ to be close to $\sd$.
+Then @thm-resid-gaussian gives each [standardized residual](#def-stred) an approximate **[marginal](@pds:def-marginal)** [distribution](@pds:def-distribution):
+
+$$
+\stdresid_i \dsim \ndist{0, 1}
+$$ {#eq-stred-dist-approx}
+
+:::
