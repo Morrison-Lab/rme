@@ -1,0 +1,28 @@
+:::{#exm-bmt-event-orders}
+#### Orders of the three transplant events
+<!-- no-figure: the example compares sixteen counts, which its table shows -->
+
+A patient can have none, one, two, or all three of acute GVHD (A), chronic GVHD (C), and platelet recovery (P).
+Each one happens at most once,
+so a patient's order is a [$k$-permutation](@mcs:def-permutation) of the three letters,
+where $k$ is how many of them the patient has.
+@mcs:thm-permutations-count gives the [number](@sds:def-count) of orders for each $k$,
+and their [sum](@mds:def-summation) is the number of possible orders:
+
+$$
+\ba
+\sumtof{k}{0}{3} \frac{3!}{\paren{3 - k}!} % <!-- check-macro-expansions: allow: a count minus a count, not a deviation -->
+&= \frac{3!}{3!} + \frac{3!}{2!} + \frac{3!}{1!} + \frac{3!}{0!}
+&& \text{(write out the sum)}
+\\ &= 1 + 3 + 6 + 6
+&& \text{(evaluate each term)}
+\\ &= 16
+&& \text{(add)}
+\ea
+$$ {#eq-bmt-event-orders}
+
+{{< include _subfiles/cox-diagnostics/_tbl-bmt-event-orders.qmd >}}
+
+@tbl-bmt-event-orders shows that `r bmt_orders_seen` of the `r nrow(bmt_orders)` possible orders occur in the [data](@sds:def-data-set).
+In the other `r bmt_orders_unseen`, chronic GVHD comes before acute GVHD or before platelet recovery.
+:::

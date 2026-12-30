@@ -1391,11 +1391,15 @@ with P or not-P occurs in this data set.
 
 -   A always occurs before C, and P always occurs before C, if both
     occur.
--   Thus there are ten event sequences in the data set: None, A, C, P,
-    AC, AP, PA, PC, APC, and PAC.
--   In general, there could be as many as $1+3+(3)(2)+6=16$ sequences,
-    but six of them do not occur in this data set: CA, CP,
-    ACP, CAP, CPA, and PCA
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-bmt-event-orders.qmd >}}
+
+{{< slidebreak >}}
+
+#### Records for each patient
+
 -   Different subjects could have 1, 2, 3, or 4 intervals, depending on
     which of acute GVHD, chronic GVHD, and/or platelet recovery
     occurred.
