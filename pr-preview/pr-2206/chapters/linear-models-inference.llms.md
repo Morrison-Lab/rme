@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 11:24:49 (UTC)
+Last modified: 2026-12-30: 22:39:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2386,26 +2386,24 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 
 # 2 End-of-chapter exercises
 
-These paper-and-pencil exercises use actual datasets. No numerical computation is required.
+Each exercise in this section is a paper-and-pencil exercise about an actual [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). No numerical computation is required.
 
 > **NOTE:**
 >
-> **Exercise 2.1** Main-effects model interpretation.
+> **Exercise 2.1 (Interpret the coefficients of a main-effects model)** Adapted from the main-effects interpretation exercise in Vittinghoff et al. [\[9, Ch. 4\]](#ref-vittinghoff2e).
 >
-> Adapted from the main-effects interpretation exercise in [\[9, Ch. 4\]](#ref-vittinghoff2e).
->
-> Dataset summary: The `ToothGrowth` dataset contains one row per guinea pig. Variable definitions:
+> The `ToothGrowth` [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) contains one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per guinea pig. The variables are:
 >
 > - $Y$: tooth length (`len`)
-> - $X$: dose (`dose`)
-> - $Z$: supplement indicator (`supp`) with $Z=1$ for `VC` and $Z=0$ for `OJ`
+> - $D$: dose of vitamin C, in mg per day (`dose`)
+> - $V$: [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of the supplement (`supp`), with $V = 1$ for ascorbic acid (`VC`) and $V = 0$ for orange juice (`OJ`)
 >
-> Consider the additive model
+> Consider the additive [model](../chapters/Linear-models-overview.llms.md#def-lm-general-form):
 >
-> $${\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
-> = \beta_0 + \beta_X x + \beta_Z z.$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}} = \beta_0 + \beta_D d + \beta_V v
+> \tag{2.1}$$
 >
-> State the interpretation of $\beta_0$, $\beta_X$, and $\beta_Z$.
+> State the interpretation of $\beta_0$, $\beta_D$, and $\beta_V$.
 
 Show R code
 
@@ -2459,46 +2457,75 @@ glimpse(eoc_tg)
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.1* (Interpret the coefficients of a main-effects model).
 >
-> $\beta_0$ is the mean tooth length for guinea pigs given `OJ` at dose 0.
+> - $\beta_0$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) tooth length at dose 0 for guinea pigs given `OJ`:
 >
-> $\beta_X$ is the change in mean tooth length for each one-unit increase in dose. In this additive model, that dose effect is the same for `OJ` and `VC`, so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in [Figure 2.1](#fig-eoc-lm-main-effects) are parallel.
+>   $$\begin{aligned}
+>   {{\mathbb{E}\mathopen{}\left[Y \mid D = 0, V = 0\right]\mathclose{}}}
+>   &= \beta_0 + \beta_D \cdot 0 + \beta_V \cdot 0
+>   \\ &\quad \text{(the model)}
+>   \\ &= \beta_0
+>   \\ &\quad \text{(drop the zeros)}
+>   \end{aligned}
+>   \tag{2.2}$$
 >
-> $\beta_Z$ is the mean tooth-length difference between `VC` and `OJ` at the same dose. In [Figure 2.1](#fig-eoc-lm-main-effects), the `VC` line is lower than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_Z$ is negative.
+>   The lowest dose in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is 0.5 mg per day, so this interpretation extrapolates.
+>
+> - $\beta_D$ is the change in mean tooth length per 1 mg per day increase in dose, with the supplement held constant:
+>
+>   $$\begin{aligned}
+>   &{{\mathbb{E}\mathopen{}\left[Y \mid D = d + 1, V = v\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}}
+>   \\ &= \mathopen{}\left(\beta_0 + \beta_D (d + 1) + \beta_V v\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V v\right)\mathclose{}
+>   \\ &\quad \text{(the model)}
+>   \\ &= \beta_D (d + 1) - \beta_D d
+>   \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_V v \text{)}
+>   \\ &= \beta_D d + \beta_D - \beta_D d
+>   \\ &\quad \text{(distribute)}
+>   \\ &= \beta_D
+>   \\ &\quad \text{(cancel } \beta_D d \text{)}
+>   \end{aligned}
+>   \tag{2.3}$$
+>
+>   This change doesn’t involve $v$: it is the same for `OJ` and `VC`. This equality makes the two [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) in [Figure 2.1](#fig-eoc-lm-main-effects) parallel.
+>
+> - $\beta_V$ is the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean tooth length between `VC` and `OJ` at the same dose:
+>
+>   $$\begin{aligned}
+>   &{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 0\right]\mathclose{}}}
+>   \\ &= \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 1\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 0\right)\mathclose{}
+>   \\ &\quad \text{(the model)}
+>   \\ &= \beta_V \cdot 1 - \beta_V \cdot 0
+>   \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_D d \text{)}
+>   \\ &= \beta_V
+>   \\ &\quad \text{(simplify)}
+>   \end{aligned}
+>   \tag{2.4}$$
+>
+>   In [Figure 2.1](#fig-eoc-lm-main-effects), the `VC` line is under the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_V$ is negative.
 
 > **NOTE:**
 >
-> **Exercise 2.2** [Reference-level](https://morrison-lab.github.io/sds/data.html#def-reference-level) dependence.
+> **Exercise 2.2 (Find the interpretations that depend on the reference level)** Consider the additive model of [Exercise 2.1](#exr-lm-eoc-main-effects), with [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) `OJ`.
 >
-> Consider the additive model of [Exercise 2.1](#exr-lm-eoc-main-effects).
->
-> Which of the interpretations of $\beta_0$, $\beta_X$, and $\beta_Z$ depend on the reference level `OJ`?
+> Which of the interpretations of $\beta_0$, $\beta_D$, and $\beta_V$ depend on that choice of reference level?
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.2* (Find the interpretations that depend on the reference level). The interpretations of $\beta_0$ and $\beta_V$ depend on the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 >
-> The interpretations that depend on `OJ` as the reference level are $\beta_0$ and $\beta_Z$.
+> If `VC` were the reference level instead, then the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) would be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) tooth length at dose 0 for `VC`, and the supplement [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) would compare `OJ` with `VC`, with the opposite sign. The dose coefficient $\beta_D$ would not change, because it compares two doses of the same supplement.
 
 > **NOTE:**
 >
-> **Exercise 2.3** Interaction interpretation.
+> **Exercise 2.3 (Find the slope of each line in an interaction model)** Adapted from the comparison of two [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in Dobson and Barnett [\[1, Sec. 2.2.2\]](#ref-dobson4e).
 >
-> Adapted from the interaction-slope interpretation example in [\[1, Sec. 6.7.1\]](#ref-dobson4e).
+> Use the `ToothGrowth` [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and the variables $Y$, $D$, and $V$ of [Exercise 2.1](#exr-lm-eoc-main-effects). Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model:
 >
-> Use `ToothGrowth` as introduced in [Exercise 2.1](#exr-lm-eoc-main-effects). Variable definitions:
+> $${{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}} = \beta_0 + \beta_D d + \beta_V v + \beta_{DV} d v
+> \tag{2.5}$$
 >
-> - $Y$: tooth length (`len`)
-> - $X$: dose (`dose`)
-> - $Z$: supplement indicator (`supp`) with $Z=1$ for `VC` and $Z=0$ for `OJ`
->
-> Consider the interaction model
->
-> $${\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
-> = \beta_0 + \beta_X x + \beta_Z z + \beta_{XZ}(x\cdot z).$$
->
-> [Figure 2.2](#fig-eoc-lm-interaction) plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
+> [Figure 2.2](#fig-eoc-lm-interaction) plots the data with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
 >
 > > **NOTE:**
 > >
@@ -2528,48 +2555,78 @@ glimpse(eoc_tg)
 > >
 > > Figure 2.2: Tooth length against dose for each supplement in the `ToothGrowth` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with the [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model
 >
-> Find the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) with respect to $X$ for `OJ` and for `VC`, using the plot.
+> Find the slope with respect to $d$ for `OJ` and for `VC`.
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.3* (Find the slope of each line in an interaction model). For `OJ`, set $v = 0$ in [Equation 2.5](#eq-lm-eoc-interaction):
 >
-> For `OJ`, the dose slope is $\beta_X$.
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 0\right]\mathclose{}}}
+> &= \beta_0 + \beta_D d + \beta_V \cdot 0 + \beta_{DV} d \cdot 0
+> \\ &\quad \text{(the model)}
+> \\ &= \beta_0 + {{\color{teal}{\beta_D}}} d
+> \\ &\quad \text{(drop the zeros)}
+> \end{aligned}
+> \tag{2.6}$$
 >
-> For `VC`, the dose slope is $\beta_X + \beta_{XZ}$.
+> The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) for `OJ` is $\beta_D$.
+>
+> For `VC`, set $v = 1$:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 1\right]\mathclose{}}}
+> &= \beta_0 + \beta_D d + \beta_V \cdot 1 + \beta_{DV} d \cdot 1
+> \\ &\quad \text{(the model)}
+> \\ &= \mathopen{}\left(\beta_0 + \beta_V\right)\mathclose{} + \mathopen{}\left(\beta_D d + \beta_{DV} d\right)\mathclose{}
+> \\ &\quad \text{(group the terms that contain } d \text{)}
+> \\ &= \mathopen{}\left(\beta_0 + \beta_V\right)\mathclose{} + \mathopen{}\left({{\color{teal}{\beta_D}}} + {{\color{red}{\beta_{DV}}}}\right)\mathclose{} d
+> \\ &\quad \text{(factor out } d \text{)}
+> \end{aligned}
+> \tag{2.7}$$
+>
+> The slope for `VC` is $\beta_D + \beta_{DV}$.
 
 > **NOTE:**
 >
-> **Exercise 2.4** Interaction coefficient.
+> **Exercise 2.4 (Interpret the interaction coefficient)** Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of [Exercise 2.3](#exr-lm-eoc-interaction), which [Figure 2.2](#fig-eoc-lm-interaction) displays.
 >
-> Consider the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model of [Exercise 2.3](#exr-lm-eoc-interaction), which [Figure 2.2](#fig-eoc-lm-interaction) displays.
->
-> Interpret $\beta_{XZ}$.
+> Interpret $\beta_{DV}$.
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.4* (Interpret the interaction coefficient). According to [Solution 2.3](#sol-lm-eoc-interaction), the dose [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) is $\beta_D$ for `OJ` and $\beta_D + \beta_{DV}$ for `VC`. Subtract the slope for `OJ` from the slope for `VC`:
 >
-> The dose [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) is $\beta_X$ for `OJ` and $\beta_X + \beta_{XZ}$ for `VC`, so $\beta_{XZ}$ is the difference in dose slopes between `VC` and `OJ`. In [Figure 2.2](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{XZ}$ is positive.
+> $$\begin{aligned}
+> \mathopen{}\left(\beta_D + \beta_{DV}\right)\mathclose{} - \beta_D
+> &= \beta_{DV}
+> && \text{(cancel } \beta_D \text{)}
+> \end{aligned}
+> \tag{2.8}$$
+>
+> So $\beta_{DV}$ is the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) dose slopes between `VC` and `OJ`. In [Figure 2.2](#fig-eoc-lm-interaction), the `VC` line is steeper than the `OJ` line, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta_{DV}$ is positive.
 
 > **NOTE:**
 >
-> **Exercise 2.5** Centering and coefficient changes.
+> **Exercise 2.5 (Find how centering changes the coefficients)** Adapted from the discussion of centering in Kleinbaum et al. [\[10, Sec. 14.5.2\]](#ref-kleinbaum2014applied). The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are from Dobson and Barnett [\[1, Sec. 6.7.1\]](#ref-dobson4e).
 >
-> Adapted from the centering/reparameterization exercise in [\[10, Ch. 14\]](#ref-kleinbaum2014applied).
+> The `PLOS` [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) contains one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per paper. The variables are:
 >
-> Dataset summary: The `PLOS` dataset contains one row per paper. Variable definitions:
+> - $Y$: title length, in characters (`nchar`)
+> - $A$: number of authors (`authors`)
+> - $A^* \stackrel{\text{def}}{=}A - 10$: centered number of authors (`authors_centered`)
 >
-> - $Y$: title length (`nchar`)
-> - $X$: number of authors (`authors`)
-> - $X^*$: centered author count (`authors_centered`), constructed from `authors`, defined as $X^* = X - 10$
+> Start from this model:
 >
-> Start from
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A = a\right]\mathclose{}}} = \beta_0 + \beta_A a
+> \tag{2.9}$$
 >
-> $${\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-> = \beta_0 + \beta_Xx.$$
+> Rewrite it in terms of the centered variable:
 >
-> Rewrite the model in terms of $X^*$. Express $\gamma_0$ and $\gamma_X$ in terms of $\beta_0$ and $\beta_X$.
+> $${{\mathbb{E}\mathopen{}\left[Y \mid A^* = a^*\right]\mathclose{}}} = \gamma_0 + \gamma_A a^*
+> \tag{2.10}$$
+>
+> Express $\gamma_0$ and $\gamma_A$ in terms of $\beta_0$ and $\beta_A$.
 
 Show R code
 
@@ -2631,40 +2688,48 @@ glimpse(eoc_plos)
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.5* (Find how centering changes the coefficients).
 >
-> Since $x = x^* + 10$:
+> Since $A^*$ is $A - 10$, $A^*$ equals $a^*$ exactly when $A$ equals $a^* + 10$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y|X^*=x^*\right]\mathclose{}}
-> &= \beta_0 + \beta_X(x^* + 10)\\
-> &= (\beta_0 + 10\beta_X) + \beta_Xx^*.
-> \end{aligned}$$
+> {{\mathbb{E}\mathopen{}\left[Y \mid A^* = a^*\right]\mathclose{}}}
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid A = a^* + 10\right]\mathclose{}}}
+> \\ &\quad \text{(definition of } A^* \text{)}
+> \\ &= \beta_0 + \beta_A \mathopen{}\left(a^* + 10\right)\mathclose{}
+> \\ &\quad \text{(the original model)}
+> \\ &= \beta_0 + \beta_A a^* + 10 \beta_A
+> \\ &\quad \text{(distribute)}
+> \\ &= \mathopen{}\left(\beta_0 + 10 \beta_A\right)\mathclose{} + \beta_A a^*
+> \\ &\quad \text{(group the constant terms)}
+> \end{aligned}
+> \tag{2.11}$$
 >
-> So
+> Match the constant term and the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of $a^*$ with [Equation 2.10](#eq-lm-eoc-centered):
 >
-> $$\gamma_0 = \beta_0 + 10\beta_X,
-> \quad
-> \gamma_X = \beta_X.$$
+> $$\begin{aligned}
+> \gamma_0 &= \beta_0 + 10 \beta_A
+> \\
+> \gamma_A &= \beta_A
+> \end{aligned}
+> \tag{2.12}$$
 >
-> Centering shifts the intercept, but does not change the slope. The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line, so their lines coincide in [Figure 2.3](#fig-eoc-lm-centering).
+> Centering changes the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), which is now the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) title length for a paper with 10 authors. It doesn’t change the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope). The two parametrizations give the same [fitted line](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), so their lines coincide in [Figure 2.3](#fig-eoc-lm-centering).
 
 > **NOTE:**
 >
-> **Exercise 2.6** Diagnostics from observed residual patterns.
+> **Exercise 2.6 (Find questionable assumptions in diagnostic plots)** Adapted from the residual-diagnostics example in Dunn and Smyth [\[2, Ch. 3\]](#ref-dunn2018generalized).
 >
-> Adapted from the residual-diagnostics example in [\[2, Ch. 3\]](#ref-dunn2018generalized).
+> The `mtcars` [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) contains one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per car model. The variables are:
 >
-> Dataset summary: The `mtcars` dataset contains one row per car model. Variable definitions:
+> - $Y$: fuel economy, in miles per gallon (`mpg`)
+> - $W$: vehicle weight, in 1000 pounds (`wt`)
+> - $H$: gross horsepower (`hp`)
 >
-> - $Y$: fuel economy (`mpg`)
-> - $X$: vehicle weight (`wt`)
-> - $H$: horsepower (`hp`)
+> Consider this model:
 >
-> Consider the model
->
-> $${\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
-> = \beta_0 + \beta_Xx + \beta_Hh.$$
+> $${{\mathbb{E}\mathopen{}\left[Y \mid W = w, H = h\right]\mathclose{}}} = \beta_0 + \beta_W w + \beta_H h
+> \tag{2.13}$$
 >
 > Show R code
 >
@@ -2724,25 +2789,22 @@ glimpse(eoc_plos)
 
 > **NOTE:**
 >
-> *Solution*.  
+> *Solution 2.6* (Find questionable assumptions in diagnostic plots).
 >
-> The residual-vs-fitted plot shows nonlinearity and non-constant spread. The Q-Q plot shows mild tail departures from normality.
+> - The plot of [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) shows curvature and non-constant spread.
+> - The [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) shows mild departures from a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) in the tails.
 >
-> The correct conclusion is that linearity and constant-variance assumptions are the most questionable here.
+> The assumptions of linearity and [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked) look the most questionable here.
 
 > **NOTE:**
 >
-> **Exercise 2.7** Follow-up to the diagnostics.
+> **Exercise 2.7 (Choose a next step after the diagnostics)** Consider the model and plots of [Exercise 2.6](#exr-lm-eoc-diagnostics).
 >
-> Consider the model and plots of [Exercise 2.6](#exr-lm-eoc-diagnostics).
->
-> State one practical follow-up step.
+> State one practical next step.
 
 > **NOTE:**
 >
-> *Solution*.  
->
-> A practical next step is to fit a model with a nonlinear weight term (for example, a spline or [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) in `wt`) and then re-check diagnostics.
+> *Solution 2.7* (Choose a next step after the diagnostics). A practical next step is to fit a model with a nonlinear term for weight (`wt`), such as a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) or a [spline](../chapters/generalized-additive-models.llms.md#def-spline), and then to check the diagnostic plots of that model.
 
 # References
 

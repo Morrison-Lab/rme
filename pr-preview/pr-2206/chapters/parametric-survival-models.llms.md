@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 11:24:49 (UTC)
+Last modified: 2026-12-30: 22:39:05 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -897,7 +897,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > >
 > > [![The Gamma function for t from 1 to 5. The curve is nearly flat at about 1 between t = 1 and t = 2, and then climbs steeply to 24 at t = 5. Points mark the values 1, 1, 2, 6, and 24 at the whole numbers.](parametric-survival-models_files/figure-html/unnamed-chunk-4-1.png)](parametric-survival-models_files/figure-html/unnamed-chunk-4-1.png "Figure 1.9: The Gamma function, with dots at (t-1)! for each positive integer t.")
 > >
-> > Figure 1.9: The [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), with dots at $(t-1)!$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$.
+> > Figure 1.9: The [Gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function), with dots at $(t-1)!$ for each [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$.
 
 > **NOTE:**
 >
