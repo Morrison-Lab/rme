@@ -256,12 +256,12 @@ since [outliers](#def-lm-outlier) in the [covariates](#def-predictors) change th
 
 If the model is correct,
 the [observed proportion](@mds:def-proportion) and the [predicted probability](@sds:def-predicted-probability) of a pattern
-both approach the same [probability](@pds:def-probability) as the sample grows.
-For large sample sizes,
+both approach the same [probability](@pds:def-probability) as the [sample](@sds:def-sample) grows.
+For large [sample sizes](@sds:def-sample),
 the Pearson and [deviance residuals](#def-deviance-residual-logistic) will therefore be approximately the same,
 according to @cor-deviance-pearson-ratio.
 For small sample sizes,
-the deviance residuals from covariate patterns with small sample sizes can be unreliable (high [variance](@pds:def-variance)).
+the deviance residuals from [covariate patterns](@sds:def-covariate-pattern) with small sample sizes can be unreliable (high [variance](@pds:def-variance)).
 
 {{< slidebreak >}}
 

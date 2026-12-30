@@ -1,13 +1,13 @@
 :::{#exm-deviance-pearson-resid}
 #### Deviance and Pearson residuals of the grouped WCGS data
 
-@fig-deviance-pearson-resid compares the two residuals of our CHD model for each [covariate pattern](@sds:def-covariate-pattern):
+@fig-deviance-pearson-resid compares the two [residuals](#def-deviance-residual-logistic) of our CHD model for each [covariate pattern](@sds:def-covariate-pattern):
 
 {{< include _subfiles/logistic-regression/_fig-deviance-pearson-resid.qmd >}}
 
-Most points are close to the line,
+Most [points](@sds:def-scatterplot) are close to the line,
 where the two residuals are equal.
-We look at the pattern whose [ratio](@mds:def-ratio) $d_k / X_k$ is farthest from 1,
+We look at the pattern whose [ratio](@mds:def-ratio) in @eq-deviance-pearson-ratio is farthest from 1,
 among the patterns with both [events](#def-outcome-event) and non-events:
 
 ```{r}
@@ -27,7 +27,8 @@ stopifnot(resid_ratio$c_k > resid_ratio$lower)
 stopifnot(resid_ratio$c_k < resid_ratio$upper)
 
 resid_ratio |>
-  dplyr::slice_max(abs(ratio - 1)) |>
+  dplyr::mutate(ratio_gap = abs(ratio - 1)) |>
+  dplyr::slice_max(ratio_gap) |>
   dplyr::select(dibpat, age, n, p_chd, c_k, predicted, pearson, deviance, ratio)
 ```
 

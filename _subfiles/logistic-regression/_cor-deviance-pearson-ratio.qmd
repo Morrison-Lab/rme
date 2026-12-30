@@ -22,5 +22,5 @@ which leaves @eq-deviance-pearson-ratio.
 
 The [probability](@pds:def-probability) $c_k$ is between $\outbar_k$ and $\eprob_k$.
 It therefore approaches $\eprob_k$ as $\outbar_k$ does,
-and the ratio approaches 1.
+and the [ratio](@mds:def-ratio) approaches 1.
 :::

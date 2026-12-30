@@ -18,8 +18,9 @@ $$ {#eq-deviance-pearson-resid}
 :::
 
 :::{.proof}
-The pattern has $\outvar_k = \nobs_k \outbar_k$ events and $\nobs_k \paren{1 - \outbar_k}$ non-events. <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-Its [saturated](#def-saturated-model) probability is $\outbar_k$.
+[Covariate pattern](@sds:def-covariate-pattern) $k$ has $\outvar_k = \nobs_k \outbar_k$ [events](#def-outcome-event)
+and $\nobs_k \paren{1 - \outbar_k}$ non-events. <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+The [saturated model](#def-saturated-model) gives the pattern the [probability](@pds:def-probability) $\outbar_k$.
 The [difference between](@mds:def-signed-difference) the two parts of the [log-likelihood](@sds:def-loglik) is:
 
 $$
@@ -58,24 +59,24 @@ $$ {#eq-deviance-part-derivatives}
 
 The first derivative is also 0 at $t = \eprob_k$.
 According to [Taylor's theorem with the Lagrange remainder](https://en.wikipedia.org/wiki/Taylor%27s_theorem),
-some $c_k$ between $\outbar_k$ and $\eprob_k$ gives:
+some $c_k$ between $\outbar_k$ and $\eprob_k$ gives: <!-- check-serial-comma: allow: two numbers, not a list -->
 
 $$
 \ba
 g(\outbar_k)
-&= g(\eprob_k) + g'(\eprob_k) \paren{\outbar_k - \eprob_k} + \frac{1}{2} g''(c_k) \paren{\outbar_k - \eprob_k}^2
+&= g(\eprob_k) + g'(\eprob_k) \devof{\outbar_k}{\eprob_k} + \frac{1}{2} g''(c_k) \devof{\outbar_k}{\eprob_k}^2
 \\ &\quad \text{(Taylor's theorem)}
 \\
-&= \frac{1}{2} g''(c_k) \paren{\outbar_k - \eprob_k}^2
+&= \frac{1}{2} g''(c_k) \devof{\outbar_k}{\eprob_k}^2
 \\ &\quad \text{(the first two terms are 0)}
 \\
-&= \frac{\paren{\outbar_k - \eprob_k}^2}{2 c_k \paren{1 - c_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&= \frac{\devof{\outbar_k}{\eprob_k}^2}{2 c_k \paren{1 - c_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(second derivative at } c_k \text{)}
 \ea
 $$ {#eq-deviance-part-taylor}
 
 The sign of $\outvar_k - \nobs_k \eprob_k$ is the sign of $\outbar_k - \eprob_k$.
-Substitute into the [definition of](@mcs:def-definition) the deviance residual:
+Substitute into the [definition of](@mcs:def-definition) the [deviance residual](#def-deviance-residual-logistic):
 
 $$
 \ba
@@ -83,7 +84,7 @@ d_k
 &= \signt(\outbar_k - \eprob_k) \sqrt{2 \nobs_k \, g(\outbar_k)}
 \\ &\quad \text{(definition of the deviance residual)}
 \\
-&= \signt(\outbar_k - \eprob_k) \sqrt{\frac{\nobs_k \paren{\outbar_k - \eprob_k}^2}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&= \signt(\outbar_k - \eprob_k) \sqrt{\frac{\nobs_k \devof{\outbar_k}{\eprob_k}^2}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(substitute for } g(\outbar_k) \text{)}
 \\
 &= \frac{\outbar_k - \eprob_k}{\sqrt{c_k \paren{1 - c_k} / \nobs_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
