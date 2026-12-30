@@ -1,0 +1,27 @@
+::: {#tbl-orthodont-se}
+
+```{r}
+#| label: orthodont-se
+#| code-fold: true
+# orthodont_se_naive, orthodont_factors, and orthodont_se_cluster
+# come from _exm-orthodont-slopes.qmd
+orthodont_se_columns <- c(
+  "Covariate",
+  "Assumes independence",
+  "Factor for the variance",
+  "Uses the correlation"
+)
+orthodont_covariates <- c("Age (per year)", "Sex (girls minus boys)")
+tibble::tibble(
+  covariate = orthodont_covariates,
+  naive = orthodont_se_naive,
+  factor = orthodont_factors,
+  cluster = orthodont_se_cluster
+) |>
+  knitr::kable(digits = 3, col.names = orthodont_se_columns)
+```
+
+[Standard errors](@sds:def-SE) of two [slopes](@sds:def-slr-slope) for the length in the skull in millimeters,
+with and without the [correlation](@pds:def-correlation) between a child's four measurements.
+
+:::

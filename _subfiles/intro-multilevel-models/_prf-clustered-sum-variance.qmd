@@ -1,0 +1,29 @@
+::: proof
+
+Two different [outcomes](#def-outcome) have the [covariance](@pds:def-cov) $\rho \cdot \varpar$,
+as in @eq-cluster-pair-covariance.
+Start from [the variance of a linear combination](@pds:thm-var-lincom),
+and separate the terms with $k = j$ from the terms with $k \ne j$:
+
+$$
+\ba
+&\Var{\sumto{j}{\nreps} a_j \Outvar_j}
+\\
+&= \sumto{j}{\nreps} a_j^2 \cdot \varpar + \sumto{j}{\nreps} \sumover{k \ne j} a_j a_k \cdot \rho \cdot \varpar
+&& \text{(variance rule)}
+\\
+&= \varpar \cdot \paren{\sumto{j}{\nreps} a_j^2 + \rho \sumto{j}{\nreps} \sumover{k \ne j} a_j a_k}
+&& \text{(factor)}
+\\
+&= \varpar \cdot \paren{\sumto{j}{\nreps} a_j^2 + \rho \cdot \paren{\sqf{\sumto{j}{\nreps} a_j} - \sumto{j}{\nreps} a_j^2}} % <!-- check-macro-expansions: allow: a difference of two sums, neither a fixed reference -->
+&& \text{(expand the square)}
+\\
+&= \varpar \cdot \paren{\sumto{j}{\nreps} a_j^2 + \rho \sqf{\sumto{j}{\nreps} a_j} - \rho \sumto{j}{\nreps} a_j^2}
+&& \text{(distribute)}
+\\
+&= \varpar \cdot \paren{\paren{1 - \rho} \sumto{j}{\nreps} a_j^2 + \rho \sqf{\sumto{j}{\nreps} a_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(collect terms)}
+\ea
+$$ {#eq-clustered-sum-variance-steps}
+
+:::
