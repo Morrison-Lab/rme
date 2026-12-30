@@ -186,6 +186,8 @@ in trial analyses:
    reduces residual variance and tightens the treatment effect estimate.
    Because treatment is uncorrelated with the covariates by randomization,
    [variance inflation](#sec-pred-sel-vif) is negligible.
+   Later on this page,
+   @cor-adjustment-precision states exactly when the [standard error](@sds:def-SE) becomes smaller. <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later -->
 
 2. **De-attenuation** (binary and survival outcomes).
    In logistic and [Cox models](proportional-hazards-models.qmd#def-ph-model),

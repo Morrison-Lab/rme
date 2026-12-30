@@ -66,8 +66,8 @@ into one of the new variables.
 **The [residuals](#def-resid-fitted) of the primary [predictor](#def-predictors) are the same.**
 Regress the primary predictor on the adjustment variables, with an intercept term.
 [Least squares](@sds:def-ols) picks the linear combination with the smallest [residual sum of squares](@sds:def-rss).
-Both sets of adjustment variables offer the same linear combinations,
-so both give the same [fitted values](#def-fitted-value) $\est{\predvar}_i$
+Both sets of adjustment variables offer the same linear combinations.
+Both sets therefore give the same [fitted values](#def-fitted-value) $\est{\predvar}_i$
 and the same residuals $u_i \eqdef \predvar_i - \est{\predvar}_i$.
 
 **The [estimate](@sds:def-estimate) is the same.**
@@ -91,8 +91,8 @@ Adding the primary predictor to both sets of adjustment variables
 adds the same term to each linear combination.
 The two [outcome](#def-outcome) models therefore also have the same fitted values,
 and so the same residual sum of squares.
-They have the same number of coefficients too,
-so they have the same estimate $\es^2$ of the [residual variance](@sds:def-irreducible-error).
+They have the same number of coefficients too.
+The two models therefore have the same estimate $\es^2$ of the [residual variance](@sds:def-irreducible-error).
 Replacing $\ss$ with $\es^2$ in the fourth row of @eq-vif-variance-proof <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
 and taking the [square root](@mds:def-square-root) gives the estimated standard error in each model:
 
