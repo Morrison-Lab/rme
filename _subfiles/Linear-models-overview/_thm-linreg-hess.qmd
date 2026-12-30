@@ -8,7 +8,7 @@ let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matri
 whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$.
 Then the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) in $\vb$ is minus the [sum](@mds:def-summation)
 of the [outer products](@lads:def-outer-product) of the [covariate vectors](#def-predictors) with themselves,
-divided by the residual variance.
+divided by the residual variance $\ss$.
 This sum is the [transposed](@lads:def-transpose) design matrix times the design matrix:
 
 $$
@@ -23,7 +23,7 @@ $$ {#eq-lm-hess}
 :::
 
 ::: proof
-The Hessian $\hess_i$ of the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $i$
+The [Hessian](@sds:def-hessian) $\hess_i$ of the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $i$
 is the [row vector derivative](@vcods:def-row-vector-derivative) of its [score](@sds:def-score),
 which @eq-linreg-score-i gives:
 

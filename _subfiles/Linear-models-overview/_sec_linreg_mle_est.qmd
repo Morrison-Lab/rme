@@ -14,7 +14,7 @@ $$
 && \text{(Gaussian density evaluation)}
 \\
 \noise_i
-&\eqdef \devof{\outvar_i}{\mean_i}
+&\eqdef \devof{\outvar_i}{\mean_i} % <!-- check-informal-definitions: allow: writes out the error that the density uses -->
 && \text{(definition of the deviation, or error)}
 \\
 \mu_i
@@ -24,7 +24,7 @@ $$
 &= \vx_i \cdot \vb
 && \text{(linear predictor structure)}
 \ea
-$$
+$$ {#eq-linreg-lik-i}
 
 ---
 
@@ -58,7 +58,7 @@ $$
 &= -\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2
 && \text{(logarithm product rule)}
 \ea
-$$
+$$ {#eq-linreg-loglik-i}
 
 ---
 
@@ -268,13 +268,13 @@ Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{
 $$
 \ba
 \score_{\vb}
-&= -\frac{1}{2\ss} \paren{-2\tp{\mX}\vnoise}
+&= -\frac{1}{2\ss} \paren{-2\tprod{\mX}{\vnoise}}
 && \text{(scale gradient by log-likelihood factor)}
 \\
-&= \frac{1}{\ss}\tp{\mX}\vnoise
+&= \frac{1}{\ss}\tprod{\mX}{\vnoise}
 && \text{(simplify factor } -\frac{1}{2\ss} \cdot (-2) = \frac{1}{\ss}\text{)}
 \ea
-$$
+$$ {#eq-linreg-score-scaled}
 
 ---
 

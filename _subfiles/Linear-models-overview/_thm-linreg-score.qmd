@@ -9,7 +9,7 @@ whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
 and let $\ubf{\vnoise}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\noise_i$.
 Then the [score function](@sds:def-score) for $\vb$ is the [sum](@mds:def-summation) of the [covariate vectors](#def-predictors),
 each times its observation's error,
-divided by the residual variance.
+divided by the residual variance $\ss$.
 This sum is the [transposed](@lads:def-transpose) design matrix times the vector of errors:
 
 $$
@@ -24,13 +24,13 @@ $$ {#eq-linreg-score-matrix}
 :::
 
 ::: proof
-Start with the [gradient](@vcods:def-gradient) of the [conditional mean](@pds:def-cond-expectation) $\mean_i = \dprod{\vx_i}{\vb}$ of [observation](@sds:def-observation) $i$:
+Start with the [gradient](@vcods:def-vector-derivative) of the [conditional mean](@pds:def-cond-expectation) $\mean_i = \dprod{\vx_i}{\vb}$ of [observation](@sds:def-observation) $i$:
 
 $$
 \ba
 \derivf{\mean_i}{\vb}
 &= \derivf{\paren{\dprod{\vx_i}{\vb}}}{\vb}
-&& \text{(substitute the linear predictor)}
+&& \text{(definition of the conditional mean)}
 \\
 &= \derivf{\vb}{\vb} \vx_i
 && \text{(} \vx_i \text{ does not depend on } \vb \text{)}
@@ -65,7 +65,8 @@ $$
 \ea
 $$ {#eq-linreg-noise-gradient}
 
-The [score](@sds:def-score) $\scorei(\vb)$ of observation $i$ is the gradient of its [log-likelihood](@sds:def-loglik) $\llik_i$:
+The [score](@sds:def-score) $\scorei(\vb)$ of observation $i$ is the gradient of its [log-likelihood](@sds:def-loglik) $\llik_i$,
+which @eq-linreg-loglik-i gives:
 
 $$
 \ba
