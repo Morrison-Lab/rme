@@ -71,10 +71,10 @@ $$
 \ba
 \red{\regcoef_A}
 &= \deriv{a}\mean(m,a)
-&& \text{(slope)}
+\\ &\quad \text{(slope)}
 \\
 &= \condE{\Outvar}{M=m, A=a+1} - \condE{\Outvar}{M=m, A=a}
-&& \text{(one-week difference)}
+\\ &\quad \text{(one-week difference)}
 \ea
 $$ {#eq-lm-parallel-age-coef}
 
