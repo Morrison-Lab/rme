@@ -71,21 +71,25 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 
 #### Connection to deviance {#sec-F-test-deviance}
 
-When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
-the [deviance](#def-deviance) of [Gaussian linear regression model](#def-lm-general-form) $k$ is
-$D_k = \text{RSS}_k / \hat\sigma^2$,
-where $\hat\sigma^2$ is an estimate of $\sigma^2$.
-Because $\hat\sigma^2$ appears in both the numerator and denominator
-of @eq-partial-F, it cancels:
+<!-- No slidebreak here: the heading shares its slide with the thm-partial-F-from-deviance div. -->
+{{< include _subfiles/Linear-models-overview/_thm-partial-F-from-deviance.qmd >}}
 
-$$
-F
-= \frac{(D_0 - D_1) \,/\, q}{D_1 \,/\, (n - p_2)}
-= \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}{\text{RSS}_1 \,/\, (n - p_2)}
-$${#eq-F-from-deviance}
+{{< slidebreak >}}
 
-The denominator $s^2 \eqdef \text{RSS}_1/(n - p_2)$
-is an [unbiased](@sds:def-unbiased) estimator of $\sigma^2$ under both $H_0$ and $H_A$.
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-f-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-partial-F-from-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-from-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+In @eq-partial-F, the [denominator](@mds:def-denominator) $\RSS_1/(\nobs - p_2)$ is an [unbiased estimator](@sds:thm-residual-variance-unbiased) of $\ss$
+under both $H_0$ and $H_A$.
 
 ---
 

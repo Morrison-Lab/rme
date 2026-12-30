@@ -1,0 +1,32 @@
+:::{#thm-partial-F-from-deviance}
+#### The partial F-statistic is the deviance drop per extra coefficient, divided by the full model's scaled residual sum of squares
+
+Let $D_0$ and $D_1$ be the [deviances](#def-deviance) of the [reduced and full models](#def-nested-lm),
+computed from the same [saturated model](#def-saturated-model)
+and with the same positive value $\es^2$ of the [residual variance](@sds:def-irreducible-error).
+Then the [partial F-statistic](#def-partial-F-statistic) is $D_0 - D_1$ per extra [coefficient](#def-linear-predictor),
+divided by $\RSS_1 / \es^2$ per [residual degree of freedom](@sds:def-chi-square-dist) of the [full model](#def-nested-lm):
+
+$$
+F = \frac{(D_0 - D_1) / q}{\RSS_1 / \sb{(\nobs - p_2)\,\es^2}}
+$$ {#eq-gaussian-f-from-deviances}
+:::
+
+::: proof
+@cor-gaussian-deviance-difference says that $D_0 - D_1 = (\RSS_0 - \RSS_1)/\es^2$.
+Start from @def-partial-F-statistic:
+
+$$
+\ba
+F
+&= \frac{(\RSS_0 - \RSS_1) / q}{\RSS_1 / (\nobs - p_2)}
+&& \text{(definition of } F \text{)}
+\\
+&= \frac{\sb{(\RSS_0 - \RSS_1) / \es^2} / q}{\RSS_1 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(divide both parts by } \es^2 \text{)}
+\\
+&= \frac{(D_0 - D_1) / q}{\RSS_1 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(substitute } D_0 - D_1 \text{)}
+\ea
+$$ {#eq-gaussian-f-from-deviances-steps}
+:::

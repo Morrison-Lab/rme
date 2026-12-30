@@ -1,0 +1,29 @@
+:::{#cor-partial-F-from-deviance-no-replicates}
+#### Without replicates, the partial F-statistic depends only on the two deviances
+
+If no two [observations](@sds:def-observation) in @thm-partial-F-from-deviance have the same [covariate pattern](@sds:def-covariate-pattern),
+then $D_1$ takes the place of $\RSS_1/\es^2$ in the [partial F-statistic](#def-partial-F-statistic):
+
+$$
+F = \frac{(D_0 - D_1) / q}{D_1 / (\nobs - p_2)}
+$$ {#eq-F-from-deviance}
+:::
+
+::: proof
+@cor-gaussian-deviance-no-replicates says that $D_1 = \RSS_1/\es^2$.
+Start from @thm-partial-F-from-deviance, which gives $F$ for any [data](@sds:def-data-set):
+
+$$
+\ba
+F
+&= \frac{(D_0 - D_1) / q}{\RSS_1 / \sb{(\nobs - p_2)\,\es^2}}
+&& \text{(partial F-statistic from deviances)}
+\\
+&= \frac{(D_0 - D_1) / q}{(\RSS_1 / \es^2) / (\nobs - p_2)}
+&& \text{(divide by } \es^2 \text{ first)}
+\\
+&= \frac{(D_0 - D_1) / q}{D_1 / (\nobs - p_2)}
+&& \text{(substitute } D_1 \text{)}
+\ea
+$$ {#eq-F-from-deviance-steps}
+:::

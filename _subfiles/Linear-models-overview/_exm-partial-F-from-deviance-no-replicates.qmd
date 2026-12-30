@@ -1,0 +1,29 @@
+:::{#exm-partial-F-from-deviance-no-replicates}
+#### The F-statistic of a line fitted to three points, from deviances
+
+<!-- no-figure: the example computes one number from two others, so there is no curve or data to plot -->
+
+The line in @exm-gaussian-deviance-no-replicates has $\RSS_1 = 1.5$.
+The [null model](#def-null-model) predicts the [mean](@sds:def-sample-mean) [outcome](@pds:def-outcome), 2, for all three [observations](@sds:def-observation),
+so $\RSS_0 = (1 - 2)^2 + (3 - 2)^2 + (2 - 2)^2$, which is 2.
+With $\es^2 = 1$, the [deviances](#def-deviance) are $D_0 = 2$ and $D_1 = 1.5$.
+The line has $p_2 = 2$ [coefficients](#def-linear-predictor), one more than the [null model](#def-null-model).
+By @cor-partial-F-from-deviance-no-replicates:
+
+$$
+\ba
+F
+&= \frac{(2 - 1.5) / 1}{1.5 / (3 - 2)}
+&& \text{(substitute)}
+\\
+&= \frac{0.5}{1.5}
+&& \text{(simplify both parts)}
+\\
+&= \frac{1}{3}
+&& \text{(divide)}
+\ea
+$$ {#eq-F-three-points}
+
+Another value of $\es^2$ would divide $D_0$ and $D_1$ by the same number,
+so $F$ would not change.
+:::

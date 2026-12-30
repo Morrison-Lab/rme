@@ -23,7 +23,7 @@ Substituting into @eq-gaussian-f-from-deviances:
 
 $$
 F
-= \frac{(D_1 - D_2)/1}{\RSS_2/(`r df_bw`\,\es^2)}
+= \frac{(D_0 - D_1)/1}{\RSS_1/(`r df_bw`\,\es^2)}
 = `r round(f_bw_right, 3)`
 $$ {#eq-f-from-deviance-bw}
 
@@ -31,6 +31,6 @@ The [denominator](@mds:def-denominator) is exactly 1 here,
 because $\es^2$ is the [larger model](@sds:def-nested-regression-models)'s own [estimate](@sds:def-estimate) of the [residual variance](@sds:def-irreducible-error).
 
 `anova(bw_lm1, bw_lm2)` gives the same value.
-If we put $D_2$ in the [denominator](@mds:def-denominator) instead of $\RSS_2/\es^2$, we get `r round(f_bw_wrong, 3)`, which is wrong,
+If we put $D_1$ in the [denominator](@mds:def-denominator) instead of $\RSS_1/\es^2$, we get `r round(f_bw_wrong, 3)`, which is wrong,
 because these [data](@sds:def-data-set) have [replicates](#def-replicates).
 :::
