@@ -15,13 +15,13 @@ $$p_b \le p_a$$ {#eq-bic-aic-size}
 
 ::: proof
 
-Let $\est{\llik}_a$ and $\est{\llik}_b$ be the maximized [log-likelihoods](@sds:def-loglik) of the two chosen models.
-The first model has the smallest AIC,
+Let $\est{\llik}_a$ and $\est{\llik}_b$ be the [maximized](@mds:def-maximum) [log-likelihoods](@sds:def-loglik) of the two chosen models.
+The first model has the smallest [AIC](@sds:def-aic),
 so its AIC is no greater than the AIC of the second model:
 
 $$-2 \est{\llik}_a + 2 p_a \le -2 \est{\llik}_b + 2 p_b$$ {#eq-prf-bic-aic-size-aic}
 
-The second model has the smallest BIC,
+The second model has the smallest [BIC](@sds:def-bic),
 so its BIC is no greater than the BIC of the first model:
 
 $$-2 \est{\llik}_b + p_b \logf{\nobs} \le -2 \est{\llik}_a + p_a \logf{\nobs}$$ {#eq-prf-bic-aic-size-bic}
@@ -52,8 +52,8 @@ $$ {#eq-prf-bic-aic-size-sum}
 The [natural logarithm](@mds:def-natural-log) is an increasing [function](@mcs:def-function),
 and $\nobs$ is at least 8,
 so $\logf{\nobs}$ is at least $\logf{8}$,
-about 2.08.
-The common factor in the last row of @eq-prf-bic-aic-size-sum is therefore positive.
+about 2.08. <!-- check-hardcoded-values: allow: the logarithm of 8, a mathematical fact -->
+The common factor in @eq-prf-bic-aic-size-sum is therefore positive.
 Dividing both sides by it gives @eq-bic-aic-size.
 
 :::

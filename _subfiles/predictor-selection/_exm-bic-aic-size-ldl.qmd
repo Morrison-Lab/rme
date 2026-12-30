@@ -5,12 +5,14 @@
 
 {{< include _subfiles/predictor-selection/_tbl-bic-aic-size-ldl.qmd >}}
 
-The five models in @tbl-bic-aic-size-ldl do not form a nested sequence:
-neither age nor statin use is in both of the models with two predictors.
+In @tbl-bic-aic-size-ldl,
+the model with age and the model with statins are not [nested](@sds:def-nested-regression-models):
+neither contains every [predictor](#def-predictors) of the other.
 @thm-bic-aic-size still applies,
 because it needs only that the models share their `r nobs(models_ldl[[1]])` [observations](@sds:def-observation).
 [AIC](@sds:def-aic) chooses a model with `r size_aic_choice` [parameters](@sds:def-population-parameter),
 and [BIC](@sds:def-bic) chooses one with `r size_bic_choice`.
-Each parameter adds 2 to AIC and `r sprintf("%.2f", log(nobs(models_ldl[[1]])))` to BIC.
+Each parameter adds 2 to AIC,
+and it adds `r sprintf("%.2f", log(nobs(models_ldl[[1]])))` to BIC.
 
 :::

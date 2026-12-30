@@ -3,7 +3,11 @@
 ```{r}
 #| label: bic-aic-size-ldl
 #| code-fold: true
-count_parameters <- function(model) attr(logLik(model), "df")
+count_parameters <- function(model) {
+  model |>
+    logLik() |>
+    attr("df")
+}
 criterion_sizes <- model_comparison |>
   dplyr::mutate(Parameters = purrr::map_dbl(models_ldl, count_parameters)) |>
   dplyr::select(Model, Parameters, AIC, BIC)
