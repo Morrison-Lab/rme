@@ -12,5 +12,5 @@ the grouped [statistic](#def-pearson-chisq-logistic) shows that the model fits b
 The ungrouped statistic is the number of men,
 as @cor-ungrouped-pearson-null says,
 so it cannot show any lack of fit.
-@dunn2018generalized [p. 354] warn that goodness-of-fit tests "are not meaningful" for binary data.
+@dunn2018generalized [p. 354] warn that goodness-of-fit [tests](@sds:sec-hypothesis-tests) "are not meaningful" for binary data.
 :::

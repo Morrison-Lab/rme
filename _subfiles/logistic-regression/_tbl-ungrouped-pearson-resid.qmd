@@ -11,15 +11,23 @@ strat_formula <- ifelse(
   1 / sqrt(strat_odds),
   -sqrt(strat_odds)
 )
-strat_gap <- max(abs(strat_pearson - strat_formula))
+strat_gap <- (strat_pearson - strat_formula) |>
+  abs() |>
+  max()
 stopifnot(chd_glm_strat$converged, strat_gap < 1e-6)
 
 strat_columns <- c(
   "Predicted probability", "Estimated odds",
   "Residual with CHD", "Residual without CHD"
 )
+chosen_quantiles <- c(0, 0.5, 1)
+chosen_probs <- quantile(
+  strat_prob,
+  probs = chosen_quantiles,
+  names = FALSE
+)
 tibble::tibble(
-  prob = quantile(strat_prob, probs = c(0, 0.5, 1), names = FALSE),
+  prob = chosen_probs,
   odds = prob / (1 - prob),
   with_chd = 1 / sqrt(odds),
   without_chd = -sqrt(odds)

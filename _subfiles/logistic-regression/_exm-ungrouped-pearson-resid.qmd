@@ -3,7 +3,7 @@
 <!-- no-figure: the example computes two numbers for each of three men, which its table shows -->
 
 @fig-pearson-resid-wcgs-ungrouped shows two curves.
-@tbl-ungrouped-pearson-resid gives one point on each curve for the smallest, the [median](@sds:def-sample-median), and the largest [predicted probability](@sds:def-predicted-probability):
+@tbl-ungrouped-pearson-resid gives one [point](@lads:def-real-coordinate-space) on each curve for the smallest, the [median](@sds:def-sample-median), and the largest [predicted probability](@sds:def-predicted-probability):
 
 {{< include _subfiles/logistic-regression/_tbl-ungrouped-pearson-resid.qmd >}}
 

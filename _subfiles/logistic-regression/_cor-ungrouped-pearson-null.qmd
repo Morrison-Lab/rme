@@ -5,7 +5,7 @@
 
 Fit a [logistic regression model](#def-logistic-regression) with only an [intercept term](@mds:def-intercept-term)
 to $\nobs$ [binary outcomes](@sds:def-binary-var) by [maximum likelihood](@sds:def-mle).
-Suppose that $\nevents$ of the outcomes are 1,
+Suppose that $\nevents$ of the [outcomes](#def-outcome) are 1,
 with at least one 1 and at least one 0.
 If each outcome is its own group,
 the [Pearson statistic](#def-pearson-chisq-logistic) $X^2$ is $\nobs$:
@@ -16,9 +16,9 @@ $$ {#eq-ungrouped-pearson-null}
 :::
 
 :::{.proof}
-The model gives every [observation](@sds:def-observation) the same estimated [odds](#def-odds) $\eodds$.
+The model gives every [observation](@sds:def-observation) the same [estimated](@sds:def-estimate) [odds](#def-odds) $\eodds$.
 According to @thm-est-odds,
-$\eodds = \nevents / \paren{\nobs - \nevents}$.
+$\eodds = \nevents / \paren{\nobs - \nevents}$. <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 Use the two values in @prp-ungrouped-pearson-resid:
 
 $$
@@ -27,13 +27,13 @@ X^2
 &= \sumin \sqf{X_i}
 && \text{(definition of the Pearson statistic)}
 \\
-&= \nevents \cd \frac{1}{\eodds} + \paren{\nobs - \nevents} \cd \eodds
+&= \nevents \cd \frac{1}{\eodds} + \paren{\nobs - \nevents} \cd \eodds % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 && \text{(add the squares for each outcome value)}
 \\
-&= \nevents \cd \frac{\nobs - \nevents}{\nevents} + \paren{\nobs - \nevents} \cd \frac{\nevents}{\nobs - \nevents}
+&= \nevents \cd \frac{\nobs - \nevents}{\nevents} + \paren{\nobs - \nevents} \cd \frac{\nevents}{\nobs - \nevents} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 && \text{(substitute for } \eodds \text{)}
 \\
-&= \paren{\nobs - \nevents} + \nevents
+&= \paren{\nobs - \nevents} + \nevents % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 && \text{(cancel the common factors)}
 \\
 &= \nobs

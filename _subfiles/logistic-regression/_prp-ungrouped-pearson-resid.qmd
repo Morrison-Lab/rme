@@ -6,7 +6,7 @@
 Suppose that a [logistic regression model](#def-logistic-regression) treats each [binary outcome](@sds:def-binary-var) $\outvar_i$ as its own group,
 so that $\nobs_i = 1$.
 Let $\eprob_i$ be the [predicted probability](@sds:def-predicted-probability) that $\outvar_i = 1$,
-and let $\eodds_i = \eprob_i / \paren{1 - \eprob_i}$ be the estimated [odds](#def-odds). <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+and let $\eodds_i = \eprob_i / \paren{1 - \eprob_i}$ be the [estimated](@sds:def-estimate) [odds](#def-odds). <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 The [Pearson residual](#def-pearson-residual) $X_i$ has one of two values:
 
 $$
@@ -29,7 +29,7 @@ X_i = \frac{\outvar_i - \eprob_i}{\sqrt{\eprob_i \paren{1 - \eprob_i}}} % <!-- c
 $$ {#eq-ungrouped-pearson-resid-def}
 
 - **The outcome is 1.**
-  The numerator is $1 - \eprob_i$:
+  The [numerator](@mds:def-numerator) is $1 - \eprob_i$:
 
   $$
   \ba
