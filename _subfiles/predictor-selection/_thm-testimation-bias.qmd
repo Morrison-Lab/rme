@@ -47,7 +47,7 @@ $$
 \ea
 $$ {#eq-prf-testimation-bias}
 
-The second step uses the [law of iterated expectations](@pds:thm-lie).
+The second [row](@lads:def-matrix-row) uses the [law of iterated expectations](@pds:thm-lie).
 The [mean](@pds:def-cond-expectation) of the reported estimates is therefore greater than $\param$.
 The [testimation bias](#def-testimation-bias) is that mean minus $\param$.
 It is positive.

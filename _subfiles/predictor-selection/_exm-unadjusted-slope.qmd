@@ -21,7 +21,7 @@ $$
 \ea
 $$ {#eq-exm-unadjusted-slope}
 
-The same steps with the two predictors exchanged give the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone.
+The same calculation with the two predictors exchanged gives the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone.
 Each predictor alone loses nine tenths of its slope.
 
 :::
