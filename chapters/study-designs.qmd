@@ -224,6 +224,14 @@ which draws the plots on this page.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/study-designs/_cor-prevalence-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-prevalence-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/study-designs/_exr-prevalence-as-risk.qmd >}}
 
 {{< slidebreak >}}

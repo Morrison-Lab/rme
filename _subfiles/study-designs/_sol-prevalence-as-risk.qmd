@@ -15,7 +15,7 @@ The prevalence ratio is close to a [risk ratio](#def-RR) only under extra assump
 - *The conditions of @thm-prevalence-odds hold in each group.*
   In particular, prevalence is stable over time.
 - *The mean duration is the same in both groups.*
-  The durations then cancel,
+  The durations then cancel in @eq-prevalence-odds-ratio,
   so the [ratio](@mds:def-ratio) of the prevalence [odds](#def-odds) equals
   the [rate ratio](@sds:def-rate-ratio).
 - *The disease is rare in both groups.*
