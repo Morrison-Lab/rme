@@ -18,7 +18,7 @@ They are designed for paper-and-pencil practice
 
 Content is adapted from
 [@dobson4e, Chapters 1--6],
-[@kleinbaum2014applied, Chapters 4--6],
+[@kleinbaum2014applied, Chapters 5, 6, 8, and 21],
 [@vittinghoff2e, Chapter 4],
 and [@dunn2018generalized, Chapters 2--5].
 
