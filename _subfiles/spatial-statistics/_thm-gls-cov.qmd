@@ -1,0 +1,72 @@
+:::{#thm-gls-cov}
+#### The covariance matrix of generalized least squares uses the inverse of the error covariance matrix
+
+Suppose that the [covariance matrix](@pds:def-cov-vec-x) $\covmat$ of the [errors](@pds:def-deviation-pop-mean) in @def-gls is known.
+Then the [generalized least squares](#def-gls) [estimator](@sds:def-estimator) $\evb_{\text{GLS}}$ has the covariance matrix:
+
+$$
+\Cov{\evb_{\text{GLS}}}
+= \dims{\inv{\bform{\invn{\covmat}}{\mX}{\mX}}}{(p+1) \times (p+1)}
+$$ {#eq-gls-cov}
+
+:::
+
+::: proof
+
+Name two [matrices](@lads:def-matrix) from @eq-gls:
+
+$$
+\ba
+\dims{\matr{M}}{(p+1) \times (p+1)} &\eqdef \bform{\invn{\covmat}}{\mX}{\mX}
+\\ \dims{\matr{A}}{(p+1) \times \nobs} &\eqdef \invn{\matr{M}} \tp{\mX} \invn{\covmat}
+\ea
+$$ {#eq-prf-gls-cov-names}
+
+The estimator is then $\evb_{\text{GLS}} = \matr{A} \vOutvar$.
+The matrix $\covmat$ is [symmetric](@lads:def-symmetric-matrix),
+so its [inverse](@lads:cor-inverse-symmetric) is symmetric.
+The matrix $\matr{M}$ is therefore symmetric too,
+and so is $\invn{\matr{M}}$.
+The [transpose](@lads:def-transpose) of $\matr{A}$ is:
+
+$$
+\ba
+\dims{\tp{\matr{A}}}{\nobs \times (p+1)}
+&= \tp{\paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}}}
+&& \text{(definition of } \matr{A} \text{)}
+\\ &= \tp{\paren{\invn{\covmat}}} \tp{\paren{\tp{\mX}}} \tp{\paren{\invn{\matr{M}}}}
+&& \text{(transpose of a product)}
+\\ &= \invn{\covmat} \, \tp{\paren{\tp{\mX}}} \invn{\matr{M}}
+&& \text{(symmetric matrices)}
+\\ &= \invn{\covmat} \mX \invn{\matr{M}}
+&& \text{(transpose twice)}
+\ea
+$$ {#eq-prf-gls-cov-transpose}
+
+The outcomes $\vOutvar$ have the same covariance matrix as the errors, $\covmat$,
+because their mean $\mX \vb$ is constant.
+Multiplying a random vector by a constant matrix $\matr{A}$ multiplies its covariance matrix by $\matr{A}$ on the left and by $\tp{\matr{A}}$ on the right:
+
+$$
+\ba
+\Cov{\evb_{\text{GLS}}}
+&= \matr{A} \covmat \tp{\matr{A}}
+&& \text{(multiply by a constant matrix)}
+\\ &= \paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}} \covmat \paren{\invn{\covmat} \mX \invn{\matr{M}}}
+&& \text{(substitute)}
+\\ &= \invn{\matr{M}} \tp{\mX} \paren{\invn{\covmat} \covmat} \invn{\covmat} \mX \invn{\matr{M}}
+&& \text{(regroup)}
+\\ &= \invn{\matr{M}} \tp{\mX} \idmat_{\nobs} \invn{\covmat} \mX \invn{\matr{M}}
+&& \text{(inverse times matrix)}
+\\ &= \invn{\matr{M}} \paren{\tp{\mX} \invn{\covmat} \mX} \invn{\matr{M}}
+&& \text{(identity matrix)}
+\\ &= \invn{\matr{M}} \matr{M} \invn{\matr{M}}
+&& \text{(definition of } \matr{M} \text{)}
+\\ &= \idmat_{p+1} \invn{\matr{M}}
+&& \text{(inverse times matrix)}
+\\ &= \invn{\matr{M}}
+&& \text{(identity matrix)}
+\ea
+$$ {#eq-prf-gls-cov}
+
+:::

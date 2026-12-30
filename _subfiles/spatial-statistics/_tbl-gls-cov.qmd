@@ -1,0 +1,44 @@
+:::{#tbl-gls-cov}
+
+```{r}
+#| label: gls-cov
+#| code-fold: true
+n_counties <- nrow(counties)
+error_covariance <- function(fit, correlation) {
+  error_sd <- fit$sigma / sqrt(counties$houses)
+  correlation * outer(error_sd, error_sd)
+}
+theorem_se <- function(covariance) {
+  inverse_covariance <- solve(covariance)
+  variance <- 1 / sum(inverse_covariance)
+  sqrt(variance * n_counties / (n_counties - 1))
+}
+gls_se <- function(fit) {
+  covariance <- vcov(fit)
+  sqrt(covariance[1, 1])
+}
+no_correlation <- diag(n_counties)
+range_km <- fitted_range(mean_correlated)
+correlation_by_distance <- exponential_correlation(county_distance, range_km)
+covariance_uncorrelated <- error_covariance(mean_uncorrelated, no_correlation)
+covariance_correlated <- error_covariance(
+  mean_correlated, correlation_by_distance
+)
+se_from_theorem <- c(
+  theorem_se(covariance_uncorrelated),
+  theorem_se(covariance_correlated)
+)
+se_from_gls <- c(gls_se(mean_uncorrelated), gls_se(mean_correlated))
+stopifnot(abs(se_from_theorem - se_from_gls) < 1e-6)
+tibble::tibble(
+  Errors = c("uncorrelated", "exponential"),
+  Theorem = se_from_theorem,
+  `gls()` = se_from_gls
+) |>
+  knitr::kable(digits = 4)
+```
+
+[Standard errors](@sds:def-standard-error) of the [estimated](@sds:def-estimate) mean county radon value,
+from the theorem and from `gls()`.
+
+:::
