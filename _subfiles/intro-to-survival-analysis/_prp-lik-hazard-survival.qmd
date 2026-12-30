@@ -12,7 +12,7 @@ $$ {#eq-lik-hazard-survival}
 :::
 
 ::: proof
-@thm-hazard-dens-surv writes the [density](@pds:def-pdf) as $\pdf_T(\outvar) = \haz_T(\outvar)\, \surv_T(\outvar)$:
+@thm-hazard-dens-surv gives the [density](@pds:def-pdf) as $\pdf_T(\outvar) = \haz_T(\outvar)\, \surv_T(\outvar)$:
 
 $$
 \ba

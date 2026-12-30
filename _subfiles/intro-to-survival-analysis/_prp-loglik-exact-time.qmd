@@ -14,7 +14,7 @@ $$ {#eq-loglik-exact-time}
 
 ::: proof
 The [likelihood of one observation](@sds:def-lik-obs) of a [continuous random variable](@pds:def-continuous-rv) is its [density](@pds:def-pdf),
-and @thm-hazard-dens-surv writes the density as the [hazard](#def-hazard) times the [survival function](#def-surv-fn):
+and @thm-hazard-dens-surv gives the density as the [hazard](#def-hazard) times the [survival function](#def-surv-fn):
 
 $$
 \ba
