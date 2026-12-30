@@ -1,4 +1,4 @@
-<!-- check-example-placement: allow: the next item on the page, exm-exp-survfn, is the example -->
+<!-- check-example-placement: allow: the next item on the page, exm-exp-survf, is the example -->
 :::{#thm-survival-expressions-1}
 #### Equivalent expressions for the survival function
 

@@ -11,7 +11,7 @@ $$
 \end{cases}
 $$ {#eq-exp-pdf}
 
-@fig-exp-pdfs shows this density for four rates.
+@fig-exp-pdfs shows this [density](@pds:def-pdf) for four rates.
 
 ::::{#fig-exp-pdfs}
 

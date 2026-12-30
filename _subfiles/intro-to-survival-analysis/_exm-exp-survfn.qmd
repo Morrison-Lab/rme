@@ -1,29 +1,10 @@
-:::{#exm-exp-survfn}
-#### Survival functions of exponential distributions
+:::{#exm-exp-survf}
+#### Survival function of an exponential distribution
 
-Suppose that the [event time](#def-time-to-event) $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@pds:def-event-rate) $\rate > 0$.
-At each time $t \ge 0$,
-[integrating](@mds:def-riemann-integral) its [density function](@pds:def-pdf) over the times after $t$ gives the [survival function](#def-surv-fn):
+<!-- no-figure: the example computes one number from two others, so there is no curve or data to plot -->
 
-$$
-\ba
-\survf{t}
-&= \int_{u=t}^\infty \pdf(u) du
-\\ &\quad \text{(survival function as an integral)}
-\\ &= \int_{u=t}^\infty \rate \ef{-\rate u} du
-\\ &\quad \text{(substitute the exponential density)}
-\\ &= \sb{-\ef{-\rate u}}_{u=t}^{\infty}
-\\ &\quad \text{(antiderivative of } \rate \ef{-\rate u} \text{)}
-\\ &= 0 - \paren{-\ef{-\rate t}}
-\\ &\quad \text{(} \ef{-\rate u} \to 0 \text{ as } u \to \infty \text{)}
-\\ &= \ef{-\rate t}
-\\ &\quad \text{(simplify)}
-\ea
-$$ {#eq-exp-survfn-steps}
-
-At each time $t < 0$ the survival function is 1,
-because $T$ is never negative.
-So the survival function is:
+Suppose that the [event time](#def-time-to-event) $T$, in years, has an [exponential distribution](@pds:def-exponential) with [rate](@pds:def-event-rate) $\rate > 0$.
+[Integrating its density function](@pds:exm-exp-survfn) (@eq-exp-pdf) over the times after $t$ gives the [survival function](#def-surv-fn):
 
 $$
 \survf{t} =
@@ -33,6 +14,8 @@ $$
 \end{cases}
 $$ {#eq-exp-survfn}
 
-@fig-exp-survfuns shows this function for four rates.
+If the rate is $0.5$ events per year,
+then the [probability](@pds:def-probability) of surviving for more than 2 years is $\survf{2} = \ef{-0.5 \cd 2}$,
+which is about `r round(exp(-0.5 * 2), 2)`.
 
 :::
