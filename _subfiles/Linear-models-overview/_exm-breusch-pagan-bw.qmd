@@ -75,14 +75,14 @@ for the original statistic,
 which match `bptest()`.
 Neither test gives evidence
 that the error [variance](@pds:def-variance) changes with sex or gestational age.
-The two statistics differ noticeably,
-because they divide the same explained sum of squares by different numbers:
+The two statistics [differ](@mds:def-signed-difference) noticeably,
+because they divide the same explained [sum](@mds:def-summation) of [squares](@mds:def-square) by different numbers:
 
 - **Original statistic:** it divides by 2,
   which is the variance of $\noise_i^2 / \ss$ when the [errors](@sds:def-noise) are [Gaussian](@pds:def-normal),
-  and so the variance that $g_i$ approaches in large samples under Gaussian errors.
-- **Studentized statistic:** it divides by the mean squared deviation of the $g_i$ values
-  (their variance with divisor $n$),
+  and so the variance that $g_i$ approaches in large [samples](@sds:def-sample) under Gaussian errors.
+- **Studentized statistic:** it divides by the mean squared [deviation](@pds:def-deviation) of the $g_i$ values
+  (their variance, with the number of babies as divisor),
   which here is about
   `r round(mean((bp_data$g - mean(bp_data$g))^2), 2)`.
 
