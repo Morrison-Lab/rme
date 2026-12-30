@@ -28,7 +28,7 @@ May 25 -- June 1 lectures from the
 [2021 edition of this course](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
 [@rocke2021epi204].
 
-The next chapter, [Marginal Models and Generalized Estimating Equations](marginal-models.qmd),
+The [Marginal Models and Generalized Estimating Equations](marginal-models.qmd) chapter
 covers models for the average over a whole [population](@sds:def-population) of groups.
 
 # Correlated data
