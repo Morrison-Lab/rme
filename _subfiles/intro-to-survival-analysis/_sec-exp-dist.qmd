@@ -12,7 +12,7 @@ For $t \ge 0$:
 
 - The [density](@pds:def-pdf) is $\pdf(t) = \rate \ef{-\rate t}$ (@exm-exp-pdf).
 - The [cumulative distribution function](@pds:def-cdf) is $\cdff{t} = 1 - \ef{-\rate t}$.
-- The [survival function](#def-surv-fn) is $\survf{t} = \ef{-\rate t}$ (@exm-exp-survfn).
+- The [survival function](#def-surv-fn) is $\survf{t} = \ef{-\rate t}$ (@exm-exp-survf).
 - The [logarithm](@mds:def-natural-log) of the survival function is $\logf{\survf{t}} = -\rate t$.
 - The [hazard function](#def-hazard) is $\haz(t) = \rate$ (@exm-exp-haz).
 - The logarithm of the density is $\logf{\pdf(t)} = \logf{\rate} - \rate t$.
