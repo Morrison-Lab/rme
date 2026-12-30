@@ -17,8 +17,11 @@ $$
 \regcoef_0 + \regcoef_V\, v + \regcoef_B\, b + \regcoef_{VB}\, (v \cdot b)
 $$ {#eq-hers-strat-interact}
 
-@prp-stratified-interaction shows why the two models are the same,
-and how to compute the [coefficients](#def-linear-predictor) of one from the other.
+@prp-stratified-interaction states the same relation for the birthweight models.
+Its proof also applies here,
+with statin use $V$ in place of sex and BMI $B$ in place of age:
+each statin group has its own line,
+and matching the lines gives the [coefficients](#def-linear-predictor) of one model from those of the other.
 
 :::: {.columns}
 

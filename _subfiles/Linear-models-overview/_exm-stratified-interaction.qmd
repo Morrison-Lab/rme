@@ -18,14 +18,14 @@ tibble::tibble(intercept_male, slope_male, fit_gap)
 
 The [estimates](@sds:def-estimate) for females are the same in @tbl-bw-model-coefs-interact2 and @tbl-bw-model-coefs-strat:
 
-- $\hat{\g}_F$ and $\eb_0$ are both `r b_strat[["sexfemale"]]` grams;
-- $\hat{\g}_{AF}$ and $\eb_A$ are both `r b_strat[["sexfemale:age"]]` grams per week.
+- $\est{\g}_F$ and $\eb_0$ are both `r b_strat[["sexfemale"]]` grams;
+- $\est{\g}_{AF}$ and $\eb_A$ are both `r b_strat[["sexfemale:age"]]` grams per week.
 
 The estimates for males are [sums](@mds:def-summation) of two estimates from the [interaction](#def-interaction) model:
 
 $$
 \ba
-\hat{\g}_M &= \eb_0 + \eb_M
+\est{\g}_M &= \eb_0 + \eb_M
 && \text{(male intercept term)}
 \\
 &= `r b_int[["(Intercept)"]]` + `r b_int[["sexmale"]]`
@@ -38,7 +38,7 @@ $$ {#eq-strat-intercept-male-bw}
 
 $$
 \ba
-\hat{\g}_{AM} &= \eb_A + \eb_{AM}
+\est{\g}_{AM} &= \eb_A + \eb_{AM}
 && \text{(male slope)}
 \\
 &= `r b_int[["age"]]` + \paren{`r b_int[["sexmale:age"]]`}

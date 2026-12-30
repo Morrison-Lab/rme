@@ -24,7 +24,8 @@ $$ {#eq-strat-coefs}
 :::{.proof}
 Two straight lines agree at every age $a$
 exactly when they have the same [intercept term](@mds:def-intercept-term) and the same [slope](@mds:def-slope).
-So we write each model as one line per sex, and compare the two lines.
+So we write each model as one line per sex,
+and compare the two lines.
 
 - For females, $m = 0$ and $f = 1$.
 
