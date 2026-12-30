@@ -1,13 +1,15 @@
 :::{#rem-stred-corr-approx}
 #### Standardized residuals are not independent
 
-When $\es$ is close to $\sd$,
+<!-- one-point-remark-ok: the last paragraph reads the point off the display -->
+
+When $\es^2$ is close to $\ss$,
 each [standardized residual](#def-stred) is close to its [residual](#def-resid-fitted) divided by that residual's true [standard deviation](@pds:def-sd).
 Then the [covariance](@pds:def-cov) of two standardized residuals is approximately the [correlation](@pds:def-correlation) of the two residuals (@eq-resid-corr):
 
 $$
 \condCov{\stdresid_i}{\stdresid_j}{\mX}
-\approx \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}}, \quad i \neq j
+\approx \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}}, \quad i \neq j % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 $$ {#eq-stred-cov-approx}
 
 This covariance is not 0 unless $\leverage{ij} = 0$,

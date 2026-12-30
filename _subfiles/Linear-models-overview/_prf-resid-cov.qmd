@@ -4,6 +4,7 @@ The [covariance](@pds:def-cov) of $\resid_i$ and $\resid_j$ is entry $(i, j)$ of
 which is $\ss \devof{\idmat_{\nobs}}{\hatmat}$.
 Because $i \neq j$, entry $(i, j)$ of $\idmat_{\nobs}$ is 0,
 and entry $(i, j)$ of $\hatmat$ is $\leverage{ij}$.
-So the covariance is $\ss \paren{0 - \leverage{ij}} = -\ss \leverage{ij}$.
+So entry $(i, j)$ of $\idmat_{\nobs} - \hatmat$ is $-\leverage{ij}$,
+and the covariance is $-\ss \leverage{ij}$.
 
 :::

@@ -17,7 +17,7 @@ $\leverage{11} = `r round(bw_h11, 3)`$ and $\leverage{22} = `r round(bw_h22, 3)`
 According to @cor-resid-corr, the [correlation](@pds:def-correlation) of their [residuals](#def-resid-fitted) is:
 
 $$
-\frac{-`r round(bw_h12, 3)`}{\sqrt{\paren{1 - `r round(bw_h11, 3)`} \paren{1 - `r round(bw_h22, 3)`}}} \approx `r round(bw_r12, 2)`
+\frac{-`r round(bw_h12, 3)`}{\sqrt{\paren{1 - `r round(bw_h11, 3)`} \paren{1 - `r round(bw_h22, 3)`}}} \approx `r round(bw_r12, 2)` % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 $$ {#eq-exm-resid-corr-bw}
 
 :::

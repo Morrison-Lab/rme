@@ -8,13 +8,13 @@ $$
 &= \frac{\condCov{\resid_i}{\resid_j}{\mX}}{\sqrt{\condVar{\resid_i}{\mX} \condVar{\resid_j}{\mX}}}
 \\ &\quad \text{(definition of correlation)}
 \\
-&= \frac{-\ss \leverage{ij}}{\sqrt{\ss \paren{1 - \leverage{ii}} \ss \paren{1 - \leverage{jj}}}}
+&= \frac{-\ss \leverage{ij}}{\sqrt{\ss \paren{1 - \leverage{ii}} \ss \paren{1 - \leverage{jj}}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(substitute the covariance and the variances)}
 \\
-&= \frac{-\ss \leverage{ij}}{\ss \sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}}
+&= \frac{-\ss \leverage{ij}}{\ss \sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(take $\ss$ out of the square root)}
 \\
-&= \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}}
+&= \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(cancel $\ss$)}
 \ea
 $$ {#eq-prf-resid-corr}
