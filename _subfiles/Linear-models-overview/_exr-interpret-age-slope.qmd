@@ -1,26 +1,7 @@
 :::{#exr-interpret-age-slope}
-What is the interpretation of $\beta_A$ in [Model @eq-lm-parallel]?
-:::
 
----
+[Model @eq-lm-parallel] gives the [mean](@pds:def-expectation) birthweight $\mean(m,a)$ of babies with sex [indicator](@sds:def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
 
-:::{.solution}
+Interpret the [coefficient](#def-linear-predictor) $\regcoef_A$.
 
-$$
-\begin{aligned}
-\deriv{a}\mean(m,a)
-&= \deriv{a}(\b_0 + \b_M \cdot m + \red{\b_A} \cdot a)
-\\ &\quad \text{(the model)}
-\\ &= \deriv{a}\b_0 + \deriv{a}(\b_M \cdot m) + \deriv{a}(\red{\b_A} \cdot a)
-\\ &\quad \text{(linearity)}
-\\ &= 0 + 0 + \red{\b_A}
-\\ &\quad \text{(differentiate each term)}
-\\ &= \red{\b_A}
-\\ &\quad \text{(drop the zeros)}
-\end{aligned}
-$$ {#eq-lm-parallel-age-slope}
-
-Conclusion:
-
-$$\b_A = \deriv{a}\mean(m,a)$$ {#eq-lm-parallel-age-coef}
 :::

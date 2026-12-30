@@ -1,0 +1,67 @@
+:::{#sol-beta-m-interpretation}
+
+#### The male coefficient is the sex difference at any one gestational age
+
+$\regcoef_M$ is the [difference](@mds:def-signed-difference) in [mean](@pds:def-expectation) birthweight
+between males and females with the same gestational age.
+
+The model defines the mean only for the two values that the sex [indicator](@sds:def-indicator-variable) can take:
+
+$$
+\mean(m,a) =
+\begin{cases}
+\regcoef_0 + \regcoef_M \cdot m + \regcoef_A \cdot a, & \text{if } m \in \set{0,1}
+\\
+\text{undefined}, & \text{if } m \notin \set{0,1}
+\end{cases}
+$$ {#eq-lm-parallel-mean-cases}
+
+The mean has no [derivative](@mds:def-derivative) with respect to $m$,
+so $\regcoef_M$ is a difference and not a [slope](@mds:def-slope).
+
+For males at gestational age $a$ weeks:
+
+$$
+\ba
+\mean(1,a)
+&= \regcoef_0 + \red{\regcoef_M} \cdot 1 + \regcoef_A \cdot a
+&& \text{(substitute into the model)}
+\\
+&= \regcoef_0 + \red{\regcoef_M} + \regcoef_A \cdot a
+&& \text{(multiply by 1)}
+\ea
+$$ {#eq-lm-parallel-sex-means}
+
+For females at gestational age $a$ weeks:
+
+$$
+\ba
+\mean(0,a)
+&= \regcoef_0 + \red{\regcoef_M} \cdot 0 + \regcoef_A \cdot a
+&& \text{(substitute into the model)}
+\\
+&= \regcoef_0 + \regcoef_A \cdot a
+&& \text{(drop the zero)}
+\ea
+$$ {#eq-lm-parallel-mean-females}
+
+Subtract:
+
+$$
+\ba
+\mean(1,a) - \mean(0,a)
+&= \paren{\regcoef_0 + \red{\regcoef_M} + \regcoef_A \cdot a} - \paren{\regcoef_0 + \regcoef_A \cdot a}
+\\ &\quad \text{(substitute both means)}
+\\
+&= \red{\regcoef_M}
+\\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_A \cdot a \text{)}
+\ea
+$$ {#eq-lm-parallel-sex-diff}
+
+In terms of the birthweights themselves:
+
+$$
+\red{\regcoef_M} = \condE{\Outvar}{M=1, A=a} - \condE{\Outvar}{M=0, A=a}
+$$ {#eq-lm-parallel-sex-coef}
+
+:::

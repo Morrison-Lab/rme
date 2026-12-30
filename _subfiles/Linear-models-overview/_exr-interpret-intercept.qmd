@@ -1,21 +1,7 @@
 :::{#exr-interpret-intercept}
-$\beta_0 = ?$
-:::
 
----
+[Model @eq-lm-parallel] gives the [mean](@pds:def-expectation) birthweight $\mean(m,a)$ of babies with sex [indicator](@sds:def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
 
-:::{.solution}
-$$
-\begin{aligned}
-\E{Y|M = 0,A = 0} &= \mu(0,0)\\
-&= \red{\beta_0} + \beta_M 0 + \beta_A 0\\
-&= \red{\beta_0}\\
-\red{\beta_0} &= \E{Y|M = 0,A = 0} = \mu(0,0)
-\end{aligned}
-$$ {#eq-lm-parallel-intercept}
-
-::: notes
-$\beta_0$ is the mean birthweight for a female with gestational age 0 weeks.
-:::
+Interpret the [intercept term](@mds:def-intercept-term) $\regcoef_0$.
 
 :::
