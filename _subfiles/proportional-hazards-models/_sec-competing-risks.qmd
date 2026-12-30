@@ -194,7 +194,7 @@ In @fig-mros-cif, the [estimates](@sds:def-estimate) at 5 years of follow-up are
 
 A naive approach treats competing events as censored
 and uses the standard [Kaplan-Meier](#def-KM-estimator) method.
-This naive Kaplan-Meier approach overestimates the true cumulative incidence
+The naive Kaplan-Meier approach overestimates the true [cumulative incidence](#def-cumulative-incidence)
 because it assumes censored individuals
 (including those who died)
 have the same risk as those still event-free.

@@ -31,8 +31,9 @@ $$
 \ea
 $$ {#eq-naive-cause-survival}
 
-A first event of type $k$ at time $u$ needs event-free [survival](#def-surv-fn) up to $u$, and then the event.
-Its [density](@pds:def-pdf) is therefore $\haz_k(u) \cd \surv(u)$:
+A first event of type $k$ at time $u$ needs event-free [survival](#def-surv-fn) up to $u$, which has [probability](@pds:def-probability) $\surv(u)$.
+@eq-cause-specific-hazard gives the [rate](@pds:def-event-rate) of type-$k$ events among the people who are still event-free then.
+The [density](@pds:def-pdf) of a first event of type $k$ at time $u$ is therefore $\haz_k(u) \cd \surv(u)$:
 
 $$
 \ba

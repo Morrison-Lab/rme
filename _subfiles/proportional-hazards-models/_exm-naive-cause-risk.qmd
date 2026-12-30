@@ -30,7 +30,7 @@ $$
 \ea
 $$ {#eq-naive-cause-risk-example}
 
-The [risk](#def-risk-epi) from the fracture hazard alone is
+The [risk](#def-risk-epi) from the fracture [hazard](#def-hazard) alone is
 $1 - \expf{-`r haz_fracture * 10`} \approx `r round(risk_naive, 3)`$.
 It is larger, as @thm-naive-cause-risk states:
 it includes fractures that would have come after a death.

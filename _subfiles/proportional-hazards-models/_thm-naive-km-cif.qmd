@@ -21,8 +21,8 @@ $$ {#eq-naive-km-cif}
 *The two [survival](#def-surv-fn) [estimates](@sds:def-estimate).*
 Let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) of event-free survival,
 which counts events of every type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
-At each time $t_j$, the number of type-$k$ events is at most the number of all events,
-which is at most the number at risk.
+At each time $t_j$, the [count](@sds:def-count) of type-$k$ [events](#def-outcome-event) is at most the count of all events,
+which is at most the [number at risk](#def-number-at-risk).
 Each factor of $\eskmf{t_i}$ is therefore at most the matching factor of $\esurv_k(t_i)$,
 and no factor is negative:
 
