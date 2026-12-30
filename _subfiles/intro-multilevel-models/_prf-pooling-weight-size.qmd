@@ -34,7 +34,7 @@ $$
 \\
 w_j
 &> w_k
-&& \text{(@eq-prf-pooling-weight-size-form, for each group)}
+&& \text{(@eq-prf-pooling-weight-size-form)}
 \ea
 $$ {#eq-prf-pooling-weight-size-order}
 
