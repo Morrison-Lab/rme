@@ -52,7 +52,7 @@ $$
 \ba
 \Cov{\evb_{\text{GLS}}}
 &= \matr{A} \covmat \tp{\matr{A}}
-&& \text{(multiply by a constant matrix)}
+&& \text{(constant matrix)}
 \\ &= \paren{\invn{\matr{M}} \tp{\mX} \invn{\covmat}} \covmat \paren{\invn{\covmat} \mX \invn{\matr{M}}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
 && \text{(substitute)}
 \\ &= \invn{\matr{M}} \tp{\mX} \paren{\invn{\covmat} \covmat} \invn{\covmat} \mX \invn{\matr{M}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
