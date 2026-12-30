@@ -79,6 +79,8 @@
 
 ## Residuals of fitted values vs subpopulation-mean deviations
 
+<!-- No slidebreak here: the heading shares its slide with the rem-resid-estimates-deviation div. -->
+
 {{< include _subfiles/Linear-models-overview/_rem-resid-estimates-deviation.qmd >}}
 
 Different sources are not fully consistent
