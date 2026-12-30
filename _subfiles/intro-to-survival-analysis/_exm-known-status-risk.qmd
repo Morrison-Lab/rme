@@ -32,7 +32,7 @@ $$
 $$ {#eq-exm-known-status}
 
 This number is more than the true risk, `r round(at_12$risk, 3)`.
-@fig-naive-censoring-bias shows the same order at every month.
+@fig-naive-censoring-bias shows the same order at every month after month 0.
 
 ::::{#fig-naive-censoring-bias}
 
