@@ -1,0 +1,17 @@
+:::{#cor-resid-corr}
+#### The hat matrix gives the correlation of two residuals
+
+Under the assumptions of @thm-resid-variance,
+suppose also that $\ss$ is positive,
+and that two different [observations](@sds:def-observation) $i$ and $j$
+have [leverages](@sds:def-leverage) less than 1.
+According to @cor-resid-cov,
+the [correlation](@pds:def-correlation) $\Cor{\resid_i, \resid_j \given \mX}$ of their [residuals](#def-resid-fitted) $\resid_i$ and $\resid_j$
+depends only on the [hat matrix](@sds:def-hat-matrix):
+
+$$
+\Cor{\resid_i, \resid_j \given \mX}
+= \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}}, \quad i \neq j % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-resid-corr}
+
+:::

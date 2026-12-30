@@ -1,0 +1,12 @@
+:::{#cor-resid-cov}
+#### The hat matrix gives the covariance of two residuals
+
+Under the assumptions of @thm-resid-variance,
+the [covariance](@pds:def-cov) of the [residuals](#def-resid-fitted) of two different [observations](@sds:def-observation) $i$ and $j$
+is $-\ss$ times their entry $\leverage{ij}$ in the [hat matrix](@sds:def-hat-matrix):
+
+$$
+\condCov{\resid_i}{\resid_j}{\mX} = -\ss \leverage{ij}, \quad i \neq j
+$$ {#eq-resid-cov}
+
+:::
