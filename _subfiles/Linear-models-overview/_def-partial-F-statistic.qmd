@@ -2,9 +2,9 @@
 #### Partial F-statistic
 
 Let $\RSS_0$ and $\RSS_1$ [denote](@mcs:def-denotes) the [residual sums of squares](@sds:def-rss)
-of the [reduced and full models](#def-nested-lm),
-fitted to the same $\nobs$ [observations](@sds:def-observation).
-The **partial F-statistic** is the decrease in the residual sum of squares per extra [coefficient](#def-linear-predictor),
+of the [reduced model](#def-reduced-model) and the [full model](#def-full-model),
+[fitted](@sds:def-fitted-model) to the same $\nobs$ [observations](@sds:def-observation).
+The **partial F-statistic** is the decrease in the [residual sum of squares](@sds:def-rss) per extra [coefficient](#def-linear-predictor),
 divided by the full model's residual sum of squares per [residual degree of freedom](@sds:def-chi-square-dist):
 
 $$
@@ -19,6 +19,6 @@ where:
 - $\RSS_1 = \sumin \sqf{\outvar_i - \eoutvar_i^{(1)}}$, with the fitted values $\eoutvar_i^{(1)}$ of the full model;
 - $q = p_2 - p_1$ is the number of extra coefficients in the full model,
   which is the number of constraints that $H_0$ imposes;
-- $\nobs - p_2$ is the residual degrees of freedom of the full model.
+- $\nobs - p_2$ is the [residual degrees of freedom](@sds:def-chi-square-dist) of the full model.
 
 :::

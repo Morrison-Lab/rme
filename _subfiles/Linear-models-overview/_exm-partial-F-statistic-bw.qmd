@@ -14,10 +14,10 @@ tibble::tibble(pf_rss_0, pf_rss_1, pf_df, pf_stat)
 ```
 
 The models in @exm-nested-lm-bw have $p_1 = 3$ and $p_2 = 4$ [coefficients](#def-linear-predictor), so $q = 1$.
-With $\nobs = `r nobs(bw_lm2)`$ babies, the [full model](#def-nested-lm) has `r pf_df` residual [degrees of freedom](@sds:def-chi-square-dist).
+With $\nobs = `r nobs(bw_lm2)`$ babies, the [full model](#def-nested-lm) has `r pf_df` [residual degrees of freedom](@sds:def-chi-square-dist).
 The [residual sums of squares](@sds:def-rss) are
-$\RSS_0 = `r format(pf_rss_0, scientific = FALSE)`$ and
-$\RSS_1 = `r format(pf_rss_1, scientific = FALSE)`$ squared grams.
+$\RSS_0 = `r format(pf_rss_0, scientific = FALSE)` \text{ g}^2$ and
+$\RSS_1 = `r format(pf_rss_1, scientific = FALSE)` \text{ g}^2$.
 So the [partial F-statistic](#def-partial-F-statistic) is
 
 $$
@@ -34,7 +34,7 @@ F
 \ea
 $$ {#eq-partial-F-bw}
 
-The [interaction term](#def-interaction-term) lowers the residual sum of squares by less than
-the full model's residual sum of squares per degree of freedom.
+The [interaction term](#def-interaction-term) decreases the [residual sum of squares](@sds:def-rss) by `r pf_rss_0 - pf_rss_1` $\text{g}^2$,
+which is less than the full model's residual sum of squares per [degree of freedom](@sds:def-chi-square-dist).
 
 :::

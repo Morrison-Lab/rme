@@ -11,10 +11,13 @@ so it has $p_2 = p_1 + q$ parameters
 [@wiktionary_full; @wiktionary_model]:
 
 $$
+\ba
 \condE{\Outvar}{\vx, \vec{z}}
-= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
-= \regcoef_0 + \regcoef_1 \predvar_1 + \cdots + \regcoef_{p_1 - 1} \predvar_{p_1 - 1}
+&= \tp{\vx}\vb + \tp{\vec{z}}\vec{\g}
+\\
+&= \regcoef_0 + \regcoef_1 \predvar_1 + \cdots + \regcoef_{p_1 - 1} \predvar_{p_1 - 1}
   + \g_1 z_1 + \cdots + \g_q z_q
+\ea
 $$ {#eq-lm-full}
 
 :::
