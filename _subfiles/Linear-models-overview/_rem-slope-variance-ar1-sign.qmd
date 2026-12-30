@@ -1,5 +1,6 @@
 :::{#rem-slope-variance-ar1-sign}
-#### When the usual standard error is too small
+#### The usual standard error is often too small for data ordered by time
+<!-- one-point-remark-ok: both paragraphs say how the sign of the autocorrelation decides the direction of the error -->
 
 If $\rho_1$ and the autocorrelations $a_k$ of the [covariate](@sds:def-covariate) are mostly positive,
 the factor in @thm-slope-variance-ar1 is greater than 1,

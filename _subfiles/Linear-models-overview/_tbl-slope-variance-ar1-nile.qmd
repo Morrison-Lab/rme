@@ -23,7 +23,7 @@ tibble::tibble(
   knitr::kable(digits = 2, col.names = nile_headings)
 ```
 
-[Estimated](@sds:def-estimate) yearly change in the flow of the Nile (in 100 million cubic meters),
+[Estimated](@sds:def-estimate) yearly change in the flow of the Nile (in 100 million cubic meters), <!-- check-term-links: allow: a unit of volume, not a cubic function -->
 and its [estimated standard error](@sds:def-estimated-standard-error),
 under two assumptions about the [errors](@pds:def-deviation-pop-mean).
 

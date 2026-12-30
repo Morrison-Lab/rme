@@ -78,8 +78,9 @@ It is less straightforward in models with lagged [outcomes](#def-outcome)
 
 # Standard errors with correlated errors {#sec-autocorrelation-se}
 
-The [least squares](@sds:def-ols) formula for a [standard error](@sds:def-SE) assumes [uncorrelated](@pds:def-uncorrelated) errors.
-This section shows how far off that formula is for [autoregressive errors](#def-autoregressive-errors) of order 1.
+The usual [standard error](@sds:def-SE) of a [least squares estimate](@sds:def-ols) assumes [uncorrelated](@pds:def-uncorrelated) [errors](@pds:def-deviation-pop-mean).
+With [autoregressive errors](#def-autoregressive-errors) of order 1,
+the true [variance](@pds:def-variance) differs from the usual one by a factor that we can calculate.
 
 {{< slidebreak >}}
 
