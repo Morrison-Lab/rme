@@ -1,0 +1,38 @@
+:::{#prp-group-odds-range}
+#### About 95% of groups have odds within two standard deviations of a typical group on the log scale
+
+In the [random-intercept logistic regression model](#def-random-intercept-logistic) with $\sigma_\alpha > 0$,
+the [probability](@pds:def-probability) is about 0.95 that the [odds](#def-odds) in group $j$
+are between $\expf{-2\sigma_\alpha}$ and $\expf{2\sigma_\alpha}$ times the odds in a typical group
+[@rocke2021epi204]:
+
+$$
+\Prf{\expf{\alpha_j} \in \sb{\expf{-2\sigma_\alpha}, \expf{2\sigma_\alpha}}} \approx 0.95
+$$ {#eq-group-odds-range}
+
+:::
+
+::: proof
+
+According to @prp-group-odds, the odds in group $j$ are $\expf{\alpha_j}$ times the odds in a typical group.
+Let $Z \eqdef \alpha_j / \sigma_\alpha$. <!-- check-informal-definitions: allow: Z is used only in this proof -->
+It has a [standard Gaussian distribution](@pds:def-standard-normal),
+because $\alpha_j$ is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) 0 and [standard deviation](@pds:def-sd) $\sigma_\alpha$.
+Then:
+
+$$
+\ba
+&\Prf{\expf{\alpha_j} \in \sb{\expf{-2\sigma_\alpha}, \expf{2\sigma_\alpha}}}
+\\
+&= \Prf{\alpha_j \in \sb{-2\sigma_\alpha, 2\sigma_\alpha}}
+&& \text{(the logarithm keeps the order)}
+\\
+&= \Prf{Z \in \sb{-2, 2}}
+&& \text{(divide by } \sigma_\alpha\text{)}
+\\
+&\approx `r round(pnorm(2) - pnorm(-2), 4)`
+&& \text{(standard Gaussian)}
+\ea
+$$ {#eq-group-odds-range-proof}
+
+:::

@@ -1,0 +1,41 @@
+:::{#exm-cbpp}
+#### Contagious bovine pleuropneumonia
+
+<!-- no-figure: the example fits a model and reads its estimated coefficients -->
+
+The `cbpp` [data](@sds:def-data-set) in the `lme4` package [@bates2015lme4]
+record the number of new cases of contagious bovine pleuropneumonia
+in 15 herds of zebu cattle in Ethiopia,
+each observed in up to four periods.
+The herds are a [sample](@sds:def-sample) of all herds,
+so we model herd as a [random effect](#def-random-effect) and period as a [fixed effect](#def-fixed-effect):
+
+```{r}
+#| label: cbpp-glmer
+#| code-fold: show
+cbpp_glmer <- glmer(
+  cbind(incidence, size - incidence) ~ period + (1 | herd),
+  family = binomial,
+  data = cbpp
+)
+converged <- is.null(cbpp_glmer@optinfo$conv$lme4$code)
+stopifnot(converged)
+summary(cbpp_glmer)$coefficients
+VarCorr(cbpp_glmer)
+```
+
+```{r}
+#| label: cbpp-glmm-values
+#| include: false
+# Values that the next examples quote
+cbpp_varcorr <- VarCorr(cbpp_glmer) |> as.data.frame()
+cbpp_herd_sd <- round(cbpp_varcorr$sdcor, 3)
+cbpp_period4 <- round(fixef(cbpp_glmer)[["period4"]], 3)
+cbpp_herd_effects <- ranef(cbpp_glmer)$herd[["(Intercept)"]]
+cbpp_herd14 <- round(cbpp_herd_effects[14], 3)
+```
+
+The [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) of the herd effects is
+$\est\sigma_\alpha \approx `r cbpp_herd_sd`$.
+
+:::

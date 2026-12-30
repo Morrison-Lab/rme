@@ -1,0 +1,13 @@
+:::{#exm-within-group-or}
+#### Period 4 versus period 1 in one herd
+
+<!-- no-figure: the example computes one number from one other -->
+
+In @exm-cbpp, the [covariate patterns](@sds:def-covariate-pattern) of period 4 and period 1 differ only in the indicator of period 4.
+Its [estimated](@sds:def-estimate) [coefficient](#def-linear-predictor) is $`r cbpp_period4`$.
+According to @prp-within-group-or,
+the estimated [odds](#def-odds) of a new case in period 4 are
+$\expf{`r cbpp_period4`} \approx `r round(exp(cbpp_period4), 2)`$ times the odds in period 1 for the same herd.
+The [odds ratio](#def-OR) has this value in all 15 herds.
+
+:::
