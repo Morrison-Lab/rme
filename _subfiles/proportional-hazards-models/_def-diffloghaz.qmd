@@ -4,10 +4,12 @@
 <!-- wiktionary-link: no-entry: difference in log-hazards -->
 The **difference in log-hazards** at time $t$
 between [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$,
-denoted $\diffloghaz(t|\vx : \vxs)$,
+[denoted](@mcs:def-denotes) $\conddiffloghaz{t}{\vx : \vxs}$,
 is the [conditional log-hazard](#def-cond-loghaz) for $\vx$
 minus the conditional log-hazard for $\vxs$:
 
-$$\diffloghaz(t|\vx : \vxs) \eqdef \loghaz(t|\vx) - \loghaz(t|\vxs)$$ {#eq-def-diffloghaz}
+$$
+\diffloghaz\paren{t \given \vx : \vxs} \eqdef \condloghaz{t}{\vx} - \condloghaz{t}{\vxs} % <!-- check-macro-expansions: allow: the definition names the bare symbol, so later pages can use it -->
+$$ {#eq-def-diffloghaz}
 
 :::

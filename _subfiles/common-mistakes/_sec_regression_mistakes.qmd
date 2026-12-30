@@ -37,7 +37,7 @@ A [hazard ratio](#def-hazard-ratio) compares [hazards](#def-hazard),
 which are instantaneous event rates,
 not [survival probabilities](#def-surv-fn).
 Under proportional hazards,
-$\surv(t|\vx) = \sb{\basesurvf{t}}^{\hazfactor(\vx)}$
+$\condsurvf{t}{\vx} = \sb{\basesurvf{t}}^{\hazfactor(\vx)}$
 (see the [proportional hazards survival theorem](#thm-ph-surv)),
 so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
