@@ -1,12 +1,12 @@
 :::{#def-variance-components}
 #### Variance components
 
-<!-- wiktionary-link: no-entry: variance components -->
 <!-- def-prose-ok: the two variances are displayed in the model that this definition links -->
 
 The **variance components** of the [one-way random-effects model](#def-one-way-re)
 are its two [variances](@pds:def-variance):
 the variance $\sigma_\alpha^2$ of the [random effects](#def-random-effect) $\alpha_i$
-and the variance $\sigma^2$ of the [errors](@pds:def-deviation-pop-mean) $\epsilon_{ij}$.
+and the variance $\sigma^2$ of the [errors](@pds:def-deviation-pop-mean) $\epsilon_{ij}$
+[@wikipedia_random_effect].
 
 :::

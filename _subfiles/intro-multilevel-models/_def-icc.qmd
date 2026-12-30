@@ -3,7 +3,8 @@
 
 In the [one-way random-effects model](#def-one-way-re),
 the **intraclass correlation** is the [correlation](@pds:def-correlation)
-between two [outcomes](#def-outcome) $j \neq k$ in the same group:
+between two [outcomes](#def-outcome) $j \neq k$ in the same group
+[@wikipedia_intraclass_correlation]:
 
 $$
 \rho \eqdef \frac{\Cov{\Outvar_{ij}, \Outvar_{ik}}}{\sqrt{\Var{\Outvar_{ij}}\Var{\Outvar_{ik}}}}
