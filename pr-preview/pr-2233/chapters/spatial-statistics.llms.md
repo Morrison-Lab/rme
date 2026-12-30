@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-30: 19:22:58 (UTC)
+Last modified: 2026-12-30: 19:59:45 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -955,7 +955,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 
 > **NOTE:**
 >
-> *Proof*. Name two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) from [Equation 4.3](#eq-gls):
+> *Proof*. Let $\mathbf{M}$ and $\mathbf{A}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) from [Equation 4.3](#eq-gls):
 >
 > $$\begin{aligned}
 > \underbrace{\mathbf{M}}_{(p+1) \times (p+1)} &\stackrel{\text{def}}{=}{\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}
@@ -1054,9 +1054,9 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > >
 > > Table 4.3: [Standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean county radon value, from [Theorem 4.2](#thm-gls-cov) and from `gls()`.
 >
-> The models in [Example 4.3](#exm-gls-radon) have only an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so $\mathbf{X}$ is one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) ones. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}$ in [Theorem 4.2](#thm-gls-cov) is then a single number, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of every entry of ${\Sigma^{-1}}$. The [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1 divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of that sum.
+> The models in [Example 4.3](#exm-gls-radon) have only an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so $\mathbf{X}$ is one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) ones. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}$ in [Theorem 4.2](#thm-gls-cov) is then a single number, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of every entry of ${\Sigma^{-1}}$. For a known $\Sigma$, the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1 divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of that sum.
 >
-> [Theorem 4.2](#thm-gls-cov) takes $\Sigma$ as known, but `gls()` [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) it. When it uses [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `gls()` also multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by $n/ (n- 1)$ when the model has one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). With the same factor for the 85 counties, [Table 4.3](#tbl-gls-cov) shows that [Theorem 4.2](#thm-gls-cov) gives the standard errors from `gls()`.
+> [Theorem 4.2](#thm-gls-cov) takes $\Sigma$ as known, but `gls()` [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) it. When it uses [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `gls()` also multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by $n/ (n- 1)$ when the model has one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The standard errors in [Table 4.3](#tbl-gls-cov) include that factor for the 85 counties, and they equal the ones from `gls()`.
 
 # 5 Explaining the pattern
 

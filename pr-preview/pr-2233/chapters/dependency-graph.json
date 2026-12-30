@@ -4401,7 +4401,17 @@
    "kind": "cor",
    "title": "The variance of the exponential distribution is the square of its mean",
    "external": false,
-   "position": 29
+   "position": 36
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-loglik-hazard-cuhaz",
+   "kind": "cor",
+   "title": "The log of the event time's factor is minus the cumulative hazard, plus the log of the hazard if the event was observed",
+   "external": false,
+   "position": 35
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-mle-exp-mean",
@@ -4411,7 +4421,17 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 32
+   "position": 39
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-score-noninformative-censoring",
+   "kind": "cor",
+   "title": "Under non-informative censoring, the score function for the event time's parameters does not involve the censoring distribution",
+   "external": false,
+   "position": 33
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4521,7 +4541,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 34
+   "position": 41
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4531,7 +4551,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 33
+   "position": 40
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -4551,7 +4571,7 @@
    "kind": "def",
    "title": "Non-informative censoring",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/intro-to-survival-analysis#def-right-censor",
@@ -4604,6 +4624,16 @@
    "position": 15
   },
   {
+   "id": "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "lem-lik-followup-and-status",
+   "kind": "lem",
+   "title": "The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring",
+   "external": false,
+   "position": 30
+  },
+  {
    "id": "rme/intro-to-survival-analysis#prp-exp-score",
    "site": "rme",
    "page": "intro-to-survival-analysis",
@@ -4611,7 +4641,7 @@
    "kind": "prp",
    "title": "The score of one observed exponential time is the mean minus the time",
    "external": false,
-   "position": 30
+   "position": 37
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-inv-surv-exp",
@@ -4622,6 +4652,36 @@
    "title": "The inverse survival function of an exponential distribution is the negative logarithm divided by the rate",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-lik-hazard-survival",
+   "kind": "prp",
+   "title": "The event time's factor of the likelihood is its survival function, times its hazard if the event was observed",
+   "external": false,
+   "position": 34
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-loglik-censored-time",
+   "kind": "prp",
+   "title": "An event time known only to be later than $\\outvar$ contributes minus the cumulative hazard at $\\outvar$",
+   "external": false,
+   "position": 29
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-loglik-exact-time",
+   "kind": "prp",
+   "title": "The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard",
+   "external": false,
+   "position": 28
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-median-survival-continuous",
@@ -4684,6 +4744,16 @@
    "position": 27
   },
   {
+   "id": "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "thm-lik-noninformative-censoring",
+   "kind": "thm",
+   "title": "The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative",
+   "external": false,
+   "position": 32
+  },
+  {
    "id": "rme/intro-to-survival-analysis#thm-mle-exp",
    "site": "rme",
    "page": "intro-to-survival-analysis",
@@ -4691,7 +4761,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 31
+   "position": 38
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -12160,6 +12230,22 @@
    "rme/intro-multilevel-models#def-random-effect"
   ],
   [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival"
+  ],
+  [
    "rme/intro-to-survival-analysis#cor-mle-exp-mean",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -12170,6 +12256,14 @@
   [
    "rme/intro-to-survival-analysis#cor-mle-exp-mean",
    "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring"
   ],
   [
    "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -12264,6 +12358,14 @@
    "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
    "rme/intro-to-survival-analysis#prp-exp-score",
    "rme/intro-to-survival-analysis#def-right-censor"
   ],
@@ -12274,6 +12376,62 @@
   [
    "rme/intro-to-survival-analysis#prp-inv-surv-exp",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#thm-hazard-dens-surv"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-lik-hazard-survival",
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-censored-time",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#cor-surv-int-haz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#prp-loglik-exact-time",
+   "rme/intro-to-survival-analysis#thm-hazard-dens-surv"
   ],
   [
    "rme/intro-to-survival-analysis#prp-median-survival-continuous",
@@ -12334,6 +12492,18 @@
   [
    "rme/intro-to-survival-analysis#thm-kappa-complement",
    "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-noninformative-censoring"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-lik-noninformative-censoring",
+   "rme/intro-to-survival-analysis#lem-lik-followup-and-status"
   ],
   [
    "rme/intro-to-survival-analysis#thm-mle-exp",
