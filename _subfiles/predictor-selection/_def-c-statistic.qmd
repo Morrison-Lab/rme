@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-c-statistic}
+#### C-statistic
+
+<!-- wiktionary-link: no-entry: C-statistic -->
+Let two people $i$ and $j$ be [sampled](@sds:def-random-sample) [independently](@pds:def-indpt),
+with [binary](@sds:def-binary) [outcomes](#def-outcome) $\Outvar_i$ and $\Outvar_j$.
+Let $\eprob_i$ and $\eprob_j$ be the [probabilities](@pds:def-probability) that a model [predicts](@pds:def-prediction) for them.
+The **C-statistic** of the model is a [conditional probability](@pds:def-conditional-prob),
+given that person $i$ has the [event](#def-outcome-event) and person $j$ does not.
+It is the probability that person $i$ has the larger predicted probability,
+plus half of the probability that the two predicted probabilities are equal:
+
+$$
+\ba
+C \eqdef {} & \condPr{\eprob_i > \eprob_j}{\Outvar_i = 1, \Outvar_j = 0}
+\\
+& + \frac{1}{2} \condPr{\eprob_i = \eprob_j}{\Outvar_i = 1, \Outvar_j = 0}
+\ea
+$$ {#eq-c-statistic}
+
+[@vittinghoff2e, p. 397].
+:::

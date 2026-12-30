@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#thm-adjusted-r2-f}
+#### Adjusted $R^2$ is larger for the larger model exactly when $F$ is larger than 1
+
+Let two [nested](@sds:def-nested-regression-models) [linear regression models](@sds:def-linear-regression) with [intercepts](@sds:def-slr-intercept)
+be [fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols) to the same $\nobs$ [observations](@sds:def-observation).
+Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the smaller and the larger model.
+Suppose that:
+
+- the larger model has $p$ [predictors](#def-predictors), and the smaller model has $q$ fewer
+- the number of observations $\nobs$ is larger than $p + 1$
+- the larger model does not fit perfectly, so that $\RSS_1$ is positive
+
+Let $F$ be the [partial F-statistic](@sds:def-partial-f-test) that compares the two models.
+Then the [adjusted $R^2$](@sds:def-adjusted-r-squared) of the larger model is larger than that of the smaller model
+exactly when $F$ is larger than 1:
+
+$$
+\paren{R^2_{\text{adj}, 1} > R^2_{\text{adj}, 0}} \iff \paren{F > 1}
+$$ {#eq-adjusted-r2-f}
+
+:::
+
+{{< include _subfiles/predictor-selection/_prf-adjusted-r2-f.qmd >}}

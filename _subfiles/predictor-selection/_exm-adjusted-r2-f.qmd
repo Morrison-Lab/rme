@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-adjusted-r2-f}
+#### Adding one predictor to a model for LDL cholesterol
+
+<!-- no-figure: the example compares three pairs of numbers, which its table shows -->
+
+Start from the [linear regression model](@sds:def-linear-regression) for LDL cholesterol in the HERS [data](@sds:def-data-set)
+with body mass index as its only [predictor](#def-predictors).
+@tbl-adjusted-r2-f adds one more predictor at a time.
+
+{{< include _subfiles/predictor-selection/_tbl-adjusted-r2-f.qmd >}}
+
+According to @thm-adjusted-r2-f,
+the [adjusted $R^2$](@sds:def-adjusted-r-squared) increases exactly when the [F-statistic](@sds:def-partial-f-test) is larger than 1:
+
+- Adding glucose makes it smaller, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[1])`.
+- Adding waist circumference makes it larger, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[2])`.
+- Adding systolic blood pressure makes it larger too, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[3])`.
+
+The [p-value](@sds:def-p-value) for waist circumference is `r sprintf("%.2f", ldl_gains$p_value[2])`.
+So a larger adjusted $R^2$ is weak evidence that a predictor belongs in the model:
+an F-test at the 5% [significance level](@sds:def-significance-level) needs $F$ to be larger than `r sprintf("%.2f", ldl_f_cutoff)` here.
+
+:::

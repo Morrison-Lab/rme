@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-c-statistic-binary}
+#### Replacing age by a cutoff at 50 years
+
+<!-- no-figure: the example compares two numbers -->
+
+```{r}
+#| label: c-statistic-binary-wcgs
+#| code-fold: true
+older <- as.numeric(rmb::wcgs$age >= 50)
+rule_gaps <- outer(older[had_chd], older[!had_chd], "-")
+c_rule <- mean(rule_gaps > 0) + mean(rule_gaps == 0) / 2
+ba_rule <- (sens_age + spec_age) / 2
+rule_gap <- abs(c_rule - ba_rule)
+stopifnot(rule_gap < 1e-8)
+rule_measures <- c(c_statistic = c_rule, balanced_accuracy = ba_rule)
+round(rule_measures, 3)
+```
+
+The rule in @exm-youden-j [predicts](@pds:def-prediction) coronary heart disease for men who are at least 50 years old.
+Counting pairs of men gives the [C-statistic](#def-c-statistic) `r sprintf("%.3f", c_rule)`,
+which is also the [balanced accuracy](@lds:def-balanced-accuracy) of the rule,
+as @thm-c-statistic-binary says.
+
+The model with age itself has the C-statistic `r sprintf("%.3f", c_age)` in @exm-c-statistic.
+The cutoff makes the C-statistic smaller,
+because it treats all men on the same side of 50 as equal.
+
+:::
