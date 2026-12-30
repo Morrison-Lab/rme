@@ -1,0 +1,47 @@
+:::: {#tbl-bmt-event-orders}
+
+```{r}
+#| label: bmt-event-orders
+#| code-fold: true
+data(bmt, package = "KMsurv")
+bmt_order_names <- c(
+  "None", "A", "C", "P",
+  "AC", "AP", "CA", "CP", "PA", "PC",
+  "ACP", "APC", "CAP", "CPA", "PAC", "PCA"
+)
+bmt_event_times <- bmt |>
+  dplyr::mutate(
+    id = dplyr::row_number(),
+    A = dplyr::if_else(da == 1, ta, NA),
+    C = dplyr::if_else(dc == 1, tc, NA),
+    P = dplyr::if_else(dp == 1, tp, NA)
+  ) |>
+  tidyr::pivot_longer(cols = "A":"P", names_to = "event", values_to = "day") |>
+  dplyr::arrange(id, day)
+# No patient has two of the events on the same day.
+bmt_same_day <- bmt_event_times |>
+  tidyr::drop_na(day) |>
+  dplyr::count(id, day) |>
+  dplyr::filter(n > 1)
+stopifnot(nrow(bmt_same_day) == 0)
+bmt_orders <- bmt_event_times |>
+  dplyr::summarize(
+    order = stringr::str_flatten(event[!is.na(day)]),
+    .by = id
+  ) |>
+  dplyr::mutate(
+    order = dplyr::if_else(order == "", "None", order),
+    order = factor(order, levels = bmt_order_names)
+  ) |>
+  dplyr::count(order, .drop = FALSE)
+stopifnot(sum(bmt_orders$n) == nrow(bmt))
+bmt_orders_seen <- sum(bmt_orders$n > 0)
+bmt_orders_unseen <- sum(bmt_orders$n == 0)
+bmt_orders |>
+  dplyr::rename(`Order of the events` = order, `Number of patients` = n) |>
+  knitr::kable()
+```
+
+[Numbers](@sds:def-count) of bone marrow transplant patients with each possible order of acute GVHD (A), chronic GVHD (C), and platelet recovery (P).
+
+::::
