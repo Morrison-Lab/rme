@@ -6,7 +6,7 @@
 In @exm-cbpp, the [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd) of the herd effects is
 $\est\sigma_\alpha \approx `r cbpp_herd_sd`$.
 According to @prp-group-odds-range,
-about 95% of herds have [odds](#def-odds) of a new case
+about 95% of herds have [odds](#def-odds) of a new [case](@sds:def-case)
 between $\expf{-2 \cd `r cbpp_herd_sd`} \approx `r round(exp(-2 * cbpp_herd_sd), 2)`$
 and $\expf{2 \cd `r cbpp_herd_sd`} \approx `r round(exp(2 * cbpp_herd_sd), 2)`$
 times the odds in a typical herd.
