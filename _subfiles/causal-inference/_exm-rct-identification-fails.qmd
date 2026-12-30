@@ -7,7 +7,8 @@
 In the [population](@sds:def-population) of @exm-exchangeability-strata,
 [treatment](@pds:def-exposure) was not randomized,
 so @thm-rct-identification does not apply.
-[Consistency](#def-consistency) gives the two groups' [mean](@pds:def-expectation) [outcomes](#def-outcome):
+[Consistency](#def-consistency) gives the two groups' [mean](@pds:def-expectation) [outcomes](#def-outcome).
+@eq-exchangeability-strata already has the value for the untreated group:
 
 $$
 \ba
@@ -24,7 +25,7 @@ $$
 &= \condE{\Outvar(0)}{\Trtvar = 0}
 && \text{(consistency)} \\
 &= 10
-&& \text{(worked out in that example)}
+&& \text{(already worked out)}
 \ea
 $$ {#eq-rct-fails-means}
 
