@@ -141,6 +141,14 @@ This lack of a reference distribution is why
 [logistic regression](#def-logistic-regression) residuals only work for grouped data,
 with multiple observations per covariate pattern.
 
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_prp-ungrouped-pearson-resid.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-ungrouped-pearson-resid.qmd >}}
+
 ### Residuals plot by hand
 
 If you want to check your understanding of what these residual plots
@@ -208,6 +216,14 @@ The approximation needs enough [observations](@sds:def-observation) in each [cov
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exm-pearson-chisq-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-ungrouped-pearson-null.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-ungrouped-pearson-null.qmd >}}
 
 {{< slidebreak >}}
 

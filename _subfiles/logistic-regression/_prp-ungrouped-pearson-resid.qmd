@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X_i is the cited textbook's symbol for the Pearson residual. -->
+:::{#prp-ungrouped-pearson-resid}
+#### The Pearson residual of one binary outcome is determined by the outcome and the estimated odds
+
+Suppose that a [logistic regression model](#def-logistic-regression) treats each [binary outcome](@sds:def-binary-var) $\outvar_i$ as its own group,
+so that $\nobs_i = 1$.
+Let $\eprob_i$ be the [predicted probability](@sds:def-predicted-probability) that $\outvar_i = 1$,
+and let $\eodds_i = \eprob_i / \paren{1 - \eprob_i}$ be the estimated [odds](#def-odds). <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+The [Pearson residual](#def-pearson-residual) $X_i$ has one of two values:
+
+$$
+X_i =
+\begin{cases}
+1 / \sqrt{\eodds_i} & \text{if } \outvar_i = 1
+\\
+-\sqrt{\eodds_i} & \text{if } \outvar_i = 0
+\end{cases}
+$$ {#eq-ungrouped-pearson-resid}
+:::
+
+:::{.proof}
+With $\nobs_i = 1$,
+the [observed proportion](@mds:def-proportion) is the [outcome](#def-outcome) $\outvar_i$ itself,
+so the [Pearson residual](#def-pearson-residual) is:
+
+$$
+X_i = \frac{\outvar_i - \eprob_i}{\sqrt{\eprob_i \paren{1 - \eprob_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-ungrouped-pearson-resid-def}
+
+- **The outcome is 1.**
+  The numerator is $1 - \eprob_i$:
+
+  $$
+  \ba
+  X_i
+  &= \frac{1 - \eprob_i}{\sqrt{\eprob_i \paren{1 - \eprob_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+  && \text{(substitute } \outvar_i = 1 \text{)}
+  \\
+  &= \sqrt{\frac{1 - \eprob_i}{\eprob_i}}
+  && \text{(cancel } \sqrt{1 - \eprob_i} \text{)}
+  \\
+  &= \frac{1}{\sqrt{\eodds_i}}
+  && \text{(definition of the estimated odds)}
+  \ea
+  $$ {#eq-ungrouped-pearson-resid-one}
+
+- **The outcome is 0.**
+  The numerator is $-\eprob_i$:
+
+  $$
+  \ba
+  X_i
+  &= \frac{-\eprob_i}{\sqrt{\eprob_i \paren{1 - \eprob_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+  && \text{(substitute } \outvar_i = 0 \text{)}
+  \\
+  &= -\sqrt{\frac{\eprob_i}{1 - \eprob_i}}
+  && \text{(cancel } \sqrt{\eprob_i} \text{)}
+  \\
+  &= -\sqrt{\eodds_i}
+  && \text{(definition of the estimated odds)}
+  \ea
+  $$ {#eq-ungrouped-pearson-resid-zero}
+:::

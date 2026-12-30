@@ -1,0 +1,33 @@
+:::{#tbl-ungrouped-pearson-resid}
+
+```{r}
+#| label: ungrouped-pearson-resid
+#| code-fold: true
+strat_prob <- fitted(chd_glm_strat)
+strat_odds <- strat_prob / (1 - strat_prob)
+strat_pearson <- resid(chd_glm_strat, type = "pearson")
+strat_formula <- ifelse(
+  chd_glm_strat$y == 1,
+  1 / sqrt(strat_odds),
+  -sqrt(strat_odds)
+)
+strat_gap <- max(abs(strat_pearson - strat_formula))
+stopifnot(chd_glm_strat$converged, strat_gap < 1e-6)
+
+strat_columns <- c(
+  "Predicted probability", "Estimated odds",
+  "Residual with CHD", "Residual without CHD"
+)
+tibble::tibble(
+  prob = quantile(strat_prob, probs = c(0, 0.5, 1), names = FALSE),
+  odds = prob / (1 - prob),
+  with_chd = 1 / sqrt(odds),
+  without_chd = -sqrt(odds)
+) |>
+  knitr::kable(digits = 3, col.names = strat_columns)
+```
+
+[Pearson residuals](#def-pearson-residual) of single men in the WCGS [data](@sds:def-data-set) who did or did not develop coronary heart disease (CHD),
+from @eq-ungrouped-pearson-resid.
+
+:::
