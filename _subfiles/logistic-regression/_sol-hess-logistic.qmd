@@ -47,7 +47,7 @@ $$ {#eq-sol-hess-logistic-layout}
 
 Let $\prob_i$ be the [event probability](@pds:def-probability) of [observation](@sds:def-observation) $i$.
 According to @thm-logistic-hess,
-the entry for $\regcoef_j$ and $\regcoef_k$ is:
+each entry of the Hessian is:
 
 $$
 \ba

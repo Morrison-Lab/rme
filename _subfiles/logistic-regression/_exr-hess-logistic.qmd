@@ -3,6 +3,6 @@
 Consider a [logistic regression model](#def-logistic-regression) with [coefficients](#def-linear-predictor) $\regcoef_0, \ldots, \regcoef_p$,
 where $\predvar_{i0} = 1$ for every [observation](@sds:def-observation) $i$.
 
-Find the entry of the [Hessian](@sds:def-hessian) $\hessf{\vb}$ for the pair of coefficients $\regcoef_j$ and $\regcoef_k$.
+Find the entry $\xderivf{\llik}{\regcoef_j}{\regcoef_k}$ of the [Hessian](@sds:def-hessian) $\hessf{\vb}$.
 
 :::
