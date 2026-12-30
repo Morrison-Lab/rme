@@ -17,7 +17,7 @@ but not on the covariates:
 - $\condPr{S}{\Outvar = 0, \vX = \vx} = s_0$ for every $\vx$, where $s_0$ is positive.
 
 Then a logistic regression model also holds among the sampled people.
-Its slopes are the same,
+Its [slopes](@mds:def-slope) are the same,
 and its [intercept term](#def-linear-predictor) is $\b_0 + \logf{s_1 / s_0}$:
 
 $$
@@ -28,7 +28,7 @@ $$ {#eq-logistic-sampled}
 :::
 
 ::: proof
-First, find the [odds](#def-odds) of the outcome among the sampled people with covariates $\vx$:
+First, find the [odds](#def-odds) of the [outcome](#def-outcome) among the sampled people with [covariates](#def-predictors) $\vx$:
 
 $$
 \ba

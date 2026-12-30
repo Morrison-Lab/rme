@@ -31,7 +31,7 @@ dplyr::bind_rows(lines_cohort, lines_cc) |>
   )
 ```
 
-[Fitted](@sds:def-fitted-model) [log-odds](#def-logodds) of coronary heart disease (CHD) by age,
+[Fitted log-odds](#def-logodds) of coronary heart disease (CHD) by age,
 in the whole WCGS cohort and in a case-control [sample](@sds:def-sample) from it.
 The sampling moves the line up and leaves its [slope](@mds:def-slope) almost the same.
 

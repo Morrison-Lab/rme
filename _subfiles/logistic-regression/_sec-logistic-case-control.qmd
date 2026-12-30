@@ -1,17 +1,11 @@
 A [case-control study](@sds:def-case-control-study) enrolls people because of their [outcomes](#def-outcome).
 So the [risks](#def-risk-epi) among the enrolled people are not the risks in the [population](@sds:def-population).
-"It is a remarkable fact that the logistic model is nonetheless directly applicable to data from case-control studies" [@vittinghoff2e, p. 170].
+Even so, we can fit a [logistic regression model](#def-logistic-regression) to them
+and interpret its slopes in the usual way [@vittinghoff2e, p. 170].
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_thm-logistic-case-control.qmd >}}
-
-{{< slidebreak >}}
-
-This code draws a case-control [sample](@sds:def-sample) from a cohort,
-and fits the same model to the cohort and to the sample:
-
-{{< include _subfiles/logistic-regression/_setup-logistic-case-control.qmd >}}
 
 {{< slidebreak >}}
 
