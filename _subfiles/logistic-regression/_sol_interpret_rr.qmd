@@ -11,7 +11,7 @@ Either sentence is correct:
   about `r round(rr - 1, 2)` [times higher than]{.underline}
   the estimated probability among OC non-users."
 
-@vittinghoff2e [p. 313] interprets a [ratio](@mds:def-ratio) of 1.65 in both ways: <!-- check-hardcoded-values: allow: a number quoted from the cited book, not a result of this page -->
+@vittinghoff2e [p. 313] interpret a [ratio](@mds:def-ratio) of 1.65 in both ways: <!-- check-hardcoded-values: allow: a number quoted from the cited book, not a result of this page -->
 one [rate](@mds:def-rate) is "1.65 that of" the other, <!-- check-hardcoded-values: allow: a number quoted from the cited book, not a result of this page -->
 and it is "65% higher".
 
