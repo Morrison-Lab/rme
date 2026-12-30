@@ -3,7 +3,7 @@
 
 With enough [data](@sds:def-data-set),
 the [estimate](@sds:def-estimate) $\es^2$ is close to $\ss$.
-In that case,
+If the model is also correct,
 dividing the [residual](#def-resid-fitted) in @eq-resid-dist-exact by $\eSD{\resid_i}$ gives an approximate **[marginal](@pds:def-marginal)** [distribution](@pds:def-distribution) for each [standardized residual](#def-stred):
 
 $$

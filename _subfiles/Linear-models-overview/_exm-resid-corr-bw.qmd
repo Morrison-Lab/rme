@@ -12,7 +12,8 @@ bw_h22 <- hat_bw[2, 2]
 bw_r12 <- -bw_h12 / sqrt((1 - bw_h11) * (1 - bw_h22))
 ```
 
-The first two girls in @exm-resid-cov-bw have [leverages](@sds:def-leverage)
+The two girls in @exm-resid-cov-bw were born at the same gestational age,
+so they have equal [leverages](@sds:def-leverage):
 $\leverage{11} = `r round(bw_h11, 3)`$ and $\leverage{22} = `r round(bw_h22, 3)`$.
 According to @cor-resid-corr, the [correlation](@pds:def-correlation) of their [residuals](#def-resid-fitted) is:
 
