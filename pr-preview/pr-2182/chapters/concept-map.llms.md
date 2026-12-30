@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 5:10:38 (UTC)
+Last modified: 2026-12-30: 5:39:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 744 labeled definitions and results in the notes. They use 64 prerequisites from other sites, and there are 1827 direct dependency links in all.
+There are 747 labeled definitions and results in the notes. They use 64 prerequisites from other sites, and there are 1836 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,10 +313,10 @@ There are 744 labeled definitions and results in the notes. They use 64 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 103 | 475 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 25 | 401 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 104 | 375 |
-> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 114 | 230 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 104 | 477 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 25 | 403 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 106 | 377 |
+> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 117 | 232 |
 > | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 13 | 130 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 40 | 94 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 33 | 93 |
@@ -332,8 +332,8 @@ There are 744 labeled definitions and results in the notes. They use 64 prerequi
 > | [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) | Definition | rme | 32 | 66 |
 > | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 13 | 60 |
 > | [Logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) | Definition | rme | 44 | 59 |
+> | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 29 | 58 |
 > | [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) | Definition | rme | 30 | 56 |
-> | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 27 | 56 |
 > | [Potential outcomes (counterfactual outcomes)](../chapters/causal-inference.llms.md#def-potential-outcomes) | Definition | rme | 20 | 50 |
 > | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 13 | 45 |
 > | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 32 | 41 |
@@ -704,6 +704,7 @@ There are 744 labeled definitions and results in the notes. They use 64 prerequi
 > | [The Fisher information for](../chapters/linear-models-inference.llms.md#thm-lm-fisher-info) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is proportional to ${\mathbf{X}}^{\top} \mathbf{X}$ | Theorem | rme | 1 | 1 |
 > | [General procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) | Definition | rme | 1 | 1 |
 > | [Corner-point parametrization](../chapters/Linear-models-overview.llms.md#def-corner-point-parametrization) | Definition | rme | 1 | 1 |
+> | [The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance](../chapters/Linear-models-overview.llms.md#prp-linreg-loglik-i) | Proposition | rme | 1 | 1 |
 > | [The maximum likelihood estimate of the linear regression coefficients solves the normal equations](../chapters/Linear-models-overview.llms.md#thm-linreg-beta-mle) | Theorem | rme | 1 | 1 |
 > | [The odds ratio is the exponential of](../chapters/logistic-regression.llms.md#cor-logistic-OR) $\Delta\eta$ | Corollary | rme | 1 | 1 |
 > | [The difference in log-odds is linear in the covariates](../chapters/logistic-regression.llms.md#lem-diff-logodds) | Lemma | rme | 1 | 1 |

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 5:10:38 (UTC)
+Last modified: 2026-12-30: 5:39:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1112,7 +1112,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 >
 > The [saturated model](#def-saturated-model)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is not needed.
 
-Because $\sigma^2$ is unknown and must be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), we compare two [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) Gaussian models with an [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test), which is exact under Gaussian assumptions. [Theorem 2.3](#thm-partial-F-from-deviance) writes its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in terms of $D_1 - D_2$.
+Because $\sigma^2$ is unknown and must be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), we compare two [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) Gaussian models with an [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test), which is exact under Gaussian assumptions. [Theorem 2.3](#thm-partial-F-from-deviance) writes its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in terms of $D_1 - D_2$, with the two models numbered 0 and 1 there.
 
 In R, [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **[RSS](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)**. It does not subtract $\operatorname{RSS}_{\text{sat}}$ or divide by $\hat{\sigma}^2$:
 
@@ -2725,7 +2725,7 @@ The proof uses the [Gaussian](https://morrison-lab.github.io/pds/random-variable
 
 > **NOTE:**
 >
-> *Proof*. [Corollary 1.2](#cor-gaussian-deviance-difference) says that $D_0 - D_1 = (\operatorname{RSS}_0 - \operatorname{RSS}_1)/\hat{\sigma}^2$. Start from [Definition 2.4](#def-partial-F-statistic):
+> *Proof*. Models 0 and 1 here take the place of models 1 and 2 in [Corollary 1.2](#cor-gaussian-deviance-difference), which says that $D_0 - D_1 = (\operatorname{RSS}_0 - \operatorname{RSS}_1)/\hat{\sigma}^2$. Start from [Definition 2.4](#def-partial-F-statistic):
 >
 > $$\begin{aligned}
 > F
@@ -2845,7 +2845,7 @@ $$\Lambda= n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\op
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The likelihood ratio statistic of two nested linear models is an increasing function of their partial F-statistic)** Let $\Lambda$ be the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) that compares the [reduced and full models](#def-nested-lm), where each model has its own [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\sigma^2$. Suppose that $n$ is greater than $p_2$, and that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}_1$ of the [full model](#def-nested-lm) is positive. Then the [partial F-statistic](#def-partial-F-statistic) $F$ determines $\Lambda$, and a larger $F$ gives a larger $\Lambda$:
+> **Theorem 2.4 (The likelihood ratio statistic of two nested linear models is an increasing function of their partial F-statistic)** Let $\Lambda$ be the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) that compares the [reduced and full models](#def-nested-lm), where each model has its own [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of $\sigma^2$. Suppose that the [full model](#def-nested-lm) has a positive number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), that $n$ is greater than $p_2$, and that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}_1$ of the [full model](#def-nested-lm) is positive. Then the [partial F-statistic](#def-partial-F-statistic) $F$ determines $\Lambda$, and a larger $F$ gives a larger $\Lambda$:
 >
 > $$\Lambda= n{\operatorname{log}\mathopen{}\left\{1 + \frac{q}{n- p_2} F\right\}\mathclose{}}
 > \tag{2.36}$$
@@ -2888,7 +2888,7 @@ $$\Lambda= n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\op
 >
 > **Example 2.11 (The likelihood ratio statistic of a line fitted to three points)**
 >
-> The line in [Example 2.10](#exm-partial-F-from-deviance-no-replicates) has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), one more than the [null model](#def-null-model), and is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Its [partial F-statistic](#def-partial-F-statistic) is $F = 1/3$. By [Theorem 2.4](#thm-lrt-from-partial-F):
+> The line in [Example 2.10](#exm-partial-F-from-deviance-no-replicates) has two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), one more than the [null model](#def-null-model). It is [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Its [partial F-statistic](#def-partial-F-statistic) is $F = 1/3$. By [Theorem 2.4](#thm-lrt-from-partial-F):
 >
 > $$\begin{aligned}
 > \Lambda
@@ -3007,7 +3007,7 @@ So $\Lambda$ and $q F$ have the same approximate [distribution](https://morrison
 >
 > The [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) rejects $H_0$ in 7.6% of the simulated [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), instead of the intended 5%.
 >
-> We can also find this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) without a [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study). Let $c$ be the critical value, 3.84. [Theorem 2.4](#thm-lrt-from-partial-F) writes $\Lambda$ in terms of $F$, so:
+> We can also find this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) without a [simulation](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study). Let $c$ be the critical value, 3.84. [Theorem 2.4](#thm-lrt-from-partial-F) gives $\Lambda$ in terms of $F$, so:
 >
 > $$\begin{aligned}
 > \Lambda> c

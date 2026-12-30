@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 5:10:38 (UTC)
+Last modified: 2026-12-30: 5:39:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2405,101 +2405,127 @@ In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLE
 
 Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
 
-------------------------------------------------------------------------
+## 4.1 Log-likelihood
 
-## 4.1 Likelihood
+> **NOTE:**
+>
+> **Proposition 4.1 (The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance)**
+>
+> In a [Gaussian linear regression model](#def-lm-general-form) with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $y_i$ be the [observed outcome](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be its [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors), and let $\varepsilon_i$ be its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean):
+>
+> $$\varepsilon_i \stackrel{\text{def}}{=}y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} % <!-- check-informal-definitions: allow: writes out the error that the log-likelihood uses -->
+> \tag{4.1}$$
+>
+> Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of observation $i$ is a constant minus $\varepsilon_i^2$ divided by $2\sigma^2$, where the constant does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $$\ell_i = -\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\varepsilon_i^2
+> \tag{4.2}$$
 
-$$\begin{aligned}
-\mathcal{L}_i
-&\stackrel{\text{def}}{=}p(Y_i=y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
-&& \text{(conditional likelihood for observation } i\text{)}
-\\
-&= (2\pi\sigma^2)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}
-&& \text{(Gaussian density evaluation)}
-\\
-\varepsilon_i
-&\stackrel{\text{def}}{=}{\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} % <!-- check-informal-definitions: allow: writes out the error that the density uses -->
-&& \text{(definition of the deviation, or error)}
-\\
-\mu_i
-&\stackrel{\text{def}}{=}\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
-&& \text{(conditional expectation function)}
-\\
-&= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&& \text{(linear predictor structure)}
-\end{aligned}
-\tag{4.1}$$
+> **NOTE:**
+>
+> *Proof*. The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), so the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $y_i$. [Definition 2.1](#def-lm-general-form) says that this density is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$:
+>
+> $$\begin{aligned}
+> \mathcal{L}_i
+> &= {{\mathbb{p}\mathopen{}\left(Y_i = y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}
+> \\ &\quad \text{(definition of the likelihood)}
+> \\
+> &= \mathopen{}\left(2\pi\sigma^2\right)\mathclose{}^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}{\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}^{2}\right\}\mathclose{}}
+> \\ &\quad \text{(Gaussian density)}
+> \\
+> &= \mathopen{}\left(2\pi\sigma^2\right)\mathclose{}^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the error)}
+> \end{aligned}
+> \tag{4.3}$$
+>
+> Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
+>
+> $$\begin{aligned}
+> \ell_i
+> &= {\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the log-likelihood)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\mathopen{}\left(2\pi\sigma^2\right)\mathclose{}^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(substitute the likelihood)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\mathopen{}\left(2\pi\sigma^2\right)\mathclose{}^{-1/2}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a product)}
+> \\
+> &= -\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a power)}
+> \\
+> &= -\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\varepsilon_i^2
+> \\ &\quad \text{(the logarithm undoes the exponential function)}
+> \end{aligned}
+> \tag{4.4}$$
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Theorem 4.1 (The linear regression log-likelihood is a constant minus the sum of squared errors, divided by twice the residual variance)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [observed outcomes](https://morrison-lab.github.io/pds/random-variables.html#def-realization), let $\mathbf{X}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), and let $\varepsilon_i$ be the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of observation $i$. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is a constant minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $\varepsilon_i^2$ divided by $2\sigma^2$, where the constant does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2\right)\mathclose{}}
+> &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\varepsilon_i^2
+> \\
+> &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{\top}}_{1 \times n} \underbrace{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}_{n\times 1} % <!-- check-macro-expansions: allow: the vector of errors written out as a derivation step -->
+> \end{aligned}
+> \tag{4.5}$$
 
-$$\begin{aligned}
-\mathcal{L}
-&\stackrel{\text{def}}{=}\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
-&& \text{(definition of joint likelihood)}
-\\
-&\stackrel{\text{def}}{=}\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{X}= \mathbf{x})
-&& \text{(definition via joint density)}
-\\
-&= \prod_{i=1}^n\mathcal{L}_i
-&& \text{(product over independent observations)}
-\end{aligned}
-\tag{4.2}$$
-
-------------------------------------------------------------------------
-
-## 4.2 Log-likelihood
-
-$$\begin{aligned}
-\ell_i
-&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
-&& \text{(definition of individual log-likelihood)}
-\\
-&= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\varepsilon_i^2\right\}\mathclose{}}\right\}\mathclose{}}
-&& \text{(substitute individual density)}
-\\
-&= -\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2
-&& \text{(logarithm product rule)}
-\end{aligned}
-\tag{4.3}$$
-
-------------------------------------------------------------------------
-
-$$\begin{aligned}
-\ell
-&\stackrel{\text{def}}{=}\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2) % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
-\\ &\quad \text{(definition of total log-likelihood)}
-\\
-&\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)\right\}\mathclose{}} % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
-\\ &\quad \text{(logarithm of likelihood function)}
-\\
-&= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i\right\}\mathclose{}}
-\\ &\quad \text{(substitute product likelihood)}
-\\
-&= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
-\\ &\quad \text{(logarithm of product is sum of logs)}
-\\
-&= \sum_{i=1}^n\ell_i
-\\ &\quad \text{(substitute individual log-likelihood symbol)}
-\\
-&= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2\right)\mathclose{}
-\\ &\quad \text{(substitute explicit log-likelihood form)}
-\\
-&= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\varepsilon_i^2
-\\ &\quad \text{(distribute summation)}
-\\
-&= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
-\\ &\quad \text{(express sum of squared deviations as dot product)}
-\\
-&= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}})\right)\mathclose{}
-\\ &\quad \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\text{)}
-\\
-&= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\mathopen{}\left((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right)\mathclose{}
-\\ &\quad \text{(substitute mean vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}= \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
-\\
-&= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2
-\\ &\quad \text{(return to scalar summation form)}
-\end{aligned}
-\tag{4.4}$$
+> **NOTE:**
+>
+> *Proof*. The [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), so the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the product of the likelihoods $\mathcal{L}_i$ of the observations:
+>
+> $$\begin{aligned}
+> {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2\right)\mathclose{}}
+> &= {{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \mid\mathbf{X}\right)\mathclose{}}}
+> \\ &\quad \text{(definition of the likelihood)}
+> \\
+> &= \prod_{i=1}^n\mathcal{L}_i
+> \\ &\quad \text{(independent observations)}
+> \end{aligned}
+> \tag{4.6}$$
+>
+> Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), and use [Proposition 4.1](#prp-linreg-loglik-i) for each observation:
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2\right)\mathclose{}}
+> &= {\operatorname{log}\mathopen{}\left\{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of the log-likelihood)}
+> \\
+> &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\mathcal{L}_i\right\}\mathclose{}}
+> \\ &\quad \text{(substitute the product)}
+> \\
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a product)}
+> \\
+> &= \sum_{i=1}^n\ell_i
+> \\ &\quad \text{(definition of one observation's log-likelihood)}
+> \\
+> &= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2\right)\mathclose{}
+> \\ &\quad \text{(log-likelihood of one observation)}
+> \\
+> &= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right)\mathclose{} - \sum_{i=1}^n\frac{1}{2\sigma^2}\varepsilon_i^2
+> \\ &\quad \text{(split the sum)}
+> \\
+> &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \sum_{i=1}^n\frac{1}{2\sigma^2}\varepsilon_i^2
+> \\ &\quad \text{(add } n\text{ equal terms)}
+> \\
+> &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n\varepsilon_i^2
+> \\ &\quad \text{(factor out the constant)}
+> \end{aligned}
+> \tag{4.7}$$
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean). Its entries are $\varepsilon_i = y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n\varepsilon_i^2
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> \\ &\quad \text{(definition of the dot product)}
+> \\
+> &= \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{\top}}_{1 \times n} \underbrace{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}_{n\times 1} % <!-- check-macro-expansions: allow: the vector of errors written out as a derivation step -->
+> \\ &\quad \text{(substitute the vector of errors)}
+> \end{aligned}
+> \tag{4.8}$$
 
 > **NOTE:**
 >
@@ -2523,13 +2549,17 @@ $$\begin{aligned}
 >
 > At these values, the girl born at 36 weeks who weighed 2729 g has $\varepsilon_1 = 176.3$ g, so she contributes $\ell_1 = -6.60$. The 24 contributions add up to $\ell= -156.58$, which is the value that [`logLik()`](https://rdrr.io/r/stats/logLik.html) reports.
 
-## 4.3 Derivatives of the log-likelihood
+> **NOTE:**
+>
+> *Remark 4.1* (The same result for any mean function). [Theorem 1 in Least Squares and Maximum Likelihood (Statistics for Data Science)](https://morrison-lab.github.io/sds/least-squares-likelihood.html#thm-gaussian-loglik-rss) gives this [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for every [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model with one shared [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), whether or not its mean is a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 
-### 4.3.1 Score function
+## 4.2 Derivatives of the log-likelihood
+
+### 4.2.1 Score function
 
 > **NOTE:**
 >
-> **Theorem 4.1 (The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and let $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_i$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors), each times its observation’s error, divided by the residual variance $\sigma^2$. This sum is the [transposed](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) design matrix times the vector of errors:
+> **Theorem 4.2 (The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and let $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_i$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors), each times its observation’s error, divided by the residual variance $\sigma^2$. This sum is the [transposed](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) design matrix times the vector of errors:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -2537,7 +2567,7 @@ $$\begin{aligned}
 > \\
 > &= \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
 > \end{aligned}
-> \tag{4.5}$$
+> \tag{4.9}$$
 
 > **NOTE:**
 >
@@ -2557,7 +2587,7 @@ $$\begin{aligned}
 > &= \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}
 > && \text{(multiply by the identity matrix)}
 > \end{aligned}
-> \tag{4.6}$$
+> \tag{4.10}$$
 >
 > The gradient of the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_i$ follows:
 >
@@ -2578,9 +2608,9 @@ $$\begin{aligned}
 > &= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
 > && \text{(gradient of the conditional mean)}
 > \end{aligned}
-> \tag{4.7}$$
+> \tag{4.11}$$
 >
-> The [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of observation $i$ is the gradient of its [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_i$, which [Equation 4.3](#eq-linreg-loglik-i) gives:
+> The [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of observation $i$ is the gradient of its [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell_i$, which [Equation 4.2](#eq-linreg-loglik-i) gives:
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -2614,7 +2644,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
 > \\ &\quad \text{(multiply the two negative signs)}
 > \end{aligned}
-> \tag{4.8}$$
+> \tag{4.12}$$
 >
 > Add up the scores of the observations:
 >
@@ -2641,7 +2671,7 @@ $$\begin{aligned}
 > &= \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
 > \\ &\quad \text{(the columns of } {\mathbf{X}}^{\top} \text{ are the } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
 > \end{aligned}
-> \tag{4.9}$$
+> \tag{4.13}$$
 
 > **NOTE:**
 >
@@ -2671,11 +2701,11 @@ $$\begin{aligned}
 >
 > At the fitted coefficients, every entry rounds to zero. After the shift, every predicted mean is 100 g higher, so the first entry is $24 \times (-100) / 27184 = -0.088$. It is negative, so lowering the intercept term would raise the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 
-### 4.3.2 Hessian
+### 4.2.2 Hessian
 
 > **NOTE:**
 >
-> **Theorem 4.2 (The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$. Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with themselves, divided by the residual variance $\sigma^2$. This sum is the [transposed](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) design matrix times the design matrix:
+> **Theorem 4.3 (The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$. Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of the [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with themselves, divided by the residual variance $\sigma^2$. This sum is the [transposed](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) design matrix times the design matrix:
 >
 > $$\begin{aligned}
 > \ell''
@@ -2683,11 +2713,11 @@ $$\begin{aligned}
 > \\
 > &= -\frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
 > \end{aligned}
-> \tag{4.10}$$
+> \tag{4.14}$$
 
 > **NOTE:**
 >
-> *Proof*. The [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) $\ell''_i$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is the [row vector derivative](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-row-vector-derivative) of its [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score), which [Equation 4.8](#eq-linreg-score-i) gives:
+> *Proof*. The [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) $\ell''_i$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is the [row vector derivative](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-row-vector-derivative) of its [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score), which [Equation 4.12](#eq-linreg-score-i) gives:
 >
 > $$\begin{aligned}
 > \ell''_i
@@ -2706,7 +2736,7 @@ $$\begin{aligned}
 > &= -\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
-> \tag{4.11}$$
+> \tag{4.15}$$
 >
 > Add up the Hessians of the observations:
 >
@@ -2733,7 +2763,7 @@ $$\begin{aligned}
 > &= -\frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
 > && \text{(the rows of } \mathbf{X}\text{ are the } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
 > \end{aligned}
-> \tag{4.12}$$
+> \tag{4.16}$$
 
 > **NOTE:**
 >
@@ -2761,7 +2791,7 @@ $$\begin{aligned}
 >
 > The entry for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) is $-24 / 32621 = -0.000736$. The [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the diagonal of ${\mathopen{}\left(-\ell''\right)\mathclose{}}^{-1}$ are the [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) that R reports: for the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for girls, both are 30 g per week.
 
-### 4.3.3 Alternative approach using matrix derivatives
+### 4.2.3 Alternative approach using matrix derivatives
 
 We can obtain the score function and Hessian directly in matrix-vector form without differentiating and summing term-by-term for each observation.
 
@@ -2776,7 +2806,7 @@ $$\begin{aligned}
 &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2\right)\mathclose{}
 && \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{4.13}$$
+\tag{4.17}$$
 
 ------------------------------------------------------------------------
 
@@ -2802,7 +2832,7 @@ $$\begin{aligned}
 &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \\ &\quad \text{(combine scalar transpose terms } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{4.14}$$
+\tag{4.18}$$
 
 ------------------------------------------------------------------------
 
@@ -2831,7 +2861,7 @@ $$\begin{aligned}
 &= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 \\ &\quad \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{4.15}$$
+\tag{4.19}$$
 
 Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{1}{2\sigma^2}$ yields the full log-likelihood score vector $\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 
@@ -2843,27 +2873,27 @@ $$\begin{aligned}
 &= \frac{1}{\sigma^2}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 && \text{(simplify factor } -\frac{1}{2\sigma^2} \cdot (-2) = \frac{1}{\sigma^2}\text{)}
 \end{aligned}
-\tag{4.16}$$
+\tag{4.20}$$
 
-This gradient is the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of [Theorem 4.1](#thm-linreg-score).
+This gradient is the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of [Theorem 4.2](#thm-linreg-score).
 
-## 4.4 Maximum likelihood estimates
+## 4.3 Maximum likelihood estimates
 
 > **NOTE:**
 >
-> **Theorem 4.3 (The maximum likelihood estimate of the linear regression coefficients solves the normal equations)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and let $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [observed outcomes](https://morrison-lab.github.io/pds/random-variables.html#def-realization). Suppose that $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then, whatever the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2> 0$ is, exactly one [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). This [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) is the only [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations):
+> **Theorem 4.4 (The maximum likelihood estimate of the linear regression coefficients solves the normal equations)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), let $\underbrace{\mathbf{X}}_{n\times (p+1)}$ be the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and let $\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [observed outcomes](https://morrison-lab.github.io/pds/random-variables.html#def-realization). Suppose that $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then, whatever the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2> 0$ is, exactly one [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). This [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) is the only [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations):
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > = {\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}\right)\mathclose{}}^{-1}
 > \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}
-> \tag{4.17}$$
+> \tag{4.21}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $\sigma^2$ be any positive number. The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) sets the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) equal to the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
-> \tag{4.18}$$
+> \tag{4.22}$$
 >
 > The [vector of errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so the score equation is [equivalent](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) to the [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations):
 >
@@ -2885,11 +2915,11 @@ This gradient is the [score function](https://morrison-lab.github.io/sds/intro-M
 > &\iff {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(add } {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ to both sides)}
 > \end{aligned}
-> \tag{4.19}$$
+> \tag{4.23}$$
 >
 > Because $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), the [matrix](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible) ${\mathbf{X}}^{\top} \mathbf{X}$ is invertible. Multiply both sides by its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse): the score equation has exactly one [solution](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution), which is $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
 >
-> To show that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ be any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $p+1$. [Theorem 4.2](#thm-linreg-hess) gives the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) $\ell''$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), which is the same at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of $-\ell''$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is:
+> To show that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ be any [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $p+1$. [Theorem 4.3](#thm-linreg-hess) gives the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) $\ell''$ of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), which is the same at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of $-\ell''$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ is:
 >
 > $$\begin{aligned}
 > -{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \ell'' \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
@@ -2905,7 +2935,7 @@ This gradient is the [score function](https://morrison-lab.github.io/sds/intro-M
 > &\ge 0
 > && \text{(a square is not negative)}
 > \end{aligned}
-> \tag{4.20}$$
+> \tag{4.24}$$
 >
 > So $-\ell''$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite), and the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) by the [second-derivative test for concavity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-concave-hessian). [Every stationary point of a convex function minimizes it](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary), so $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ minimizes $-\ell$, and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) $\ell$.
 >
@@ -2934,33 +2964,33 @@ This gradient is the [score function](https://morrison-lab.github.io/sds/intro-M
 
 > **NOTE:**
 >
-> *Remark 4.1* (The normal equations as sums over observations).
+> *Remark 4.2* (The normal equations as sums over observations).
 >
 > The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) of [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) can also be written one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) at a time. It says that the [covariate vectors](../chapters/Intro-to-GLMs.llms.md#def-predictors), each times its observation’s [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), add up to the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector):
 >
 > $$\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\varepsilon_i}_{1 \times 1} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
-> \tag{4.21}$$
+> \tag{4.25}$$
 >
 > The [normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations) come from substituting $\varepsilon_i = {\mathopen{}\left(y_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}$:
 >
 > $$\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-> \tag{4.22}$$
+> \tag{4.26}$$
 >
-> Because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of [Theorem 4.3](#thm-linreg-beta-mle) is also:
+> Because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of [Theorem 4.4](#thm-linreg-beta-mle) is also:
 >
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}}^{-1} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-> \tag{4.23}$$
+> \tag{4.27}$$
 
 > **NOTE:**
 >
-> **Theorem 4.4 (The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), let the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Suppose that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is positive. Then the maximum likelihood estimate of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$ is the residual sum of squares divided by the number of observations:
+> **Theorem 4.5 (The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations)** In a [Gaussian linear regression model](#def-lm-general-form) for $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), let the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), and let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Suppose that the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is positive. Then the maximum likelihood estimate of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$ is the residual sum of squares divided by the number of observations:
 >
 > $$\hat{\sigma}^2_{\text{ML}} = \frac{1}{n} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top}}_{1 \times n} \underbrace{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}_{n\times 1} % <!-- check-macro-expansions: allow: the vector of residuals, not a deviation from a fixed reference -->
-> \tag{4.24}$$
+> \tag{4.28}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 4.3](#thm-linreg-beta-mle) says that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for every $\sigma^2> 0$, so hold the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and maximize over $\sigma^2$. Let $\operatorname{RSS}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. [Equation 4.4](#eq-linreg-loglik) gives the log-likelihood at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
+> *Proof*. [Theorem 4.4](#thm-linreg-beta-mle) says that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) for every $\sigma^2> 0$, so hold the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and maximize over $\sigma^2$. Let $\operatorname{RSS}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. [Equation 4.5](#eq-linreg-loglik) gives the log-likelihood at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \sigma^2} \mathopen{}\left(-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{\operatorname{RSS}}{2\sigma^2}\right)\mathclose{} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
@@ -2970,9 +3000,9 @@ This gradient is the [score function](https://morrison-lab.github.io/sds/intro-M
 > &= \frac{n}{2\mathopen{}\left(\sigma^2\right)\mathclose{}^2} \mathopen{}\left(\frac{\operatorname{RSS}}{n} - \sigma^2\right)\mathclose{} % <!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation -->
 > \\ &\quad \text{(factor out } n/ (2 (\sigma^2)^2) \text{)}
 > \end{aligned}
-> \tag{4.25}$$
+> \tag{4.29}$$
 >
-> This derivative is positive when $\sigma^2$ is less than $\operatorname{RSS}/ n$, and negative when $\sigma^2$ is greater than $\operatorname{RSS}/ n$. So the log-likelihood is largest at $\sigma^2= \operatorname{RSS}/ n$, which is [Equation 4.24](#eq-linreg-var-mle).
+> This derivative is positive when $\sigma^2$ is less than $\operatorname{RSS}/ n$, and negative when $\sigma^2$ is greater than $\operatorname{RSS}/ n$. So the log-likelihood is largest at $\sigma^2= \operatorname{RSS}/ n$, which is [Equation 4.28](#eq-linreg-var-mle).
 
 > **NOTE:**
 >
@@ -2995,7 +3025,7 @@ This gradient is the [score function](https://morrison-lab.github.io/sds/intro-M
 
 ------------------------------------------------------------------------
 
-## 4.5 Residual Standard Deviation
+## 4.4 Residual Standard Deviation
 
 $\hat{\sigma}$ represents an *estimate* of the *Residual Standard Deviation* parameter, $\sigma$. We can extract $\hat{\sigma}$ from the fitted model, using the [`sigma()`](https://rdrr.io/r/stats/sigma.html) function:
 
@@ -3008,7 +3038,7 @@ sigma(bw_lm2)
 
 ------------------------------------------------------------------------
 
-### 4.5.1 $\sigma$ is NOT “Residual standard error”
+### 4.4.1 $\sigma$ is NOT “Residual standard error”
 
 In the [`summary.lm()`](https://rdrr.io/r/stats/summary.lm.html) output, this estimate is labeled as `"Residual standard error"`:
 
@@ -3042,7 +3072,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 ------------------------------------------------------------------------
 
-## 4.6 Predicted and fitted values
+## 4.5 Predicted and fitted values
 
 > **NOTE:**
 >
@@ -3050,13 +3080,13 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > The **predicted value** $\hat{y}$ of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of its [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ from a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model):
 >
-> $$\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{4.26}$$
+> $$\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{4.30}$$
 
 > **NOTE:**
 >
-> **Proposition 4.1 (The predicted value of a linear regression model is a linear combination of the covariate values)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, the [predicted value](#def-predicted-value) $\hat{y}$ at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> **Proposition 4.2 (The predicted value of a linear regression model is a linear combination of the covariate values)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, the [predicted value](#def-predicted-value) $\hat{y}$ at the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
-> $$\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{4.27}$$
+> $$\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{4.31}$$
 >
 > Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, x_1, \ldots, x_p)}^{\top}$ starts with a 1 for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_p)}^{\top}$.
 
@@ -3078,7 +3108,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > && \text{(definition of the dot product)}
 > \end{aligned}
-> \tag{4.28}$$
+> \tag{4.32}$$
 
 > **NOTE:**
 >
@@ -3108,7 +3138,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > &= 3225.7
 > && \text{(add)}
 > \end{aligned}
-> \tag{4.29}$$
+> \tag{4.33}$$
 >
 > Without rounding the coefficients, the answer is 3225.5 grams.
 >
@@ -3129,7 +3159,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > The **fitted value** $\hat{y}_i$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is the [predicted value](#def-predicted-value) at that observation’s own [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$, from a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that includes the observation:
 >
-> $$\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{4.30}$$
+> $$\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{4.34}$$
 
 > **NOTE:**
 >
@@ -3165,9 +3195,9 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> *Remark 4.2* (Fitted values versus predicted values).
+> *Remark 4.3* (Fitted values versus predicted values).
 >
-> [Fitted values](#def-fitted-value) and [predicted values](#def-predicted-value) use the same formula, which is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), according to [Proposition 4.1](#prp-predicted-value-linear). However, they answer different questions:
+> [Fitted values](#def-fitted-value) and [predicted values](#def-predicted-value) use the same formula, which is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), according to [Proposition 4.2](#prp-predicted-value-linear). However, they answer different questions:
 >
 > - A **fitted value** $\hat{y}_i$ describes an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) that is already in the dataset. Its [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{i}$ helped determine $\hat{\beta}$, so the model has already “seen” $y_{i}$.
 > - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
@@ -3205,7 +3235,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > *Solution*. $$\mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-> \tag{4.31}$$
+> \tag{4.35}$$
 >
 > where $\mu_i = \beta_0 + \beta_1 x_i$.
 
@@ -3216,9 +3246,9 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $$\ell
 > = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-> \tag{4.32}$$
+> \tag{4.36}$$
 >
-> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 4.32](#eq-prac-linreg-lik-simplified).
+> Show that the log-likelihood $\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ simplifies to [Equation 4.36](#eq-prac-linreg-lik-simplified).
 
 > **NOTE:**
 >
@@ -3232,7 +3262,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{\operatorname{RSS}}{2\sigma^2}
 > \end{aligned}
-> \tag{4.33}$$
+> \tag{4.37}$$
 
 > **NOTE:**
 >
@@ -3261,7 +3291,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\
 > \sum_{i=1}^nx_i y_i &= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 > \end{aligned}
-> \tag{4.34}$$
+> \tag{4.38}$$
 
 > **NOTE:**
 >
@@ -3269,7 +3299,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > $$\ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> \tag{4.35}$$
+> \tag{4.39}$$
 >
 > **Score with respect to** $\beta_0$:
 >
@@ -3284,7 +3314,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{4.36}$$
+> \tag{4.40}$$
 >
 > Setting this score to zero gives the first [normal equation](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations):
 >
@@ -3301,7 +3331,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \sum_{i=1}^ny_i &= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{4.37}$$
+> \tag{4.41}$$
 >
 > **Score with respect to** $\beta_1$:
 >
@@ -3316,7 +3346,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 > && \text{(cancel the 2 and the signs)}
 > \end{aligned}
-> \tag{4.38}$$
+> \tag{4.42}$$
 >
 > Setting this score to zero gives the second normal equation:
 >
@@ -3333,7 +3363,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{4.39}$$
+> \tag{4.43}$$
 >
 > Each step can be reversed, so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) and the normal equations have the same solution. That solution gives the [OLS](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and [maximum likelihood estimators](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\beta}_0$ and $\hat{\beta}_1$.
 
@@ -3357,7 +3387,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{4.40}$$
+> \tag{4.44}$$
 >
 > Substituting into the second normal equation:
 >
@@ -3372,14 +3402,14 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{4.41}$$
+> \tag{4.45}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{4.42}$$
+> \tag{4.46}$$
 
 ------------------------------------------------------------------------
 
@@ -3390,7 +3420,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{4.43}$$
+> \tag{4.47}$$
 >
 > where:
 >
@@ -3445,7 +3475,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{4.44}$$
+> \tag{4.48}$$
 
 > **NOTE:**
 >
