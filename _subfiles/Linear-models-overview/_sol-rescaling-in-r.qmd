@@ -15,19 +15,16 @@ bw <-
 lm1_c <- lm(weight ~ sex + `age - 36wks`, data = bw)
 
 lm2_c <- lm(weight ~ sex + `age - 36wks` + sex:`age - 36wks`, data = bw)
-
-parameters(lm2_c, ci_method = "wald") |> print_md()
 ```
 
-Compare with what we got without rescaling:
-
-```{r}
-#| label: unscaled-interaction-fit
-parameters(bw_lm2, ci_method = "wald") |> print_md()
-```
-
+@tbl-rescaled-interaction-fit shows its [estimated coefficients](@sds:def-ols),
+and @tbl-unscaled-interaction-fit shows the ones without rescaling.
 The [slope](@mds:def-slope) [coefficients](#def-linear-predictor) (`age - 36wks` and `sexmale:age - 36wks`)
-remain the same.
-The [intercept term](@mds:def-intercept-term) and the `sexmale` coefficient have changed:
-they now describe [means](@pds:def-expectation) at age = 36 weeks rather than age = 0 weeks.
+are the same in both tables.
+The [intercept term](@mds:def-intercept-term) and the `sexmale` coefficient are not:
+after rescaling, they describe [means](@pds:def-expectation) at age = 36 weeks rather than age = 0 weeks.
+
+{{< include _subfiles/Linear-models-overview/_tbl-rescaled-interaction-fit.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_tbl-unscaled-interaction-fit.qmd >}}
 :::

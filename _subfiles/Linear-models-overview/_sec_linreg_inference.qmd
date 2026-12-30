@@ -97,38 +97,3 @@ Measuring each covariate from its mean avoids this problem.
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_rem-predict-terms-general.qmd >}}
-
-## Predictions after rescaling covariates {#sec-rescaling-predictions}
-
-[Centering gestational age](#sec-centering-predictions) changes some [coefficients](#def-linear-predictor) of the birthweight model.
-Here we prove that it changes no prediction.
-The same is true for every [invertible](@lads:def-invertible-matrix) change of the [design matrix](@sds:def-design-matrix),
-such as a change of units or another choice of [reference level](@sds:def-reference-level).
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_thm-ols-invertible-change.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-ols-centered-age-bw.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_prp-mean-invertible-change.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_thm-se-invertible-change.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_cor-ci-invertible-change.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_cor-pi-invertible-change.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-pi-centered-age-bw.qmd >}}

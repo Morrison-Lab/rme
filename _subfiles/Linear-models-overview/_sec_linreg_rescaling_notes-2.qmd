@@ -1,6 +1,6 @@
 ::: notes
 For example, 
-the intercept $\regcoef_0$ in our interaction model represents 
+the [intercept term](@mds:def-intercept-term) $\regcoef_0$ in our [interaction](#def-interaction) model represents 
 the mean birthweight for females at age = 0 weeks, 
 which is not a biologically plausible scenario.
 If we center age at 36 weeks instead, 

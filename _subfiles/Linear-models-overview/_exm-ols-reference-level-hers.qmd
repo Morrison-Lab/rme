@@ -1,0 +1,45 @@
+:::{#exm-ols-reference-level-hers}
+#### Changing the reference level for statin use
+
+<!-- no-figure: the example compares four numbers with four others, so there is no curve or data to plot -->
+
+@exm-hers-lincom [fits](@sds:def-fitted-model) one model twice,
+first with no statin use as the [reference level](@sds:def-reference-level),
+and then with statin use as the reference level.
+The second fit replaces the [indicator](@sds:def-indicator-variable) $v$ of statin use
+with the indicator $1 - v$ of no statin use.
+This change multiplies each [row of](@lads:def-matrix-row) the [design matrix](@sds:def-design-matrix)
+by an [invertible matrix](@lads:def-invertible-matrix) $\matr{M}$:
+
+$$
+\dims{\pmat{1 & h & v & hv}}{1 \times 4} \, \dims{\pmat{1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1}}{\matr{M}: \, 4 \times 4}
+= \dims{\pmat{1 & h & 1 - v & h(1 - v)}}{1 \times 4}
+$$ {#eq-reference-level-matrix}
+
+Making the change twice gives back the original design matrix,
+so $\matr{M}$ is its own [inverse](@lads:def-matrix-inverse).
+According to @thm-ols-invertible-change,
+the [estimated](@sds:def-estimate) hormone therapy [coefficient](#def-linear-predictor) in the second fit
+is the second entry of $\matr{M}\evb$,
+which is $\eb_H + \eb_{HV}$.
+That [sum](@mds:def-summation) is the effect among statin users in @eq-hers-lincom.
+
+This code compares $\matr{M}\evb$ with the second fit:
+
+```{r}
+#| label: ols-reference-level-hers
+#| code-fold: show
+level_change_entries <- c(
+  1, 0, 0, 0,
+  0, 1, 0, 0,
+  1, 0, -1, 0,
+  0, 1, 0, -1
+)
+level_change <- matrix(level_change_entries, nrow = 4)
+estimates_by_theorem <- drop(level_change %*% coef(hers_ht))
+estimates_refit <- coef(hers_ht_users)
+tibble::tibble(theorem = estimates_by_theorem, refit = estimates_refit)
+```
+
+The two columns are equal. <!-- check-term-links: allow: the columns of the printed table, not of a matrix -->
+:::

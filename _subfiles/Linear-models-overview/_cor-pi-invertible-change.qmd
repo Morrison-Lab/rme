@@ -1,40 +1,40 @@
 :::{#cor-pi-invertible-change}
 #### The prediction interval for each new observation is the same after an invertible change of the covariates
 
-Suppose that the conditions of @thm-se-invertible-change and @thm-prediction-interval hold.
-Let $\eoutvar^*$ be the [predicted value](#def-predicted-value) of a [new observation](@pds:def-new-observation) $\Outvar^*$ from the original model,
-and let $\est{\outvar}_{\matr{M}}^*$ be the predicted value from the new model.
+Suppose that the conditions of @cor-ci-invertible-change hold.
+Let $\Outvar^*$ be a [new observation](@pds:def-new-observation) with the [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+[independent](@pds:def-indpt) of the [data](@sds:def-data-set) that the models were [fitted](@sds:def-fitted-model) to.
+
 According to @thm-se-invertible-change,
-the $100(1-\alpha)\%$ [prediction interval](@sds:def-prediction-interval) is the same [interval](@mcs:def-interval) in both models:
+the 95% [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ is the same in both models:
 
 $$
-\est{\outvar}_{\matr{M}}^* \pm t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} \cd \HSE{\Outvar^* - \est{\outvar}_{\matr{M}}^*} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
-= \eoutvar^* \pm t_{\nobs-p}\paren{1 - \frac{\alpha}{2}} \cd \HSE{\Outvar^* - \eoutvar^*} % <!-- check-macro-expansions: allow: the argument of a quantile, not a deviation -->
+\dprodf{\vz}{\est{\vec{\g}}} \pm \quantilef{0.975} \cd \eSEf{\Outvar^* - \dprodf{\vz}{\est{\vec{\g}}}}
+= \dprodf{\vx}{\evb} \pm \quantilef{0.975} \cd \eSEf{\Outvar^* - \dprodf{\vx}{\evb}}
 $$ {#eq-pi-invertible-change}
 :::
 
 ::: proof
-A predicted value is the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at the new [covariate pattern](@sds:def-covariate-pattern) $\vxs$,
-so the two predicted values are equal because of @eq-mean-invertible-change.
+Each side is the [interval for a new observation](#thm-prediction-interval) in one of the models.
+The two centers are equal because of @eq-mean-invertible-change,
+and the [quantile](@pds:def-quantile-function) $\quantilef{0.975}$ is the same because both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist). <!-- check-hardcoded-values: allow: the level that leaves 2.5% in each tail, a choice and not a result -->
 
-The square of the [estimated standard error](@sds:def-estimated-standard-error) of the [prediction error](@pds:def-prediction-error) in @eq-prediction-se
-is $\es^2$ plus the square of the estimated standard error of the estimated mean:
+The [square](@mds:def-square) of the [estimated standard error](@sds:def-estimated-standard-error) of the [prediction error](@pds:def-prediction-error)
+is a [sum](@mds:def-summation) of two terms:
 
 $$
 \ba
-\sqf{\HSE{\Outvar^* - \eoutvar^*}}
-&= \es^2 \paren{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
-&& \text{(square)}
+\sqf{\eSEf{\Outvar^* - \dprodf{\vx}{\evb}}}
+&= \es^2 \paren{1 + \qform{\inv{\stprod{\mX}}}{\vx}}
+&& \text{(prediction error)}
 \\
-&= \es^2 + \es^2 \, \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
+&= \es^2 + \es^2 \, \qform{\inv{\stprod{\mX}}}{\vx}
 && \text{(distribute)}
 \\
-&= \es^2 + \sqf{\eSEf{\dprodf{\vxs}{\evb}}}
-&& \text{(quadratic form)}
+&= \es^2 + \sqf{\eSEf{\dprodf{\vx}{\evb}}}
+&& \text{(estimated mean)}
 \ea
 $$ {#eq-pi-invertible-change-proof}
 
-Both terms are the same in the new model,
-as the proof of @thm-se-invertible-change shows.
-The quantile is the same because both models have $\nobs - p$ [degrees of freedom](@sds:def-t-dist).
+The proof of @thm-se-invertible-change shows that both terms are the same in the new model.
 :::

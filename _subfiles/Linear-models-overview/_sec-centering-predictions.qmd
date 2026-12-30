@@ -2,11 +2,11 @@ Centering gestational age changes the [coefficients](#def-linear-predictor),
 but it does not change the [fitted values](#def-fitted-value),
 the [confidence bands](@sds:def-confidence-interval),
 or the [prediction bands](@sds:def-prediction-interval).
-The [linear model inference chapter](#sec-rescaling-predictions) proves this fact. <!-- check-forward-crossrefs: allow: the proof needs the standard errors of the next chapter -->
+A [corollary in the HERS chapter](#cor-pi-invertible-change) proves this fact for every such change. <!-- check-forward-crossrefs: allow: the proof needs the standard errors of a later chapter -->
 
-This code computes the largest absolute difference between the uncentered and centered models
-in each of these quantities.
-All five are zero, apart from floating-point rounding:
+This code computes the largest [absolute difference](@mds:def-absolute-difference) between the uncentered and centered models
+in the fitted value (`fit`) and in each end of the two bands (`lwr` and `upr`).
+All of them are zero, apart from floating-point rounding:
 
 ```{r}
 #| label: centering-max-differences
@@ -54,18 +54,14 @@ pred_centered_pi <-
   ) |>
   tibble::as_tibble()
 
-max_abs_difference <- function(first, second) {
-  difference <- first - second
-  max(abs(difference))
+max_abs_difference <- function(difference) {
+  difference |> abs() |> max()
 }
-
-tibble::tibble(
-  fitted = max_abs_difference(pred_uncentered_ci$fit, pred_centered_ci$fit),
-  ci_lower = max_abs_difference(pred_uncentered_ci$lwr, pred_centered_ci$lwr),
-  ci_upper = max_abs_difference(pred_uncentered_ci$upr, pred_centered_ci$upr),
-  pi_lower = max_abs_difference(pred_uncentered_pi$lwr, pred_centered_pi$lwr),
-  pi_upper = max_abs_difference(pred_uncentered_pi$upr, pred_centered_pi$upr)
-)
+max_ci_differences <- (pred_uncentered_ci - pred_centered_ci) |>
+  purrr::map_dbl(max_abs_difference)
+max_pi_differences <- (pred_uncentered_pi - pred_centered_pi) |>
+  purrr::map_dbl(max_abs_difference)
+rbind(confidence = max_ci_differences, prediction = max_pi_differences)
 ```
 
 @fig-pred-int-centered-comparison shows the same result graphically:
