@@ -42,8 +42,12 @@ takes the linear predictor back to the mean.
 
 Some [links](#def-link-function) take the allowed [means](@pds:def-cond-expectation) onto the whole real line,
 so every value of the linear predictor gives an allowed mean.
-In @tbl-glm-links, these links are the `logit`, `probit`, `cloglog`, and `log` links,
-and the `identity` link for an outcome whose mean can be any real value.
+In @tbl-glm-links, these links are:
+
+- `logit`, `probit`, and `cloglog`, for a mean between 0 and 1
+- `log`, for a mean that can be any positive value
+- `identity`, for a mean that can be any real value
+
 The `inverse`, `1/mu^2`, and `sqrt` links produce only positive values,
 so a model with one of these links needs [coefficients](#def-linear-predictor)
 that keep the linear predictor positive.
