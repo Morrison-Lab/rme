@@ -25,5 +25,5 @@ prevalence differences,
 or [prevalence ratios](#def-prevalence-ratio). <!-- check-forward-crossrefs: allow: this list only names them -->
 We can validly estimate the prevalence *[odds](#def-odds)* [ratio](@mds:def-ratio)
 if the chance of being sampled depends on the [outcome](#def-outcome) but not on the [exposure](@pds:def-exposure),
-as in a [case-control study](#sec-CC-studies). <!-- check-forward-crossrefs: allow: the reason is on a later page -->
+as in a [case-control study](#sec-CC-studies).
 Otherwise, [the sampling can change the odds ratio too](#exm-or-sampled). <!-- check-forward-crossrefs: allow: the worked example is on a later page -->

@@ -25,7 +25,7 @@ The estimated odds of OC use among women who had no MI are:
 $$
 \ba
 \eodds(OC \given \neg MI)
-&= \frac{`r n_nMI_OC` / `r n_nMI_OC + n_nMI_nOC`}{`r n_nMI_nOC` / `r n_nMI_OC + n_nMI_nOC`}
+&= \frac{`r n_nMI_OC` / `r format(n_nMI_OC + n_nMI_nOC, scientific = FALSE)`}{`r n_nMI_nOC` / `r format(n_nMI_OC + n_nMI_nOC, scientific = FALSE)`}
 \\ &\quad \text{(proportion of users over proportion of non-users)}
 \\ &= \frac{`r n_nMI_OC`}{`r n_nMI_nOC`}
 \\ &\quad \text{(cancel the group size)}
