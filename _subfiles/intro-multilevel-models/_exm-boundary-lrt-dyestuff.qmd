@@ -25,7 +25,8 @@ c(statistic = batch_lrt, usual_p = batch_usual_p, half_p = batch_usual_p / 2)
 batch_messages <- batch_fit@optinfo$conv$lme4$messages
 batch_anova <- lm(Yield ~ Batch, data = Dyestuff) |> anova()
 batch_f_p <- batch_anova[["Pr(>F)"]][[1]]
-stopifnot(is.null(batch_messages), batch_f_p < batch_usual_p / 2)
+batch_converged <- is.null(batch_messages)
+stopifnot(batch_converged, batch_f_p < batch_usual_p / 2)
 ```
 
 The [likelihood ratio statistic](@sds:def-lrt-stat) is $\lrstat = `r sprintf("%.2f", batch_lrt)`$.
