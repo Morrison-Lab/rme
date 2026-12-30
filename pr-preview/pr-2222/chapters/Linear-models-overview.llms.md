@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 16:16:17 (UTC)
+Last modified: 2026-12-30: 18:18:38 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1879,7 +1879,7 @@ In [Figure 2.9](#fig-hers-dm-numeric), the line passes above the [sample means]
 
 > **NOTE:**
 >
-> **Proposition 2.1 (Numeric codes force equal steps between the means)** Suppose that $X$ codes the levels of a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) as 1, 2, and 3, and that the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ follows a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$ and the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$. The step from the mean at code 1 to the mean at code 2 is equal to the step from code 2 to code 3:
+> **Proposition 2.1 (Numeric codes force equal steps between the means)** Suppose that $X$ codes the [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var) of a [categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var) as 1, 2, and 3, and that the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ follows a [simple linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr) with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$ and the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$. The step from the mean at code 1 to the mean at code 2 is equal to the step from code 2 to code 3:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= 2\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X= 1\right]\mathclose{}}}
 > = {{\mathbb{E}\mathopen{}\left[Y \mid X= 3\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid X= 2\right]\mathclose{}}}
@@ -2217,7 +2217,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 
 > **NOTE:**
 >
-> **Theorem 2.1 (The least squares estimate of a cell mean is the sample mean of the cell)** Suppose that a model for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_1, \ldots, y_{n}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$, and has no other [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). Suppose that every level has at least one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let ${n_{k}}$ be the [number](https://morrison-lab.github.io/sds/data.html#def-count) of observations at level $k$.
+> **Theorem 2.1 (The least squares estimate of a cell mean is the sample mean of the cell)** Suppose that a model for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_1, \ldots, y_{n}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $1, \ldots, K$, and has no other [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). Suppose that every level has at least one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let ${n_{k}}$ be the [number](https://morrison-lab.github.io/sds/data.html#def-count) of observations at level $k$.
 >
 > The [ordinary least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_{k}$ is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the outcomes at level $k$:
 >
@@ -2226,7 +2226,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 
 > **NOTE:**
 >
-> *Proof*. The model’s [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) at level $k$ is $\beta_{k}$. Group the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) by level:
+> *Proof*. The model’s [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) for an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) at [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $k$ is $\beta_{k}$. Group the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) by level:
 >
 > $$\operatorname{RSS}= \sum_{k=1}^{K} \sum_{i:\, x_i = k} {\mathopen{}\left(y_i - \beta_{k}\right)\mathclose{}}^2
 > \tag{2.53}$$
