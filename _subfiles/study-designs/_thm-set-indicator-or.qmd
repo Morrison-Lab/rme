@@ -27,7 +27,7 @@ $$
 $$ {#eq-prf-set-indicator-person}
 
 One minus the [expit](#def-expit) of $\lincomp$ is the expit of $-\lincomp$.
-The third row multiplies the numerator and the denominator by $\expf{-\lincomp}$:
+The third line multiplies the [numerator](@mds:def-numerator) and the [denominator](@mds:def-denominator) by $\expf{-\lincomp}$:
 
 $$
 \ba
