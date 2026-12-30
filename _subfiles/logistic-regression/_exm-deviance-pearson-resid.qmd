@@ -1,0 +1,38 @@
+:::{#exm-deviance-pearson-resid}
+#### Deviance and Pearson residuals of the grouped WCGS data
+
+@fig-deviance-pearson-resid compares the two residuals of our CHD model for each [covariate pattern](@sds:def-covariate-pattern):
+
+{{< include _subfiles/logistic-regression/_fig-deviance-pearson-resid.qmd >}}
+
+Most points are close to the line,
+where the two residuals are equal.
+We look at the pattern whose [ratio](@mds:def-ratio) $d_k / X_k$ is farthest from 1,
+among the patterns with both [events](#def-outcome-event) and non-events:
+
+```{r}
+#| label: deviance-pearson-ratio
+#| code-fold: show
+
+resid_ratio <- resid_pairs |>
+  dplyr::filter(both_outcomes) |>
+  dplyr::mutate(
+    ratio = deviance / pearson,
+    c_times_one_minus_c = n * (p_chd - predicted)^2 / deviance^2,
+    c_k = (1 - sqrt(1 - 4 * c_times_one_minus_c)) / 2,
+    lower = pmin(p_chd, predicted),
+    upper = pmax(p_chd, predicted)
+  )
+stopifnot(resid_ratio$c_k > resid_ratio$lower)
+stopifnot(resid_ratio$c_k < resid_ratio$upper)
+
+resid_ratio |>
+  dplyr::slice_max(abs(ratio - 1)) |>
+  dplyr::select(dibpat, age, n, p_chd, c_k, predicted, pearson, deviance, ratio)
+```
+
+The [probability](@pds:def-probability) $c_k$ of @thm-deviance-pearson-resid
+is between the [observed proportion](@mds:def-proportion) (`p_chd`)
+and the [predicted probability](@sds:def-predicted-probability) (`predicted`).
+The code stops if that is not true for every pattern in the comparison.
+:::

@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- X_k and d_k are the cited textbook's symbols for the two residuals. -->
+:::{#cor-deviance-pearson-ratio}
+#### The ratio of the deviance residual to the Pearson residual approaches 1 as the observed proportion approaches the predicted probability
+
+Under the conditions of @thm-deviance-pearson-resid,
+let $X_k$ be the [Pearson residual](#def-pearson-residual) of the [covariate pattern](@sds:def-covariate-pattern),
+and let $d_k$ be its [deviance residual](#def-deviance-residual-logistic).
+Their [ratio](@mds:def-ratio) is:
+
+$$
+\frac{d_k}{X_k} = \sqrt{\frac{\eprob_k \paren{1 - \eprob_k}}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-deviance-pearson-ratio}
+
+This ratio approaches 1 as the [observed proportion](@mds:def-proportion) $\outbar_k$ approaches the [predicted probability](@sds:def-predicted-probability) $\eprob_k$.
+:::
+
+:::{.proof}
+Divide @eq-deviance-pearson-resid by @eq-pearson-residual.
+The [numerators](@mds:def-numerator) and the group size $\nobs_k$ cancel,
+which leaves @eq-deviance-pearson-ratio.
+
+The [probability](@pds:def-probability) $c_k$ is between $\outbar_k$ and $\eprob_k$.
+It therefore approaches $\eprob_k$ as $\outbar_k$ does,
+and the ratio approaches 1.
+:::

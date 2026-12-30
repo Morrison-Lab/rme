@@ -236,18 +236,32 @@ since [outliers](#def-lm-outlier) in the [covariates](#def-predictors) change th
 
 ## Deviance residuals
 
-For large sample sizes, the Pearson and [deviance residuals](#def-deviance-residual-logistic) will be
-approximately the same. For small sample sizes, the deviance residuals
-from covariate patterns with small sample sizes can be unreliable (high
-[variance](@pds:def-variance)).
-
-{{< slidebreak >}}
-
 ### Deviance residual of a covariate pattern
 
 <!-- No slidebreak here: the heading shares its slide with the def-deviance-residual-logistic div. -->
 
 {{< include _subfiles/logistic-regression/_sec_logistic_dx_def-deviance-residual-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-deviance-pearson-resid.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-deviance-pearson-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-deviance-pearson-resid.qmd >}}
+
+If the model is correct,
+the [observed proportion](@mds:def-proportion) and the [predicted probability](@sds:def-predicted-probability) of a pattern
+both approach the same [probability](@pds:def-probability) as the sample grows.
+For large sample sizes,
+the Pearson and [deviance residuals](#def-deviance-residual-logistic) will therefore be approximately the same,
+according to @cor-deviance-pearson-ratio.
+For small sample sizes,
+the deviance residuals from covariate patterns with small sample sizes can be unreliable (high [variance](@pds:def-variance)).
 
 {{< slidebreak >}}
 

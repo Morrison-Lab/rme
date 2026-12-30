@@ -1,0 +1,93 @@
+<!-- check-literal-math-letters: ignore-file -->
+<!-- d_k is the cited textbook's symbol for the deviance residual. -->
+:::{#thm-deviance-pearson-resid}
+#### The deviance residual is a Pearson residual with another probability in its standard error
+
+Suppose that [covariate pattern](@sds:def-covariate-pattern) $k$ of a [logistic regression model](#def-logistic-regression) has $\nobs_k$ [observations](@sds:def-observation),
+with at least one [event](#def-outcome-event) and at least one non-event.
+Let $\outbar_k$ be the [observed proportion](@mds:def-proportion) of events,
+and let $\eprob_k$ be the [predicted probability](@sds:def-predicted-probability).
+If $\outbar_k$ and $\eprob_k$ are not equal,
+then a [probability](@pds:def-probability) $c_k$ between them gives the [deviance residual](#def-deviance-residual-logistic) $d_k$:
+
+$$
+d_k = \frac{\outbar_k - \eprob_k}{\sqrt{c_k \paren{1 - c_k} / \nobs_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-deviance-pearson-resid}
+
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+:::
+
+:::{.proof}
+The pattern has $\outvar_k = \nobs_k \outbar_k$ events and $\nobs_k \paren{1 - \outbar_k}$ non-events. <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+Its [saturated](#def-saturated-model) probability is $\outbar_k$.
+The [difference between](@mds:def-signed-difference) the two parts of the [log-likelihood](@sds:def-loglik) is:
+
+$$
+\ba
+&\satllik(\vx_k) - \llik(\evb; \vx_k)
+\\
+&= \nobs_k \sb{\outbar_k \logf{\outbar_k} + \paren{1 - \outbar_k} \logf{1 - \outbar_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad - \nobs_k \sb{\outbar_k \logf{\eprob_k} + \paren{1 - \outbar_k} \logf{1 - \eprob_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(binomial log-likelihoods, whose constants cancel)}
+\\
+&= \nobs_k \, g(\outbar_k)
+\\ &\quad \text{(collect the terms)}
+\ea
+$$ {#eq-deviance-part-by-pattern}
+
+Here $g$ is the [function](@mcs:def-function):
+
+$$
+g(t) \eqdef t \sb{\logf{t} - \logf{\eprob_k}} + \paren{1 - t} \sb{\logf{1 - t} - \logf{1 - \eprob_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-deviance-part-function}
+
+Its value at $t = \eprob_k$ is 0.
+Its first two [derivatives](@mds:def-derivative) are:
+
+$$
+\ba
+g'(t)
+&= \logitf{t} - \logitf{\eprob_k}
+&& \text{(product rule)}
+\\
+g''(t)
+&= \frac{1}{t \paren{1 - t}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(derivative of the logit function)}
+\ea
+$$ {#eq-deviance-part-derivatives}
+
+The first derivative is also 0 at $t = \eprob_k$.
+According to [Taylor's theorem with the Lagrange remainder](https://en.wikipedia.org/wiki/Taylor%27s_theorem),
+some $c_k$ between $\outbar_k$ and $\eprob_k$ gives:
+
+$$
+\ba
+g(\outbar_k)
+&= g(\eprob_k) + g'(\eprob_k) \paren{\outbar_k - \eprob_k} + \frac{1}{2} g''(c_k) \paren{\outbar_k - \eprob_k}^2
+\\ &\quad \text{(Taylor's theorem)}
+\\
+&= \frac{1}{2} g''(c_k) \paren{\outbar_k - \eprob_k}^2
+\\ &\quad \text{(the first two terms are 0)}
+\\
+&= \frac{\paren{\outbar_k - \eprob_k}^2}{2 c_k \paren{1 - c_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(second derivative at } c_k \text{)}
+\ea
+$$ {#eq-deviance-part-taylor}
+
+The sign of $\outvar_k - \nobs_k \eprob_k$ is the sign of $\outbar_k - \eprob_k$.
+Substitute into the [definition of](@mcs:def-definition) the deviance residual:
+
+$$
+\ba
+d_k
+&= \signt(\outbar_k - \eprob_k) \sqrt{2 \nobs_k \, g(\outbar_k)}
+\\ &\quad \text{(definition of the deviance residual)}
+\\
+&= \signt(\outbar_k - \eprob_k) \sqrt{\frac{\nobs_k \paren{\outbar_k - \eprob_k}^2}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(substitute for } g(\outbar_k) \text{)}
+\\
+&= \frac{\outbar_k - \eprob_k}{\sqrt{c_k \paren{1 - c_k} / \nobs_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(take the square root and combine it with the sign)}
+\ea
+$$ {#eq-deviance-pearson-resid-proof}
+:::
