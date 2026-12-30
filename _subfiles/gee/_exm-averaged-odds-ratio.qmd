@@ -37,7 +37,7 @@ in each herd and for the [probabilities](@pds:def-probability) averaged over her
 ::::
 
 Every [logarithm](@mds:def-natural-log) in @tbl-averaged-odds-ratio is negative,
-since the [probability](@pds:def-probability) of a new case is highest in period 1.
+since the [probability](@pds:def-probability) of a new [case](@sds:def-case) is highest in period 1.
 Comparing period 1 with each later period changes every sign,
 so @thm-averaged-odds-ratio applies to that comparison.
 In every [row](@lads:def-matrix-row),
