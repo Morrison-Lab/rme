@@ -16,7 +16,7 @@ w_j
 $$ {#eq-prf-pooling-weight-size-form}
 
 Both [variances](@pds:def-variance) are positive, and group $j$ is larger than group $k$.
-Therefore:
+The rewritten weight in @eq-prf-pooling-weight-size-form therefore gives:
 
 $$
 \ba
@@ -34,7 +34,7 @@ $$
 \\
 w_j
 &> w_k
-&& \text{(@eq-prf-pooling-weight-size-form)}
+&& \text{(the rewritten weight of each group)}
 \ea
 $$ {#eq-prf-pooling-weight-size-order}
 
