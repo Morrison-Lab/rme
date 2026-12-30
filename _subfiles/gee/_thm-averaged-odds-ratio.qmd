@@ -26,7 +26,7 @@ The [random effect](#def-random-effect) cancels from their [difference](@mds:def
 which leaves $\lincomp - \lincomp^*$.
 
 For the averaged probabilities,
-let $h(t)$ be the [derivative](@mds:def-derivative) of $\logitf{\bar{\prob}(t)}$ with respect to $t$.
+let $h(t)$ be the [derivative of](@mds:def-derivative) $\logitf{\bar{\prob}(t)}$ with respect to $t$.
 According to @lem-averaged-logit-slope,
 $h(t)$ is greater than 0 and less than 1 for every $t$.
 
@@ -45,8 +45,8 @@ $$
 \ea
 $$ {#eq-averaged-odds-ratio-proof}
 
-The first row uses the [fundamental theorem of calculus](@mds:cor-ftc-integral-of-deriv).
-The integral in that row is positive,
+The first [row](@lads:def-matrix-row) uses the [fundamental theorem of calculus](@mds:cor-ftc-integral-of-deriv).
+The [integral](@mds:def-riemann-integral) in that row is positive,
 because $h(t)$ is positive.
 
 :::

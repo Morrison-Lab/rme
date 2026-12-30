@@ -6,12 +6,12 @@
 Suppose that in every cluster $j$,
 the [probability](@pds:def-probability) of the [outcome](#def-outcome) at the [linear component](#def-linear-predictor) $\lincomp$ is $\expitf{\lincomp + \alpha_j}$,
 as in the [mixed model](#def-mixed-model) of @eq-glmm.
-The [random effects](#def-random-effect) $\alpha_j$ may have any [distribution](@pds:def-distribution) with a positive [variance](@pds:def-variance).
+The [random effects](#def-random-effect) $\alpha_j$ may have any [distribution](@pds:def-distribution) with a positive [variance](@pds:def-variance) $\Var{\alpha_j}$.
 Let $\bar{\prob}(\lincomp)$ be the average of this probability over the [population](@sds:def-population) of clusters:
 
 $$\bar{\prob}(\lincomp) = \E{\expitf{\lincomp + \alpha_j}}$$ {#eq-averaged-probability}
 
-Write $\prob_j$ for the probability $\expitf{\lincomp + \alpha_j}$ in cluster $j$.
+Let $\prob_j$ denote the probability $\expitf{\lincomp + \alpha_j}$ in cluster $j$.
 Then the [logit](#def-logit-fn) of the average has this [derivative](@mds:def-derivative),
 which is greater than 0 and less than 1:
 
@@ -24,9 +24,9 @@ $$ {#eq-averaged-logit-slope}
 
 ::: proof
 
-**Step 1: the [derivative](@mds:def-derivative) of the average.**
+**Step 1: the [derivative of](@mds:def-derivative) the average.**
 The derivative of the [expit function](#def-expit) is never more than $1/4$,
-so we can differentiate inside the [expectation](@pds:def-expectation):
+so we can [differentiate](@mds:def-derivative) inside the [expectation](@pds:def-expectation):
 
 $$
 \ba
@@ -42,7 +42,7 @@ $$
 \ea
 $$ {#eq-averaged-probability-deriv}
 
-The last row uses @cor-deriv-expit.
+The last [row](@lads:def-matrix-row) uses @cor-deriv-expit.
 
 **Step 2: the average times one minus the average.**
 
@@ -69,7 +69,7 @@ $$ {#eq-averaged-probability-spread}
 
 The second row uses the [simplified expression for variance](@pds:thm-variance).
 
-**Step 3: the [derivative](@mds:def-derivative) of the [logit](#def-logit-fn).**
+**Step 3: the derivative of the [logit function](#def-logit-fn) at the average.**
 
 $$
 \ba
@@ -91,12 +91,12 @@ $$ {#eq-averaged-logit-slope-proof}
 
 The third row uses @cor-deriv-logit.
 
-**Step 4: the bounds.**
+**Step 4: the derivative is between 0 and 1.**
 Every $\prob_j$ is greater than 0 and less than 1,
 so the mean of $\prob_j \paren{1 - \prob_j}$ is positive. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 The [random effects](#def-random-effect) are not all equal,
-and different random effects give different probabilities,
+and different random effects give different [probabilities](@pds:def-probability),
 so the [variance](@pds:def-variance) of $\prob_j$ is positive too.
-The numerator is therefore positive and smaller than the denominator.
+The [numerator](@mds:def-numerator) is therefore positive and smaller than the [denominator](@mds:def-denominator).
 
 :::

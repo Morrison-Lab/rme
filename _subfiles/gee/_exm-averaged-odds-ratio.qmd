@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares three pairs of numbers, which its table shows -->
 
-@tbl-averaged-odds-ratio compares periods 2 to 4 with period 1 in the fitted [mixed model](#def-mixed-model) from @exm-cbpp.
+@tbl-averaged-odds-ratio compares periods 2 to 4 with period 1 in the [fitted](@sds:def-fitted-model) [mixed model](#def-mixed-model) from @exm-cbpp.
 It uses the averaged [probabilities](@pds:def-probability) from @exm-marginal-model.
 
 ::::{#tbl-averaged-odds-ratio}
@@ -12,7 +12,7 @@ It uses the averaged [probabilities](@pds:def-probability) from @exm-marginal-mo
 #| label: averaged-odds-ratio
 #| code-fold: true
 herd_log_or <- unname(cbpp_eta[-1] - cbpp_eta[1])
-averaged_logit <- qlogis(unname(cbpp_average))
+averaged_logit <- cbpp_average |> unname() |> qlogis()
 averaged_log_or <- averaged_logit[-1] - averaged_logit[1]
 stopifnot(abs(averaged_log_or) < abs(herd_log_or))
 averaged_or_columns <- c(
@@ -22,10 +22,12 @@ averaged_or_columns <- c(
 averaged_or_table <- tibble::tibble(
   period = 2:4,
   herd = herd_log_or,
-  averaged = averaged_log_or,
-  herd_or = exp(herd_log_or),
-  averaged_or = exp(averaged_log_or)
-)
+  averaged = averaged_log_or
+) |>
+  dplyr::mutate(
+    herd_or = exp(herd),
+    averaged_or = exp(averaged)
+  )
 knitr::kable(averaged_or_table, digits = 3, col.names = averaged_or_columns)
 ```
 
@@ -38,11 +40,11 @@ Every [logarithm](@mds:def-natural-log) in @tbl-averaged-odds-ratio is negative,
 since the [probability](@pds:def-probability) of a new case is highest in period 1.
 Comparing period 1 with each later period changes every sign,
 so @thm-averaged-odds-ratio applies to that comparison.
-In every row,
+In every [row](@lads:def-matrix-row),
 the averaged logarithm is closer to zero than the logarithm for each herd,
 and the averaged [odds ratio](#def-OR) is closer to 1.
 
 The two sets of odds ratios answer different questions.
 A farmer who asks about one herd needs the odds ratio in each herd.
-A veterinary service that plans for all herds needs the averaged odds ratio.
+A veterinary service that plans for the whole region needs the averaged odds ratio.
 :::
