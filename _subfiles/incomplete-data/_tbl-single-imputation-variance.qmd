@@ -10,6 +10,9 @@ share_hidden <- n_women_hidden / n_women_sim
 squared_errors <- (hers_sim$LDL1_full - ldl_predicted)^2
 hidden_variance <- mean(squared_errors[is_hidden])
 recorded_variance <- mean(squared_errors[hers_sim$observed])
+is_high <- hers_sim$high_ldl == 1
+high_variance <- mean(squared_errors[is_high])
+low_variance <- mean(squared_errors[!is_high])
 variance_full <- var(hers_sim$LDL1_full)
 variance_from_theorem <- variance_full - share_hidden * hidden_variance
 sd_full <- sd(hers_sim$LDL1_full)
