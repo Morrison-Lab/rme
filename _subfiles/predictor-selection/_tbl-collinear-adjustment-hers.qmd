@@ -1,0 +1,31 @@
+::: {#tbl-collinear-adjustment-hers}
+
+```{r}
+#| label: collinear-adjustment-hers
+#| code-fold: true
+
+adjustment_names <- c(
+  "BMI and its square",
+  "Centered BMI and its square",
+  "BMI and the residuals of squared BMI"
+)
+adjustment_cors <- c(cor_original, cor_centered, abs(cor_residual))
+adjustment_headings <- c(
+  "Adjustment variables",
+  "Correlation between them",
+  "Difference for diabetes (mg/dL)",
+  "Standard error (mg/dL)"
+)
+diabetes_rows |>
+  dplyr::mutate(
+    adjustment = adjustment_names,
+    correlation = adjustment_cors
+  ) |>
+  dplyr::select(adjustment, correlation, estimate, std.error) |>
+  knitr::kable(digits = 2, col.names = adjustment_headings)
+```
+
+[Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean HDL cholesterol between women with and without diabetes (HERS),
+for three choices of the two adjustment variables.
+
+:::

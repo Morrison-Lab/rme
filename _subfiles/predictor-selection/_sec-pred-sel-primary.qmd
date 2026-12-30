@@ -134,16 +134,7 @@ is always the Type A coefficient in the original full model.
 
 :::
 
-::: {.callout-note}
-## Collinearity between confounders is not a problem
-
-Unlike [collinearity](#def-collinearity) between a predictor of primary interest
-and other covariates (which inflates its standard error),
-collinearity *among* adjustment variables does not affect
-the precision of the primary predictor's estimate.
-Thus, two collinear confounders can both be retained
-if both are judged necessary on substantive grounds.
-:::
+{{< include _subfiles/predictor-selection/_sec-pred-sel-primary_callout-collinearity.qmd >}}
 
 ## Example: backward selection for CHD confounders {#sec-pred-sel-backward-hers}
 
