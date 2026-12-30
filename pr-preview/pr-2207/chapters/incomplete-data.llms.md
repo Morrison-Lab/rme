@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-30: 11:25:52 (UTC)
+Last modified: 2026-12-30: 22:20:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1287,7 +1287,196 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, Sec. 11.5.1\]](#ref-vittinghoff2e).
+> **Theorem 6.3 (Imputing a predictor without the outcome shrinks its slope)**
+>
+> Suppose that a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ has values [missing completely at random](#def-mcar), and that its [observation indicator](#def-observation-indicator) is $R$. Suppose that each missing value is [imputed](#def-imputation) by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw $Z$ with these properties:
+>
+> - $Z$ has the same [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ as $X$.
+> - $Z$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $R$ and $Y$, where $Y$ is the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome).
+>
+> Then the [population least squares slope](../chapters/causal-inference.llms.md#def-population-slope) of $Y$ on the completed predictor $\tilde{X}$ is the [slope of](../chapters/causal-inference.llms.md#def-population-slope) $Y$ on $X$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(R = 1\right)\mathclose{}}$ that $X$ is recorded:
+>
+> $$\beta_{\tilde{X}} = {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X \tag{6.11}$$
+
+> **NOTE:**
+>
+> *Proof*. Because values are [missing completely at random](#def-mcar), $R$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $X$ and $Y$. Compare the recorded values with the [imputed](#def-imputation) ones:
+>
+> - **If** $R = 1$: the completed value $\tilde{X}$ is $X$, which is independent of $R$.
+> - **If** $R = 0$: the completed value $\tilde{X}$ is $Z$, which is independent of $R$ and has the same [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $X$.
+>
+> For both values of $R$:
+>
+> $${{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \tag{6.12}$$
+>
+> $${{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{6.13}$$
+>
+> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) with the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) depends on $R$:
+>
+> - **If** $R = 1$: the covariance is ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$.
+> - **If** $R = 0$: the covariance is 0, because $Z$ is independent of the pair $R$ and $Y$.
+>
+> The product of $R$ and ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ is right for both values:
+>
+> $${{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}} = R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} \tag{6.14}$$
+>
+> The completed [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has the same variance as $X$:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total variance)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(substitute both conditional moments)}
+> \\ &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(expectation of a constant)}
+> \\ &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + 0
+> \\ &\quad \text{(a constant has variance 0)}
+> \\ &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> \\ &\quad \text{(adding 0)}
+> \end{aligned}
+> \tag{6.15}$$
+>
+> [Equation 6.15](#eq-prf-impute-total-var) uses the [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance), [Equation 6.12](#eq-prf-impute-mean), and [Equation 6.13](#eq-prf-impute-var). The [law of total covariance](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov), [Equation 6.12](#eq-prf-impute-mean), and [Equation 6.14](#eq-prf-impute-cov) give the covariance:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Y \mid R\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total covariance)}
+> \\ &= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}, {{\mathbb{E}\mathopen{}\left[Y \mid R\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(substitute both conditional moments)}
+> \\ &= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} + 0
+> \\ &\quad \text{(a constant has covariance 0)}
+> \\ &= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(adding 0)}
+> \\ &= {\mathbb{E}\mathopen{}\left[R\right]\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
+> \\ &\quad \text{(factor out a constant)}
+> \\ &= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
+> \\ &\quad \text{(expectation of an indicator)}
+> \end{aligned}
+> \tag{6.16}$$
+>
+> Divide the covariance by the variance:
+>
+> $$\begin{aligned}
+> \beta_{\tilde{X}}
+> &= \frac{{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}}
+> \\ &\quad \text{(definition of the slope)}
+> \\ &= \frac{{\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}}
+> \\ &\quad \text{(substitute the covariance)}
+> \\ &= \frac{{\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(substitute the variance)}
+> \\ &= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X
+> \\ &\quad \text{(definition of the slope)}
+> \end{aligned}
+> \tag{6.17}$$
+
+> **NOTE:**
+>
+> **Theorem 6.4 (Imputing a predictor from its distribution given the outcome keeps its slope)** Suppose that a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ has values [missing completely at random](#def-mcar), and that its [observation indicator](#def-observation-indicator) is $R$. Suppose that each missing value is [imputed](#def-imputation) by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw $Z$ from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $X$ given that person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$:
+>
+> $${{\mathbb{p}\mathopen{}\left(Z = x \mid Y= y, R = 0\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.18}$$
+>
+> Then the [population least squares slope](../chapters/causal-inference.llms.md#def-population-slope) of $Y$ on the completed predictor $\tilde{X}$ is the [slope of](../chapters/causal-inference.llms.md#def-population-slope) $Y$ on $X$:
+>
+> $$\beta_{\tilde{X}} = \beta_X \tag{6.19}$$
+
+> **NOTE:**
+>
+> *Proof*. Because values are [missing completely at random](#def-mcar), $R$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $X$ and $Y$. Find the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of the completed [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) given the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), in the recorded and the [imputed](#def-imputation) values:
+>
+> - **If** $R = 1$: the completed value $\tilde{X}$ is $X$, and $R$ is independent of $X$ and $Y$, so the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is ${{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}}$.
+> - **If** $R = 0$: the completed value $\tilde{X}$ is $Z$, and [Equation 6.18](#eq-impute-draw-given-outcome) gives the same distribution.
+>
+> Both values of $R$ give the same distribution. The distribution given the outcome alone is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of those two equal distributions, so it is the same as well:
+>
+> $${{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.20}$$
+>
+> Multiply by the distribution of the outcome to get the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution):
+>
+> $$\begin{aligned}
+> {\mathbb{p}\mathopen{}\left(\tilde{X} = x, Y= y\right)\mathclose{}}
+> &= {{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} {\mathbb{p}\mathopen{}\left(Y= y\right)\mathclose{}}
+> \\ &\quad \text{(multiplication rule)}
+> \\ &= {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} {\mathbb{p}\mathopen{}\left(Y= y\right)\mathclose{}}
+> \\ &\quad \text{(same conditional distribution)}
+> \\ &= {\mathbb{p}\mathopen{}\left(X= x, Y= y\right)\mathclose{}}
+> \\ &\quad \text{(multiplication rule)}
+> \end{aligned}
+> \tag{6.21}$$
+>
+> The pair $\tilde{X}$ and $Y$ has the same joint distribution as the pair $X$ and $Y$. The two pairs therefore have the same [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the two predictors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The [slope](../chapters/causal-inference.llms.md#def-population-slope) divides the covariance by the variance, so the two slopes are equal.
+
+> **NOTE:**
+>
+> **Example 6.10 (Imputing baseline LDL with and without year 1 LDL)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > slope_on <- function(x) {
+> >   cov(x, hers_ldl$LDL1) / var(x)
+> > }
+> >
+> > # hide some baseline values, impute them in two ways,
+> > # and return the slope from each completed data set
+> > slopes_after_imputing <- function() {
+> >   n_women <- nrow(hers_ldl)
+> >   recorded <- rbinom(n_women, size = 1, prob = pr_mcar) == 1
+> >   recorded_ldl <- hers_ldl$LDL[recorded]
+> >   without_outcome <- sample(recorded_ldl, n_women, replace = TRUE)
+> >   recorded_women <- hers_ldl[recorded, ]
+> >   ldl_fit <- lm(LDL ~ LDL1, data = recorded_women)
+> >   ldl_fitted <- predict(ldl_fit, newdata = hers_ldl)
+> >   ldl_sigma <- sigma(ldl_fit)
+> >   with_outcome <- rnorm(n_women, mean = ldl_fitted, sd = ldl_sigma)
+> >   without_outcome[recorded] <- recorded_ldl
+> >   with_outcome[recorded] <- recorded_ldl
+> >   slope_without <- slope_on(without_outcome)
+> >   slope_with <- slope_on(with_outcome)
+> >   c(slope_without, slope_with)
+> > }
+> >
+> > set.seed(447)
+> > n_hidings <- 500
+> > slope_all <- slope_on(hers_ldl$LDL)
+> > mean_slopes <- replicate(n_hidings, {
+> >   slopes_after_imputing()
+> > }) |>
+> >   rowMeans()
+> > slope_values <- c(slope_all, mean_slopes)
+> > slope_factors <- c(pr_mcar, 1)
+> > slope_gaps <- abs(mean_slopes - slope_factors * slope_all)
+> > largest_gap <- max(slope_gaps)
+> > slope_sources <- c(
+> >   "All values", "Imputed without the outcome", "Imputed with the outcome"
+> > )
+> > slope_headings <- c("Baseline LDL values", "Slope")
+> > tibble::tibble(source = slope_sources, slope = slope_values) |>
+> >   knitr::kable(digits = 3, col.names = slope_headings)
+> > ```
+> >
+> > | Baseline LDL values         | Slope |
+> > |:----------------------------|------:|
+> > | All values                  | 0.611 |
+> > | Imputed without the outcome | 0.368 |
+> > | Imputed with the outcome    | 0.612 |
+> >
+> > Table 6.1: [Slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL among the HERS women with both values, with all the values and after two ways to [impute](#def-imputation) hidden baseline values.
+>
+> We hide each woman’s baseline LDL with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4, whatever her two LDL values are, so the values are [missing completely at random](#def-mcar). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is year 1 LDL. We [impute](#def-imputation) the hidden values in two ways:
+>
+> - **Without the outcome**: draw one of the recorded baseline values [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+> - **With the outcome**: fit a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of baseline LDL on year 1 LDL to the recorded values, and add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw from a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) to each woman’s [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value). The draw has mean 0, and its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error).
+>
+> [Table 6.1](#tbl-impute-slopes) shows the [slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL, averaged over 500 repetitions. According to [Theorem 6.3](#thm-impute-without-outcome), the draws without the outcome multiply the [slope](../chapters/causal-inference.llms.md#def-population-slope) by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recording a value: 0.6 times 0.611 is 0.367. According to [Theorem 6.4](#thm-impute-with-outcome), the draws with the outcome keep the slope if they come from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of the hidden value given year 1 LDL. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) only approximates that condition. The [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in the table are within 0.001 of what [Theorem 6.3](#thm-impute-without-outcome) and [Theorem 6.4](#thm-impute-with-outcome) give.
+
+> **NOTE:**
+>
+> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, p. 447\]](#ref-vittinghoff2e). [Theorem 6.3](#thm-impute-without-outcome) gives the size of that bias for one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with values [missing completely at random](#def-mcar).
 
 When several variables have missing values, each one can have its own [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that [imputes](#def-imputation) it from the others. The models take turns until the imputed values settle down [\[1, Sec. 11.5.2.1\]](#ref-vittinghoff2e). The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations, and computes the [pooled estimate](#def-pooled-estimate).
 
@@ -1312,11 +1501,11 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > Y& \text{if } R = 1 \\
 > Z + \delta & \text{if } R = 0
 > \end{cases}
-> \tag{6.11}$$
+> \tag{6.22}$$
 
 > **NOTE:**
 >
-> **Example 6.10 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
+> **Example 6.11 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
 >
 > Show R code
 >
@@ -1351,7 +1540,7 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > effects
 > ```
 >
-> [Figure 6.4](#fig-delta-adjustment) shows an effect of -15.4 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
+> [Figure 6.4](#fig-delta-adjustment) shows an effect of -15.5 mg/dL when the values are [missing at random](#def-mar), $\delta = 0$. With $\delta = 50$ mg/dL, the effect is -12.2 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.
 >
 > > **NOTE:**
 > >
@@ -1374,6 +1563,90 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > > [![Estimated difference in mean LDL with intervals, for added amounts from 0 to 50 mg/dL. The estimate rises steadily from about -15 to about -12, and every interval stays well under 0.](incomplete-data_files/figure-html/delta-adjustment-plot-1.png)](incomplete-data_files/figure-html/delta-adjustment-plot-1.png "Figure 6.4: Estimated effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL,  with 95% confidence intervals, after a delta adjustment in the hormone therapy arm.")
 > >
 > > Figure 6.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), after a [delta adjustment](#def-delta-adjustment) in the hormone therapy arm.
+
+> **NOTE:**
+>
+> **Theorem 6.5 (A delta adjustment moves a mean by the missing share of the added amount)** Suppose that $m$ of the $n$ people in a group have a missing [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and that an [imputation](#def-imputation) fills in those $m$ values. Let ${{\bar{y}}_{0}}$ be the group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) after the imputation, and let ${{\bar{y}}_{\delta}}$ be its mean after a [delta adjustment](#def-delta-adjustment) also adds $\delta$ to each [imputed](#def-imputation) value. The adjustment moves the mean ${{\bar{y}}_{0}}$ by $\delta$ times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group with a missing outcome:
+>
+> $${{\bar{y}}_{\delta}} = {{\bar{y}}_{0}} + \delta \frac{m}{n} \tag{6.23}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $r_i$ be 1 if person $i$’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is recorded and 0 if it is missing. Let $y_{i0}$ be person $i$’s value after the [imputation](#def-imputation), and let $y_{i\delta}$ be their value after the [delta adjustment](#def-delta-adjustment). The adjustment adds $\delta$ if $r_i = 0$ and adds nothing if $r_i = 1$:
+>
+> $$y_{i\delta} = y_{i0} + (1 - r_i) \delta \tag{6.24}$$
+>
+> Average over the group:
+>
+> $$\begin{aligned}
+> {{\bar{y}}_{\delta}}
+> &\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^{n} y_{i\delta}
+> \\ &\quad \text{(definition of the mean)}
+> \\ &= {\frac{1}{n}\sum_{i=1}^{n} \mathopen{}\left(y_{i0} + (1 - r_i) \delta\right)\mathclose{}}
+> \\ &\quad \text{(substitute the value after the adjustment)}
+> \\ &= \frac{1}{n}\sum_{i=1}^{n} y_{i0} + \frac{1}{n}\sum_{i=1}^{n} (1 - r_i) \delta
+> \\ &\quad \text{(split the sum)}
+> \\ &= \frac{1}{n}\sum_{i=1}^{n} y_{i0} + \delta \frac{1}{n}\sum_{i=1}^{n} (1 - r_i)
+> \\ &\quad \text{(factor out } \delta \text{)}
+> \\ &= {{\bar{y}}_{0}} + \delta \frac{1}{n}\sum_{i=1}^{n} (1 - r_i)
+> \\ &\quad \text{(definition of the mean)}
+> \\ &= {{\bar{y}}_{0}} + \delta \frac{m}{n}
+> \\ &\quad \text{(} m \text{ people have } r_i = 0 \text{)}
+> \end{aligned}
+> \tag{6.25}$$
+
+> **NOTE:**
+>
+> **Example 6.12 (The added amount that would remove the effect in HERS)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > in_ht <- hers_trial$HT == 1
+> > value_missing <- is.na(hers_trial$LDL1)
+> > missing_share <- mean(missing_ht)
+> > recorded_mean <- mean(hers_trial$LDL1[in_ht], na.rm = TRUE)
+> >
+> > # one row for each woman, and one column for each imputation
+> > completed_ldl <- trial_draws
+> > completed_ldl[!value_missing, ] <- hers_trial$LDL1[!value_missing]
+> > placebo_mean <- mean(completed_ldl[!in_ht, ])
+> >
+> > shifted_mean <- function(delta) {
+> >   shifted_ldl <- completed_ldl
+> >   shifted_rows <- in_ht & value_missing
+> >   shifted_ldl[shifted_rows, ] <- shifted_ldl[shifted_rows, ] + delta
+> >   mean(shifted_ldl[in_ht, ])
+> > }
+> >
+> > difference_at_zero <- shifted_mean(0) - placebo_mean
+> > removing_delta <- -difference_at_zero / missing_share
+> > delta_headings <- c(
+> >   "Added (mg/dL)", "Hormone therapy mean", "Placebo mean", "Difference"
+> > )
+> > added_amounts <- c(0, 50, removing_delta)
+> > tibble::tibble(delta = added_amounts) |>
+> >   dplyr::mutate(
+> >     ht_mean = purrr::map_dbl(delta, shifted_mean),
+> >     placebo_mean = placebo_mean,
+> >     difference = round(ht_mean - placebo_mean, 6)
+> >   ) |>
+> >   knitr::kable(digits = 1, col.names = delta_headings)
+> > ```
+> >
+> > | Added (mg/dL) | Hormone therapy mean | Placebo mean | Difference |
+> > |--------------:|---------------------:|-------------:|-----------:|
+> > |           0.0 |                124.8 |          140 |      -15.2 |
+> > |          50.0 |                128.1 |          140 |      -12.0 |
+> > |         232.5 |                140.0 |          140 |        0.0 |
+> >
+> > Table 6.2: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL in each arm of HERS (mg/dL), averaged over the [imputations](#def-imputation), for three amounts added to the [imputed](#def-imputation) values in the hormone therapy arm.
+>
+> [Table 6.2](#tbl-delta-shift) uses the same [imputations](#def-imputation) as [Example 6.11](#exm-delta-adjustment), without the adjustment for baseline LDL. The hormone therapy arm has 90 missing values among its 1,373 women. According to [Theorem 6.5](#thm-delta-shift), adding 50 mg/dL to those values moves the arm’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) by 50 mg/dL times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing, which is 3.3 mg/dL. The placebo arm keeps its mean, so the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the arms moves by the same amount.
+>
+> [Theorem 6.5](#thm-delta-shift) also gives the $\delta$ that would make the difference 0. It is the size of the difference at $\delta = 0$, divided by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing: 15.2 / 0.0655, or about 233 mg/dL. The women with missing values would need a mean year 1 LDL that much higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). The mean of the recorded values in that arm is only 125 mg/dL, so the missing values are not a plausible explanation for the whole effect.
 
 > **NOTE:**
 >
