@@ -1,0 +1,53 @@
+:::{#thm-naive-cause-risk}
+#### The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence
+
+Suppose that each [event](#def-outcome-event) has exactly one of the types $1$ to $K$.
+Let the time $T$ of the first event be [continuous](@pds:def-continuous-rv) and positive.
+Let $\cuhaz_k(t)$ be the [integral](@mds:def-riemann-integral) of the [cause-specific hazard](#def-cause-specific-hazard) $\haz_k(u)$ from time 0 to time $t$.
+
+At every time $t$,
+the [risk](#def-risk-epi) $1 - \expf{-\cuhaz_k(t)}$ is at least as large as the [cumulative incidence](#def-cumulative-incidence) $\cumincf{k}{t}$:
+
+$$
+1 - \expf{-\cuhaz_k(t)} \ge \cumincf{k}{t}
+$$ {#eq-naive-cause-risk}
+:::
+
+::: proof
+Since each [event](#def-outcome-event) has exactly one type,
+the [hazard](#def-hazard) of an event of any type is the [sum](@mds:def-summation) of the [cause-specific hazards](#def-cause-specific-hazard).
+None of them is negative,
+so the [cumulative hazard](#def-cuhaz) $\cuhaz(u)$ of an event of any type is at least $\cuhaz_k(u)$.
+The [survival function](#def-surv-fn) then has an upper limit: <!-- check-term-links: allow: an upper limit here is an upper bound, not the limit of a sequence -->
+
+$$
+\ba
+\surv(u)
+&= \expf{-\cuhaz(u)}
+&& \text{(survival from the cumulative hazard)}
+\\
+&\le \expf{-\cuhaz_k(u)}
+&& \text{(} \cuhaz(u) \ge \cuhaz_k(u) \text{)}
+\ea
+$$ {#eq-naive-cause-survival}
+
+A first event of type $k$ at time $u$ needs event-free survival up to $u$, and then the event.
+Its [density](@pds:def-pdf) is therefore $\haz_k(u) \cd \surv(u)$:
+
+$$
+\ba
+\cumincf{k}{t}
+&= \int_0^t \haz_k(u) \cd \surv(u) \, du
+&& \text{(integrate the density)}
+\\
+&\le \int_0^t \haz_k(u) \cd \expf{-\cuhaz_k(u)} \, du
+&& \text{(the upper limit on } \surv \text{)}
+\\
+&= \sb{-\expf{-\cuhaz_k(u)}}_0^t
+&& \text{(chain rule in reverse)}
+\\
+&= 1 - \expf{-\cuhaz_k(t)}
+&& \text{(} \cuhaz_k(0) = 0 \text{)}
+\ea
+$$ {#eq-prf-naive-cause-risk}
+:::

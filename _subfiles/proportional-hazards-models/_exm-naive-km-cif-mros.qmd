@@ -1,0 +1,25 @@
+:::{#exm-naive-km-cif-mros}
+#### The naive estimate of fracture risk in the MrOS study
+
+@fig-mros-cif-vs-naive compares the naive [estimate](@sds:def-estimate) for fracture,
+which treats deaths as [censored](#def-right-censor),
+with the estimated [cumulative incidence](#def-cumulative-incidence).
+
+{{< include _subfiles/proportional-hazards-models/_fig-mros-cif-vs-naive.qmd >}}
+
+```{r}
+#| label: naive-km-five-years
+#| include: false
+# naive_df comes from _fig-mros-cif-vs-naive.qmd,
+# and fracture_cif_five_yr from _sec-competing-risks.qmd
+naive_five_yr <- naive_df |>
+  filter(time <= 5) |>
+  slice_max(time) |>
+  pull(estimate)
+stopifnot(naive_five_yr >= fracture_cif_five_yr)
+```
+
+At 5 years, the naive estimate is `r round(100 * naive_five_yr, 1)`%,
+and the estimated cumulative incidence is `r round(100 * fracture_cif_five_yr, 1)`%.
+The naive estimate is the larger one, as @thm-naive-km-cif states.
+:::

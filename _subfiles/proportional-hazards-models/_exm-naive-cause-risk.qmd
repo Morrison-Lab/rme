@@ -1,0 +1,37 @@
+:::{#exm-naive-cause-risk}
+#### Two constant cause-specific hazards
+
+<!-- no-figure: the example compares two probabilities; the figure for the MrOS study shows both curves -->
+
+```{r}
+#| label: naive-cause-risk-inputs
+#| include: false
+haz_fracture <- 0.02
+haz_death <- 0.05
+haz_any <- haz_fracture + haz_death
+risk_naive <- 1 - exp(-haz_fracture * 10)
+risk_any <- 1 - exp(-haz_any * 10)
+risk_cif <- haz_fracture / haz_any * risk_any
+```
+
+Suppose that the [cause-specific hazards](#def-cause-specific-hazard) are constant:
+`r haz_fracture` per year for fracture and `r haz_death` per year for death without fracture.
+The 10-year [cumulative incidence](#def-cumulative-incidence) of fracture is:
+
+$$
+\ba
+\cumincf{1}{10}
+&= \int_0^{10} `r haz_fracture` \cd \expf{-`r haz_any` u} \, du
+\\ &\quad \text{(hazard times event-free survival)}
+\\ &= \frac{`r haz_fracture`}{`r haz_any`} \cd \paren{1 - \expf{-`r haz_any * 10`}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(integrate)}
+\\ &\approx `r round(risk_cif, 3)`
+\\ &\quad \text{(evaluate)}
+\ea
+$$ {#eq-naive-cause-risk-example}
+
+The [risk](#def-risk-epi) from the fracture hazard alone is
+$1 - \expf{-`r haz_fracture * 10`} \approx `r round(risk_naive, 3)`$.
+It is larger, as @thm-naive-cause-risk states:
+it counts fractures that would have come after a death.
+:::

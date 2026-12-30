@@ -1,0 +1,75 @@
+:::{#thm-naive-km-cif}
+#### The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence
+
+Suppose that each [event](#def-outcome-event) in the [data](@sds:def-data-set) has exactly one type.
+Let $t_1, t_2, \dots$ be the times of the events of any type, in increasing order.
+At each time $t_i$,
+let $\nobs_i$ be the [number at risk](#def-number-at-risk),
+let $d_i$ be the [number of events](@sds:def-count) of any type,
+and let $d_{ki}$ be the number of events of type $k$.
+Let $\esurv_k(t)$ be the [Kaplan-Meier estimate](#def-KM-estimator) that treats every event of another type as [censored](#def-right-censor).
+
+At every time $t$,
+the naive [estimate](@sds:def-estimate) $1 - \esurv_k(t)$ is at least as large as the estimated [cumulative incidence](#def-cumulative-incidence) $\ecumincf{k}{t}$ in @eq-cumulative-incidence-est:
+
+$$
+1 - \esurv_k(t) \ge \ecumincf{k}{t}
+$$ {#eq-naive-km-cif}
+:::
+
+::: proof
+*The two survival estimates.*
+Let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) of event-free survival,
+which counts events of every type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
+We compare it with $\esurv_k(t)$ at each time $t_i$:
+
+$$
+\ba
+\esurv_k(t_i)
+&= \prodto{j}{i} \paren{1 - \frac{d_{kj}}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(only type-} k \text{ events count)}
+\\
+&\ge \prodto{j}{i} \paren{1 - \frac{d_j}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(} d_{kj} \le d_j \le \nobs_j \text{)}
+\\
+&= \eskmf{t_i}
+&& \text{(every type counts)}
+\ea
+$$ {#eq-naive-km-survival}
+
+*The drop at one time.*
+Let $t_0 = 0$, where both estimates are 1.
+From $t_{i-1}$ to $t_i$, the estimate $\esurv_k$ decreases by:
+
+$$
+\ba
+\esurv_k(t_{i-1}) - \esurv_k(t_i)
+&= \esurv_k(t_{i-1}) - \esurv_k(t_{i-1}) \cd \paren{1 - \frac{d_{ki}}{\nobs_i}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(the last factor of the product)}
+\\ &= \esurv_k(t_{i-1}) - \esurv_k(t_{i-1}) + \esurv_k(t_{i-1}) \cd \frac{d_{ki}}{\nobs_i}
+\\ &\quad \text{(distribute)}
+\\ &= \esurv_k(t_{i-1}) \cd \frac{d_{ki}}{\nobs_i}
+\\ &\quad \text{(cancel)}
+\ea
+$$ {#eq-naive-km-drop}
+
+*The sum of the drops.*
+Adding the drops up to time $t$ gives the total decrease from 1:
+
+$$
+\ba
+1 - \esurv_k(t)
+&= \sumover{t_i \le t} \paren{\esurv_k(t_{i-1}) - \esurv_k(t_i)}
+&& \text{(add the drops)}
+\\
+&= \sumover{t_i \le t} \esurv_k(t_{i-1}) \cd \frac{d_{ki}}{\nobs_i}
+&& \text{(the drop at each time)}
+\\
+&\ge \sumover{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
+&& \text{(compare the survival estimates)}
+\\
+&= \ecumincf{k}{t}
+&& \text{(estimated cumulative incidence)}
+\ea
+$$ {#eq-prf-naive-km-cif}
+:::
