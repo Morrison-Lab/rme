@@ -1,0 +1,27 @@
+:::{#tbl-testimation-bias-size}
+
+```{r}
+#| label: testimation-bias-size
+#| code-fold: true
+reported <- tibble::tibble(true_value = 1:4) |>
+  dplyr::mutate(
+    prob_kept = pnorm(1.96, mean = true_value, lower.tail = FALSE),
+    mean_kept = purrr::map_dbl(true_value, mean_if_kept),
+    bias = mean_kept - true_value,
+    times_true = mean_kept / true_value
+  )
+stopifnot(reported$bias > 0)
+bias_change <- diff(reported$bias)
+stopifnot(bias_change < 0)
+reported_columns <- c(
+  "True value", "Probability of a report", "Mean if reported",
+  "Bias", "Mean / true value"
+)
+reported_digits <- c(0, 3, 2, 2, 2)
+knitr::kable(reported, digits = reported_digits, col.names = reported_columns)
+```
+
+[Testimation bias](#def-testimation-bias) of a Gaussian [estimate](@sds:def-estimate) that is reported only if it is greater than 1.96 [standard errors](@sds:def-SE).
+All values except the [probability](@pds:def-probability) and the [ratio](@mds:def-ratio) are in standard errors.
+
+:::

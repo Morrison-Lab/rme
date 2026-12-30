@@ -72,12 +72,31 @@ were pre-specified are no longer valid.
 Specific problems include:
 
 - **Inflated type-I error**: searching over many models
-  greatly increases the chance of at least one spurious finding.
-- **Testimation bias**: selected predictors tend to have
+  greatly increases the chance of at least one spurious finding
+  (the [family-wise error rate](@sds:def-fwer)).
+- **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have
   overstated estimated effects,
-  because we select those that appear large by chance.
+  because we select those that appear large by chance (@thm-testimation-bias).
 - **Biased CIs**: confidence intervals are too narrow
   because they do not account for model uncertainty.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-testimation-bias-size.qmd >}}
+
+{{< slidebreak >}}
 
 How much these issues matter depends on the inferential goal:
 

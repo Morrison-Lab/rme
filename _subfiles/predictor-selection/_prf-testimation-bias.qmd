@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file -->
+::: proof
+
+Let $\prob$ [denote](@mcs:def-denotes) the [probability](@pds:def-probability) $\Prf{\eparam > c}$ of a report.
+
+First, compare the [estimates](@sds:def-estimate) that are reported with those that are not.
+Every reported estimate is greater than $c$,
+so their [mean](@pds:def-cond-expectation) is greater than $c$ too.
+No other estimate is greater than $c$,
+so the mean of the others is at most $c$.
+Therefore the others have the smaller mean:
+
+$$
+\condE{\eparam}{\eparam \le c} < \condE{\eparam}{\eparam > c}
+$$ {#eq-testimation-bias-compare}
+
+Now split $\param$ into these two means:
+
+$$
+\ba
+\param
+&= \E{\eparam}
+\\ &\quad \text{(} \eparam \text{ is unbiased)}
+\\ &= \prob \condE{\eparam}{\eparam > c} + (1 - \prob) \condE{\eparam}{\eparam \le c}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &< \prob \condE{\eparam}{\eparam > c} + (1 - \prob) \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(the others have the smaller mean, and } 1 - \prob \text{ is positive)}
+\\ &= \paren{\prob + 1 - \prob} \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(factor out the mean)}
+\\ &= \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(add the two weights)}
+\ea
+$$ {#eq-prf-testimation-bias}
+
+The second step uses the [law of iterated expectations](@pds:thm-lie).
+
+:::
