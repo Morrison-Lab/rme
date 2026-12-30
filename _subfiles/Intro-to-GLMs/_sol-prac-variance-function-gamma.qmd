@@ -6,8 +6,8 @@ The [variance](@pds:def-variance) of a [gamma distribution](@pds:def-gamma) is i
 The shape is $1/\phi$,
 so here $\Varf{\Outvar} = \phi\mean^2$.
 The [dispersion parameter](#def-dispersion-parameter) is $\phi$.
-By @eq-edf-variance-function,
-dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 
 $$
 \ba

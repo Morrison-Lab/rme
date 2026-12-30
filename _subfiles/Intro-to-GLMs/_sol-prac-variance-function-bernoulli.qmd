@@ -5,8 +5,8 @@
 The [variance](@pds:def-variance) of a [Bernoulli distribution](@pds:def-bernoulli) is $\prob \cdot \paren{1 - \prob}$, <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 its [mean](@pds:def-expectation) is $\prob$,
 and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$.
-By @eq-edf-variance-function,
-dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 
 $$
 \ba

@@ -15,7 +15,7 @@ $$ {#eq-edf-variance-function}
 :::
 
 ::: proof
-Start from the variance in @thm-edf-mean-variance,
+Start from the [variance](@pds:def-variance) in @thm-edf-mean-variance,
 then apply @def-variance-function:
 
 $$

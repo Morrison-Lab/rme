@@ -4,8 +4,8 @@
 
 The [variance](@pds:def-variance) of this [Gaussian distribution](@pds:def-normal) is $\ss$,
 and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \ss$.
-By @eq-edf-variance-function,
-dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+The variance is [$\phi$ times the variance function](#prp-edf-variance-function).
+So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 
 $$
 \ba
