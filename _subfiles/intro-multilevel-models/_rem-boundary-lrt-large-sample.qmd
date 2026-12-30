@@ -1,11 +1,11 @@
 ::: {#rem-boundary-lrt-large-sample}
 
-#### From one Gaussian estimate to a variance component
+#### Extending the theorem to variance components
 
 @thm-boundary-lrt is about one [Gaussian](@pds:def-normal) [estimate](@sds:def-estimate).
-@self1987asymptotic prove that likelihood ratio statistics from large [samples](@sds:def-sample) behave in the same way,
-and @stram1994variance apply this result to mixed models with many independent groups.
-A test that sets two [parameters](@sds:def-population-parameter) to 0, such as the one in @exm-radon-slope-lrt, <!-- check-forward-crossrefs: allow: the reader meets the same problem again there -->
+@self1987asymptotic prove that [likelihood ratio statistics](@sds:def-lrt-stat) from large [samples](@sds:def-sample) behave in the same way,
+and @stram1994variance apply this [result](@mcs:def-theorem) to [mixed models](#def-mixed-model) with many [independent](@pds:def-indpt) groups.
+A [test](@sds:sec-hypothesis-tests) that sets two [parameters](@sds:def-population-parameter) to 0, such as the one in @exm-radon-slope-lrt, <!-- check-forward-crossrefs: allow: the reader meets the same problem again there -->
 has other weights than one half.
 
 :::

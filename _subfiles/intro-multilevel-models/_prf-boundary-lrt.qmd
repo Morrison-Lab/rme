@@ -1,7 +1,7 @@
 ::: proof
 
-Let $u$ be the [observed](@pds:def-realization) value of $U$.
-The [log-likelihood](@sds:def-loglik) is the [logarithm](@mds:def-natural-log) of the [Gaussian](@pds:def-normal) [density](@pds:def-pdf) at $u$:
+Let $u$ be the [observed value](@pds:def-realization) of $U$.
+The [log-likelihood](@sds:def-loglik) is the [logarithm](@mds:def-natural-log) of the [Gaussian density](@pds:def-normal) at $u$:
 
 $$
 \llikf{\param} = -\frac{1}{2} \logf{2 \pi \tau^2} - \frac{1}{2 \tau^2} \sqf{u - \param}
@@ -12,11 +12,11 @@ Among the values that are not negative,
 the [maximum likelihood estimate](@sds:def-mle) $\eparam$ is therefore $u$ if $u > 0$,
 and 0 if $u \le 0$.
 
-- If $u \le 0$, then $\eparam = 0$.
-  The two log-likelihoods in the [likelihood ratio statistic](@sds:def-lrt-stat) are the same,
-  so $\lrstat = 0$.
-- If $u > 0$, then $\eparam = u$,
-  and the statistic is:
+If the observed value is not positive,
+the two log-likelihoods in the [likelihood ratio statistic](@sds:def-lrt-stat) are the same,
+which makes the [statistic](@sds:def-statistic) 0.
+If the observed value is positive,
+the statistic is:
 
 $$
 \ba
@@ -40,9 +40,9 @@ $$ {#eq-boundary-lrt-positive}
 Suppose now that $\param = 0$,
 and let $Z \eqdef U / \tau$, <!-- check-informal-definitions: allow: a symbol for this proof only -->
 which has the [distribution](@pds:def-distribution) $\ndist{0, 1}$.
-The [statistic](@sds:def-statistic) is 0 exactly when $Z \le 0$, <!-- check-term-links: allow: exactly means if and only if -->
+The statistic is 0 exactly when $Z \le 0$, <!-- check-term-links: allow: exactly means if and only if -->
 which has [probability](@pds:def-probability) $1/2$,
-because $\ndist{0, 1}$ is symmetric around 0. <!-- check-term-links: allow: a symmetric distribution, not a symmetric matrix -->
+because $\ndist{0, 1}$ is symmetric around 0.
 For $c > 0$:
 
 $$
