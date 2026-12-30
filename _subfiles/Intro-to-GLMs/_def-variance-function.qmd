@@ -8,7 +8,8 @@ and [mean](@pds:def-expectation) $\mean = b'(\param)$.
 The **variance function** of the family is
 the [second derivative](@mds:def-second-derivative) of $b$,
 written as a function of the mean $\mean$
-[@dunn2018generalized, p. 216].
+[@dunn2018generalized, p. 216;
+@wikipedia_variance_function].
 It is [denoted](@mcs:def-denotes) $V$:
 
 $$
