@@ -21,5 +21,6 @@ stopifnot(naive_five_yr >= fracture_cif_five_yr)
 
 At 5 years, the naive estimate is `r sprintf("%.1f", 100 * naive_five_yr)`%,
 and the estimated cumulative incidence is `r sprintf("%.1f", 100 * fracture_cif_five_yr)`%.
-The naive estimate is the larger one, as @thm-naive-km-cif states.
+The naive estimate is the larger one,
+as @thm-naive-km-cif states.
 :::

@@ -3,6 +3,7 @@
 
 Suppose that each [event](#def-outcome-event) in the [data](@sds:def-data-set) has exactly one type.
 Let $t_1, t_2, \dots$ be the times of the events of any type, in increasing order.
+Several events, of the same type or of different types, can share a time.
 At each time $t_i$,
 let $\nobs_i$ be the [number at risk](#def-number-at-risk),
 let $d_i$ be the [number of events](@sds:def-count) of any type,
