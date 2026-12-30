@@ -5,7 +5,7 @@ $$
 \ba
 \Outvar_i \given \vX_i &\sim_{\red{\ind}} \teal{\Normal}\paren{\orange{\mean_i}, \green{\ss}}
 \\
-\orange{\mean_i} &\orange{= \reglincomb}
+\orange{\mean_i} &\orange{= \dprod{\vx_i}{\vb}}
 \ea
 $$ {#eq-linreg-assumptions}
 
@@ -16,16 +16,16 @@ $$ {#eq-linreg-assumptions}
    each [outcome](#def-outcome) $\Outvar_i$ has a [Gaussian distribution](@pds:def-normal).
 
 2. [Correct functional form]{style="color: orange;"} of the [conditional mean](@pds:def-cond-expectation)
-   (the linear component):
+   (the [linear component](#def-linear-predictor)):
    the mean is the [linear predictor](#def-linear-predictor),
 
    $$
    \condE{\Outvar}{\vX = \vx} = \tprod{\vx}{\vb}
    $$ {#eq-linreg-functional-form}
 
-3. [Homoskedasticity]{style="color: green;"}:
+3. [Homoskedasticity](@pds:def-homosked){style="color: green;"}:
    the [conditional variance](@pds:def-cond-variance) $\ss$ is the same for every covariate pattern $\vx$.
 
-4. [Independence]{style="color: red;"}:
+4. [Independence](@pds:def-indpt){style="color: red;"}:
    given the covariate patterns,
-   the outcomes $\Outvar_1, \ldots, \Outvar_{\nobs}$ are [independent](@pds:def-indpt).
+   the outcomes $\Outvar_1, \ldots, \Outvar_{\nobs}$ are independent.
