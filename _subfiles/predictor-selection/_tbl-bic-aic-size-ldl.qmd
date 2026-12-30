@@ -1,0 +1,23 @@
+:::{#tbl-bic-aic-size-ldl}
+
+```{r}
+#| label: bic-aic-size-ldl
+#| code-fold: true
+count_parameters <- function(model) {
+  model |>
+    logLik() |>
+    attr("df")
+}
+criterion_sizes <- model_comparison |>
+  dplyr::mutate(Parameters = purrr::map_dbl(models_ldl, count_parameters)) |>
+  dplyr::select(Model, Parameters, AIC, BIC)
+size_aic_choice <- criterion_sizes$Parameters[which.min(criterion_sizes$AIC)]
+size_bic_choice <- criterion_sizes$Parameters[which.min(criterion_sizes$BIC)]
+stopifnot(size_bic_choice <= size_aic_choice)
+knitr::kable(criterion_sizes, digits = 1)
+```
+
+Number of [parameters](@sds:def-population-parameter), [AIC](@sds:def-aic), and [BIC](@sds:def-bic) of five models for LDL cholesterol.
+The number of parameters includes the [intercept term](@sds:def-slr-intercept) and the [residual variance](@lds:def-residual-variance).
+
+:::
