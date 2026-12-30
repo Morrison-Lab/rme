@@ -1,0 +1,14 @@
+:::{#exm-ar1-error-correlation-nile}
+#### Correlation of the errors for Nile flows several years apart
+<!-- no-figure: the example computes three numbers from one other -->
+
+In @exm-durbin-watson-nile,
+the [lag-1 residual autocorrelation](#def-resid-autocorrelation) is $r_1 = `r round(nile_r1, 3)`$.
+Suppose that the [errors](@pds:def-deviation-pop-mean) are [autoregressive of order 1](#def-autoregressive-errors) with $\rho_1 = r_1$.
+According to @prp-ar1-error-correlation,
+the [correlation](@pds:def-correlation) between the errors is:
+
+- `r round(nile_r1, 2)` for flows one year apart
+- $`r round(nile_r1, 3)`^2 \approx `r round(nile_r1^2, 2)`$ for flows two years apart
+- $`r round(nile_r1, 3)`^5 \approx `r sprintf("%.3f", nile_r1^5)`$ for flows five years apart
+:::

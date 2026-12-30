@@ -1,0 +1,56 @@
+:::{#exm-slope-variance-ar1-nile}
+#### Standard error of the trend in the Nile river flow
+<!-- no-figure: the example compares three pairs of numbers, which its table shows -->
+
+We continue @exm-durbin-watson-nile.
+We [estimate](@sds:def-estimate) the factor in @thm-slope-variance-ar1
+by using the [lag-1 residual autocorrelation](#def-resid-autocorrelation) $r_1$ in place of $\rho_1$.
+For comparison,
+`nlme::gls()` estimates the [slope](@sds:def-slr-slope) and $\rho_1$ together:
+
+```{r}
+#| label: slope-variance-ar1-nile-fit
+#| code-fold: show
+
+nile_data <- tibble::tibble(
+  flow = as.numeric(Nile),
+  year = 1871:1970
+)
+nile_centered <- nile_data$year - mean(nile_data$year)
+nile_spread <- sum(nile_centered^2)
+year_autocorrelation <- function(lag) {
+  earlier <- head(nile_centered, -lag)
+  later <- tail(nile_centered, -lag)
+  sum(earlier * later) / nile_spread
+}
+nile_lag <- 1:99
+nile_year_ac <- purrr::map_dbl(nile_lag, year_autocorrelation)
+nile_factor <- 1 + 2 * sum(nile_r1^nile_lag * nile_year_ac)
+
+nile_ols <- lm(flow ~ year, data = nile_data)
+nile_ols_row <- broom::tidy(nile_ols) |>
+  dplyr::filter(term == "year")
+nile_se <- nile_ols_row$std.error
+nile_se_ar1 <- nile_se * sqrt(nile_factor)
+
+nile_ar1 <- nlme::corAR1(form = ~year)
+nile_gls <- nlme::gls(
+  flow ~ year,
+  data = nile_data,
+  correlation = nile_ar1
+)
+nile_gls_table <- summary(nile_gls)$tTable
+nile_gls_slope <- nile_gls_table["year", "Value"]
+nile_gls_se <- nile_gls_table["year", "Std.Error"]
+```
+
+The autocorrelation of the years is `r round(nile_year_ac[1], 2)` at distance 1 and `r round(nile_year_ac[2], 2)` at distance 2,
+because the years rise steadily.
+The [estimated](@sds:def-estimate) factor is `r round(nile_factor, 2)`,
+so the [standard error](@sds:def-SE) from `lm()` is too small by a factor of $\sqrt{`r round(nile_factor, 2)`} \approx `r round(sqrt(nile_factor), 2)`$.
+In @tbl-slope-variance-ar1-nile,
+the corrected standard error is close to the one from `nlme::gls()`.
+
+{{< include _subfiles/Linear-models-overview/_tbl-slope-variance-ar1-nile.qmd >}}
+
+:::

@@ -1,0 +1,62 @@
+:::{#thm-slope-variance-ar1}
+#### The variance of the slope estimate is the usual variance times a factor that depends on the autocorrelation
+
+In a [simple linear regression](@sds:def-slr) model for ordered [observations](@sds:def-observation) $t = 1, \ldots, \nobs$,
+suppose that the [errors](@pds:def-deviation-pop-mean) satisfy the conditions of @prp-ar1-error-correlation,
+and that the [covariate](@sds:def-covariate) values $\predvar_t$ are constants that are not all equal.
+Let $c_t \eqdef \devof{\predvar_t}{\predbar}$ be the [deviation](@pds:def-deviation) of $\predvar_t$ from the [sample mean](@sds:def-sample-mean),
+and let $\sspred \eqdef \sumn{t} c_t^2$ be the [centered sum of squares](@sds:def-centered-sums).
+For $k = 1, \ldots, \nobs - 1$, define the autocorrelation of the covariate at distance $k$:
+
+$$
+a_k \eqdef \frac{1}{\sspred} \sumto{t}{\nobs - k} c_t c_{t+k}
+$$ {#eq-covariate-autocorrelation}
+
+The [variance](@pds:def-variance) of the [least squares estimate](@sds:def-ols) $\eb$ of the [slope](@sds:def-slr-slope) is:
+
+$$
+\Var{\eb} = \frac{\ss}{\sspred} \paren{1 + 2 \sumto{k}{\nobs - 1} \rho_1^k a_k}
+$$ {#eq-slope-variance-ar1}
+:::
+
+:::{.proof}
+The [least squares estimate](@sds:thm-ols-slr) of the [slope](@sds:def-slr-slope) is $\eb = \sspredout / \sspred$.
+The [deviations](@pds:def-deviation) $c_t$ [add up to 0](@sds:lem-sum-deviations-zero),
+so the [numerator](@mds:def-numerator) is $\sspredout = \sumn{t} c_t \Outvar_t$.
+Each [outcome](#def-outcome) $\Outvar_t$ is a constant plus the [error](@pds:def-deviation-pop-mean) $\noise_t$,
+so two outcomes have the same [covariance](@pds:def-cov) as their errors:
+
+$$
+\ba
+\Var{\eb}
+&= \Varf{\frac{1}{\sspred} \sumn{t} c_t \Outvar_t}
+\\
+&\quad \text{(least squares estimate)}
+\\
+&= \frac{1}{\sspred^2} \sumn{s} \sumn{t} c_s c_t \Covs{\noise_s}{\noise_t}
+\\
+&\quad \text{(variance of a linear combination)}
+\\
+&= \frac{\ss}{\sspred^2} \sumn{s} \sumn{t} c_s c_t \rho_1^{\abs{s - t}}
+\\
+&\quad \text{(covariance of the errors)}
+\\
+&= \frac{\ss}{\sspred^2} \paren{\sumn{t} c_t^2 + 2 \sumto{k}{\nobs - 1} \rho_1^k \sumto{t}{\nobs - k} c_t c_{t+k}}
+\\
+&\quad \text{(group the pairs by their distance } k \text{)}
+\\
+&= \frac{\ss}{\sspred^2} \paren{\sspred + 2 \sumto{k}{\nobs - 1} \rho_1^k a_k \sspred}
+\\
+&\quad \text{(definitions of } \sspred \text{ and } a_k \text{)}
+\\
+&= \frac{\ss}{\sspred} \paren{1 + 2 \sumto{k}{\nobs - 1} \rho_1^k a_k}
+\\
+&\quad \text{(factor out } \sspred \text{)}
+\ea
+$$ {#eq-slope-variance-ar1-proof}
+
+The second step is the [variance of a linear combination](@pds:thm-var-lincom),
+and the third is @eq-ar1-error-correlation.
+In the fourth step, each pair of positions $k$ apart appears twice,
+once in each order.
+:::
