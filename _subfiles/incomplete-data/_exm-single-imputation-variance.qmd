@@ -9,14 +9,14 @@ Those [predictions](@pds:def-prediction) [estimate](@sds:def-estimate) the [cond
 {{< include _subfiles/incomplete-data/_tbl-single-imputation-variance.qmd >}}
 
 We know the hidden values here,
-so the [average](@sds:def-sample-mean) of their [squared](@mds:def-square) [prediction errors](@pds:def-prediction-error) estimates the mean [conditional variance](@pds:def-cond-variance) among them:
+so the [average](@sds:def-sample-mean) of their [squared prediction errors](@lds:def-squared-prediction-error) estimates the mean [conditional variance](@pds:def-cond-variance) among them:
 `r sprintf("%.0f", hidden_variance)`.
 Of the `r n_women_sim` women, `r n_women_hidden` have a hidden value.
 @eq-single-imputation-variance, with the [sample variance](@sds:def-sample-variance) of all the values in place of $\Var{\Outvar}$,
 gives the third [standard deviation](@sds:def-sample-sd) in @tbl-single-imputation-variance.
 That value is within `r sprintf("%.1f", sd_gap)` mg/dL of the second one, which comes from the completed [data](@sds:def-data-set).
 
-The recorded values alone understate the loss.
+The recorded values alone understate how much variance is lost.
 Their average squared prediction error is only `r sprintf("%.0f", recorded_variance)`,
 because women with a high baseline LDL have more variable year 1 values and are hidden more often. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 

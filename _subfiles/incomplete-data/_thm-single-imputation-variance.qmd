@@ -7,7 +7,7 @@ Suppose that the [conditional variance](@pds:def-cond-variance) $\condVar{\Outva
 Each missing value is [imputed](#def-imputation) by its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar}$.
 
 Then the [variance](@pds:def-variance) of the completed outcome $\tilde{\Outvar}$ is smaller than the variance of $\Outvar$.
-The [difference between](@mds:def-signed-difference) them is the [probability](@pds:def-probability) of a missing value
+The [difference between](@mds:def-signed-difference) them is the [probability](@pds:def-probability) $\Prf{R = 0}$ of a missing value
 times the mean conditional variance among the missing values:
 
 $$\Var{\Outvar} - \Var{\tilde{\Outvar}} = \Prf{R = 0} \condE{\condVar{\Outvar}{\Predvar}}{R = 0}$$ {#eq-single-imputation-variance}
@@ -71,7 +71,7 @@ $$
 $$ {#eq-prf-single-difference}
 
 The factor $1 - R$ is 1 for a missing value and 0 for a recorded one.
-The [law of iterated expectations](@pds:thm-lie), given $R$, splits the last expression into those two groups:
+The [law of iterated expectations](@pds:thm-lie), given $R$, splits that mean into those two groups:
 
 $$
 \ba
