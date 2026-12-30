@@ -4,11 +4,11 @@
 
 <!-- wiktionary-link: no-entry: C-statistic -->
 Let two people $i$ and $j$ be [sampled](@sds:def-random-sample) [independently](@pds:def-indpt),
-with [binary](@sds:def-binary) [outcomes](#def-outcome) $\Outvar_i$ and $\Outvar_j$.
-Let $\eprob_i$ and $\eprob_j$ be the [probabilities](@pds:def-probability) that a model [predicts](@pds:def-prediction) for them.
+with [binary outcomes](@sds:def-binary) $\Outvar_i$ and $\Outvar_j$.
+Let $\eprob_i$ and $\eprob_j$ be their [predicted probabilities](@sds:def-predicted-probability) from a model.
 The **C-statistic** of the model is a [conditional probability](@pds:def-conditional-prob),
 given that person $i$ has the [event](#def-outcome-event) and person $j$ does not.
-It is the probability that person $i$ has the larger predicted probability,
+It is the [probability](@pds:def-probability) that person $i$ has the larger predicted probability, <!-- check-prose-symbols: allow: the equation shows both probabilities -->
 plus half of the probability that the two predicted probabilities are equal:
 
 $$

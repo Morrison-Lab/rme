@@ -2,12 +2,12 @@
 ::: proof
 
 Take person $i$ with the [event](#def-outcome-event) and person $j$ without it.
-The rule predicts 1 for person $i$ with [probability](@pds:def-probability) $\sens$,
+The rule [predicts](@pds:def-prediction) 1 for person $i$ with [probability](@pds:def-probability) $\sens$,
 and it predicts 0 for person $j$ with probability $\spec$.
 The two people are [independent](@pds:def-indpt),
 so the probabilities multiply.
 
-The prediction for person $i$ is larger only if it is 1 and the prediction for person $j$ is 0:
+The [prediction](@pds:def-prediction) for person $i$ is larger only if it is 1 and the prediction for person $j$ is 0:
 
 $$
 \condPr{\est{\Outvar}_i > \est{\Outvar}_j}{\Outvar_i = 1, \Outvar_j = 0}
@@ -21,7 +21,8 @@ $$
 = \sens \cdot (1 - \spec) + (1 - \sens) \cdot \spec
 $$ {#eq-c-statistic-binary-equal}
 
-Substitute @eq-c-statistic-binary-larger and @eq-c-statistic-binary-equal into the definition of the [C-statistic](#def-c-statistic):
+Substitute @eq-c-statistic-binary-larger and @eq-c-statistic-binary-equal into @eq-c-statistic,
+which defines the [C-statistic](#def-c-statistic):
 
 $$
 \ba
@@ -36,7 +37,7 @@ C
 \\ &\quad \text{(split the fraction)}
 \\ &= \frac{\sens + \spec}{2}
 \\ &\quad \text{(cancel)}
-\\ &= \text{BA}
+\\ &= \balacc
 \\ &\quad \text{(definition of balanced accuracy)}
 \ea
 $$ {#eq-prf-c-statistic-binary}

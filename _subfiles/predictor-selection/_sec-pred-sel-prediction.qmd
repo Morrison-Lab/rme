@@ -13,7 +13,7 @@ Including too many predictors
 relative to the effective [sample](@sds:def-sample) size
 causes [overfitting](@sds:def-overfitting).
 
-A good prediction model minimizes the sum of the squared bias and the variance ---
+A good prediction model minimizes the [sum](@mds:def-summation) of the [squared](@mds:def-square) bias and the variance ---
 the **[bias--variance trade-off](@sds:def-bias-variance-tradeoff)**.
 Adding a predictor helps only if
 the reduction in squared bias outweighs the increase in variance.
@@ -51,7 +51,7 @@ For **[continuous outcomes](@sds:def-continuous-var)**:
   as @thm-adjusted-r2-f says.
 
 - **[AIC](@sds:def-aic)** and **[BIC](@sds:def-bic)** impose steeper penalties [@vittinghoff2e, p. 398].
-For a model with $p$ [parameters](@sds:def-population-parameter) and the maximized [log-likelihood](@sds:def-loglik) $\est{\llik}$:
+For a model with $p$ [parameters](@sds:def-population-parameter) and the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\est{\llik}$:
 
   $$
   \ba
@@ -116,7 +116,7 @@ $$ {#eq-pred-sel-sens-spec}
 
 {{< include _subfiles/predictor-selection/_exm-balanced-accuracy-ranking.qmd >}}
 
-The C-statistic compares pairs of people.
+Another measure compares [pairs](@mcs:def-ordered-pair) of people.
 
 {{< slidebreak >}}
 
@@ -127,7 +127,7 @@ The C-statistic compares pairs of people.
 {{< include _subfiles/predictor-selection/_exm-c-statistic.qmd >}}
 
 The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](@lds:def-roc-auc) (AUC) [@vittinghoff2e, p. 397].
-It measures discrimination:
+The C-statistic measures discrimination:
 the model's ability to rank [events](#def-outcome-event) above non-events.
 
 {{< slidebreak >}}

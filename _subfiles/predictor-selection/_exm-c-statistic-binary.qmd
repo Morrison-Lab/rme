@@ -1,6 +1,6 @@
 <!-- check-literal-math-letters: ignore-file -->
 :::{#exm-c-statistic-binary}
-#### Replacing age by a cutoff at 50 years
+#### Replacing age by a yes-or-no rule
 
 <!-- no-figure: the example compares two numbers -->
 
@@ -18,12 +18,12 @@ round(rule_measures, 3)
 ```
 
 The rule in @exm-youden-j [predicts](@pds:def-prediction) coronary heart disease for men who are at least 50 years old.
-Counting pairs of men gives the [C-statistic](#def-c-statistic) `r sprintf("%.3f", c_rule)`,
+Counting [pairs](@mcs:def-ordered-pair) of men gives the [C-statistic](#def-c-statistic) `r sprintf("%.3f", c_rule)`,
 which is also the [balanced accuracy](@lds:def-balanced-accuracy) of the rule,
 as @thm-c-statistic-binary says.
 
 The model with age itself has the C-statistic `r sprintf("%.3f", c_age)` in @exm-c-statistic.
-The cutoff makes the C-statistic smaller,
+The rule has the smaller C-statistic,
 because it treats all men on the same side of 50 as equal.
 
 :::

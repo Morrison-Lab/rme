@@ -18,7 +18,7 @@ the [adjusted $R^2$](@sds:def-adjusted-r-squared) increases exactly when the [F-
 - Adding systolic blood pressure makes it larger too, because $F$ is `r sprintf("%.2f", ldl_gains$f_value[3])`.
 
 The [p-value](@sds:def-p-value) for waist circumference is `r sprintf("%.2f", ldl_gains$p_value[2])`.
-So a larger adjusted $R^2$ is weak evidence that a predictor belongs in the model:
-an F-test at the 5% [significance level](@sds:def-significance-level) needs $F$ to be larger than `r sprintf("%.2f", ldl_f_cutoff)` here.
+So the adjusted $R^2$ can increase even when the F-test is far from rejecting the [null hypothesis](@sds:def-null-hypothesis).
+An F-test at the 5% [significance level](@sds:def-significance-level) needs $F$ to be larger than `r sprintf("%.2f", ldl_f_cutoff)` here.
 
 :::

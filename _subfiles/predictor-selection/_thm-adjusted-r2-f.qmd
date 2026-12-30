@@ -2,9 +2,9 @@
 :::{#thm-adjusted-r2-f}
 #### Adjusted $R^2$ is larger for the larger model exactly when $F$ is larger than 1
 
-Let two [nested](@sds:def-nested-regression-models) [linear regression models](@sds:def-linear-regression) with [intercepts](@sds:def-slr-intercept)
+Let two [nested linear regression models](#def-nested-lm) with an [intercept term](@sds:def-slr-intercept)
 be [fitted](@sds:def-fitted-model) by [ordinary least squares](@sds:def-ols) to the same $\nobs$ [observations](@sds:def-observation).
-Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the smaller and the larger model.
+Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](@sds:def-rss) of the smaller and the [larger model](@sds:def-nested-regression-models).
 Suppose that:
 
 - the larger model has $p$ [predictors](#def-predictors), and the smaller model has $q$ fewer

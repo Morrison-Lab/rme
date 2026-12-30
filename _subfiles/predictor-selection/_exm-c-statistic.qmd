@@ -32,7 +32,7 @@ and $\nobs_0 = `r format(sum(!had_chd), big.mark = "{,}")`$ did not.
 
 To [estimate](@sds:def-estimate) the [C-statistic](#def-c-statistic),
 compare each man $i$ who had an event with each man $j$ who did not,
-and [average](@lads:def-weighted-average) over all $\nobs_1 \nobs_0$ pairs:
+and [average](@lads:def-weighted-average) over all $\nobs_1 \nobs_0$ [pairs](@mcs:def-ordered-pair):
 
 $$
 \est{C}
@@ -45,6 +45,6 @@ $$ {#eq-c-statistic-estimate}
 - The man with the event has the larger [predicted probability](@sds:def-predicted-probability) in `r format(n_larger, big.mark = ",")` pairs.
 - The two men have the same age in `r format(n_equal, big.mark = ",")` pairs, and so the same predicted probability.
 
-The estimated C-statistic is `r sprintf("%.3f", c_age)`.
+The [estimated](@sds:def-estimate) C-statistic is `r sprintf("%.3f", c_age)`.
 
 :::

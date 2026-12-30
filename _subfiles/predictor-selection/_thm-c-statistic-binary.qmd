@@ -2,14 +2,14 @@
 :::{#thm-c-statistic-binary}
 #### The C-statistic of a yes-or-no rule is its balanced accuracy
 
-Suppose that a rule [predicts](@pds:def-prediction) a [binary](@sds:def-binary) [outcome](#def-outcome) by $\est{\Outvar}$,
+Suppose that a rule [predicts](@pds:def-prediction) a [binary outcome](@sds:def-binary) by $\est{\Outvar}$,
 which is 1 or 0,
-and use $\est{\Outvar}$ as the [predicted probability](@sds:def-predicted-probability).
+and use $\est{\Outvar}$ as the [predicted probability](@sds:def-predicted-probability) $\eprob$.
 Then the [C-statistic](#def-c-statistic) $C$ of the rule is the average of its [sensitivity](@sds:def-sensitivity) and its [specificity](@sds:def-specificity),
-which is its [balanced accuracy](@lds:def-balanced-accuracy) $\text{BA}$:
+which is its [balanced accuracy](@lds:def-balanced-accuracy) $\balacc$:
 
 $$
-C = \text{BA}
+C = \balacc
 $$ {#eq-c-statistic-binary}
 
 :::

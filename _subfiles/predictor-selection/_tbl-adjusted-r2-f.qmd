@@ -8,7 +8,8 @@ hers_complete <- hers_ldl |>
   tidyr::drop_na(LDL, BMI, glucose, waist, SBP)
 ldl_small <- lm(LDL ~ BMI, data = hers_complete)
 compare_added <- function(variable) {
-  larger_formula <- reformulate(c("BMI", variable), response = "LDL")
+  larger_terms <- c("BMI", variable)
+  larger_formula <- reformulate(larger_terms, response = "LDL")
   ldl_large <- lm(larger_formula, data = hers_complete)
   f_table <- anova(ldl_small, ldl_large)
   small_summary <- summary(ldl_small)
@@ -31,13 +32,13 @@ gain_columns <- c(
   "Added predictor", "$F$", "p-value",
   "Adjusted $R^2$ before", "Adjusted $R^2$ after"
 )
+predictor_labels <- c(
+  "Glucose", "Waist circumference", "Systolic blood pressure"
+)
+gain_digits <- c(0, 2, 3, 5, 5)
 ldl_gains |>
-  dplyr::mutate(
-    predictor = c(
-      "Glucose", "Waist circumference", "Systolic blood pressure"
-    )
-  ) |>
-  knitr::kable(digits = c(0, 2, 3, 5, 5), col.names = gain_columns)
+  dplyr::mutate(predictor = predictor_labels) |>
+  knitr::kable(digits = gain_digits, col.names = gain_columns)
 ```
 
 [Partial F-statistic](@sds:def-partial-f-test) and [adjusted $R^2$](@sds:def-adjusted-r-squared) when one [predictor](#def-predictors) is added to a [linear regression model](@sds:def-linear-regression) for LDL cholesterol
