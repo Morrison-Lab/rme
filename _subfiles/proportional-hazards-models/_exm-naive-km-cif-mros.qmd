@@ -3,7 +3,7 @@
 
 @fig-mros-cif-vs-naive compares the naive [estimate](@sds:def-estimate) for fracture,
 which treats deaths as [censored](#def-right-censor),
-with the estimated [cumulative incidence](#def-cumulative-incidence).
+with the [estimated](@sds:def-estimate) [cumulative incidence](#def-cumulative-incidence).
 
 {{< include _subfiles/proportional-hazards-models/_fig-mros-cif-vs-naive.qmd >}}
 

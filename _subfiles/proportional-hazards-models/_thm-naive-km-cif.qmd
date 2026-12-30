@@ -6,11 +6,11 @@ Let $t_1, t_2, \dots$ be the times of the events of any type, in increasing orde
 At each time $t_i$,
 let $\nobs_i$ be the [number at risk](#def-number-at-risk),
 let $d_i$ be the [number of events](@sds:def-count) of any type,
-and let $d_{ki}$ be the number of events of type $k$.
+and let $d_{ki}$ be the number of events of type $k$. <!-- check-macro-expansions: allow: a number of events, not an entry of a matrix -->
 Let $\esurv_k(t)$ be the [Kaplan-Meier estimate](#def-KM-estimator) that treats every event of another type as [censored](#def-right-censor).
 
 At every time $t$,
-the naive [estimate](@sds:def-estimate) $1 - \esurv_k(t)$ is at least as large as the estimated [cumulative incidence](#def-cumulative-incidence) $\ecumincf{k}{t}$ in @eq-cumulative-incidence-est:
+the naive [estimate](@sds:def-estimate) $1 - \esurv_k(t)$ is at least as large as the [estimated](@sds:def-estimate) [cumulative incidence](#def-cumulative-incidence) $\ecumincf{k}{t}$ in @eq-cumulative-incidence-est:
 
 $$
 1 - \esurv_k(t) \ge \ecumincf{k}{t}
@@ -18,10 +18,13 @@ $$ {#eq-naive-km-cif}
 :::
 
 ::: proof
-*The two survival estimates.*
+*The two [survival](#def-surv-fn) [estimates](@sds:def-estimate).*
 Let $\eskmf{t}$ be the [Kaplan-Meier estimate](#def-KM-estimator) of event-free survival,
 which counts events of every type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes -->
-We compare it with $\esurv_k(t)$ at each time $t_i$:
+At each time $t_j$, the number of type-$k$ events is at most the number of all events,
+which is at most the number at risk.
+Each factor of $\eskmf{t_i}$ is therefore at most the matching factor of $\esurv_k(t_i)$,
+and no factor is negative:
 
 $$
 \ba
@@ -30,7 +33,7 @@ $$
 && \text{(only type-} k \text{ events count)}
 \\
 &\ge \prodto{j}{i} \paren{1 - \frac{d_j}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-&& \text{(} d_{kj} \le d_j \le \nobs_j \text{)}
+&& \text{(compare the factors)}
 \\
 &= \eskmf{t_i}
 && \text{(every type counts)}
@@ -53,8 +56,8 @@ $$
 \ea
 $$ {#eq-naive-km-drop}
 
-*The sum of the drops.*
-Adding the drops up to time $t$ gives the total decrease from 1:
+*The [sum](@mds:def-summation) of the drops.*
+Adding the drops up to time $t$ gives the [total](@mds:def-summation) decrease from 1:
 
 $$
 \ba

@@ -24,21 +24,21 @@ $$
 \ba
 \surv(u)
 &= \expf{-\cuhaz(u)}
-&& \text{(survival from the cumulative hazard)}
+&& \text{(survival from cumulative hazard)}
 \\
 &\le \expf{-\cuhaz_k(u)}
 && \text{(} \cuhaz(u) \ge \cuhaz_k(u) \text{)}
 \ea
 $$ {#eq-naive-cause-survival}
 
-A first event of type $k$ at time $u$ needs event-free survival up to $u$, and then the event.
+A first event of type $k$ at time $u$ needs event-free [survival](#def-surv-fn) up to $u$, and then the event.
 Its [density](@pds:def-pdf) is therefore $\haz_k(u) \cd \surv(u)$:
 
 $$
 \ba
 \cumincf{k}{t}
 &= \int_0^t \haz_k(u) \cd \surv(u) \, du
-&& \text{(integrate the density)}
+&& \text{(integral of the density function)}
 \\
 &\le \int_0^t \haz_k(u) \cd \expf{-\cuhaz_k(u)} \, du
 && \text{(the upper limit on } \surv \text{)}
