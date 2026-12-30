@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-30: 20:27:40 (UTC)
+Last modified: 2026-12-30: 21:20:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1978,6 +1978,10 @@ After completing this chapter, students should be able to:
 4.  **Describe the [bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)** and explain why cross-validation provides a less optimistic estimate of PE than naive within-sample measures.
 5.  **Identify and handle [collinearity](#def-collinearity)**, including using the VIF and understanding its implications for different inferential goals.
 6.  **Articulate how [model selection](https://morrison-lab.github.io/sds/model-validation.html#def-model-selection) complicates inference** and describe best practices for reporting in each inferential context.
+
+# Further reading
+
+- [Lecture 14](https://artowen.su.domains/courses/305a-2627/lec14_causalinference.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) with an [instrumental variable](#def-instrumental-variable), including two-stage [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) and weak instruments. It also covers regression discontinuity designs.
 
 # References
 

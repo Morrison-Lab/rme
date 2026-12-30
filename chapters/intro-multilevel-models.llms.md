@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 20:27:40 (UTC)
+Last modified: 2026-12-30: 21:20:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2701,6 +2701,8 @@ For more, see:
   - [Stan](https://mc-stan.org/), the sampler behind the `rstanarm` package used in this chapter
   - [`rstanarm`](https://mc-stan.org/rstanarm/), which fits multilevel [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with Stan using `lme4`-style formulas
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples
+- Two crossed factors:
+  - [Lecture 16](https://artowen.su.domains/courses/305a-2627/lec16_bayesandcrossed.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/), on which [mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) to divide by in each F statistic when one factor has [fixed effects](#def-fixed-effect) and the other has [random effects](#def-random-effect)
 - Books:
   - Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 11, on clustered and longitudinal data
   - Vittinghoff et al. [\[4\]](#ref-vittinghoff2e) [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)
