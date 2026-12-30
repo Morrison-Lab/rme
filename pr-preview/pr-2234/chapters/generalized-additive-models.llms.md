@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:34:17 (UTC)
+Last modified: 2026-12-30: 22:26:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1081,16 +1081,16 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \end{aligned}
 > \tag{6.7}$$
 >
-> Adding these up gives
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the partial derivatives in [Equation 6.7](#eq-edf-sensitivity-one) is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\lambda)$:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i
 > &= \sum_{i=1}^n(\mathbf{S}_\lambda)_{ii}
-> && \text{(@eq-edf-sensitivity-one)}
+> && \text{(each partial derivative)}
 > \\ &= {\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}}
 > && \text{(definition of the trace)}
 > \\ &= \text{EDF}(\lambda)
-> && \text{(@def-effective-degrees-of-freedom)}
+> && \text{(definition of } \text{EDF}(\lambda)\text{)}
 > \end{aligned}
 > \tag{6.8}$$
 

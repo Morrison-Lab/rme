@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:34:17 (UTC)
+Last modified: 2026-12-30: 22:26:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -436,17 +436,25 @@ The simplest model with a [random effect](#def-random-effect) has one grouping f
 
 > **NOTE:**
 >
-> **Definition 2.1 (One-way random-effects model)** Suppose we observe $m$ outcomes $Y_{i1}, \ldots, Y_{im}$ in each of $a$ groups $i = 1, \ldots, a$. The **one-way random-effects model** is $$Y_{ij} \stackrel{\text{def}}{=}\mu + \alpha_i + \epsilon_{ij},
-> \tag{2.1}$$ where:
+> **Definition 2.1 (One-way random-effects model)**
 >
-> - $\mu$ is a fixed overall mean;
-> - $\alpha_1, \ldots, \alpha_a \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}$ are the [random effects](#def-random-effect) of the groups;
-> - $\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ are the within-group errors;
+> Suppose that each of $a$ groups has $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). Let $Y_{ij}$ be outcome $j$ of group $i$. The **one-way [random-effects](#def-random-effect) model** is
+>
+> $$Y_{ij} \stackrel{\text{def}}{=}\mu+ \alpha_i + \epsilon_{ij}
+> \tag{2.1}$$
+>
+> where:
+>
+> - $\mu$ is the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation);
+> - $\alpha_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}$ is the [random effect](#def-random-effect) of group $i$;
+> - $\epsilon_{ij} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is the within-group [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean);
 > - the $\alpha_i$s and the $\epsilon_{ij}$s are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 
 > **NOTE:**
 >
-> **Example 2.1 (Batches of dyestuff)** The `Dyestuff` data in the `lme4` package [\[7\]](#ref-bates2015lme4) record the yield of dyestuff (in grams of standard color) from $m = 5$ preparations in each of $a = 6$ batches of an intermediate product. The batches are a sample of all the batches the process could produce, so a one-way random-effects model treats $\alpha_i$ as the deviation of batch $i$’s mean yield from the overall mean $\mu$.
+> **Example 2.1 (Batches of dyestuff)**
+>
+> The `Dyestuff` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [\[7\]](#ref-bates2015lme4) record the yield of dyestuff (in grams of standard color) from $m = 5$ preparations in each of $a = 6$ batches of an intermediate product. The batches are a [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of all the batches the process could produce. So a [one-way random-effects model](#def-one-way-re) treats $\alpha_i$ as the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of batch $i$’s [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) yield from the overall mean $\mu$.
 >
 > Show R code
 >
@@ -458,11 +466,15 @@ The simplest model with a [random effect](#def-random-effect) has one grouping f
 
 > **NOTE:**
 >
-> **Definition 2.2 (Variance components)** In [Definition 2.1](#def-one-way-re), the variances $\sigma_\alpha^2$ and $\sigma^2$ are called **variance components**.
+> **Definition 2.2 (Variance components)**
+>
+> The **variance components** of the [one-way random-effects model](#def-one-way-re) are its two [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance): the variance $\sigma_\alpha^2$ of the [random effects](#def-random-effect) $\alpha_i$ and the variance $\sigma^2$ of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\epsilon_{ij}$ [\[8\]](#ref-wikipedia_random_effects_model).
 
 > **NOTE:**
 >
-> **Example 2.2 (Variance components of the dyestuff batches)** In [Example 2.1](#exm-dyestuff), $\sigma_\alpha^2$ is the variance of the batch means around the overall mean $\mu$, and $\sigma^2$ is the variance of the yields within a batch.
+> **Example 2.2 (Variance components of the dyestuff batches)**
+>
+> In [Example 2.1](#exm-dyestuff), $\sigma_\alpha^2$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the batch [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) around the overall mean $\mu$, and $\sigma^2$ is the variance of the yields within a batch.
 
 The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observations in the same group [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
 
@@ -565,7 +577,7 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 >
 > **Example 2.4 (Covariance between two dyestuff preparations)**
 >
-> Suppose, for illustration, that the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and that the true variance within a batch is $\sigma^2 = 2451$. These numbers are the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [Example 2.9](#exm-dyestuff-vc) derives from the same yields, rounded to [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers). With these values, [Theorem 2.1](#thm-re-cov) gives:
+> Suppose, for illustration, that the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and that the true variance within a batch is $\sigma^2 = 2451$. These numbers are the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [Example 2.10](#exm-dyestuff-vc) derives from the same yields, rounded to [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers). With these values, [Theorem 2.1](#thm-re-cov) gives:
 >
 > - the variance of one preparation’s yield is $1764 + 2451 = 4215$;
 > - the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two preparations from the same batch is $1764$;
@@ -592,7 +604,7 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 
 > **NOTE:**
 >
-> **Definition 2.3 (Intraclass correlation)** Under [Definition 2.1](#def-one-way-re), the **intraclass correlation** is the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between two observations $j \neq k$ in the same group:
+> **Definition 2.3 (Intraclass correlation)** In the [one-way random-effects model](#def-one-way-re), the **intraclass correlation** is the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $j \neq k$ in the same group [\[9\]](#ref-wikipedia_intraclass_correlation):
 >
 > $$\rho \stackrel{\text{def}}{=}\frac{{\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}}}{\sqrt{{\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}{\operatorname{Var}\mathopen{}\left(Y_{ik}\right)\mathclose{}}}}
 > \tag{2.7}$$
@@ -650,29 +662,49 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 
 ## 2.2 Variance components
 
-One way to estimate the [variance components](#def-one-way-re) uses the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) from a [one-way analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) (ANOVA) table [\[1\]](#ref-rocke2021epi204). Write $\bar{Y}_{i\cdot} \stackrel{\text{def}}{=}\frac{1}{m}\sum_{j=1}^m Y_{ij}$ for the mean of group $i$ and $\bar{Y}_{\cdot\cdot} \stackrel{\text{def}}{=}\frac{1}{a}\sum_{i=1}^a \bar{Y}_{i\cdot}$ for the overall mean. The **between-group mean square** and the **within-group mean square** are
-
-$$\begin{aligned}
-\text{MSA} &\stackrel{\text{def}}{=}\frac{m}{a-1}\sum_{i=1}^a \mathopen{}\left(\bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot}\right)\mathclose{}^2,
-\\
-\text{MSE} &\stackrel{\text{def}}{=}\frac{1}{a(m-1)}\sum_{i=1}^a\sum_{j=1}^m \mathopen{}\left(Y_{ij} - \bar{Y}_{i\cdot}\right)\mathclose{}^2.
-\end{aligned}
-\tag{2.11}$$
+One way to estimate the [variance components](#def-variance-components) uses the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) from a [one-way analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) (ANOVA) table [\[1\]](#ref-rocke2021epi204).
 
 > **NOTE:**
 >
-> **Theorem 2.2 (The expected within-group mean square is the within-group variance)** In the [one-way random-effects model](#def-one-way-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [within-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ within a group:
+> **Definition 2.4 (Mean squares of a one-way random-effects model)**
+>
+> In the [one-way random-effects model](#def-one-way-re), let ${{\bar{Y}}_{i\cdot}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of group $i$, and let ${{\bar{Y}}_{\cdot\cdot}}$ denote the sample mean of all $am$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). The **[mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) of the one-way random-effects model** are the between-group mean square $\text{MSA}$ and the within-group mean square $\operatorname{MSE}$ [\[1\]](#ref-rocke2021epi204):
+>
+> $$\begin{aligned}
+> \text{MSA} &\stackrel{\text{def}}{=}\frac{m}{a-1}\sum_{i=1}^{a} {\mathopen{}\left({{\bar{Y}}_{i\cdot}} - {{\bar{Y}}_{\cdot\cdot}}\right)\mathclose{}}^{2}
+> \\
+> \operatorname{MSE}&\stackrel{\text{def}}{=}\frac{1}{a(m-1)}\sum_{i=1}^{a}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2}
+> \end{aligned}
+> \tag{2.11}$$
+
+> **NOTE:**
+>
+> **Example 2.7 (The between-batch mean square of the dyestuff yields)**
+>
+> In [Example 2.1](#exm-dyestuff), $\text{MSA}$ is $m = 5$ times the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the six batch [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean):
+>
+> Show R code
+>
+> ``` downlit
+> dyestuff_batch_means <- with(Dyestuff, tapply(Yield, Batch, mean))
+> 5 * var(dyestuff_batch_means)
+> #> [1] 11271.5
+> ```
+
+> **NOTE:**
+>
+> **Theorem 2.2 (The expected within-group mean square is the within-group variance)** In the [one-way random-effects model](#def-one-way-re), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [within-group mean square](#def-one-way-mean-squares) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ within a group:
 >
 > $${\mathbb{E}\mathopen{}\left[\operatorname{MSE}\right]\mathclose{}} = \sigma^2
 > \tag{2.12}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $s_i^2$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $i$. The [within-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the $a$ sample variances:
+> *Proof*. Let $s_i^2$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $i$. The [within-group mean square](#def-one-way-mean-squares) is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the $a$ sample variances:
 >
 > $$\begin{aligned}
 > \operatorname{MSE}
-> &\stackrel{\text{def}}{=}\frac{1}{a(m-1)}\sum_{i=1}^{a}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2} % <!-- check-informal-definitions: allow: the section introduces this mean square -->
+> &= \frac{1}{a(m-1)}\sum_{i=1}^{a}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2}
 > && \text{(definition)}
 > \\
 > &= \frac{1}{a}\sum_{i=1}^{a} \frac{1}{m-1}\sum_{j=1}^{m} {\mathopen{}\left(Y_{ij} - {{\bar{Y}}_{i\cdot}}\right)\mathclose{}}^{2}
@@ -703,7 +735,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 2.7 (The within-batch mean square of the dyestuff yields)**
+> **Example 2.8 (The within-batch mean square of the dyestuff yields)**
 >
 > For the dyestuff batches in [Example 2.1](#exm-dyestuff), the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the yields in each batch is:
 >
@@ -730,7 +762,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Theorem 2.3 (The expected between-group mean square adds the group size times the between-group variance)** In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is $m$ times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2$ between groups, plus the variance $\sigma^2$ within a group:
+> **Theorem 2.3 (The expected between-group mean square adds the group size times the between-group variance)** In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [between-group mean square](#def-one-way-mean-squares) is $m$ times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2$ between groups, plus the variance $\sigma^2$ within a group:
 >
 > $${\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}} = m\sigma_\alpha^2 + \sigma^2
 > \tag{2.15}$$
@@ -758,7 +790,7 @@ $$\begin{aligned}
 > \end{aligned}
 > \tag{2.16}$$
 >
-> The [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) is $m$ times the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $a$ group sample means, and a sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), so:
+> The [between-group mean square](#def-one-way-mean-squares) is $m$ times the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $a$ group sample means, and a sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\text{MSA}\right]\mathclose{}}
@@ -775,7 +807,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 2.8 (The expected between-batch mean square of the dyestuff yields)**
+> **Example 2.9 (The expected between-batch mean square of the dyestuff yields)**
 >
 > [Example 2.4](#exm-dyestuff-cov) supposes that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches is $\sigma_\alpha^2 = 1764$ and that the variance within a batch is $\sigma^2 = 2451$. Each batch has $m = 5$ preparations. With these values, [Theorem 2.3](#thm-ems-one-way) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [between-group mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
 >
@@ -794,7 +826,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 2.4 (Method-of-moments estimators of the variance components)**
+> **Definition 2.5 (Method-of-moments estimators of the variance components)**
 >
 > In the [one-way random-effects model](#def-one-way-re) with $m$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in each group, the **method-of-moments estimators** of the [variance components](#def-variance-components) are computed from the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares):
 >
@@ -845,7 +877,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 2.9 (Variance components for the dyestuff batches)** [Figure 2.1](#fig-dyestuff-vc) shows the yields in [Example 2.1](#exm-dyestuff).
+> **Example 2.10 (Variance components for the dyestuff batches)** [Figure 2.1](#fig-dyestuff-vc) shows the yields in [Example 2.1](#exm-dyestuff).
 >
 > > **NOTE:**
 > >
@@ -913,7 +945,7 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Definition 2.5 (Two-level nested random-effects model)**
+> **Definition 2.6 (Two-level nested random-effects model)**
 >
 > Suppose $a$ laboratories each analyze $b$ batches, with $r$ replicate measurements per batch. The **two-level nested random-effects model** is
 >
@@ -924,9 +956,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.10 (A cooperative trial)**
+> **Example 2.11 (A cooperative trial)**
 >
-> The `coop` data in the `MASS` package [\[8\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
+> The `coop` data in the `MASS` package [\[10\]](#ref-venables2002modern) come from a cooperative trial in which $a = 6$ laboratories each analyzed $b = 3$ batches, a month apart, with $r = 2$ replicates per batch. We use the measurements of specimen `S1`:
 >
 > Show R code
 >
@@ -954,7 +986,7 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Definition 2.6 (Mean squares of a nested analysis of variance)**
+> **Definition 2.7 (Mean squares of a nested analysis of variance)**
 >
 > Take an [analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) with [nested effects](#def-nested-effects), in the notation of the [two-level nested random-effects model](#def-nested-re). Let ${{\bar{Y}}_{ij\cdot}}$, ${{\bar{Y}}_{i\cdot\cdot}}$, and ${{\bar{Y}}_{\cdot\cdot\cdot}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of one batch, of one laboratory, and of all the measurements. The **mean squares of the nested analysis of variance** are the [mean squares](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) between laboratories, between the batches of a laboratory, and between the measurements of a batch [\[1\]](#ref-rocke2021epi204):
 >
@@ -969,9 +1001,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.11 (Mean squares of the cooperative trial)**
+> **Example 2.12 (Mean squares of the cooperative trial)**
 >
-> The [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the 18 batches and the 6 laboratories in [Example 2.10](#exm-coop) give the first two [mean squares](#def-nested-mean-squares), and the [sample variances](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) within the batches give the third:
+> The [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the 18 batches and the 6 laboratories in [Example 2.11](#exm-coop) give the first two [mean squares](#def-nested-mean-squares), and the [sample variances](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) within the batches give the third:
 >
 > Show R code
 >
@@ -1017,9 +1049,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.12 (Replicates of a batch in the cooperative trial)**
+> **Example 2.13 (Replicates of a batch in the cooperative trial)**
 >
-> In [Example 2.11](#exm-nested-mean-squares), the [mean square](#def-nested-mean-squares) between the measurements of a batch is about 0.0063. [Theorem 2.4](#thm-ems-nested-error) says that this number [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sigma^2$ without [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias). It agrees with the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) 0.0063 in [Example 2.10](#exm-coop).
+> In [Example 2.12](#exm-nested-mean-squares), the [mean square](#def-nested-mean-squares) between the measurements of a batch is about 0.0063. [Theorem 2.4](#thm-ems-nested-error) says that this number [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\sigma^2$ without [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias). It agrees with the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) 0.0063 in [Example 2.11](#exm-coop).
 
 > **NOTE:**
 >
@@ -1065,9 +1097,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.13 (Batches of a laboratory in the cooperative trial)**
+> **Example 2.14 (Batches of a laboratory in the cooperative trial)**
 >
-> If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Example 2.10](#exm-coop), then [Theorem 2.5](#thm-ems-nested-batch) gives:
+> If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in [Example 2.11](#exm-coop), then [Theorem 2.5](#thm-ems-nested-batch) gives:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\text{MS}_B\right]\mathclose{}}
@@ -1082,7 +1114,7 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 > \end{aligned}
 > \tag{2.29}$$
 >
-> The batch [mean square](#def-nested-mean-squares) in [Example 2.11](#exm-nested-mean-squares) is about 0.017, next to 0.0171 here.
+> The batch [mean square](#def-nested-mean-squares) in [Example 2.12](#exm-nested-mean-squares) is about 0.017, next to 0.0171 here.
 
 > **NOTE:**
 >
@@ -1122,9 +1154,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.14 (Laboratories in the cooperative trial)**
+> **Example 2.15 (Laboratories in the cooperative trial)**
 >
-> Each laboratory in [Example 2.10](#exm-coop) has $br = 6$ measurements. If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), then [Theorem 2.6](#thm-ems-nested-top) gives:
+> Each laboratory in [Example 2.11](#exm-coop) has $br = 6$ measurements. If the [variance components](#def-variance-components) equal their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), then [Theorem 2.6](#thm-ems-nested-top) gives:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\text{MS}_L\right]\mathclose{}}
@@ -1139,7 +1171,7 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 > \end{aligned}
 > \tag{2.33}$$
 >
-> The laboratory [mean square](#def-nested-mean-squares) in [Example 2.11](#exm-nested-mean-squares) is about 0.378, next to 0.3783 here.
+> The laboratory [mean square](#def-nested-mean-squares) in [Example 2.12](#exm-nested-mean-squares) is about 0.378, next to 0.3783 here.
 
 > **NOTE:**
 >
@@ -1164,9 +1196,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.15 (The** $F$ statistic for laboratories in the cooperative trial)
+> **Example 2.16 (The** $F$ statistic for laboratories in the cooperative trial)
 >
-> In [Example 2.11](#exm-nested-mean-squares), the $F$ [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) that [`anova()`](https://rdrr.io/r/stats/anova.html) prints for `Lab` is 60. It has $\text{MS}_E$ as its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), which is wrong here. According to [Corollary 2.3](#cor-nested-f-denominator), the denominator is $\text{MS}_B$ [\[1\]](#ref-rocke2021epi204), so the $F$ statistic is $0.378 / 0.017 \approx 22.2$ on 5 and 12 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist).
+> In [Example 2.12](#exm-nested-mean-squares), the $F$ [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) that [`anova()`](https://rdrr.io/r/stats/anova.html) prints for `Lab` is 60. It has $\text{MS}_E$ as its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), which is wrong here. According to [Corollary 2.3](#cor-nested-f-denominator), the denominator is $\text{MS}_B$ [\[1\]](#ref-rocke2021epi204), so the $F$ statistic is $0.378 / 0.017 \approx 22.2$ on 5 and 12 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist).
 
 > **NOTE:**
 >
@@ -1216,9 +1248,9 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 
 > **NOTE:**
 >
-> **Example 2.16 (Correlations in the cooperative trial)**
+> **Example 2.17 (Correlations in the cooperative trial)**
 >
-> The first case of [Theorem 2.7](#thm-nested-re-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement, which is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.10](#exm-coop), this sum is:
+> The first case of [Theorem 2.7](#thm-nested-re-cov) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement, which is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.11](#exm-coop), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ijk}\right)\mathclose{}}
@@ -1247,9 +1279,9 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Definition 2.7 (Two-way crossed random-effects model)**
+> **Definition 2.8 (Two-way crossed random-effects model)**
 >
-> Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates. Let $Y_{ij}$ be the measurement of solution $j$ on plate $i$. The **two-way [crossed random-effects](#def-crossed-effects) model** is [\[9\]](#ref-wiktionary_two-way), [\[10\]](#ref-wiktionary_crossed), [\[11\]](#ref-wiktionary_model):
+> Suppose that each of $b$ penicillin solutions is measured once on each of $a$ plates. Let $Y_{ij}$ be the measurement of solution $j$ on plate $i$. The **two-way [crossed random-effects](#def-crossed-effects) model** is [\[11\]](#ref-wiktionary_two-way), [\[12\]](#ref-wiktionary_crossed), [\[13\]](#ref-wiktionary_model):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\mu+ P_i + S_j + \epsilon_{ij}
 > \tag{2.39}$$
@@ -1263,7 +1295,7 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Example 2.17 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
+> **Example 2.18 (Variance components of the penicillin assay)** We fit the [crossed model](#def-crossed-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of [Example 1.6](#exm-crossed-effects). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the diameter, in millimeters, of the zone around the penicillin where the bacteria did not grow:
 >
 > Show R code
 >
@@ -1373,9 +1405,9 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **NOTE:**
 >
-> **Example 2.18 (Correlations in the penicillin assay)**
+> **Example 2.19 (Correlations in the penicillin assay)**
 >
-> By [Theorem 2.8](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.17](#exm-crossed-re), this sum is:
+> By [Theorem 2.8](#thm-crossed-re-cov), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one measurement is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [variance components](#def-variance-components). With the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 2.18](#exm-crossed-re), this sum is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_{ij}\right)\mathclose{}}
@@ -1404,13 +1436,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **TIP:**
 >
-> Richard McElreath’s [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and [partial pooling](#def-partial-pooling). The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm). The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), as this chapter does with `lmer()` [\[12\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and [partial pooling](#def-partial-pooling). The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm). The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), as this chapter does with `lmer()` [\[14\]](#ref-mcelreath2026rethinking).
 
-A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[13, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.5](#def-nested-re) are the simplest multilevel models.
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[15, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.6](#def-nested-re) are the simplest multilevel models.
 
 > **NOTE:**
 >
-> **Example 3.1 (Radon in Minnesota homes)** Gelman and Hill [\[13, Ch. 12\]](#ref-gelman2006data) analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the `rstanarm` R package [\[14\]](#ref-goodrich2024rstanarm):
+> **Example 3.1 (Radon in Minnesota homes)** Gelman and Hill [\[15, Ch. 12\]](#ref-gelman2006data) analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the `rstanarm` R package [\[16\]](#ref-goodrich2024rstanarm):
 >
 > - `log_radon`: [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the radon measurement in the house;
 > - `floor`: `0` if the measurement was taken in the basement, `1` if on the first floor;
@@ -1444,13 +1476,13 @@ A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#
 >
 > The second equation gives the county [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), which is what makes this model multilevel. Without the second equation, the 85 county means would be 85 unrelated parameters.
 
-Substituting the second line of [Equation 3.1](#eq-multilevel-radon) into the first gives the [one-way random-effects model](#def-one-way-re), with the indices swapped and with group sizes that can differ. Here $j$ is the group (the county) and $i$ is the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (the house), in the opposite order from [Definition 2.1](#def-one-way-re). County $j$ has $n_j$ houses, instead of the same number $m$ in every group.
+Substituting the second line of [Equation 3.1](#eq-multilevel-radon) into the first gives the [one-way random-effects model](#def-one-way-re), with the indices swapped and with group sizes that can differ. Here $j$ is the group (the county) and $i$ is the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (the house), in the opposite order from [Definition 2.1](#def-one-way-re). County $j$ has ${n_{j}}$ houses, instead of the same number $m$ in every group.
 
-Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log radon level in county $j$. There are three ways to estimate it [\[13, Ch. 12\]](#ref-gelman2006data): [complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
+Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the true mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in county $j$. There are three ways to estimate it [\[15, Ch. 12\]](#ref-gelman2006data): [complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
 
 > **NOTE:**
 >
-> **Definition 3.1 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[15\]](#ref-wiktionary_complete), [\[16\]](#ref-wiktionary_pooling):
+> **Definition 3.1 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[17\]](#ref-wiktionary_complete), [\[18\]](#ref-wiktionary_pooling):
 >
 > $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{G} \sum_{i=1}^{n_j} y_{ij}
 > \tag{3.2}$$
@@ -1489,7 +1521,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> **Definition 3.2 (No pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$. **No pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$ of that group’s own outcomes [\[16\]](#ref-wiktionary_pooling), [\[17\]](#ref-wiktionary_no):
+> **Definition 3.2 (No pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$. **No pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$ of that group’s own outcomes [\[18\]](#ref-wiktionary_pooling), [\[19\]](#ref-wiktionary_no):
 >
 > $$\hat{\mu}_j^{\text{none}} \stackrel{\text{def}}{=}\bar{y}_j
 > \tag{3.3}$$
@@ -1537,9 +1569,9 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> **Definition 3.3 (Partial pooling)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of all the groups follow a [random-intercept model](#def-one-way-re), in which group $j$ has mean $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ ([Definition 2.1](#def-one-way-re)). **Partial pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), given all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[16\]](#ref-wiktionary_pooling), [\[18\]](#ref-wiktionary_partial):
+> **Definition 3.3 (Partial pooling)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of all the groups follow a [random-intercept model](#def-one-way-re), in which group $j$ has mean $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ ([Definition 2.1](#def-one-way-re)). **Partial pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), given all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[18\]](#ref-wiktionary_pooling), [\[20\]](#ref-wiktionary_partial):
 >
-> $$\hat{\mu}_j^{\text{partial}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}
+> $$\hat{\mu}_j^{\text{partial}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}}
 > \tag{3.4}$$
 
 > **NOTE:**
@@ -1632,7 +1664,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 > $$w_j \stackrel{\text{def}}{=}\frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
 > \tag{3.5}$$
 >
-> Then the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mu}_j$ of the mean of group $j$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group’s sample mean and the overall mean, with weights $w_j$ and $1 - w_j$ [\[13, Ch. 12\]](#ref-gelman2006data):
+> Then the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mu}_j$ of the mean of group $j$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group’s sample mean and the overall mean, with weights $w_j$ and $1 - w_j$ [\[15, Ch. 12\]](#ref-gelman2006data):
 >
 > $$\begin{aligned}
 > \hat{\mu}_j
@@ -1644,94 +1676,195 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu + \alpha_j$ denote the true mean log rado
 
 > **NOTE:**
 >
-> *Proof*. In the [random-intercept model](#def-one-way-re), different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the parameters are known. Only the $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of group $j$, $y_{1j}, \ldots, y_{n_j j}$, depend on its mean $\mu_j$. Given $\mu_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) ${\operatorname{N}\mathopen{}\left(\mu_j, \sigma^2\right)\mathclose{}}$, and $\mu_j$ itself has distribution ${\operatorname{N}\mathopen{}\left(\mu, \sigma_\alpha^2\right)\mathclose{}}$.
+> *Proof*. In the [random-intercept model](#def-one-way-re), different groups are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), and the parameters are known. Only the ${n_{j}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of group $j$, $y_{1j}, \ldots, y_{{n_{j}} j}$, depend on its mean $\mu_j$. Given $\mu_j$, those outcomes are independent with [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) ${\operatorname{N}\mathopen{}\left(\mu_j, \sigma^2\right)\mathclose{}}$, and $\mu_j$ itself has distribution ${\operatorname{N}\mathopen{}\left(\mu, \sigma_\alpha^2\right)\mathclose{}}$.
 >
-> Let $a \stackrel{\text{def}}{=}n_j / \sigma^2$ and $b \stackrel{\text{def}}{=}1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), and let $k_1, k_2, k_3$ be terms that do not depend on $\mu_j$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $\mu_j$ is:
+> Let $a \stackrel{\text{def}}{=}{n_{j}} / \sigma^2$ and $b \stackrel{\text{def}}{=}1 / \sigma_\alpha^2$ be the two [precisions](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), and let $k_1, k_2, k_3$ be terms that do not depend on $\mu_j$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $\mu_j$ is:
 >
 > $$\begin{aligned}
-> &\log\mathbb{p}(\mu_j \mid\text{data})
+> &{\operatorname{log}\mathopen{}\left\{{{\mathbb{p}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}}\right\}\mathclose{}}
 > \\
-> &= k_1 - \frac{1}{2\sigma^2}\sum_{i=1}^{n_j}{\mathopen{}\left(y_{ij} - \mu_j\right)\mathclose{}}^2
+> &= k_1 - \frac{1}{2\sigma^2}\sum_{i=1}^{{n_{j}}}{\mathopen{}\left(y_{ij} - \mu_j\right)\mathclose{}}^2
 > - \frac{b}{2}{\mathopen{}\left(\mu_j - \mu\right)\mathclose{}}^2
-> && \text{(densities)}
 > \\
-> &= k_1 - \frac{1}{2\sigma^2}{\sum_{i=1}^{n_j} \mathopen{}\left(y_{ij}^2 - 2 y_{ij}\mu_j + \mu_j^2\right)\mathclose{}}
+> &\quad \text{(logarithms of the Gaussian densities)}
+> \\
+> &= k_1 - \frac{1}{2\sigma^2}{\sum_{i=1}^{{n_{j}}} \mathopen{}\left(y_{ij}^2 - 2 y_{ij}\mu_j + \mu_j^2\right)\mathclose{}}
 > - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu+ \mu^2\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-> && \text{(expand)}
 > \\
-> &= k_2 - \frac{1}{2\sigma^2}{\sum_{i=1}^{n_j} \mathopen{}\left(\mu_j^2 - 2 y_{ij}\mu_j\right)\mathclose{}}
+> &\quad \text{(expand each square)}
+> \\
+> &= k_1 - \frac{1}{2\sigma^2}\mathopen{}\left(\sum_{i=1}^{{n_{j}}}y_{ij}^2 - 2\mu_j\sum_{i=1}^{{n_{j}}}y_{ij} + {n_{j}}\mu_j^2\right)\mathclose{}
+> - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu+ \mu^2\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+> \\
+> &\quad \text{(sum each term)}
+> \\
+> &= k_2 - \frac{1}{2\sigma^2}\mathopen{}\left({n_{j}}\mu_j^2 - 2\mu_j\sum_{i=1}^{{n_{j}}}y_{ij}\right)\mathclose{}
 > - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-> && \text{(constants)}
 > \\
-> &= k_2 - \frac{1}{2\sigma^2}\mathopen{}\left(n_j\mu_j^2 - 2 n_j\bar{y}_j\mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: a fraction times a sum, not a variance function -->
+> &\quad \text{(move the terms without $\mu_j$ into $k_2$)}
+> \\
+> &= k_2 - \frac{1}{2\sigma^2}\mathopen{}\left({n_{j}}\mu_j^2 - 2\mu_j{n_{j}}{{\bar{y}}_{j}}\right)\mathclose{}
 > - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-> && \text{(sum)}
 > \\
-> &= k_2 - \frac{a}{2}\mathopen{}\left(\mu_j^2 - 2\bar{y}_j\mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+> &\quad \text{(definition of the sample mean)}
+> \\
+> &= k_2 - \frac{{n_{j}}}{2\sigma^2}\mathopen{}\left(\mu_j^2 - 2{{\bar{y}}_{j}}\mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 > - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-> && \text{(use } a\text{)}
 > \\
-> &= k_2 - \frac{1}{2}\mathopen{}\left((a + b)\mu_j^2 - 2(a\bar{y}_j + b\mu)\mu_j\right)\mathclose{}
-> && \text{(collect)}
+> &\quad \text{(factor out ${n_{j}}$)}
+> \\
+> &= k_2 - \frac{a}{2}\mathopen{}\left(\mu_j^2 - 2{{\bar{y}}_{j}}\mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+> - \frac{b}{2}\mathopen{}\left(\mu_j^2 - 2\mu_j\mu\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+> \\
+> &\quad \text{(definition of $a$)}
+> \\
+> &= k_2 - \frac{1}{2}\mathopen{}\left(a\mu_j^2 - 2a{{\bar{y}}_{j}}\mu_j\right)\mathclose{}
+> - \frac{1}{2}\mathopen{}\left(b\mu_j^2 - 2b\mu\mu_j\right)\mathclose{}
+> \\
+> &\quad \text{(distribute $a$ and $b$)}
+> \\
+> &= k_2 - \frac{1}{2}\mathopen{}\left((a + b)\mu_j^2 - 2(a{{\bar{y}}_{j}} + b\mu)\mu_j\right)\mathclose{}
+> \\
+> &\quad \text{(collect the powers of $\mu_j$)}
 > \end{aligned}
 > \tag{3.7}$$
 >
-> Let $m \stackrel{\text{def}}{=}\frac{a\bar{y}_j + b\mu}{a + b}$. [Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) in $\mu_j$:
+> Let $m \stackrel{\text{def}}{=}\frac{a{{\bar{y}}_{j}} + b\mu}{a + b}$. [Completing the square](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-completing-the-square) in $\mu_j$:
 >
 > $$\begin{aligned}
-> \log\mathbb{p}(\mu_j \mid\text{data})
-> &= k_2 - \frac{a + b}{2}\mathopen{}\left(\mu_j^2 - 2 m \mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-> && \text{(factor)}
+> &{\operatorname{log}\mathopen{}\left\{{{\mathbb{p}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}}\right\}\mathclose{}}
 > \\
-> &= k_2 - \frac{a + b}{2}{\mathopen{}\left({\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2 - m^2\right)\mathclose{}}
+> &= k_2 - \frac{a + b}{2}\mathopen{}\left(\mu_j^2 - 2 m \mu_j\right)\mathclose{} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+> && \text{(factor out $a + b$)}
+> \\
+> &= k_2 - \frac{a + b}{2}\mathopen{}\left({\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2 - m^2\right)\mathclose{}
 > && \text{(complete the square)}
 > \\
 > &= k_3 - \frac{a + b}{2}{\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2
-> && \text{(constants)}
+> && \text{(move the $m^2$ term into $k_3$)}
 > \end{aligned}
 > \tag{3.8}$$
 >
 > This function of $\mu_j$ is the logarithm of a [normal density](https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density) with mean $m$, so $m$ is the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of $\mu_j$:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[\mu_j \mid\text{data}\right]\mathclose{}}
-> &= \frac{a\bar{y}_j + b\mu}{a + b}
-> && \text{(definition of } m\text{)}
+> {{\mathbb{E}\mathopen{}\left[\mu_j \mid\text{data}\right]\mathclose{}}}
+> &= \frac{a{{\bar{y}}_{j}} + b\mu}{a + b}
+> && \text{(definition of $m$)}
 > \\
-> &= \frac{a}{a + b}\bar{y}_j + \frac{b}{a + b}\mu
+> &= \frac{a}{a + b}{{\bar{y}}_{j}} + \frac{b}{a + b}\mu
 > && \text{(split the fraction)}
 > \\
-> &= w_j\bar{y}_j + \frac{b}{a + b}\mu
-> && \text{(definition of } w_j\text{)}
+> &= w_j{{\bar{y}}_{j}} + \frac{b}{a + b}\mu
+> && \text{(definition of $w_j$)}
 > \\
-> &= w_j\bar{y}_j + (1 - w_j)\mu
-> && \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
+> &= w_j{{\bar{y}}_{j}} + (1 - w_j)\mu
+> && \text{($w_j + \tfrac{b}{a + b} = 1$)}
 > \end{aligned}
 > \tag{3.9}$$
 >
 > In [Equation 3.8](#eq-prf-partial-pooling-square), ${\mathopen{}\left(\mu_j - m\right)\mathclose{}}^2$ is multiplied by $-(a + b) / 2$, so this normal density has [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1 / (a + b)$. The [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $\mu_j$ is:
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}
+> {{\operatorname{Var}\mathopen{}\left(\mu_j \mid\text{data}\right)\mathclose{}}}
 > &= \frac{1}{a + b}
 > && \text{(normal density)}
 > \\
-> &= \frac{1}{n_j / \sigma^2 + 1 / \sigma_\alpha^2}
-> && \text{(definitions of } a, b\text{)}
+> &= \frac{1}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
+> && \text{(definitions of $a$ and $b$)}
 > \end{aligned}
 > \tag{3.10}$$
 
-The weight $w_j$ increases with the group size $n_j$: large groups keep estimates close to their own sample means, and small groups are pulled toward the overall mean.
+> **NOTE:**
+>
+> **Proposition 3.1 (The partial-pooling weight is larger for a larger group)** In the setting of [Theorem 3.1](#thm-partial-pooling), let group $j$ have ${n_{j}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) and group $k$ have ${n_{k}}$ outcomes, where the number of outcomes ${n_{j}}$ is larger than the number of outcomes ${n_{k}}$. Then the weight $w_j$ on the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${{\bar{y}}_{j}}$ of group $j$ is larger than the weight $w_k$ on the sample mean ${{\bar{y}}_{k}}$ of group $k$:
+>
+> $$w_j > w_k
+> \tag{3.11}$$
+
+> **NOTE:**
+>
+> *Proof*. Rewrite the weight in [Equation 3.5](#eq-partial-pooling-precision-weight) so that the group size appears once:
+>
+> $$\begin{aligned}
+> w_j
+> &= \frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
+> && \text{(definition of $w_j$)}
+> \\
+> &= \frac{1}{1 + \frac{1 / \sigma_\alpha^2}{{n_{j}} / \sigma^2}}
+> && \text{(divide top and bottom by ${n_{j}} / \sigma^2$)}
+> \\
+> &= \frac{1}{1 + \frac{\sigma^2}{{n_{j}}\sigma_\alpha^2}}
+> && \text{(simplify the inner fraction)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> Both [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) are positive, and group $j$ is larger than group $k$. The rewritten weight in [Equation 3.12](#eq-prf-pooling-weight-size-form) therefore gives:
+>
+> $$\begin{aligned}
+> \frac{\sigma^2}{{n_{j}}\sigma_\alpha^2}
+> &< \frac{\sigma^2}{{n_{k}}\sigma_\alpha^2}
+> && \text{(the larger denominator)}
+> \\
+> 1 + \frac{\sigma^2}{{n_{j}}\sigma_\alpha^2}
+> &< 1 + \frac{\sigma^2}{{n_{k}}\sigma_\alpha^2}
+> && \text{(add 1 to both sides)}
+> \\
+> \frac{1}{1 + \frac{\sigma^2}{{n_{j}}\sigma_\alpha^2}}
+> &> \frac{1}{1 + \frac{\sigma^2}{{n_{k}}\sigma_\alpha^2}}
+> && \text{(reciprocals of positive numbers)}
+> \\
+> w_j
+> &> w_k
+> && \text{(the rewritten weight of each group)}
+> \end{aligned}
+> \tag{3.13}$$
+
+> **NOTE:**
+>
+> **Example 3.6 (Weights of three counties)**
+>
+> [Table 3.1](#tbl-pooling-weight-size) gives the weight in [Theorem 3.1](#thm-partial-pooling) for the three counties of [Example 3.5](#exm-partial-pooling), with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in place of the true ones.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > radon_own <- radon_n_three / radon_sigma^2
+> > radon_overall <- 1 / radon_sigma_county^2
+> > radon_weights <- radon_own / (radon_own + radon_overall)
+> > stopifnot(order(radon_weights) == order(radon_n_three))
+> > stopifnot(radon_weights[1] < 0.5, radon_weights[3] > 0.9)
+> > tibble::tibble(
+> >   County = radon_three,
+> >   Houses = radon_n_three,
+> >   Weight = radon_weights
+> > ) |>
+> >   knitr::kable(digits = 3)
+> > ```
+> >
+> > | County      | Houses | Weight |
+> > |:------------|-------:|-------:|
+> > | LACQUIPARLE |      2 |  0.232 |
+> > | AITKIN      |      4 |  0.377 |
+> > | HENNEPIN    |    105 |  0.941 |
+> >
+> > Table 3.1: [Partial-pooling](#def-partial-pooling) weight on the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of each of three counties, with the number of houses in the county.
+>
+> The weight is larger for a county with more houses. In Hennepin County, the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is close to the county’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). In Lac Qui Parle County, it is closer to the overall mean.
+
+Large groups keep estimates close to their own [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), and small groups are pulled toward the overall mean.
 
 > **NOTE:**
 >
 > **Definition 3.4 (Shrinkage, shrunk estimate)**
 >
-> A group’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is **shrunk** when a method moves it from the group’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) toward a value shared by all the groups. This movement is called **shrinkage** [\[1\]](#ref-rocke2021epi204), [\[19\]](#ref-wiktionary_shrinkage).
+> A group’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is **shrunk** when a method moves it from the group’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) toward a value shared by all the groups. This movement is called **shrinkage** [\[1\]](#ref-rocke2021epi204), [\[21\]](#ref-wiktionary_shrinkage).
 
 > **NOTE:**
 >
-> **Example 3.6 (Shrinkage of county mean radon levels)** [Example 3.5](#exm-partial-pooling) fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The weight in [Theorem 3.1](#thm-partial-pooling) needs its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the sizes and [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the counties:
+> **Example 3.7 (Shrinkage of county mean radon levels)** [Example 3.5](#exm-partial-pooling) fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The weight in [Theorem 3.1](#thm-partial-pooling) needs its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the sizes and [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the counties:
 >
 > Show R code
 >
@@ -1766,7 +1899,7 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > &\approx 0.377
 > && \text{(divide)}
 > \end{aligned}
-> \tag{3.11}$$
+> \tag{3.14}$$
 >
 > and its [partial-pooling](#def-partial-pooling) estimate is
 >
@@ -1781,7 +1914,7 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > &\approx 1.111
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{3.12}$$
+> \tag{3.15}$$
 >
 > Aitkin County’s estimate moves most of the way from its own mean toward the overall mean. The same calculation for every county reproduces the estimates that `lme4` reports, apart from rounding in the computer:
 >
@@ -1849,19 +1982,19 @@ The weight $w_j$ increases with the group size $n_j$: large groups keep estimate
 > >
 > > Figure 3.4: [Partial pooling](#def-partial-pooling) moves the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of counties with few houses toward the overall mean. Each dot is one county’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level, which is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its estimated mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level.
 
-The weight $w_j$ is not arbitrary: even without the normality assumptions, it is the best choice among predictors that move $\bar{y}_j$ toward $\mu$ by a fixed fraction.
+The weight $w_j$ is not arbitrary: even without the normality assumptions, it is the best choice among [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) that move ${{\bar{y}}_{j}}$ toward $\mu$ by a constant [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of the way.
 
 > **NOTE:**
 >
 > **Lemma 3.1 (The partial-pooling weight minimizes the mean squared error)** In the [random-intercept model](#def-one-way-re) with known overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and known [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma_\alpha^2 > 0$ and $\sigma^2> 0$, whose [random effects](#def-random-effect) and [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) need not be [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), let ${{\bar{y}}_{j}}$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the ${n_{j}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $j$. For each constant $c$, consider the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of the group’s mean $\mu_j = \mu+ \alpha_j$ that moves from $\mu$ toward ${{\bar{y}}_{j}}$ by the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) $c$ of the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between them:
 >
 > $$\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} \stackrel{\text{def}}{=}\mu+ c {\mathopen{}\left({{\bar{y}}_{j}} - \mu\right)\mathclose{}}
-> \tag{3.13}$$
+> \tag{3.16}$$
 >
 > The [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) ${\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathopen{}\left(\hat{\mu}_j\mathopen{}\left(c\right)\mathclose{} - \mu_j\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$ of this predictor is smallest when $c$ is the [partial-pooling](#def-partial-pooling) weight $w_j$ in [Equation 3.5](#eq-partial-pooling-precision-weight), which also equals the variance $\sigma_\alpha^2$ of the random effects divided by its [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with the variance $\sigma^2/ {n_{j}}$ of the group’s average error:
 >
 > $$w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
-> \tag{3.14}$$
+> \tag{3.17}$$
 
 > **NOTE:**
 >
@@ -1880,7 +2013,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
 > \\ &\quad \text{(collect the } \alpha_j \text{ terms)}
 > \end{aligned}
-> \tag{3.15}$$
+> \tag{3.18}$$
 >
 > Both terms have mean 0, so the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) is the variance of this error:
 >
@@ -1895,7 +2028,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &= {\mathopen{}\left(c - 1\right)\mathclose{}}^{2} \sigma_\alpha^2 + c^2 \frac{\sigma^2}{{n_{j}}}
 > \\ &\quad \text{(variances of } \alpha_j \text{ and } {{\bar{\epsilon}}_{j}} \text{)}
 > \end{aligned}
-> \tag{3.16}$$
+> \tag{3.19}$$
 >
 > To minimize it, we set its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $c$ to 0:
 >
@@ -1918,7 +2051,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > c &= \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{3.17}$$
+> \tag{3.20}$$
 >
 > The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative), $2\sigma_\alpha^2 + 2\sigma^2/ {n_{j}}$, is positive for every $c$, so this value of $c$ is the only [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum).
 >
@@ -1935,11 +2068,11 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > &\stackrel{\text{def}}{=}w_j
 > && \text{(definition of } w_j \text{)}
 > \end{aligned}
-> \tag{3.18}$$
+> \tag{3.21}$$
 
 > **NOTE:**
 >
-> **Example 3.7 (Mean squared errors for Aitkin County)** Use the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 3.6](#exm-radon-shrinkage) as if they were the true values. The proof of [Lemma 3.1](#lem-partial-pooling-blp) then gives the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of each [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction):
+> **Example 3.8 (Mean squared errors for Aitkin County)** Use the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from [Example 3.7](#exm-radon-shrinkage) as if they were the true values. The proof of [Lemma 3.1](#lem-partial-pooling-blp) then gives the [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of each [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction):
 >
 > $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(c\right)\mathclose{}}
@@ -1948,7 +2081,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &= (c - 1)^2 \cdot 0.0886 + c^2 \cdot \frac{0.587}{4}
 > && \text{(substitute)}
 > \end{aligned}
-> \tag{3.19}$$
+> \tag{3.22}$$
 >
 > Show R code
 >
@@ -1965,7 +2098,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > #> 0.0886057 0.1467157 0.0552429
 > ```
 >
-> [Table 3.1](#tbl-partial-pooling-blp) has its value for three choices of $c$, and [Figure 3.5](#fig-partial-pooling-blp) draws it for every $c$ from 0 to 1.
+> [Table 3.2](#tbl-partial-pooling-blp) has its value for three choices of $c$, and [Figure 3.5](#fig-partial-pooling-blp) draws it for every $c$ from 0 to 1.
 >
 > > **NOTE:**
 > >
@@ -1975,7 +2108,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > > | [No pooling](#def-no-pooling) | 1 | $0.1467$ |
 > > | [Partial pooling](#def-partial-pooling) | $\frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}} \approx 0.377$ | $0.0552$ |
 > >
-> > Table 3.1: [Mean squared errors](https://morrison-lab.github.io/sds/estimation.html#def-mse) of three [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in Aitkin County.
+> > Table 3.2: [Mean squared errors](https://morrison-lab.github.io/sds/estimation.html#def-mse) of three [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in Aitkin County.
 >
 > > **NOTE:**
 > >
@@ -2004,7 +2137,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > >
 > > Figure 3.5: [Mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of a [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of Aitkin County’s [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level, by the weight $c$ that it gives to the county’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
 >
-> The [partial-pooling](#def-partial-pooling) weight matches the $w_j \approx 0.377$ of [Example 3.6](#exm-radon-shrinkage), and its mean squared error is smaller than that of either extreme.
+> The [partial-pooling](#def-partial-pooling) weight matches the $w_j \approx 0.377$ of [Example 3.7](#exm-radon-shrinkage), and its mean squared error is smaller than that of either extreme.
 
 # 4 Adding predictors to a multilevel model
 
@@ -2014,15 +2147,15 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 
 > **TIP:**
 >
-> Richard McElreath’s [*Multilevel Model Expansion*](https://www.youtube.com/watch?v=Nv2rm1s9q6I) (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) [\[12\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Multilevel Model Expansion*](https://www.youtube.com/watch?v=Nv2rm1s9q6I) (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) [\[14\]](#ref-mcelreath2026rethinking).
 
-[Covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) enter a multilevel model as [fixed effects](#def-fixed-effect), and their coefficients can also vary by group [\[13, Ch. 12\]](#ref-gelman2006data).
+[Covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) enter a multilevel model as [fixed effects](#def-fixed-effect), and their coefficients can also vary by group [\[15, Ch. 12\]](#ref-gelman2006data).
 
 > **NOTE:**
 >
 > **Definition 4.1 (Varying-intercept model)**
 >
-> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and gives all groups the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1}$ [\[13, Ch. 12\]](#ref-gelman2006data):
+> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and gives all groups the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1}$ [\[15, Ch. 12\]](#ref-gelman2006data):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \beta_{1} x_{ij} + \epsilon_{ij}
 > \tag{4.1}$$
@@ -2108,7 +2241,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 4.2 (Varying-intercept, varying-slope model)**
 >
-> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept, varying-slope model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and its own [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1} + \gamma_j$ [\[13, Ch. 13\]](#ref-gelman2006data):
+> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept, varying-slope model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and its own [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1} + \gamma_j$ [\[15, Ch. 13\]](#ref-gelman2006data):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \mathopen{}\left(\beta_{1} + \gamma_j\right)\mathclose{} x_{ij} + \epsilon_{ij}
 > \tag{4.3}$$
@@ -2180,7 +2313,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 4.3 (Group-level predictor)**
 >
-> A **group-level predictor** is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that has the same value, $u_j$, for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$ [\[13, Ch. 12\]](#ref-gelman2006data):
+> A **group-level predictor** is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that has the same value, $u_j$, for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$ [\[15, Ch. 12\]](#ref-gelman2006data):
 >
 > $$x_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
 > \tag{4.4}$$
@@ -2263,7 +2396,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 5.1 (Generalized linear mixed model, GLMM)**
 >
-> A **generalized linear mixed model** (**GLMM**) is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with [random effects](#def-random-effect) added to its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[2, Ch. 11\]](#ref-dobson4e), [\[13, Ch. 14\]](#ref-gelman2006data), [\[20\]](#ref-wikipedia_generalized_linear_mixed_model), [\[21\]](#ref-wikipedia_glmm).
+> A **generalized linear mixed model** (**GLMM**) is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with [random effects](#def-random-effect) added to its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[2, Ch. 11\]](#ref-dobson4e), [\[15, Ch. 14\]](#ref-gelman2006data), [\[22\]](#ref-wikipedia_generalized_linear_mixed_model), [\[23\]](#ref-wikipedia_glmm).
 
 For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with [random intercept terms](#def-one-way-re), the [GLMM](#def-glmm) is
 
@@ -2272,7 +2405,7 @@ $${\operatorname{log}\mathopen{}\left\{\frac{\pi_{ij}}{1 - \pi_{ij}}\right\}\mat
 \alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}
 \tag{5.1}$$
 
-[\[2, Ch. 11\]](#ref-dobson4e), [\[13, Ch. 14\]](#ref-gelman2006data). Each group’s [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are multiplied by ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$, so about 95% of groups have odds within a factor of ${\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}$ of the odds for a typical group [\[1\]](#ref-rocke2021epi204).
+[\[2, Ch. 11\]](#ref-dobson4e), [\[15, Ch. 14\]](#ref-gelman2006data). Each group’s [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are multiplied by ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$, so about 95% of groups have odds within a factor of ${\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}$ of the odds for a typical group [\[1\]](#ref-rocke2021epi204).
 
 > **NOTE:**
 >
@@ -2311,7 +2444,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > $$g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{6.1}$$
 >
-> [\[22\]](#ref-gallis2020xtgeebcv).
+> [\[24\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2373,7 +2506,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 6.2 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[22\]](#ref-gallis2020xtgeebcv).
+> **Definition 6.2 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[24\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2423,7 +2556,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > $${\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{6.2}$$
 >
-> [\[22\]](#ref-gallis2020xtgeebcv).
+> [\[24\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2457,11 +2590,11 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{6.3}$$
 >
-> [\[22\]](#ref-gallis2020xtgeebcv).
+> [\[24\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
-> **Example 6.4 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[23\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
+> **Example 6.4 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[25\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
 >
 > Show R code
 >
@@ -2552,7 +2685,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{6.5}$$
 >
-> [\[4, p. 281\]](#ref-vittinghoff2e), [\[24\]](#ref-liang1986longitudinal).
+> [\[4, p. 281\]](#ref-vittinghoff2e), [\[26\]](#ref-liang1986longitudinal).
 
 > **NOTE:**
 >
@@ -2625,7 +2758,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> *Remark 6.1* (Robust standard errors need many clusters). GEE software reports a robust (“sandwich”) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default, which uses the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each cluster instead of trusting the [working correlation](#def-working-correlation). If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other, the model for the mean is correct, and there are many clusters, then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid even if the [working correlation](#def-working-correlation) is wrong [\[22\]](#ref-gallis2020xtgeebcv). With fewer than 30 to 40 clusters, the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small, so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) are rejected too often [\[22\]](#ref-gallis2020xtgeebcv). The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds, so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in [Figure 6.4](#fig-gee) are probably too narrow.
+> *Remark 6.1* (Robust standard errors need many clusters). GEE software reports a robust (“sandwich”) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default, which uses the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each cluster instead of trusting the [working correlation](#def-working-correlation). If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other, the model for the mean is correct, and there are many clusters, then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid even if the [working correlation](#def-working-correlation) is wrong [\[24\]](#ref-gallis2020xtgeebcv). With fewer than 30 to 40 clusters, the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small, so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) are rejected too often [\[24\]](#ref-gallis2020xtgeebcv). The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds, so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in [Figure 6.4](#fig-gee) are probably too narrow.
 
 > **NOTE:**
 >
@@ -2701,28 +2834,30 @@ For more, see:
   - [Stan](https://mc-stan.org/), the sampler behind the `rstanarm` package used in this chapter
   - [`rstanarm`](https://mc-stan.org/rstanarm/), which fits multilevel [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with Stan using `lme4`-style formulas
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples
+- Two crossed factors:
+  - [Lecture 16](https://artowen.su.domains/courses/305a-2627/lec16_bayesandcrossed.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/), on which [mean square](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-mean-squares) to divide by in each F statistic when one factor has [fixed effects](#def-fixed-effect) and the other has [random effects](#def-random-effect)
 - Books:
   - Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 11, on clustered and longitudinal data
   - Vittinghoff et al. [\[4\]](#ref-vittinghoff2e) [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)
-  - Gelman and Hill [\[13\]](#ref-gelman2006data)
-  - Jiang and Nguyen [\[25\]](#ref-jiming2021)
+  - Gelman and Hill [\[15\]](#ref-gelman2006data)
+  - Jiang and Nguyen [\[27\]](#ref-jiming2021)
     - by UC Davis Statistics Professor and GGE faculty member [Jiming Jiang](https://www.stat.ucdavis.edu/~jiang/)
-  - Faraway [\[26\]](#ref-faraway2016extending)
-  - McCulloch et al. [\[27\]](#ref-mcculloch2008generalized)
-  - Hedeker and Gibbons [\[28\]](#ref-hedeker2006)
-  - Wakefield [\[29\]](#ref-wakefield2013)
-  - Zuur [\[30\]](#ref-zuur2009)
-  - Diggle et al. [\[31\]](#ref-DigglePeter2013AoLD)
-  - Fitzmaurice et al. [\[32\]](#ref-fitzmaurice2012)
+  - Faraway [\[28\]](#ref-faraway2016extending)
+  - McCulloch et al. [\[29\]](#ref-mcculloch2008generalized)
+  - Hedeker and Gibbons [\[30\]](#ref-hedeker2006)
+  - Wakefield [\[31\]](#ref-wakefield2013)
+  - Zuur [\[32\]](#ref-zuur2009)
+  - Diggle et al. [\[33\]](#ref-DigglePeter2013AoLD)
+  - Fitzmaurice et al. [\[34\]](#ref-fitzmaurice2012)
     - The [book’s website](https://content.sph.harvard.edu/fitzmaur/ala2e/) has the datasets, lecture slides, and example programs in SAS, Stata, and R.
-  - Fitzmaurice et al. [\[33\]](#ref-fitzmaurice2009)
-  - Gałecki and Burzykowski [\[34\]](#ref-galecki2013)
-  - Congdon [\[35\]](#ref-congdon2020)
-  - Molenberghs and Verbeke [\[36\]](#ref-molenberghs2005)
-  - Verbeke and Molenberghs [\[37\]](#ref-VerbekeGeert2000LMMf)
-  - Alday et al. [\[38\]](#ref-alday_embrace_uncertainty)
+  - Fitzmaurice et al. [\[35\]](#ref-fitzmaurice2009)
+  - Gałecki and Burzykowski [\[36\]](#ref-galecki2013)
+  - Congdon [\[37\]](#ref-congdon2020)
+  - Molenberghs and Verbeke [\[38\]](#ref-molenberghs2005)
+  - Verbeke and Molenberghs [\[39\]](#ref-VerbekeGeert2000LMMf)
+  - Alday et al. [\[40\]](#ref-alday_embrace_uncertainty)
     - This free online book fits [mixed models](#def-mixed-model) in Julia, with the `MixedModels.jl` package. One of its authors, Douglas Bates, is also an author of `lme4`.
-  - Jewell and Hubbard [\[39\]](#ref-jewell2016analysis)
+  - Jewell and Hubbard [\[41\]](#ref-jewell2016analysis)
     - by UC Berkeley professors
 
 # References
@@ -2757,129 +2892,137 @@ D. Bates, M. Mächler, B. Bolker, and S. Walker, “Fitting linear mixed-effects
 
 \[8\]
 
-W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+Wikipedia contributors, “Random effects model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Random_effects_model>
 
 \[9\]
 
-Wiktionary contributors, “Two-way — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/two-way>
+Wikipedia contributors, “Intraclass correlation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Intraclass_correlation>
 
 \[10\]
 
-Wiktionary contributors, “Crossed — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/crossed>
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
 
 \[11\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Two-way — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/two-way>
 
 \[12\]
 
-R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
+Wiktionary contributors, “Crossed — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/crossed>
 
 \[13\]
 
-A. Gelman and J. Hill, *Data analysis using regression and multilevel/hierarchical models*. in Analytical methods for social research. Cambridge, MA: Cambridge University Press, 2007.
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[14\]
 
-B. Goodrich, J. Gabry, I. Ali, and S. Brilleman, *rstanarm: Bayesian applied regression modeling via Stan*. 2024. Available: <https://mc-stan.org/rstanarm/>
+R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
 
 \[15\]
 
-Wiktionary contributors, “Complete — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complete>
+A. Gelman and J. Hill, *Data analysis using regression and multilevel/hierarchical models*. in Analytical methods for social research. Cambridge, MA: Cambridge University Press, 2007.
 
 \[16\]
 
-Wiktionary contributors, “Pooling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/pooling>
+B. Goodrich, J. Gabry, I. Ali, and S. Brilleman, *rstanarm: Bayesian applied regression modeling via Stan*. 2024. Available: <https://mc-stan.org/rstanarm/>
 
 \[17\]
 
-Wiktionary contributors, “No — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/no>
+Wiktionary contributors, “Complete — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complete>
 
 \[18\]
 
-Wiktionary contributors, “Partial — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/partial>
+Wiktionary contributors, “Pooling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/pooling>
 
 \[19\]
 
-Wiktionary contributors, “Shrinkage — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/shrinkage>
+Wiktionary contributors, “No — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/no>
 
 \[20\]
 
-Wikipedia contributors, “Generalized linear mixed model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_mixed_model>
+Wiktionary contributors, “Partial — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/partial>
 
 \[21\]
 
-Wikipedia contributors, “GLMM — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/GLMM>
+Wiktionary contributors, “Shrinkage — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/shrinkage>
 
 \[22\]
 
-J. A. Gallis, F. Li, and E. L. Turner, “Xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials,” *The Stata Journal*, vol. 20, no. 2, pp. 363–381, 2020, doi: [10.1177/1536867X20931001](https://doi.org/10.1177/1536867X20931001).
+Wikipedia contributors, “Generalized linear mixed model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_mixed_model>
 
 \[23\]
 
-U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
+Wikipedia contributors, “GLMM — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/GLMM>
 
 \[24\]
 
-K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
+J. A. Gallis, F. Li, and E. L. Turner, “Xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials,” *The Stata Journal*, vol. 20, no. 2, pp. 363–381, 2020, doi: [10.1177/1536867X20931001](https://doi.org/10.1177/1536867X20931001).
 
 \[25\]
 
-J. Jiang and T. Nguyen, *Linear and generalized linear mixed models and their applications*, Second edition. in Springer series in statistics. New York, NY: Springer, 2021. doi: [10.1007/978-1-0716-1282-8](https://doi.org/10.1007/978-1-0716-1282-8).
+U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
 
 \[26\]
 
-J. J. Faraway, *Extending the linear model with r: Generalized linear, mixed effects and nonparametric regression models*, 2nd ed. Chapman; Hall/CRC, 2016. doi: [10.1201/9781315382722](https://doi.org/10.1201/9781315382722).
+K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
 
 \[27\]
 
-C. E. McCulloch, Searle Shayle R, and J. M. Neuhaus, *Generalized, linear, and mixed models*, 2nd ed., vol. 651. John Wiley & Sons, 2008.
+J. Jiang and T. Nguyen, *Linear and generalized linear mixed models and their applications*, Second edition. in Springer series in statistics. New York, NY: Springer, 2021. doi: [10.1007/978-1-0716-1282-8](https://doi.org/10.1007/978-1-0716-1282-8).
 
 \[28\]
 
-D. R. Hedeker and R. D. Gibbons, *Longitudinal data analysis*. in Wiley series in probability and statistics. Hoboken, N.J: Wiley-Interscience, 2006.
+J. J. Faraway, *Extending the linear model with r: Generalized linear, mixed effects and nonparametric regression models*, 2nd ed. Chapman; Hall/CRC, 2016. doi: [10.1201/9781315382722](https://doi.org/10.1201/9781315382722).
 
 \[29\]
 
-Jon. Wakefield, *Bayesian and frequentist regression methods*, 1st ed. 2013. in Springer series in statistics. New York, NY: Springer New York, 2013.
+C. E. McCulloch, Searle Shayle R, and J. M. Neuhaus, *Generalized, linear, and mixed models*, 2nd ed., vol. 651. John Wiley & Sons, 2008.
 
 \[30\]
 
-A. F. Zuur, *Mixed effects models and extensions in ecology with r*. in Statistics for biology and health. New York ; Springer, 2009.
+D. R. Hedeker and R. D. Gibbons, *Longitudinal data analysis*. in Wiley series in probability and statistics. Hoboken, N.J: Wiley-Interscience, 2006.
 
 \[31\]
 
-P. Diggle, S. Zeger, P. Heagerty, and K.-Y. Liang, *Analysis of longitudinal data*, Second edition., vol. 25. in Oxford statistical science series, vol. 25. United Kingdom: Oxford University Press, 2013, pp. xv–xv.
+Jon. Wakefield, *Bayesian and frequentist regression methods*, 1st ed. 2013. in Springer series in statistics. New York, NY: Springer New York, 2013.
 
 \[32\]
 
-G. M. Fitzmaurice, N. M. Laird, and J. H. Ware, *Applied longitudinal analysis*, 2nd ed., vol. 998. in Wiley series in probability and statistics, vol. 998. Chicester: Wiley, 2012. doi: [10.1002/9781119513469](https://doi.org/10.1002/9781119513469).
+A. F. Zuur, *Mixed effects models and extensions in ecology with r*. in Statistics for biology and health. New York ; Springer, 2009.
 
 \[33\]
 
-G. M. Fitzmaurice, M. Davidian, G. Verbeke, and G. Molenberghs, *Longitudinal data analysis*. in Chapman & hall/CRC handbooks of modern statistical methods. Boca Raton: CRC Press, 2009. doi: [10.1201/9781420011579](https://doi.org/10.1201/9781420011579).
+P. Diggle, S. Zeger, P. Heagerty, and K.-Y. Liang, *Analysis of longitudinal data*, Second edition., vol. 25. in Oxford statistical science series, vol. 25. United Kingdom: Oxford University Press, 2013, pp. xv–xv.
 
 \[34\]
 
-A. T. Gałecki and Tomasz. Burzykowski, *Linear mixed-effects models using R : A step-by-step approach*. in Springer texts in statistics. New York, NY: Springer, 2013. doi: [10.1007/978-1-4614-3900-4](https://doi.org/10.1007/978-1-4614-3900-4).
+G. M. Fitzmaurice, N. M. Laird, and J. H. Ware, *Applied longitudinal analysis*, 2nd ed., vol. 998. in Wiley series in probability and statistics, vol. 998. Chicester: Wiley, 2012. doi: [10.1002/9781119513469](https://doi.org/10.1002/9781119513469).
 
 \[35\]
 
-P. D. Congdon, *Bayesian hierarchical models: With applications using R, second edition*, 2nd edition. Milton: CRC Press, 2020.
+G. M. Fitzmaurice, M. Davidian, G. Verbeke, and G. Molenberghs, *Longitudinal data analysis*. in Chapman & hall/CRC handbooks of modern statistical methods. Boca Raton: CRC Press, 2009. doi: [10.1201/9781420011579](https://doi.org/10.1201/9781420011579).
 
 \[36\]
 
-Geert. Molenberghs and Geert. Verbeke, *Models for discrete longitudinal data*. in Springer series in statistics. New York: Springer Science+Business Media, Inc., 2005. doi: [10.1007/0-387-28980-1](https://doi.org/10.1007/0-387-28980-1).
+A. T. Gałecki and Tomasz. Burzykowski, *Linear mixed-effects models using R : A step-by-step approach*. in Springer texts in statistics. New York, NY: Springer, 2013. doi: [10.1007/978-1-4614-3900-4](https://doi.org/10.1007/978-1-4614-3900-4).
 
 \[37\]
 
-G. Verbeke and G. Molenberghs, *Linear mixed models for longitudinal data*, 1st ed. in Springer series in statistics. New York, NY: SpringerLink (Online service); Springer, 2000. doi: [10.1007/978-1-4419-0300-6](https://doi.org/10.1007/978-1-4419-0300-6).
+P. D. Congdon, *Bayesian hierarchical models: With applications using R, second edition*, 2nd edition. Milton: CRC Press, 2020.
 
 \[38\]
 
-P. Alday, R. Kliegl, and D. Bates, “Embrace uncertainty: Mixed-effects models with Julia.” Available: <https://embraceuncertaintybook.com/>
+Geert. Molenberghs and Geert. Verbeke, *Models for discrete longitudinal data*. in Springer series in statistics. New York: Springer Science+Business Media, Inc., 2005. doi: [10.1007/0-387-28980-1](https://doi.org/10.1007/0-387-28980-1).
 
 \[39\]
+
+G. Verbeke and G. Molenberghs, *Linear mixed models for longitudinal data*, 1st ed. in Springer series in statistics. New York, NY: SpringerLink (Online service); Springer, 2000. doi: [10.1007/978-1-4419-0300-6](https://doi.org/10.1007/978-1-4419-0300-6).
+
+\[40\]
+
+P. Alday, R. Kliegl, and D. Bates, “Embrace uncertainty: Mixed-effects models with Julia.” Available: <https://embraceuncertaintybook.com/>
+
+\[41\]
 
 N. P. Jewell and A. E. Hubbard, *Analysis of longitudinal studies in epidemiology*. in Chapman & hall/CRC texts in statistical science. Taylor & Francis, 2016. Available: <https://books.google.com/books?id=-LoLPQAACAAJ>
 

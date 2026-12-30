@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-30: 19:34:17 (UTC)
+Last modified: 2026-12-30: 22:26:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -693,16 +693,18 @@ In the age–BMI models for baseline LDL, statin use ($U$) only split the plots.
 
 As an alternative to the age–BMI models fit previously, we can model LDL as a function of BMI, stratifying by statin use (i.e., fitting a separate intercept and BMI slope for each statin group). We omit age from this stratified specification to keep it simple and focus on how the BMI–LDL relationship differs by statin use; age could be added back as an additional covariate if desired.
 
-$${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
-\beta_{no} (1-v) + \beta_{no,B}\, b(1-v) +
-\beta_{yes} v + \beta_{yes,B}\, bv
+$${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
+\gamma_{\text{no}} (1-v) + \gamma_{B,\text{no}}\, b (1-v) +
+\gamma_{\text{yes}} v + \gamma_{B,\text{yes}}\, b v
 \tag{1.5}$$
 
-Equivalently, we can fit the same model using reference (indicator) coding, with an overall intercept, a main effect for statin use, a BMI slope, and a statin–BMI [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
+Here $Y$ is LDL. We can [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the same model using reference coding, also called [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) coding, with an overall [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), a main effect for statin use, a BMI [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), and a statin–BMI [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 
-$${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
+$${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 \beta_0 + \beta_V\, v + \beta_B\, b + \beta_{VB}\, (v \cdot b)
 \tag{1.6}$$
+
+[Proposition: The stratified model is the interaction model with other coefficients](../chapters/Linear-models-overview.llms.md#prp-stratified-interaction) states the same relation for the birthweight models. Its proof also applies here, with statin use $V$ in place of sex and BMI $B$ in place of age: each statin group has its own line, and matching the lines gives the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of one model from those of the other.
 
 > **NOTE:**
 >
@@ -759,6 +761,240 @@ $${\mathbb{E}\mathopen{}\left[LDL|B=b, V=v\right]\mathclose{}} =
 > | statins (yes) × BMI |    -0.72    |
 >
 > Table 1.5: Regression parameter estimates for [Model 1.6](#eq-hers-strat-interact)
+
+## 1.5 Predictions after rescaling covariates
+
+Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), measuring it in another unit, or choosing another [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) changes the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model. None of these changes affects a [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), because each one multiplies the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) by an [invertible matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix).
+
+> **NOTE:**
+>
+> **Theorem 1.1 (The estimated coefficients after an invertible change of the covariates are the inverse matrix times the original estimates)** In a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of $n$ [observed outcomes](https://morrison-lab.github.io/pds/random-variables.html#def-realization), and let $\mathbf{X}$ be the $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix). Suppose that $\mathbf{X}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be the [ordinary least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) from the design matrix $\mathbf{X}$. Let $\mathbf{M}$ be an [invertible matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix) with $p$ rows and $p$ columns, and let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ be the ordinary least squares estimate from the design matrix $\mathbf{X}\mathbf{M}$.
+>
+> The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{M}$ times $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+>
+> $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}}_{p \times 1} = \underbrace{{\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1}}_{p \times p} \, \underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{p \times 1}
+> \tag{1.7}$$
+
+> **NOTE:**
+>
+> *Proof*. First we show that $\mathbf{X}\mathbf{M}$ has [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), so that it has an [ordinary least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) that solves $\mathbf{X}\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Since $\mathbf{X}$ has full column rank, $\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Since $\mathbf{M}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Only the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector) solves the first equation, so $\mathbf{X}\mathbf{M}$ has full column rank.
+>
+> Then we compute $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$:
+>
+> $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}
+> &= {\mathopen{}\left({\mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}}^{\top} \mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}\right)\mathclose{}}^{-1} \, {\mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(ordinary least squares estimate)}
+> \\ &= {\mathopen{}\left({\mathbf{M}}^{\top} \, {\mathbf{X}}^{\top} \mathbf{X} \, \mathbf{M}\right)\mathclose{}}^{-1} \, {\mathbf{M}}^{\top} \, {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(transpose of a product)}
+> \\ &= {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \, {\mathopen{}\left({\mathbf{M}}^{\top}\right)\mathclose{}}^{-1} \, {\mathbf{M}}^{\top} \, {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(inverse of a product)}
+> \\ &= {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \, {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(an inverse times its matrix is the identity matrix)}
+> \\ &= {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> \\ &\quad \text{(ordinary least squares estimate)}
+> \end{aligned}
+> \tag{1.8}$$
+>
+> These steps use the rules for [the transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-transposes.html#thm-transpose-product) and for [the inverse of a product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-inverse-product).
+
+> **NOTE:**
+>
+> **Example 1.2 (Changing the reference level for statin use)**
+>
+> [Example 1.1](#exm-hers-lincom) [fits](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) one model twice, first with no statin use as the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level), and then with statin use as the reference level. The second fit replaces the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $v$ of statin use with the indicator $1 - v$ of no statin use. This change multiplies each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) by an [invertible matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix) $\mathbf{M}$:
+>
+> $$\underbrace{\begin{pmatrix}1 & h & v & hv\end{pmatrix}}_{1 \times 4} \, \underbrace{\begin{pmatrix}1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1\end{pmatrix}}_{\mathbf{M}: \, 4 \times 4}
+> = \underbrace{\begin{pmatrix}1 & h & 1 - v & h(1 - v)\end{pmatrix}}_{1 \times 4}
+> \tag{1.9}$$
+>
+> Making the change twice gives back the original design matrix, so $\mathbf{M}$ is its own [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). According to [Theorem 1.1](#thm-ols-invertible-change), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hormone therapy [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in the second fit is the second entry of $\mathbf{M}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which is $\hat{\beta}_H + \hat{\beta}_{HV}$. That [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the effect among statin users in [Equation 1.4](#eq-hers-lincom).
+>
+> This code compares $\mathbf{M}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the second fit:
+>
+> Show R code
+>
+> ``` downlit
+> level_change_entries <- c(
+>   1, 0, 0, 0,
+>   0, 1, 0, 0,
+>   1, 0, -1, 0,
+>   0, 1, 0, -1
+> )
+> level_change <- matrix(level_change_entries, nrow = 4)
+> estimates_by_theorem <- drop(level_change %*% coef(hers_ht))
+> estimates_refit <- coef(hers_ht_users)
+> tibble::tibble(theorem = estimates_by_theorem, refit = estimates_refit)
+> ```
+>
+> The two columns are equal, and the second line is the hormone therapy coefficient, -11.5 mg/dL.
+
+> **NOTE:**
+>
+> **Proposition 1.1 (The estimated mean at each covariate pattern is the same after an invertible change of the covariates)** Suppose that the conditions of [Theorem 1.1](#thm-ols-invertible-change) hold. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the original model, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}= {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be the same pattern in the new model.
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ in the new model is equal to the estimated mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in the original model:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> \tag{1.10}$$
+
+> **NOTE:**
+>
+> *Proof*. The [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the new [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) for the pattern $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M}$, which is the [transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$. We compute the new [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean:
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}
+> && \text{(dot product as a matrix product)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M} \, \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}
+> && \text{(transpose of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\text{)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M} \, {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(the new estimate)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(a matrix times its inverse)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(matrix product as a dot product)}
+> \end{aligned}
+> \tag{1.11}$$
+>
+> The third row uses [Equation 1.7](#eq-ols-invertible-change).
+
+> **NOTE:**
+>
+> **Theorem 1.2 (The estimated standard error of each estimated mean is the same after an invertible change of the covariates)** Suppose that the conditions of [Proposition 1.1](#prp-mean-invertible-change) hold, and that the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is larger than the number $p$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+>
+> The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}$ in the new model is equal to the estimated standard error ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ in the original model:
+>
+> $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}} = {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> \tag{1.12}$$
+
+> **NOTE:**
+>
+> *Proof*. According to [Proposition 1.1](#prp-mean-invertible-change), the two models have the same [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value). They then have the same [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) $\operatorname{RSS}$. They also have the same numbers $n$ and $p$, so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2 = \operatorname{RSS}/ (n- p)$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$ is the same.
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) is $\hat{\sigma}^2 {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}$ in the original model. In the new model, $\mathbf{X}\mathbf{M}$ takes the place of $\mathbf{X}$. The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of an estimated [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is a [quadratic form](../chapters/linear-models-inference.llms.md#thm-est-se-mean) in the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern):
+>
+> $$\begin{aligned}
+> {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
+> &= \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} {\mathopen{}\left({\mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}}^{\top} \mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
+> \\ &\quad \text{(quadratic form)}
+> \\ &= \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M} \, {\mathopen{}\left({\mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}}^{\top} \mathopen{}\left(\mathbf{X}\mathbf{M}\right)\mathclose{}\right)\mathclose{}}^{-1} \, {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> \\ &\quad \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\text{)}
+> \\ &= \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M} \, {\mathopen{}\left({\mathbf{M}}^{\top} \, {\mathbf{X}}^{\top} \mathbf{X} \, \mathbf{M}\right)\mathclose{}}^{-1} \, {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> \\ &\quad \text{(transpose of a product)}
+> \\ &= \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{M} \, {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \, {\mathopen{}\left({\mathbf{M}}^{\top}\right)\mathclose{}}^{-1} \, {\mathbf{M}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> \\ &\quad \text{(inverse of a product)}
+> \\ &= \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> \\ &\quad \text{(each matrix times its inverse)}
+> \\ &= {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
+> \\ &\quad \text{(quadratic form in the original model)}
+> \end{aligned}
+> \tag{1.13}$$
+>
+> Neither estimated standard error is negative, so taking the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of both sides gives [Equation 1.12](#eq-se-invertible-change).
+
+> **NOTE:**
+>
+> **Corollary 1.1 (The confidence interval for each mean is the same after an invertible change of the covariates)** Suppose that the conditions of [Theorem 1.2](#thm-se-invertible-change) hold in a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form). Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the 0.975 [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
+>
+> According to [Theorem 1.2](#thm-se-invertible-change), the 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the same in both models:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}
+> = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> \tag{1.14}$$
+
+> **NOTE:**
+>
+> *Proof*. Each side is the [interval for a mean](../chapters/linear-models-inference.llms.md#thm-ci-mean) in one of the models. The two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are equal because of [Equation 1.10](#eq-mean-invertible-change). The two [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are equal because of [Equation 1.12](#eq-se-invertible-change). The [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
+
+> **NOTE:**
+>
+> **Corollary 1.2 (The prediction interval for each new observation is the same after an invertible change of the covariates)** Suppose that the conditions of [Corollary 1.1](#cor-ci-invertible-change) hold. Let $Y^*$ be a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) with the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that the models were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to.
+>
+> According to [Theorem 1.2](#thm-se-invertible-change), the 95% [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for $Y^*$ is the same in both models:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}
+> = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> \tag{1.15}$$
+
+> **NOTE:**
+>
+> *Proof*. Each side is the [interval for a new observation](../chapters/linear-models-inference.llms.md#thm-prediction-interval) in one of the models. The two centers are equal because of [Equation 1.10](#eq-mean-invertible-change), and the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
+>
+> The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two terms:
+>
+> $$\begin{aligned}
+> {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
+> &= \hat{\sigma}^2 \mathopen{}\left(1 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+> && \text{(prediction error)}
+> \\
+> &= \hat{\sigma}^2 + \hat{\sigma}^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
+> && \text{(distribute)}
+> \\
+> &= \hat{\sigma}^2 + {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(estimated mean)}
+> \end{aligned}
+> \tag{1.16}$$
+>
+> The proof of [Theorem 1.2](#thm-se-invertible-change) shows that both terms are the same in the new model.
+
+> **NOTE:**
+>
+> **Example 1.3 (Centering age and BMI in the interaction model)**
+>
+> In [Model 1.2](#eq-hers-interact), the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of BMI is the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for BMI at age 0. Subtracting 65 years from age and 25 kg/m² from BMI makes it the slope at age 65. These subtractions multiply each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) by one $4 \times 4$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix):
+>
+> $$\begin{aligned}
+> &\begin{pmatrix}1 & a & b & ab\end{pmatrix} \begin{pmatrix}1 & -65 & -25 & 1625 \\ 0 & 1 & 0 & -25 \\ 0 & 0 & 1 & -65 \\ 0 & 0 & 0 & 1\end{pmatrix}
+> \\ &= \begin{pmatrix}1 & a - 65 & b - 25 & (a - 65)(b - 25)\end{pmatrix}
+> \end{aligned}
+> \tag{1.17}$$
+>
+> Adding 65 and 25 back gives the original design matrix, so this matrix is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix).
+>
+> This code computes the 95% [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for the LDL cholesterol of a new 70-year-old participant with a BMI of 30 kg/m², with and without centering:
+>
+> Show R code
+>
+> ``` downlit
+> hers_centered <- dplyr::mutate(
+>   hers,
+>   age_from_65 = age - 65,
+>   bmi_from_25 = BMI - 25
+> )
+> hers_lm2_centered <- lm(
+>   LDL ~ age_from_65 + bmi_from_25 + age_from_65:bmi_from_25,
+>   data = hers_centered
+> )
+> new_participant <- data.frame(
+>   age = 70,
+>   BMI = 30,
+>   age_from_65 = 5,
+>   bmi_from_25 = 5
+> )
+> pi_original <- predict(
+>   hers_lm2,
+>   newdata = new_participant,
+>   interval = "prediction"
+> )
+> pi_centered <- predict(
+>   hers_lm2_centered,
+>   newdata = new_participant,
+>   interval = "prediction"
+> )
+> pi_both <- rbind(pi_original, pi_centered)
+> rownames(pi_both) <- c("original", "centered")
+> pi_both
+> #>              fit     lwr     upr
+> #> original 144.999 71.0293 218.969
+> #> centered 144.999 71.0293 218.969
+> ```
+>
+> As [Corollary 1.2](#cor-pi-invertible-change) states, both models give the same [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value), 145 mg/dL, and the same [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), from 71 to 219 mg/dL.
 
 # 2 Comparing and checking the models
 

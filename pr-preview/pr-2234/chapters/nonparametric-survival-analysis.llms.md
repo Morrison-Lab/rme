@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 19:34:17 (UTC)
+Last modified: 2026-12-30: 22:26:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1788,7 +1788,7 @@ R provides a rich ecosystem of packages for survival analysis, ranging from core
 
 #### ggsurvfit
 
-**[`ggsurvfit`](https://danieldsjoberg.com/ggsurvfit/)** is a modern package for creating publication-ready survival plots using ggplot2.
+**[`ggsurvfit`](https://www.danieldsjoberg.com/ggsurvfit/)** is a modern package for creating publication-ready survival plots using ggplot2.
 
 - Developed by [Daniel D. Sjoberg](https://www.danieldsjoberg.com/) and collaborators
 - Seamlessly integrates with ggplot2, allowing full customization using familiar ggplot2 syntax
