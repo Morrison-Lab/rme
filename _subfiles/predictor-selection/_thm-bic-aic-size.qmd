@@ -5,8 +5,10 @@
 Suppose that several candidate models are [fitted](@sds:def-fitted-model) by [maximum likelihood](@sds:def-mle) to the same $\nobs$ [observations](@sds:def-observation),
 and that $\nobs$ is at least 8.
 The models do not need to be [nested](@sds:def-nested-regression-models).
-Let $p_a$ be the number of [parameters](@sds:def-population-parameter) in the model with the smallest [AIC](@sds:def-aic),
-and let $p_b$ be the number of parameters in the model with the smallest [BIC](@sds:def-bic).
+Let $p_a$ be the number of [parameters](@sds:def-population-parameter) in a model with the smallest [AIC](@sds:def-aic),
+and let $p_b$ be the number of parameters in a model with the smallest [BIC](@sds:def-bic).
+If several models tie for the smallest value,
+either choice can be any one of them.
 Then $p_b$ is no greater than $p_a$:
 
 $$p_b \le p_a$$ {#eq-bic-aic-size}

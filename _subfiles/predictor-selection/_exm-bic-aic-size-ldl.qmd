@@ -12,7 +12,7 @@ neither contains every [predictor](#def-predictors) of the other.
 because it needs only that the models share their `r nobs(models_ldl[[1]])` [observations](@sds:def-observation).
 [AIC](@sds:def-aic) chooses a model with `r size_aic_choice` [parameters](@sds:def-population-parameter),
 and [BIC](@sds:def-bic) chooses one with `r size_bic_choice`.
-Each parameter adds 2 to AIC,
-and it adds `r sprintf("%.2f", log(nobs(models_ldl[[1]])))` to BIC.
+Each parameter adds 2 to AIC
+and `r sprintf("%.2f", log(nobs(models_ldl[[1]])))` to BIC.
 
 :::

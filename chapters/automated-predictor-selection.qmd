@@ -117,9 +117,9 @@ and $n$ is the sample size.
 
 Lower values of AIC or BIC indicate a better model.
 With at least 8 [observations](@sds:def-observation), $\logf{\nobs}$ is greater than 2,
-so BIC adds more per [parameter](@sds:def-population-parameter) than AIC does.
-The [difference](@mds:def-signed-difference) grows with $\nobs$
+so BIC adds more per [parameter](@sds:def-population-parameter) than AIC does
 [@james2021islr2e, p. 234].
+The [difference](@mds:def-signed-difference) $\logf{\nobs} - 2$ grows with $\nobs$.
 
 {{< slidebreak >}}
 
