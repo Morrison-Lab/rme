@@ -7,7 +7,7 @@ tail_prob <- function(model) {
   pchisq(model$deviance, df = model$df.residual, lower.tail = FALSE)
 }
 null_p <- tail_prob(chd_null_grouped)
-null_p_text <- format.pval(null_p, digits = 2, eps = 0.001)
+stopifnot(null_p < 0.001)
 
 deviance_fits <- tibble::tribble(
   ~model, ~data, ~fit,

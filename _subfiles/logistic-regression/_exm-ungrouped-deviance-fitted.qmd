@@ -40,7 +40,7 @@ They equal the ungrouped [deviances](#def-deviance) in @tbl-ungrouped-deviance-f
 as @thm-ungrouped-deviance-fitted says.
 
 The grouped deviance shows that the intercept-only model fits badly.
-Its [p-value](@sds:def-p-value) is `r null_p_text`.
+Its [p-value](@sds:def-p-value) is less than 0.001.
 The ungrouped deviance of the same model is smaller than its [residual degrees of freedom](@sds:def-chi-square-dist),
 and the $\chi^2$ tail [probability](@pds:def-probability) is close to 1 for both models.
 An ungrouped deviance therefore cannot show that a model fits badly.
