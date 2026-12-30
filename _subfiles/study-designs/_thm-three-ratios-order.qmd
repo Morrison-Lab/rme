@@ -2,7 +2,7 @@
 #### The rate ratio lies between the risk ratio and the odds ratio
 
 Suppose that exposed people develop the disease at the constant [event rate](@pds:def-event-rate) $\rate_1$,
-and that unexposed people develop it at a smaller, positive constant rate $\rate_0$.
+and that unexposed people develop it at a smaller, positive constant [rate](@mds:def-rate) $\rate_0$.
 Everyone is followed until they develop the disease or a period of length $t$ ends.
 Let $\prob_1$ and $\prob_0$ be the two [risks](#def-risk-epi) over that period,
 and let $\odds_1$ and $\odds_0$ be the two [odds](#def-odds).
@@ -21,15 +21,15 @@ $$ {#eq-three-ratios-order}
 ::: proof
 
 Let $j$ be 1 for exposed people and 0 for unexposed people.
-With a constant event rate,
+With a constant [event rate](@pds:def-event-rate),
 the time until the disease has an [exponential distribution](@pds:def-exponential),
-so the risk is:
+so the [risk](#def-risk-epi) is:
 
 $$
 \prob_j = 1 - \expf{-\rate_j t}
 $$ {#eq-prf-three-ratios-risk}
 
-The larger rate therefore gives the larger risk.
+The larger [rate](@mds:def-rate) therefore gives the larger risk.
 We solve for the rate times the length of the period:
 
 $$
@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-prf-three-ratios-rate}
 
-The [chain rule](@mds:thm-chain-rule) gives the [derivative](@mds:def-derivative) of $-\logf{1 - \prob_j u}$ with respect to $u$,
+The [chain rule](@mds:thm-chain-rule) gives the [derivative of](@mds:def-derivative) $-\logf{1 - \prob_j u}$ with respect to $u$,
 which is $\prob_j / (1 - \prob_j u)$.
 The [integral of a derivative](@mds:cor-ftc-integral-of-deriv) is the net change of the function:
 
@@ -59,7 +59,7 @@ $$
 \ea
 $$ {#eq-prf-three-ratios-integral}
 
-**The risk ratio is less than the rate ratio.**
+**The [risk ratio](#def-RR) is less than the [rate ratio](@sds:def-rate-ratio).**
 Divide @eq-prf-three-ratios-integral by the risk:
 
 $$
@@ -67,7 +67,7 @@ $$
 $$ {#eq-prf-three-ratios-per-risk}
 
 For each $u$ greater than 0,
-the denominator $1 - \prob_j u$ is smaller for the larger risk $\prob_1$,
+the [denominator](@mds:def-denominator) $1 - \prob_j u$ is smaller for the larger risk $\prob_1$,
 so the integral is larger:
 
 $$
@@ -79,30 +79,30 @@ $$
 \ea
 $$ {#eq-prf-three-ratios-first}
 
-**The rate ratio is less than the odds ratio.**
-The odds are $\odds_j = \prob_j / (1 - \prob_j)$.
+**The rate ratio is less than the [odds ratio](#def-OR).**
+The [odds](#def-odds) are $\odds_j = \prob_j / (1 - \prob_j)$.
 Multiply @eq-prf-three-ratios-per-risk by $1 - \prob_j$:
 
 $$
 \frac{\rate_j t}{\odds_j} = \int_0^1 \frac{1 - \prob_j}{1 - \prob_j u} \, \diffl u
 $$ {#eq-prf-three-ratios-per-odds}
 
-Turn the fraction inside the integral upside down:
+The [fraction](@mds:def-fraction) inside that integral, turned upside down, is a sum of two terms:
 
 $$
 \ba
-\frac{1 - \prob_j u}{1 - \prob_j}
-&= \frac{1 - u + u - \prob_j u}{1 - \prob_j}
-&& \text{(subtract and add } u \text{)}
-\\ &= \frac{(1 - u) + u (1 - \prob_j)}{1 - \prob_j}
-&& \text{(factor out } u \text{)}
-\\ &= \frac{1 - u}{1 - \prob_j} + u
-&& \text{(divide each term)}
+\frac{1 - u}{1 - \prob_j} + u
+&= \frac{(1 - u) + u (1 - \prob_j)}{1 - \prob_j}
+&& \text{(common denominator)}
+\\ &= \frac{1 - u + u - \prob_j u}{1 - \prob_j}
+&& \text{(distribute } u \text{)}
+\\ &= \frac{1 - \prob_j u}{1 - \prob_j}
+&& \text{(cancel } u \text{)}
 \ea
 $$ {#eq-prf-three-ratios-flip}
 
 For each $u$ less than 1,
-this expression is larger for the larger risk $\prob_1$.
+the first row of @eq-prf-three-ratios-flip is larger for the larger risk $\prob_1$.
 The fraction inside the integral is therefore smaller for $\prob_1$,
 and so is the integral:
 
