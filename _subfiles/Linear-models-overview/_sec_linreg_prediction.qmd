@@ -5,10 +5,10 @@ given a [covariate pattern](@sds:def-covariate-pattern) $\vxs$.
 A new observation $\Outvar^*$ at $\vxs$ follows the same linear model as the [training data](@sds:def-training-set):
 
 $$
-\Outvar^* = \tp{(\vxs)}\vb + \eps^*
+\Outvar^* = \tp{(\vxs)}\vb + \noise^*
 $$ {#eq-new-observation}
 
-where the [noise](@sds:def-noise) $\eps^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data
+where the [noise](@sds:def-noise) $\noise^* \sim \ndist{0, \ss}$ is [independent](@pds:def-indpt) of the training data
 (and therefore independent of $\evb$).
 
 By its definition, the [predicted value](#def-predicted-value) of $\Outvar^*$ is the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) at $\vxs$:
@@ -46,7 +46,7 @@ why a [prediction interval](@sds:def-prediction-interval) is always wider than t
 - The confidence interval only accounts for the second part,
 the [variance](@pds:def-variance) that comes from [estimating](@sds:def-estimate) $\mean(\vxs)$ from the [data](@sds:def-data-set).
 - The prediction interval must also account for the first part,
-the noise $\eps^*$ in the [new observation](@pds:def-new-observation).
+the noise $\noise^*$ in the [new observation](@pds:def-new-observation).
 This part is [irreducible](@sds:def-irreducible-error):
 more [training data](@sds:def-training-set) cannot make it smaller.
 

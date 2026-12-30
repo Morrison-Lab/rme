@@ -9,12 +9,12 @@ that $p_2$ is less than the number $\nobs$ of [observations](@sds:def-observatio
 and that the [reduced model](#def-nested-lm) holds:
 
 $$
-\vY = \mX_0 \vb + \veps
+\vY = \mX_0 \vb + \vnoise
 $$ {#eq-reduced-model-holds}
 
-where $\veps$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with positive [variance](@pds:def-variance) $\ss$.
+where $\vnoise$ is the [vector](@lads:def-column-vector) of [errors](@sds:def-noise), with positive [variance](@pds:def-variance) $\ss$.
 Then there is an [orthogonal matrix](@lads:def-orthogonal-matrix) $\mat{U}$, which depends only on $\mX_1$,
-such that both [residual sums of squares](@sds:def-rss) are [sums](@mds:def-summation) of [squares](@mds:def-square) of elements of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\veps}$.
+such that both [residual sums of squares](@sds:def-rss) are [sums](@mds:def-summation) of [squares](@mds:def-square) of entries of $\vZ \eqdef \frac{1}{\s}\tprod{\mat{U}}{\vnoise}$.
 For either model, with $r$ [coefficients](#def-linear-predictor) ($p_1$ or $p_2$ of them):
 
 $$
@@ -66,16 +66,16 @@ and so to every vector in the [column space](@lads:def-column-space) of $\mX_0$,
 $$
 \ba
 \dprod{\vec{u}_j}{\vY}
-&= \dprod{\vec{u}_j}{\paren{\mX_0\vb + \veps}}
+&= \dprod{\vec{u}_j}{\paren{\mX_0\vb + \vnoise}}
 && \text{(the reduced model holds)}
 \\
-&= \dprod{\vec{u}_j}{\mX_0\vb} + \dprod{\vec{u}_j}{\veps}
+&= \dprod{\vec{u}_j}{\mX_0\vb} + \dprod{\vec{u}_j}{\vnoise}
 && \text{(distribute)}
 \\
-&= 0 + \dprod{\vec{u}_j}{\veps}
+&= 0 + \dprod{\vec{u}_j}{\vnoise}
 && \text{(orthogonal)}
 \\
-&= \dprod{\vec{u}_j}{\veps}
+&= \dprod{\vec{u}_j}{\vnoise}
 && \text{(drop the zero)}
 \\
 &= \s Z_j

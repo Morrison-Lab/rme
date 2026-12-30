@@ -3,7 +3,7 @@
 
 <!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
 
-Let $\eps_t$ [denote](@mcs:def-denotes) the [error](@pds:def-deviation-pop-mean) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
+Let $\noise_t$ [denote](@mcs:def-denotes) the [error](@pds:def-deviation-pop-mean) <!-- check-prose-symbols: allow: the sentence itself gives the symbol -->
 of the [observation](@sds:def-observation) at position $t$ of the ordered [data](@sds:def-data-set)
 in a [linear regression model](#def-lm-general-form).
 
@@ -13,7 +13,7 @@ if each error is a [linear combination](@lads:def-linear-combination) of the $p$
 plus new [noise](@sds:def-noise):
 
 $$
-\eps_t = \rho_1 \eps_{t-1} + \cdots + \rho_p \eps_{t-p} + u_t
+\noise_t = \rho_1 \noise_{t-1} + \cdots + \rho_p \noise_{t-p} + u_t
 $$ {#eq-autoregressive-errors}
 
 Here $\rho_1, \ldots, \rho_p$ are constants,
