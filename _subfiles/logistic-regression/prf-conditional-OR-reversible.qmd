@@ -1,6 +1,6 @@
 The [probabilities](@pds:def-probability) given $C$ obey the same rules as unconditional probabilities,
 so this proof follows the steps in the proof of @thm-or-swap,
-with every probability conditional on $C$.
+with $C$ added to the condition of every probability.
 
 Start from @def-c-odds for the [odds](#def-odds) of $A$ given $B$ and $C$:
 
@@ -8,13 +8,13 @@ $$
 \ba
 \odds(A \given B, C)
 &= \frac{\condPr{A}{B, C}}{\condPr{\neg A}{B, C}}
-&& \text{(definition of conditional odds)}
+\\ &\quad \text{(definition of conditional odds)}
 \\
 &= \frac{\condPr{A, B}{C} / \condPr{B}{C}}{\condPr{\neg A, B}{C} / \condPr{B}{C}}
-&& \text{(definition of conditional probability)}
+\\ &\quad \text{(definition of conditional probability)}
 \\
 &= \frac{\condPr{A, B}{C}}{\condPr{\neg A, B}{C}}
-&& \text{(cancel } \condPr{B}{C} \text{)}
+\\ &\quad \text{(cancel } \condPr{B}{C} \text{)}
 \ea
 $$ {#eq-conditional-or-swap-odds}
 
@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-conditional-or-swap-a}
 
-This result holds for any two [events](@pds:def-event) that satisfy the assumptions,
+@eq-conditional-or-swap-a holds for any two [events](@pds:def-event) that satisfy the assumptions,
 so it also holds with $A$ and $B$ exchanged:
 
 $$

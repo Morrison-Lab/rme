@@ -39,7 +39,7 @@ $$
 \ea
 $$ {#eq-or-swap-a}
 
-This result holds for any two [events](@pds:def-event) that satisfy the assumptions,
+@eq-or-swap-a holds for any two [events](@pds:def-event) that satisfy the assumptions,
 so it also holds with $A$ and $B$ exchanged:
 
 $$
