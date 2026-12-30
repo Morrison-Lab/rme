@@ -1,6 +1,6 @@
 ::: {#tbl-glm-links}
 
-Name       | Domain              | Range               | Link Function                       | Inverse Link Function
+Name       | [Domain](@mcs:def-domain) | [Range](@mcs:def-range) | [Link Function](#def-link-function) | [Inverse Link Function](#def-inverse-link)
 ---------- | ------------------- | ------------------- | ----------------------------------- | ---------------------------------------------
 `identity` | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\lincomp = \mean$                  | $\mean = \lincomp$
 `log`      | $(0,\infty)$        | $(-\infty, \infty)$ | $\lincomp = \logf{\mean}$           | $\mean = \expf{\lincomp}$
@@ -11,7 +11,7 @@ Name       | Domain              | Range               | Link Function          
 `1/mu^2`   | $(0,\infty)$        | $(0, \infty)$       | $\lincomp = 1/\mean^2$              | $\mean = 1/\sqrt{\lincomp}$
 `sqrt`     | $(0,\infty)$        | $(0,\infty)$        | $\lincomp = \sqrt{\mean}$           | $\mean = \lincomp^2$
 
-[Link functions](#def-link-function) available in R's `glm()`.
+Link functions available in R's `glm()`.
 Each one takes the [mean](@pds:def-cond-expectation) $\mean$ to the [linear predictor](#def-linear-predictor) $\lincomp$.
 
 :::

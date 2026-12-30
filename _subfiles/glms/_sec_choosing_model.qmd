@@ -23,7 +23,7 @@ or [overdispersed](#def-overdispersion) Poisson models. <!-- check-forward-cross
 
 * Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
-In generalized linear modeling, we specify a [linear predictor](#def-linear-predictor) $\lincomp(\vx) \eqdef \reglincomb$ of the same form as in linear regression.
+In generalized linear modeling, we specify a [linear predictor](#def-linear-predictor) $\lincomp(\vx) \eqdef \reglincomb$ of the same form as in linear regression. <!-- check-informal-definitions: allow: the linked definition is the formal one, and this line recalls it -->
 In principle, a linear predictor can yield any real value,
 whether positive, negative, or zero.
 
@@ -36,7 +36,7 @@ We then select an appropriate [outcome distribution](#def-outcome-distribution) 
 
 Finally, we specify a [link function](#def-link-function) $\link$
 that takes the [conditional mean](@pds:def-cond-expectation) of the outcome,
-$\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$,
+$\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$, <!-- check-informal-definitions: allow: the linked definition is the formal one, and this line recalls it -->
 to the linear predictor.
 The [inverse link function](#def-inverse-link) $\invlink$
 takes the linear predictor back to the mean.
@@ -55,12 +55,12 @@ that keep the linear predictor positive.
 
 * Standard linear regression uses the [identity link](#def-link-function)
 and assumes a Gaussian outcome distribution.
-The identity link is $\linkf{\mean} \eqdef \mean$.
+The identity link is $\linkf{\mean} \eqdef \mean$. <!-- check-informal-definitions: allow: one choice of the link function defined earlier on this page -->
 
 * When predicting an inherently positive outcome,
 a [log link](#def-link-function) is often appropriate,
 since its [inverse link function](#def-inverse-link) gives only positive means.
-The log link is $\linkf{\mean} \eqdef \logf{\mean}$.
+The log link is $\linkf{\mean} \eqdef \logf{\mean}$. <!-- check-informal-definitions: allow: one choice of the link function defined earlier on this page -->
 Its inverse link function is $\invlinkf{\lincomp} = \expf{\lincomp}$.
 
 * An alternative to fitting a generalized linear model with a log link
