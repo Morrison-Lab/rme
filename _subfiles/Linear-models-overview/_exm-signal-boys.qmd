@@ -9,7 +9,7 @@ $$
 \truemeanf{\predvar} = 120 \predvar - 1700
 $$ {#eq-exm-signal-boys}
 
-The [signal](#def-signal) is this [mean function](@sds:def-mean-function).
+The [signal](#def-signal) is the [mean function](@sds:def-mean-function) in @eq-exm-signal-boys.
 At 38 weeks it is $120 \cd 38 - 1700$,
 which is `r 120 * 38 - 1700` g for every boy.
 Each boy's [deviation](#def-deviation-subpop-mean) from `r 120 * 38 - 1700` g is not part of the signal.
