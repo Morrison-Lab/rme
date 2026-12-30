@@ -5,14 +5,14 @@
 <!-- one-point-remark-ok: both paragraphs say when we may switch between the three measures -->
 
 According to @prp-null-equivalence,
-the [null hypotheses](@sds:def-null-hypothesis) $\delta(\prob_1, \prob_2) = 0$, $\rho(\prob_1, \prob_2) = 1$ and $\ratio(\odds_1, \odds_2) = 1$
-are the same hypothesis.
-So in hypothesis testing with a null hypothesis of no effect,
+the [null hypothesis](@sds:def-null-hypothesis) of no effect is the same hypothesis
+for the risk difference, the risk ratio, and the odds ratio.
+So in testing that hypothesis,
 we can shift between [risk differences](#def-RD), [risk ratios](#def-RR), and [odds ratios](#def-OR).
 
 [Point estimates](@sds:def-estimate) and [confidence intervals](@sds:def-confidence-interval) are different.
-We need to limit our conclusions to the measures that we estimated,
-because the sizes of the three measures have no simple relationship to each other
+We need to restrict our conclusions to the ones that we [estimated](@sds:def-estimate),
+because the sizes of the three have no simple relationship to each other
 except when $\prob_1 = \prob_2$ (@fig-rd-rr-or).
 
 :::

@@ -22,6 +22,6 @@ c(
 ```
 
 The correction factor in @thm-rare-disease-or-rr is farther from 1 than in @exm-or-rr-rare,
-so the [odds ratio](#def-OR) and the [risk ratio](#def-RR) differ more.
+so the [odds ratio](#def-OR) is farther from the [risk ratio](#def-RR).
 
 :::
