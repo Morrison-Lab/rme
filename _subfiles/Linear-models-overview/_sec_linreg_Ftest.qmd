@@ -18,12 +18,19 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 
 {{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
----
+{{< slidebreak >}}
 
-The null and [alternative hypotheses](@sds:def-alternative-hypothesis) are:
+The [null](@sds:def-null-hypothesis) and [alternative hypotheses](@sds:def-alternative-hypothesis) are:
 
-$$H_0: \vec{\g} = \vec 0 \qquad \text{(reduced model)}$$
-$$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
+$$
+\ba
+H_0 &: \vec{\g} = \vzero
+&& \text{(reduced model)}
+\\
+H_A &: \vec{\g} \neq \vzero
+&& \text{(full model)}
+\ea
+$$ {#eq-partial-F-hypotheses}
 
 {{< slidebreak >}}
 
@@ -35,6 +42,10 @@ $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
 
 <!-- No slidebreak here: the heading shares its slide with the def-partial-F-statistic div. -->
 {{< include _subfiles/Linear-models-overview/_def-partial-F-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-statistic-bw.qmd >}}
 
 {{< slidebreak >}}
 
@@ -71,103 +82,78 @@ we rotate the [vector](@lads:def-column-vector) of [errors](@sds:def-noise) so t
 
 #### Connection to deviance {#sec-F-test-deviance}
 
-When the [data](@sds:def-data-set) have no [replicates](#def-replicates),
-the [deviance](#def-deviance) of [Gaussian linear regression model](#def-lm-general-form) $k$ is
-$D_k = \text{RSS}_k / \hat\sigma^2$,
-where $\hat\sigma^2$ is an estimate of $\sigma^2$.
-Because $\hat\sigma^2$ appears in both the numerator and denominator
-of @eq-partial-F, it cancels:
+<!-- No slidebreak here: the heading shares its slide with the thm-partial-F-from-deviance div. -->
+{{< include _subfiles/Linear-models-overview/_thm-partial-F-from-deviance.qmd >}}
 
-$$
-F
-= \frac{(D_0 - D_1) \,/\, q}{D_1 \,/\, (n - p_2)}
-= \frac{(\text{RSS}_0 - \text{RSS}_1) \,/\, q}{\text{RSS}_1 \,/\, (n - p_2)}
-$${#eq-F-from-deviance}
+{{< slidebreak >}}
 
-The denominator $s^2 \eqdef \text{RSS}_1/(n - p_2)$
-is an [unbiased](@sds:def-unbiased) estimator of $\sigma^2$ under both $H_0$ and $H_A$.
+{{< include _subfiles/Linear-models-overview/_exm-gaussian-deviance-f-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-partial-F-from-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-from-deviance-no-replicates.qmd >}}
+
+{{< slidebreak >}}
+
+In @eq-partial-F, the [denominator](@mds:def-denominator) $\RSS_1/(\nobs - p_2)$ is an [unbiased estimator](@sds:thm-residual-variance-unbiased) of $\ss$
+under both $H_0$ and $H_A$.
 
 ---
 
 #### Connection to the likelihood ratio test {#sec-F-test-LRT}
 
 The **approximate [likelihood ratio test](@sds:sec-lrt-mles)** (LRT) for [MLEs](@sds:def-mle)
-(see the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests)
-and @sec-compare-lm-glm-deviance) uses the statistic:
+(see the [table of Gaussian and MLE-based tests](@sds:tbl-gaussian-vs-mle-tests)
+and @sec-compare-lm-glm-deviance) uses the [likelihood ratio statistic](@sds:def-lrt-stat) of the two [maximized](@mds:def-maximum) [log-likelihoods](@sds:def-loglik) $\llik_0$ and $\llik_1$:
 
 $$
-\lambda = 2(\llik_1 - \llik_0) \dot \sim \chi^2_q
-\quad \text{under } H_0 \text{ (asymptotically)}
-$${#eq-LRT-stat}
+\lrstat = 2\paren{\llik_1 - \llik_0} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
+$$ {#eq-LRT-stat}
+
+If $H_0$ is true and $\nobs$ is large, [Wilks' theorem](@sds:thm-wilks) gives its approximate [distribution](@pds:def-distribution):
+
+$$
+\lrstat \dsim \dchisq_q
+$$ {#eq-LRT-null-dist}
 
 For Gaussian linear regression,
-the MLE of $\sigma^2$ under model $k$ is $\hat\sigma^2_k = \text{RSS}_k / n$,
-so the [log-likelihood](@sds:def-loglik) at the MLE is:
+the [MLE](@sds:def-mle) of $\ss$ under model $k$ is $\RSS_k / \nobs$,
+and the [maximized log-likelihood](@sds:thm-max-gaussian-loglik) is:
 
 $$
-\ba
-\llik_k
-&= -\frac{n}{2}\log(2\pi\hat\sigma^2_k) - \frac{n}{2}
-\\
-&= -\frac{n}{2}\log\!\paren{\frac{2\pi\, \text{RSS}_k}{n}} - \frac{n}{2}
-\ea
-$${#eq-gaussian-loglik-at-MLE}
+\llik_k = -\frac{\nobs}{2}\logf{\frac{2\pi\, \RSS_k}{\nobs}} - \frac{\nobs}{2}
+$$ {#eq-gaussian-loglik-at-MLE}
 
-Substituting into @eq-LRT-stat:
+Substituting it into @eq-LRT-stat leaves only the [ratio](@mds:def-ratio) of the two [residual sums of squares](@sds:def-rss).
+The sds notes [prove this step](@sds:thm-nested-lrt):
 
 $$
-\ba
-\lambda
-&= 2(\llik_1 - \llik_0)
-\\
-&= 2\sb{
-   -\frac{n}{2}\log\!\paren{\frac{\text{RSS}_1}{n}}
-   +\frac{n}{2}\log\!\paren{\frac{\text{RSS}_0}{n}}
-   }
-\\
-&= n \log\!\paren{\frac{\text{RSS}_0}{\text{RSS}_1}}
-\ea
-$${#eq-gaussian-LRT}
+\lrstat = \nobs \logf{\frac{\RSS_0}{\RSS_1}}
+$$ {#eq-gaussian-LRT}
 
----
+{{< slidebreak >}}
 
-##### Asymptotic equivalence of F-test and LRT
+{{< include _subfiles/Linear-models-overview/_thm-lrt-from-partial-F.qmd >}}
 
-For large $n$, $F$ and $\lambda$ are approximately related by:
+{{< slidebreak >}}
 
-$$
-\lambda \approx q \cdot F
-$${#eq-F-LRT-approx}
+{{< include _subfiles/Linear-models-overview/_exm-lrt-from-partial-F.qmd >}}
 
-This approximation follows
-because when $H_0$ is true and $n$ is large,
-$(\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$ is small, and:
+{{< slidebreak >}}
 
-$$
-\ba
-\lambda
-&= n \log\!\paren{\frac{\text{RSS}_0}{\text{RSS}_1}}
-\\
-&= n \log\!\paren{1 + \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}}
-\\
-&\approx n \cdot \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}
-\ea
-$$
+{{< include _subfiles/Linear-models-overview/_cor-lrt-partial-F-limit.qmd >}}
 
-$$
-\ba
-q \cdot F
-&= q \cdot \frac{(\text{RSS}_0 - \text{RSS}_1)/q}{\text{RSS}_1/(n-p_2)}
-\\
-&= (n - p_2) \cdot \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}
-\\
-&\approx n \cdot \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}
-\ea
-$$
+{{< slidebreak >}}
 
-So $\lambda \approx q \cdot F$ for large $n$,
-and both statistics have the same asymptotic null distribution $\chi^2_q$
-(since $q \cdot F_{q, n-p_2} \dot \sim \chi^2_q$ as $n \to \infty$).
+{{< include _subfiles/Linear-models-overview/_exm-lrt-partial-F-limit.qmd >}}
+
+{{< slidebreak >}}
+
+So $\lrstat$ and $q F$ have the same approximate [distribution](@pds:def-distribution) $\dchisq_q$ when $H_0$ is true and $\nobs$ is large.
 
 {{< slidebreak >}}
 

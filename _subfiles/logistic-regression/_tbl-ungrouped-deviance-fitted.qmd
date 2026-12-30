@@ -1,0 +1,41 @@
+:::{#tbl-ungrouped-deviance-fitted}
+
+```{r}
+#| label: ungrouped-deviance-fitted-table
+#| code-fold: true
+tail_prob <- function(model) {
+  pchisq(model$deviance, df = model$df.residual, lower.tail = FALSE)
+}
+null_p <- tail_prob(chd_null_grouped)
+stopifnot(null_p < 0.001)
+
+deviance_fits <- tibble::tribble(
+  ~model, ~data, ~fit,
+  "Intercept only", "Grouped", chd_null_grouped,
+  "Intercept only", "Ungrouped", chd_null_each,
+  "Personality, age, and interaction", "Grouped", chd_glm_gof_grouped,
+  "Personality, age, and interaction", "Ungrouped", chd_glm_contrasts
+)
+deviance_columns <- c(
+  "Model", "Data", "Deviance", "Residual df", "Tail probability"
+)
+deviance_fits |>
+  dplyr::mutate(
+    deviance = purrr::map_dbl(fit, "deviance"),
+    df = purrr::map_dbl(fit, "df.residual"),
+    tail = purrr::map_dbl(fit, tail_prob),
+    tail = format.pval(tail, digits = 2, eps = 0.001)
+  ) |>
+  dplyr::select(-fit) |>
+  knitr::kable(
+    digits = 1,
+    col.names = deviance_columns
+  )
+```
+
+[Deviances](#def-deviance) of two [logistic regression models](#def-logistic-regression) for coronary heart disease in the WCGS [data](@sds:def-data-set),
+with the upper tail [probability](@pds:def-probability) of the [$\chi^2$ distribution](@sds:def-chi-square-dist) with the [residual degrees of freedom](@sds:def-chi-square-dist) (df).
+The grouped data have one deviance term for each [covariate pattern](@sds:def-covariate-pattern).
+The ungrouped data have one for each man.
+
+:::

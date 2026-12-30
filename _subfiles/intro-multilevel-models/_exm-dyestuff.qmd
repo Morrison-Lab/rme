@@ -1,0 +1,19 @@
+:::{#exm-dyestuff}
+#### Batches of dyestuff
+
+<!-- no-figure: the example prints six means -->
+
+The `Dyestuff` [data](@sds:def-data-set) in the `lme4` package [@bates2015lme4]
+record the yield of dyestuff (in grams of standard color)
+from $m = 5$ preparations in each of $a = 6$ batches of an intermediate product.
+The batches are a [sample](@sds:def-sample) of all the batches the process could produce.
+So a [one-way random-effects model](#def-one-way-re) treats $\alpha_i$
+as the [deviation](@pds:def-deviation) of batch $i$'s [mean](@pds:def-expectation) yield from the overall mean $\mean$.
+
+```{r}
+#| label: dyestuff-data
+#| code-fold: show
+with(Dyestuff, tapply(Yield, Batch, mean))
+```
+
+:::

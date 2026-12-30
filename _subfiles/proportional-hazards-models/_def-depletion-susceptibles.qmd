@@ -10,7 +10,7 @@ if the arms no longer have the same mix among the people still [at risk](#def-nu
 [@wiktionary_depletion; @wiktionary_susceptibles]:
 
 $$
-\P(G = g \given T \ge t, A = 1) \ne \P(G = g \given T \ge t, A = 0)
+\condPr{G = g}{T \ge t, A = 1} \ne \condPr{G = g}{T \ge t, A = 0}
 $$ {#eq-depletion-susceptibles}
 
 for at least one risk group $g$.

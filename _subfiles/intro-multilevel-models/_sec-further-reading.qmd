@@ -39,6 +39,13 @@ https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html)
     using `lme4`-style formulas
   - [JAGS](https://mcmc-jags.sourceforge.io/), which the statistics notes use for their Bayesian examples
 
+* Two crossed factors:
+  - [Lecture 16](https://artowen.su.domains/courses/305a-2627/lec16_bayesandcrossed.pdf)
+    of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/),
+    on which [mean square](@sds:def-mean-squares) to divide by in each F statistic <!-- check-term-links: allow: the sds definitions of "F statistic" cover one-way ANOVA and regression, not two crossed factors -->
+    when one factor has [fixed effects](#def-fixed-effect)
+    and the other has [random effects](#def-random-effect)
+
 * Books:
   - @dobson4e, Chapter 11, on clustered and longitudinal data
   - @vittinghoff2e [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)

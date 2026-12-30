@@ -9,9 +9,12 @@ the **reduced model** is the one with fewer [predictors](#def-predictors)
 The reduced model (@eq-lm-reduced) has $p_1$ parameters:
 
 $$
+\ba
 \condE{\Outvar}{\vx}
-= \tp{\vx}\vb
-= \beta_0 + \beta_1 x_1 + \cdots + \beta_{p_1 - 1} x_{p_1 - 1}
-$${#eq-lm-reduced}
+&= \tprod{\vx}{\vb}
+\\
+&= \regcoef_0 + \regcoef_1 \predvar_1 + \cdots + \regcoef_{p_1 - 1} \predvar_{p_1 - 1}
+\ea
+$$ {#eq-lm-reduced}
 
 :::

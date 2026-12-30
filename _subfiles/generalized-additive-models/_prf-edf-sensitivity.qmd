@@ -14,17 +14,18 @@ $$
 \ea
 $$ {#eq-edf-sensitivity-one}
 
-Adding these up gives
+The [sum](@mds:def-summation) of the partial derivatives in @eq-edf-sensitivity-one
+is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\l)$:
 
 $$
 \ba
 \sumin \deriv{\outvari} \eoutvar_i
 &= \sumin (\matr{S}_\l)_{ii}
-&& \text{(@eq-edf-sensitivity-one)}
+&& \text{(each partial derivative)}
 \\ &= \trf{\matr{S}_\l}
 && \text{(definition of the trace)}
 \\ &= \text{EDF}(\l)
-&& \text{(@def-effective-degrees-of-freedom)}
+&& \text{(definition of } \text{EDF}(\l)\text{)}
 \ea
 $$ {#eq-edf-sensitivity-sum}
 :::

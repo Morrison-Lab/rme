@@ -1,0 +1,24 @@
+:::{.callout-warning}
+
+## A limit that still depends on $\nobs$
+
+$$
+\erate_{\text{ML}} \indist \ndist{\rate, \frac{\rate}{\nobs}}
+$$ {#eq-mistake-limit-n}
+:::
+
+::::{.solution}
+A [limit](@mds:def-sequence-limit) as $\nobs$ grows can't involve $\nobs$.
+Either use the symbol $\dsim$ for an approximate [distribution](@pds:def-distribution),
+as in @eq-mistake-random-center-fixed,
+or rescale the [estimation error](@sds:def-estimation-error) $\devof{\erate_{\text{ML}}}{\rate}$,
+so that its limit doesn't involve $\nobs$:
+
+$$
+\sqrt{\nobs} \devof{\erate_{\text{ML}}}{\rate} \indist \ndist{0, \rate}
+$$ {#eq-mistake-limit-n-fixed}
+
+This limit is the [central limit theorem](@pds:thm-clt)
+for [Poisson](@pds:def-poisson) [random variables](@pds:def-random-variable),
+whose [variance](@pds:def-variance) equals their [mean](@pds:def-expectation).
+::::

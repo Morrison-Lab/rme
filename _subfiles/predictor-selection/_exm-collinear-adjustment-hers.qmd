@@ -1,0 +1,67 @@
+:::{#exm-collinear-adjustment-hers}
+#### Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI
+<!-- no-figure: the example compares three fits of one model, which its table shows -->
+
+@vittinghoff2e [p. 422] [estimate](@sds:def-estimate) the [difference in](@mds:def-signed-difference) mean HDL cholesterol
+between women with and without diabetes in the HERS [data](@sds:def-data-set).
+They adjust for body mass index (BMI) and [squared](@mds:def-square) BMI.
+We fit their model with three choices for the two adjustment variables:
+
+- BMI and squared BMI
+- centered BMI (BMI minus its [sample mean](@sds:def-sample-mean)) and squared centered BMI
+- BMI and the [residuals](#def-resid-fitted) of squared BMI after a [regression](@sds:def-linear-regression) on BMI
+
+```{r}
+#| label: collinear-adjustment-fits
+#| code-fold: show
+
+hers_bmi <- hers |>
+  dplyr::filter(!is.na(HDL), !is.na(BMI)) |>
+  dplyr::mutate(
+    bmi_square = BMI^2,
+    bmi_centered = BMI - mean(BMI),
+    centered_square = bmi_centered^2
+  )
+square_on_bmi <- lm(bmi_square ~ BMI, data = hers_bmi)
+hers_bmi$square_residual <- residuals(square_on_bmi)
+
+fit_original <- lm(
+  HDL ~ diabetes + BMI + bmi_square,
+  data = hers_bmi
+)
+fit_centered <- lm(
+  HDL ~ diabetes + bmi_centered + centered_square,
+  data = hers_bmi
+)
+fit_residual <- lm(
+  HDL ~ diabetes + BMI + square_residual,
+  data = hers_bmi
+)
+diabetes_row <- function(model) {
+  dplyr::filter(broom::tidy(model), term == "diabetes")
+}
+row_original <- diabetes_row(fit_original)
+row_centered <- diabetes_row(fit_centered)
+row_residual <- diabetes_row(fit_residual)
+diabetes_rows <- dplyr::bind_rows(
+  row_original, row_centered, row_residual
+)
+same_centered <- all.equal(row_centered, row_original)
+same_residual <- all.equal(row_residual, row_original)
+stopifnot(same_centered, same_residual)
+cor_original <- cor(hers_bmi$BMI, hers_bmi$bmi_square)
+cor_centered <- cor(hers_bmi$bmi_centered, hers_bmi$centered_square)
+cor_residual <- cor(hers_bmi$BMI, hers_bmi$square_residual) |>
+  abs()
+```
+
+In @tbl-collinear-adjustment-hers,
+the [correlation](@pds:def-correlation) between the two adjustment variables goes from `r sprintf("%.2f", cor_original)` to `r sprintf("%.2f", cor_residual)`.
+The [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) for diabetes is `r sprintf("%.2f", row_original$estimate)` mg/dL in all three models,
+and its [estimated standard error](@sds:def-estimated-standard-error) is `r sprintf("%.2f", row_original$std.error)` mg/dL in all three.
+@thm-recode-adjustment explains the agreement for centered BMI,
+and @cor-collinear-adjustment explains it for the residuals.
+
+{{< include _subfiles/predictor-selection/_tbl-collinear-adjustment-hers.qmd >}}
+
+:::

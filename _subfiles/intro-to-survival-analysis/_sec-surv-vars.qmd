@@ -42,3 +42,7 @@ the event is known to have occurred within an interval $(t_1, t_2]$. <!-- check-
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_sec-surv-vars_exm-interval-censor-hiv.qmd >}}
+
+## Naive ways to handle censored people {#sec-naive-censoring}
+
+{{< include _subfiles/intro-to-survival-analysis/_sec_naive-censoring-bias.qmd >}}

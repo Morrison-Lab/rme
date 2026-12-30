@@ -30,8 +30,8 @@ The [hazard ratio](#def-hazard-ratio) at age 22, comparing males to females, is:
 
 $$
 \ba
-\hr(22|\text{male} : \text{female})
-&= \frac{\haz(22|\text{male})}{\haz(22|\text{female})}
+\hrf{22 \given \text{male} : \text{female}}
+&= \frac{\condhaz{22}{\text{male}}}{\condhaz{22}{\text{female}}}
 && \text{(definition of the hazard ratio)}
 \\
 &= \frac{`r sprintf("%.1f", us_death_rates["22", "male"])`}{`r sprintf("%.1f", us_death_rates["22", "female"])`}

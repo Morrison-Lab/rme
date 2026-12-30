@@ -1,0 +1,24 @@
+:::{#tbl-gls-weighted-mean}
+
+```{r}
+#| label: gls-weighted-mean
+#| code-fold: true
+weighted_radon <- weighted.mean(counties$log_radon, w = counties$houses)
+unweighted_radon <- mean(counties$log_radon)
+gls_radon <- coef(mean_uncorrelated)[["(Intercept)"]]
+stopifnot(abs(weighted_radon - gls_radon) < 1e-8)
+tibble::tribble(
+  ~Method, ~Mean,
+  "Generalized least squares", gls_radon,
+  "Average weighted by houses", weighted_radon,
+  "Average without weights", unweighted_radon
+) |>
+  # adding 0 prints a tiny negative number as 0
+  dplyr::mutate(Mean = round(Mean, 6) + 0) |>
+  knitr::kable(digits = 3)
+```
+
+Three [averages](@lads:def-weighted-average) of the county radon values,
+in [natural log](@mds:def-natural-log) units.
+
+:::

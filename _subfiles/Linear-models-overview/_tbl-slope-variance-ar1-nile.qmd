@@ -1,0 +1,30 @@
+::: {#tbl-slope-variance-ar1-nile}
+
+```{r}
+#| label: slope-variance-ar1-nile
+#| code-fold: true
+
+nile_methods <- c(
+  "Independent errors: lm()",
+  "Autoregressive errors: the theorem, with the residuals' autocorrelation",
+  "Autoregressive errors: nlme::gls()"
+)
+nile_ols_slope <- nile_ols_row$estimate
+nile_slopes <- c(nile_ols_slope, nile_ols_slope, nile_gls_slope)
+nile_ses <- c(nile_se, nile_se_ar1, nile_gls_se)
+nile_headings <- c(
+  "Assumption and method", "Slope", "Standard error"
+)
+tibble::tibble(
+  method = nile_methods,
+  slope = nile_slopes,
+  se = nile_ses
+) |>
+  knitr::kable(digits = 2, col.names = nile_headings)
+```
+
+[Estimated](@sds:def-estimate) yearly change in the flow of the Nile (in 100 million cubic meters), <!-- check-term-links: allow: a unit of volume, not a cubic function -->
+and its [estimated standard error](@sds:def-estimated-standard-error),
+under two assumptions about the [errors](@pds:def-deviation-pop-mean).
+
+:::

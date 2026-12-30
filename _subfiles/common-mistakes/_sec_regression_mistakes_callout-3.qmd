@@ -2,15 +2,17 @@
 
 ## Omitting the offset
 
-Group A: 10 events in 1000 person-years;
-group B: 10 events in 500 person-years.
-A Poisson model fit to the counts alone gives $\expf{\hat{\beta}_1} = 10/10 = 1$:
+Group A had 10 [events](@sds:def-count) in 1000 [person-years](@mds:def-person-years).
+Group B had 10 events in 500 person-years.
+A [Poisson model](#def-poisson-reg) fit to the [counts](@sds:def-count) alone gives $\expf{\eb_1} = 10/10$,
+which is 1:
 "the groups have the same event rate."
 :::
 
 ::::{.solution}
 Include $\logf{t}$ as an offset (in R, `offset(log(t))` in the model formula).
-The [incidence rates](#def-incidence-rate) are
-$10/1000 = 0.01$ and $10/500 = 0.02$ events per person-year,
-so the rate ratio for A versus B is $0.01/0.02 = 0.5$.
+The [incidence rates](#def-incidence-rate) are $10/1000$, or 0.01, [events](@sds:def-count) per [person-year](@mds:def-person-years) in group A,
+and $10/500$, or 0.02, events per person-year in group B.
+The [rate ratio](#def-rate-ratio-patterns) for A versus B is therefore $0.01/0.02$,
+which is 0.5.
 ::::

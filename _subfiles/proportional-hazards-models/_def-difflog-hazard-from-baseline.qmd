@@ -5,10 +5,12 @@
 <!-- wiktionary-link: no-entry: difference in log-hazard from baseline -->
 The **difference in log-hazard from baseline** at time $t$ <!-- check-term-links: allow: the bold name is the term this div defines -->
 for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
-denoted $\diffloghaz(t|\vx)$,
+[denoted](@mcs:def-denotes) $\conddiffloghaz{t}{\vx}$,
 is the [difference in log-hazards](#def-diffloghaz)
 between $\vx$ and the covariate pattern $\vzero$ of the [baseline hazard](#def-base-hazard):
 
-$$\diffloghaz(t|\vx) \eqdef \diffloghaz(t | \vx : \vzero)$$ {#eq-def-diffloghaz-from-baseline}
+$$
+\conddiffloghaz{t}{\vx} \eqdef \conddiffloghaz{t}{\vx : \vzero}
+$$ {#eq-def-diffloghaz-from-baseline}
 
 :::

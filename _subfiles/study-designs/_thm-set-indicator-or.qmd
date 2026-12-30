@@ -1,0 +1,121 @@
+:::{#thm-set-indicator-or}
+#### With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate
+
+Take the [matched sets](#def-matched-set) and the binary [exposure](@pds:def-exposure) of @thm-matched-pairs-or,
+with the same positive numbers $a$ and $b$.
+Fit the [logistic model for matched sets](#def-set-logistic) by [maximum likelihood](@sds:def-mle),
+with one [estimated](@sds:def-estimate) [intercept term](@sds:def-slr-intercept) $\est{\alpha}_s$ for each pair. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+The [estimate](@sds:def-estimate) $\expf{\eb}$ of the [odds ratio](#def-OR) is the [square](@mds:def-square) of the [conditional logistic regression](#def-conditional-logistic) estimate $a / b$:
+
+$$
+\expf{\eb} = {\paren{\frac{a}{b}}}^2
+$$ {#eq-set-indicator-or}
+
+:::
+
+::: proof
+A person with [log-odds](#def-logodds) $\lincomp$ and [outcome](#def-outcome) $\outvar$ adds $\outvar \lincomp - \logf{1 + \expf{\lincomp}}$ to the [log-likelihood](@sds:def-loglik).
+The [derivative of](@mds:def-derivative) this term with respect to $\lincomp$ is:
+
+$$
+\ba
+\dif{}{\lincomp} \paren{\outvar \lincomp - \logf{1 + \expf{\lincomp}}}
+&= \outvar - \frac{\expf{\lincomp}}{1 + \expf{\lincomp}} && \text{(differentiate)}
+\\
+&= \outvar - \expitf{\lincomp} && \text{(expit function)}
+\ea
+$$ {#eq-prf-set-indicator-person}
+
+One minus the [expit](#def-expit) of $\lincomp$ is the expit of $-\lincomp$.
+The third line multiplies the [numerator](@mds:def-numerator) and the [denominator](@mds:def-denominator) by $\expf{-\lincomp}$:
+
+$$
+\ba
+1 - \expitf{\lincomp}
+&= \frac{1 + \expf{\lincomp}}{1 + \expf{\lincomp}} - \frac{\expf{\lincomp}}{1 + \expf{\lincomp}} && \text{(common denominator)}
+\\
+&= \frac{1}{1 + \expf{\lincomp}} && \text{(subtract)}
+\\
+&= \frac{\expf{-\lincomp}}{\expf{-\lincomp} + 1} && \text{(multiply by 1)}
+\\
+&= \expitf{-\lincomp} && \text{(expit function)}
+\ea
+$$ {#eq-prf-set-indicator-negative}
+
+The [score equation](@sds:def-score-equation) for the intercept term of a pair adds @eq-prf-set-indicator-person over its two members. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+One member is a [case](@sds:def-case),
+so the two outcomes add up to 1.
+
+- **If one member is exposed:**
+  the log-odds are $\est{\alpha}_s + \eb$ for the exposed member and $\est{\alpha}_s$ for the other member.
+  The score equation and @eq-prf-set-indicator-negative give:
+
+$$
+\ba
+1 - \expitf{\est{\alpha}_s + \eb} - \expitf{\est{\alpha}_s} &= 0 && \text{(score equation)}
+\\
+\expitf{\est{\alpha}_s + \eb} &= 1 - \expitf{\est{\alpha}_s} && \text{(add to both sides)}
+\\
+\expitf{\est{\alpha}_s + \eb} &= \expitf{-\est{\alpha}_s} && \text{(change the sign)}
+\\
+\est{\alpha}_s + \eb &= -\est{\alpha}_s && \text{(invert expit)}
+\\
+2 \est{\alpha}_s &= -\eb && \text{(collect terms)}
+\\
+\est{\alpha}_s &= -\frac{\eb}{2} && \text{(divide by 2)}
+\ea
+$$ {#eq-prf-set-indicator-intercept}
+
+- **If both members have the same [exposure](@pds:def-exposure):**
+  they have the same log-odds.
+  The score equation says that their two equal [probabilities](@pds:def-probability) add up to 1,
+  so each is $1/2$.
+
+According to @eq-prf-set-indicator-intercept,
+the log-odds of the exposed member are $-\eb/2 + \eb$,
+which equals $\eb/2$.
+
+The score equation for $\regcoef$ adds @eq-prf-set-indicator-person over the exposed people:
+
+- **If only the case is exposed:** the pair adds $1 - \expitf{\eb/2}$. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+- **If only the [control](@sds:def-control) is exposed:** the pair adds $-\expitf{\eb/2}$. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+- **If both are exposed:** the pair adds $1 - 1/2 - 1/2$, which is 0. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+- **If neither is exposed:** the pair adds 0. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+
+The score equation is therefore:
+
+$$
+\ba
+a \paren{1 - \expitf{\frac{\eb}{2}}} - b \expitf{\frac{\eb}{2}} &= 0 % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(add over the pairs)}
+\\
+a - a \expitf{\frac{\eb}{2}} - b \expitf{\frac{\eb}{2}} &= 0 && \text{(distribute)}
+\\
+(a + b) \expitf{\frac{\eb}{2}} &= a && \text{(add to both sides)}
+\\
+\expitf{\frac{\eb}{2}} &= \frac{a}{a + b} && \text{(divide by } a + b \text{)}
+\ea
+$$ {#eq-prf-set-indicator-score}
+
+The [odds](#def-odds) for the probability $a / (a + b)$ are $a / b$,
+because its [complement](@pds:def-complement) has probability $b / (a + b)$.
+The odds are also the [exponential](@mds:def-exponential-function) of the log-odds:
+
+$$
+\ba
+\expf{\frac{\eb}{2}} &= \frac{a}{b} && \text{(two forms of the odds)}
+\\
+\expf{\frac{\eb}{2}}^2 &= {\paren{\frac{a}{b}}}^2 && \text{(square both sides)}
+\\
+\expf{\eb} &= {\paren{\frac{a}{b}}}^2 && \text{(add the exponents)}
+\ea
+$$ {#eq-prf-set-indicator-solve}
+
+According to @cor-deriv-expit, <!-- check-forward-crossrefs: allow: the derivative of the expit function is on the next page -->
+the [derivative of](@mds:def-derivative) @eq-prf-set-indicator-person is $-\expitf{\lincomp} \paren{1 - \expitf{\lincomp}}$,
+which is negative.
+Each person's term is therefore [concave](@mds:def-concave) in $\lincomp$,
+and $\lincomp$ is a [linear combination](@lads:def-linear-combination) of the [intercept terms](@sds:def-slr-intercept) and $\regcoef$.
+The log-likelihood is therefore concave in them too,
+so the solution is its [maximum](@mds:def-maximum).
+:::

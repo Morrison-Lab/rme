@@ -1,0 +1,13 @@
+:::{#sol-lm-eoc-main-effects-reference}
+
+#### Find the interpretations that depend on the reference level
+
+The interpretations of $\regcoef_0$ and $\regcoef_V$ depend on the [reference level](@sds:def-reference-level).
+
+If `VC` were the reference level instead,
+then the [intercept term](@sds:def-slr-intercept) would be the [mean](@pds:def-expectation) tooth length at dose 0 for `VC`,
+and the supplement [coefficient](#def-linear-predictor) would compare `OJ` with `VC`, with the opposite sign.
+The dose coefficient $\regcoef_D$ would not change,
+because it compares two doses of the same supplement.
+
+:::

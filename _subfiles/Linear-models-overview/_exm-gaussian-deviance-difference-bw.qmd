@@ -1,0 +1,22 @@
+:::{#exm-gaussian-deviance-difference-bw}
+#### The deviances of the birthweight models without and with an interaction
+
+<!-- no-figure: the example computes one number from three others, so there is no curve or data to plot -->
+
+The birthweight models in @exm-gaussian-deviance-bw without and with the [interaction term](#def-interaction-term)
+have [residual sums of squares](@sds:def-rss) of `r round(rss_bw[["No interaction"]]) |> format(big.mark = ",")` and `r round(rss_bw[["Interaction"]]) |> format(big.mark = ",")` [squared](@mds:def-square) grams.
+By @eq-gaussian-deviance-difference:
+
+$$
+\ba
+D_1 - D_2
+&= \frac{`r tex_num(rss_bw[["No interaction"]])` - `r tex_num(rss_bw[["Interaction"]])`}{`r tex_num(var_bw)`}
+&& \text{(substitute)}
+\\
+&\approx `r round(dev_bw[["No interaction"]] - dev_bw[["Interaction"]], 3)`
+&& \text{(calculate)}
+\ea
+$$ {#eq-gaussian-deviance-difference-bw}
+
+The [saturated model](#def-saturated-model)'s [residual sum of squares](@sds:def-rss) is not needed.
+:::
