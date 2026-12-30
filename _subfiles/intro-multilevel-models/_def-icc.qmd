@@ -1,11 +1,13 @@
 :::{#def-icc}
 #### Intraclass correlation
 
-Under @def-one-way-re,
-the **intraclass correlation** is the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
-between two observations $j \neq k$ in the same group:
+In the [one-way random-effects model](#def-one-way-re),
+the **intraclass correlation** is the [correlation](@pds:def-correlation)
+between two [outcomes](#def-outcome) $j \neq k$ in the same group
+[@wikipedia_intraclass_correlation]:
 
 $$
-\rho \eqdef \frac{\Cov{Y_{ij}, Y_{ik}}}{\sqrt{\Var{Y_{ij}}\Var{Y_{ik}}}}
+\rho \eqdef \frac{\Cov{\Outvar_{ij}, \Outvar_{ik}}}{\sqrt{\Var{\Outvar_{ij}}\Var{\Outvar_{ik}}}}
 $$ {#eq-icc}
+
 :::

@@ -29,6 +29,7 @@ project:
     - chapters/logistic-regression.qmd
     - chapters/fitting-logistic-regression-models.qmd
     - chapters/multiple-logistic-regression.qmd
+    - chapters/odds-ratio-objections.qmd
     - chapters/odds-ratio-alternatives.qmd
     - chapters/binary-outcome-link-functions.qmd
     - chapters/count-regression.qmd
@@ -143,6 +144,8 @@ website:
             href: chapters/fitting-logistic-regression-models.qmd
           - text: "Multiple Logistic Regression"
             href: chapters/multiple-logistic-regression.qmd
+          - text: "Objections to Odds Ratios"
+            href: chapters/odds-ratio-objections.qmd
           - text: "Alternatives to Reporting Odds Ratios"
             href: chapters/odds-ratio-alternatives.qmd
           - text: "Other Link Functions for Binary Outcomes"
@@ -254,6 +257,7 @@ website:
           - chapters/logistic-regression.qmd
           - chapters/fitting-logistic-regression-models.qmd
           - chapters/multiple-logistic-regression.qmd
+          - chapters/odds-ratio-objections.qmd
           - chapters/odds-ratio-alternatives.qmd
           - chapters/binary-outcome-link-functions.qmd
           - chapters/count-regression.qmd

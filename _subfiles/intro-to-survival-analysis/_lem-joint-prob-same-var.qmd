@@ -3,11 +3,11 @@
 #### Adding $T \ge t$ to $T = t$ does not change the density
 
 Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event).
-Its [density](@pds:def-pdf) at $t$, $\p(T = t)$,
+Its [density](@pds:def-pdf) at $t$, $\pf{T = t}$,
 does not change when we add the [event](@pds:def-event) that $T$ is at least $t$:
 
 $$
-\p(T = t,\ T \ge t) = \p(T = t)
+\pf{T = t,\ T \ge t} = \pf{T = t}
 $$ {#eq-joint-prob-same-var}
 
 :::

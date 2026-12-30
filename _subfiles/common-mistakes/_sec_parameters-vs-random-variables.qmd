@@ -1,0 +1,19 @@
+The [parameters](@sds:def-population-parameter) of a [probability distribution](@pds:def-distribution)
+shouldn't involve the [random variables](@pds:def-random-variable) being modeled.
+For example, let $\Outvar_1, \ldots, \Outvar_{\nobs}$ be [iid](@pds:def-iid) [Poisson](@pds:def-poisson) random variables
+with [mean](@pds:def-expectation) $\rate$:
+
+$$
+\Outvar_i \simiid \Pois(\rate)
+$$ {#eq-mistake-poisson-model}
+
+The [maximum likelihood estimator](@sds:def-mle) $\erate_{\text{ML}}$ of $\rate$ is the [sample mean](@sds:def-sample-mean) $\smean{\Outvar}$.
+As $\nobs$ grows,
+its [distribution](@pds:def-distribution) approaches a [Gaussian distribution](@pds:def-normal).
+
+{{< include _subfiles/common-mistakes/_callout-random-center.qmd >}}
+
+{{< include _subfiles/common-mistakes/_callout-limit-depends-on-n.qmd >}}
+
+[Expectations are means](@pds:def-expectation), not [sums](@mds:def-summation), despite the similarity of $\Sigma$ and $\Expp$.
+Really, we should use $\mean$ instead of $\Expp$.

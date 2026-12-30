@@ -1,0 +1,49 @@
+:::{#exm-partial-F-statistic-bw}
+#### The partial F-statistic of the birthweight interaction
+<!-- no-figure: the example computes one number from four others, so there is no curve or data to plot -->
+
+```{r}
+#| label: partial-F-statistic-bw
+#| code-fold: true
+pf_rss_0 <- deviance(bw_lm1)
+pf_rss_1 <- deviance(bw_lm2)
+pf_df <- df.residual(bw_lm2)
+pf_mean_square <- pf_rss_1 / pf_df
+pf_drop <- pf_rss_0 - pf_rss_1
+pf_stat <- pf_drop / pf_mean_square
+pf_anova <- anova(bw_lm1, bw_lm2)$F[2]
+pf_agrees <- all.equal(pf_stat, pf_anova) |> isTRUE()
+stopifnot(pf_agrees, pf_stat < 1)
+pf_show <- function(x) round(x) |> format(scientific = FALSE)
+tibble::tibble(pf_rss_0, pf_rss_1, pf_df, pf_stat)
+```
+
+The models in @exm-nested-lm-bw have $p_1 = 3$ and $p_2 = 4$ [coefficients](#def-linear-predictor),
+so $q = 1$.
+With $\nobs = `r nobs(bw_lm2)`$ babies, the [full model](#def-nested-lm) has `r pf_df` [residual degrees of freedom](@sds:def-chi-square-dist).
+The [residual sums of squares](@sds:def-rss) are
+$\RSS_0 = `r pf_show(pf_rss_0)` \text{ g}^2$ and
+$\RSS_1 = `r pf_show(pf_rss_1)` \text{ g}^2$.
+So the [partial F-statistic](#def-partial-F-statistic) is
+
+$$
+\ba
+F
+&= \frac{(`r pf_show(pf_rss_0)` - `r pf_show(pf_rss_1)`) \,/\, 1}{`r pf_show(pf_rss_1)` \,/\, `r pf_df`}
+&& \text{(substitute)}
+\\
+&\approx \frac{`r pf_show(pf_drop)`}{`r pf_show(pf_mean_square)`}
+&& \text{(subtract and divide)}
+\\
+&\approx `r round(pf_stat, 3)`
+&& \text{(divide)}
+\ea
+$$ {#eq-partial-F-bw}
+
+`anova(bw_lm1, bw_lm2)` gives the same value.
+
+This value is less than 1:
+the [interaction term](#def-interaction-term) decreases the [residual sum of squares](@sds:def-rss) by `r pf_show(pf_drop)` $\text{g}^2$,
+which is less than the full model's residual sum of squares per [degree of freedom](@sds:def-chi-square-dist).
+
+:::

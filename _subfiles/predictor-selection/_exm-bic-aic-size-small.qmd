@@ -1,0 +1,16 @@
+:::{#exm-bic-aic-size-small}
+#### Seven observations reverse the order
+
+<!-- no-figure: the example compares two pairs of numbers, which its table shows -->
+
+{{< include _subfiles/predictor-selection/_tbl-bic-aic-size-small.qmd >}}
+
+@thm-bic-aic-size needs at least 8 [observations](@sds:def-observation).
+Suppose that two models are [fitted](@sds:def-fitted-model) to only 7.
+The [natural logarithm](@mds:def-natural-log) of 7 is about `r sprintf("%.3f", log(7))`,
+so each [parameter](@sds:def-population-parameter) adds less to [BIC](@sds:def-bic) than to [AIC](@sds:def-aic).
+In @tbl-bic-aic-size-small,
+AIC chooses the model with 2 parameters,
+and BIC chooses the model with 4.
+
+:::

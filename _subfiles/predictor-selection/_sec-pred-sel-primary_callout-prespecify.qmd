@@ -1,0 +1,8 @@
+::: {.callout-note}
+## Pre-specification is important in trials
+
+Adjusted analyses in clinical trials should ideally be
+**pre-specified in the study protocol**,
+to prevent post-hoc selection of covariates
+that minimize the treatment effect p-value.
+:::

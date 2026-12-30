@@ -1,0 +1,53 @@
+:::{#sol-or-rev}
+
+#### The odds ratio from a case-control study
+
+@tbl-oc-mi2 repeats the [counts](@sds:def-count).
+
+{{< include _subfiles/logistic-regression/_tbl-oc-mi2.qmd >}}
+
+The [estimated](@sds:def-estimate) [odds](#def-odds) of OC use among women who had an MI are:
+
+$$
+\ba
+\eodds(OC \given MI)
+&= \frac{`r n_MI_OC` / `r n_MI_OC + n_MI_nOC`}{`r n_MI_nOC` / `r n_MI_OC + n_MI_nOC`}
+\\ &\quad \text{(proportion of users over proportion of non-users)}
+\\ &= \frac{`r n_MI_OC`}{`r n_MI_nOC`}
+\\ &\quad \text{(cancel the group size)}
+\\ &\approx `r round(odds_OC_MI, 3)`
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-sol-or-rev-cases}
+
+The estimated odds of OC use among women who had no MI are:
+
+$$
+\ba
+\eodds(OC \given \neg MI)
+&= \frac{`r n_nMI_OC` / `r format(n_nMI_OC + n_nMI_nOC, scientific = FALSE)`}{`r n_nMI_nOC` / `r format(n_nMI_OC + n_nMI_nOC, scientific = FALSE)`}
+\\ &\quad \text{(proportion of users over proportion of non-users)}
+\\ &= \frac{`r n_nMI_OC`}{`r n_nMI_nOC`}
+\\ &\quad \text{(cancel the group size)}
+\\ &\approx `r round(odds_OC_nMI, 3)`
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-sol-or-rev-controls}
+
+The estimated [exposure odds ratio](#def-exposure-OR) is:
+
+$$
+\ba
+\eror(OC \given MI)
+&= \frac{\eodds(OC \given MI)}{\eodds(OC \given \neg MI)}
+\\ &\quad \text{(definition of the exposure odds ratio)}
+\\ &= \frac{`r n_MI_OC` / `r n_MI_nOC`}{`r n_nMI_OC` / `r n_nMI_nOC`}
+\\ &\quad \text{(substitute both odds)}
+\\ &\approx `r round(ror_OC_given_MI, 3)`
+\\ &\quad \text{(divide)}
+\ea
+$$ {#eq-sol-or-rev-ratio}
+
+This [odds ratio](#def-OR) is the same one that we calculated in @exm-OR.
+
+:::

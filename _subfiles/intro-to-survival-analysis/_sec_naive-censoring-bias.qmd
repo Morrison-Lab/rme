@@ -1,0 +1,19 @@
+The two naive approaches in @exm-tte-overview-censoring-bias erred in opposite directions.
+@prp-observed-event-risk and @thm-known-status-risk show why,
+for studies of any size.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_prp-observed-event-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-observed-event-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-known-status-risk.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-known-status-risk.qmd >}}

@@ -1,6 +1,6 @@
 ::: {#exr-link-function-choice}
 #### Choosing a link function for binary outcomes
-(adapted from @dunn2018generalized, Chapter 3)
+(adapted from @dunn2018generalized, §9.3)
 
 Two researchers are modeling the probability
 that a patient experiences a side effect,

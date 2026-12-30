@@ -1,0 +1,40 @@
+:::{#tbl-ungrouped-pearson-null}
+
+```{r}
+#| label: ungrouped-pearson-null
+#| code-fold: true
+pearson_null_each <- glm(chd69 == "Yes" ~ 1, family = "binomial", data = wcgs)
+pearson_null_grouped <- glm(
+  cbind(chd, no_chd) ~ 1,
+  family = "binomial",
+  data = wcgs_grouped
+)
+stopifnot(pearson_null_each$converged, pearson_null_grouped$converged)
+
+pearson_statistic <- function(model) {
+  residuals <- resid(model, type = "pearson")
+  sum(residuals^2)
+}
+pearson_each <- pearson_statistic(pearson_null_each)
+stopifnot(abs(pearson_each - nrow(wcgs)) < 1e-6)
+
+pearson_null_columns <- c("Data", "Pearson statistic", "Residual df", "P-value")
+tibble::tribble(
+  ~data, ~fit,
+  "Grouped by personality type and age", pearson_null_grouped,
+  "Individual men", pearson_null_each
+) |>
+  dplyr::mutate(
+    statistic = purrr::map_dbl(fit, pearson_statistic),
+    df = purrr::map_dbl(fit, "df.residual"),
+    p_value = pchisq(statistic, df = df, lower.tail = FALSE),
+    p_value = format.pval(p_value, digits = 2, eps = 0.001)
+  ) |>
+  dplyr::select(-fit) |>
+  knitr::kable(digits = 1, col.names = pearson_null_columns)
+```
+
+[Pearson statistics](#def-pearson-chisq-logistic) of an intercept-only model for coronary heart disease in the WCGS [data](@sds:def-data-set).
+The [p-values](@sds:def-p-value) come from the [$\chi^2$ distribution](@sds:def-chi-square-dist) with the [residual degrees of freedom](@sds:def-chi-square-dist) (df).
+
+:::

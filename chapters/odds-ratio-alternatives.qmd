@@ -34,19 +34,11 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 - the [logistic regression model](#def-logistic-regression)
   and how to interpret its [coefficients](#def-linear-predictor)
+
+From the [Objections to Odds Ratios](odds-ratio-objections.qmd) chapter:
+
+- why @sackett1996down and @norton2024requiem object to reporting [odds ratios](#def-OR)
 :::
-
-# Objections to odds ratios
-
-{{< include _subfiles/logistic-regression/_sec_OR_objections.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-logistic-scale.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/logistic-regression/_rem-or-added-covariate.qmd >}}
 
 # Estimating risk ratios and risk differences
 

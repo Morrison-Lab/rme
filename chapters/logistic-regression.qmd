@@ -92,6 +92,8 @@ rather than the maximum likelihood estimation used in this chapter
 
 # Understanding logistic regression models
 
+## Interpreting the coefficients {#sec-logistic-interpret-coefs}
+
 ::: {.callout-tip title="Video tutorial"}
 Josh Starmer's StatQuest video
 [*Logistic Regression Details Pt1: Coefficients*](https://www.youtube.com/watch?v=vN5cNN2-HWE)
@@ -121,6 +123,10 @@ for both continuous and [categorical predictors](@sds:def-categorical-var)
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_rem-odds-multiplier-name.qmd >}}
+
+## Logistic regression in case-control studies {#sec-logistic-case-control}
+
+{{< include _subfiles/logistic-regression/_sec-logistic-case-control.qmd >}}
 
 # Further reading
 
