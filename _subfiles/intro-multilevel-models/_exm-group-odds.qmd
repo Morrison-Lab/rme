@@ -6,7 +6,7 @@
 The model in @exm-cbpp [predicts](@pds:def-prediction) the [random effect](#def-random-effect) of herd 14 to be $`r cbpp_herd14`$,
 the largest of the 15.
 According to @prp-group-odds,
-the [estimated](@sds:def-estimate) [odds](#def-odds) of a new case in herd 14 are
+the [estimated](@sds:def-estimate) [odds](#def-odds) of a new [case](@sds:def-case) in herd 14 are
 $\expf{`r cbpp_herd14`} \approx `r round(exp(cbpp_herd14), 2)`$ times the odds in a typical herd,
 in every period.
 

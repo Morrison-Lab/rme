@@ -31,6 +31,6 @@ $$
 \ea
 $$ {#eq-within-group-or-proof}
 
-The first step uses @prp-group-odds for both [observations](@sds:def-observation).
+The first [row](@lads:def-matrix-row) uses @prp-group-odds for both [observations](@sds:def-observation).
 
 :::
