@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 18:25:14 (UTC)
+Last modified: 2026-12-30: 21:12:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -567,7 +567,7 @@ The shared [random effect](#def-random-effect) $\alpha_i$ is what makes observat
 >
 > **Example 2.4 (Covariance between two dyestuff preparations)**
 >
-> Suppose, for illustration, that the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and that the true variance within a batch is $\sigma^2 = 2451$. These numbers are the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [Example 2.9](#exm-dyestuff-vc) derives from the same yields, rounded to [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers). With these values, [Theorem 2.1](#thm-re-cov) gives:
+> Suppose, for illustration, that the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches in [Example 2.1](#exm-dyestuff) is $\sigma_\alpha^2 = 1764$ and that the true variance within a batch is $\sigma^2 = 2451$. These numbers are the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [Example 2.9](#exm-dyestuff-vc) derives from the same yields, rounded to [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers). With these values, [Theorem 2.1](#thm-re-cov) gives:
 >
 > - the variance of one preparation’s yield is $1764 + 2451 = 4215$;
 > - the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of two preparations from the same batch is $1764$;
