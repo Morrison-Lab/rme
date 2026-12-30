@@ -16,7 +16,7 @@ and removing them could introduce [bias](https://morrison-lab.github.io/sds/esti
 
 Another criterion looks at how much the [estimated coefficient](@sds:def-estimate)
 of the primary predictor changes
-[@kleinbaum2010logistic, Chapter 8, pp. 250--251;
+[@kleinbaum2010logistic, pp. 250--251;
 @vittinghoff2e, p. 409;
 @MickeyGreenland1989, p. 125;
 @Greenland1989Modeling, p. 340].
