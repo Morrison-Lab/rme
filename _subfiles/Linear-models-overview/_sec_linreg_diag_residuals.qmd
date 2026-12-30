@@ -9,6 +9,22 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_rem-deviation-names.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-deviation-mean-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-deviation-obs-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-outcome-mean-plus-deviation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_def-signal.qmd >}}
 
 {{< slidebreak >}}
@@ -18,6 +34,8 @@
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_residuals_thm-gaussian-resid-deviation.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_prf-gaussian-resid-deviation.qmd >}}
 
 {{< slidebreak >}}
 
@@ -57,23 +75,11 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-ols-resid-fitted-orthogonal.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Residuals of fitted values vs subpopulation-mean deviations
 
-The residual is a plug-in estimate
-of the deviation of an observation
-from its subpopulation mean:
-
-$$
-\ba
-\devn(y_i) &= y_i - \E{Y_i \mid X_i}
-\\
-\hat{\devn}(y_i) &= y_i - \hat y_i
-\\
-&= \resid_i
-\ea
-$$
+{{< include _subfiles/Linear-models-overview/_rem-resid-estimates-deviation.qmd >}}
 
 Different sources are not fully consistent
 about these terms.

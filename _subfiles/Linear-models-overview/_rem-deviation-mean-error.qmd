@@ -1,0 +1,12 @@
+:::{#rem-deviation-mean-error}
+#### The deviation is minus the error of the mean as a guess
+
+Before we observe $\outvari$,
+we can use the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar_i}{\vPredvar_i = \vx_i}$ as an [estimate](@sds:def-estimate) of it.
+An [estimation error](@sds:def-estimation-error) is an estimate minus its [estimand](@sds:def-estimand),
+so the [deviation](#def-deviation-subpop-mean) is the *negative* of that estimate's error:
+
+$$
+\devn\paren{\outvari} = -\devof{\condE{\Outvar_i}{\vPredvar_i = \vx_i}}{\outvari}
+$$ {#eq-deviation-mean-error}
+:::
