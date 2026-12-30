@@ -8,7 +8,7 @@ the [log-likelihood](@sds:def-loglik) $\llikf{\rate} = \logf{\pdf(t)}$ with resp
 The score function is the [mean](@pds:def-expectation) $\E{T}$ minus the observed time $t$:
 
 $$
-\scoref{\rate} = -\devof{t}{\E{T}}
+\scoref{\rate} = \E{T} - t
 $$ {#eq-exp-score}
 
 :::

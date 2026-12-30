@@ -18,7 +18,7 @@ For $t \ge 0$:
 - The logarithm of the density is $\logf{\pdf(t)} = \logf{\rate} - \rate t$.
 
 The [mean](@pds:def-expectation) is $\E{T} = \invn{\rate}$,
-according to the corollary [Mean of the gamma distribution](@pds:cor-gamma-mean):
+according to the [corollary](@mcs:def-corollary) [Mean of the gamma distribution](@pds:cor-gamma-mean):
 an exponential distribution [is a gamma distribution with shape 1](@pds:cor-gamma-exponential).
 
 {{< slidebreak >}}
