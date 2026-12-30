@@ -6,7 +6,7 @@
 Let $\predvar_1, \ldots, \predvar_\nobs$ be the values of a [covariate](@sds:def-covariate) in ordered [data](@sds:def-data-set),
 and suppose that they are not all equal.
 The **autocorrelation of the covariate at lag $k$** is a [ratio](@mds:def-ratio)
-that measures how strongly each value resembles the one $k$ positions later
+that describes how strongly each value resembles the one $k$ positions later
 [@wiktionary_autocorrelation]:
 
 $$
