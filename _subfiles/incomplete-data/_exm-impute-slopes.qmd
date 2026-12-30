@@ -17,7 +17,7 @@ We [impute](#def-imputation) the hidden values in two ways:
   fit a [linear regression](@sds:def-linear-regression) of baseline LDL on year 1 LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
   and add a [random](@pds:def-random) draw from a [Gaussian distribution](@pds:def-normal) to each woman's [predicted value](#def-predicted-value).
   The draw has mean 0,
-  and its [standard deviation](@pds:def-sd) is the [residual standard error](@lds:def-residual-standard-error) of the regression.
+  and its [standard deviation](@pds:def-sd) is the [residual standard error](@lds:def-residual-standard-error).
 
 @tbl-impute-slopes shows the [slope](#def-population-slope) of year 1 LDL on baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
 averaged over `r n_hidings` repetitions.
@@ -27,7 +27,7 @@ the draws without the outcome multiply the [slope](#def-population-slope) by the
 According to @thm-impute-with-outcome,
 the draws with the outcome keep the slope
 if they come from the [conditional distribution](@pds:def-cond-density) of the hidden value given year 1 LDL.
-The regression only approximates that distribution.
+The [fitted model](@sds:def-fitted-model) only approximates that condition.
 The [averages](@lads:def-weighted-average) in the table are within `r sprintf("%.3f", largest_gap)` of what @thm-impute-without-outcome and @thm-impute-with-outcome give.
 
 :::
