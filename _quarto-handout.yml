@@ -15,6 +15,7 @@ project:
     - "chapters/logistic-regression.qmd"
     - "chapters/fitting-logistic-regression-models.qmd"
     - "chapters/multiple-logistic-regression.qmd"
+    - "chapters/odds-ratio-objections.qmd"
     - "chapters/odds-ratio-alternatives.qmd"
     - "chapters/binary-outcome-link-functions.qmd"
     - "chapters/count-regression.qmd"

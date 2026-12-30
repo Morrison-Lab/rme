@@ -68,6 +68,8 @@ The legend names the [control](@sds:def-control) sampling that [estimates](@sds:
 
 ::::
 
+The curve for the rate ratio lies between the other two curves,
+as @thm-three-ratios-order says.
 When the risk in the unexposed group is 1%,
 the odds ratio is `r round(ratios_at(0.01)$odds_ratio, 2)`
 and the rate ratio is `r round(ratios_at(0.01)$rate_ratio, 2)`.

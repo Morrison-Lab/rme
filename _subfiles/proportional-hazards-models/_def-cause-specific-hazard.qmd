@@ -11,7 +11,7 @@ The **cause-specific hazard function** for event type $k$,
 denoted $\haz_k(t)$,
 is the part of the [hazard](#def-hazard) at time $t$ that comes from events of type $k$ [@wikipedia_hazard_function]:
 
-$$\haz_k(t) \eqdef \p(T = t, \text{ the event has type } k \given T \ge t)$$ {#eq-cause-specific-hazard}
+$$\haz_k(t) \eqdef \condp{T = t, \text{ the event has type } k}{T \ge t}$$ {#eq-cause-specific-hazard}
 
 It is the short-term [rate](@mds:def-rate) at which participants experience
 the onset of the $k$-th event

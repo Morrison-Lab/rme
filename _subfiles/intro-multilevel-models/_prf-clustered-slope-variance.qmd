@@ -1,0 +1,54 @@
+::: proof
+
+Start from [the least squares slope](@sds:thm-ols-slr),
+and write it as a [weighted sum](@lads:def-weighted-sum) of the [outcomes](#def-outcome):
+
+$$
+\ba
+\ecoef{\predvar}
+&= \frac{1}{\sspred} \sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \devof{\Outvar_{ij}}{\bar{\Outvar}}
+&& \text{(least squares)}
+\\
+&= \frac{1}{\sspred} \paren{\sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \Outvar_{ij} - \bar{\Outvar} \sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar}}
+&& \text{(distribute)}
+\\
+&= \frac{1}{\sspred} \paren{\sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \Outvar_{ij} - \bar{\Outvar} \cdot 0}
+&& \text{(add to 0)}
+\\
+&= \frac{1}{\sspred} \sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \Outvar_{ij}
+&& \text{(subtract 0)}
+\ea
+$$ {#eq-clustered-slope-weights}
+
+The third [row](@lads:def-matrix-row) uses [the sum of deviations from a sample mean](@sds:lem-sum-deviations-zero).
+Now take the [variance](@pds:def-variance) of this weighted sum:
+
+$$
+\ba
+&\condVar{\ecoef{\predvar}}{\vx}
+\\
+&= \frac{1}{\sspred^2} \condVar{\sumto{i}{\ngroups} \sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \Outvar_{ij}}{\vx}
+\\
+&\quad \text{(variance of a multiple)}
+\\
+&= \frac{1}{\sspred^2} \sumto{i}{\ngroups} \condVar{\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} \Outvar_{ij}}{\vx}
+\\
+&\quad \text{(independent clusters)}
+\\
+&= \frac{1}{\sspred^2} \sumto{i}{\ngroups} \varpar \cdot \paren{\paren{1 - \rho} \sumto{j}{\nreps} \sqf{\predvar_{ij} - \predbar} + \rho \sqf{\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\
+&\quad \text{(variance of a weighted sum in a cluster)}
+\\
+&= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sumto{i}{\ngroups} \sumto{j}{\nreps} \sqf{\predvar_{ij} - \predbar} + \rho \sumto{i}{\ngroups} \sqf{\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\
+&\quad \text{(add the clusters)}
+\\
+&= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sspred + \rho \sumto{i}{\ngroups} \sqf{\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\
+&\quad \text{(definition of the centered sum of squares)}
+\ea
+$$ {#eq-clustered-slope-variance-steps}
+
+The fourth row is @lem-clustered-sum-variance with the weights $a_j = \predvar_{ij} - \predbar$.
+
+:::

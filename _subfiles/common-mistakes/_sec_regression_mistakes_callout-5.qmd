@@ -9,7 +9,7 @@ since the censored participants did not have the event."
 
 ::::{.solution}
 Counting censored participants as event-free for the whole period
-biases the estimated risk downward.
+[biases the estimated risk downward](#prp-observed-event-risk).
 Use a survival-analysis method that keeps each censored participant in the [risk set](#def-risk-set)
 only until their censoring time,
 such as the [Kaplan-Meier estimator](#def-KM-estimator) or a proportional hazards model,

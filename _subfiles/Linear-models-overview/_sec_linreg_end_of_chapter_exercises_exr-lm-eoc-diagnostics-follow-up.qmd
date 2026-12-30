@@ -1,8 +1,8 @@
 ::: {#exr-lm-eoc-diagnostics-follow-up}
-Follow-up to the diagnostics. <!-- check-term-links: allow: "follow-up" here means a next step, not the time during which subjects are observed -->
 
-Consider the model and plots of
-[Exercise @exr-lm-eoc-diagnostics].
+#### Choose a next step after the diagnostics
 
-State one practical follow-up step.
+Consider the model and plots of [Exercise @exr-lm-eoc-diagnostics].
+
+State one practical next step.
 :::

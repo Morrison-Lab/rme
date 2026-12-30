@@ -1,0 +1,29 @@
+The [odds ratio](#def-OR) in the case-noncase [sample](@sds:def-sample) matches the one in the whole cohort,
+although the sample has far fewer men without the disease.
+This property of odds ratios explains why investigators often choose [case-control studies](@sds:def-case-control-study) [@vittinghoff2e, p. 170].
+To see where it comes from,
+let $S$ be the [event](@pds:def-event) that a person is in the sample.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_prp-odds-sampled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-odds-sampled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_thm-or-sampled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-or-sampled.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_cor-or-outcome-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/study-designs/_exm-or-outcome-sampling.qmd >}}

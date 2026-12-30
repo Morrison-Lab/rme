@@ -83,7 +83,7 @@ The smallest expected event frequency across the covariate patterns is
 $\min_k \set{ n_k \cdot \eprob(\vx_k) } = `r round(min_exp_freq, 2)`$,
 which is at least 1,
 so these grouped data meet
-the minimum-expected-frequency guideline from @dobson4e [Chapter 5]
+the minimum-expected-frequency guideline from @dobson4e [§7.5, p. 163]
 for using the $\chi^2$ approximation.
 
 The grouped data have $q = `r q_gof`$ distinct covariate patterns,

@@ -1,0 +1,18 @@
+:::{#exm-bic-aic-size-ldl}
+#### The size of each criterion's choice for LDL
+
+<!-- no-figure: the example compares five models, which its table shows -->
+
+{{< include _subfiles/predictor-selection/_tbl-bic-aic-size-ldl.qmd >}}
+
+In @tbl-bic-aic-size-ldl,
+the model with age and the model with statins are not [nested](@sds:def-nested-regression-models):
+neither contains every [predictor](#def-predictors) of the other.
+@thm-bic-aic-size still applies,
+because it needs only that the models share their `r nobs(models_ldl[[1]])` [observations](@sds:def-observation).
+[AIC](@sds:def-aic) chooses a model with `r size_aic_choice` [parameters](@sds:def-population-parameter),
+and [BIC](@sds:def-bic) chooses one with `r size_bic_choice`.
+Each parameter adds 2 to AIC
+and `r sprintf("%.2f", log(nobs(models_ldl[[1]])))` to BIC.
+
+:::

@@ -1,16 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
 :::{#exm-positivity}
 #### Checking positivity
 
-In the population of @exm-exchangeability-strata,
-$\Pf{A = 1 \mid L = 0} = 0.2$ and $\Pf{A = 1 \mid L = 1} = 0.7$.
-Both probabilities lie strictly between 0 and 1,
-so positivity (@def-positivity) holds:
+<!-- no-figure: the example compares two probabilities with 0 and 1, so there is no curve or data to plot -->
+
+@tbl-exchangeability-strata gives the [probability](@pds:def-probability) of [treatment](@pds:def-exposure) in each severity [stratum](@sds:def-stratum):
+
+$$
+\ba
+\condPr{\Trtvar = 1}{L = 0} &= 0.2
+\\
+\condPr{\Trtvar = 1}{L = 1} &= 0.7
+\ea
+$$ {#eq-positivity-strata}
+
+Neither probability is 0 or 1,
+so [positivity](#def-positivity) holds:
 each severity stratum contains both treated and untreated patients.
-
-If instead every severe patient were treated,
-then $\Pf{A = 1 \mid L = 1} = 1$,
-the population would contain no untreated severe patients,
-and the data could not tell us what $\E{Y(0) \mid L = 1}$ is:
-a positivity violation (@def-positivity-violation).
-
 :::

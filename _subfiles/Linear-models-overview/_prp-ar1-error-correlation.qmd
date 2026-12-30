@@ -1,0 +1,80 @@
+:::{#prp-ar1-error-correlation}
+#### The correlation of first-order autoregressive errors is a power of their coefficient
+
+Suppose that the [errors](@pds:def-deviation-pop-mean) $\noise_t$ of a [linear regression model](#def-lm-general-form)
+are [autoregressive of order 1](#def-autoregressive-errors) with a [coefficient](#def-autoregressive-errors) $\rho_1$
+whose [absolute value](@mds:def-absolute-value) is less than 1.
+Suppose also that every error has [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$,
+and that each new [noise](@sds:def-noise) term $u_t$ is [independent](@pds:def-indpt) of the errors before it.
+
+For $k = 0, 1, 2, \ldots$,
+the [covariance](@pds:def-cov) and the [correlation](@pds:def-correlation) of two errors that are $k$ positions apart are:
+
+$$
+\ba
+\Covs{\noise_{t+k}}{\noise_t} &= \ss \rho_1^k
+\\
+\Corr{\noise_{t+k}, \noise_t} &= \rho_1^k
+\ea
+$$ {#eq-ar1-error-correlation}
+:::
+
+:::{.proof}
+Let $v_k$ be the [covariance](@pds:def-cov) of $\noise_{t+k}$ and $\noise_t$.
+The covariance of an [error](@pds:def-deviation-pop-mean) with itself is its [variance](@pds:def-variance):
+
+$$v_0 = \ss$$ {#eq-ar1-covariance-start}
+
+For $k \ge 1$:
+
+$$
+\ba
+v_k
+&= \E{\noise_{t+k} \noise_t}
+&& \text{(both means are 0)}
+\\
+&= \E{\paren{\rho_1 \noise_{t+k-1} + u_{t+k}} \noise_t}
+&& \text{(order 1 model)}
+\\
+&= \rho_1 \E{\noise_{t+k-1} \noise_t} + \E{u_{t+k} \noise_t}
+&& \text{(linearity of expectation)}
+\\
+&= \rho_1 v_{k-1} + \E{u_{t+k} \noise_t}
+&& \text{(definition of } v_{k-1} \text{)}
+\\
+&= \rho_1 v_{k-1} + \E{u_{t+k}} \E{\noise_t}
+&& \text{(independence)}
+\\
+&= \rho_1 v_{k-1}
+&& \text{(the errors have mean 0)}
+\ea
+$$ {#eq-ar1-covariance-step}
+
+The first step uses @pds:thm-alt-cov.
+Each step back in time multiplies the covariance by $\rho_1$.
+After $k$ steps, the covariance is $v_0$ multiplied by $\rho_1^k$:
+
+$$
+\ba
+v_k
+&= \rho_1^k v_0
+&& \text{(repeat } k \text{ times)}
+\\
+&= \ss \rho_1^k
+&& \text{(substitute } v_0 \text{)}
+\ea
+$$ {#eq-ar1-covariance-power}
+
+The [correlation](@pds:def-correlation) is the covariance divided by the product of the two [standard deviations](@pds:def-sd):
+
+$$
+\ba
+\Corr{\noise_{t+k}, \noise_t}
+&= \frac{\ss \rho_1^k}{\sdpar \cdot \sdpar}
+&& \text{(definition of correlation)}
+\\
+&= \rho_1^k
+&& \text{(cancel } \ss \text{)}
+\ea
+$$ {#eq-ar1-correlation-step}
+:::

@@ -1,6 +1,0 @@
-::: notes
-Specifically, if the event occurred at time $y$ (i.e., if $d=1$), then the
-likelihood of $(Y,D) = (y,d)$ is equal to the [hazard function](#def-hazard) at $y$
-times the survival function at $y$. Otherwise, the likelihood is equal
-to just the survival function at $y$.
-:::

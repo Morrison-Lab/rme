@@ -1,0 +1,79 @@
+::: {#exm-boundary-lrt-dyestuff}
+
+#### Testing whether the yield of dyestuff varies between batches
+
+The `Dyestuff` [data](@sds:def-data-set) in the `lme4` package [@bates2015lme4] give the yield of five [samples](@sds:def-sample) from each of six batches.
+The [null hypothesis](@sds:def-null-hypothesis) is that the [variance](@pds:def-variance) between batches is $\sigma_\alpha^2 = 0$.
+We fit the [one-way random-effects model](#def-one-way-re) and the model without batches by [maximum likelihood](@sds:def-mle):
+
+```{r}
+#| code-fold: show
+batch_fit <- lmer(Yield ~ 1 + (1 | Batch), data = Dyestuff, REML = FALSE)
+no_batch_fit <- lm(Yield ~ 1, data = Dyestuff)
+batch_loglik <- logLik(batch_fit) |>
+  as.numeric()
+no_batch_loglik <- logLik(no_batch_fit) |>
+  as.numeric()
+loglik_gain <- batch_loglik - no_batch_loglik
+batch_lrt <- 2 * loglik_gain
+batch_usual_p <- pchisq(batch_lrt, df = 1, lower.tail = FALSE)
+c(statistic = batch_lrt, usual_p = batch_usual_p, half_p = batch_usual_p / 2)
+```
+
+```{r}
+#| include: false
+batch_messages <- batch_fit@optinfo$conv$lme4$messages
+batch_anova <- lm(Yield ~ Batch, data = Dyestuff) |> anova()
+batch_f_p <- batch_anova[["Pr(>F)"]][[1]]
+batch_converged <- is.null(batch_messages)
+stopifnot(batch_converged, batch_f_p < batch_usual_p / 2)
+```
+
+The [likelihood ratio statistic](@sds:def-lrt-stat) is $\lrstat = `r sprintf("%.2f", batch_lrt)`$.
+The [$\chi^2$ distribution](@sds:def-chi-square-dist) with 1 [degree of freedom](@sds:def-chi-square-dist) gives the [p-value](@sds:def-p-value) `r sprintf("%.3f", batch_usual_p)`.
+@thm-boundary-lrt says to take half of it,
+which is `r sprintf("%.3f", batch_usual_p / 2)`.
+@fig-boundary-lrt shows the two p-values for other values of the [statistic](@sds:def-statistic).
+
+Both p-values rely on a large sample, and six batches are few.
+The [one-way analysis of variance](@sds:def-one-way-anova) does not need a large sample,
+and its [F-test](@sds:def-partial-f-test) gives the p-value `r sprintf("%.3f", batch_f_p)`.
+Half of the usual p-value is closer to it than the usual p-value is.
+
+::: {#fig-boundary-lrt}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   P-value against the likelihood ratio statistic, from 0 to 8.
+#|   Both curves fall toward 0. The curve that allows for the boundary
+#|   is half as high as the usual curve everywhere.
+#|   A dashed vertical line marks the dyestuff statistic, near 5.4.
+usual_label <- "Usual"
+boundary_label <- "Allows for the boundary"
+statistic_grid <- seq(0.02, 8, by = 0.02)
+tibble::tibble(statistic = statistic_grid) |>
+  dplyr::mutate(
+    usual = pchisq(statistic, df = 1, lower.tail = FALSE),
+    boundary = usual / 2
+  ) |>
+  tidyr::pivot_longer(-statistic, names_to = "method", values_to = "p") |>
+  dplyr::mutate(
+    method = ifelse(method == "usual", usual_label, boundary_label)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = statistic, y = p, colour = method, linetype = method) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = batch_lrt, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Likelihood ratio statistic", y = "p-value", colour = "", linetype = ""
+  )
+```
+
+The [p-value](@sds:def-p-value) for a [variance](@pds:def-variance) of 0, by the usual method and allowing for the boundary.
+The vertical line marks the [statistic](@sds:def-statistic) for the dyestuff [data](@sds:def-data-set).
+
+:::
+
+:::

@@ -166,6 +166,22 @@ more strongly for nearby places than for distant ones.
 
 {{< include _subfiles/spatial-statistics/_exm-gls-radon.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_thm-gls-weighted-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-gls-weighted-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_thm-gls-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-gls-cov.qmd >}}
+
 # Explaining the pattern {#sec-explaining-the-pattern}
 
 A second way is to find out why nearby places are alike,

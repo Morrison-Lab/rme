@@ -386,6 +386,18 @@ that were filled in.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/incomplete-data/_thm-impute-without-outcome.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-impute-with-outcome.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-impute-slopes.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/incomplete-data/_rem-impute-with-outcome.qmd >}}
 
 {{< slidebreak >}}
@@ -416,6 +428,14 @@ and the recorded [data](@sds:def-data-set) can't confirm that assumption.
 {{< slidebreak >}}
 
 {{< include _subfiles/incomplete-data/_exm-delta-adjustment.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-delta-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-delta-shift.qmd >}}
 
 {{< slidebreak >}}
 
