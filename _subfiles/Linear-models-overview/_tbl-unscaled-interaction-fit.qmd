@@ -1,0 +1,12 @@
+::: {#tbl-unscaled-interaction-fit}
+
+```{r}
+#| label: unscaled-interaction-estimates
+bw_lm2 |>
+  parameters(ci_method = "wald") |>
+  print_md()
+```
+
+[Estimated coefficients](@sds:def-ols) of the birthweight model with an [interaction](#def-interaction) between sex and gestational age
+
+:::

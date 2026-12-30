@@ -6,7 +6,7 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_notes-2.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exr-linreg-rescaling.qmd >}}
 
@@ -14,110 +14,10 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_exr-rescaling-in-r.qmd >}}
 
----
+{{< slidebreak >}}
 
-:::{.solution}
+{{< include _subfiles/Linear-models-overview/_sol-rescaling-in-r.qmd >}}
 
-```{r}
-bw <-
-  bw |>
-  mutate(
-    `age - mean` = age - mean(age),
-    `age - 36wks` = age - 36
-  )
+### Centering gestational age does not change predictions {#sec-centering-predictions}
 
-lm1_c <- lm(weight ~ sex + `age - 36wks`, data = bw)
-
-lm2_c <- lm(weight ~ sex + `age - 36wks` + sex:`age - 36wks`, data = bw)
-
-parameters(lm2_c, ci_method = "wald") |> print_md()
-```
-
-Compare with what we got without rescaling:
-
-```{r}
-parameters(bw_lm2, ci_method = "wald") |> print_md()
-```
-
-::: notes
-Notice that the slope coefficients (`age - 36wks` and `sexmale:age - 36wks`) 
-remain the same, 
-but the intercept and `sexmale` coefficient have changed 
-to reflect means at age = 36 weeks rather than age = 0 weeks.
-:::
-
-:::
-
----
-
-### Centering gestational age does not change predictions
-
-Centering gestational age changes the coefficient parameterization,
-but it does not change [fitted values](#def-fitted-value),
-confidence bands,
-or prediction bands.
-
-The next output reports maximum absolute differences
-between the uncentered and centered models.
-All values should be near zero
-(up to floating-point rounding),
-which confirms that centering changes parameterization only.
-
-```{r}
-bw_centered <-
-  bw |>
-  dplyr::mutate(
-    age_mean_centered = age - mean(age)
-  )
-
-bw_lm2_centered <-
-  lm(
-    weight ~ sex + age_mean_centered + sex:age_mean_centered,
-    data = bw_centered
-  )
-
-pred_uncentered_ci <-
-  predict(
-    bw_lm2,
-    newdata = bw_centered,
-    interval = "confidence"
-  ) |>
-  tibble::as_tibble()
-
-pred_centered_ci <-
-  predict(
-    bw_lm2_centered,
-    newdata = bw_centered,
-    interval = "confidence"
-  ) |>
-  tibble::as_tibble()
-
-pred_uncentered_pi <-
-  predict(
-    bw_lm2,
-    newdata = bw_centered,
-    interval = "predict"
-  ) |>
-  tibble::as_tibble()
-
-pred_centered_pi <-
-  predict(
-    bw_lm2_centered,
-    newdata = bw_centered,
-    interval = "predict"
-  ) |>
-  tibble::as_tibble()
-
-tibble::tibble(
-  fitted_max_abs_diff = max(abs(pred_uncentered_ci$fit - pred_centered_ci$fit)),
-  ci_lwr_max_abs_diff = max(abs(pred_uncentered_ci$lwr - pred_centered_ci$lwr)),
-  ci_upr_max_abs_diff = max(abs(pred_uncentered_ci$upr - pred_centered_ci$upr)),
-  pi_lwr_max_abs_diff = max(abs(pred_uncentered_pi$lwr - pred_centered_pi$lwr)),
-  pi_upr_max_abs_diff = max(abs(pred_uncentered_pi$upr - pred_centered_pi$upr))
-)
-```
-
-@fig-pred-int-centered-comparison shows the same result graphically:
-the lines and bands are the same in both panels.
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_rescaling_fig-pred-int-centered-comparison.qmd >}}
+{{< include _subfiles/Linear-models-overview/_sec-centering-predictions.qmd >}}
