@@ -1,0 +1,77 @@
+:::{#thm-linreg-hess}
+
+#### The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance
+
+In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
+with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
+let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$.
+Then the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) in $\vb$ is minus the [sum](@mds:def-summation)
+of the [outer products](@lads:def-outer-product) of the [covariate vectors](#def-predictors) with themselves,
+divided by the residual variance $\ss$.
+This sum is the [transposed](@lads:def-transpose) design matrix times the design matrix:
+
+$$
+\ba
+\hess
+&= -\frac{1}{\ss} \sumin \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}
+\\
+&= -\frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+\ea
+$$ {#eq-lm-hess}
+
+:::
+
+::: proof
+The [Hessian](@sds:def-hessian) $\hess_i$ of the [log-likelihood](@sds:def-loglik) of [observation](@sds:def-observation) $i$
+is the [row vector derivative](@vcods:def-row-vector-derivative) of its [score](@sds:def-score),
+which @eq-linreg-score-i gives:
+
+$$
+\ba
+\hess_i
+&= \derivf{\scorei(\vb)}{\tp{\vb}}
+&& \text{(definition of the Hessian)}
+\\
+&= \deriv{\tp{\vb}} \paren{\frac{1}{\ss} \vx_i \noise_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&& \text{(score of one observation)}
+\\
+&= \frac{1}{\ss} \vx_i \derivf{\noise_i}{\tp{\vb}}
+&& \text{(} \ss \text{ and } \vx_i \text{ do not depend on } \vb \text{)}
+\\
+&= \frac{1}{\ss} \vx_i \paren{-\tp{\vx_i}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+&& \text{(transposed gradient of the error)}
+\\
+&= -\frac{1}{\ss} \soprod{\vx_i}
+&& \text{(factor out } -1 \text{)}
+\ea
+$$ {#eq-linreg-hess-i}
+
+Add up the Hessians of the observations:
+
+$$
+\ba
+\hess
+&= \derivf{\scorev(\vb)}{\tp{\vb}}
+&& \text{(definition of the Hessian)}
+\\
+&= \deriv{\tp{\vb}} \sumin \scorei(\vb) % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&& \text{(the score is a sum over observations)}
+\\
+&= \sumin \derivf{\scorei(\vb)}{\tp{\vb}}
+&& \text{(linearity of differentiation)}
+\\
+&= \sumin \hess_i
+&& \text{(definition of } \hess_i \text{)}
+\\
+&= \sumin \paren{-\frac{1}{\ss} \soprod{\vx_i}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+&& \text{(Hessian of one observation)}
+\\
+&= -\frac{1}{\ss} \sumin \soprod{\vx_i}
+&& \text{(factor out } -\frac{1}{\ss} \text{)}
+\\
+&= -\frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+&& \text{(the rows of } \mX \text{ are the } \tp{\vx_i} \text{)}
+\ea
+$$ {#eq-linreg-hess-proof}
+:::

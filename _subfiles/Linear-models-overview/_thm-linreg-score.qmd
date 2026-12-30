@@ -1,0 +1,133 @@
+:::{#thm-linreg-score}
+
+#### The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance
+
+In a [Gaussian linear regression model](#def-lm-general-form) for $\nobs$ [observations](@sds:def-observation),
+with [coefficient vector](#def-linear-predictor) $\vb$ and [residual variance](@sds:def-irreducible-error) $\ss$,
+let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+and let $\ubf{\vnoise}{\nobs \times 1}$ be the [vector](@lads:def-column-vector) of the [errors](@pds:def-deviation-pop-mean) $\noise_i$.
+Then the [score function](@sds:def-score) for $\vb$ is the [sum](@mds:def-summation) of the [covariate vectors](#def-predictors),
+each times its observation's error,
+divided by the residual variance $\ss$.
+This sum is the [transposed](@lads:def-transpose) design matrix times the vector of errors:
+
+$$
+\ba
+\scorev(\vb)
+&= \frac{1}{\ss} \sumin \ubf{\vx_i}{(p+1) \times 1} \ubf{\noise_i}{1 \times 1}
+\\
+&= \frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+\ea
+$$ {#eq-linreg-score-matrix}
+
+:::
+
+::: proof
+Start with the [gradient](@vcods:def-vector-derivative) of the [conditional mean](@pds:def-cond-expectation) $\mean_i = \dprod{\vx_i}{\vb}$ of [observation](@sds:def-observation) $i$:
+
+$$
+\ba
+\derivf{\mean_i}{\vb}
+&= \derivf{\paren{\dprod{\vx_i}{\vb}}}{\vb}
+&& \text{(definition of the conditional mean)}
+\\
+&= \derivf{\vb}{\vb} \vx_i
+&& \text{(} \vx_i \text{ does not depend on } \vb \text{)}
+\\
+&= \ubf{\idmat}{(p+1) \times (p+1)} \ubf{\vx_i}{(p+1) \times 1}
+&& \text{(derivative of a vector by itself)}
+\\
+&= \ubf{\vx_i}{(p+1) \times 1}
+&& \text{(multiply by the identity matrix)}
+\ea
+$$ {#eq-linreg-mean-gradient}
+
+The gradient of the [error](@pds:def-deviation-pop-mean) $\noise_i$ follows:
+
+$$
+\ba
+\derivf{\noise_i}{\vb}
+&= \deriv{\vb} \devof{\outvar_i}{\mean_i}
+&& \text{(definition of the error)}
+\\
+&= \derivf{\outvar_i}{\vb} - \derivf{\mean_i}{\vb}
+&& \text{(linearity of differentiation)}
+\\
+&= \mathbf{0}_{(p+1) \times 1} - \derivf{\mean_i}{\vb}
+&& \text{(} \outvar_i \text{ does not depend on } \vb \text{)}
+\\
+&= -\derivf{\mean_i}{\vb}
+&& \text{(additive identity)}
+\\
+&= -\vx_i
+&& \text{(gradient of the conditional mean)}
+\ea
+$$ {#eq-linreg-noise-gradient}
+
+The [score](@sds:def-score) $\scorei(\vb)$ of observation $i$ is the gradient of its [log-likelihood](@sds:def-loglik) $\llik_i$,
+which @eq-linreg-loglik-i gives:
+
+$$
+\ba
+\scorei(\vb)
+&= \derivf{\llik_i}{\vb}
+\\ &\quad \text{(definition of the score)}
+\\
+&= \deriv{\vb} \paren{-\frac{1}{2}\logf{2\pi\ss} - \frac{1}{2\ss}\noise_i^2}
+\\ &\quad \text{(substitute the log-likelihood of one observation)}
+\\
+&= -\deriv{\vb}\frac{1}{2}\logf{2\pi\ss} - \deriv{\vb}\frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(linearity of differentiation)}
+\\
+&= \mathbf{0}_{(p+1) \times 1} - \deriv{\vb}\frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(the first term does not depend on } \vb \text{)}
+\\
+&= -\deriv{\vb}\frac{1}{2\ss}\noise_i^2
+\\ &\quad \text{(additive identity)}
+\\
+&= -\frac{1}{2\ss} \deriv{\vb}\noise_i^2
+\\ &\quad \text{(constant multiple rule)}
+\\
+&= -\frac{1}{2\ss} \cd 2 \derivf{\noise_i}{\vb} \noise_i
+\\ &\quad \text{(chain rule)}
+\\
+&= -\frac{1}{\ss} \derivf{\noise_i}{\vb} \noise_i
+\\ &\quad \text{(cancel the 2s)}
+\\
+&= -\frac{1}{\ss} \paren{-\vx_i} \noise_i % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+\\ &\quad \text{(gradient of the error)}
+\\
+&= \frac{1}{\ss} \vx_i \noise_i
+\\ &\quad \text{(multiply the two negative signs)}
+\ea
+$$ {#eq-linreg-score-i}
+
+Add up the scores of the observations:
+
+$$
+\ba
+\scorev(\vb)
+&= \derivf{\llik}{\vb}
+\\ &\quad \text{(definition of the score function)}
+\\
+&= \deriv{\vb} \sumin \llik_i
+\\ &\quad \text{(the log-likelihood is a sum over observations)}
+\\
+&= \sumin \derivf{\llik_i}{\vb}
+\\ &\quad \text{(linearity of differentiation)}
+\\
+&= \sumin \scorei(\vb)
+\\ &\quad \text{(definition of the score of one observation)}
+\\
+&= \sumin \frac{1}{\ss} \vx_i \noise_i
+\\ &\quad \text{(score of one observation)}
+\\
+&= \frac{1}{\ss} \sumin \vx_i \noise_i
+\\ &\quad \text{(factor out } \frac{1}{\ss} \text{)}
+\\
+&= \frac{1}{\ss} \ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\vnoise}{\nobs \times 1}
+\\ &\quad \text{(the columns of } \tp{\mX} \text{ are the } \vx_i \text{)}
+\ea
+$$ {#eq-linreg-score-proof}
+:::

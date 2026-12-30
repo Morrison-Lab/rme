@@ -10,11 +10,11 @@ $$
 &\eqdef p(Y_i=y_i|\vX_i = \vx_i)
 && \text{(conditional likelihood for observation } i\text{)}
 \\
-&= (2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\eps_i^2}
+&= (2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}
 && \text{(Gaussian density evaluation)}
 \\
-\eps_i
-&\eqdef y_i - \mu_i
+\noise_i
+&\eqdef \devof{\outvar_i}{\mean_i} % <!-- check-informal-definitions: allow: writes out the error that the density uses -->
 && \text{(definition of the deviation, or error)}
 \\
 \mu_i
@@ -24,7 +24,7 @@ $$
 &= \vx_i \cdot \vb
 && \text{(linear predictor structure)}
 \ea
-$$
+$$ {#eq-linreg-lik-i}
 
 ---
 
@@ -52,13 +52,13 @@ $$
 &\eqdef \logf{\Lik_i}
 && \text{(definition of individual log-likelihood)}
 \\
-&= \logf{(2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\eps_i^2}}
+&= \logf{(2\pi\ss)^{-1/2} \expf{-\frac{1}{2\ss}\noise_i^2}}
 && \text{(substitute individual density)}
 \\
-&= -\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\eps_i^2
+&= -\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\noise_i^2
 && \text{(logarithm product rule)}
 \ea
-$$
+$$ {#eq-linreg-loglik-i}
 
 ---
 
@@ -106,103 +106,9 @@ $$ {#eq-linreg-loglik}
 
 ## Score function
 
-$$
-\ba
-\mu_i'
-&\eqdef \deriv{\vb} \mu_i
-&& \text{(gradient of conditional mean w.r.t. } \vb\text{)}
-\\
-&= \deriv{\vb} \paren{\vx_i \cdot \vb}
-&& \text{(substitute } \mu_i = \vx_i \cdot \vb\text{)}
-\\
-&= \paren{\deriv{\vb} \vb} \vx_i
-&& \text{(apply matrix calculus rule)}
-\\
-&= \underbrace{\idmat}_{(p+1) \times (p+1)} \underbrace{\vx_i}_{(p+1) \times 1}
-&& \text{(derivative of vector w.r.t. itself is identity matrix)}
-\\
-&= \underbrace{\vx_i}_{(p+1) \times 1}
-&& \text{(identity matrix multiplication)}
-\ea
-$$
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-score div. -->
 
----
-
-$$
-\ba
-\eps'_i
-&\eqdef \deriv{\vb}\eps_i
-&& \text{(gradient of deviation w.r.t. } \vb\text{)}
-\\
-&= \deriv{\vb} (y_i - \mu_i)
-&& \text{(substitute definition of the deviation)}
-\\
-&= \deriv{\vb} y_i - \deriv{\vb} \mu_i
-&& \text{(linearity of differentiation)}
-\\
-&= \mathbf{0}_{(p+1) \times 1} - \vx_i
-&& \text{(outcome } y_i \text{ does not depend on } \vb\text{)}
-\\
-&= -\vx_i
-&& \text{(subtract zero vector)}
-\ea
-$$
-
----
-
-$$
-\ba
-\llik'_i
-&\eqdef \deriv{\vb}\llik_i
-&& \text{(individual score function w.r.t. } \vb\text{)}
-\\
-&= \deriv{\vb} \paren{-\frac{1}{2}\logf{2\pi\ss} -\frac{1}{2\ss}\eps_i^2}
-&& \text{(substitute individual log-likelihood)}
-\\
-&= \deriv{\vb}\paren{-\frac{1}{2}\logf{2\pi\ss}} - \deriv{\vb}\frac{1}{2\ss}\eps_i^2
-&& \text{(linearity of differentiation)}
-\\
-&= \mathbf{0}_{(p+1) \times 1} - \frac{1}{2\ss}\deriv{\vb}\eps_i^2
-&& \text{(constant term derivative vanishes)}
-\\
-&= - \frac{1}{2\ss} \cdot 2 \paren{\eps_i'} \eps_i
-&& \text{(chain rule for scalar squared term)}
-\\
-&= - \frac{1}{\ss} \paren{-\vx_i \eps_i}
-&& \text{(substitute } \eps_i' = -\vx_i\text{)}
-\\
-&= \frac{1}{\ss} \vx_i \eps_i
-&& \text{(simplify double negative)}
-\ea
-$$
-
----
-
-$$
-\ba
-\score_{\vb}
-&\eqdef \deriv{\vb}\llik
-&& \text{(total log-likelihood score vector w.r.t. } \vb\text{)}
-\\
-&= \deriv{\vb} \sumin \llik_i
-&& \text{(substitute total log-likelihood sum)}
-\\
-&= \sumin \deriv{\vb} \llik_i
-&& \text{(exchange summation and derivative)}
-\\
-&= \sumin \llik_i'
-&& \text{(substitute individual score symbol)}
-\\
-&= \sumin \frac{1}{\ss} \vx_i \eps_i
-&& \text{(substitute individual score expression)}
-\\
-&= \frac{1}{\ss} \sumin \vx_i \eps_i
-&& \text{(factor out constant scalar } \frac{1}{\ss}\text{)}
-\\
-&= \frac{1}{\ss} \underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\veps}_{n \times 1}
-&& \text{(matrix-vector formulation of the weighted sum)}
-\ea
-$$
+{{< include _subfiles/Linear-models-overview/_thm-linreg-score.qmd >}}
 
 {{< slidebreak >}}
 
@@ -215,16 +121,16 @@ we set the score vector equal to the zero vector.
 The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\vb$ is:
 
 $$
-\score_{\vb} = \mathbf{0}_{(p+1) \times 1}
-$$
+\scorev(\vb) = \mathbf{0}_{(p+1) \times 1}
+$$ {#eq-linreg-score-equation}
 
 Since $\ss > 0$, multiplying by $\ss$ gives the equivalent condition:
 
 $$
-\sumin \vx_i \eps_i = \mathbf{0}_{(p+1) \times 1}
-$$
+\sumin \vx_i \noise_i = \mathbf{0}_{(p+1) \times 1}
+$$ {#eq-linreg-score-equation-noise}
 
-Substituting $\eps_i = y_i - (\vx_i \cdot \vb)$:
+Substitute $\noise_i = \devof{\outvar_i}{\dprod{\vx_i}{\vb}}$:
 
 $$
 \ba
@@ -268,67 +174,11 @@ $$ {#eq-linreg-normal-solution}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
 
----
-
 ## Hessian
 
-$$
-\ba
-\llik_i''
-&\eqdef \deriv{\tp{\vb}}\deriv{\vb} \llik_i
-&& \text{(individual Hessian matrix definition)}
-\\
-&= \deriv{\tp{\vb}} \llik_i'
-&& \text{(derivative of individual score vector)}
-\\
-&= \deriv{\tp{\vb}} \paren{\frac{1}{\ss} \vx_i \eps_i}
-&& \text{(substitute individual score)}
-\\
-&= \frac{1}{\ss} \vx_i \deriv{\tp{\vb}} \eps_i
-&& \text{(factor out constant vector term } \vx_i\text{)}
-\\
-&= \frac{1}{\ss} \vx_i (-\tp{\vx_i})
-&& \text{(substitute transpose derivative } \deriv{\tp{\vb}}\eps_i = -\tp{\vx_i}\text{)}
-\\
-&= -\frac{1}{\ss} \vx_i \tp{\vx_i}
-&& \text{(simplify outer product term)}
-\ea
-$$
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-hess div. -->
 
----
-
-$$
-\ba
-\llik''
-&\eqdef \deriv{\tp{\vb}}\deriv{\vb} \llik
-&& \text{(total Hessian matrix definition)}
-\\
-&= \deriv{\tp{\vb}} \score
-&& \text{(derivative of total score vector)}
-\\
-&= \deriv{\tp{\vb}} \sumin \llik_i'
-&& \text{(substitute sum of individual scores)}
-\\
-&= \sumin \deriv{\tp{\vb}} \llik_i'
-&& \text{(exchange summation and derivative)}
-\\
-&= \sumin \llik_i''
-&& \text{(substitute individual Hessian symbol)}
-\\
-&= \sumin \paren{-\frac{1}{\ss} \vx_i \tp{\vx_i}}
-&& \text{(substitute individual Hessian expression)}
-\\
-&= -\frac{1}{\ss} \sumin \vx_i \tp{\vx_i}
-&& \text{(factor out constant scalar } -\frac{1}{\ss}\text{)}
-\\
-&= -\frac{1}{\ss} \underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\mX}_{n \times (p+1)}
-&& \text{(express summation as matrix product)}
-\ea
-$$
-
-Expressed as a summation, the [Hessian matrix](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) is given by:
-
-$$\hess = -\frac{1}{\ss} \sumin \vx_i \tp{\vx_i}$${#eq-lm-hess}
+{{< include _subfiles/Linear-models-overview/_thm-linreg-hess.qmd >}}
 
 {{< slidebreak >}}
 
@@ -418,13 +268,13 @@ Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{
 $$
 \ba
 \score_{\vb}
-&= -\frac{1}{2\ss} \paren{-2\tp{\mX}\veps}
+&= -\frac{1}{2\ss} \paren{-2\tprod{\mX}{\vnoise}}
 && \text{(scale gradient by log-likelihood factor)}
 \\
-&= \frac{1}{\ss}\tp{\mX}\veps
+&= \frac{1}{\ss}\tprod{\mX}{\vnoise}
 && \text{(simplify factor } -\frac{1}{2\ss} \cdot (-2) = \frac{1}{\ss}\text{)}
 \ea
-$$
+$$ {#eq-linreg-score-scaled}
 
 ---
 
