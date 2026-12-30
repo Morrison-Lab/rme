@@ -36,8 +36,36 @@ $$
 \ea
 $$ {#eq-cell-means-derivative}
 
-This [derivative](@mds:def-derivative) is 0 only at the value in @eq-cell-means-ols.
-The [second derivative](@mds:def-second-derivative) is $2 \groupsize{k}$,
-which is positive,
-so that value is the [minimum](@mds:def-minimum).
+Set this [derivative](@mds:def-derivative) equal to 0 at $\coef{k} = \ecoef{k}$, and solve:
+
+$$
+\ba
+-2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \ecoef{k}} &= 0
+&& \text{(set to 0)}
+\\
+\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \ecoef{k} &= 0
+&& \text{(divide by } {-2} \text{)}
+\\
+\sumover{i:\, \predvar_i = k} \outvar_i &= \groupsize{k} \ecoef{k}
+&& \text{(add } \groupsize{k} \ecoef{k} \text{)}
+\\
+\frac{1}{\groupsize{k}} \sumover{i:\, \predvar_i = k} \outvar_i &= \ecoef{k}
+&& \text{(divide by } \groupsize{k} \text{)}
+\ea
+$$ {#eq-cell-means-solve}
+
+To see that this value gives a [minimum](@mds:def-minimum),
+differentiate the last row of @eq-cell-means-derivative again: <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
+
+$$
+\deriv{\coef{k}} \cb{-2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \coef{k}}}
+= 2 \groupsize{k}
+$$ {#eq-cell-means-second-derivative}
+
+This [second derivative](@mds:def-second-derivative) is positive for every value of $\coef{k}$,
+so the inner sum is a [convex function](@mds:def-convex-function) of $\coef{k}$
+([second-derivative test for convexity](@vcods:thm-convex-hessian)).
+A [stationary point](@vcods:def-stationary-point) of a convex function is its minimum
+([result for convex functions](@vcods:cor-convex-stationary)),
+so $\ecoef{k}$ minimizes the inner sum.
 :::

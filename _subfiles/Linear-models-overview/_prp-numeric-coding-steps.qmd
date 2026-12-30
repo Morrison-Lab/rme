@@ -20,15 +20,17 @@ $$
 &\condE{\Outvar}{\Predvar = k + 1} - \condE{\Outvar}{\Predvar = k}
 \\ &\quad = \sb{\coef{0} + \coef{\predvar} \paren{k + 1}} - \sb{\coef{0} + \coef{\predvar} k}
 && \text{(regression model)}
+\\ &\quad = \coef{0} + \coef{\predvar} \paren{k + 1} - \coef{0} - \coef{\predvar} k
+&& \text{(distribute the minus sign)}
 \\ &\quad = \coef{\predvar} \paren{k + 1} - \coef{\predvar} k
 && \text{(cancel the intercept term)}
 \\ &\quad = \coef{\predvar} k + \coef{\predvar} - \coef{\predvar} k
-&& \text{(distribute)}
+&& \text{(distribute the slope)}
 \\ &\quad = \coef{\predvar}
 && \text{(cancel)}
 \ea
 $$ {#eq-numeric-coding-one-step}
 
-This step does not depend on $k$,
-so it is the same for $k = 1$ and $k = 2$.
+So the step from code 1 to code 2 and the step from code 2 to code 3 are both equal to the [slope](@sds:def-slr-slope) $\coef{\predvar}$.
+Therefore the two steps are equal to each other.
 :::

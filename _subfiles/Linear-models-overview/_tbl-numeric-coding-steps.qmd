@@ -25,6 +25,10 @@ coding_means <- hers_dm_recoded |>
   ) |>
   dplyr::arrange(treatment)
 
+sample_means <- coding_means |> dplyr::select(treatment, sample_mean) |>
+  tibble::deframe()
+order_1_steps <- sample_means[c("none", "insulin", "pills")] |> diff()
+order_2_steps <- sample_means[c("none", "pills", "insulin")] |> diff()
 coding_names <- c(
   "Treatment", "Women", "Sample mean",
   "Estimate (insulin = 2, pills = 3)",

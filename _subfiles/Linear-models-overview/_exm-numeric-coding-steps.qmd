@@ -8,7 +8,11 @@ We fit a second model with the codes of "insulin" and "pills" exchanged:
 {{< include _subfiles/Linear-models-overview/_tbl-numeric-coding-steps.qmd >}}
 
 In @tbl-numeric-coding-steps,
-the [sample means](@sds:def-sample-mean) of glucose do not have equal steps in either order.
+the steps between the [sample means](@sds:def-sample-mean) of glucose are not equal in either order:
+
+- **none, insulin, pills**: `r sprintf("%.1f", order_1_steps[[1]])` and then `r sprintf("%.1f", order_1_steps[[2]])` mg/dL
+- **none, pills, insulin**: `r sprintf("%.1f", order_2_steps[[1]])` and then `r sprintf("%.1f", order_2_steps[[2]])` mg/dL
+
 Each [fitted model](@sds:def-fitted-model) has equal steps,
 as @prp-numeric-coding-steps requires:
 `r sprintf("%.1f", coding_step_1)` mg/dL for the first coding,
