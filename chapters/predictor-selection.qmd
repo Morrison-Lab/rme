@@ -339,6 +339,14 @@ After completing this chapter, students should be able to:
 6. **Articulate how [model selection](@sds:def-model-selection) complicates inference**
    and describe best practices for reporting in each inferential context.
 
+# Further reading {#sec-pred-sel-reading .unnumbered}
+
+- [Lecture 14](https://artowen.su.domains/courses/305a-2627/lec14_causalinference.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers [estimation](@sds:def-estimator) with an [instrumental variable](#def-instrumental-variable),
+  including two-stage [least squares](@sds:def-ols) and weak instruments.
+  It also covers regression discontinuity designs. <!-- check-term-links: allow: "regression discontinuity" names a study design, not a regression model -->
+
 # References {.unnumbered}
 
 ::: {#refs}
