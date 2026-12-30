@@ -7,7 +7,8 @@
 In @exm-backdoor-severity, disease severity $L$ satisfies the [backdoor criterion](#def-backdoor-criterion),
 and each severity [stratum](@sds:def-stratum) holds both treated and untreated patients.
 @cor-backdoor-adjustment therefore applies if [consistency](#def-consistency) holds.
-@eq-standardization-severity [averages](@lads:def-weighted-average) over $L$ and gives the [ATE](#def-ate), which is 2.
+@eq-standardization-severity [averages](@lads:def-weighted-average) over $L$ and gives the [ATE](#def-ate),
+which is 2.
 
 The [empty set](@mcs:def-empty-set) does not satisfy the criterion.
 Without any adjustment,
