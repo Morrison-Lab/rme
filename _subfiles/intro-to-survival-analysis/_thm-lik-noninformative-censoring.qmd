@@ -1,5 +1,5 @@
 :::{#thm-lik-noninformative-censoring}
-#### When censoring is non-informative, the likelihood is an event-time factor times a censoring-time factor
+#### The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative
 
 Suppose that the conditions of @lem-lik-followup-and-status hold,
 and that [censoring is non-informative](#def-noninformative-censoring).

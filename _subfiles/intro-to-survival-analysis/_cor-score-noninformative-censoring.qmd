@@ -4,7 +4,7 @@
 Suppose that the conditions of @thm-lik-noninformative-censoring hold,
 and that $\Lik(\outvar, d)$ is positive.
 Let $\th_T$ be the [parameters](@sds:def-population-parameter) of the [distribution](@pds:def-distribution) of $T$.
-Then the [score function](@sds:def-score) for $\th_T$ is the [derivative](@mds:def-derivative) of the [logarithm](@mds:def-natural-log) of the first factor in @thm-lik-noninformative-censoring:
+Then the [score function](@sds:def-score) for $\th_T$ is the [derivative of](@mds:def-derivative) the [logarithm](@mds:def-natural-log) of the first factor in @thm-lik-noninformative-censoring:
 
 $$
 \deriv{\th_T} \llik(\outvar, d)
