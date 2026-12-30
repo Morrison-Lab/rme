@@ -18,7 +18,7 @@ tibble::tribble(
   knitr::kable(digits = 3)
 ```
 
-Three averages of the county radon values,
+Three [averages](@lads:def-weighted-average) of the county radon values,
 in [natural log](@mds:def-natural-log) units.
 
 :::

@@ -1,11 +1,11 @@
 :::{#thm-gls-weighted-mean}
 #### The generalized least squares mean of uncorrelated outcomes is a weighted average
 
-Suppose that the [outcomes](#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ share one [mean](@pds:def-expectation) $\mean$,
-so the [design matrix](@sds:def-design-matrix) is a single column of ones, $\vone$.
+Suppose that the [outcomes](#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ share one [mean](@pds:def-expectation) $\mean$.
+The [design matrix](@sds:def-design-matrix) is then a single [column of](@lads:def-matrix-column) ones, $\vone$.
 Suppose that they are [uncorrelated](@pds:def-uncorrelated),
 and that outcome $i$ has the [variance](@pds:def-variance) $\varpar / w_i$ for a known positive number $w_i$.
-Then the [generalized least squares](#def-gls) estimate $\emean_{\text{GLS}}$ is the [weighted average](@lads:def-weighted-average) of the outcomes with weights $w_i$:
+Then the [generalized least squares](#def-gls) [estimator](@sds:def-estimator) $\emean_{\text{GLS}}$ is the [weighted average](@lads:def-weighted-average) of the outcomes with weights $w_i$:
 
 $$\emean_{\text{GLS}} = \frac{\sumin w_i \Outvar_i}{\sumin w_i}$$ {#eq-gls-weighted-mean}
 
@@ -15,7 +15,7 @@ $$\emean_{\text{GLS}} = \frac{\sumin w_i \Outvar_i}{\sumin w_i}$$ {#eq-gls-weigh
 
 The [covariance matrix](@pds:def-cov-vec-x) $\covmat$ is [diagonal](@lads:def-diagonal-matrix) with entries $\varpar / w_i$,
 so its [inverse](@lads:def-matrix-inverse) is diagonal with entries $w_i / \varpar$.
-The first factor in @eq-gls uses the sum of the entries of that inverse:
+The first factor in @eq-gls uses the [sum](@mds:def-summation) of the entries of that inverse:
 
 $$
 \ba
@@ -29,7 +29,7 @@ $$
 \ea
 $$ {#eq-prf-gls-weighted-mean-denominator}
 
-The remaining factors in @eq-gls multiply each outcome by its entry:
+The remaining factors in @eq-gls multiply each [outcome](#def-outcome) by its entry:
 
 $$
 \ba
@@ -48,7 +48,7 @@ Substitute both into @eq-gls:
 $$
 \ba
 \emean_{\text{GLS}}
-&= \invp{\frac{1}{\varpar} \sumin w_i} \paren{\frac{1}{\varpar} \sumin w_i \Outvar_i}
+&= \inv{\frac{1}{\varpar} \sumin w_i} \paren{\frac{1}{\varpar} \sumin w_i \Outvar_i}
 \\ &\quad \text{(substitute)}
 \\ &= \frac{\frac{1}{\varpar} \sumin w_i \Outvar_i}{\frac{1}{\varpar} \sumin w_i}
 \\ &\quad \text{(the inverse of a number is its reciprocal)}
