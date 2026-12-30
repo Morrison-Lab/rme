@@ -18,12 +18,19 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 
 {{< include _subfiles/Linear-models-overview/_def-nested-lm.qmd >}}
 
----
+{{< slidebreak >}}
 
-The null and [alternative hypotheses](@sds:def-alternative-hypothesis) are:
+The [null](@sds:def-null-hypothesis) and [alternative hypotheses](@sds:def-alternative-hypothesis) are:
 
-$$H_0: \vec{\g} = \vec 0 \qquad \text{(reduced model)}$$
-$$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
+$$
+\ba
+H_0 &: \vec{\g} = \vzero
+&& \text{(reduced model)}
+\\
+H_A &: \vec{\g} \neq \vzero
+&& \text{(full model)}
+\ea
+$$ {#eq-partial-F-hypotheses}
 
 {{< slidebreak >}}
 
@@ -35,6 +42,10 @@ $$H_A: \vec{\g} \neq \vec 0 \qquad \text{(full model)}$$
 
 <!-- No slidebreak here: the heading shares its slide with the def-partial-F-statistic div. -->
 {{< include _subfiles/Linear-models-overview/_def-partial-F-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-partial-F-statistic-bw.qmd >}}
 
 {{< slidebreak >}}
 
