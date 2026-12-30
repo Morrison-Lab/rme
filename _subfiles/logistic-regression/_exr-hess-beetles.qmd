@@ -1,5 +1,8 @@
 :::{#exr-hess-beetles}
 
-Determine the Hessian for the `beetles` model.
+In the `beetles` model, the [covariate vector](#def-predictors) of beetle $i$ is $\vx_i = \tp{(1, c_i)}$,
+where $c_i$ is the beetle's centered dose.
+
+Find the [Hessian](@sds:def-hessian) $\hessf{\vb}$.
 
 :::

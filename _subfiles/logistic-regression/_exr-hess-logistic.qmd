@@ -1,5 +1,8 @@
 :::{#exr-hess-logistic}
 
-Determine the elements of the Hessian matrix for [logistic regression](#def-logistic-regression).
+Consider a [logistic regression model](#def-logistic-regression) with [coefficients](#def-linear-predictor) $\regcoef_0, \ldots, \regcoef_p$,
+where $\predvar_{i0} = 1$ for every [observation](@sds:def-observation) $i$.
+
+Find the entry $\xderivf{\llik}{\regcoef_j}{\regcoef_k}$ of the [Hessian](@sds:def-hessian) $\hessf{\vb}$.
 
 :::

@@ -1,48 +1,63 @@
 :::{#sol-hess-logistic}
 
-The components of the Hessian are:
+#### Each entry of the logistic Hessian is a weighted sum of covariate products
+
+The [Hessian](@sds:def-hessian) holds the second [partial derivatives](@vcods:def-partial-derivative) of the [log-likelihood](@sds:def-loglik) $\llik$:
 
 $$
 \ba
-\ub{\hess(\beta)}_{(p+1) \times (p+1)}
-&= \xderiv{\beta\'}{\beta}{\llik}
-&& \text{(definition of the Hessian)}
-\\
-&= \deriv{\beta\'}\ub{\score}_{(p+1) \times 1}
-&& \text{(the Hessian is the derivative of the score)}
+\ubf{\hessf{\vb}}{(p+1) \times (p+1)}
+&= \deriv{\tp{\vb}} \ubf{\scorev(\vb)}{(p+1) \times 1} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(the Hessian is the derivative of the score)}
 \\
 &= \sbmat{
-\ub{\derivf{\score}{\beta_0}}_{(p+1) \times 1}
-& \ub{\derivf{\score}{\beta_1}}_{(p+1) \times 1}
+\derivf{\scorev(\vb)}{\regcoef_0}
+& \derivf{\scorev(\vb)}{\regcoef_1}
 & \cdots
-& \ub{\derivf{\score}{\beta_p}}_{(p+1) \times 1}
+& \derivf{\scorev(\vb)}{\regcoef_p}
 }
-&& \text{(differentiate column-by-column w.r.t. } \beta\' \text{)}
+\\ &\quad \text{(differentiate one column at a time)}
 \\
-&=
-\ub{\sbmat{
-\dderivf{\llik}{\beta_0}
-& \xderivf{\llik}{\beta_0}{\beta_1}
+&= \ubf{\sbmat{
+\dderivf{\llik}{\regcoef_0}
+& \xderivf{\llik}{\regcoef_0}{\regcoef_1}
 & \cdots
-& \xderivf{\llik}{\beta_0}{\beta_p}
+& \xderivf{\llik}{\regcoef_0}{\regcoef_p}
 \\
-\xderivf{\llik}{\beta_1}{\beta_0}
-& \dderivf{\llik}{\beta_1}
+\xderivf{\llik}{\regcoef_1}{\regcoef_0}
+& \dderivf{\llik}{\regcoef_1}
 & \cdots
-& \xderivf{\llik}{\beta_1}{\beta_p}
+& \xderivf{\llik}{\regcoef_1}{\regcoef_p}
 \\
 \vdots
-& \ddots
+& \vdots
 & \ddots
 & \vdots
 \\
-\xderivf{\llik}{\beta_p}{\beta_0}
-& \xderivf{\llik}{\beta_p}{\beta_1}
+\xderivf{\llik}{\regcoef_p}{\regcoef_0}
+& \xderivf{\llik}{\regcoef_p}{\regcoef_1}
 & \cdots
-& \dderivf{\llik}{\beta_p}
-}}_{(p+1) \times (p+1)}
-&& \text{(each score entry is itself a partial derivative of } \llik \text{)}
+& \dderivf{\llik}{\regcoef_p}
+}}{(p+1) \times (p+1)}
+\\ &\quad \text{(each score entry is a partial derivative of } \llik \text{)}
 \ea
+$$ {#eq-sol-hess-logistic-layout}
+
+{{< slidebreak >}}
+
+Let $\prob_i$ be the [event probability](@pds:def-probability) of [observation](@sds:def-observation) $i$.
+According to @thm-logistic-hess,
+each entry of the Hessian is:
+
 $$
+\ba
+\xderivf{\llik}{\regcoef_j}{\regcoef_k}
+&= -\sumin \condVar{\Outvar_i}{\vX_i = \vx_i} \cdot \predvar_{ij} \cdot \predvar_{ik}
+\\ &\quad \text{(one entry of each outer product } \soprod{\vx_i} \text{)}
+\\
+&= -\sumin \prob_i \cdot \paren{1 - \prob_i} \cdot \predvar_{ij} \cdot \predvar_{ik} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(Bernoulli conditional variance)}
+\ea
+$$ {#eq-sol-hess-logistic-entry}
 
 :::
