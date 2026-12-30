@@ -30,5 +30,5 @@ The *Full screen* button makes the tree bigger. <!-- check-term-links: allow: "F
 
 The [dependency tree](dependency-tree.qmd) shows these notes alone.
 
-::: {#dependency-graph-all data-json="https://morrison-lab.github.io/mcs/dependency-graph.json,https://morrison-lab.github.io/mds/dependency-graph.json,https://morrison-lab.github.io/lads/dependency-graph.json,https://morrison-lab.github.io/vcods/dependency-graph.json,https://morrison-lab.github.io/pds/dependency-graph.json,https://morrison-lab.github.io/sds/dependency-graph.json,https://morrison-lab.github.io/cie/dependency-graph.json,dependency-graph.json"}
+::: {#dependency-graph-all data-json="https://morrison-lab.github.io/mcs/dependency-graph.json, https://morrison-lab.github.io/mds/dependency-graph.json, https://morrison-lab.github.io/lads/dependency-graph.json, https://morrison-lab.github.io/vcods/dependency-graph.json, https://morrison-lab.github.io/pds/dependency-graph.json, https://morrison-lab.github.io/sds/dependency-graph.json, https://morrison-lab.github.io/cie/dependency-graph.json, dependency-graph.json"}
 :::
