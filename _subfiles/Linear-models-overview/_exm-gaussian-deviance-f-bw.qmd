@@ -22,9 +22,14 @@ Here $\nobs - p_2 = `r nobs(bw_lm2)` - `r coef(bw_lm2) |> length()` = `r df_bw`$
 Substituting into @eq-gaussian-f-from-deviances:
 
 $$
+\ba
 F
-= \frac{(D_0 - D_1)/1}{\RSS_1/(`r df_bw`\,\es^2)}
-= `r round(f_bw_right, 3)`
+&= \frac{(D_0 - D_1)/1}{\RSS_1/(`r df_bw`\,\es^2)}
+&& \text{(substitute } q \text{ and } \nobs - p_2 \text{)}
+\\
+&\approx `r round(f_bw_right, 3)`
+&& \text{(calculate)}
+\ea
 $$ {#eq-f-from-deviance-bw}
 
 The [denominator](@mds:def-denominator) is exactly 1 here,

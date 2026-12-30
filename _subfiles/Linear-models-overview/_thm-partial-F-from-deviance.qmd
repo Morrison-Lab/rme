@@ -3,7 +3,7 @@
 
 Let $D_0$ and $D_1$ be the [deviances](#def-deviance) of the [reduced and full models](#def-nested-lm),
 computed from the same [saturated model](#def-saturated-model)
-and with the same positive value $\es^2$ of the [residual variance](@sds:def-irreducible-error).
+and with the same positive value $\es^2$ of the [residual variance](@sds:def-irreducible-error) $\ss$.
 Then the [partial F-statistic](#def-partial-F-statistic) is $D_0 - D_1$ per extra [coefficient](#def-linear-predictor),
 divided by $\RSS_1 / \es^2$ per [residual degree of freedom](@sds:def-chi-square-dist) of the [full model](#def-nested-lm):
 

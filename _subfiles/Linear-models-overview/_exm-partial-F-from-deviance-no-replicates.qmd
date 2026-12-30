@@ -4,7 +4,7 @@
 <!-- no-figure: the example computes one number from two others, so there is no curve or data to plot -->
 
 The line in @exm-gaussian-deviance-no-replicates has $\RSS_1 = 1.5$.
-The [null model](#def-null-model) predicts the [mean](@sds:def-sample-mean) [outcome](@pds:def-outcome), 2, for all three [observations](@sds:def-observation),
+The [null model](#def-null-model) gives each of the three [observations](@sds:def-observation) the same [fitted value](#def-fitted-value), the [mean](@sds:def-sample-mean) [outcome](@pds:def-outcome) 2,
 so $\RSS_0 = (1 - 2)^2 + (3 - 2)^2 + (2 - 2)^2$, which is 2.
 With $\es^2 = 1$, the [deviances](#def-deviance) are $D_0 = 2$ and $D_1 = 1.5$.
 The line has $p_2 = 2$ [coefficients](#def-linear-predictor), one more than the [null model](#def-null-model).

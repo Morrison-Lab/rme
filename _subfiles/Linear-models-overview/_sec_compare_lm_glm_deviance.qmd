@@ -50,7 +50,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 {{< slidebreak >}}
 
 Because $\ss$ is unknown and must be [estimated](@sds:def-estimate),
-we compare two [nested](@sds:def-nested-regression-models) Gaussian models with an **F-test**,
+we compare two [nested](@sds:def-nested-regression-models) Gaussian models with an [F-test](@sds:def-partial-f-test),
 which is exact under Gaussian assumptions.
 @thm-partial-F-from-deviance writes its [test statistic](@sds:def-test-statistic) in terms of $D_1 - D_2$. <!-- check-forward-crossrefs: allow: names where the test that uses this difference is derived -->
 
