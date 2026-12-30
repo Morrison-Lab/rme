@@ -15,14 +15,17 @@ $$ {#eq-edf-variance-function}
 :::
 
 ::: proof
+Start from the variance in @thm-edf-mean-variance,
+then apply @def-variance-function:
+
 $$
 \ba
 \Varf{\Outvar}
 &= \phi \, b''(\param)
-&& \text{(@thm-edf-mean-variance)}
+&& \text{(variance in the family)}
 \\
 &= \phi \, V(\mean)
-&& \text{(@def-variance-function)}
+&& \text{(definition of the variance function)}
 \ea
 $$ {#eq-prf-edf-variance-function}
 :::

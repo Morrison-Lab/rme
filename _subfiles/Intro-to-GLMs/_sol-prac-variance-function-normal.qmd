@@ -4,13 +4,14 @@
 
 The [variance](@pds:def-variance) of this [Gaussian distribution](@pds:def-normal) is $\ss$,
 and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \ss$.
-Divide the variance by $\phi$ to find the [variance function](#def-variance-function):
+By @eq-edf-variance-function,
+dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 
 $$
 \ba
 V(\mean)
 &= \frac{\Varf{\Outvar}}{\phi}
-&& \text{(@prp-edf-variance-function)}
+&& \text{(divide by } \phi \text{)}
 \\
 &= \frac{\ss}{\ss}
 && \text{(substitute)}

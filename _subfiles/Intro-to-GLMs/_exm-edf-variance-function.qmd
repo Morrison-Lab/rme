@@ -14,7 +14,7 @@ $$
 \ba
 \Varf{\Outvar}
 &= \phi \, V(\mean)
-&& \text{(@prp-edf-variance-function)}
+&& \text{(dispersion times variance function)}
 \\
 &= \frac{1}{2} \cdot 3^2
 && \text{(substitute)}
