@@ -17,6 +17,7 @@ format:
 <!-- check-sources-record: allow: this page holds the objections section of the odds ratio alternatives chapter and adds no topic -->
 
 ```{r}
+#| include: false
 options(digits = 6)
 ```
 
