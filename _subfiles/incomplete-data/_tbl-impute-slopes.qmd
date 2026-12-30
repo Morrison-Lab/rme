@@ -29,8 +29,10 @@ slopes_after_imputing <- function() {
 set.seed(447)
 n_hidings <- 500
 slope_all <- slope_on(hers_ldl$LDL)
-imputed_slopes <- replicate(n_hidings, slopes_after_imputing())
-mean_slopes <- rowMeans(imputed_slopes)
+mean_slopes <- replicate(n_hidings, {
+  slopes_after_imputing()
+}) |>
+  rowMeans()
 slope_values <- c(slope_all, mean_slopes)
 slope_sources <- c(
   "All values", "Imputed without the outcome", "Imputed with the outcome"

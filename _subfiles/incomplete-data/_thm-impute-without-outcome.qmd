@@ -5,14 +5,15 @@
 
 Suppose that a [predictor](#def-predictors) $\Predvar$ has values [missing completely at random](#def-mcar),
 and that its [observation indicator](#def-observation-indicator) is $R$.
-Suppose that each missing value is [imputed](#def-imputation) by a random draw $Z$ with these properties:
+Suppose that each missing value is [imputed](#def-imputation) by a [random](@pds:def-random) draw $Z$ with these properties:
 
-- $Z$ has the same [expectation](@pds:def-expectation) and the same [variance](@pds:def-variance) as $\Predvar$.
-- $Z$ is [independent](@pds:def-indpt) of the pair of the indicator $R$ and the [outcome](#def-outcome) $\Outvar$.
+- $Z$ has the same [expectation](@pds:def-expectation) $\E{\Predvar}$ and the same [variance](@pds:def-variance) $\Var{\Predvar}$ as $\Predvar$.
+- $Z$ is [independent](@pds:def-indpt) of the [pair](@mcs:def-ordered-pair) $R$ and $\Outvar$,
+  where $\Outvar$ is the [outcome](#def-outcome).
 
 Then the [population least squares slope](#def-population-slope) of $\Outvar$ on the completed predictor $\tilde{\Predvar}$ is
 the [slope of](#def-population-slope) $\Outvar$ on $\Predvar$
-times the [probability](@pds:def-probability) that $\Predvar$ is recorded:
+times the [probability](@pds:def-probability) $\Prf{R = 1}$ that $\Predvar$ is recorded:
 
 $$\regcoef_{\tilde{\Predvar}} = \Prf{R = 1} \regcoef_\Predvar$$ {#eq-impute-without-outcome}
 
@@ -21,37 +22,36 @@ $$\regcoef_{\tilde{\Predvar}} = \Prf{R = 1} \regcoef_\Predvar$$ {#eq-impute-with
 ::: proof
 
 Because values are [missing completely at random](#def-mcar),
-$R$ is [independent](@pds:def-indpt) of the pair $\Predvar$ and $\Outvar$.
-Compare the recorded values with the imputed ones:
+$R$ is [independent](@pds:def-indpt) of the [pair](@mcs:def-ordered-pair) $\Predvar$ and $\Outvar$.
+Compare the recorded values with the [imputed](#def-imputation) ones:
 
-- **Recorded** ($R = 1$):
+- **If $R = 1$:**
   the completed value $\tilde{\Predvar}$ is $\Predvar$,
   which is independent of $R$.
-- **Imputed** ($R = 0$):
+- **If $R = 0$:**
   the completed value $\tilde{\Predvar}$ is $Z$,
   which is independent of $R$
   and has the same [expectation](@pds:def-expectation) and [variance](@pds:def-variance) as $\Predvar$.
 
-In both cases:
+For both values of $R$:
 
 $$\condE{\tilde{\Predvar}}{R} = \E{\Predvar}$$ {#eq-prf-impute-mean}
 
 $$\condVar{\tilde{\Predvar}}{R} = \Var{\Predvar}$$ {#eq-prf-impute-var}
 
-The [covariance](@pds:def-cov) with the [outcome](#def-outcome) differs between the two cases:
+The [covariance](@pds:def-cov) with the [outcome](#def-outcome) depends on $R$:
 
-- **Recorded** ($R = 1$):
+- **If $R = 1$:**
   the covariance is $\Cov{\Predvar, \Outvar}$.
-- **Imputed** ($R = 0$):
+- **If $R = 0$:**
   the covariance is 0,
   because $Z$ is independent of $\Outvar$.
 
-Because $R$ is 1 in the first case and 0 in the second,
-one formula covers both:
+Multiplying $\Cov{\Predvar, \Outvar}$ by $R$ gives the right value for both:
 
 $$\condCov{\tilde{\Predvar}}{\Outvar}{R} = R \Cov{\Predvar, \Outvar}$$ {#eq-prf-impute-cov}
 
-The completed predictor has the same variance as $\Predvar$:
+The completed [predictor](#def-predictors) has the same variance as $\Predvar$:
 
 $$
 \ba

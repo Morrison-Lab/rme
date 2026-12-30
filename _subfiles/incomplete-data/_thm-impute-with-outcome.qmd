@@ -3,7 +3,7 @@
 
 Suppose that a [predictor](#def-predictors) $\Predvar$ has values [missing completely at random](#def-mcar),
 and that its [observation indicator](#def-observation-indicator) is $R$.
-Suppose that each missing value is [imputed](#def-imputation) by a random draw $Z$
+Suppose that each missing value is [imputed](#def-imputation) by a [random](@pds:def-random) draw $Z$
 from the [conditional distribution](@pds:def-cond-density) of $\Predvar$ given that person's [outcome](#def-outcome) $\Outvar$:
 
 $$\condp{Z = \predvar}{\Outvar = \outvar, R = 0} = \condp{\Predvar = \predvar}{\Outvar = \outvar}$$ {#eq-impute-draw-given-outcome}
@@ -18,24 +18,24 @@ $$\regcoef_{\tilde{\Predvar}} = \regcoef_\Predvar$$ {#eq-impute-with-outcome}
 ::: proof
 
 Because values are [missing completely at random](#def-mcar),
-$R$ is [independent](@pds:def-indpt) of the pair $\Predvar$ and $\Outvar$.
-Find the [conditional distribution](@pds:def-cond-density) of the completed predictor given the [outcome](#def-outcome),
+$R$ is [independent](@pds:def-indpt) of the [pair](@mcs:def-ordered-pair) $\Predvar$ and $\Outvar$.
+Find the [conditional distribution](@pds:def-cond-density) of the completed [predictor](#def-predictors) given the [outcome](#def-outcome),
 in the recorded and the [imputed](#def-imputation) values:
 
-- **Recorded** ($R = 1$):
+- **If $R = 1$:**
   the completed value $\tilde{\Predvar}$ is $\Predvar$,
   and $R$ is independent of $\Predvar$ and $\Outvar$,
-  so the distribution is $\condp{\Predvar = \predvar}{\Outvar = \outvar}$.
-- **Imputed** ($R = 0$):
+  so the [distribution](@pds:def-distribution) is $\condp{\Predvar = \predvar}{\Outvar = \outvar}$.
+- **If $R = 0$:**
   the completed value $\tilde{\Predvar}$ is $Z$,
   and @eq-impute-draw-given-outcome gives the same distribution.
 
-The two cases agree,
-so the distribution does not depend on $R$:
+Both values of $R$ give the same distribution,
+and conditioning on $R$ is not needed:
 
 $$\condp{\tilde{\Predvar} = \predvar}{\Outvar = \outvar} = \condp{\Predvar = \predvar}{\Outvar = \outvar}$$ {#eq-prf-impute-same-conditional}
 
-Multiply by the distribution of the outcome to get the joint distribution:
+Multiply by the distribution of the outcome to get the [joint distribution](@pds:def-joint-distribution):
 
 $$
 \ba
