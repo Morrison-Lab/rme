@@ -1,10 +1,10 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**[Log-likelihood](@sds:def-loglik) of one [observation](@sds:def-observation)** ([lem](#lem-logistic-loglik-component))
+[Log-likelihood component of one observation](#lem-logistic-loglik-component)
 
 $$\llik_i(\prob_i) = \outvar_i \logodds_i - \logf{1 + \odds_i}$$ {#eq-summary-loglik-component}
 
-**Score function as a [sum](@mds:def-summation) over observations** ([lem](#lem-score-logistic), [thm](#thm-logistic-score-comp))
+[Score function as a sum over observations](#lem-score-logistic), and [the score component of one observation](#thm-logistic-score-comp)
 
 $$
 \ba

@@ -10,7 +10,7 @@ so each [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) is $
 
 [Observation](@sds:def-observation) 1 has [covariate vector](#def-predictors) $\vx_1 = \tp{(1, 2)}$
 and an [event](@pds:def-event) ($\outvar_1 = 1$).
-Its [error](@pds:def-deviation-pop-mean) is $\noise_1 = 1 - 1/2 = 1/2$.
+Its [error](@pds:def-deviation-pop-mean) is $\noise_1 = 1 - 1/2$, which is $1/2$.
 By @thm-logistic-score-comp:
 
 $$
@@ -29,7 +29,7 @@ $$ {#eq-logistic-score-comp-exm-1}
 
 Observation 2 has covariate vector $\vx_2 = \tp{(1, 3)}$
 and no event ($\outvar_2 = 0$).
-Its error is $\noise_2 = 0 - 1/2 = -1/2$.
+Its error is $\noise_2 = 0 - 1/2$, which is $-1/2$.
 Again by @thm-logistic-score-comp:
 
 $$

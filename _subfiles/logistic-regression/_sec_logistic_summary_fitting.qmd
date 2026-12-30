@@ -33,7 +33,7 @@ $$ {#eq-summary-score-equation}
 This estimating equation has no closed-form solution in general,
 so software computes $\evb$ by numerical iteration.
 
-**Hessian** ([thm](#thm-logistic-hess))
+**[Hessian](@sds:def-hessian)** ([thm](#thm-logistic-hess), [eq](#eq-logistic-hess))
 
 $$
 \ba
@@ -41,14 +41,14 @@ $$
 &= -\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\matr{D}}{\nobs \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
 \\
 \matr{D}
-&\eqdef \diagf{\condVar{\Outvar_i}{\vX_i = \vx_i}}
+&= \diagf{\condVar{\Outvar_i}{\vX_i = \vx_i}}
 \\
 &= \diagf{\prob_i \cdot \paren{1 - \prob_i}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \ea
 $$ {#eq-summary-hessian}
 
 **[Concavity](#thm-logistic-loglik-concave)**:
-the [Hessian](@vcods:def-hessian) is negative semi-definite for every $\vb$
+the Hessian is negative semi-definite for every $\vb$
 (negative definite when $\mX$ has full column rank),
 so the [log-likelihood](@sds:def-loglik) is [concave](@mds:def-strictly-convex)
 and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max).
@@ -70,7 +70,7 @@ $$ {#eq-summary-newton-raphson}
 
 ## Inference for log-odds and odds ratios {.unnumbered}
 
-**Estimated [standard error](@sds:def-SE) of the [log-odds](#def-logodds)** ([thm](#thm-est-se-logodds))
+[Estimated standard error of the log-odds](#thm-est-se-logodds)
 
 $$
 \ba
@@ -82,7 +82,7 @@ $$
 \ea
 $$ {#eq-summary-se-logodds}
 
-**Estimated standard error of a [difference in log-odds](#def-difflogodds)** ([thm](#thm-est-se-diff-logodds))
+[Estimated standard error of a difference in log-odds](#thm-est-se-diff-logodds)
 
 $$
 \ba
@@ -97,7 +97,7 @@ $$ {#eq-summary-se-diff-logodds}
 **95% [confidence interval](@sds:def-confidence-interval) for an [odds ratio](#def-OR)**
 ([eq](#eq-ci-OR-exp); details in [sec](#sec-or-inference))
 
-[Exponentiate](@mds:def-exponential-function) the endpoints $\cilo$ and $\ciup$ of the confidence interval for $\difflogodds$:
+[Exponentiate](@mds:def-exponential-function) the [endpoints](@mcs:def-interval) $\cilo$ and $\ciup$ of the confidence interval for $\difflogodds$:
 
 $$
 \ba
