@@ -4,7 +4,7 @@
 <!-- no-figure: the example compares three pairs of numbers, which its table shows -->
 
 @tbl-averaged-odds-ratio compares periods 2 to 4 with period 1 in the [fitted](@sds:def-fitted-model) [mixed model](#def-mixed-model) from @exm-cbpp.
-It uses the averaged [probabilities](@pds:def-probability) from @exm-marginal-model.
+The table uses the averaged [probabilities](@pds:def-probability) from @exm-marginal-model.
 
 ::::{#tbl-averaged-odds-ratio}
 

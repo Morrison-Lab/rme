@@ -15,7 +15,7 @@ and it is less than the first:
 
 $$\logitf{\bar{\prob}(\lincomp)} - \logitf{\bar{\prob}(\lincomp^*)} < \lincomp - \lincomp^*$$ {#eq-averaged-odds-ratio}
 
-[@neuhaus1991comparison].
+@neuhaus1991comparison report this direction for any [distribution](@pds:def-distribution) of the [random effects](#def-random-effect).
 :::
 
 ::: proof
