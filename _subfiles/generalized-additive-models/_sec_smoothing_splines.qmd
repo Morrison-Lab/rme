@@ -80,9 +80,10 @@ of:
   which [needs only one fit per value of $\l$](#thm-penalized-leave-one-out)).
 - **Generalized cross-validation** (GCV), a fast computational
   approximation to LOO-CV.
-- **REML** (restricted maximum likelihood), which treats the penalty as arising from a normal-prior [random effect](#def-random-effect) and selects $\l$ by likelihood.
-  REML is not the default in `mgcv::gam()` (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [@wood2017generalized, §6.2];
-  pass `method = "REML"` explicitly.
+- **[Restricted maximum likelihood (REML)](@lds:def-reml)**, which treats the penalty as arising from a normal-prior [random effect](#def-random-effect) <!-- check-forward-crossrefs: allow: a remark for readers who already know random effects, which the page does not need -->
+  and selects $\l$ by [likelihood](@sds:def-lik).
+  REML is not the default in `mgcv::gam()` (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [@wood2017generalized, §6.2].
+  To use REML, pass `method = "REML"`.
 
 The user typically specifies a maximum dimension for the basis
 (`k = ...` in `mgcv::s()`) and lets the software select the

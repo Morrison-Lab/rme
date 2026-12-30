@@ -37,10 +37,10 @@ project:
     - chapters/causal-inference.qmd
     - chapters/predictor-selection.qmd
     - chapters/automated-predictor-selection.qmd
-    - chapters/intro-multilevel-models.qmd
-    - chapters/marginal-models.qmd
     - chapters/generalized-additive-models.qmd
     - chapters/incomplete-data.qmd
+    - chapters/intro-multilevel-models.qmd
+    - chapters/marginal-models.qmd
     - chapters/spatial-statistics.qmd
     - chapters/time-to-event-models.qmd
     - chapters/intro-to-survival-analysis.qmd
@@ -155,21 +155,25 @@ website:
           - text: "Overdispersion and Excess Zeros"
             href: chapters/overdispersion-excess-zeros.qmd
           - text: "---"
-          - text: "Model Building and Extensions"
+          - text: "Causal Inference and Predictor Selection"
           - text: "Causal Inference"
             href: chapters/causal-inference.qmd
           - text: "Predictor Selection"
             href: chapters/predictor-selection.qmd
           - text: "Automated Predictor Selection"
             href: chapters/automated-predictor-selection.qmd
-          - text: "Multilevel Models"
-            href: chapters/intro-multilevel-models.qmd
-          - text: "Marginal Models and GEE"
-            href: chapters/marginal-models.qmd
+          - text: "---"
+          - text: "Flexible Models and Incomplete Data"
           - text: "Generalized Additive Models"
             href: chapters/generalized-additive-models.qmd
           - text: "Incomplete Data"
             href: chapters/incomplete-data.qmd
+          - text: "---"
+          - text: "Correlated Data"
+          - text: "Multilevel Models"
+            href: chapters/intro-multilevel-models.qmd
+          - text: "Marginal Models and GEE"
+            href: chapters/marginal-models.qmd
           - text: "Spatial Statistics"
             href: chapters/spatial-statistics.qmd
           - text: "---"
@@ -262,15 +266,19 @@ website:
           - chapters/binary-outcome-link-functions.qmd
           - chapters/count-regression.qmd
           - chapters/overdispersion-excess-zeros.qmd
-      - section: "Model Building and Extensions"
+      - section: "Causal Inference and Predictor Selection"
         contents:
           - chapters/causal-inference.qmd
           - chapters/predictor-selection.qmd
           - chapters/automated-predictor-selection.qmd
-          - chapters/intro-multilevel-models.qmd
-          - chapters/marginal-models.qmd
+      - section: "Flexible Models and Incomplete Data"
+        contents:
           - chapters/generalized-additive-models.qmd
           - chapters/incomplete-data.qmd
+      - section: "Correlated Data"
+        contents:
+          - chapters/intro-multilevel-models.qmd
+          - chapters/marginal-models.qmd
           - chapters/spatial-statistics.qmd
       - section: "Survival Analysis"
         contents:
