@@ -104,7 +104,9 @@ $$ {#eq-linreg-loglik}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-loglik.qmd >}}
 
-## Score function
+## Derivatives of the log-likelihood
+
+### Score function
 
 <!-- No slidebreak here: the heading shares its slide with the thm-linreg-score div. -->
 
@@ -114,67 +116,7 @@ $$ {#eq-linreg-loglik}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-score.qmd >}}
 
-## Solving the score equation
-
-To find the [maximum likelihood estimator](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) (MLE),
-we set the score vector equal to the zero vector.
-The [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) for $\vb$ is:
-
-$$
-\scorev(\vb) = \mathbf{0}_{(p+1) \times 1}
-$$ {#eq-linreg-score-equation}
-
-Since $\ss > 0$, multiplying by $\ss$ gives the equivalent condition:
-
-$$
-\sumin \vx_i \noise_i = \mathbf{0}_{(p+1) \times 1}
-$$ {#eq-linreg-score-equation-noise}
-
-Substitute $\noise_i = \devof{\outvar_i}{\dprod{\vx_i}{\vb}}$:
-
-$$
-\ba
-\mathbf{0}_{(p+1) \times 1}
-&= \sumin \vx_i \paren{y_i - (\vx_i \cdot \vb)}
-&& \text{(substitute explicit deviation expression)}
-\\
-&= \sumin \vx_i y_i - \sumin \vx_i (\vx_i \cdot \vb)
-&& \text{(distribute summation across terms)}
-\ea
-$$
-
-So the vector score equation becomes:
-
-$$
-\sumin \vx_i (\vx_i \cdot \vb) = \sumin \vx_i y_i
-$$
-
-Assume the [design matrix](@sds:def-design-matrix) $\mX$ has [full column rank](@lads:def-full-column-rank) $p+1$.
-This rank condition [implies](@lads:thm-gram-invertible) that $\sumin \vx_i \tp{\vx_i} = \tp{\mX}\mX$ is an [invertible](@lads:def-invertible-matrix) $(p+1) \times (p+1)$ matrix.
-To solve for $\vb$, use the identity $\vx_i (\vx_i \cdot \vb) = (\vx_i \tp{\vx_i})\vb$:
-
-$$
-\ba
-\paren{\sumin \vx_i \tp{\vx_i}}\vb
-&= \sumin \vx_i y_i
-\\ &\quad \text{(factor out vector } \vb\text{)}
-\\
-\vb
-&= \paren{\sumin \vx_i \tp{\vx_i}}^{-1}\sumin \vx_i y_i
-\\ &\quad \text{(multiply by inverse matrix)}
-\\
-\evb
-&= \paren{\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\mX}_{n \times (p+1)}}^{-1}
-\underbrace{\tp{\mX}}_{(p+1) \times n} \underbrace{\vy}_{n \times 1}
-\\ &\quad \text{(matrix form of the least squares estimate, the MLE)}
-\ea
-$$ {#eq-linreg-normal-solution}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
-
-## Hessian
+### Hessian
 
 <!-- No slidebreak here: the heading shares its slide with the thm-linreg-hess div. -->
 
@@ -184,9 +126,7 @@ $$ {#eq-linreg-normal-solution}
 
 {{< include _subfiles/Linear-models-overview/_exm-linreg-hessian.qmd >}}
 
----
-
-## Alternative approach using matrix derivatives
+### Alternative approach using matrix derivatives
 
 We can obtain the score function and Hessian directly in matrix-vector form without differentiating and summing term-by-term for each observation.
 
@@ -276,60 +216,26 @@ $$
 \ea
 $$ {#eq-linreg-score-scaled}
 
----
+This gradient is the [score function](@sds:def-score) of @thm-linreg-score.
 
-Setting the log-likelihood score vector equal to the zero vector:
+## Maximum likelihood estimates {#solving-the-score-equation}
 
-$$
-\ba
-\mathbf{0}_{(p+1) \times 1}
-&= \frac{1}{\ss}\tp{\mX}(\vy - \mX\vb)
-&& \text{(set score vector to zero vector)}
-\\
-\mathbf{0}_{(p+1) \times 1}
-&= \tp{\mX}(\vy - \mX\vb)
-&& \text{(multiply by } \ss > 0\text{)}
-\\
-\mathbf{0}_{(p+1) \times 1}
-&= \tp{\mX}\vy - \tp{\mX}\mX\vb
-&& \text{(distribute } \tp{\mX} \text{ across difference)}
-\\
-\tp{\mX}\vy
-&= \tp{\mX}\mX\vb
-&& \text{(rearrange terms)}
-\\
-\evb
-&= (\tp{\mX}\mX)^{-1}\tp{\mX}\vy
-&& \text{(multiply by inverse matrix } (\tp{\mX}\mX)^{-1}\text{)}
-\ea
-$$
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-beta-mle div. -->
 
----
+{{< include _subfiles/Linear-models-overview/_thm-linreg-beta-mle.qmd >}}
 
-### Hessian
+{{< slidebreak >}}
 
-The Hessian (second derivative matrix) using matrix calculus is:
+{{< include _subfiles/Linear-models-overview/_exm-linreg-ols-by-hand.qmd >}}
 
-$$
-\ba
-\llik_{\vb, \tp{\vb}}''(\vy \mid \mx, \vb, \ss)
-&\eqdef \deriv{\tp{\vb}} \paren{\frac{1}{\ss} \tp{\mX}(\vy - \mX\vb)}
-&& \text{(differentiate score vector w.r.t. } \tp{\vb}\text{)}
-\\
-&= -\frac{1}{\ss}\tp{\mX}\mX
-&& \text{(matrix derivative of linear term w.r.t. } \tp{\vb}\text{)}
-\ea
-$$
+{{< slidebreak >}}
 
-The Hessian matrix $-\frac{1}{\ss}\tp{\mX}\mX$ is negative definite when $\mX$ has full column rank $p+1$, confirming that $\evb = (\tp{\mX}\mX)^{-1}\tp{\mX}\vy$ uniquely maximizes the log-likelihood and is the maximum likelihood estimator for $\vb$.
+{{< include _subfiles/Linear-models-overview/_rem-linreg-normal-sums.qmd >}}
 
----
+{{< slidebreak >}}
 
-Similarly (not shown):
+{{< include _subfiles/Linear-models-overview/_thm-linreg-var-mle.qmd >}}
 
-$$
-\es^2_{\text{ML}} = \frac{1}{n} \tp{(\vy - \mX\evb)}(\vy - \mX\evb)
-$$
+{{< slidebreak >}}
 
-For the birthweight [model with interactions](#eq-BW-lm-interact),
-this [estimate](@sds:def-estimate) is `r format(round(mean(resid(bw_lm2)^2)), scientific = FALSE)` g$^2$ (@exm-linreg-loglik).
+{{< include _subfiles/Linear-models-overview/_exm-linreg-var-mle.qmd >}}

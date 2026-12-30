@@ -1,0 +1,24 @@
+:::{#exm-resid-corr-bw}
+#### Correlation of two girls' residuals
+
+<!-- no-figure: the example computes one number from three others, so there is no curve or data to plot -->
+
+```{r}
+#| label: exm-resid-corr-bw-calc
+#| include: false
+# hat_bw comes from _exm-hat-matrix-bw.qmd, and bw_h12 from _exm-resid-cov-bw.qmd
+bw_h11 <- hat_bw[1, 1]
+bw_h22 <- hat_bw[2, 2]
+bw_r12 <- -bw_h12 / sqrt((1 - bw_h11) * (1 - bw_h22))
+```
+
+The two girls in @exm-resid-cov-bw were born at the same gestational age,
+so they have equal [leverages](@sds:def-leverage):
+$\leverage{11} = `r round(bw_h11, 3)`$ and $\leverage{22} = `r round(bw_h22, 3)`$.
+According to @cor-resid-corr, the [correlation](@pds:def-correlation) of their [residuals](#def-resid-fitted) is:
+
+$$
+\frac{-`r round(bw_h12, 3)`}{\sqrt{\paren{1 - `r round(bw_h11, 3)`} \paren{1 - `r round(bw_h22, 3)`}}} \approx `r round(bw_r12, 2)` % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-exm-resid-corr-bw}
+
+:::

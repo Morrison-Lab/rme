@@ -1,0 +1,13 @@
+:::{#rem-stred-dist-approx}
+#### An approximate distribution for the standardized residuals
+
+With enough [data](@sds:def-data-set),
+the [estimate](@sds:def-estimate) $\es^2$ is close to $\ss$.
+If the model is also correct,
+dividing the [residual](#def-resid-fitted) in @eq-resid-dist-exact by $\eSD{\resid_i}$ gives an approximate **[marginal](@pds:def-marginal)** [distribution](@pds:def-distribution) for each [standardized residual](#def-stred):
+
+$$
+\stdresid_i \dsim \ndist{0, 1}
+$$ {#eq-stred-dist-approx}
+
+:::
