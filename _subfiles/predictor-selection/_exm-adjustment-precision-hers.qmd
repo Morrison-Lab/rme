@@ -1,0 +1,36 @@
+:::{#exm-adjustment-precision-hers}
+#### Adjusting the effect of hormone therapy on LDL cholesterol for the baseline value
+<!-- no-figure: the example compares two fits of one model, which its table shows -->
+
+HERS assigned women to hormone therapy or placebo [at random](@pds:def-random-choice).
+The [outcome](#def-outcome) is LDL cholesterol after one year.
+A strong [predictor](#def-predictors) of that outcome is the LDL cholesterol measured before [treatment](@pds:def-exposure) started.
+We fit the model with and without this earlier value:
+
+```{r}
+#| label: adjustment-precision-hers-fits
+#| code-fold: show
+
+hers_year1 <- tidyr::drop_na(hers_ldl, LDL1)
+ldl1_unadjusted <- lm(LDL1 ~ HT, data = hers_year1)
+ldl1_adjusted <- lm(LDL1 ~ HT + LDL, data = hers_year1)
+
+variance_ratio <- (sigma(ldl1_adjusted) / sigma(ldl1_unadjusted))^2
+ht_vif <- car::vif(ldl1_adjusted)[["HT"]]
+squared_se_ratio <- variance_ratio * ht_vif
+squared_se_ratio
+```
+
+{{< include _subfiles/predictor-selection/_tbl-adjustment-precision-hers.qmd >}}
+
+In @tbl-adjustment-precision-hers,
+the two [estimates](@sds:def-estimate) are close.
+The [variance inflation factor](#def-vif) of treatment is `r sprintf("%.5f", ht_vif)`.
+It is close to 1
+because the earlier LDL value is almost [uncorrelated](@pds:def-uncorrelated) with treatment.
+The [estimated](@sds:def-estimate) [residual variance](@sds:def-irreducible-error) with adjustment is `r round(variance_ratio, 2)` times the one without it.
+According to @thm-adjusted-se-ratio,
+the [squared](@mds:def-square) [standard error](@sds:def-SE) is also multiplied by `r round(squared_se_ratio, 2)`.
+Without adjustment,
+the trial would need about `r round(1 / squared_se_ratio, 1)` times as many women for the same [precision](@pds:def-precision).
+:::

@@ -1,3 +1,0 @@
-::: notes
-The corresponding [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is:
-:::

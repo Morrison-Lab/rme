@@ -3,9 +3,12 @@ The first step uses @def-cond-loghaz:
 
 $$
 \ba
-\expf{\loghaz(t|\vx)}
-&\eqdef \expf{\logf{\haz(t|\vx)}} && \text{(definition of conditional log-hazard)} \\
-&= \haz(t|\vx) && \text{(the exponential function inverts the logarithm)}
+\expf{\condloghaz{t}{\vx}}
+&\eqdef \expf{\logf{\condhaz{t}{\vx}}}
+\\ &\quad \text{(definition of conditional log-hazard)}
+\\
+&= \condhaz{t}{\vx}
+\\ &\quad \text{(the exponential function inverts the logarithm)}
 \ea
 $$ {#eq-hazard-from-log-hazard-1}
 

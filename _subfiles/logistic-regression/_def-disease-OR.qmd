@@ -1,0 +1,12 @@
+:::{#def-disease-OR}
+
+#### Disease odds ratio
+
+For a disease $D$ and an exposure $E$,
+the **disease odds ratio** is
+the [odds](#def-odds) of disease in the exposed group
+divided by the odds of disease in the unexposed group:
+
+$$\ror(D \given E) \eqdef \frac{\odds(D \given E)}{\odds(D \given \neg E)}$$ {#eq-def-disease-or}
+
+:::

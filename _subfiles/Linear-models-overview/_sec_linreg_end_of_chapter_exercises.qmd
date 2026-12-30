@@ -1,6 +1,7 @@
-These paper-and-pencil exercises
-use actual datasets.
+Each exercise in this section is a paper-and-pencil exercise about an actual [dataset](@sds:def-data-set).
 No numerical computation is required.
+
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-main-effects.qmd >}}
 
@@ -16,100 +17,33 @@ glimpse(eoc_tg)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-main-effects.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-$\b_0$
-is the mean tooth length
-for guinea pigs given
-`OJ`
-at dose
-0.
-
-$\b_X$
-is the change in mean tooth length
-for each one-unit increase in dose.
-In this additive model,
-that dose effect is the same
-for
-`OJ`
-and
-`VC`,
-so the two [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines in @fig-eoc-lm-main-effects are parallel.
-
-$\b_Z$
-is the mean tooth-length difference
-between
-`VC`
-and
-`OJ`
-at the same dose.
-In @fig-eoc-lm-main-effects,
-the `VC` line is lower than the `OJ` line, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound -->
-so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_Z$ is negative.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-main-effects.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-main-effects-reference.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-The interpretations that depend on
-`OJ`
-as the reference level are
-$\b_0$
-and
-$\b_Z$.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-main-effects-reference.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-For
-`OJ`,
-the dose slope is
-$\b_X$.
-
-For
-`VC`,
-the dose slope is
-$\b_X + \b_{XZ}$.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-interaction.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-interaction-coefficient.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-The dose [slope](@sds:def-slr-slope) is
-<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
-$\b_X$
-for
-`OJ`
-and
-<!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model -->
-$\b_X + \b_{XZ}$
-for
-`VC`,
-so
-$\b_{XZ}$
-is the difference in dose slopes
-between
-`VC`
-and
-`OJ`.
-In @fig-eoc-lm-interaction,
-the `VC` line is steeper than the `OJ` line,
-so the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\b_{XZ}$ is positive.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-interaction-coefficient.qmd >}}
 
 {{< slidebreak >}}
 
@@ -129,62 +63,22 @@ glimpse(eoc_plos)
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-centering.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-Since
-$x = x^* + 10$:
-
-$$
-\ba
-\E{Y|X^*=x^*}
-&= \b_0 + \b_X(x^* + 10)\\
-&= (\b_0 + 10\b_X) + \b_Xx^*.
-\ea
-$$
-
-So
-
-$$
-\g_0 = \b_0 + 10\b_X,
-\quad
-\g_X = \b_X.
-$$
-
-Centering shifts the intercept,
-but does not change the slope.
-The two parameterizations give the same [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line,
-so their lines coincide in @fig-eoc-lm-centering.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-centering.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-The residual-vs-fitted plot shows
-nonlinearity and non-constant spread.
-The Q-Q plot shows
-mild tail departures from normality.
-
-The correct conclusion is that
-linearity and constant-variance assumptions
-are the most questionable here.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-diagnostics.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_exr-lm-eoc-diagnostics-follow-up.qmd >}}
 
-::: {.solution}
-\ 
+{{< slidebreak >}}
 
-A practical next step is to fit
-a model with a nonlinear weight term
-(for example,
-a spline or [polynomial](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial) in
-`wt`)
-and then re-check diagnostics.
-:::
+{{< include _subfiles/Linear-models-overview/_sol-lm-eoc-diagnostics-follow-up.qmd >}}

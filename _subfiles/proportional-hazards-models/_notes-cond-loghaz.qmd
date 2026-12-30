@@ -1,4 +1,4 @@
 ::: notes
 In contrast with Poisson regression,
-here $\loghaz(t|\vx)$ depends on **both** $t$ **and** $\vx$.
+here $\condloghaz{t}{\vx}$ depends on **both** $t$ **and** $\vx$.
 :::

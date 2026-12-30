@@ -3,7 +3,7 @@
 #### The expected within-group mean square is the within-group variance
 
 In the [one-way random-effects model](#def-one-way-re),
-the [mean](@pds:def-expectation) of the [within-group mean square](@sds:def-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
+the [mean](@pds:def-expectation) of the [within-group mean square](#def-one-way-mean-squares) is <!-- check-prose-symbols: allow: the display equation shows it -->
 the [variance](@pds:def-variance) $\sigma^2$ within a group:
 
 $$
@@ -15,12 +15,12 @@ $$ {#eq-ems-within}
 ::: proof
 
 Let $s_i^2$ [denote](@mcs:def-denotes) the [sample variance](@sds:def-sample-variance) of the $m$ [outcomes](#def-outcome) in group $i$.
-The [within-group mean square](@sds:def-mean-squares) is the [sample mean](@sds:def-sample-mean) of the $a$ sample variances:
+The [within-group mean square](#def-one-way-mean-squares) is the [sample mean](@sds:def-sample-mean) of the $a$ sample variances:
 
 $$
 \ba
 \MSEt
-&\eqdef \frac{1}{a(m-1)}\sumto{i}{a}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}} % <!-- check-informal-definitions: allow: the section introduces this mean square -->
+&= \frac{1}{a(m-1)}\sumto{i}{a}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}}
 && \text{(definition)}
 \\
 &= \avgto{i}{a} \frac{1}{m-1}\sumto{j}{m} \sqf{\Outvar_{ij} - \samplemean{\Outvar}{i\cdot}}

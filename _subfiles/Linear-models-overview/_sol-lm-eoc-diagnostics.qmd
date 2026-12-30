@@ -1,0 +1,10 @@
+:::{#sol-lm-eoc-diagnostics}
+
+#### Find questionable assumptions in diagnostic plots
+
+- The plot of [residuals](#def-resid-fitted) against [fitted values](#def-fitted-value) shows curvature and non-constant spread.
+- The [QQ plot](@sds:def-qq-plot) shows mild departures from a [Gaussian distribution](@pds:def-normal) in the tails.
+
+The assumptions of linearity and [constant variance](@pds:def-homosked) look the most questionable here.
+
+:::

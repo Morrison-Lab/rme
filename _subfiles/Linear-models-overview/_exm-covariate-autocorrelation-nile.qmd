@@ -1,0 +1,33 @@
+:::{#exm-covariate-autocorrelation-nile}
+#### Autocorrelation of the years in the Nile data
+<!-- no-figure: the example computes three numbers from one covariate -->
+
+The [covariate](@sds:def-covariate) in @exm-durbin-watson-nile is the year,
+from 1871 to 1970.
+We calculate its [autocorrelation](#def-covariate-autocorrelation) at every lag,
+and print the ones at lags 1, 2, and 50:
+
+```{r}
+#| label: covariate-autocorrelation-nile
+#| code-fold: show
+
+nile_year <- 1871:1970
+nile_centered <- nile_year - mean(nile_year)
+nile_spread <- sum(nile_centered^2)
+year_autocorrelation <- function(lag) {
+  earlier <- head(nile_centered, -lag)
+  later <- tail(nile_centered, -lag)
+  sum(earlier * later) / nile_spread
+}
+nile_lag <- 1:99
+nile_year_ac <- purrr::map_dbl(nile_lag, year_autocorrelation)
+
+shown_lags <- c(1, 2, 50)
+nile_year_ac[shown_lags]
+```
+
+At short lags, the autocorrelation is close to 1,
+because the years rise steadily.
+At lag 50, it is negative,
+because each early year is paired with a late one.
+:::

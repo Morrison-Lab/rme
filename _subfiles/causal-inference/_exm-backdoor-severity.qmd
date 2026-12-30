@@ -1,0 +1,66 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#exm-backdoor-severity}
+#### Disease severity satisfies the backdoor criterion
+
+Suppose that disease severity $L$ is the only common cause of [treatment](@pds:def-exposure) and [outcome](#def-outcome) in the [population](@sds:def-population) of @exm-exchangeability-strata.
+@fig-backdoor-severity shows the [DAG](#sec-pred-sel-dag).
+
+::::{#fig-backdoor-severity}
+
+```{r}
+#| label: backdoor-severity-dag
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Diagram with three nodes.
+#|   One arrow goes from disease severity to treatment,
+#|   one arrow goes from disease severity to the outcome,
+#|   and one arrow goes from treatment to the outcome.
+severity_nodes <- tibble::tribble(
+  ~x, ~y, ~label,
+  1, 1, "Disease\nseverity",
+  0, 0, "Treatment",
+  2, 0, "Outcome"
+)
+severity_arrows <- tibble::tribble(
+  ~x, ~y, ~xend, ~yend,
+  0.75, 0.8, 0.2, 0.2,
+  1.25, 0.8, 1.8, 0.2,
+  0.3, 0, 1.75, 0
+)
+x_range <- c(-0.4, 2.4)
+y_range <- c(-0.3, 1.3)
+arrow_length <- grid::unit(0.1, "inches")
+arrow_head <- grid::arrow(length = arrow_length)
+ggplot2::ggplot(severity_nodes) +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = xend, yend = yend),
+    data = severity_arrows,
+    arrow = arrow_head
+  ) +
+  ggplot2::geom_text(ggplot2::aes(label = label)) +
+  ggplot2::coord_cartesian(xlim = x_range, ylim = y_range) +
+  ggplot2::theme_void()
+```
+
+Assumed [DAG](#sec-pred-sel-dag), in which disease severity affects both the [treatment](@pds:def-exposure) and the [outcome](#def-outcome).
+
+::::
+
+The set that holds only $L$ satisfies the [backdoor criterion](#def-backdoor-criterion):
+
+1. No arrow leads from treatment to severity.
+2. The only [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path) goes from treatment through severity to the outcome,
+   and $L$ [blocks](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) it.
+
+@prp-backdoor-exchangeability gives [exchangeability](#def-exchangeability) within each severity [stratum](@sds:def-stratum).
+
+The [empty set](@mcs:def-empty-set) does not satisfy the criterion,
+because it leaves the backdoor path open.
+@eq-exchangeability-strata shows what can go wrong then:
+
+- Without treatment, the treated patients would have had a [mean](@pds:def-expectation) outcome of 15.
+- The untreated patients have a mean outcome of 10. <!-- check-hardcoded-values: allow: the two values worked out in the cited equation -->
+:::

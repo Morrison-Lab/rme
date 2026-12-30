@@ -2,62 +2,84 @@
 In the [random-intercept model](#def-one-way-re),
 different groups are [independent](@pds:def-indpt),
 and the parameters are known.
-Only the $\nobs_j$ [outcomes](#def-outcome) of group $j$,
-$\outvar_{1j}, \ldots, \outvar_{\nobs_j j}$,
+Only the $\groupsize{j}$ [outcomes](#def-outcome) of group $j$,
+$\outvar_{1j}, \ldots, \outvar_{\groupsize{j} j}$,
 depend on its mean $\mean_j$.
-Given $\mean_j$, those outcomes are independent with [distribution](@pds:def-distribution) $\ndist{\mean_j, \sigma^2}$,
+Given $\mean_j$, those outcomes are independent with [distribution](@pds:def-distribution) $\ndist{\mean_j, \varpar}$,
 and $\mean_j$ itself has distribution $\ndist{\mean, \sigma_\alpha^2}$.
 
-Let $a \eqdef \nobs_j / \sigma^2$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](@pds:def-precision),
+Let $a \eqdef \groupsize{j} / \varpar$ and $b \eqdef 1 / \sigma_\alpha^2$ be the two [precisions](@pds:def-precision),
 and let $k_1, k_2, k_3$ be terms that do not depend on $\mean_j$.
 By [Bayes' theorem](@pds:thm-bayes),
 the [logarithm](@mds:def-natural-log) of the [conditional density](@pds:def-cond-density) of $\mean_j$ is:
 
 $$
 \ba
-&\log\p(\mean_j \given \text{data})
+&\logf{\condp{\mean_j}{\text{data}}}
 \\
-&= k_1 - \frac{1}{2\sigma^2}\sumto{i}{\nobs_j}\devof{\outvar_{ij}}{\mean_j}^2
+&= k_1 - \frac{1}{2\varpar}\sumto{i}{\groupsize{j}}\devof{\outvar_{ij}}{\mean_j}^2
 - \frac{b}{2}\devof{\mean_j}{\mean}^2
-&& \text{(densities)}
 \\
-&= k_1 - \frac{1}{2\sigma^2}\sumtof{i}{\nobs_j}{\outvar_{ij}^2 - 2 \outvar_{ij}\mean_j + \mean_j^2}
+&\quad \text{(logarithms of the Gaussian densities)}
+\\
+&= k_1 - \frac{1}{2\varpar}\sumtof{i}{\groupsize{j}}{\outvar_{ij}^2 - 2 \outvar_{ij}\mean_j + \mean_j^2}
 - \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean + \mean^2} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-&& \text{(expand)}
 \\
-&= k_2 - \frac{1}{2\sigma^2}\sumtof{i}{\nobs_j}{\mean_j^2 - 2 \outvar_{ij}\mean_j}
+&\quad \text{(expand each square)}
+\\
+&= k_1 - \frac{1}{2\varpar}\paren{\sumto{i}{\groupsize{j}}\outvar_{ij}^2 - 2\mean_j\sumto{i}{\groupsize{j}}\outvar_{ij} + \groupsize{j}\mean_j^2}
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean + \mean^2} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+\\
+&\quad \text{(sum each term)}
+\\
+&= k_2 - \frac{1}{2\varpar}\paren{\groupsize{j}\mean_j^2 - 2\mean_j\sumto{i}{\groupsize{j}}\outvar_{ij}}
 - \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-&& \text{(constants)}
 \\
-&= k_2 - \frac{1}{2\sigma^2}\paren{\nobs_j\mean_j^2 - 2 \nobs_j\bar{\outvar}_j\mean_j} % <!-- check-macro-expansions: allow: a fraction times a sum, not a variance function -->
+&\quad \text{(move the terms without $\mean_j$ into $k_2$)}
+\\
+&= k_2 - \frac{1}{2\varpar}\paren{\groupsize{j}\mean_j^2 - 2\mean_j\groupsize{j}\samplemean{\outvar}{j}}
 - \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-&& \text{(sum)}
 \\
-&= k_2 - \frac{a}{2}\paren{\mean_j^2 - 2\bar{\outvar}_j\mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+&\quad \text{(definition of the sample mean)}
+\\
+&= k_2 - \frac{\groupsize{j}}{2\varpar}\paren{\mean_j^2 - 2\samplemean{\outvar}{j}\mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
 - \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-&& \text{(use } a\text{)}
 \\
-&= k_2 - \frac{1}{2}\paren{(a + b)\mean_j^2 - 2(a\bar{\outvar}_j + b\mean)\mean_j}
-&& \text{(collect)}
+&\quad \text{(factor out $\groupsize{j}$)}
+\\
+&= k_2 - \frac{a}{2}\paren{\mean_j^2 - 2\samplemean{\outvar}{j}\mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+- \frac{b}{2}\paren{\mean_j^2 - 2\mean_j\mean} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+\\
+&\quad \text{(definition of $a$)}
+\\
+&= k_2 - \frac{1}{2}\paren{a\mean_j^2 - 2a\samplemean{\outvar}{j}\mean_j}
+- \frac{1}{2}\paren{b\mean_j^2 - 2b\mean\mean_j}
+\\
+&\quad \text{(distribute $a$ and $b$)}
+\\
+&= k_2 - \frac{1}{2}\paren{(a + b)\mean_j^2 - 2(a\samplemean{\outvar}{j} + b\mean)\mean_j}
+\\
+&\quad \text{(collect the powers of $\mean_j$)}
 \ea
 $$ {#eq-prf-partial-pooling-log-density}
 
 {{< slidebreak >}}
 
-Let $m \eqdef \frac{a\bar{\outvar}_j + b\mean}{a + b}$.
+Let $m \eqdef \frac{a\samplemean{\outvar}{j} + b\mean}{a + b}$.
 [Completing the square](@mds:def-completing-the-square) in $\mean_j$:
 
 $$
 \ba
-\log\p(\mean_j \given \text{data})
-&= k_2 - \frac{a + b}{2}\paren{\mean_j^2 - 2 m \mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
-&& \text{(factor)}
+&\logf{\condp{\mean_j}{\text{data}}}
 \\
-&= k_2 - \frac{a + b}{2}\devof{\devof{\mean_j}{m}^2}{m^2}
+&= k_2 - \frac{a + b}{2}\paren{\mean_j^2 - 2 m \mean_j} % <!-- check-macro-expansions: allow: the square is inside the parentheses -->
+&& \text{(factor out $a + b$)}
+\\
+&= k_2 - \frac{a + b}{2}\paren{\devof{\mean_j}{m}^2 - m^2}
 && \text{(complete the square)}
 \\
 &= k_3 - \frac{a + b}{2}\devof{\mean_j}{m}^2
-&& \text{(constants)}
+&& \text{(move the $m^2$ term into $k_3$)}
 \ea
 $$ {#eq-prf-partial-pooling-square}
 
@@ -66,18 +88,18 @@ so $m$ is the [conditional mean](@pds:def-cond-expectation) of $\mean_j$:
 
 $$
 \ba
-\E{\mean_j \given \text{data}}
-&= \frac{a\bar{\outvar}_j + b\mean}{a + b}
-&& \text{(definition of } m\text{)}
+\condE{\mean_j}{\text{data}}
+&= \frac{a\samplemean{\outvar}{j} + b\mean}{a + b}
+&& \text{(definition of $m$)}
 \\
-&= \frac{a}{a + b}\bar{\outvar}_j + \frac{b}{a + b}\mean
+&= \frac{a}{a + b}\samplemean{\outvar}{j} + \frac{b}{a + b}\mean
 && \text{(split the fraction)}
 \\
-&= w_j\bar{\outvar}_j + \frac{b}{a + b}\mean
-&& \text{(definition of } w_j\text{)}
+&= w_j\samplemean{\outvar}{j} + \frac{b}{a + b}\mean
+&& \text{(definition of $w_j$)}
 \\
-&= w_j\bar{\outvar}_j + (1 - w_j)\mean
-&& \text{(} w_j + \tfrac{b}{a + b} = 1\text{)}
+&= w_j\samplemean{\outvar}{j} + (1 - w_j)\mean
+&& \text{($w_j + \tfrac{b}{a + b} = 1$)}
 \ea
 $$ {#eq-prf-partial-pooling-mean}
 
@@ -87,12 +109,12 @@ The [conditional variance](@pds:def-cond-variance) of $\mean_j$ is:
 
 $$
 \ba
-\Var{\mean_j \given \text{data}}
+\condVar{\mean_j}{\text{data}}
 &= \frac{1}{a + b}
 && \text{(normal density)}
 \\
-&= \frac{1}{\nobs_j / \sigma^2 + 1 / \sigma_\alpha^2}
-&& \text{(definitions of } a, b\text{)}
+&= \frac{1}{\groupsize{j} / \varpar + 1 / \sigma_\alpha^2}
+&& \text{(definitions of $a$ and $b$)}
 \ea
 $$ {#eq-prf-partial-pooling-variance}
 :::
