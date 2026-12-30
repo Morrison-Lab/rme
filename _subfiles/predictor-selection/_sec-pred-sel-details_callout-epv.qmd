@@ -1,7 +1,7 @@
 ::: {.callout-note}
 ## The EPV rule is a flag, not a hard limit
 
-[Events](#def-outcome-event) per predictor (EPV) alone do not determine the precision of [estimates](@sds:def-estimate):
+[Events](#def-outcome-event) per [predictor](#def-predictors) (EPV) alone do not determine the [precision](@pds:def-precision) of [estimates](@sds:def-estimate):
 residual variance, effect size, and correlations among predictors
 all matter.
 Adding covariates that are weakly correlated with the primary predictor
