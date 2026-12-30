@@ -1,0 +1,29 @@
+:::{#exm-logistic-hess-comp}
+
+#### Hessian of one observation's log-likelihood
+
+<!-- no-figure: arithmetic with one observation, which has no curve or data to plot -->
+
+Take the person in @exm-d-pi-d-beta,
+who has [covariate vector](#def-predictors) $\vx_i = \tp{(1, 2)}$ and [event probability](@pds:def-probability) $\prob_i = 1/2$.
+The [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar_i}{\vX_i=\vx_i} = \prob_i \paren{1 - \prob_i}$ of this person's [outcome](#def-outcome) is 1/4. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+By @thm-logistic-hess-comp:
+
+$$
+\ba
+\hess_i(\vb)
+&= -\condVar{\Outvar_i}{\vX_i=\vx_i} \soprod{\vx_i}
+&& \text{(Hessian of one observation)}
+\\
+&= -\frac{1}{4} \ubf{\pmat{1 \\ 2}}{2 \times 1} \ubf{\pmat{1 & 2}}{1 \times 2}
+&& \text{(substitute the variance and } \vx_i \text{)}
+\\
+&= -\frac{1}{4} \ubf{\pmat{1 & 2 \\ 2 & 4}}{2 \times 2}
+&& \text{(outer product)}
+\\
+&= \ubf{\pmat{-1/4 & -1/2 \\ -1/2 & -1}}{2 \times 2}
+&& \text{(scalar multiplication)}
+\ea
+$$ {#eq-logistic-hess-comp-exm}
+
+:::

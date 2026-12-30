@@ -1,0 +1,69 @@
+:::{#thm-logistic-hess-comp}
+
+#### The Hessian of one observation's log-likelihood is minus its variance times an outer product
+
+In a [logistic regression model](#def-logistic-regression) with [coefficient vector](#def-linear-predictor) $\vb$,
+let $\hess_i(\vb)$ be the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) $\llik_i(\vb)$ of [observation](@sds:def-observation) $i$.
+This Hessian is minus the [conditional variance](@pds:def-cond-variance) $\condVar{\Outvar_i}{\vX_i=\vx_i}$ of the [outcome](#def-outcome)
+times the [outer product](@lads:def-outer-product) of the [covariate vector](#def-predictors) $\vx_i$ with itself:
+
+$$
+\ubf{\olive{\hess_i(\vb)}}{(p+1) \times (p+1)}
+= \olive{-\ubf{\condVar{\Outvar_i}{\vX_i=\vx_i}}{1 \times 1} \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}}
+$$ {#eq-logit-hessian-i-2}
+
+:::
+
+::: proof
+Start with the [row vector derivative](@vcods:def-row-vector-derivative) of the [error](@pds:def-deviation-pop-mean) $\noise_i$ of [observation](@sds:def-observation) $i$.
+The step for the [fitted](@sds:def-fitted-model) [probability](@pds:def-probability) $\prob_i$ [transposes](@lads:def-transpose) @thm-d_pi_d_beta:
+
+$$
+\ba
+\violet{\derivf{\noise_i}{\tp{\vb}}}
+&= \deriv{\tp{\vb}}\devof{\outvar_i}{\mean_i}
+&& \text{(definition of the error)}
+\\
+&= \derivf{\outvar_i}{\tp{\vb}} - \derivf{\mean_i}{\tp{\vb}}
+&& \text{(linearity of differentiation)}
+\\
+&= \mathbf{0}_{1 \times (p+1)} - \derivf{\mean_i}{\tp{\vb}}
+&& \text{(} \outvar_i \text{ does not depend on } \vb \text{)}
+\\
+&= -\derivf{\mean_i}{\tp{\vb}}
+&& \text{(additive identity)}
+\\
+&= -\purple{\derivf{\prob_i}{\tp{\vb}}}
+&& \text{(Bernoulli conditional mean: } \mean_i = \prob_i \text{)}
+\\
+&= -\prob_i (1-\prob_i) \tp{\vx_i}
+&& \text{(transposed gradient of } \prob_i \text{)}
+\\
+&= \violet{-\condVar{\Outvar_i}{\vX_i=\vx_i} \tp{\vx_i}} % <!-- check-macro-expansions: allow: a scalar times a row vector, not an outer product -->
+&& \text{(Bernoulli conditional variance)}
+\ea
+$$ {#eq-logistic-noise-gradient}
+
+The [Hessian](@sds:def-hessian) is the row vector [derivative of](@mds:def-derivative) the [score](@sds:def-score) $\scorei(\vb)$ of observation $i$,
+which @thm-logistic-score-comp gives:
+
+$$
+\ba
+\olive{\hess_i(\vb)}
+&= \derivf{\scorei(\vb)}{\tp{\vb}}
+&& \text{(definition of the Hessian)}
+\\
+&= \derivf{\paren{\vx_i\noise_i}}{\tp{\vb}}
+&& \text{(score of one observation)}
+\\
+&= \vx_i \violet{\derivf{\noise_i}{\tp{\vb}}}
+&& \text{(} \vx_i \text{ does not depend on } \vb \text{)}
+\\
+&= \vx_i \paren{\violet{-\condVar{\Outvar_i}{\vX_i=\vx_i} \tp{\vx_i}}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+&& \text{(derivative of the error)}
+\\
+&= \olive{-\condVar{\Outvar_i}{\vX_i=\vx_i} \soprod{\vx_i}}
+&& \text{(move the scalar first)}
+\ea
+$$ {#eq-logit-hessian-i}
+:::

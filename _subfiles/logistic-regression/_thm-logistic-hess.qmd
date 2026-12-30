@@ -1,0 +1,49 @@
+:::{#thm-logistic-hess}
+
+#### The logistic Hessian is minus a matrix product of the design matrix and the outcome variances
+
+In a [logistic regression model](#def-logistic-regression) for $\nobs$ [independent](@pds:def-indpt) [observations](@sds:def-observation),
+let $\ubf{\mX}{\nobs \times (p+1)}$ be the [design matrix](@sds:def-design-matrix),
+whose $i^{th}$ [row](@lads:def-matrix-row) is $\tp{\vx_i}$,
+and let $\matr{D} \eqdef \diagf{\condVar{\Outvar_i}{\vX_i=\vx_i}}$
+be the [diagonal matrix](@lads:def-diagonal-matrix) whose $i^{th}$ [diagonal entry](@lads:def-diagonal-entry)
+is the [conditional variance](@pds:def-cond-variance) of [outcome](#def-outcome) $i$.
+Then the [Hessian](@sds:def-hessian) of the [log-likelihood](@sds:def-loglik) is the [sum](@mds:def-summation) of the Hessians of the observations,
+which is minus the [transposed](@lads:def-transpose) design matrix times $\matr{D}$ times the design matrix:
+
+$$
+\ba
+\llik''(\vb)
+&= -\sumin \ubf{\condVar{\Outvar_i}{\vX_i=\vx_i}}{1 \times 1} \ubf{\soprod{\vx_i}}{(p+1) \times (p+1)}
+\\
+&= -\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\matr{D}}{\nobs \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+\ea
+$$ {#eq-logistic-hess}
+
+:::
+
+::: proof
+Combine @lem-score-logistic and @thm-logistic-hess-comp:
+
+$$
+\ba
+\llik''(\vb)
+&= \derivf{\scorev(\vb)}{\tp{\vb}}
+\\ &\quad \text{(definition of the Hessian)}
+\\ &= \deriv{\tp{\vb}}\sumin \scorei(\vb) % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(the score decomposes over observations)}
+\\ &= \sumin \derivf{\scorei(\vb)}{\tp{\vb}}
+\\ &\quad \text{(linearity of differentiation)}
+\\ &= \sumin \ubf{\olive{\hess_i(\vb)}}{(p+1) \times (p+1)}
+\\ &\quad \text{(definition of the Hessian of one observation)}
+\\ &= \sumin \paren{\olive{-\condVar{\Outvar_i}{\vX_i=\vx_i} \soprod{\vx_i}}} % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
+\\ &\quad \text{(formula for the Hessian of one observation)}
+\\ &= -\sumin \condVar{\Outvar_i}{\vX_i=\vx_i} \soprod{\vx_i}
+\\ &\quad \text{(factor out } -1 \text{)}
+\\ &= -\ubf{\pmat{\vx_1 & \cdots & \vx_{\nobs}}}{(p+1) \times \nobs} \ubf{\matr{D}}{\nobs \times \nobs} \ubf{\pmat{\tp{\vx_1} \\ \vdots \\ \tp{\vx_{\nobs}}}}{\nobs \times (p+1)} % <!-- check-macro-expansions: allow: the stacked rows of the design matrix, not a product -->
+\\ &\quad \text{(definition of matrix multiplication, with } \matr{D} \text{ diagonal)}
+\\ &= -\ubf{\tp{\mX}}{(p+1) \times \nobs} \ubf{\matr{D}}{\nobs \times \nobs} \ubf{\mX}{\nobs \times (p+1)}
+\\ &\quad \text{(the columns of } \tp{\mX} \text{ are the rows of } \mX \text{)}
+\ea
+$$ {#eq-logit-hessian}
+:::
