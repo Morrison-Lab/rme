@@ -1,4 +1,3 @@
-<!-- check-example-placement: allow: the example comes after the F-statistic that uses this corollary -->
 :::{#cor-gaussian-deviance-difference}
 #### The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance
 

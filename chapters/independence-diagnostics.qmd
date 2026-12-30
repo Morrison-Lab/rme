@@ -76,6 +76,40 @@ It is less straightforward in models with lagged [outcomes](#def-outcome)
 
 {{< include _subfiles/Linear-models-overview/_exm-durbin-watson-nile.qmd >}}
 
+# Standard errors with correlated errors {#sec-autocorrelation-se}
+
+The usual [standard error](@sds:def-SE) of a [least squares estimate](@sds:def-ols) assumes [uncorrelated](@pds:def-uncorrelated) [errors](@pds:def-deviation-pop-mean).
+With [autoregressive errors](#def-autoregressive-errors) of order 1,
+the true [variance](@pds:def-variance) [differs from](@mds:def-signed-difference) the usual one by a factor that we can calculate.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_prp-ar1-error-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-ar1-error-correlation-nile.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-covariate-autocorrelation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-covariate-autocorrelation-nile.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-slope-variance-ar1.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-slope-variance-ar1-nile.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-slope-variance-ar1-sign.qmd >}}
+
 # The Breusch-Godfrey test {#sec-breusch-godfrey}
 
 <!-- No slidebreak here: the heading shares its slide with the def-breusch-godfrey-regression div. -->

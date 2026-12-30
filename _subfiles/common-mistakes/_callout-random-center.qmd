@@ -1,0 +1,19 @@
+:::{.callout-warning}
+
+## Incorrect parameter dependency on random variables
+
+$$
+\erate_{\text{ML}} \dsim \ndist{\smean{\Outvar}, \frac{\rate}{\nobs}}
+$$ {#eq-mistake-random-center}
+:::
+
+::::{.solution}
+The approximate [distribution](@pds:def-distribution) is centered at the [parameter](@sds:def-population-parameter) $\rate$,
+not at the [random variable](@pds:def-random-variable) $\smean{\Outvar}$:
+
+$$
+\erate_{\text{ML}} \dsim \ndist{\rate, \frac{\rate}{\nobs}}
+$$ {#eq-mistake-random-center-fixed}
+
+The sds notes [derive this approximation](@sds:exm-dist-mle-poisson).
+::::

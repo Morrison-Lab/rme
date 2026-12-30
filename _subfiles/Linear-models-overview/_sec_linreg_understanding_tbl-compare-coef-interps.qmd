@@ -1,11 +1,12 @@
 :::{#tbl-compare-coef-interps}
-  $\mu(m,a)$    | $\beta_0 + \beta_M m + \beta_A a$  | $\beta_0 + \beta_M m + \beta_A a + \red{\beta_{AM} ma}$
-----------------|------------------------------------|---------------------------------------------------
-  $\beta_0$     | $\mu(0,0)$                         | $\mu(0,0)$ 
-  $\beta_A$     | $\deriv{a}\mu(\blue{m},a)$         | $\deriv{a}\mu(\red{0},a)$
-  $\beta_M$     | $\mu(1, \blue{a}) - \mu(0, \blue{a})$            | $\mu(1, \red{0}) - \mu(0,\red{0})$
-  $\beta_{AM}$  |                                    | $\deriv{a}\mu(1,a) - \deriv{a}\mu(0,a)$
+  $\mean(m,a)$     | $\regcoef_0 + \regcoef_M m + \regcoef_A a$   | $\regcoef_0 + \regcoef_M m + \regcoef_A a + \red{\regcoef_{AM} (a \cdot m)}$
+-------------------|----------------------------------------------|-------------------------------------------------------------
+  $\regcoef_0$     | $\mean(0,0)$                                 | $\mean(0,0)$
+  $\regcoef_A$     | $\deriv{a}\mean(\teal{m},a)$                 | $\deriv{a}\mean(\red{0},a)$
+  $\regcoef_M$     | $\mean(1, \teal{a}) - \mean(0, \teal{a})$    | $\mean(1, \red{0}) - \mean(0,\red{0})$
+  $\regcoef_{AM}$  |                                              | $\deriv{a}\mean(1,a) - \deriv{a}\mean(0,a)$
 
-Coefficient interpretations, by model structure
+Interpretation of each [coefficient](#def-linear-predictor)
+in the birthweight models without and with an [interaction](#def-interaction) between sex $m$ and gestational age $a$
 
 :::

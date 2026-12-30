@@ -1,0 +1,41 @@
+:::{#exm-logistic-case-control}
+
+#### A case-control sample from the WCGS cohort
+
+@rosenman1975coronary describes the Western Collaborative Group Study (WCGS),
+which followed 3,154 men
+and recorded who developed coronary heart disease (CHD).
+This code enrolls every man who developed CHD,
+and a [random sample](@sds:def-random-sample) of the other men.
+It then fits the same model to the whole cohort and to the enrolled men:
+
+{{< include _subfiles/logistic-regression/_setup-logistic-case-control.qmd >}}
+
+The case-control [sample](@sds:def-sample) has all `r n_with_chd` men who developed CHD,
+and `r n_without_chd` of the other men.
+Each man who did not develop CHD had [probability](@pds:def-probability) `r p_noncase` of being enrolled.
+The [ratio](@mds:def-ratio) of the two sampling probabilities, $s_1 / s_0$, is `r sampling_ratio`.
+So @thm-logistic-case-control gives two conclusions:
+
+- The [slope](@mds:def-slope) for age stays the same.
+- The [intercept term](#def-linear-predictor) increases by the [logarithm](@mds:def-natural-log) of `r sampling_ratio`,
+  which is about `r round(log_sampling_ratio, 2)`.
+
+@tbl-logistic-case-control compares the two [fitted models](@sds:def-fitted-model),
+and @fig-logistic-case-control shows their [log-odds](#def-logodds) of CHD.
+
+{{< include _subfiles/logistic-regression/_tbl-logistic-case-control.qmd >}}
+
+The two slopes are close,
+and the [difference between](@mds:def-signed-difference) them is less than half of the [standard error](@sds:def-SE) in the sample.
+The intercept terms are far apart.
+Subtracting `r round(log_sampling_ratio, 2)` from the sample's intercept term brings it close to the cohort's.
+
+{{< include _subfiles/logistic-regression/_fig-logistic-case-control.qmd >}}
+
+In practice, the investigators of a [case-control study](@sds:def-case-control-study) often do not know $s_1$ and $s_0$.
+Then they cannot correct the intercept term,
+so they cannot [estimate](@sds:def-estimate) the [risk](#def-risk-epi) of CHD [@vittinghoff2e, p. 170].
+They can still estimate the [odds ratios](#def-OR), which depend only on the slopes.
+
+:::

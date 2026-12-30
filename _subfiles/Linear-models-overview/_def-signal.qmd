@@ -1,9 +1,15 @@
 :::{#def-signal}
-#### Signal (statistical sense)
+#### Signal
 
-In statistical modeling,
-the **signal** is the deterministic part of the model.
-For mean-based models,
-the signal is the model-implied [mean function](@sds:def-mean-function),
-for example $\E{Y \mid X}$ (or $\E{Y}$ when there are no [covariates](#def-predictors)).
+In a [regression model](#def-regression-model) for an [outcome](#def-outcome) $\Outvar$,
+the **signal** is the part of the outcome that the [covariates](#def-predictors) determine,
+as opposed to its [noise](@sds:def-noise) [@wiktionary_signal].
+When the model describes the mean of the outcome,
+the signal is the [mean function](@sds:def-mean-function):
+
+$$
+\truemeanf{\vx} \eqdef \condE{\Outvar}{\vPredvar = \vx}
+$$ {#eq-def-signal}
+
+In a model with no covariates, the signal is the [mean](@pds:def-expectation) $\E{\Outvar}$.
 :::

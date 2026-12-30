@@ -1,0 +1,42 @@
+:::{#tbl-delta-shift}
+
+```{r}
+#| label: delta-shift
+#| code-fold: true
+in_ht <- hers_trial$HT == 1
+value_missing <- is.na(hers_trial$LDL1)
+missing_share <- mean(missing_ht)
+recorded_mean <- mean(hers_trial$LDL1[in_ht], na.rm = TRUE)
+
+# one row for each woman, and one column for each imputation
+completed_ldl <- trial_draws
+completed_ldl[!value_missing, ] <- hers_trial$LDL1[!value_missing]
+placebo_mean <- mean(completed_ldl[!in_ht, ])
+
+shifted_mean <- function(delta) {
+  shifted_ldl <- completed_ldl
+  shifted_rows <- in_ht & value_missing
+  shifted_ldl[shifted_rows, ] <- shifted_ldl[shifted_rows, ] + delta
+  mean(shifted_ldl[in_ht, ])
+}
+
+difference_at_zero <- shifted_mean(0) - placebo_mean
+removing_delta <- -difference_at_zero / missing_share
+delta_headings <- c(
+  "Added (mg/dL)", "Hormone therapy mean", "Placebo mean", "Difference"
+)
+added_amounts <- c(0, 50, removing_delta)
+tibble::tibble(delta = added_amounts) |>
+  dplyr::mutate(
+    ht_mean = purrr::map_dbl(delta, shifted_mean),
+    placebo_mean = placebo_mean,
+    difference = round(ht_mean - placebo_mean, 6)
+  ) |>
+  knitr::kable(digits = 1, col.names = delta_headings)
+```
+
+[Mean](@sds:def-sample-mean) year 1 LDL in each arm of HERS (mg/dL),
+averaged over the [imputations](#def-imputation),
+for three amounts added to the [imputed](#def-imputation) values in the hormone therapy arm.
+
+:::

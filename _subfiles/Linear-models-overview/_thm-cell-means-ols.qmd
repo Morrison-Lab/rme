@@ -1,0 +1,78 @@
+:::{#thm-cell-means-ols}
+#### The least squares estimate of a cell mean is the sample mean of the cell
+
+Suppose that a model for the [outcomes](#def-outcome) $\outvar_1, \ldots, \outvar_{\nobs}$ uses the [cell means parametrization](#def-cell-means-parametrization) of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with [levels](@sds:def-categorical-var) $1, \ldots, K$,
+and has no other [predictors](#def-predictors).
+Suppose that every level has at least one [observation](@sds:def-observation).
+Let $\groupsize{k}$ be the [number](@sds:def-count) of observations at level $k$.
+
+The [ordinary least squares estimate](@sds:def-ols) of the [coefficient](#def-linear-predictor) $\coef{k}$ is the [sample mean](@sds:def-sample-mean) of the outcomes at level $k$:
+
+$$
+\ecoef{k} = \frac{1}{\groupsize{k}} \sumover{i:\, \predvar_i = k} \outvar_i
+$$ {#eq-cell-means-ols}
+:::
+
+:::{.proof}
+The model's [mean](@pds:def-expectation) for an [observation](@sds:def-observation) at [level](@sds:def-categorical-var) $k$ is $\coef{k}$.
+Group the [residual sum of squares](@sds:def-rss) by level:
+
+$$
+\RSS = \sumto{k}{K} \sumover{i:\, \predvar_i = k} \devof{\outvar_i}{\coef{k}}^2
+$$ {#eq-cell-means-rss}
+
+Each [coefficient](#def-linear-predictor) $\coef{k}$ appears in only one of the $K$ inner [sums](@mds:def-summation),
+so we can [minimize](@mds:def-minimum) each inner sum separately.
+The [derivative of](@mds:def-derivative) the inner sum for level $k$ is:
+
+$$
+\ba
+\deriv{\coef{k}} \sumover{i:\, \predvar_i = k} \devof{\outvar_i}{\coef{k}}^2
+&= -2 \sumover{i:\, \predvar_i = k} \devof{\outvar_i}{\coef{k}}
+&& \text{(chain rule)}
+\\
+&= -2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \coef{k}}
+&& \text{(add the } \groupsize{k} \text{ terms)}
+\ea
+$$ {#eq-cell-means-derivative}
+
+Set this [derivative](@mds:def-derivative) equal to 0,
+and solve for the [estimate](@sds:def-estimate) $\ecoef{k}$:
+
+$$
+\ba
+-2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \ecoef{k}} &= 0
+&& \text{(set to 0)}
+\\
+\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \ecoef{k} &= 0
+&& \text{(divide by } {-2} \text{)}
+\\
+\sumover{i:\, \predvar_i = k} \outvar_i &= \groupsize{k} \ecoef{k}
+&& \text{(add } \groupsize{k} \ecoef{k} \text{)}
+\\
+\frac{1}{\groupsize{k}} \sumover{i:\, \predvar_i = k} \outvar_i &= \ecoef{k}
+&& \text{(divide by } \groupsize{k} \text{)}
+\ea
+$$ {#eq-cell-means-solve}
+
+To see that this value gives a [minimum](@mds:def-minimum),
+differentiate the last row of @eq-cell-means-derivative again: <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
+
+$$
+\ba
+\deriv{\coef{k}} \cb{-2 \sb{\sumover{i:\, \predvar_i = k} \outvar_i - \groupsize{k} \coef{k}}}
+&= -2 \cd \paren{-\groupsize{k}}
+&& \text{(derivative of a line)}
+\\
+&= 2 \groupsize{k}
+&& \text{(multiply)}
+\ea
+$$ {#eq-cell-means-second-derivative}
+
+This [second derivative](@mds:def-second-derivative) is positive for every value of $\coef{k}$,
+so the inner sum is a [convex function](@mds:def-convex-function) of $\coef{k}$
+([second-derivative test for convexity](@vcods:thm-convex-hessian)).
+A [stationary point](@vcods:def-stationary-point) of a convex function gives its minimum
+([result for convex functions](@vcods:cor-convex-stationary)),
+so $\ecoef{k}$ minimizes the inner sum.
+:::

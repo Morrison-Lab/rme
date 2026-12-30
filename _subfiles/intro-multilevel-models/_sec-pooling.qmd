@@ -20,10 +20,10 @@ and with group sizes that can differ.
 Here $j$ is the group (the county)
 and $i$ is the [observation](@sds:def-observation) (the house),
 in the opposite order from @def-one-way-re.
-County $j$ has $\nobs_j$ houses,
+County $j$ has $\groupsize{j}$ houses,
 instead of the same number $m$ in every group.
 
-Let $\mu_j \eqdef \mu + \alpha_j$ denote the true mean log radon level in county $j$.
+Let $\mean_j \eqdef \mean + \alpha_j$ [denote](@mcs:def-denotes) the true mean [log](@mds:def-natural-log) radon level in county $j$.
 There are three ways to estimate it
 [@gelman2006data, Chapter 12]:
 [complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
@@ -60,8 +60,19 @@ There are three ways to estimate it
 
 {{< include _subfiles/intro-multilevel-models/_prf-partial-pooling.qmd >}}
 
-The weight $w_j$ increases with the group size $n_j$:
-large groups keep estimates close to their own sample means,
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_prp-pooling-weight-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-pooling-weight-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-pooling-weight-size.qmd >}}
+
+Large groups keep estimates close to their own [sample means](@sds:def-sample-mean),
 and small groups are pulled toward the overall mean.
 
 {{< slidebreak >}}
@@ -74,7 +85,7 @@ and small groups are pulled toward the overall mean.
 
 The weight $w_j$ is not arbitrary:
 even without the normality assumptions,
-it is the best choice among predictors that move $\bar{y}_j$ toward $\mu$ by a fixed fraction.
+it is the best choice among [predictors](@pds:def-prediction) that move $\samplemean{\outvar}{j}$ toward $\mean$ by a constant [fraction](@mds:def-fraction) of the way.
 
 {{< slidebreak >}}
 

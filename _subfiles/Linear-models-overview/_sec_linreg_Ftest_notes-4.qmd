@@ -1,4 +1,4 @@
 ::: notes
-The LRT statistic $\lambda = n \log(\text{RSS}_0 / \text{RSS}_1) \approx q \cdot F$
-for large $n$.
+The [likelihood ratio statistic](@sds:def-lrt-stat) is $\lrstat = \nobs \logf{\RSS_0 / \RSS_1}$, by @eq-gaussian-LRT.
+For large $\nobs$, it is close to $q \cd F$.
 :::

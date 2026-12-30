@@ -8,9 +8,9 @@ lrt_p_val <- pchisq(lambda, df = q, lower.tail = FALSE)
 
 tibble::tribble(
   ~Quantity, ~Value,
-  "$\\lambda$", lambda,
+  "$\\lrstat$", lambda,
   "$q \\cdot F$", q * F_stat,
-  "p-value of $\\lambda$ from $\\chi^2_q$", lrt_p_val
+  "p-value of $\\lrstat$ from $\\chi^2_q$", lrt_p_val
 ) |>
   knitr::kable(digits = 3)
 ```
