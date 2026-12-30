@@ -5,7 +5,7 @@
 
 Suppose that in every cluster $j$,
 the [probability](@pds:def-probability) of the [outcome](#def-outcome) at the [linear component](#def-linear-predictor) $\lincomp$ is $\expitf{\lincomp + \alpha_j}$,
-as in the [mixed model](#def-mixed-model) of @eq-glmm.
+as in the [mixed model](#def-mixed-model) of @exm-cbpp.
 The [random effects](#def-random-effect) $\alpha_j$ may have any [distribution](@pds:def-distribution) with a positive [variance](@pds:def-variance) $\Var{\alpha_j}$.
 Let $\bar{\prob}(\lincomp)$ be the average of this probability over the [population](@sds:def-population) of clusters:
 
@@ -25,8 +25,10 @@ $$ {#eq-averaged-logit-slope}
 ::: proof
 
 **Step 1: the [derivative of](@mds:def-derivative) the average.**
-The derivative of the [expit function](#def-expit) is never more than $1/4$,
-so we can [differentiate](@mds:def-derivative) inside the [expectation](@pds:def-expectation):
+The derivative of the [expit function](#def-expit) is positive and never more than $1/4$,
+whatever the [random effect](#def-random-effect) is.
+With such a bound, <!-- check-term-links: allow: the bound is the number 1/4 in the previous sentence -->
+the Leibniz integral rule [@wikipedia_leibniz_integral_rule] lets us [differentiate](@mds:def-derivative) inside the [expectation](@pds:def-expectation):
 
 $$
 \ba
@@ -50,6 +52,9 @@ $$
 \ba
 &\bar{\prob}(\lincomp) \paren{1 - \bar{\prob}(\lincomp)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\
+&\quad = \E{\prob_j} \paren{1 - \E{\prob_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(the average is } \E{\prob_j} \text{)}
+\\
 &\quad = \E{\prob_j} - \sqf{\E{\prob_j}}
 && \text{(expand the product)}
 \\
@@ -67,7 +72,7 @@ $$
 \ea
 $$ {#eq-averaged-probability-spread}
 
-The third row uses the [simplified expression for variance](@pds:thm-variance).
+The fourth row uses the [simplified expression for variance](@pds:thm-variance).
 
 **Step 3: the derivative of the [logit function](#def-logit-fn) at the average.**
 
