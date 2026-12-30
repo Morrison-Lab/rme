@@ -26,7 +26,8 @@ $$
 \ea
 $$ {#eq-prf-set-indicator-person}
 
-One minus an expit is the expit of the negative:
+One minus the [expit](#def-expit) of $\lincomp$ is the expit of $-\lincomp$.
+The third row multiplies the numerator and the denominator by $\expf{-\lincomp}$:
 
 $$
 \ba
@@ -35,7 +36,7 @@ $$
 \\
 &= \frac{1}{1 + \expf{\lincomp}} && \text{(subtract)}
 \\
-&= \frac{\expf{-\lincomp}}{\expf{-\lincomp} + 1} && \text{(multiply by } \expf{-\lincomp} / \expf{-\lincomp} \text{)}
+&= \frac{\expf{-\lincomp}}{\expf{-\lincomp} + 1} && \text{(multiply by 1)}
 \\
 &= \expitf{-\lincomp} && \text{(expit function)}
 \ea
