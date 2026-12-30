@@ -37,7 +37,7 @@ From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
 
 From the [Objections to Odds Ratios](odds-ratio-objections.qmd) chapter:
 
-- why some authors object to reporting [odds ratios](#def-OR)
+- why @sackett1996down and @norton2024requiem object to reporting [odds ratios](#def-OR)
 :::
 
 # Estimating risk ratios and risk differences

@@ -20,8 +20,8 @@ format:
 options(digits = 6)
 ```
 
-The [odds ratio](#def-OR) is the usual effect measure for a [logistic regression model](#def-logistic-regression),
-and some authors object to reporting it.
+The [odds ratio](#def-OR) is the usual effect measure for a [logistic regression model](#def-logistic-regression). <!-- check-term-links: allow: an effect measure compares risks; it is not a measure in the measure-theoretic sense -->
+The objections to reporting it follow.
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
 From the [Models for Binary Outcomes](logistic-regression.qmd) chapter:
