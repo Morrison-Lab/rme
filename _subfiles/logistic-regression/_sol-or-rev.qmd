@@ -11,10 +11,10 @@ The [estimated](@sds:def-estimate) [odds](#def-odds) of OC use among women who h
 $$
 \ba
 \eodds(OC \given MI)
-&= \frac{\est{\condPr{OC}{MI}}}{1 - \est{\condPr{OC}{MI}}}
-\\ &\quad \text{(odds from probability)}
+&= \frac{`r n_MI_OC` / `r n_MI_OC + n_MI_nOC`}{`r n_MI_nOC` / `r n_MI_OC + n_MI_nOC`}
+\\ &\quad \text{(proportion of users over proportion of non-users)}
 \\ &= \frac{`r n_MI_OC`}{`r n_MI_nOC`}
-\\ &\quad \text{(users divided by non-users)}
+\\ &\quad \text{(cancel the group size)}
 \\ &\approx `r round(odds_OC_MI, 3)`
 \\ &\quad \text{(divide)}
 \ea
@@ -25,10 +25,10 @@ The estimated odds of OC use among women who had no MI are:
 $$
 \ba
 \eodds(OC \given \neg MI)
-&= \frac{\est{\condPr{OC}{\neg MI}}}{1 - \est{\condPr{OC}{\neg MI}}}
-\\ &\quad \text{(odds from probability)}
+&= \frac{`r n_nMI_OC` / `r n_nMI_OC + n_nMI_nOC`}{`r n_nMI_nOC` / `r n_nMI_OC + n_nMI_nOC`}
+\\ &\quad \text{(proportion of users over proportion of non-users)}
 \\ &= \frac{`r n_nMI_OC`}{`r n_nMI_nOC`}
-\\ &\quad \text{(users divided by non-users)}
+\\ &\quad \text{(cancel the group size)}
 \\ &\approx `r round(odds_OC_nMI, 3)`
 \\ &\quad \text{(divide)}
 \ea
