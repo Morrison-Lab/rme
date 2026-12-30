@@ -18,10 +18,11 @@ The first model has the predictors $\predvar_i$ and $\vz_i$,
 and the second model has the predictors $\predvar_i$ and $\vw_i$.
 Suppose that the [design matrix](@sds:def-design-matrix) of the first model has [full column rank](@lads:def-full-column-rank).
 
-Let $\eb_z$ and $\eb_w$ be the [estimates](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) in the first and second models,
+Let $\eb_z$ be the [estimate](@sds:def-estimate) of the primary predictor's [coefficient](#def-linear-predictor) in the first model,
+let $\eb_w$ be the estimate in the second model,
 and let $\text{VIF}_z$ and $\text{VIF}_w$ be its [variance inflation factors](#def-vif).
-The estimate, its [estimated standard error](@sds:def-estimated-standard-error),
-and the variance inflation factor are the same in both models:
+The estimate $\eb_w$, its [estimated standard error](@sds:def-estimated-standard-error) $\eSEf{\eb_w}$,
+and the variance inflation factor $\text{VIF}_w$ of the second model are the same as those of the first model:
 
 $$
 \ba
@@ -39,7 +40,8 @@ $$ {#eq-recode-same}
 :::{.proof}
 
 **Both sets of adjustment variables have the same [linear combinations](@lads:def-linear-combination).**
-Take any intercept $a$ and any [vector](@lads:def-column-vector) of coefficients $\vv$ for the new variables:
+Take any [intercept term](@sds:def-slr-intercept) $a$
+and any [vector](@lads:def-column-vector) $\vv$ of [coefficients](#def-linear-predictor) for the new variables:
 
 $$
 \ba
@@ -55,24 +57,31 @@ a + \dprod{\vv}{\vw_i}
 \ea
 $$ {#eq-recode-combination}
 
-The last row is an intercept plus a linear combination of the original variables.
+The last line is an intercept term plus a linear combination of the original variables.
 Since $\matr{M}$ is [invertible](@lads:def-invertible-matrix),
-the original variables are $\vz_i = \inv{\matr{M}} \paren{\vw_i - \vu}$.
+the original variables are $\vz_i = \inv{\matr{M}} \paren{\vw_i - \vu}$. <!-- check-macro-expansions: allow: this step undoes the added constant, so it is not a deviation -->
 The same steps then turn each linear combination of the original variables
 into one of the new variables.
 
 **The [residuals](#def-resid-fitted) of the primary [predictor](#def-predictors) are the same.**
-Regress the primary predictor on the adjustment variables, with an [intercept term](@sds:def-slr-intercept).
+Regress the primary predictor on the adjustment variables, with an intercept term.
 [Least squares](@sds:def-ols) picks the linear combination with the smallest [residual sum of squares](@sds:def-rss).
 Both sets of adjustment variables offer the same linear combinations,
 so both give the same [fitted values](#def-fitted-value) $\est{\predvar}_i$
 and the same residuals $\resid_i \eqdef \predvar_i - \est{\predvar}_i$.
 
-**The estimate is the same.**
-Dividing both sides of @eq-vif-coef by $\sumin \resid_i^2$ gives the [estimate](@sds:def-estimate) in each model:
+**The [estimate](@sds:def-estimate) is the same.**
+Dividing both sides of @eq-vif-coef by $\sumin \resid_i^2$ gives the estimate in each model:
 
 $$
-\eb_z = \frac{\sumin \resid_i \outvar_i}{\sumin \resid_i^2} = \eb_w
+\ba
+\eb_z
+&= \frac{\sumin \resid_i \outvar_i}{\sumin \resid_i^2}
+&& \text{(first model)}
+\\
+&= \eb_w
+&& \text{(second model)}
+\ea
 $$ {#eq-recode-estimate}
 
 **The [estimated standard error](@sds:def-estimated-standard-error) is the same.**
@@ -81,16 +90,23 @@ adds the same term to each linear combination.
 The two [outcome](#def-outcome) models therefore also have the same fitted values,
 and so the same residual sum of squares.
 They have the same number of coefficients too,
-so they have the same [estimate](@sds:def-estimate) $\es^2$ of the [residual variance](@sds:def-irreducible-error).
-Replacing $\ss$ with $\es^2$ in the fourth row of @eq-vif-variance-proof
+so they have the same estimate $\es^2$ of the [residual variance](@sds:def-irreducible-error).
+Replacing $\ss$ with $\es^2$ in the fourth row of @eq-vif-variance-proof <!-- check-term-links: allow: a row of a displayed equation, not of a matrix -->
 and taking the [square root](@mds:def-square-root) gives the estimated standard error in each model:
 
 $$
-\eSEf{\eb_z} = \frac{\es}{\sqrt{\sumin \resid_i^2}} = \eSEf{\eb_w}
+\ba
+\eSEf{\eb_z}
+&= \frac{\es}{\sqrt{\sumin \resid_i^2}}
+&& \text{(first model)}
+\\
+&= \eSEf{\eb_w}
+&& \text{(second model)}
+\ea
 $$ {#eq-recode-se}
 
 **The [variance inflation factor](#def-vif) is the same.**
-The factor depends only on the [$R^2$](@sds:def-r-squared) from the regression of the primary predictor on the adjustment variables.
+The factor depends only on the [$R^2$](@sds:def-r-squared) from the [regression](@sds:def-linear-regression) of the primary predictor on the adjustment variables.
 That regression has the same residuals for both sets,
 so it has the same $R^2$.
 :::

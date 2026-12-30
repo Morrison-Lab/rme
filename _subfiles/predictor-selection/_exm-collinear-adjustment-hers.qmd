@@ -1,15 +1,15 @@
 :::{#exm-collinear-adjustment-hers}
-#### Diabetes and HDL cholesterol, adjusted for BMI and its square
+#### Diabetes and HDL cholesterol, adjusted for BMI and squared BMI
 <!-- no-figure: the example compares three fits of one model, which its table shows -->
 
-@vittinghoff2e [p. 422] estimate the [difference in](@mds:def-signed-difference) mean HDL cholesterol
+@vittinghoff2e [p. 422] [estimate](@sds:def-estimate) the [difference in](@mds:def-signed-difference) mean HDL cholesterol
 between women with and without diabetes in the HERS [data](@sds:def-data-set).
-They adjust for body mass index (BMI) and its [square](@mds:def-square).
+They adjust for body mass index (BMI) and [squared](@mds:def-square) BMI.
 We fit their model with three choices for the two adjustment variables:
 
-- BMI and its square
-- centered BMI (BMI minus its [sample mean](@sds:def-sample-mean)) and the square of centered BMI
-- BMI and the [residuals](#def-resid-fitted) of squared BMI after a regression on BMI
+- BMI and squared BMI
+- centered BMI (BMI minus its [sample mean](@sds:def-sample-mean)) and squared centered BMI
+- BMI and the [residuals](#def-resid-fitted) of squared BMI after a [regression](@sds:def-linear-regression) on BMI
 
 ```{r}
 #| label: collinear-adjustment-fits
@@ -46,17 +46,17 @@ row_residual <- diabetes_row(fit_residual)
 diabetes_rows <- dplyr::bind_rows(
   row_original, row_centered, row_residual
 )
-stopifnot(
-  all.equal(row_centered, row_original),
-  all.equal(row_residual, row_original)
-)
+same_centered <- all.equal(row_centered, row_original)
+same_residual <- all.equal(row_residual, row_original)
+stopifnot(same_centered, same_residual)
 cor_original <- cor(hers_bmi$BMI, hers_bmi$bmi_square)
 cor_centered <- cor(hers_bmi$bmi_centered, hers_bmi$centered_square)
-cor_residual <- cor(hers_bmi$BMI, hers_bmi$square_residual)
+cor_residual <- cor(hers_bmi$BMI, hers_bmi$square_residual) |>
+  abs()
 ```
 
 In @tbl-collinear-adjustment-hers,
-the [correlation](@pds:def-correlation) between the two adjustment variables goes from `r sprintf("%.2f", cor_original)` to `r sprintf("%.2f", abs(cor_residual))`.
+the [correlation](@pds:def-correlation) between the two adjustment variables goes from `r sprintf("%.2f", cor_original)` to `r sprintf("%.2f", cor_residual)`.
 The [estimated](@sds:def-estimate) [difference](@mds:def-signed-difference) for diabetes is `r sprintf("%.2f", row_original$estimate)` mg/dL in all three models,
 and its [estimated standard error](@sds:def-estimated-standard-error) is `r sprintf("%.2f", row_original$std.error)` mg/dL in all three.
 
