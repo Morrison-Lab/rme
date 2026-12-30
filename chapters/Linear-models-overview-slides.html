@@ -3403,7 +3403,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           display:block!important;
       }</style></aside></section><section id="likelihood" class="slide level2" data-number="4.1"><h2>
 <span class="header-section-number">4.1</span> Likelihood</h2>
-<p><span id="eqn-51ee6d9c" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-linreg-lik-i"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}_i
 &amp;\stackrel{\text{def}}{=}p(Y_i=y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
@@ -3413,7 +3413,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;&amp; \text{(Gaussian density evaluation)}
 \\
 \varepsilon_i
-&amp;\stackrel{\text{def}}{=}y_i - \mu_i
+&amp;\stackrel{\text{def}}{=}{\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} % &lt;!-- check-informal-definitions: allow: writes out the error that the density uses --&gt;
 &amp;&amp; \text{(definition of the deviation, or error)}
 \\
 \mu_i
@@ -3423,7 +3423,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor structure)}
 \end{aligned}
-\]</span></span></p>
+\tag{57}\]</span></span></p>
 </section><section class="slide level2"><p><span id="eq-linreg-lik"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}
@@ -3436,10 +3436,10 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \prod_{i=1}^n\mathcal{L}_i
 &amp;&amp; \text{(product over independent observations)}
 \end{aligned}
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 </section><section id="log-likelihood" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Log-likelihood</h2>
-<p><span id="eqn-a902631c" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-linreg-loglik-i"><span class="math display">\[
 \begin{aligned}
 \ell_i
 &amp;\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}_i\right\}\mathclose{}}
@@ -3451,7 +3451,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2
 &amp;&amp; \text{(logarithm product rule)}
 \end{aligned}
-\]</span></span></p>
+\tag{59}\]</span></span></p>
 </section><section class="slide level2"><p><span id="eq-linreg-loglik"><span class="math display">\[
 \begin{aligned}
 \ell
@@ -3488,7 +3488,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2
 \\ &amp;\quad \text{(return to scalar summation form)}
 \end{aligned}
-\tag{58}\]</span></span></p>
+\tag{60}\]</span></span></p>
 </section><section class="slide level2"><div id="exm-linreg-loglik" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Log-likelihood of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one number from the data. -->
@@ -3507,96 +3507,121 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <p>At these values, the girl born at 36 weeks who weighed 2729 g has <span class="math inline">\(\varepsilon_1 = 176.3\)</span> g, so she contributes <span class="math inline">\(\ell_1 = -6.60\)</span>. The 24 contributions add up to <span class="math inline">\(\ell= -156.58\)</span>, which is the value that <code><a href="https://rdrr.io/r/stats/logLik.html">logLik()</a></code> reports.</p>
 </div>
-</section><section id="score-function" class="slide level2" data-number="4.3"><h2>
-<span class="header-section-number">4.3</span> Score function</h2>
-<p><span id="eqn-b514ecc6" class="equation-anchor-auto"><span class="math display">\[
+</section><section id="derivatives-of-the-log-likelihood" class="slide level2" data-number="4.3"><h2>
+<span class="header-section-number">4.3</span> Derivatives of the log-likelihood</h2>
+<h3 id="score-function">Score function</h3>
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-score div. -->
+<div id="thm-linreg-score" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance)</strong></span> In a <a href="#/def-lm-general-form">Gaussian linear regression model</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span>, let <span class="math inline">\(\underbrace{\mathbf{X}}_{n\times (p+1)}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a>, whose <span class="math inline">\(i^{th}\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, and let <span class="math inline">\(\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> <span class="math inline">\(\varepsilon_i\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vectors</a>, each times its observation’s error, divided by the residual variance <span class="math inline">\(\sigma^2\)</span>. This sum is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose" class="cross-site-xref">transposed</a> design matrix times the vector of errors:</p>
+<p><span id="eq-linreg-score-matrix"><span class="math display">\[
 \begin{aligned}
-\mu_i'
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mu_i
-&amp;&amp; \text{(gradient of conditional mean w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&amp;= \frac{1}{\sigma^2} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\varepsilon_i}_{1 \times 1}
 \\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-&amp;&amp; \text{(substitute } \mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+&amp;= \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
+\end{aligned}
+\tag{61}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Start with the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative" class="cross-site-xref">gradient</a> of the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\(\mu_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span>:</p>
+<p><span id="eq-linreg-mean-gradient"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \mu_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;= \frac{\partial \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;&amp; \text{(definition of the conditional mean)}
 \\
-&amp;= \mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
-&amp;&amp; \text{(apply matrix calculus rule)}
+&amp;= \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
 &amp;= \underbrace{\mathbb{I}}_{(p+1) \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}
-&amp;&amp; \text{(derivative of vector w.r.t. itself is identity matrix)}
+&amp;&amp; \text{(derivative of a vector by itself)}
 \\
 &amp;= \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}
-&amp;&amp; \text{(identity matrix multiplication)}
+&amp;&amp; \text{(multiply by the identity matrix)}
 \end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><p><span id="eqn-6c041eb7" class="equation-anchor-auto"><span class="math display">\[
+\tag{62}\]</span></span></p>
+<p>The gradient of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a> <span class="math inline">\(\varepsilon_i\)</span> follows:</p>
+<p><span id="eq-linreg-noise-gradient"><span class="math display">\[
 \begin{aligned}
-\varepsilon'_i
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\varepsilon_i
-&amp;&amp; \text{(gradient of deviation w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
+&amp;&amp; \text{(definition of the error)}
 \\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} (y_i - \mu_i)
-&amp;&amp; \text{(substitute definition of the deviation)}
-\\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} y_i - \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mu_i
+&amp;= \frac{\partial y_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \frac{\partial \mu_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 &amp;&amp; \text{(linearity of differentiation)}
 \\
-&amp;= \mathbf{0}_{(p+1) \times 1} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
-&amp;&amp; \text{(outcome } y_i \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+&amp;= \mathbf{0}_{(p+1) \times 1} - \frac{\partial \mu_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;&amp; \text{(} y_i \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\\
+&amp;= -\frac{\partial \mu_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+&amp;&amp; \text{(additive identity)}
 \\
 &amp;= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i
-&amp;&amp; \text{(subtract zero vector)}
+&amp;&amp; \text{(gradient of the conditional mean)}
 \end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><p><span id="eqn-0b938271" class="equation-anchor-auto"><span class="math display">\[
+\tag{63}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of observation <span class="math inline">\(i\)</span> is the gradient of its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell_i\)</span>, which <a href="#/eq-linreg-loglik-i" class="quarto-xref">Equation&nbsp;59</a> gives:</p>
+<p><span id="eq-linreg-score-i"><span class="math display">\[
 \begin{aligned}
-\ell'_i
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\ell_i
-&amp;&amp; \text{(individual score function w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&amp;= \frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+\\ &amp;\quad \text{(definition of the score)}
 \\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} -\frac{1}{2\sigma^2}\varepsilon_i^2\right)\mathclose{}
-&amp;&amp; \text{(substitute individual log-likelihood)}
+&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2}\varepsilon_i^2\right)\mathclose{}
+\\ &amp;\quad \text{(substitute the log-likelihood of one observation)}
 \\
-&amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(-\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right)\mathclose{} - \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{1}{2\sigma^2}\varepsilon_i^2
-&amp;&amp; \text{(linearity of differentiation)}
+&amp;= -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{1}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{1}{2\sigma^2}\varepsilon_i^2
+\\ &amp;\quad \text{(linearity of differentiation)}
 \\
-&amp;= \mathbf{0}_{(p+1) \times 1} - \frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\varepsilon_i^2
-&amp;&amp; \text{(constant term derivative vanishes)}
+&amp;= \mathbf{0}_{(p+1) \times 1} - \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{1}{2\sigma^2}\varepsilon_i^2
+\\ &amp;\quad \text{(the first term does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
-&amp;= - \frac{1}{2\sigma^2} \cdot 2 \mathopen{}\left(\varepsilon_i'\right)\mathclose{} \varepsilon_i
-&amp;&amp; \text{(chain rule for scalar squared term)}
+&amp;= -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{1}{2\sigma^2}\varepsilon_i^2
+\\ &amp;\quad \text{(additive identity)}
 \\
-&amp;= - \frac{1}{\sigma^2} \mathopen{}\left(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i\right)\mathclose{}
-&amp;&amp; \text{(substitute } \varepsilon_i' = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\text{)}
+&amp;= -\frac{1}{2\sigma^2} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\varepsilon_i^2
+\\ &amp;\quad \text{(constant multiple rule)}
+\\
+&amp;= -\frac{1}{2\sigma^2} \cdot 2 \frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \varepsilon_i
+\\ &amp;\quad \text{(chain rule)}
+\\
+&amp;= -\frac{1}{\sigma^2} \frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \varepsilon_i
+\\ &amp;\quad \text{(cancel the 2s)}
+\\
+&amp;= -\frac{1}{\sigma^2} \mathopen{}\left(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{} \varepsilon_i % &lt;!-- check-macro-expansions: allow: a negated term, not a deviation --&gt;
+\\ &amp;\quad \text{(gradient of the error)}
 \\
 &amp;= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
-&amp;&amp; \text{(simplify double negative)}
+\\ &amp;\quad \text{(multiply the two negative signs)}
 \end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><p><span id="eqn-a13b5513" class="equation-anchor-auto"><span class="math display">\[
+\tag{64}\]</span></span></p>
+<p>Add up the scores of the observations:</p>
+<p><span id="eq-linreg-score-proof"><span class="math display">\[
 \begin{aligned}
-\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\ell
-&amp;&amp; \text{(total log-likelihood score vector w.r.t. } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&amp;= \frac{\partial \ell}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+\\ &amp;\quad \text{(definition of the score function)}
 \\
 &amp;= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \sum_{i=1}^n\ell_i
-&amp;&amp; \text{(substitute total log-likelihood sum)}
+\\ &amp;\quad \text{(the log-likelihood is a sum over observations)}
 \\
-&amp;= \sum_{i=1}^n\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
-&amp;&amp; \text{(exchange summation and derivative)}
+&amp;= \sum_{i=1}^n\frac{\partial \ell_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+\\ &amp;\quad \text{(linearity of differentiation)}
 \\
-&amp;= \sum_{i=1}^n\ell_i'
-&amp;&amp; \text{(substitute individual score symbol)}
+&amp;= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+\\ &amp;\quad \text{(definition of the score of one observation)}
 \\
 &amp;= \sum_{i=1}^n\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
-&amp;&amp; \text{(substitute individual score expression)}
+\\ &amp;\quad \text{(score of one observation)}
 \\
 &amp;= \frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
-&amp;&amp; \text{(factor out constant scalar } \frac{1}{\sigma^2}\text{)}
+\\ &amp;\quad \text{(factor out } \frac{1}{\sigma^2} \text{)}
 \\
-&amp;= \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n \times 1}
-&amp;&amp; \text{(matrix-vector formulation of the weighted sum)}
+&amp;= \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
+\\ &amp;\quad \text{(the columns of } {\mathbf{X}}^{\top} \text{ are the } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{65}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="exm-linreg-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Score of the birthweight model at two sets of coefficients)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates two vectors from the data. -->
@@ -3621,143 +3646,90 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 </div>
 <p>At the fitted coefficients, every entry rounds to zero. After the shift, every predicted mean is 100 g higher, so the first entry is <span class="math inline">\(24 \times (-100) / 27184 = -0.088\)</span>. It is negative, so lowering the intercept term would raise the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>.</p>
 </div>
-</section><section id="solving-the-score-equation" class="slide level2" data-number="4.4"><h2>
-<span class="header-section-number">4.4</span> Solving the score equation</h2>
-<p>To find the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimator</a> (MLE), we set the score vector equal to the zero vector. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation">score equation</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is:</p>
-<p><span id="eqn-e9513ca5" class="equation-anchor-auto"><span class="math display">\[
-\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathbf{0}_{(p+1) \times 1}
-\]</span></span></p>
-<p>Since <span class="math inline">\(\sigma^2&gt; 0\)</span>, multiplying by <span class="math inline">\(\sigma^2\)</span> gives the equivalent condition:</p>
-<p><span id="eqn-0ae6ab9e" class="equation-anchor-auto"><span class="math display">\[
-\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i = \mathbf{0}_{(p+1) \times 1}
-\]</span></span></p>
-<p>Substituting <span class="math inline">\(\varepsilon_i = y_i - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span>:</p>
-<p><span id="eqn-267c7a27" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{0}_{(p+1) \times 1}
-&amp;= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(y_i - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right)\mathclose{}
-&amp;&amp; \text{(substitute explicit deviation expression)}
-\\
-&amp;= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i - \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(distribute summation across terms)}
-\end{aligned}
-\]</span></span></p>
-<p>So the vector score equation becomes:</p>
-<p><span id="eqn-64b97300" class="equation-anchor-auto"><span class="math display">\[
-\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-\]</span></span></p>
-<p>Assume the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a> <span class="math inline">\(p+1\)</span>. This rank condition <a href="https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible" class="cross-site-xref">implies</a> that <span class="math inline">\(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} = {\mathbf{X}}^{\top}\mathbf{X}\)</span> is an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a> <span class="math inline">\((p+1) \times (p+1)\)</span> matrix. To solve for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, use the identity <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
-<p><span id="eq-linreg-normal-solution"><span class="math display">\[
-\begin{aligned}
-\mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-\\ &amp;\quad \text{(factor out vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
-\\
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;= \mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}^{-1}\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
-\\ &amp;\quad \text{(multiply by inverse matrix)}
-\\
-\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-&amp;= \mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n \times (p+1)}\right)\mathclose{}^{-1}
-\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n \times 1}
-\\ &amp;\quad \text{(matrix form of the least squares estimate, the MLE)}
-\end{aligned}
-\tag{59}\]</span></span></p>
-</section><section class="slide level2"><div id="exm-linreg-ols-by-hand" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Solving the score equation for the birthweight model)</strong></span> &nbsp;</p>
-<!-- no-figure: the example solves one linear system. -->
-<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, <span class="math inline">\({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> gives the same <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> as <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>ols_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
-<span id="cb53-2"><a aria-label="2"></a>ols_by_hand <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(ols_x), <span class="fu">crossprod</span>(ols_x, bw<span class="sc">$</span>weight)))</span>
-<span id="cb53-3"><a aria-label="3"></a><span class="fu">cbind</span>(<span class="at">by_hand =</span> ols_by_hand, <span class="at">lm =</span> <span class="fu">coef</span>(bw_lm2))</span>
-<span id="cb53-4"><a aria-label="4"></a><span class="co">#&gt;                by_hand         lm</span></span>
-<span id="cb53-5"><a aria-label="5"></a><span class="co">#&gt; (Intercept) -2141.6667 -2141.6667</span></span>
-<span id="cb53-6"><a aria-label="6"></a><span class="co">#&gt; sexmale       872.9943   872.9943</span></span>
-<span id="cb53-7"><a aria-label="7"></a><span class="co">#&gt; age           130.4000   130.4000</span></span>
-<span id="cb53-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age   -18.4172   -18.4172</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>For example, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for girls is 130.4 g per week either way.</p>
-</div>
-</section><section id="hessian" class="slide level2" data-number="4.5"><h2>
-<span class="header-section-number">4.5</span> Hessian</h2>
-<p><span id="eqn-bdc8c231" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\ell_i''
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell_i
-&amp;&amp; \text{(individual Hessian matrix definition)}
-\\
-&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \ell_i'
-&amp;&amp; \text{(derivative of individual score vector)}
-\\
-&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathopen{}\left(\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i\right)\mathclose{}
-&amp;&amp; \text{(substitute individual score)}
-\\
-&amp;= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \varepsilon_i
-&amp;&amp; \text{(factor out constant vector term } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\text{)}
-\\
-&amp;= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i (-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top})
-&amp;&amp; \text{(substitute transpose derivative } \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}\varepsilon_i = -{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\text{)}
-\\
-&amp;= -\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}
-&amp;&amp; \text{(simplify outer product term)}
-\end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><p><span id="eqn-dbce1ab1" class="equation-anchor-auto"><span class="math display">\[
+<h3 id="hessian">Hessian</h3>
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-hess div. -->
+<div id="thm-linreg-hess" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance)</strong></span> In a <a href="#/def-lm-general-form">Gaussian linear regression model</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, with <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span>, let <span class="math inline">\(\underbrace{\mathbf{X}}_{n\times (p+1)}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a>, whose <span class="math inline">\(i^{th}\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">Hessian</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is minus the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product" class="cross-site-xref">outer products</a> of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vectors</a> with themselves, divided by the residual variance <span class="math inline">\(\sigma^2\)</span>. This sum is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose" class="cross-site-xref">transposed</a> design matrix times the design matrix:</p>
+<p><span id="eq-lm-hess"><span class="math display">\[
 \begin{aligned}
 \ell''
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \ell
-&amp;&amp; \text{(total Hessian matrix definition)}
+&amp;= -\frac{1}{\sigma^2} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{(p+1) \times (p+1)}
 \\
-&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \ell'
-&amp;&amp; \text{(derivative of total score vector)}
+&amp;= -\frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
+\end{aligned}
+\tag{66}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">Hessian</a> <span class="math inline">\(\ell''_i\)</span> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> is the <a href="https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-row-vector-derivative" class="cross-site-xref">row vector derivative</a> of its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a>, which <a href="#/eq-linreg-score-i" class="quarto-xref">Equation&nbsp;64</a> gives:</p>
+<p><span id="eq-linreg-hess-i"><span class="math display">\[
+\begin{aligned}
+\ell''_i
+&amp;= \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}
+&amp;&amp; \text{(definition of the Hessian)}
 \\
-&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \sum_{i=1}^n\ell_i'
-&amp;&amp; \text{(substitute sum of individual scores)}
+&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathopen{}\left(\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a derivative operator, not a product --&gt;
+&amp;&amp; \text{(score of one observation)}
 \\
-&amp;= \sum_{i=1}^n\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \ell_i'
-&amp;&amp; \text{(exchange summation and derivative)}
+&amp;= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \frac{\partial \varepsilon_i}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}
+&amp;&amp; \text{(} \sigma^2\text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{ do not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \\
-&amp;= \sum_{i=1}^n\ell_i''
-&amp;&amp; \text{(substitute individual Hessian symbol)}
+&amp;= \frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a negated term, not a deviation --&gt;
+&amp;&amp; \text{(transposed gradient of the error)}
 \\
-&amp;= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}
-&amp;&amp; \text{(substitute individual Hessian expression)}
+&amp;= -\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}
+&amp;&amp; \text{(factor out } -1 \text{)}
+\end{aligned}
+\tag{67}\]</span></span></p>
+<p>Add up the Hessians of the observations:</p>
+<p><span id="eq-linreg-hess-proof"><span class="math display">\[
+\begin{aligned}
+\ell''
+&amp;= \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}
+&amp;&amp; \text{(definition of the Hessian)}
+\\
+&amp;= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) % &lt;!-- check-macro-expansions: allow: a derivative operator, not a product --&gt;
+&amp;&amp; \text{(the score is a sum over observations)}
+\\
+&amp;= \sum_{i=1}^n\frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}
+&amp;&amp; \text{(linearity of differentiation)}
+\\
+&amp;= \sum_{i=1}^n\ell''_i
+&amp;&amp; \text{(definition of } \ell''_i \text{)}
+\\
+&amp;= \sum_{i=1}^n\mathopen{}\left(-\frac{1}{\sigma^2} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a negated term, not a deviation --&gt;
+&amp;&amp; \text{(Hessian of one observation)}
 \\
 &amp;= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}
-&amp;&amp; \text{(factor out constant scalar } -\frac{1}{\sigma^2}\text{)}
+&amp;&amp; \text{(factor out } -\frac{1}{\sigma^2} \text{)}
 \\
-&amp;= -\frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n \times (p+1)}
-&amp;&amp; \text{(express summation as matrix product)}
+&amp;= -\frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
+&amp;&amp; \text{(the rows of } \mathbf{X}\text{ are the } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>Expressed as a summation, the <a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian">Hessian matrix</a> is given by:</p>
-<p><span id="eq-lm-hess"><span class="math display">\[\ell''= -\frac{1}{\sigma^2} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \tag{60}\]</span></span></p>
+\tag{68}\]</span></span></p>
+</div>
 </section><section class="slide level2"><div id="exm-linreg-hessian" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 10 (Hessian of the birthweight model)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one matrix from the data. -->
 <p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, we replace <span class="math inline">\(\sigma^2\)</span> in the <a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian" class="cross-site-xref">Hessian</a> by <span class="math inline">\(\hat{\sigma}^2 = 32621\)</span> g<span class="math inline">\(^2\)</span>. This <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> divides the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <span class="math inline">\(\varepsilon_i^2\)</span> by <span class="math inline">\(24 - 4 = 20\)</span>, not by 24 as in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>, because R uses it for <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>hess_bw <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">crossprod</span>(<span class="fu">model.matrix</span>(bw_lm2)) <span class="sc">/</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb54-2"><a aria-label="2"></a>hess_bw</span>
-<span id="cb54-3"><a aria-label="3"></a><span class="co">#&gt;              (Intercept)      sexmale        age sexmale:age</span></span>
-<span id="cb54-4"><a aria-label="4"></a><span class="co">#&gt; (Intercept) -0.000735717 -0.000367859 -0.0283558  -0.0141012</span></span>
-<span id="cb54-5"><a aria-label="5"></a><span class="co">#&gt; sexmale     -0.000367859 -0.000367859 -0.0141012  -0.0141012</span></span>
-<span id="cb54-6"><a aria-label="6"></a><span class="co">#&gt; age         -0.028355770 -0.014101248 -1.0952071  -0.5417332</span></span>
-<span id="cb54-7"><a aria-label="7"></a><span class="co">#&gt; sexmale:age -0.014101248 -0.014101248 -0.5417332  -0.5417332</span></span>
-<span id="cb54-8"><a aria-label="8"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">solve</span>(<span class="sc">-</span>hess_bw)))</span>
-<span id="cb54-9"><a aria-label="9"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
-<span id="cb54-10"><a aria-label="10"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span>
-<span id="cb54-11"><a aria-label="11"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(bw_lm2)))</span>
-<span id="cb54-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
-<span id="cb54-13"><a aria-label="13"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a>hess_bw <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">crossprod</span>(<span class="fu">model.matrix</span>(bw_lm2)) <span class="sc">/</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb53-2"><a aria-label="2"></a>hess_bw</span>
+<span id="cb53-3"><a aria-label="3"></a><span class="co">#&gt;              (Intercept)      sexmale        age sexmale:age</span></span>
+<span id="cb53-4"><a aria-label="4"></a><span class="co">#&gt; (Intercept) -0.000735717 -0.000367859 -0.0283558  -0.0141012</span></span>
+<span id="cb53-5"><a aria-label="5"></a><span class="co">#&gt; sexmale     -0.000367859 -0.000367859 -0.0141012  -0.0141012</span></span>
+<span id="cb53-6"><a aria-label="6"></a><span class="co">#&gt; age         -0.028355770 -0.014101248 -1.0952071  -0.5417332</span></span>
+<span id="cb53-7"><a aria-label="7"></a><span class="co">#&gt; sexmale:age -0.014101248 -0.014101248 -0.5417332  -0.5417332</span></span>
+<span id="cb53-8"><a aria-label="8"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">solve</span>(<span class="sc">-</span>hess_bw)))</span>
+<span id="cb53-9"><a aria-label="9"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
+<span id="cb53-10"><a aria-label="10"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span>
+<span id="cb53-11"><a aria-label="11"></a><span class="fu">sqrt</span>(<span class="fu">diag</span>(<span class="fu">vcov</span>(bw_lm2)))</span>
+<span id="cb53-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)     sexmale         age sexmale:age </span></span>
+<span id="cb53-13"><a aria-label="13"></a><span class="co">#&gt;   1163.6015   1611.3309     29.9983     41.7558</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The entry for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a> is <span class="math inline">\(-24 / 32621 = -0.000736\)</span>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> of the diagonal of <span class="math inline">\({\mathopen{}\left(-\ell''\right)\mathclose{}}^{-1}\)</span> are the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error" class="cross-site-xref">standard errors</a> that R reports: for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for girls, both are 30 g per week.</p>
 </div>
-</section><section id="alternative-approach-using-matrix-derivatives" class="slide level2" data-number="4.6"><h2>
-<span class="header-section-number">4.6</span> Alternative approach using matrix derivatives</h2>
+<h3 id="alternative-approach-using-matrix-derivatives">Alternative approach using matrix derivatives</h3>
 <p>We can obtain the score function and Hessian directly in matrix-vector form without differentiating and summing term-by-term for each observation.</p>
 <p>The total log-likelihood gradient with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is:</p>
 <p><span id="eq-linreg-score"><span class="math display">\[
@@ -3770,7 +3742,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\sum_{i=1}^n{\mathopen{}\left(y_i - \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right)\mathclose{}}^2\right)\mathclose{}
 &amp;&amp; \text{(substitute scalar sum of squares)}
 \end{aligned}
-\tag{61}\]</span></span></p>
+\tag{69}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>Let’s switch to matrix-vector notation:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3800,7 +3772,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \\ &amp;\quad \text{(combine scalar transpose terms } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{70}\]</span></span></p>
 </section><section class="slide level2"><aside class="notes"><p>We will use some results from <a href="https://morrison-lab.github.io/mds/vector-calculus.html">vector calculus</a>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3835,62 +3807,147 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 \\ &amp;\quad \text{(substitute deviation vector } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{71}\]</span></span></p>
 <p>Multiplying the sum-of-squared-deviations gradient by the scalar factor <span class="math inline">\(-\frac{1}{2\sigma^2}\)</span> yields the full log-likelihood score vector <span class="math inline">\(\ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
-<p><span id="eqn-e380c724" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-linreg-score-scaled"><span class="math display">\[
 \begin{aligned}
 \ell'_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-&amp;= -\frac{1}{2\sigma^2} \mathopen{}\left(-2{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
+&amp;= -\frac{1}{2\sigma^2} \mathopen{}\left(-2{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
 &amp;&amp; \text{(scale gradient by log-likelihood factor)}
 \\
-&amp;= \frac{1}{\sigma^2}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+&amp;= \frac{1}{\sigma^2}{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(simplify factor } -\frac{1}{2\sigma^2} \cdot (-2) = \frac{1}{\sigma^2}\text{)}
 \end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><p>Setting the log-likelihood score vector equal to the zero vector:</p>
-<p><span id="eqn-749d9332" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-\mathbf{0}_{(p+1) \times 1}
-&amp;= \frac{1}{\sigma^2}{\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(set score vector to zero vector)}
-\\
-\mathbf{0}_{(p+1) \times 1}
-&amp;= {\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(multiply by } \sigma^2&gt; 0\text{)}
-\\
-\mathbf{0}_{(p+1) \times 1}
-&amp;= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;&amp; \text{(distribute } {\mathbf{X}}^{\top} \text{ across difference)}
-\\
-{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-&amp;= {\mathbf{X}}^{\top}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-&amp;&amp; \text{(rearrange terms)}
-\\
+\tag{72}\]</span></span></p>
+<p>This gradient is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> of <a href="#/thm-linreg-score" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+</section><section id="solving-the-score-equation" class="slide level2" data-number="4.4"><h2>
+<span class="header-section-number">4.4</span> Maximum likelihood estimates</h2>
+<!-- No slidebreak here: the heading shares its slide with the thm-linreg-beta-mle div. -->
+<div id="thm-linreg-beta-mle" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The maximum likelihood estimate of the linear regression coefficients solves the normal equations)</strong></span> In a <a href="#/def-lm-general-form">Gaussian linear regression model</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, let <span class="math inline">\(\underbrace{\mathbf{X}}_{n\times (p+1)}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a>, whose <span class="math inline">\(i^{th}\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, and let <span class="math inline">\(\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed outcomes</a>. Suppose that <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. Then, whatever the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2&gt; 0\)</span> is, exactly one <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>. This <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> is the only <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution of</a> the <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations" class="cross-site-xref">normal equations</a>:</p>
+<p><span id="eq-linreg-normal-solution"><span class="math display">\[
 \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-&amp;= ({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-&amp;&amp; \text{(multiply by inverse matrix } ({\mathbf{X}}^{\top}\mathbf{X})^{-1}\text{)}
-\end{aligned}
-\]</span></span></p>
-</section><section class="slide level2"><h3 id="hessian-1">Hessian</h3>
-<p>The Hessian (second derivative matrix) using matrix calculus is:</p>
-<p><span id="eqn-7e4bcfdf" class="equation-anchor-auto"><span class="math display">\[
+= {\mathopen{}\left(\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{X}}_{n\times (p+1)}\right)\mathclose{}}^{-1}
+\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}
+\tag{73}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\sigma^2\)</span> be any positive number. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equation</a> sets the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> equal to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector" class="cross-site-xref">zero vector</a>:</p>
+<p><span id="eq-linreg-score-equation"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+\tag{74}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">vector of errors</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, so the score equation is <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional" class="cross-site-xref">equivalent</a> to the <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations" class="cross-site-xref">normal equations</a>:</p>
+<p><span id="eq-linreg-score-normal"><span class="math display">\[
 \begin{aligned}
-\ell_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}}''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathbf{x}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2)
-&amp;\stackrel{\text{def}}{=}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathopen{}\left(\frac{1}{\sigma^2} {\mathbf{X}}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right)\mathclose{}
-&amp;&amp; \text{(differentiate score vector w.r.t. } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\text{)}
+&amp;\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
 \\
-&amp;= -\frac{1}{\sigma^2}{\mathbf{X}}^{\top}\mathbf{X}
-&amp;&amp; \text{(matrix derivative of linear term w.r.t. } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\text{)}
+&amp;\iff \frac{1}{\sigma^2} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
+&amp;&amp; \text{(score function of linear regression)}
+\\
+&amp;\iff {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
+&amp;&amp; \text{(multiply by } \sigma^2&gt; 0 \text{)}
+\\
+&amp;\iff {\mathbf{X}}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}% &lt;!-- check-macro-expansions: allow: a vector of errors written out as a derivation step --&gt;
+&amp;&amp; \text{(substitute the errors)}
+\\
+&amp;\iff {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}
+&amp;&amp; \text{(distribute } {\mathbf{X}}^{\top} \text{)}
+\\
+&amp;\iff {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+&amp;&amp; \text{(add } {\mathbf{X}}^{\top} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ to both sides)}
 \end{aligned}
-\]</span></span></p>
-<p>The Hessian matrix <span class="math inline">\(-\frac{1}{\sigma^2}{\mathbf{X}}^{\top}\mathbf{X}\)</span> is negative definite when <span class="math inline">\(\mathbf{X}\)</span> has full column rank <span class="math inline">\(p+1\)</span>, confirming that <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= ({\mathbf{X}}^{\top}\mathbf{X})^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> uniquely maximizes the log-likelihood and is the maximum likelihood estimator for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
-</section><section class="slide level2"><p>Similarly (not shown):</p>
-<p><span id="eqn-3f52efb5" class="equation-anchor-auto"><span class="math display">\[
-\hat{\sigma}^2_{\text{ML}} = \frac{1}{n} {(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
-\]</span></span></p>
-<p>For the birthweight <a href="#/eq-BW-lm-interact">model with interactions</a>, this <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> is 27184 g<span class="math inline">\(^2\)</span> (<a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>).</p>
-</section><section id="residual-standard-deviation" class="slide level2" data-number="4.7"><h2>
-<span class="header-section-number">4.7</span> Residual Standard Deviation</h2>
+\tag{75}\]</span></span></p>
+<p>Because <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-gram-invertible" class="cross-site-xref">matrix <span class="math inline">\({\mathbf{X}}^{\top} \mathbf{X}\)</span> is invertible</a>. Multiply both sides by its <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a>: the score equation has exactly one <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution</a>, which is <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>.</p>
+<p>To show that <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> be any <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of length <span class="math inline">\(p+1\)</span>. <a href="#/thm-linreg-hess" class="quarto-xref">Theorem&nbsp;3</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">Hessian</a> <span class="math inline">\(\ell''\)</span> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>, which is the same at every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form" class="cross-site-xref">quadratic form</a> of <span class="math inline">\(-\ell''\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\)</span> is:</p>
+<p><span id="eq-linreg-hess-quadratic-form"><span class="math display">\[
+\begin{aligned}
+-{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \ell'' \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+&amp;= \frac{1}{\sigma^2} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} {\mathbf{X}}^{\top} \mathbf{X} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+&amp;&amp; \text{(Hessian of linear regression)}
+\\
+&amp;= \frac{1}{\sigma^2} {\mathopen{}\left(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}}^{\top} \mathopen{}\left(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}
+&amp;&amp; \text{(transpose of a product)}
+\\
+&amp;= \frac{1}{\sigma^2} {\mathopen{}\left\lVert\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2
+&amp;&amp; \text{(definition of the norm)}
+\\
+&amp;\ge 0
+&amp;&amp; \text{(a square is not negative)}
+\end{aligned}
+\tag{76}\]</span></span></p>
+<p>So <span class="math inline">\(-\ell''\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a>, and the log-likelihood is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave" class="cross-site-xref">concave</a> by the <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-concave-hessian" class="cross-site-xref">second-derivative test for concavity</a>. <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary" class="cross-site-xref">Every stationary point of a convex function minimizes it</a>, so <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> minimizes <span class="math inline">\(-\ell\)</span>, and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> <span class="math inline">\(\ell\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative" class="cross-site-xref">gradient</a> of <span class="math inline">\(\ell\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> at every vector that maximizes <span class="math inline">\(\ell\)</span>, so every such vector solves the score equation. Only <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> does, so no other vector maximizes <span class="math inline">\(\ell\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-linreg-ols-by-hand" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Solving the score equation for the birthweight model)</strong></span> &nbsp;</p>
+<!-- no-figure: the example solves one linear system. -->
+<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, <span class="math inline">\({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> gives the same <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> as <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>ols_x <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(bw_lm2)</span>
+<span id="cb54-2"><a aria-label="2"></a>ols_by_hand <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(ols_x), <span class="fu">crossprod</span>(ols_x, bw<span class="sc">$</span>weight)))</span>
+<span id="cb54-3"><a aria-label="3"></a><span class="fu">cbind</span>(<span class="at">by_hand =</span> ols_by_hand, <span class="at">lm =</span> <span class="fu">coef</span>(bw_lm2))</span>
+<span id="cb54-4"><a aria-label="4"></a><span class="co">#&gt;                by_hand         lm</span></span>
+<span id="cb54-5"><a aria-label="5"></a><span class="co">#&gt; (Intercept) -2141.6667 -2141.6667</span></span>
+<span id="cb54-6"><a aria-label="6"></a><span class="co">#&gt; sexmale       872.9943   872.9943</span></span>
+<span id="cb54-7"><a aria-label="7"></a><span class="co">#&gt; age           130.4000   130.4000</span></span>
+<span id="cb54-8"><a aria-label="8"></a><span class="co">#&gt; sexmale:age   -18.4172   -18.4172</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>For example, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> for girls is 130.4 g per week either way.</p>
+</div>
+</section><section class="slide level2"><div id="rem-linreg-normal-sums" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (The normal equations as sums over observations). </span></p>
+<!-- one-point-remark-ok: every paragraph writes the same equation as a sum over observations -->
+<p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equation</a> of <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a> can also be written one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> at a time. It says that the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate vectors</a>, each times its observation’s <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">error</a>, add up to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector" class="cross-site-xref">zero vector</a>:</p>
+<p><span id="eq-linreg-score-equation-noise"><span class="math display">\[
+\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\varepsilon_i}_{1 \times 1} = \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}}_{(p+1) \times 1}
+\tag{77}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations" class="cross-site-xref">normal equations</a> come from substituting <span class="math inline">\(\varepsilon_i = {\mathopen{}\left(y_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-linreg-normal-sums"><span class="math display">\[
+\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
+\tag{78}\]</span></span></p>
+<p>Because <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <a href="#/thm-linreg-beta-mle" class="quarto-xref">Theorem&nbsp;4</a> is also:</p>
+<p><span id="eq-linreg-beta-sums"><span class="math display">\[
+\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left(\sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\right)\mathclose{}}^{-1} \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i
+\tag{79}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-linreg-var-mle" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations)</strong></span> In a <a href="#/def-lm-general-form">Gaussian linear regression model</a> for <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, let the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>, and let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> be the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient vector</a>. Suppose that the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> is positive. Then the maximum likelihood estimate of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span> is the residual sum of squares divided by the number of observations:</p>
+<p><span id="eq-linreg-var-mle"><span class="math display">\[
+\hat{\sigma}^2_{\text{ML}} = \frac{1}{n} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top}}_{1 \times n} \underbrace{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}_{n\times 1} % &lt;!-- check-macro-expansions: allow: the vector of residuals, not a deviation from a fixed reference --&gt;
+\tag{80}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-linreg-beta-mle" class="quarto-xref">Theorem&nbsp;4</a> says that <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> for every <span class="math inline">\(\sigma^2&gt; 0\)</span>, so hold the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> and maximize over <span class="math inline">\(\sigma^2\)</span>. Let <span class="math inline">\(\operatorname{RSS}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. <a href="#/eq-linreg-loglik" class="quarto-xref">Equation&nbsp;60</a> gives the log-likelihood at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, and its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is:</p>
+<p><span id="eq-linreg-loglik-var-derivative"><span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial \sigma^2} \mathopen{}\left(-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{\operatorname{RSS}}{2\sigma^2}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a derivative operator, not a product --&gt;
+&amp;= -\frac{n}{2\sigma^2} + \frac{\operatorname{RSS}}{2\mathopen{}\left(\sigma^2\right)\mathclose{}^2}
+\\ &amp;\quad \text{(differentiate each term)}
+\\
+&amp;= \frac{n}{2\mathopen{}\left(\sigma^2\right)\mathclose{}^2} \mathopen{}\left(\frac{\operatorname{RSS}}{n} - \sigma^2\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a subtraction whose sign matters, not a deviation --&gt;
+\\ &amp;\quad \text{(factor out } n/ (2 (\sigma^2)^2) \text{)}
+\end{aligned}
+\tag{81}\]</span></span></p>
+<p>This derivative is positive when <span class="math inline">\(\sigma^2\)</span> is less than <span class="math inline">\(\operatorname{RSS}/ n\)</span>, and negative when <span class="math inline">\(\sigma^2\)</span> is greater than <span class="math inline">\(\operatorname{RSS}/ n\)</span>. So the log-likelihood is largest at <span class="math inline">\(\sigma^2= \operatorname{RSS}/ n\)</span>, which is <a href="#/eq-linreg-var-mle" class="quarto-xref">Equation&nbsp;80</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-linreg-var-mle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Two estimates of the residual variance of birthweight)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+<p>For the birthweight <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">model with interactions</a>, we compute the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error" class="cross-site-xref">residual variance</a> <span class="math inline">\(\sigma^2\)</span> from the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>, and compare it with the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of what <code><a href="https://rdrr.io/r/stats/sigma.html">sigma()</a></code> returns:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a>var_rss <span class="ot">&lt;-</span> <span class="fu">deviance</span>(bw_lm2)</span>
+<span id="cb55-2"><a aria-label="2"></a>var_ml <span class="ot">&lt;-</span> var_rss <span class="sc">/</span> <span class="fu">nobs</span>(bw_lm2)</span>
+<span id="cb55-3"><a aria-label="3"></a>var_sigma <span class="ot">&lt;-</span> <span class="fu">sigma</span>(bw_lm2)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb55-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">ml =</span> var_ml, <span class="at">sigma_squared =</span> var_sigma)</span>
+<span id="cb55-5"><a aria-label="5"></a><span class="co">#&gt;            ml sigma_squared </span></span>
+<span id="cb55-6"><a aria-label="6"></a><span class="co">#&gt;       27184.4       32621.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The maximum likelihood estimate is 27184 g<span class="math inline">\(^2\)</span>, which is the value of <span class="math inline">\(\sigma^2\)</span> in <a href="#/exm-linreg-loglik" class="quarto-xref">Example&nbsp;8</a>. R’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> is larger, 32621 g<span class="math inline">\(^2\)</span>, because <code><a href="https://rdrr.io/r/stats/sigma.html">sigma()</a></code> divides the residual sum of squares by <span class="math inline">\(n- (p+1) = 20\)</span> instead of by <span class="math inline">\(n= 24\)</span>.</p>
+</div>
+</section><section id="residual-standard-deviation" class="slide level2" data-number="4.5"><h2>
+<span class="header-section-number">4.5</span> Residual Standard Deviation</h2>
 <aside class="notes"><p><span class="math inline">\(\hat{\sigma}\)</span> represents an <em>estimate</em> of the <em>Residual Standard Deviation</em> parameter, <span class="math inline">\(\sigma\)</span>. We can extract <span class="math inline">\(\hat{\sigma}\)</span> from the fitted model, using the <code><a href="https://rdrr.io/r/stats/sigma.html">sigma()</a></code> function:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -3903,8 +3960,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">sigma</span>(bw_lm2)</span>
-<span id="cb55-2"><a aria-label="2"></a><span class="co">#&gt; [1] 180.613</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="fu">sigma</span>(bw_lm2)</span>
+<span id="cb56-2"><a aria-label="2"></a><span class="co">#&gt; [1] 180.613</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><h3 id="sigma-is-not-residual-standard-error">
@@ -3921,27 +3978,27 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           overflow: hidden!important;
           display:block!important;
       }</style></aside><div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-label="1"></a><span class="fu">summary</span>(bw_lm2)</span>
-<span id="cb56-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
-<span id="cb56-3"><a aria-label="3"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb56-4"><a aria-label="4"></a><span class="co">#&gt; lm(formula = weight ~ sex + age + sex:age, data = bw)</span></span>
-<span id="cb56-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
-<span id="cb56-6"><a aria-label="6"></a><span class="co">#&gt; Residuals:</span></span>
-<span id="cb56-7"><a aria-label="7"></a><span class="co">#&gt;    Min     1Q Median     3Q    Max </span></span>
-<span id="cb56-8"><a aria-label="8"></a><span class="co">#&gt; -246.7 -138.1  -39.1  176.6  274.3 </span></span>
-<span id="cb56-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
-<span id="cb56-10"><a aria-label="10"></a><span class="co">#&gt; Coefficients:</span></span>
-<span id="cb56-11"><a aria-label="11"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
-<span id="cb56-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)  -2141.7     1163.6   -1.84  0.08057 .  </span></span>
-<span id="cb56-13"><a aria-label="13"></a><span class="co">#&gt; sexmale        873.0     1611.3    0.54  0.59395    </span></span>
-<span id="cb56-14"><a aria-label="14"></a><span class="co">#&gt; age            130.4       30.0    4.35  0.00031 ***</span></span>
-<span id="cb56-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age    -18.4       41.8   -0.44  0.66389    </span></span>
-<span id="cb56-16"><a aria-label="16"></a><span class="co">#&gt; ---</span></span>
-<span id="cb56-17"><a aria-label="17"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
-<span id="cb56-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
-<span id="cb56-19"><a aria-label="19"></a><span class="co">#&gt; Residual standard error: 181 on 20 degrees of freedom</span></span>
-<span id="cb56-20"><a aria-label="20"></a><span class="co">#&gt; Multiple R-squared:  0.643,  Adjusted R-squared:  0.59 </span></span>
-<span id="cb56-21"><a aria-label="21"></a><span class="co">#&gt; F-statistic:   12 on 3 and 20 DF,  p-value: 0.000101</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a><span class="fu">summary</span>(bw_lm2)</span>
+<span id="cb57-2"><a aria-label="2"></a><span class="co">#&gt; </span></span>
+<span id="cb57-3"><a aria-label="3"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb57-4"><a aria-label="4"></a><span class="co">#&gt; lm(formula = weight ~ sex + age + sex:age, data = bw)</span></span>
+<span id="cb57-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
+<span id="cb57-6"><a aria-label="6"></a><span class="co">#&gt; Residuals:</span></span>
+<span id="cb57-7"><a aria-label="7"></a><span class="co">#&gt;    Min     1Q Median     3Q    Max </span></span>
+<span id="cb57-8"><a aria-label="8"></a><span class="co">#&gt; -246.7 -138.1  -39.1  176.6  274.3 </span></span>
+<span id="cb57-9"><a aria-label="9"></a><span class="co">#&gt; </span></span>
+<span id="cb57-10"><a aria-label="10"></a><span class="co">#&gt; Coefficients:</span></span>
+<span id="cb57-11"><a aria-label="11"></a><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span id="cb57-12"><a aria-label="12"></a><span class="co">#&gt; (Intercept)  -2141.7     1163.6   -1.84  0.08057 .  </span></span>
+<span id="cb57-13"><a aria-label="13"></a><span class="co">#&gt; sexmale        873.0     1611.3    0.54  0.59395    </span></span>
+<span id="cb57-14"><a aria-label="14"></a><span class="co">#&gt; age            130.4       30.0    4.35  0.00031 ***</span></span>
+<span id="cb57-15"><a aria-label="15"></a><span class="co">#&gt; sexmale:age    -18.4       41.8   -0.44  0.66389    </span></span>
+<span id="cb57-16"><a aria-label="16"></a><span class="co">#&gt; ---</span></span>
+<span id="cb57-17"><a aria-label="17"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span id="cb57-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
+<span id="cb57-19"><a aria-label="19"></a><span class="co">#&gt; Residual standard error: 181 on 20 degrees of freedom</span></span>
+<span id="cb57-20"><a aria-label="20"></a><span class="co">#&gt; Multiple R-squared:  0.643,  Adjusted R-squared:  0.59 </span></span>
+<span id="cb57-21"><a aria-label="21"></a><span class="co">#&gt; F-statistic:   12 on 3 and 20 DF,  p-value: 0.000101</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <aside class="notes"><p>However, this label is a misnomer: see note in <code><a href="https://rdrr.io/r/stats/sigma.html">?stats::sigma</a></code></p>
@@ -3955,17 +4012,17 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="sec-fitted-values" class="slide level2" data-number="4.8"><h2>
-<span class="header-section-number">4.8</span> Predicted and fitted values</h2>
+      }</style></aside></section><section id="sec-fitted-values" class="slide level2" data-number="4.6"><h2>
+<span class="header-section-number">4.6</span> Predicted and fitted values</h2>
 <div id="def-predicted-value" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Predicted value)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: predicted value -->
 <p>The <strong>predicted value</strong> <span class="math inline">\(\hat{y}\)</span> of an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> from a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a>:</p>
-<p><span id="eq-def-predicted-value"><span class="math display">\[\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{64}\]</span></span></p>
+<p><span id="eq-def-predicted-value"><span class="math display">\[\hat{y}\stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} \tag{82}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="prp-predicted-value-linear" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 1 (The predicted value of a linear regression model is a linear combination of the covariate values)</strong></span> In a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">estimated coefficients</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, the <a href="#/def-predicted-value">predicted value</a> <span class="math inline">\(\hat{y}\)</span> at the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
-<p><span id="eq-predicted-value-linear"><span class="math display">\[\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{65}\]</span></span></p>
+<p><span id="eq-predicted-value-linear"><span class="math display">\[\hat{y}= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \tag{83}\]</span></span></p>
 <p>Here <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, x_1, \ldots, x_p)}^{\top}\)</span> starts with a 1 for the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, and <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_p)}^{\top}\)</span>.</p>
 </div>
 <div class="proof">
@@ -3985,17 +4042,17 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 &amp;&amp; \text{(definition of the dot product)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{84}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-predicted-value-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Predicted birthweight of a boy born at 40 weeks)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (Predicted birthweight of a boy born at 40 weeks)</strong></span> &nbsp;</p>
 <!-- no-figure: the example evaluates one linear predictor -->
 <p><a href="#/eq-lm-parallel" class="quarto-xref">Model&nbsp;3</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> birthweight from sex and gestational age. A boy born at 40 weeks has <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(a = 40\)</span>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">40</span>)</span>
-<span id="cb57-2"><a aria-label="2"></a>b_hat <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)</span>
-<span id="cb57-3"><a aria-label="3"></a><span class="fu">sum</span>(x <span class="sc">*</span> b_hat)</span>
-<span id="cb57-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">40</span>)</span>
+<span id="cb58-2"><a aria-label="2"></a>b_hat <span class="ot">&lt;-</span> <span class="fu">coef</span>(bw_lm1)</span>
+<span id="cb58-3"><a aria-label="3"></a><span class="fu">sum</span>(x <span class="sc">*</span> b_hat)</span>
+<span id="cb58-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>With the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> rounded to one decimal place, the <a href="#/def-predicted-value">predicted value</a> is:</p>
@@ -4011,14 +4068,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= 3225.7
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{67}\]</span></span></p>
+\tag{85}\]</span></span></p>
 <p>Without rounding the coefficients, the answer is 3225.5 grams.</p>
 <p><code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> does the same calculation:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-label="1"></a>new_boy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">40</span>, <span class="at">sex =</span> <span class="st">"male"</span>)</span>
-<span id="cb58-2"><a aria-label="2"></a>bw_lm1 <span class="sc">|&gt;</span> <span class="fu">predict</span>(<span class="at">newdata =</span> new_boy)</span>
-<span id="cb58-3"><a aria-label="3"></a><span class="co">#&gt;       1 </span></span>
-<span id="cb58-4"><a aria-label="4"></a><span class="co">#&gt; 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a>new_boy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">age =</span> <span class="dv">40</span>, <span class="at">sex =</span> <span class="st">"male"</span>)</span>
+<span id="cb59-2"><a aria-label="2"></a>bw_lm1 <span class="sc">|&gt;</span> <span class="fu">predict</span>(<span class="at">newdata =</span> new_boy)</span>
+<span id="cb59-3"><a aria-label="3"></a><span class="co">#&gt;       1 </span></span>
+<span id="cb59-4"><a aria-label="4"></a><span class="co">#&gt; 3225.49</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -4026,25 +4083,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p><span class="theorem-title"><strong>Definition 6 (Fitted value)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: fitted value -->
 <p>The <strong>fitted value</strong> <span class="math inline">\(\hat{y}_i\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> is the <a href="#/def-predicted-value">predicted value</a> at that observation’s own <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>, from a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> to a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> that includes the observation:</p>
-<p><span id="eq-def-fitted-value"><span class="math display">\[\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{68}\]</span></span></p>
+<p><span id="eq-def-fitted-value"><span class="math display">\[\hat{y}_i \stackrel{\text{def}}{=}{\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}} \tag{86}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-values-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Fitted values for the birthweight data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 14 (Fitted values for the birthweight data)</strong></span> &nbsp;</p>
 <!-- no-figure: the fitted values lie on the lines in the graph of this model -->
 <p>If we do not give <code><a href="https://rdrr.io/r/stats/predict.html">predict()</a></code> any <code>newdata</code>, R uses the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> values from the original dataset, so the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predictions</a> are the <a href="#/def-fitted-value">fitted values</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a><span class="fu">predict</span>(bw_lm1)</span>
-<span id="cb59-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
-<span id="cb59-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
-<span id="cb59-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
-<span id="cb59-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
-<span id="cb59-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
-<span id="cb59-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<p>R also has a function that returns the fitted values directly:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="fu">fitted</span>(bw_lm1)</span>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a aria-label="1"></a><span class="fu">predict</span>(bw_lm1)</span>
 <span id="cb60-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
 <span id="cb60-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
 <span id="cb60-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
@@ -4053,9 +4099,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <span id="cb60-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>R also has a function that returns the fitted values directly:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a><span class="fu">fitted</span>(bw_lm1)</span>
+<span id="cb61-2"><a aria-label="2"></a><span class="co">#&gt;       1       2       3       4       5       6       7       8       9      10 </span></span>
+<span id="cb61-3"><a aria-label="3"></a><span class="co">#&gt; 3225.49 3062.45 2983.70 2578.87 3225.49 3062.45 2621.02 2820.66 2741.91 3304.24 </span></span>
+<span id="cb61-4"><a aria-label="4"></a><span class="co">#&gt;      11      12      13      14      15      16      17      18      19      20 </span></span>
+<span id="cb61-5"><a aria-label="5"></a><span class="co">#&gt; 2862.81 2941.56 3346.38 3062.45 3225.49 2699.77 2862.81 2578.87 2983.70 2820.66 </span></span>
+<span id="cb61-6"><a aria-label="6"></a><span class="co">#&gt;      21      22      23      24 </span></span>
+<span id="cb61-7"><a aria-label="7"></a><span class="co">#&gt; 3225.49 2941.56 2983.70 3062.45</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </div>
 </section><section class="slide level2"><div id="rem-fitted-vs-predicted" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Fitted values versus predicted values). </span></p>
+<p><span class="proof-title"><em>Remark 9</em> (Fitted values versus predicted values). </span></p>
 <!-- one-point-remark-ok: the paragraphs all explain the single contrast between fitted and predicted values -->
 <p><a href="#/def-fitted-value">Fitted values</a> and <a href="#/def-predicted-value">predicted values</a> use the same formula, which is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> in a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a>, according to <a href="#/prp-predicted-value-linear" class="quarto-xref">Proposition&nbsp;1</a>. However, they answer different questions:</p>
 <ul>
@@ -4065,15 +4122,15 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> <!-- check-forward-crossrefs: allow: the Diagnostics for Linear Models chapter defines this term --> tend to understate how far off the model’s predictions will be for new data.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-vs-predicted-bw" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Fitted versus predicted value for one <code>birthweight</code> observation)</strong></span> Take the first observation in the <code>birthweight</code> data. Its fitted value comes from <code>bw_lm1</code>, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:</p>
+<p><span class="theorem-title"><strong>Example 15 (Fitted versus predicted value for one <code>birthweight</code> observation)</strong></span> Take the first observation in the <code>birthweight</code> data. Its fitted value comes from <code>bw_lm1</code>, which was estimated using that observation. To predict the same observation as if it were new, refit the model without it and predict at its covariate values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a>bw_lm1_data <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(bw_lm1)</span>
-<span id="cb61-2"><a aria-label="2"></a>bw_lm1_drop1 <span class="ot">&lt;-</span> <span class="fu">update</span>(bw_lm1, <span class="at">data =</span> bw_lm1_data[<span class="sc">-</span><span class="dv">1</span>, ])</span>
-<span id="cb61-3"><a aria-label="3"></a><span class="fu">tibble</span>(</span>
-<span id="cb61-4"><a aria-label="4"></a>  <span class="at">observed =</span> bw_lm1_data<span class="sc">$</span>weight[<span class="dv">1</span>],</span>
-<span id="cb61-5"><a aria-label="5"></a>  <span class="at">fitted =</span> <span class="fu">fitted</span>(bw_lm1)[[<span class="dv">1</span>]],</span>
-<span id="cb61-6"><a aria-label="6"></a>  <span class="at">predicted_without_obs =</span> <span class="fu">predict</span>(bw_lm1_drop1, <span class="at">newdata =</span> bw_lm1_data[<span class="dv">1</span>, ])</span>
-<span id="cb61-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-label="1"></a>bw_lm1_data <span class="ot">&lt;-</span> <span class="fu">model.frame</span>(bw_lm1)</span>
+<span id="cb62-2"><a aria-label="2"></a>bw_lm1_drop1 <span class="ot">&lt;-</span> <span class="fu">update</span>(bw_lm1, <span class="at">data =</span> bw_lm1_data[<span class="sc">-</span><span class="dv">1</span>, ])</span>
+<span id="cb62-3"><a aria-label="3"></a><span class="fu">tibble</span>(</span>
+<span id="cb62-4"><a aria-label="4"></a>  <span class="at">observed =</span> bw_lm1_data<span class="sc">$</span>weight[<span class="dv">1</span>],</span>
+<span id="cb62-5"><a aria-label="5"></a>  <span class="at">fitted =</span> <span class="fu">fitted</span>(bw_lm1)[[<span class="dv">1</span>]],</span>
+<span id="cb62-6"><a aria-label="6"></a>  <span class="at">predicted_without_obs =</span> <span class="fu">predict</span>(bw_lm1_drop1, <span class="at">newdata =</span> bw_lm1_data[<span class="dv">1</span>, ])</span>
+<span id="cb62-7"><a aria-label="7"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -4096,7 +4153,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \mathcal{L}(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 = \prod_{i=1}^{n} (2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(y_i - \mu_i)^2}{2\sigma^2}\right\}\mathclose{}}
-\tag{69}\]</span></span></p>
+\tag{87}\]</span></span></p>
 <p>where <span class="math inline">\(\mu_i = \beta_0 + \beta_1 x_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-log" class="theorem exercise">
@@ -4105,8 +4162,8 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \ell
 = -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   - \frac{1}{2\sigma^2}\operatorname{RSS}.
-\tag{70}\]</span></span></p>
-<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;70</a>.</p>
+\tag{88}\]</span></span></p>
+<p>Show that the log-likelihood <span class="math inline">\(\ell(\beta_0, \beta_1, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> simplifies to <a href="#/eq-prac-linreg-lik-simplified" class="quarto-xref">Equation&nbsp;88</a>.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><span id="eq-prac-linreg-lik-log-solution"><span class="math display">\[
@@ -4120,7 +4177,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{\operatorname{RSS}}{2\sigma^2}
 \end{aligned}
-\tag{71}\]</span></span></p>
+\tag{89}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-linreg-lik-ols" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 19 (Maximizing the log-likelihood over the coefficients)</strong></span> Consider the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\(\ell\)</span> of <a href="#/exr-prac-linreg-lik-log" class="quarto-xref">Exercise&nbsp;18</a>, with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="math inline">\(\operatorname{RSS}\)</span>.</p>
@@ -4140,14 +4197,14 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\
 \sum_{i=1}^nx_i y_i &amp;= \hat{\beta}_0 \sum_{i=1}^nx_i + \hat{\beta}_1 \sum_{i=1}^nx_i^2
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{90}\]</span></span></p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span><a href="#/exr-prac-linreg-lik" class="quarto-xref">Exercise&nbsp;17</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a></p>
 <p><span id="eq-prac-linreg-score-loglik"><span class="math display">\[
 \ell= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
        - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-\tag{73}\]</span></span></p>
+\tag{91}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_0\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-intercept"><span class="math display">\[
 \begin{aligned}
@@ -4161,7 +4218,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{74}\]</span></span></p>
+\tag{92}\]</span></span></p>
 <p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
 <p><span id="eq-prac-linreg-first-normal"><span class="math display">\[
 \begin{aligned}
@@ -4177,7 +4234,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^ny_i &amp;= n\beta_0 + \beta_1\sum_{i=1}^nx_i
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{75}\]</span></span></p>
+\tag{93}\]</span></span></p>
 <p><strong>Score with respect to <span class="math inline">\(\beta_1\)</span>:</strong></p>
 <p><span id="eq-prac-linreg-score-slope"><span class="math display">\[
 \begin{aligned}
@@ -4191,7 +4248,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
 &amp;&amp; \text{(cancel the 2 and the signs)}
 \end{aligned}
-\tag{76}\]</span></span></p>
+\tag{94}\]</span></span></p>
 <p>Setting this score to zero gives the second normal equation:</p>
 <p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
 \begin{aligned}
@@ -4207,7 +4264,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{77}\]</span></span></p>
+\tag{95}\]</span></span></p>
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
@@ -4227,7 +4284,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{78}\]</span></span></p>
+\tag{96}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4241,20 +4298,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{79}\]</span></span></p>
+\tag{97}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{80}\]</span></span></p>
+\tag{98}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapters 5–6, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{81}\]</span></span></p>
+\tag{99}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4302,7 +4359,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{82}\]</span></span></p>
+\tag{100}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>

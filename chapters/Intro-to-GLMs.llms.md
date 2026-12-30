@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 # 1 Introduction
 
@@ -2272,27 +2272,40 @@ When two analyses of the same data disagree, comparing them part by part shows w
 
 The choice of statistical model depends on several considerations, primary among which is the type of response variable.
 
-- Measured continuous values such as protein level, age, or weight can usually be modeled using linear regression, possibly after applying a logarithmic transformation.
+- Measured [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) values such as protein level, age, or weight can usually be modeled using [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), possibly after applying a [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) transformation.
 
-- Patient survival times, which may be [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), call for time-to-event methods such as [Kaplan-Meier estimation](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) or [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model).
+- Patient [survival times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event), which may be [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), call for [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) methods such as [Kaplan-Meier estimation](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) or [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model).
 
-- If the outcome is binary (0/1), we can use [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression).
+- If the [outcome](#def-outcome) is [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) (0/1), we can use [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression).
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater variance than assumed under the Poisson model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) than assumed under the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
-In generalized linear modeling, we specify a [linear predictor](#def-linear-predictor) $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of the same form as in linear regression. In principle, a linear predictor can yield any real value, whether positive, negative, or zero.
+In generalized linear modeling, we specify a [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of the same form as in linear regression. In principle, a linear predictor can yield any real value, whether positive, negative, or zero.
 
-We then select an appropriate outcome distribution matched to the data type (for example, Gaussian for unbounded continuous values, gamma for positive continuous quantities, [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) for binary outcomes, and Poisson for counts).
+We then select an appropriate [outcome distribution](#def-outcome-distribution) matched to the data type:
 
-Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps the expected outcome $\mu \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}$ onto the real line $(-\infty, \infty)$ of the linear predictor. The inverse link function $g^{-1}(\cdot)$ transforms the linear predictor back to the scale of the expected outcome.
+- [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) for unbounded continuous values
+- [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) for positive continuous quantities
+- [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var)
+- [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) for counts
 
-- Standard linear regression uses the identity link function $g(\mu) \stackrel{\text{def}}{=}\mu$ and assumes a Gaussian response distribution.
+Finally, we specify a [link function](#def-link-function) $g$ that takes the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the outcome, $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, to the linear predictor. The [inverse link function](#def-inverse-link) ${g^{-1}}$ takes the linear predictor back to the mean.
 
-- When predicting an inherently positive outcome, a log link function $g(\mu) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$ is often appropriate, since ${\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} > 0$ for all real $\eta$.
+Some [links](#def-link-function) take the allowed [means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) onto the whole real line, so every value of the linear predictor gives an allowed mean. In [Table 10.2](#tbl-glm-links), these links are:
+
+- `logit`, `probit`, and `cloglog`, for a mean between 0 and 1
+- `log`, for a mean that can be any positive value
+- `identity`, for a mean that can be any real value
+
+For a positive mean, the `inverse`, `1/mu^2`, and `sqrt` links produce only positive values. A model with one of these links needs [coefficients](#def-linear-predictor) that keep the linear predictor positive.
+
+- Standard linear regression uses the [identity link](#def-link-function) and assumes a Gaussian outcome distribution. The identity link is ${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\mu$.
+
+- When predicting an inherently positive outcome, a [log link](#def-link-function) is often appropriate, since its [inverse link function](#def-inverse-link) gives only positive means. The log link is ${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$. Its inverse link function is ${{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$.
 
 - An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
@@ -2315,18 +2328,18 @@ Finally, we specify a [link function](#def-link-function) $g(\cdot)$ that maps t
 
 > **NOTE:**
 >
-> | Name | Domain | Range | Link Function | Inverse Link Function |
+> | Name | [Domain](https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain) | [Range](https://morrison-lab.github.io/mcs/chapters/functions.html#def-range) | [Link Function](#def-link-function) | [Inverse Link Function](#def-inverse-link) |
 > |----|----|----|----|----|
-> | identity | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\eta = \mu$ | $\mu = \eta$ |
-> | log | $(0,\infty)$ | $(-\infty, \infty)$ | $\eta = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$ | $\mu = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ |
-> | inverse | $(0, \infty)$ | $(0,\infty)$ | $\eta = 1/\mu$ | $\mu = 1/\eta$ |
-> | logit | $(0,1)$ | $(-\infty, \infty)$ | $\eta = {\operatorname{log}\mathopen{}\left\{\mu/(1-\mu)\right\}\mathclose{}}$ | $\mu = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}/(1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}})$ |
-> | probit | $(0,1)$ | $(-\infty, \infty)$ | $\eta = \Phi^{-1}(\mu)$ | $\mu = \Phi(\eta)$ |
-> | cloglog | $(0,1)$ | $(-\infty, \infty)$ | $\eta = {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu\right\}\mathclose{}}\right\}\mathclose{}}$ | $\mu = {1-{\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}}$ |
-> | 1/mu^2 | $(0,\infty)$ | $(0, \infty)$ | $\eta = 1/\mu^2$ | $\mu = 1/\sqrt{\eta}$ |
-> | sqrt | $(0,\infty)$ | $(0,\infty)$ | $\eta = \sqrt{\mu}$ | $\mu = \eta^2$ |
+> | `identity` | $(-\infty, \infty)$ | $(-\infty, \infty)$ | $\eta= \mu$ | $\mu= \eta$ |
+> | `log` | $(0,\infty)$ | $(-\infty, \infty)$ | $\eta= {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$ | $\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$ |
+> | `inverse` | $(0, \infty)$ | $(0,\infty)$ | $\eta= 1/\mu$ | $\mu= 1/\eta$ |
+> | `logit` | $(0,1)$ | $(-\infty, \infty)$ | $\eta= {\operatorname{log}\mathopen{}\left\{\mu/(1-\mu)\right\}\mathclose{}}$ | $\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}/(1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}})$ |
+> | `probit` | $(0,1)$ | $(-\infty, \infty)$ | $\eta= {\Phi^{-1}}(\mu)$ | $\mu= \Phi(\eta)$ |
+> | `cloglog` | $(0,1)$ | $(-\infty, \infty)$ | $\eta= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu\right\}\mathclose{}}\right\}\mathclose{}}$ | $\mu= 1-{\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}$ |
+> | `1/mu^2` | $(0,\infty)$ | $(0, \infty)$ | $\eta= 1/\mu^2$ | $\mu= 1/\sqrt{\eta}$ |
+> | `sqrt` | $(0,\infty)$ | $(0,\infty)$ | $\eta= \sqrt{\mu}$ | $\mu= \eta^2$ |
 >
-> Table 10.2: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html), where $\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)$
+> Table 10.2: Link functions available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html). Each one takes the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ to the [linear predictor](#def-linear-predictor) $\eta$.
 
 > **NOTE:**
 >

@@ -3500,15 +3500,16 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 
 </section><section id="comparing-probabilities" class="slide level2 unnumbered"><h2>Comparing probabilities</h2>
 <div style="column-count: 2; column-gap: 2em;">
-<p><strong>Risk difference</strong> (<a href="../chapters/binary-outcome-associations.html#def-RD">def</a>) <span id="eqn-61571290" class="equation-anchor-auto"><span class="math display">\[\delta(\pi_1,\pi_2) \stackrel{\text{def}}{=}\pi_1 - \pi_2\]</span></span></p>
-<p><strong>Risk ratio</strong> (<a href="../chapters/binary-outcome-associations.html#def-RR">def</a>) <span id="eqn-35a996d8" class="equation-anchor-auto"><span class="math display">\[\rho(\pi_1,\pi_2) \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}\]</span></span></p>
-<p><strong>Relative risk difference</strong> (<a href="../chapters/binary-outcome-associations.html#def-RRD">def</a>; equals RR minus 1 by <a href="../chapters/binary-outcome-associations.html#thm-rrd-vs-rr">thm</a>) <span id="eqn-d8491fed" class="equation-anchor-auto"><span class="math display">\[\xi(\pi_1,\pi_2) \stackrel{\text{def}}{=}\frac{\delta(\pi_1,\pi_2)}{\pi_2} = \rho(\pi_1,\pi_2) - 1\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-RD">Risk difference</a></strong> <span id="eq-summary-rd"><span class="math display">\[\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{119}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-RR">Risk ratio</a></strong> <span id="eq-summary-rr"><span class="math display">\[\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{120}\]</span></span></p>
+<p><strong><a href="../chapters/binary-outcome-associations.html#def-RRD">Relative risk difference</a></strong> <span id="eq-summary-rrd"><span class="math display">\[\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{121}\]</span></span></p>
+<p><a href="../chapters/binary-outcome-associations.html#thm-rrd-vs-rr">Relative risk difference from the risk ratio</a> <span id="eq-summary-rrd-rr"><span class="math display">\[\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{122}\]</span></span></p>
 </div>
 </section><section id="marginal-risks-from-logistic-regression" class="slide level2 unnumbered"><h2>Marginal risks from logistic regression</h2>
 <p><strong><a href="#/def-cond-predicted-risk">Conditional risk</a></strong></p>
 <p><span id="eq-summary-cond-risk"><span class="math display">\[
 {\pi\mathopen{}\left(a, z\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
-\tag{119}\]</span></span></p>
+\tag{123}\]</span></span></p>
 <div style="column-count: 2; column-gap: 2em;">
 <p><strong><a href="#/def-cond-rd">Conditional risk difference</a></strong> and <strong><a href="#/def-cond-rrr">conditional risk ratio</a></strong></p>
 <p><span id="eq-summary-cond-contrasts"><span class="math display">\[
@@ -3517,7 +3518,7 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 \operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &amp;= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 \end{aligned}
-\tag{120}\]</span></span></p>
+\tag{124}\]</span></span></p>
 <p><strong><a href="#/def-observed-marginal-risk">Observed marginal risk</a></strong> (the second form is <a href="#/thm-observed-marginal-risk" class="quarto-xref">Theorem&nbsp;5</a>)</p>
 <p><span id="eq-summary-observed-risk"><span class="math display">\[
 \begin{aligned}
@@ -3526,11 +3527,11 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 &amp;= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
 \end{aligned}
-\tag{121}\]</span></span></p>
+\tag{125}\]</span></span></p>
 <p><strong><a href="#/def-potential-mean">Potential mean</a></strong></p>
 <p><span id="eq-summary-potential-mean"><span class="math display">\[
 \mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
-\tag{122}\]</span></span></p>
+\tag{126}\]</span></span></p>
 <p><strong><a href="#/def-causal-marginal-risk">Causal marginal risk</a></strong> (the second form is <a href="#/thm-causal-marginal-risk" class="quarto-xref">Theorem&nbsp;7</a>)</p>
 <p><span id="eq-summary-causal-risk"><span class="math display">\[
 \begin{aligned}
@@ -3539,11 +3540,11 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\tag{123}\]</span></span></p>
+\tag{127}\]</span></span></p>
 <p><strong>No confounding: observed = causal</strong> (<a href="#/cor-observed-equals-causal">cor</a>; the two <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimands</a> are contrasted in <a href="#/rem-observed-vs-causal-marginal-risk">rem</a>)</p>
 <p><span id="eq-summary-no-confounding"><span class="math display">\[
 \mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
-\tag{124}\]</span></span></p>
+\tag{128}\]</span></span></p>
 <p><strong><a href="#/def-g-computation">G-computation</a></strong> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> (<a href="https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent" class="cross-site-xref">consistent</a> for <span class="math inline">\(\pi_{a}\)</span> by <a href="#/thm-g-computation-consistency" class="quarto-xref">Theorem&nbsp;8</a>)</p>
 <p><span id="eq-summary-g-computation"><span class="math display">\[
 \begin{aligned}
@@ -3551,11 +3552,11 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 \hat{\pi}_{a, i} &amp;= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
 \end{aligned}
-\tag{125}\]</span></span></p>
+\tag{129}\]</span></span></p>
 <p><strong><a href="#/def-predictive-margins">Predictive margin</a></strong> over a set <span class="math inline">\(S\)</span> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a></p>
 <p><span id="eq-summary-predictive-margin"><span class="math display">\[
 {\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
-\tag{126}\]</span></span></p>
+\tag{130}\]</span></span></p>
 <p><strong><a href="#/def-full-sample-predictive-margin">Full-sample predictive margin</a></strong> (consistent for <span class="math inline">\(\pi_{a}\)</span> by <a href="#/cor-full-sample-pm" class="quarto-xref">Corollary&nbsp;6</a>)</p>
 <p><span id="eq-summary-full-sample-margin"><span class="math display">\[
 \begin{aligned}
@@ -3564,7 +3565,7 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 &amp;= \hat{\pi}_{a}
 \end{aligned}
-\tag{127}\]</span></span></p>
+\tag{131}\]</span></span></p>
 <p><strong><a href="#/def-subgroup-predictive-margin">Exposed-subgroup predictive margin</a></strong> (consistent for <span class="math inline">\({\pi\mathopen{}\left(a\right)\mathclose{}}\)</span> by <a href="#/thm-subgroup-pm" class="quarto-xref">Theorem&nbsp;9</a>; exactly <span class="math inline">\({{\bar{Y}}_{a}}\)</span> by <a href="#/lem-subgroup-pm-proportion" class="quarto-xref">Lemma&nbsp;1</a>)</p>
 <p><span id="eq-summary-subgroup-margin"><span class="math display">\[
 \begin{aligned}
@@ -3573,7 +3574,7 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 &amp;= {{\bar{Y}}_{a}}
 \end{aligned}
-\tag{128}\]</span></span></p>
+\tag{132}\]</span></span></p>
 <p><strong><a href="#/def-observed-marginal-rd">Observed marginal risk difference</a></strong> and <strong><a href="#/def-observed-marginal-rr">observed marginal risk ratio</a></strong></p>
 <p><span id="eq-summary-observed-contrasts"><span class="math display">\[
 \begin{aligned}
@@ -3581,7 +3582,7 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 \operatorname{OMRR}&amp;= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
 \end{aligned}
-\tag{129}\]</span></span></p>
+\tag{133}\]</span></span></p>
 <p><strong><a href="#/def-causal-marginal-rd">Causal marginal risk difference</a></strong> and <strong><a href="#/def-causal-marginal-rr">causal marginal risk ratio</a></strong></p>
 <p><span id="eq-summary-causal-contrasts"><span class="math display">\[
 \begin{aligned}
@@ -3589,12 +3590,12 @@ Figure&nbsp;24: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 \\
 \operatorname{CMRR}&amp;= \frac{\pi_{1}}{\pi_{0}}
 \end{aligned}
-\tag{130}\]</span></span></p>
+\tag{134}\]</span></span></p>
 </div>
 <p><strong>Bootstrap SE and CI for marginal contrasts</strong> (<a href="#/def-bootstrap-marginal-rd">def</a>; see <a href="https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci" class="cross-site-xref">Bootstrap Confidence Intervals</a> and <a href="#/exm-wcgs-marginal-rd">exm</a>): resample the data with replacement <span class="math inline">\(B\)</span> times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the <span class="math inline">\(B\)</span> estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.</p>
 <p><strong>Collapsibility</strong> (<a href="#/def-collapsibility">def</a>): an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimand" class="cross-site-xref">estimand</a> <span class="math inline">\(\theta\)</span> is <a href="#/def-collapsibility">collapsible</a> over <span class="math inline">\(Z\)</span> if <span id="eq-summary-collapsibility"><span class="math display">\[
 \theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
-\tag{131}\]</span></span></p>
+\tag{135}\]</span></span></p>
 <p><a href="../chapters/binary-outcome-associations.html#def-RD">Risk differences</a> are collapsible; <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratios</a> and <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are not collapsible in general (<a href="#/thm-collapsibility">thm</a>; counterexample in <a href="#/exm-collapsibility">exm</a>).</p>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

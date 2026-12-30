@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -243,15 +243,16 @@ In most time-to-event models, this density is assumed to be 0 for all $t<0$; tha
 
 > **NOTE:**
 >
-> **Example 4.1 (exponential distribution)** Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of models is:
+> **Example 4.1 (Density functions of exponential distributions)** The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}> 0$ has the [density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$p(T=t) = \text{1}_{t \ge 0} \cdot {\lambda}\text{e}^{-{\lambda}t} \tag{4.1}$$
+> $$\mathbb{f}(t) =
+> \begin{cases}
+> {\lambda}\text{e}^{-{\lambda}t}, & t \ge 0 \\
+> 0, & t < 0
+> \end{cases}
+> \tag{4.1}$$
 >
-> where ${\lambda}> 0$.
->
-> ------------------------------------------------------------------------
->
-> [Figure 4.1](#fig-exp-pdfs) shows some examples of [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) pdfs.
+> [Figure 4.1](#fig-exp-pdfs) shows this [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) for four rates.
 >
 > > **NOTE:**
 > >
@@ -339,20 +340,18 @@ For survival data, a more important quantity is the **survival function**:
 
 > **NOTE:**
 >
-> **Example 4.3 (exponential distribution)** Since $\mathbb{S}(t) = 1 - F(t)$, the survival function of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) distribution family of models is:
+> **Example 4.3 (Survival function of an exponential distribution)**
 >
-> $$P(T> t) =
+> Suppose that the [event time](#def-time-to-event) $T$, in years, has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) ${\lambda}> 0$. [Integrating its density function](https://morrison-lab.github.io/pds/survival-hazard.html#exm-exp-survfn) ([Equation 4.1](#eq-exp-pdf)) over the times after $t$ gives the [survival function](#def-surv-fn):
+>
+> $${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} =
 > \begin{cases}
 > \text{e}^{-{\lambda}t}, & t \ge 0 \\
-> 1, & t \le 0
+> 1, & t < 0
 > \end{cases}
 > \tag{4.7}$$
 >
-> where ${\lambda}> 0$.
->
-> [Figure 4.3](#fig-exp-survfuns) shows some examples of exponential survival functions.
-
-------------------------------------------------------------------------
+> If the rate is $0.5$ per year, then the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving for more than 2 years is ${\mathbb{S}\mathopen{}\left(2\right)\mathclose{}} = \text{e}^{-0.5 \cdot 2}$, which is about 0.37.
 
 In [Figure 4.3](#fig-exp-survfuns), a larger [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) makes the curve fall faster.
 
@@ -2164,37 +2163,107 @@ In other words, the log-likelihood contribution from a single observation $(Y,D)
 - The distribution has a constant [hazard](#def-hazard), equal to its [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate): ${\mathbb{h}}(t) = {\lambda}$
 - The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is ${{\lambda}^{-1}}$
 
-------------------------------------------------------------------------
-
 #### Mathematical details of exponential distribution
 
-$$\begin{aligned}
-f(t) &= {\lambda}\text{e}^{-{\lambda}t}
-\\
-F(t) &= 1-\text{e}^{-{\lambda}t}\\
-\mathbb{S}(t)&= \text{e}^{-{\lambda}t}\\
-{\operatorname{log}\mathopen{}\left\{\mathbb{S}(t)\right\}\mathclose{}}&=-{\lambda}t\\
-{\mathbb{h}}(t) &= \frac{f(t)}{\mathbb{S}(t)} = \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}={\lambda}
-\\
-{\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} &= {{\lambda}^{-1}}
-\\
-{\operatorname{Var}\mathopen{}\left(t\right)\mathclose{}} &= {\lambda}^{-2}
-\\
-{\operatorname{log}\mathopen{}\left\{f(t)\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t
-\\
-\frac{\partial}{\partial {\lambda}} {\operatorname{log}\mathopen{}\left\{f(t)\right\}\mathclose{}} &= {{\lambda}^{-1}} - t
-\\
-&= {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} - t
-\\
-&= -(t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}})
-&& \text{(factoring out } -1 \text{)}
-\\
-&= -\varepsilon
-&& \text{(where } \varepsilon= t - {\mathbb{E}\mathopen{}\left[t\right]\mathclose{}} \text{)}
-\end{aligned}
-\tag{5.1}$$
+Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$. For $t \ge 0$:
 
-------------------------------------------------------------------------
+- The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t}$ ([Example 4.1](#exm-exp-pdf)).
+- The [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) is ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \text{e}^{-{\lambda}t}$.
+- The [survival function](#def-surv-fn) is ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-{\lambda}t}$ (**?@exm-exp-survfn**).
+- The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function is ${\operatorname{log}\mathopen{}\left\{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} = -{\lambda}t$.
+- The [hazard function](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ ([Example 4.14](#exm-exp-haz)).
+- The logarithm of the density is ${\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t$.
+
+The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = {{\lambda}^{-1}}$, which is the [gamma distribution’s mean](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-mean) with [shape 1](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential).
+
+> **NOTE:**
+>
+> **Corollary 5.1 (The variance of the exponential distribution is the square of its mean)** Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}$ is the [gamma distribution’s variance](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance) with shape 1. It is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = {{\lambda}^{-1}}$:
+>
+> $${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \frac{1}{{\lambda}^2}
+> \tag{5.1}$$
+
+> **NOTE:**
+>
+> *Proof*. An [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [is a gamma distribution with shape 1](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential) and the same [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). Let $\alpha$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the shape of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma). Then:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}
+> &= \frac{\alpha}{{\lambda}^2}
+> && \text{(variance of the gamma distribution)}
+> \\
+> &= \frac{1}{{\lambda}^2}
+> && \text{($\alpha= 1$)}
+> \\
+> &= {\mathopen{}\left(\frac{1}{{\lambda}}\right)\mathclose{}}^{2}
+> && \text{(square of a fraction)}
+> \\
+> &= {\mathopen{}\left({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(mean of the exponential distribution)}
+> \end{aligned}
+> \tag{5.2}$$
+
+> **NOTE:**
+>
+> **Example 5.1 (Survival times with a mean of 10 years)**
+>
+> Suppose that [survival times](#def-time-to-event) have an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 0.1$ deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years). The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is ${{\lambda}^{-1}} = 10$ years. According to [Corollary 5.1](#cor-exp-variance), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}
+> &= \frac{1}{{\lambda}^2}
+> && \text{(variance of the exponential distribution)}
+> \\
+> &= \frac{1}{0.1^2}
+> && \text{(substitute the rate)}
+> \\
+> &= 100 \text{ years}^2
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{5.3}$$
+>
+> The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is 10 years, the same as the mean.
+
+> **NOTE:**
+>
+> **Proposition 5.1 (The score of one observed exponential time is the mean minus the time)** Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}> 0$, and that we [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $T = t$ without [censoring](#def-right-censor). The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) ${\ell'\mathopen{}\left({\lambda}\right)\mathclose{}}$ is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\ell\mathopen{}\left({\lambda}\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}}$ with respect to ${\lambda}$. The score function is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ minus the observed time $t$:
+>
+> $${\ell'\mathopen{}\left({\lambda}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} - t
+> \tag{5.4}$$
+
+> **NOTE:**
+>
+> *Proof*. Start from the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score):
+>
+> $$\begin{aligned}
+> {\ell'\mathopen{}\left({\lambda}\right)\mathclose{}}
+> &= \frac{d {\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}}}{d {\lambda}}
+> && \text{(definition of the score function)}
+> \\
+> &= \frac{d }{d {\lambda}} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t\right)\mathclose{}
+> && \text{(exponential log density)}
+> \\
+> &= {{\lambda}^{-1}} - t
+> && \text{(differentiate each term)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} - t
+> && \text{(mean of the exponential distribution)}
+> \\
+> &= -{\mathopen{}\left(t - {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}
+> && \text{(factor out $-1$)}
+> \end{aligned}
+> \tag{5.5}$$
+>
+> Let $\varepsilon$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) ${\mathopen{}\left(t - {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\right)\mathclose{}}$. Then the last line says that the score is $-\varepsilon$.
+
+> **NOTE:**
+>
+> **Example 5.2 (Scores of a short and a long survival time)**
+>
+> Suppose that [survival times](#def-time-to-event) have an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}= 0.1$ deaths per [person-year](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years), so the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) survival time is 10 years. [Proposition 5.1](#prp-exp-score) gives the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of each [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) death:
+>
+> - **Death at 4 years**: the score is $10 - 4 = 6$. A slightly larger rate would raise the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
+> - **Death at 15 years**: the score is $10 - 15 = -5$. A slightly smaller rate would raise the log-likelihood.
 
 #### Prediction intervals for time-to-event outcomes
 
@@ -2293,7 +2362,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > **Theorem 5.1 (The estimated hazard of an exponential distribution is events divided by follow-up time)** Suppose $n$ people have independent event times, all with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) ${\lambda}$, so that their [hazard](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ at every time $t$, that censoring is [non-informative](#def-noninformative-censoring), and that at least one event is observed. Then the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of ${\lambda}$ is the number of observed events divided by the follow-up time of all $n$ people together:
 >
 > $$\hat{{\lambda}}= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
-> \tag{5.2}$$
+> \tag{5.6}$$
 
 > **NOTE:**
 >
@@ -2309,9 +2378,9 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= d_i {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}y_i % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 > \\ &\quad \text{(the logarithm undoes the exponential)}
 > \end{aligned}
-> \tag{5.3}$$
+> \tag{5.7}$$
 >
-> The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their log-likelihoods add up, and each person’s part is [Equation 5.3](#eq-exp-loglik-i):
+> The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so their log-likelihoods add up, and each person’s part is [Equation 5.7](#eq-exp-loglik-i):
 >
 > $$\begin{aligned}
 > \ell({\lambda})
@@ -2323,7 +2392,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} \sum_{i=1}^nd_i - {\lambda}\sum_{i=1}^ny_i
 > \\ &\quad \text{(factor out what does not depend on $i$)}
 > \end{aligned}
-> \tag{5.4}$$
+> \tag{5.8}$$
 >
 > The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to ${\lambda}$:
 >
@@ -2331,7 +2400,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \ell'({\lambda}) &= \frac{1}{{\lambda}} \sum_{i=1}^nd_i - \sum_{i=1}^ny_i
 > \\ &\quad \text{(the derivative of ${\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$ is $1/{\lambda}$)}
 > \end{aligned}
-> \tag{5.5}$$
+> \tag{5.9}$$
 >
 > Set the score to 0 and solve for $\hat{{\lambda}}$:
 >
@@ -2344,7 +2413,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ \hat{{\lambda}}&= \frac{\sum_{i=1}^nd_i}{\sum_{i=1}^ny_i} % <!-- check-macro-expansions: allow: d_i is the event indicator, not a matrix entry -->
 > \\ &\quad \text{(divide both sides by the follow-up time)}
 > \end{aligned}
-> \tag{5.6}$$
+> \tag{5.10}$$
 >
 > The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every ${\lambda}> 0$, because at least one $d_i$ is 1:
 >
@@ -2353,13 +2422,13 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &\quad \text{(the derivative of $1/{\lambda}$ is $-1/{\lambda}^2$)}
 > \\ &< 0
 > \end{aligned}
-> \tag{5.7}$$
+> \tag{5.11}$$
 >
 > So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), and $\hat{{\lambda}}$ is its only [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 
 > **NOTE:**
 >
-> **Example 5.1 (Three events in 35 years of follow-up)**
+> **Example 5.3 (Three events in 35 years of follow-up)**
 >
 > Show R code
 >
@@ -2379,7 +2448,7 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > \\ &= \frac{3}{35}
 > \\ &\approx 0.0857
 > \end{aligned}
-> \tag{5.8}$$
+> \tag{5.12}$$
 >
 > The estimated hazard is 0.0857 events per year, or about 8.6 events per 100 person-years. [Figure 5.2](#fig-mle-exp) shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
 >
@@ -2397,33 +2466,33 @@ For example, $(y_i, d_i) = (10, 1)$ says that person $i$ had the event at time 1
 > >   ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood")
 > > ```
 > >
-> > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png "Figure 5.2: Log-likelihood of the hazard for the five people in Example 5.1. The dotted line is the maximum likelihood estimate, 0.0857.")
+> > [![Log-likelihood against the hazard from 0.01 to 0.3 events per year. The curve rises steeply, peaks at a dotted line at the maximum likelihood estimate, and then falls more slowly.](intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/mle-exp-plot-1.png "Figure 5.2: Log-likelihood of the hazard for the five people in Example 5.3. The dotted line is the maximum likelihood estimate, 0.0857.")
 > >
-> > Figure 5.2: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in [Example 5.1](#exm-mle-exp). The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), 0.0857.
+> > Figure 5.2: [Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in [Example 5.3](#exm-mle-exp). The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), 0.0857.
 
 > **NOTE:**
 >
-> **Corollary 5.1 (The estimated mean survival time is follow-up time divided by events)** Under the conditions of [Theorem 5.1](#thm-mle-exp), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mu$ is the follow-up time of all $n$ people together divided by the number of observed events:
+> **Corollary 5.2 (The estimated mean survival time is follow-up time divided by events)** Under the conditions of [Theorem 5.1](#thm-mle-exp), the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mu$ is the follow-up time of all $n$ people together divided by the number of observed events:
 >
 > $$\hat{\mu}= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
-> \tag{5.9}$$
+> \tag{5.13}$$
 
 > **NOTE:**
 >
-> *Proof*. The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mu= 1/{\lambda}$. Each ${\lambda}> 0$ has its own $\mu$, so the value of $\mu$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\hat{{\lambda}}$ in [Equation 5.2](#eq-mle-exp):
+> *Proof*. The mean of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is $\mu= 1/{\lambda}$. Each ${\lambda}> 0$ has its own $\mu$, so the value of $\mu$ that maximizes the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is the one that belongs to $\hat{{\lambda}}$ in [Equation 5.6](#eq-mle-exp):
 >
 > $$\begin{aligned}
 > \hat{\mu}&= \frac{1}{\hat{{\lambda}}}
 > \\ &= \frac{\sum_{i=1}^ny_i}{\sum_{i=1}^nd_i}
 > \\ &\quad \text{(invert the ratio)}
 > \end{aligned}
-> \tag{5.10}$$
+> \tag{5.14}$$
 
 > **NOTE:**
 >
-> **Example 5.2 (The estimated mean can be longer than the study)**
+> **Example 5.4 (The estimated mean can be longer than the study)**
 >
-> For the five people in [Example 5.1](#exm-mle-exp), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [survival](#def-surv-fn) time is $\hat{\mu} = 35/3 \approx 11.7$ years. Nobody was followed for more than 10 years, so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the assumption that the [hazard](#def-hazard) stays constant after year 10.
+> For the five people in [Example 5.3](#exm-mle-exp), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean [survival](#def-surv-fn) time is $\hat{\mu} = 35/3 \approx 11.7$ years. Nobody was followed for more than 10 years, so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depends on the assumption that the [hazard](#def-hazard) stays constant after year 10.
 
 Later, the [Parametric Survival Models](../chapters/parametric-survival-models.llms.md#thm-se-mle-exp) chapter gives the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of $\hat{{\lambda}}$.
 
@@ -2436,7 +2505,7 @@ Later, the [Parametric Survival Models](../chapters/parametric-survival-models.l
 - Other common choices are the gamma, log-normal, log-logistic, Gompertz, inverse Gaussian, and Pareto.
 - Most of what we do going forward is non-parametric or semi-parametric, but sometimes these parametric distributions provide a useful approach.
 
-[Example 5.3](#exm-surv-dist-weibull), [Example 5.4](#exm-surv-dist-lognormal), [Example 5.5](#exm-surv-dist-loglogistic), and [Example 5.6](#exm-surv-dist-gamma) work out the survival and [hazard functions](#def-hazard) of four of these distributions. They all have a [median](#def-median-survival) of 5 years, so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+[Example 5.5](#exm-surv-dist-weibull), [Example 5.6](#exm-surv-dist-lognormal), [Example 5.7](#exm-surv-dist-loglogistic), and [Example 5.8](#exm-surv-dist-gamma) work out the survival and [hazard functions](#def-hazard) of four of these distributions. They all have a [median](#def-median-survival) of 5 years, so the figures can compare each one with the same [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
 
 Show R code
 
@@ -2487,7 +2556,7 @@ plot_surv_dist <- function(surv, haz, name) {
 
 > **NOTE:**
 >
-> **Example 5.3 (A Weibull distribution has a hazard that rises steadily)** Suppose the time to an event, $T$ years, has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5. Its [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-c t^2}$ for some $c > 0$. The definition’s $\lambda$ is $c$ here, and its shape $\alpha$ is 2. The median gives $c$:
+> **Example 5.5 (A Weibull distribution has a hazard that rises steadily)** Suppose the time to an event, $T$ years, has a [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) with shape 2 and [median](#def-median-survival) 5. Its [survival function](#def-surv-fn) is $\mathbb{S}(t) = \text{e}^{-c t^2}$ for some $c > 0$. The definition’s $\lambda$ is $c$ here, and its shape $\alpha$ is 2. The median gives $c$:
 >
 > $$\begin{aligned}
 > \mathbb{S}(5) &= \frac{1}{2}
@@ -2500,7 +2569,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(divide by 25)}
 > \\ &\approx 0.0277
 > \end{aligned}
-> \tag{5.11}$$
+> \tag{5.15}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -2513,7 +2582,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &\quad \text{(power rule)}
 > \\ &\approx 0.0555 \, t
 > \end{aligned}
-> \tag{5.12}$$
+> \tag{5.16}$$
 >
 > The hazard is a straight line through 0, as [Figure 5.3](#fig-surv-dist-weibull) shows: the longer someone has gone without the event, the higher their hazard is.
 >
@@ -2532,19 +2601,19 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png "Figure 5.3: Survival and hazard of the Weibull distribution in Example 5.3, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The Weibull survival curve is higher than the exponential curve before 5 years and lower after. The Weibull hazard is a rising line that starts at 0; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-weibull-plot-1.png "Figure 5.3: Survival and hazard of the Weibull distribution in Example 5.5, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.3: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 5.3](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.3: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) in [Example 5.5](#exm-surv-dist-weibull), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
 > **Definition 5.1 (Log-normal distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-normal distribution** if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[4, Sec. 2.5\]](#ref-klein2003survival):
 >
-> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{5.13}$$
+> $${\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} \sim \operatorname{N}(\mu, \sigma^2) \tag{5.17}$$
 
 > **NOTE:**
 >
-> **Example 5.4 (A log-normal distribution has a hazard that rises and then falls)** Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal) with $\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ and $\sigma = 1$. Let $\Phi$ be the [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [survival function](#def-surv-fn) is:
+> **Example 5.6 (A log-normal distribution has a hazard that rises and then falls)** Suppose the time $T$, in years, has a [log-normal distribution](#def-lognormal) with $\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}$ and $\sigma = 1$. Let $\Phi$ be the [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= \Pr(T > t)
@@ -2559,7 +2628,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= 1 - \Phi\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t/5\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(difference of logarithms)}
 > \end{aligned}
-> \tag{5.14}$$
+> \tag{5.18}$$
 >
 > The [median](#def-median-survival) is 5 years, because $\mathbb{S}(5) = 1 - \Phi(0) = 1/2$. [The hazard is the density divided by the survival function](#thm-hazard-dens-surv). That [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) has no simpler form here, but R can compute both parts. [Figure 5.4](#fig-surv-dist-lognormal) shows that the hazard starts at 0, peaks at about 3.1 years, and then falls: in this [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), those who get past the early years have a smaller and smaller hazard.
 >
@@ -2577,26 +2646,26 @@ plot_surv_dist <- function(surv, haz, name) {
 > > plot_surv_dist(lognormal_surv, lognormal_haz, name = "Log-normal")
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png "Figure 5.4: Survival and hazard of the log-normal distribution in Example 5.4, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-normal survival curve stays close to the exponential curve and crosses it at 5 years and again near 12 years. The log-normal hazard rises quickly from 0 to a peak and then falls slowly; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-lognormal-plot-1.png "Figure 5.4: Survival and hazard of the log-normal distribution in Example 5.6, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.4: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 5.4](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.4: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-normal distribution](#def-lognormal) in [Example 5.6](#exm-surv-dist-lognormal), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
 > **Definition 5.2 (Log-logistic distribution)** A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$ has a **log-logistic distribution** with [median](#def-median-survival) $m > 0$ and shape $\alpha > 0$ if its [survival function](#def-surv-fn) is [\[4, Sec. 2.5\]](#ref-klein2003survival):
 >
-> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.15}$$
+> $$\mathbb{S}(t) \stackrel{\text{def}}{=}\frac{1}{1 + (t/m)^{\alpha}}, \quad t \ge 0 \tag{5.19}$$
 
 > **NOTE:**
 >
-> **Example 5.5 (A log-logistic distribution can have its highest hazard at the median)** Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic) with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$. Its [survival function](#def-surv-fn) is:
+> **Example 5.7 (A log-logistic distribution can have its highest hazard at the median)** Suppose the time $T$, in years, has a [log-logistic distribution](#def-loglogistic) with [median](#def-median-survival) $m = 5$ and shape $\alpha = 2$. Its [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= \frac{1}{1 + (t/5)^2}
 > \\ &= \frac{25}{25 + t^2}
 > \\ &\quad \text{(multiply the top and bottom by 25)}
 > \end{aligned}
-> \tag{5.16}$$
+> \tag{5.20}$$
 >
 > [The hazard follows from the survival function](#thm-h-logS):
 >
@@ -2610,7 +2679,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{2t}{25 + t^2}
 > \\ &\quad \text{(chain rule)}
 > \end{aligned}
-> \tag{5.17}$$
+> \tag{5.21}$$
 >
 > Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
 >
@@ -2622,7 +2691,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{50 - 2t^2}{(25 + t^2)^2}
 > \\ &\quad \text{(collect terms)}
 > \end{aligned}
-> \tag{5.18}$$
+> \tag{5.22}$$
 >
 > The derivative is positive before 5 years, zero at 5 years, and negative after 5 years. So the hazard peaks at 5 years, where ${\mathbb{h}}(5) = 10/50 = 0.2$ events per year, as [Figure 5.5](#fig-surv-dist-loglogistic) shows.
 >
@@ -2638,13 +2707,13 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png "Figure 5.5: Survival and hazard of the log-logistic distribution in Example 5.5, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The log-logistic survival curve is higher than the exponential curve before 5 years and slightly lower for some years after. The log-logistic hazard rises from 0 to 0.2 at 5 years and then falls; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-loglogistic-plot-1.png "Figure 5.5: Survival and hazard of the log-logistic distribution in Example 5.7, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.5: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 5.5](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.5: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in [Example 5.7](#exm-surv-dist-loglogistic), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Example 5.6 (A gamma distribution has a hazard that levels off)** Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = c^2 t \text{e}^{-ct}$ for $t > 0$. Its [survival function](#def-surv-fn) is:
+> **Example 5.8 (A gamma distribution has a hazard that levels off)** Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = c^2 t \text{e}^{-ct}$ for $t > 0$. Its [survival function](#def-surv-fn) is:
 >
 > $$\begin{aligned}
 > \mathbb{S}(t) &= \int_t^{\infty} c^2 u \text{e}^{-cu} \, du
@@ -2657,7 +2726,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= (1 + ct) \text{e}^{-ct}
 > \\ &\quad \text{(factor out $\text{e}^{-ct}$)}
 > \end{aligned}
-> \tag{5.19}$$
+> \tag{5.23}$$
 >
 > [The hazard is the density divided by the survival function](#thm-hazard-dens-surv):
 >
@@ -2666,7 +2735,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > \\ &= \frac{c^2 t}{1 + ct}
 > \\ &\quad \text{(cancel the exponentials)}
 > \end{aligned}
-> \tag{5.20}$$
+> \tag{5.24}$$
 >
 > A [median](#def-median-survival) of 5 years needs $(1 + 5c) \text{e}^{-5c} = 1/2$. This equation has no solution in closed form; R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$. As $t$ grows, the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less, and the hazard levels off at $c^2 t / (ct) = c$, as [Figure 5.6](#fig-surv-dist-gamma) shows.
 >
@@ -2683,13 +2752,13 @@ plot_surv_dist <- function(surv, haz, name) {
 > > )
 > > ```
 > >
-> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png "Figure 5.6: Survival and hazard of the gamma distribution in Example 5.6, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
+> > [![Two panels over 0 to 15 years. The gamma survival curve is higher than the exponential curve before 5 years and lower after. The gamma hazard rises from 0 and bends over toward 0.336; the exponential hazard is flat at 0.139.](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png)](intro-to-survival-analysis_files/figure-revealjs/surv-dist-gamma-plot-1.png "Figure 5.6: Survival and hazard of the gamma distribution in Example 5.8, and of the exponential distribution with the same median. The dotted line is the median, 5 years.")
 > >
-> > Figure 5.6: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 5.6](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
+> > Figure 5.6: [Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in [Example 5.8](#exm-surv-dist-gamma), and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival). The dotted line is the median, 5 years.
 
 > **NOTE:**
 >
-> **Example 5.7 (Distributions with the same median can differ in their tails)** [Figure 5.7](#fig-surv-dist-compare) and [Table 5.1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
+> **Example 5.9 (Distributions with the same median can differ in their tails)** [Figure 5.7](#fig-surv-dist-compare) and [Table 5.1](#tbl-surv-dist-compare) put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together. All of them have a [median](#def-median-survival) of 5 years, but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential). All five chances are 50% at 5 years, so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years. That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull), whose hazard keeps rising, and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), whose hazard stays at 0.139.
 >
 > > **NOTE:**
 > >

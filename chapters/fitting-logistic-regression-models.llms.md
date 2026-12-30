@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -141,8 +141,8 @@ options(digits = 6)
 
 We estimate the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of the [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), which has three parts:
 
-- $Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i))$
-- $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
+- $Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}})$
+- ${\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$
 - $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$
 
 ## 1.2 Likelihood function
@@ -718,7 +718,7 @@ This last expression is essentially the same as we found in [linear regression](
 >
 > Consider a model with an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and one [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). Evaluate its score at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{2 \times 1}$. Then each [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) is $\eta_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= 0$, so each [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is $\mu_i = \pi_i = {\operatorname{expit}\mathopen{}\left\{0\right\}\mathclose{}} = 1/2$.
 >
-> [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 = {(1, 2)}^{\top}$ and an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ($y_1 = 1$). Its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is $\varepsilon_1 = 1 - 1/2 = 1/2$. By [Theorem 1.2](#thm-logistic-score-comp):
+> [Observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) 1 has [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 = {(1, 2)}^{\top}$ and an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ($y_1 = 1$). Its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is $\varepsilon_1 = 1 - 1/2$, which is $1/2$. By [Theorem 1.2](#thm-logistic-score-comp):
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_1'}}\vphantom{\ell_1'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -733,7 +733,7 @@ This last expression is essentially the same as we found in [linear regression](
 > \end{aligned}
 > \tag{1.19}$$
 >
-> Observation 2 has covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 = {(1, 3)}^{\top}$ and no event ($y_2 = 0$). Its error is $\varepsilon_2 = 0 - 1/2 = -1/2$. Again by [Theorem 1.2](#thm-logistic-score-comp):
+> Observation 2 has covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2 = {(1, 3)}^{\top}$ and no event ($y_2 = 0$). Its error is $\varepsilon_2 = 0 - 1/2$, which is $-1/2$. Again by [Theorem 1.2](#thm-logistic-score-comp):
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_2'}}\vphantom{\ell_2'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -1449,42 +1449,48 @@ This last expression is essentially the same as we found in [linear regression](
 >
 > *Remark 1.1* (Every solution that Newton-Raphson reaches is a global maximum). By [Corollary 1.3](#cor-logistic-score-global-max), when the [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson) reaches a [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation), that solution is a global [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), not merely a local optimum.
 
-Compare with [the linear regression Hessian](../chapters/Linear-models-overview.llms.md#eq-lm-hess):
-
-$$\begin{aligned}
-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &= -\frac{1}{\sigma^2}\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i'}_{1 \times (p+1)}
-\\ &\quad \text{(linear-model Hessian)}
-\\ &= -\underbrace{\mathbf{X}^{\top}}_{(p+1) \times n} \underbrace{{\mathbf{D}^{-1}}}_{n\times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
-\\ &\quad \text{(matrix form: here } \mathbf{D} = \sigma^2\mathbb{I}_{n\times n} \text{, so } {\mathbf{D}^{-1}} = \frac{1}{\sigma^2}\mathbb{I}_{n\times n} \text{)}
-\end{aligned}
-\tag{1.44}$$
-
 > **NOTE:**
 >
-> **Exercise 1.5** Determine the elements of the Hessian matrix for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression).
-
-> **NOTE:**
+> *Remark 1.2* (The linear and logistic Hessians have the same form).
 >
-> *Solution 1.5*. The components of the Hessian are:
+> The [linear regression Hessian](#eq-lm-hess) is also minus the [transposed](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) times a [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) times the design matrix:
 >
 > $$\begin{aligned}
-> \underbrace{\ell''(\beta)}_{(p+1) \times (p+1)}
-> &= \frac{\partial^2}{\partial \beta^{\top} \partial \beta}{\ell}
-> && \text{(definition of the Hessian)}
+> \ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &= -\frac{1}{\sigma^2} \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{(p+1) \times (p+1)}
+> \\ &\quad \text{(linear-model Hessian)}
 > \\
-> &= \frac{\partial}{\partial \beta^{\top}}\underbrace{\ell'}_{(p+1) \times 1}
-> && \text{(the Hessian is the derivative of the score)}
+> &= -\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathopen{}\left(\frac{1}{\sigma^2} \mathbb{I}_{n}\right)\mathclose{}}_{n\times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
+> \\ &\quad \text{(express the sum as a matrix product)}
+> \end{aligned}
+> \tag{1.44}$$
+>
+> The diagonal matrix in [Equation 1.44](#eq-linear-hess) does not depend on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. In [Equation 1.37](#eq-logistic-hess) it does, because each [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) $\pi_i \cdot \mathopen{}\left(1 - \pi_i\right)\mathclose{}$ changes with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> **Exercise 1.5** Consider a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0, \ldots, \beta_p$, where $x_{i0} = 1$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$.
+>
+> Find the entry $\frac{\partial^2 \ell}{\partial \beta_j \partial \beta_k}$ of the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) ${\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 1.5* (Each entry of the logistic Hessian is a weighted sum of covariate products). The [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) holds the second [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$:
+>
+> $$\begin{aligned}
+> \underbrace{{\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}}_{(p+1) \times (p+1)}
+> &= \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{(p+1) \times 1} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+> \\ &\quad \text{(the Hessian is the derivative of the score)}
 > \\
 > &= \begin{bmatrix}
-> \underbrace{\frac{\partial \ell'}{\partial \beta_0}}_{(p+1) \times 1}
-> & \underbrace{\frac{\partial \ell'}{\partial \beta_1}}_{(p+1) \times 1}
+> \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial \beta_0}
+> & \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial \beta_1}
 > & \cdots
-> & \underbrace{\frac{\partial \ell'}{\partial \beta_p}}_{(p+1) \times 1}
+> & \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}{\partial \beta_p}
 > \end{bmatrix}
-> && \text{(differentiate column-by-column w.r.t. } \beta^{\top} \text{)}
+> \\ &\quad \text{(differentiate one column at a time)}
 > \\
-> &=
-> \underbrace{\begin{bmatrix}
+> &= \underbrace{\begin{bmatrix}
 > \frac{\partial^2 \ell}{\partial \beta_0^2}
 > & \frac{\partial^2 \ell}{\partial \beta_0 \partial \beta_1}
 > & \cdots
@@ -1496,7 +1502,7 @@ $$\begin{aligned}
 > & \frac{\partial^2 \ell}{\partial \beta_1 \partial \beta_p}
 > \\
 > \vdots
-> & \ddots
+> & \vdots
 > & \ddots
 > & \vdots
 > \\
@@ -1505,64 +1511,66 @@ $$\begin{aligned}
 > & \cdots
 > & \frac{\partial^2 \ell}{\partial \beta_p^2}
 > \end{bmatrix}}_{(p+1) \times (p+1)}
-> && \text{(each score entry is itself a partial derivative of } \ell\text{)}
-> \end{aligned}$$
-
-> **NOTE:**
+> \\ &\quad \text{(each score entry is a partial derivative of } \ell\text{)}
+> \end{aligned}
+> \tag{1.45}$$
 >
-> **Exercise 1.6** Determine the Hessian for the `beetles` model.
-
-> **NOTE:**
->
-> *Solution 1.6*. In the `beetles` model, the Hessian is:
+> Let $\pi_i$ be the [event probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. According to [Theorem 1.7](#thm-logistic-hess), each entry of the Hessian is:
 >
 > $$\begin{aligned}
-> \underbrace{\ell''(\beta)}_{2 \times 2} &=
-> \begin{bmatrix}
-> \underbrace{\frac{\partial \ell'}{\partial \beta_0}}_{2 \times 1}
-> & \underbrace{\frac{\partial \ell'}{\partial \beta_1}}_{2 \times 1}
+> \frac{\partial^2 \ell}{\partial \beta_j \partial \beta_k}
+> &= -\sum_{i=1}^n{{\operatorname{Var}\mathopen{}\left(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} \cdot x_{ij} \cdot x_{ik}
+> \\ &\quad \text{(one entry of each outer product } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
+> \\
+> &= -\sum_{i=1}^n\pi_i \cdot \mathopen{}\left(1 - \pi_i\right)\mathclose{} \cdot x_{ij} \cdot x_{ik} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(Bernoulli conditional variance)}
+> \end{aligned}
+> \tag{1.46}$$
+
+> **NOTE:**
+>
+> **Exercise 1.6** In the `beetles` model, the [covariate vector](../chapters/Intro-to-GLMs.llms.md#def-predictors) of beetle $i$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, c_i)}^{\top}$, where $c_i$ is the beetle’s centered dose.
+>
+> Find the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) ${\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 1.6* (The beetles Hessian is a two-by-two matrix of weighted sums). Let $\pi_i$ be the [event probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of beetle $i$. Each beetle has weight $w_i \stackrel{\text{def}}{=}\pi_i \cdot \mathopen{}\left(1 - \pi_i\right)\mathclose{}$, its [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance). According to [Theorem 1.7](#thm-logistic-hess):
+>
+> $$\begin{aligned}
+> \underbrace{{\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}}_{2 \times 2}
+> &= -\sum_{i=1}^n\underbrace{w_i}_{1 \times 1} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{2 \times 2}
+> \\ &\quad \text{(logistic Hessian)}
+> \\
+> &= -\sum_{i=1}^n\underbrace{w_i}_{1 \times 1} \underbrace{\begin{pmatrix}1 \\ c_i\end{pmatrix}}_{2 \times 1} \underbrace{\begin{pmatrix}1 & c_i\end{pmatrix}}_{1 \times 2}
+> \\ &\quad \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, c_i)}^{\top} \text{)}
+> \\
+> &= -\sum_{i=1}^nw_i \underbrace{\begin{pmatrix}1 & c_i \\ c_i & c_i^2\end{pmatrix}}_{2 \times 2}
+> \\ &\quad \text{(multiply the two vectors)}
+> \\
+> &= \begin{bmatrix}
+> -\sum_{i=1}^nw_i
+> & -\sum_{i=1}^nw_i c_i
+> \\
+> -\sum_{i=1}^nw_i c_i
+> & -\sum_{i=1}^nw_i c_i^2
 > \end{bmatrix}
-> && \text{(differentiate column-by-column; here } p+1 = 2 \text{)}
-> \\
-> &=
-> \begin{bmatrix}
-> \frac{\partial^2 \ell}{\partial \beta_0^2}
-> & \frac{\partial^2 \ell}{\partial \beta_0 \partial \beta_1}
-> \\
-> \frac{\partial^2 \ell}{\partial \beta_1 \partial \beta_0}
-> & \frac{\partial^2 \ell}{\partial \beta_1^2}
-> \end{bmatrix}
-> && \text{(each score entry is a partial derivative of } \ell\text{)}
-> \\
-> &=
-> -\sum_{i=1}^n
-> \underbrace{\begin{pmatrix}1 \\ c_i\end{pmatrix}}_{2 \times 1}
-> \underbrace{\pi_i(1-\pi_i)}_{1 \times 1}
-> \underbrace{\begin{pmatrix}1 & c_i\end{pmatrix}}_{1 \times 2}
-> && \text{(logistic Hessian with } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = (1, c_i)^{\top} \text{)}
-> \\
-> &=
-> \begin{bmatrix}
-> -\sum_{i=1}^n\pi_i(1-\pi_i)
-> & -\sum_{i=1}^nc_i \pi_i(1-\pi_i)
-> \\
-> -\sum_{i=1}^nc_i \pi_i(1-\pi_i)
-> & -\sum_{i=1}^nc_i^2 \pi_i(1-\pi_i)
-> \end{bmatrix}
-> && \text{(multiply out the outer products, entry by entry)}
-> \end{aligned}$$
+> \\ &\quad \text{(sum each entry)}
+> \end{aligned}
+> \tag{1.47}$$
 
 Setting the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) to zero gives the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 
-$$\sum_{i=1}^n\mathopen{}\left\{\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right)\mathclose{}}_{1 \times 1} \right\}\mathclose{} = \mathbf{0}_{(p+1) \times 1} \tag{1.45}$$
+$$\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right)\mathclose{}}}_{1 \times 1} = \mathbf{0}_{(p+1) \times 1}
+\tag{1.48}$$
 
 > **NOTE:**
 >
-> *Remark 1.2* (Why the logistic score equation has no closed-form solution).
+> *Remark 1.3* (Why the logistic score equation has no closed-form solution).
 >
 > In [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is [linear in](../chapters/Linear-models-overview.llms.md#eq-scorefun-linreg) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Rearranging a linear system isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, which gives the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations).
 >
-> In [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ appears inside ${\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in every term of [Equation 1.45](#eq-score-logistic). The equations are therefore non-linear in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. No rearrangement isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ on one side. A system of $p+1$ non-linear equations in $p+1$ unknowns has no general solution formula.
+> In [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ appears inside ${\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ in every term of [Equation 1.48](#eq-score-logistic). The equations are therefore non-linear in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. No rearrangement isolates $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ on one side. A system of $p+1$ non-linear equations in $p+1$ unknowns has no general solution formula.
 >
 > The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](#thm-logistic-loglik-concave), so every [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the score equation is a [global maximum](#cor-logistic-score-global-max). Concavity does not give a formula for such a solution.
 >
@@ -1572,11 +1580,11 @@ The [Newton-Raphson algorithm](https://morrison-lab.github.io/sds/mle-data-examp
 
 $${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*
 \leftarrow {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^* - {\mathopen{}\left(\ell''({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)
-\tag{1.46}$$
+\tag{1.49}$$
 
 > **NOTE:**
 >
-> **Example 1.13 (Newton-Raphson steps for the beetles model)** This code starts with both [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at 0 and applies [Equation 1.46](#eq-logistic-newton-step) six times to the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
+> **Example 1.13 (Newton-Raphson steps for the beetles model)** This code starts with both [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) at 0 and applies [Equation 1.49](#eq-logistic-newton-step) six times to the `beetles` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):
 >
 > Show R code
 >
@@ -2517,52 +2525,119 @@ Compare [Theorem 2.8](#thm-est-se-diff-logodds) with [confidence intervals](../
 
 ## Log-likelihood and score function
 
-Throughout this summary, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= (\beta_0, \beta_1, \ldots, \beta_p)$ is the $(p+1) \times 1$ coefficient vector (including the intercept), $\mathbf{X}$ is the $n \times (p+1)$ design matrix whose $i^{\text{th}}$ row is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ is the $n \times 1$ error vector with components $\varepsilon_i \stackrel{\text{def}}{=}y_i - \pi_i$.
+Throughout this summary:
 
-**Log-likelihood component** ([lem](#lem-logistic-loglik-component)) $$\ell_i(\pi_i) = y_i \eta_i - {\operatorname{log}\mathopen{}\left\{1+\omega_i\right\}\mathclose{}}$$
+- $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_0, \beta_1, \ldots, \beta_p)}^{\top}$ is the $(p+1) \times 1$ [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), including the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term)
+- $\mathbf{X}$ is the $n\times (p+1)$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix), whose $i^{th}$ [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$
+- $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ is the $n\times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\varepsilon_i \stackrel{\text{def}}{=}{\mathopen{}\left(y_i - \pi_i\right)\mathclose{}}$
 
-**Score function as sum of components** ([lem](#lem-score-logistic), [thm](#thm-logistic-score-comp)) $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'_i}}\vphantom{\ell'_i}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}),
-\qquad \ell_i'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i$$
+[Log-likelihood component of one observation](#lem-logistic-loglik-component)
 
-**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](#thm-logistic-score-fn)) $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\varepsilon_i
-= \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n \times 1}$$
+$$\ell_i(\pi_i) = y_i \eta_i - {\operatorname{log}\mathopen{}\left\{1 + \omega_i\right\}\mathclose{}} \tag{2.33}$$
+
+[Score function as a sum over observations](#lem-score-logistic), and [the score component of one observation](#thm-logistic-score-comp)
+
+$$\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+\\
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
+\end{aligned}
+\tag{2.34}$$
+
+**[Score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)** ([thm](#thm-logistic-score-fn))
+
+$$\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i
+\\
+&= \underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}
+\end{aligned}
+\tag{2.35}$$
 
 ## Maximum likelihood estimation
 
-**Estimating equation** ([eq](../chapters/fitting-logistic-regression-models.llms.md#eq-score-logistic)) The [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation): $$\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}_{(p+1) \times 1} = \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1}\underbrace{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\right)\mathclose{}}_{1 \times 1} = \mathbf{0}_{(p+1) \times 1}$$
+**Estimating equation** ([eq](#eq-score-logistic))
 
-This estimating equation has no closed-form solution in general; $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ must be computed by numerical iteration.
+The [MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation):
 
-**Hessian** ([eq](../chapters/fitting-logistic-regression-models.llms.md#eq-logistic-hess)) $$\underbrace{\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{(p+1) \times (p+1)} = -\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{D}}_{n \times n} \underbrace{\mathbf{X}}_{n \times (p+1)}, \qquad \mathbf{D} \stackrel{\text{def}}{=}\text{diag}({\operatorname{Var}\mathopen{}\left(Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}) = \text{diag}(\pi_i(1-\pi_i))$$
+$$\sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{{\mathopen{}\left(y_i - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\right)\mathclose{}}}_{1 \times 1}
+= \mathbf{0}_{(p+1) \times 1}
+\tag{2.36}$$
 
-**[Concavity](#thm-logistic-loglik-concave)**: the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) is negative semi-definite for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (negative definite when $\mathbf{X}$ has full column rank), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max). When $\mathbf{X}$ has full column rank, there is [at most one](#cor-logistic-mle-unique) solution.
+This estimating equation has no closed-form solution in general, so software computes $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ by numerical iteration.
 
-**Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson)) $$\underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1} \leftarrow \underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1} - \underbrace{{\mathopen{}\left({\ell''\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}; {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)} \underbrace{{\ell'\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}; {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*\right)\mathclose{}}}_{(p+1) \times 1}$$
+**[Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian)** ([thm](#thm-logistic-hess), [eq](#eq-logistic-hess))
 
-**One-sample MLE for odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-est-odds)) $$\hat{\omega}= \frac{s}{n- s} \tag{2.33}$$
+$$\begin{aligned}
+\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+&= -\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathbf{D}}_{n\times n} \underbrace{\mathbf{X}}_{n\times (p+1)}
+\\
+\mathbf{D}
+&= {\operatorname{diag}\mathopen{}\left({{\operatorname{Var}\mathopen{}\left(Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}\right)\mathclose{}}
+\\
+&= {\operatorname{diag}\mathopen{}\left(\pi_i \cdot \mathopen{}\left(1 - \pi_i\right)\mathclose{}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\end{aligned}
+\tag{2.37}$$
+
+**[Concavity](#thm-logistic-loglik-concave)**: the Hessian is negative semi-definite for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (negative definite when $\mathbf{X}$ has full column rank), so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) and every solution of the score equation is a [global maximum](#cor-logistic-score-global-max). When $\mathbf{X}$ has full column rank, there is [at most one](#cor-logistic-mle-unique) solution.
+
+**Newton-Raphson update** ([Newton-Raphson method](https://morrison-lab.github.io/sds/mle-data-examples.html#sec-newton-raphson))
+
+$$\underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1}
+\leftarrow \underbrace{{\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*}_{(p+1) \times 1}
+- \underbrace{{\mathopen{}\left(\ell''({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}^*)}_{(p+1) \times 1}
+\tag{2.38}$$
+
+**One-sample MLE for odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-est-odds)) $$\hat{\omega}= \frac{s}{n- s} \tag{2.39}$$
 
 ## Wald tests and confidence intervals for coefficients
 
-**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.34}$$
+**Wald test statistic** for $H_0: \beta_k = \beta_{k,0}$ ([CLT for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle)) $$z_k = \frac{\hat{\beta}_k - \beta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.40}$$
 
-$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.35}$$
+$$z_k \ \dot{\sim} \ N(0,1) \text{ under } H_0 \tag{2.41}$$
 
-**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.36}$$
+**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for** $\beta_k$ $$\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}} \tag{2.42}$$
 
-**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.37}$$
+**95% confidence interval for** $\text{e}^{\beta_k}$ ([MLE](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) invariance) $$\text{e}^{\hat{\beta}_k \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_k\right)\mathclose{}}} \tag{2.43}$$
 
 For $k \neq 0$, $e^{\beta_k}$ is an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR); for $k = 0$, $e^{\beta_0}$ is the baseline [odds](../chapters/binary-outcome-associations.llms.md#def-odds).
 
 ## Inference for log-odds and odds ratios
 
-**Estimated SE of log-odds** ([thm](#thm-est-se-logodds)) $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)}\underbrace{\hat{\Sigma}}_{(p+1) \times (p+1)}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{(p+1) \times 1},
-\qquad {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$$
+[Estimated standard error of the log-odds](#thm-est-se-logodds)
 
-**Estimated SE of** $\Delta\widehat{\eta}$ ([thm](#thm-est-se-diff-logodds)) $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\Delta{\hat\eta}\right)\mathclose{}} = \underbrace{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)}\underbrace{\hat{\Sigma}}_{(p+1) \times (p+1)}\underbrace{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}_{(p+1) \times 1},
-\qquad {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\Delta{\hat\eta}\right)\mathclose{}} = \sqrt{{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\hat{\Sigma}(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$$
+$$\begin{aligned}
+{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}
+&= \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times (p+1)} \underbrace{\hat{\Sigma}}_{(p+1) \times (p+1)} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{(p+1) \times 1}
+\\
+{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right)\mathclose{}}
+&= \sqrt{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\Sigma} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}
+\end{aligned}
+\tag{2.44}$$
 
-**CI for an odds ratio** ([eq](../chapters/fitting-logistic-regression-models.llms.md#eq-ci-OR-exp); details in [sec](../chapters/fitting-logistic-regression-models.llms.md#sec-or-inference)): exponentiate the endpoints of the CI for $\Delta\eta$: $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \in (e^L, e^R),
-\qquad (L, R) = \widehat{\Delta\eta}\mp 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}$$
+[Estimated standard error of a difference in log-odds](#thm-est-se-diff-logodds)
+
+$$\begin{aligned}
+{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}
+&= \underbrace{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top}}_{1 \times (p+1)} \underbrace{\hat{\Sigma}}_{(p+1) \times (p+1)} \underbrace{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}_{(p+1) \times 1}
+\\
+{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}
+&= \sqrt{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \hat{\Sigma} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+\end{aligned}
+\tag{2.45}$$
+
+**95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR)** ([eq](#eq-ci-OR-exp); details in [sec](#sec-or-inference))
+
+[Exponentiate](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $L$ and $U$ of the confidence interval for $\Delta\eta$:
+
+$$\begin{aligned}
+L&= \widehat{\Delta\eta}- 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}
+\\
+U&= \widehat{\Delta\eta}+ 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\widehat{\Delta\eta}\right)\mathclose{}}
+\\
+\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) &\in \mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{L\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{U\right\}\mathclose{}}\right]\mathclose{}
+\end{aligned}
+\tag{2.46}$$
 
 # References
 

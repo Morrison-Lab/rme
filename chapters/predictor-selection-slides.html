@@ -638,11 +638,11 @@ Table&nbsp;1: The purpose of a model changes each step of building it. Adapted f
 <p><span id="eq-omit-model"><span class="math display">\[
 Y_i = \alpha+ \beta x_i + \varepsilon_i,
 \tag{1}\]</span></span></p>
-<p>where the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> values <span class="math inline">\(x_i\)</span> are constants that aren’t all equal, and the errors <span class="math inline">\(\varepsilon_i\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with mean 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>. Let <span class="math inline">\(\hat{\beta}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\beta\)</span>, and define:</p>
+<p>where the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> values <span class="math inline">\(x_i\)</span> are constants that aren’t all equal, and the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a> <span class="math inline">\(\varepsilon_i\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> 0 and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>. Let <span class="math inline">\(\hat{\beta}\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">least squares estimate</a> of <span class="math inline">\(\beta\)</span>, let <span class="math inline">\({\bar{x}}\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of the covariate values, and define:</p>
 <p><span id="eq-omit-spread"><span class="math display">\[
 S \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
 \tag{2}\]</span></span></p>
-<p>A new person’s covariate value differs from the mean <span class="math inline">\({\bar{x}}\)</span> by a nonzero amount <span class="math inline">\(d\)</span>, and their <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y_0\)</span> follows the same model, independently of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. We can <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> <span class="math inline">\(Y_0\)</span> with the covariate or without it:</p>
+<p>A new person’s covariate value <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differs from</a> the mean <span class="math inline">\({\bar{x}}\)</span> by a nonzero amount <span class="math inline">\(d\)</span>, and their <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y_0\)</span> follows the same model, independently of the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>. We can <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> <span class="math inline">\(Y_0\)</span> with the covariate or without it:</p>
 <p><span id="eq-omit-predictions"><span class="math display">\[
 \begin{aligned}
 P_1 &amp;\stackrel{\text{def}}{=}{\bar{Y}} + \hat{\beta}d
@@ -656,116 +656,172 @@ P_1 &amp;\stackrel{\text{def}}{=}{\bar{Y}} + \hat{\beta}d
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
 = d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
 \tag{4}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> without the covariate has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared error</a> exactly when the squared <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta^2\)</span> is less than the variance <span class="math inline">\(\sigma^2 / S\)</span> of its estimate.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> without the covariate has the smaller <a href="https://morrison-lab.github.io/sds/model-validation.html#def-epe" class="cross-site-xref">expected squared error</a> exactly when the squared <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta^2\)</span> is less than the variance <span class="math inline">\(\sigma^2/ S\)</span> of its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</strong> The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a> <span class="math inline">\(x_i - {\bar{x}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to 0, so:</p>
+<p><span class="proof-title"><em>Proof</em>. </span><strong>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>.</strong> The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a> <span class="math inline">\(x_i - {\bar{x}}\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#lem-sum-deviations-zero" class="cross-site-xref">sum to 0</a>, so:</p>
+<p><span id="eq-omit-cross-sum"><span class="math display">\[
+\begin{aligned}
+S
+&amp;= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
+&amp;&amp; \text{(definition of } S \text{)}
+\\
+&amp;= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+- {\bar{x}}\sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
+&amp;&amp; \text{(distribute)}
+\\
+&amp;= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+- {\bar{x}}\cdot 0
+&amp;&amp; \text{(deviations sum to 0)}
+\\
+&amp;= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+&amp;&amp; \text{(subtract 0)}
+\end{aligned}
+\tag{5}\]</span></span></p>
+<p>The slope estimate is then:</p>
 <p><span id="eq-omit-slope"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}
-&amp;= \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) Y_i
-&amp;&amp; \text{(least squares)}
-\\ &amp;= \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) (\alpha+ \beta x_i + \varepsilon_i)
-&amp;&amp; \text{(the model)}
-\\ &amp;= \frac{\beta}{S} \sum_{i=1}^n(x_i - {\bar{x}}) x_i
-+ \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) \varepsilon_i
-&amp;&amp; \text{(} \alpha\text{ term is 0)}
-\\ &amp;= \beta+ \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) \varepsilon_i
-&amp;&amp; \text{(first sum is } S \text{)}
+&amp;= \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} Y_i
+\\
+&amp;\quad \text{(least squares)}
+\\
+&amp;= \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \mathopen{}\left(\alpha+ \beta x_i + \varepsilon_i\right)\mathclose{}
+\\
+&amp;\quad \text{(the model)}
+\\
+&amp;= \frac{\alpha}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
++ \frac{\beta}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
++ \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+\\
+&amp;\quad \text{(distribute and split the sum)}
+\\
+&amp;= 0 + \frac{\beta}{S} S
++ \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+\\
+&amp;\quad \text{(deviations sum to 0; the second sum is } S \text{)}
+\\
+&amp;= \beta+ \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+\\
+&amp;\quad \text{(simplify)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>Define the error of the slope estimate:</p>
 <p><span id="eq-omit-v"><span class="math display">\[
 V \stackrel{\text{def}}{=}\hat{\beta}- \beta
-\tag{6}\]</span></span></p>
-<p>By <a href="#/eq-omit-slope" class="quarto-xref">Equation&nbsp;5</a>, <span class="math inline">\(V\)</span> is a weighted sum of the errors <span class="math inline">\(\varepsilon_i\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} = 0\)</span>, and:</p>
+\tag{7}\]</span></span></p>
+<p>By <a href="#/eq-omit-slope" class="quarto-xref">Equation&nbsp;6</a>, <span class="math inline">\(V\)</span> is a weighted sum of the errors <span class="math inline">\(\varepsilon_i\)</span>, so <span class="math inline">\({\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} = 0\)</span>, and:</p>
 <p><span id="eq-omit-slope-variance"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+&amp;= {\operatorname{Var}\mathopen{}\left(V\right)\mathclose{}}
+&amp;&amp; \text{(} V \text{ has mean 0)}
+\\
 &amp;= \frac{1}{S^2} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2} \sigma^2
 &amp;&amp; \text{(independent errors)}
-\\ &amp;= \frac{\sigma^2}{S}
+\\
+&amp;= \frac{1}{S^2} S \sigma^2
 &amp;&amp; \text{(the sum is } S \text{)}
+\\
+&amp;= \frac{\sigma^2}{S}
+&amp;&amp; \text{(divide by } S \text{)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p><strong>The error in the mean.</strong> Averaging <a href="#/eq-omit-model" class="quarto-xref">Equation&nbsp;1</a> over <span class="math inline">\(i\)</span> gives:</p>
 <p><span id="eq-omit-mean"><span class="math display">\[
 {\bar{Y}} = \alpha+ \beta{\bar{x}}+ {\bar{\varepsilon}}
-\tag{8}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>Define:</p>
 <p><span id="eq-omit-u"><span class="math display">\[
 U \stackrel{\text{def}}{=}\varepsilon_0 - {\bar{\varepsilon}}
-\tag{9}\]</span></span></p>
-<p>Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The new error <span class="math inline">\(\varepsilon_0\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of <span class="math inline">\(V\)</span>, so:</p>
+\tag{10}\]</span></span></p>
+<p>Then <span class="math inline">\({\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0\)</span>. The new error <span class="math inline">\(\varepsilon_0\)</span> has mean 0 and is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of <span class="math inline">\(V\)</span>, so:</p>
 <p><span id="eq-omit-uv"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\varepsilon_0 V\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
 &amp;&amp; \text{(linearity)}
-\\ &amp;= - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
-&amp;&amp; \text{(} \varepsilon_0 \text{ is independent)}
-\\ &amp;= - \frac{1}{nS} \sum_{i=1}^n(x_i - {\bar{x}}) \sigma^2
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[\varepsilon_0\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
+&amp;&amp; \text{(} \varepsilon_0 \text{ is independent of } V \text{)}
+\\
+&amp;= - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
+&amp;&amp; \text{(} \varepsilon_0 \text{ has mean 0)}
+\\
+&amp;= - \frac{1}{nS} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \sigma^2
 &amp;&amp; \text{(independent errors)}
-\\ &amp;= 0
+\\
+&amp;= 0
 &amp;&amp; \text{(deviations sum to 0)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{11}\]</span></span></p>
 <p><strong>The two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction errors</a>.</strong> Without the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>:</p>
 <p><span id="eq-omit-error-without"><span class="math display">\[
 \begin{aligned}
 Y_0 - P_0
-&amp;= \alpha+ \beta({\bar{x}}+ d) + \varepsilon_0 - {\bar{Y}}
+&amp;= \alpha+ \beta\mathopen{}\left({\bar{x}}+ d\right)\mathclose{} + \varepsilon_0 - {\bar{Y}}
 &amp;&amp; \text{(the model)}
-\\ &amp;= \beta d + \varepsilon_0 - {\bar{\varepsilon}}
+\\
+&amp;= \beta d + \varepsilon_0 - {\bar{\varepsilon}}
 &amp;&amp; \text{(substitute } {\bar{Y}} \text{)}
-\\ &amp;= \beta d + U
+\\
+&amp;= \beta d + U
 &amp;&amp; \text{(definition of } U \text{)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{12}\]</span></span></p>
 <p>With the covariate:</p>
 <p><span id="eq-omit-error-with"><span class="math display">\[
 \begin{aligned}
 Y_0 - P_1
 &amp;= Y_0 - P_0 - \hat{\beta}d
 &amp;&amp; \text{(definition of } P_1 \text{)}
-\\ &amp;= \beta d + U - \hat{\beta}d
+\\
+&amp;= \beta d + U - \hat{\beta}d
 &amp;&amp; \text{(previous result)}
-\\ &amp;= U - d V
+\\
+&amp;= U - d V
 &amp;&amp; \text{(definition of } V \text{)}
 \end{aligned}
-\tag{12}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p><strong>Their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>.</strong></p>
 <p><span id="eq-omit-mse-without"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
-\\ &amp;= \beta^2 d^2 + 2 \beta d {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
+\\
+&amp;= \beta^2 d^2 + 2 \beta d {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 &amp;&amp; \text{(expand)}
-\\ &amp;= \beta^2 d^2 + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
+\\
+&amp;= \beta^2 d^2 + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 &amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0 \text{)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p><span id="eq-omit-mse-with"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}}
-\\ &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} - 2 d {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} - 2 d {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
 &amp;&amp; \text{(expand)}
-\\ &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
 &amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} = 0 \text{)}
-\\ &amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 \frac{\sigma^2}{S}
-&amp;&amp; \text{(}{\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}\text{)}
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 \frac{\sigma^2}{S}
+&amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}} \text{)}
 \end{aligned}
-\tag{14}\]</span></span></p>
-<p>Subtracting <a href="#/eq-omit-mse-without" class="quarto-xref">Equation&nbsp;13</a> from <a href="#/eq-omit-mse-with" class="quarto-xref">Equation&nbsp;14</a> gives <a href="#/eq-omit-difference" class="quarto-xref">Equation&nbsp;4</a>:</p>
+\tag{15}\]</span></span></p>
+<p>Subtracting <a href="#/eq-omit-mse-without" class="quarto-xref">Equation&nbsp;14</a> from <a href="#/eq-omit-mse-with" class="quarto-xref">Equation&nbsp;15</a> gives <a href="#/eq-omit-difference" class="quarto-xref">Equation&nbsp;4</a>:</p>
 <p><span id="eq-omit-difference-proof"><span class="math display">\[
 \begin{aligned}
 &amp;{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
-\\ &amp;= d^2 \frac{\sigma^2}{S} - \beta^2 d^2
+\\
+&amp;= d^2 \frac{\sigma^2}{S} - \beta^2 d^2
 &amp;&amp; \text{(} {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} \text{ cancels)}
-\\ &amp;= d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
+\\
+&amp;= d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
 &amp;&amp; \text{(factor)}
 \end{aligned}
-\tag{15}\]</span></span></p>
-<p>The right side is positive exactly when the squared slope is less than <span class="math inline">\(\sigma^2 / S\)</span>, which is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(\hat{\beta}\)</span> by <a href="#/eq-omit-slope-variance" class="quarto-xref">Equation&nbsp;7</a>.</p>
+\tag{16}\]</span></span></p>
+<p>The right side is positive exactly when the squared slope is less than <span class="math inline">\(\sigma^2/ S\)</span>, which is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(\hat{\beta}\)</span> by <a href="#/eq-omit-slope-variance" class="quarto-xref">Equation&nbsp;8</a>.</p>
 </div>
 <aside class="notes"><p><span class="citation" data-cites="shmueli2010explain">Shmueli <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, Appendix</span> compares models with and without a second <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> in the same way, and cites a version for several omitted covariates.</p>
 <style type="text/css">
@@ -993,7 +1049,7 @@ Table&nbsp;2: Numerical example showing overfitting: lower training error but wo
 <p><a href="https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy" class="cross-site-xref">Balanced accuracy</a> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">average</a> of <a href="https://morrison-lab.github.io/sds/classification.html#def-sensitivity" class="cross-site-xref">sensitivity</a> and <a href="https://morrison-lab.github.io/sds/classification.html#def-specificity" class="cross-site-xref">specificity</a>:</p>
 <p><span id="eq-pred-sel-balanced-accuracy"><span class="math display">\[
 \text{BA} = \frac{\mathrm{sens}+ \mathrm{spec}}{2}
-\tag{16}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>For a model that <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predicts</a> a binary outcome <span class="math inline">\(Y\)</span> by <span class="math inline">\(\hat{Y}\)</span>, the sensitivity and specificity are:</p>
 <p><span id="eq-pred-sel-sens-spec"><span class="math display">\[
 \begin{aligned}
@@ -1001,14 +1057,14 @@ Table&nbsp;2: Numerical example showing overfitting: lower training error but wo
 \\
 \mathrm{spec}&amp;= {\Pr\mathopen{}\left(\hat{Y} = 0 \mid Y= 0\right)\mathclose{}}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="def-youden-j" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Youden’s J statistic)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Youden's J statistic -->
 <p><strong>Youden’s <span class="math inline">\(J\)</span> statistic</strong>, also called <strong>Youden’s index</strong>, is the <a href="https://morrison-lab.github.io/sds/classification.html#def-sensitivity" class="cross-site-xref">sensitivity</a> plus the <a href="https://morrison-lab.github.io/sds/classification.html#def-specificity" class="cross-site-xref">specificity</a>, minus 1 <span class="citation" data-cites="wikipedia_youden_j"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>:</p>
 <p><span id="eq-youden-j"><span class="math display">\[
 J \stackrel{\text{def}}{=}\mathrm{sens}+ \mathrm{spec}- 1
-\tag{18}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-youden-j" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Predicting coronary heart disease from age alone)</strong></span> &nbsp;</p>
@@ -1036,13 +1092,13 @@ J \stackrel{\text{def}}{=}\mathrm{sens}+ \mathrm{spec}- 1
 <p>So the estimate of <a href="#/def-youden-j">Youden’s <span class="math inline">\(J\)</span></a> is:</p>
 <p><span id="eq-exm-youden-j"><span class="math display">\[
 0.436 + 0.726 - 1 = 0.162
-\tag{19}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="thm-balanced-accuracy-youden" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Balanced accuracy is a rescaled Youden’s J)</strong></span> The <a href="https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy" class="cross-site-xref">balanced accuracy</a> <span class="math inline">\(\text{BA}\)</span> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function" class="cross-site-xref">affine function</a> of <a href="#/def-youden-j">Youden’s <span class="math inline">\(J\)</span></a>:</p>
 <p><span id="eq-balanced-accuracy-youden"><span class="math display">\[
 \text{BA} = \frac{J + 1}{2}
-\tag{20}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-balanced-accuracy-youden"><span class="math display">\[
@@ -1057,7 +1113,7 @@ J \stackrel{\text{def}}{=}\mathrm{sens}+ \mathrm{spec}- 1
 &amp;= \frac{J + 1}{2}
 &amp;&amp; \text{(definition of $J$)}
 \end{aligned}
-\tag{21}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-balanced-accuracy-youden" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Two age cutoffs for predicting coronary heart disease)</strong></span> &nbsp;</p>
@@ -1134,7 +1190,7 @@ Table&nbsp;3: <a href="#/def-youden-j">Youden’s <span class="math inline">\(J\
 <p><span class="theorem-title"><strong>Corollary 1 (The model with the larger Youden’s J has the larger balanced accuracy)</strong></span> One model has a larger <a href="#/def-youden-j">Youden’s <span class="math inline">\(J\)</span></a> than another exactly when it has a larger <a href="https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy" class="cross-site-xref">balanced accuracy</a>:</p>
 <p><span id="eq-balanced-accuracy-ranking"><span class="math display">\[
 \mathopen{}\left(J_1 &gt; J_2\right)\mathclose{} \iff \mathopen{}\left(\text{BA}_1 &gt; \text{BA}_2\right)\mathclose{}
-\tag{22}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#/thm-balanced-accuracy-youden" class="quarto-xref">Theorem&nbsp;2</a> gives the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between the two values of <a href="https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy" class="cross-site-xref">balanced accuracy</a>:</p>
@@ -1150,7 +1206,7 @@ Table&nbsp;3: <a href="#/def-youden-j">Youden’s <span class="math inline">\(J\
 &amp;= \frac{J_1 - J_2}{2}
 &amp;&amp; \text{(the 1s cancel)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>So <span class="math inline">\(\text{BA}_1 - \text{BA}_2\)</span> is positive exactly when <span class="math inline">\(J_1 - J_2\)</span> is positive.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-balanced-accuracy-ranking" class="theorem example">
@@ -1277,7 +1333,7 @@ Table&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-
 \hat{C}_{\text{index}}
 \stackrel{\text{def}}{=}\frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 {N_{\text{comparable}}}
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file --><div id="exm-c-index" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (The C-index of age for six patients)</strong></span> &nbsp;</p>
@@ -1304,7 +1360,7 @@ Table&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-
 <p>Among the 14 <a href="#/def-comparable-pair">comparable pairs</a> in <a href="#/exm-comparable-pair" class="quarto-xref">Example&nbsp;11</a>, 7 are <a href="#/def-concordant-pair">concordant</a> when age is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a>, <!-- check-forward-crossrefs: allow: the Proportional Hazards Models chapter defines this term --> and 1 has two patients of the same age. So the <a href="#/def-c-index">C-index</a> is:</p>
 <p><span id="eq-exm-c-index"><span class="math display">\[
 \frac{7 + 0.5 \cdot 1}{14} \approx 0.536
-\tag{25}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>Guessing by coin flips gives a C-index of about 0.5 <span class="citation" data-cites="therneau2026survival"><a href="#/references" role="doc-biblioref" onclick="">[13, vignette <span>“Concordance”</span>]</a></span>. So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.</p>
 </div>
 </section><section id="sec-pred-sel-cv" class="slide level2" data-number="3.4"><h2>
@@ -1428,7 +1484,7 @@ Table&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-
 <p><span id="eq-change-in-estimate"><span class="math display">\[
 \text{change in estimate}
 \stackrel{\text{def}}{=}\mathopen{}\left|\frac{\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}}{\hat{\beta}_{\text{full}}}\right|\mathclose{}
-\tag{26}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <ul>
 <li>
 <span class="math inline">\(\hat{\beta}_{\text{full}}\)</span> is the exposure’s estimated coefficient in the full model, with every candidate <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a>.</li>
@@ -1467,7 +1523,7 @@ Table&nbsp;4: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-
 <p><span id="eq-exm-change-in-estimate"><span class="math display">\[
 \mathopen{}\left|\frac{0.697 - 0.742}{0.697}\right|\mathclose{}
 \approx 0.064
-\tag{27}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <p>So dropping age changes the Type A <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> by about 6.4%.</p>
 </div>
 </section><section class="slide level2"><div id="def-change-in-estimate-rule" class="theorem definition">
@@ -2117,7 +2173,7 @@ Figure&nbsp;5: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <p>Let <span class="math inline">\(R_j^2\)</span> be the <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref"><span class="math inline">\(R^2\)</span></a> from a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> on all of the other predictors, with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>variance inflation factor</strong> (<strong>VIF</strong>) of predictor <span class="math inline">\(j\)</span> is <span class="citation" data-cites="wikipedia_variance_inflation_factor"><a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>:</p>
 <p><span id="eq-vif"><span class="math display">\[
 \text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-hers" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Body mass index and waist circumference)</strong></span> Suppose we model LDL cholesterol in the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> using body mass index (BMI), waist circumference, and age. In <a href="#/fig-vif-hers" class="quarto-xref">Figure&nbsp;6</a>, women with a larger waist circumference tend to have a higher BMI.</p>
@@ -2132,7 +2188,7 @@ Figure&nbsp;5: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 <span id="cb22-8"><a aria-label="8"></a><span class="fu">stopifnot</span>(<span class="fu">all.equal</span>(car<span class="sc">::</span><span class="fu">vif</span>(ldl_waist)[[<span class="st">"BMI"</span>]], bmi_vif))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The regression of BMI on the other two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> has <span class="math inline">\(R^2 = 0.7072\)</span>. By <a href="#/eq-vif" class="quarto-xref">Equation&nbsp;28</a>, the <a href="#/def-vif">variance inflation factor</a> of BMI is <span class="math inline">\(1 / (1 - 0.7072) = 3.42\)</span>. The <code><a href="https://rdrr.io/pkg/car/man/vif.html">car::vif()</a></code> function computes the same number.</p>
+<p>The regression of BMI on the other two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> has <span class="math inline">\(R^2 = 0.7072\)</span>. By <a href="#/eq-vif" class="quarto-xref">Equation&nbsp;29</a>, the <a href="#/def-vif">variance inflation factor</a> of BMI is <span class="math inline">\(1 / (1 - 0.7072) = 3.42\)</span>. The <code><a href="https://rdrr.io/pkg/car/man/vif.html">car::vif()</a></code> function computes the same number.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(hers_waist) <span class="sc">+</span></span>
 <span id="cb23-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> waist, <span class="at">y =</span> BMI) <span class="sc">+</span></span>
 <span id="cb23-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
@@ -2236,13 +2292,13 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\
 &amp;= 4 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-vif-variance" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor)</strong></span> Fit a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood</a>. Suppose its <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. Let <span class="math inline">\(S_j \stackrel{\text{def}}{=}\sum_{i=1}^n(x_{ij} - {{\bar{x}}_{j}})^2\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> is the variance that it would have if <span class="math inline">\(R_j^2\)</span> were 0, multiplied by the <a href="#/def-vif">variance inflation factor</a>:</p>
 <p><span id="eq-vif-variance"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(\hat{\beta}_j \mid\mathbf{X}\right)\mathclose{}}} = \frac{\sigma^2}{S_j} \cdot \text{VIF}_j
-\tag{30}\]</span></span></p>
+\tag{31}\]</span></span></p>
 <p><span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.2.2]</a>, p.&nbsp;74</span></p>
 </div>
 <div class="proof">
@@ -2253,7 +2309,7 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \sum_{i=1}^nu_{ij} x_{ik} = 0,
 \qquad
 \sum_{i=1}^nu_{ij} \hat{x}_{ij} = 0
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 <p>We use the third equation to simplify the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of products with predictor <span class="math inline">\(j\)</span> itself:</p>
 <p><span id="eq-vif-own-product"><span class="math display">\[
 \begin{aligned}
@@ -2264,11 +2320,11 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\
 &amp;= \sum_{i=1}^nu_{ij}^2 &amp;&amp; \text{(third equation)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p>Now let <span class="math inline">\(\hat{\varepsilon}_i \stackrel{\text{def}}{=}y_i - \hat{y}_i\)</span> be the residuals of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> model. They are orthogonal to all of the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a> in <span class="math inline">\(\mathbf{X}\)</span>. The <span class="math inline">\(u_{ij}\)</span> are a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of those columns, so:</p>
 <p><span id="eq-vif-orthogonal-outcome"><span class="math display">\[
 \sum_{i=1}^nu_{ij} \hat{\varepsilon}_i = 0
-\tag{33}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>Let <span class="math inline">\(p\)</span> be the number of predictors in the outcome model. Next, we multiply the outcomes by the <span class="math inline">\(u_{ij}\)</span> and add them up:</p>
 <p><span id="eq-vif-coef"><span class="math display">\[
 \begin{aligned}
@@ -2281,7 +2337,7 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\
 &amp;= \hat{\beta}_j \sum_{i=1}^nu_{ij}^2 &amp;&amp; \text{(first result)}
 \end{aligned}
-\tag{34}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>Divide both sides by <span class="math inline">\(\sum_{i=1}^nu_{ij}^2\)</span> to solve for <span class="math inline">\(\hat{\beta}_j\)</span>. The <span class="math inline">\(u_{ij}\)</span> depend only on <span class="math inline">\(\mathbf{X}\)</span>, and the outcomes are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, so:</p>
 <p><span id="eq-vif-variance-proof"><span class="math display">\[
 \begin{aligned}
@@ -2298,7 +2354,7 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\
 &amp;= \frac{\sigma^2}{S_j} \cdot \text{VIF}_j &amp;&amp; \text{(definition of VIF)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{36}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-vif-toy" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (Variance inflation and standard error inflation)</strong></span> Suppose a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> has two <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, with <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-pearson-r" class="cross-site-xref">sample correlation</a> <span class="math inline">\(r = 0.95\)</span>. Regressing <span class="math inline">\(x_1\)</span> on <span class="math inline">\(x_2\)</span> gives <span class="math inline">\(R_1^2 = r^2 = 0.95^2 = 0.9025\)</span>. The <a href="#/def-vif">variance inflation factor</a> of <span class="math inline">\(x_1\)</span> is:</p>
@@ -2310,7 +2366,7 @@ Table&nbsp;8: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\ &amp;= \frac{1}{0.0975} &amp;&amp; \text{(subtract)}
 \\ &amp;\approx 10.26 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>By <a href="#/thm-vif-variance" class="quarto-xref">Theorem&nbsp;3</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\hat{\beta}_1\)</span> is 10.26 times what it would be if the two predictors were <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a>, so that <span class="math inline">\(R_1^2 = 0\)</span>. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of <span class="math inline">\(\hat{\beta}_1\)</span> is <span class="math inline">\(\sqrt{10.26} \approx 3.20\)</span> times as large. <a href="#/fig-vif-curve" class="quarto-xref">Figure&nbsp;7</a> shows that the standard error increases slowly at first, and steeply when the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is near 1.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>se_multiplier <span class="ot">&lt;-</span> <span class="cf">function</span>(r) <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> r<span class="sc">^</span><span class="dv">2</span>))</span>
 <span id="cb25-2"><a aria-label="2"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>

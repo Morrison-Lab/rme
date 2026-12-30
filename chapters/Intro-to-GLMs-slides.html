@@ -2863,19 +2863,40 @@ Table&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 
 </section><section class="slide level2"><p>The choice of statistical model depends on several considerations, primary among which is the type of response variable.</p>
 <ul>
-<li><p>Measured continuous values such as protein level, age, or weight can usually be modeled using linear regression, possibly after applying a logarithmic transformation.</p></li>
-<li><p>Patient survival times, which may be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">right-censored</a>, call for time-to-event methods such as <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimation</a> or <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards regression</a>.</p></li>
-<li><p>If the outcome is binary (0/1), we can use <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression models</a>.</p></li>
-<li><p>If the outcome is a <a href="https://morrison-lab.github.io/sds/data.html#def-count">count</a>, we can use <a href="../chapters/count-regression.html">Poisson regression</a>.</p></li>
-<li><p>If count data exhibit greater variance than assumed under the Poisson model, we can use <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb">negative binomial</a> regression or <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersed</a> Poisson models. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --></p></li>
+<li><p>Measured <a href="https://morrison-lab.github.io/sds/data.html#def-continuous-var" class="cross-site-xref">continuous</a> values such as protein level, age, or weight can usually be modeled using <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a>, possibly after applying a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithmic</a> transformation.</p></li>
+<li><p>Patient <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">survival times</a>, <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --> which may be <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">right-censored</a>, <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --> call for <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">time-to-event</a> methods <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --> such as <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimation</a> <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --> or <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards regression</a>. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --></p></li>
+<li><p>If the <a href="#/def-outcome">outcome</a> is <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary</a> (0/1), we can use <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression models</a>. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --></p></li>
+<li><p>If the outcome is a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a>, we can use <a href="../chapters/count-regression.html">Poisson regression</a>.</p></li>
+<li><p>If count data exhibit greater <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> than assumed under the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> model, we can use <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative binomial</a> regression or <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersed</a> Poisson models. <!-- check-forward-crossrefs: allow: this list previews the models that later pages cover --></p></li>
 <li><p>Other outcome structures correspond to other families within the <a href="#/def-glm">generalized linear model</a> framework.</p></li>
 </ul>
-<p>In generalized linear modeling, we specify a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of the same form as in linear regression. In principle, a linear predictor can yield any real value, whether positive, negative, or zero.</p>
-<p>We then select an appropriate outcome distribution matched to the data type (for example, Gaussian for unbounded continuous values, gamma for positive continuous quantities, <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a> for binary outcomes, and Poisson for counts).</p>
-<p>Finally, we specify a <a href="#/def-link-function">link function</a> <span class="math inline">\(g(\cdot)\)</span> that maps the expected outcome <span class="math inline">\(\mu \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}\)</span> onto the real line <span class="math inline">\((-\infty, \infty)\)</span> of the linear predictor. The inverse link function <span class="math inline">\(g^{-1}(\cdot)\)</span> transforms the linear predictor back to the scale of the expected outcome.</p>
+<p>In generalized linear modeling, we specify a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> of the same form as in linear regression. <!-- check-informal-definitions: allow: the linked definition is the formal one, and this line recalls it --> In principle, a linear predictor can yield any real value, whether positive, negative, or zero.</p>
+<p>We then select an appropriate <a href="#/def-outcome-distribution">outcome distribution</a> matched to the data type:</p>
 <ul>
-<li><p>Standard linear regression uses the identity link function <span class="math inline">\(g(\mu) \stackrel{\text{def}}{=}\mu\)</span> and assumes a Gaussian response distribution.</p></li>
-<li><p>When predicting an inherently positive outcome, a log link function <span class="math inline">\(g(\mu) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span> is often appropriate, since <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} &gt; 0\)</span> for all real <span class="math inline">\(\eta\)</span>.</p></li>
+<li>
+<a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> for unbounded continuous values</li>
+<li>
+<a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> for positive continuous quantities</li>
+<li>
+<a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> for <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcomes</a>
+</li>
+<li>
+<a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> for counts</li>
+</ul>
+<p>Finally, we specify a <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span> that takes the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of the outcome, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>, <!-- check-informal-definitions: allow: the linked definition is the formal one, and this line recalls it --> to the linear predictor. The <a href="#/def-inverse-link">inverse link function</a> <span class="math inline">\({g^{-1}}\)</span> takes the linear predictor back to the mean.</p>
+<p>Some <a href="#/def-link-function">links</a> take the allowed <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">means</a> onto the whole real line, so every value of the linear predictor gives an allowed mean. In <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a>, these links are:</p>
+<ul>
+<li>
+<code>logit</code>, <code>probit</code>, and <code>cloglog</code>, for a mean between 0 and 1</li>
+<li>
+<code>log</code>, for a mean that can be any positive value</li>
+<li>
+<code>identity</code>, for a mean that can be any real value</li>
+</ul>
+<p>For a positive mean, the <code>inverse</code>, <code>1/mu^2</code>, and <code>sqrt</code> links produce only positive values. A model with one of these links needs <a href="#/def-linear-predictor">coefficients</a> that keep the linear predictor positive.</p>
+<ul>
+<li><p>Standard linear regression uses the <a href="#/def-link-function">identity link</a> and assumes a Gaussian outcome distribution. The identity link is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\mu\)</span>. <!-- check-informal-definitions: allow: one choice of the link function defined earlier on this page --></p></li>
+<li><p>When predicting an inherently positive outcome, a <a href="#/def-link-function">log link</a> is often appropriate, since its <a href="#/def-inverse-link">inverse link function</a> gives only positive means. The log link is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. <!-- check-informal-definitions: allow: one choice of the link function defined earlier on this page --> Its inverse link function is <span class="math inline">\({{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>.</p></li>
 <li><p>An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.</p></li>
 </ul></section><section class="slide level2"><p><a href="#/tbl-glm-families" class="quarto-xref">Table&nbsp;9</a> lists the outcome families available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> function, together with the link functions each family accepts (the default link for each family is in bold), and <a href="#/tbl-glm-links" class="quarto-xref">Table&nbsp;10</a> defines each link function.</p>
 <div id="tbl-glm-families" class="quarto-float quarto-figure quarto-figure-center">
@@ -2939,79 +2960,72 @@ Table&nbsp;9: Families and link functions available in R’s <code><a href="http
 </div>
 </section><section class="slide level2"><div id="tbl-glm-links" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;10: Link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>, where <span class="math inline">\(\eta \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= g(\mu)\)</span>
+Table&nbsp;10: Link functions available in R’s <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code>. Each one takes the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> to the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta\)</span>.
 </figcaption><div aria-describedby="tbl-glm-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
-<colgroup>
-<col style="width: 8%">
-<col style="width: 17%">
-<col style="width: 17%">
-<col style="width: 25%">
-<col style="width: 30%">
-</colgroup>
 <thead><tr class="header">
 <th>Name</th>
-<th>Domain</th>
-<th>Range</th>
-<th>Link Function</th>
-<th>Inverse Link Function</th>
+<th><a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain" class="cross-site-xref">Domain</a></th>
+<th><a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-range" class="cross-site-xref">Range</a></th>
+<th><a href="#/def-link-function">Link Function</a></th>
+<th><a href="#/def-inverse-link">Inverse Link Function</a></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>identity</td>
+<td><code>identity</code></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = \mu\)</span></td>
-<td><span class="math inline">\(\mu = \eta\)</span></td>
+<td><span class="math inline">\(\eta= \mu\)</span></td>
+<td><span class="math inline">\(\mu= \eta\)</span></td>
 </tr>
 <tr class="even">
-<td>log</td>
+<td><code>log</code></td>
 <td><span class="math inline">\((0,\infty)\)</span></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span></td>
-<td><span class="math inline">\(\mu = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span></td>
+<td><span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span></td>
+<td><span class="math inline">\(\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span></td>
 </tr>
 <tr class="odd">
-<td>inverse</td>
+<td><code>inverse</code></td>
 <td><span class="math inline">\((0, \infty)\)</span></td>
 <td><span class="math inline">\((0,\infty)\)</span></td>
-<td><span class="math inline">\(\eta = 1/\mu\)</span></td>
-<td><span class="math inline">\(\mu = 1/\eta\)</span></td>
+<td><span class="math inline">\(\eta= 1/\mu\)</span></td>
+<td><span class="math inline">\(\mu= 1/\eta\)</span></td>
 </tr>
 <tr class="even">
-<td>logit</td>
+<td><code>logit</code></td>
 <td><span class="math inline">\((0,1)\)</span></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = {\operatorname{log}\mathopen{}\left\{\mu/(1-\mu)\right\}\mathclose{}}\)</span></td>
-<td><span class="math inline">\(\mu = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}/(1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}})\)</span></td>
+<td><span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{\mu/(1-\mu)\right\}\mathclose{}}\)</span></td>
+<td><span class="math inline">\(\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}/(1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}})\)</span></td>
 </tr>
 <tr class="odd">
-<td>probit</td>
+<td><code>probit</code></td>
 <td><span class="math inline">\((0,1)\)</span></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = \Phi^{-1}(\mu)\)</span></td>
-<td><span class="math inline">\(\mu = \Phi(\eta)\)</span></td>
+<td><span class="math inline">\(\eta= {\Phi^{-1}}(\mu)\)</span></td>
+<td><span class="math inline">\(\mu= \Phi(\eta)\)</span></td>
 </tr>
 <tr class="even">
-<td>cloglog</td>
+<td><code>cloglog</code></td>
 <td><span class="math inline">\((0,1)\)</span></td>
 <td><span class="math inline">\((-\infty, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu\right\}\mathclose{}}\right\}\mathclose{}}\)</span></td>
-<td><span class="math inline">\(\mu = {1-{\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}}\)</span></td>
+<td><span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1-\mu\right\}\mathclose{}}\right\}\mathclose{}}\)</span></td>
+<td><span class="math inline">\(\mu= 1-{\operatorname{exp}\mathopen{}\left\{-{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}\)</span></td>
 </tr>
 <tr class="odd">
-<td>1/mu^2</td>
+<td><code>1/mu^2</code></td>
 <td><span class="math inline">\((0,\infty)\)</span></td>
 <td><span class="math inline">\((0, \infty)\)</span></td>
-<td><span class="math inline">\(\eta = 1/\mu^2\)</span></td>
-<td><span class="math inline">\(\mu = 1/\sqrt{\eta}\)</span></td>
+<td><span class="math inline">\(\eta= 1/\mu^2\)</span></td>
+<td><span class="math inline">\(\mu= 1/\sqrt{\eta}\)</span></td>
 </tr>
 <tr class="even">
-<td>sqrt</td>
+<td><code>sqrt</code></td>
 <td><span class="math inline">\((0,\infty)\)</span></td>
 <td><span class="math inline">\((0,\infty)\)</span></td>
-<td><span class="math inline">\(\eta = \sqrt{\mu}\)</span></td>
-<td><span class="math inline">\(\mu = \eta^2\)</span></td>
+<td><span class="math inline">\(\eta= \sqrt{\mu}\)</span></td>
+<td><span class="math inline">\(\mu= \eta^2\)</span></td>
 </tr>
 </tbody>
 </table>

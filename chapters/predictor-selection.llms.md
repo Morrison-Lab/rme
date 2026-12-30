@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -331,12 +331,12 @@ For example, length of stay in the hospital may be strongly associated with read
 > $$Y_i = \alpha+ \beta x_i + \varepsilon_i,
 > \tag{2.1}$$
 >
-> where the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $x_i$ are constants that aren’t all equal, and the errors $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with mean 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let $\hat{\beta}$ be the [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of $\beta$, and define:
+> where the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values $x_i$ are constants that aren’t all equal, and the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let $\hat{\beta}$ be the [least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) of $\beta$, let ${\bar{x}}$ be the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the covariate values, and define:
 >
 > $$S \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}
 > \tag{2.2}$$
 >
-> A new person’s covariate value differs from the mean ${\bar{x}}$ by a nonzero amount $d$, and their [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_0$ follows the same model, independently of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). We can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $Y_0$ with the covariate or without it:
+> A new person’s covariate value [differs from](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the mean ${\bar{x}}$ by a nonzero amount $d$, and their [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_0$ follows the same model, independently of the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample). We can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $Y_0$ with the covariate or without it:
 >
 > $$\begin{aligned}
 > P_1 &\stackrel{\text{def}}{=}{\bar{Y}} + \hat{\beta}d
@@ -352,79 +352,127 @@ For example, length of stay in the hospital may be strongly associated with read
 > = d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
 > \tag{2.4}$$
 >
-> The [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) without the covariate has the smaller [expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe) exactly when the squared [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta^2$ is less than the variance $\sigma^2 / S$ of its estimate.
+> The [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) without the covariate has the smaller [expected squared error](https://morrison-lab.github.io/sds/model-validation.html#def-epe) exactly when the squared [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta^2$ is less than the variance $\sigma^2/ S$ of its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
 > **NOTE:**
 >
-> *Proof*. **The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).** The [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $x_i - {\bar{x}}$ [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0, so:
+> *Proof*. **The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).** The [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $x_i - {\bar{x}}$ [sum to 0](https://morrison-lab.github.io/sds/correlation-regression.html#lem-sum-deviations-zero), so:
+>
+> $$\begin{aligned}
+> S
+> &= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
+> && \text{(definition of } S \text{)}
+> \\
+> &= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+> - {\bar{x}}\sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
+> && \text{(distribute)}
+> \\
+> &= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+> - {\bar{x}}\cdot 0
+> && \text{(deviations sum to 0)}
+> \\
+> &= \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+> && \text{(subtract 0)}
+> \end{aligned}
+> \tag{2.5}$$
+>
+> The slope estimate is then:
 >
 > $$\begin{aligned}
 > \hat{\beta}
-> &= \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) Y_i
-> && \text{(least squares)}
-> \\ &= \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) (\alpha+ \beta x_i + \varepsilon_i)
-> && \text{(the model)}
-> \\ &= \frac{\beta}{S} \sum_{i=1}^n(x_i - {\bar{x}}) x_i
-> + \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) \varepsilon_i
-> && \text{(} \alpha\text{ term is 0)}
-> \\ &= \beta+ \frac{1}{S} \sum_{i=1}^n(x_i - {\bar{x}}) \varepsilon_i
-> && \text{(first sum is } S \text{)}
+> &= \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} Y_i
+> \\
+> &\quad \text{(least squares)}
+> \\
+> &= \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \mathopen{}\left(\alpha+ \beta x_i + \varepsilon_i\right)\mathclose{}
+> \\
+> &\quad \text{(the model)}
+> \\
+> &= \frac{\alpha}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}
+> + \frac{\beta}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} x_i
+> + \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+> \\
+> &\quad \text{(distribute and split the sum)}
+> \\
+> &= 0 + \frac{\beta}{S} S
+> + \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+> \\
+> &\quad \text{(deviations sum to 0; the second sum is } S \text{)}
+> \\
+> &= \beta+ \frac{1}{S} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \varepsilon_i
+> \\
+> &\quad \text{(simplify)}
 > \end{aligned}
-> \tag{2.5}$$
+> \tag{2.6}$$
 >
 > Define the error of the slope estimate:
 >
 > $$V \stackrel{\text{def}}{=}\hat{\beta}- \beta
-> \tag{2.6}$$
+> \tag{2.7}$$
 >
-> By [Equation 2.5](#eq-omit-slope), $V$ is a weighted sum of the errors $\varepsilon_i$, so ${\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} = 0$, and:
+> By [Equation 2.6](#eq-omit-slope), $V$ is a weighted sum of the errors $\varepsilon_i$, so ${\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} = 0$, and:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(V\right)\mathclose{}}
+> && \text{(} V \text{ has mean 0)}
+> \\
 > &= \frac{1}{S^2} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2} \sigma^2
 > && \text{(independent errors)}
-> \\ &= \frac{\sigma^2}{S}
+> \\
+> &= \frac{1}{S^2} S \sigma^2
 > && \text{(the sum is } S \text{)}
+> \\
+> &= \frac{\sigma^2}{S}
+> && \text{(divide by } S \text{)}
 > \end{aligned}
-> \tag{2.7}$$
+> \tag{2.8}$$
 >
 > **The error in the mean.** Averaging [Equation 2.1](#eq-omit-model) over $i$ gives:
 >
 > $${\bar{Y}} = \alpha+ \beta{\bar{x}}+ {\bar{\varepsilon}}
-> \tag{2.8}$$
+> \tag{2.9}$$
 >
 > Define:
 >
 > $$U \stackrel{\text{def}}{=}\varepsilon_0 - {\bar{\varepsilon}}
-> \tag{2.9}$$
+> \tag{2.10}$$
 >
-> Then ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The new error $\varepsilon_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$, so:
+> Then ${\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0$. The new error $\varepsilon_0$ has mean 0 and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$, so:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[\varepsilon_0 V\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
 > && \text{(linearity)}
-> \\ &= - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
-> && \text{(} \varepsilon_0 \text{ is independent)}
-> \\ &= - \frac{1}{nS} \sum_{i=1}^n(x_i - {\bar{x}}) \sigma^2
+> \\
+> &= {\mathbb{E}\mathopen{}\left[\varepsilon_0\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[V\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
+> && \text{(} \varepsilon_0 \text{ is independent of } V \text{)}
+> \\
+> &= - {\mathbb{E}\mathopen{}\left[{\bar{\varepsilon}} V\right]\mathclose{}}
+> && \text{(} \varepsilon_0 \text{ has mean 0)}
+> \\
+> &= - \frac{1}{nS} \sum_{i=1}^n{\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} \sigma^2
 > && \text{(independent errors)}
-> \\ &= 0
+> \\
+> &= 0
 > && \text{(deviations sum to 0)}
 > \end{aligned}
-> \tag{2.10}$$
+> \tag{2.11}$$
 >
 > **The two [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error).** Without the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):
 >
 > $$\begin{aligned}
 > Y_0 - P_0
-> &= \alpha+ \beta({\bar{x}}+ d) + \varepsilon_0 - {\bar{Y}}
+> &= \alpha+ \beta\mathopen{}\left({\bar{x}}+ d\right)\mathclose{} + \varepsilon_0 - {\bar{Y}}
 > && \text{(the model)}
-> \\ &= \beta d + \varepsilon_0 - {\bar{\varepsilon}}
+> \\
+> &= \beta d + \varepsilon_0 - {\bar{\varepsilon}}
 > && \text{(substitute } {\bar{Y}} \text{)}
-> \\ &= \beta d + U
+> \\
+> &= \beta d + U
 > && \text{(definition of } U \text{)}
 > \end{aligned}
-> \tag{2.11}$$
+> \tag{2.12}$$
 >
 > With the covariate:
 >
@@ -432,47 +480,56 @@ For example, length of stay in the hospital may be strongly associated with read
 > Y_0 - P_1
 > &= Y_0 - P_0 - \hat{\beta}d
 > && \text{(definition of } P_1 \text{)}
-> \\ &= \beta d + U - \hat{\beta}d
+> \\
+> &= \beta d + U - \hat{\beta}d
 > && \text{(previous result)}
-> \\ &= U - d V
+> \\
+> &= U - d V
 > && \text{(definition of } V \text{)}
 > \end{aligned}
-> \tag{2.12}$$
+> \tag{2.13}$$
 >
 > **Their [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).**
 >
 > $$\begin{aligned}
 > &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \\ &= \beta^2 d^2 + 2 \beta d {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
+> \\
+> &= \beta^2 d^2 + 2 \beta d {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 > && \text{(expand)}
-> \\ &= \beta^2 d^2 + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
+> \\
+> &= \beta^2 d^2 + {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}}
 > && \text{(} {\mathbb{E}\mathopen{}\left[U\right]\mathclose{}} = 0 \text{)}
-> \end{aligned}
-> \tag{2.13}$$
->
-> $$\begin{aligned}
-> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \\ &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} - 2 d {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
-> && \text{(expand)}
-> \\ &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
-> && \text{(} {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} = 0 \text{)}
-> \\ &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 \frac{\sigma^2}{S}
-> && \text{(}{\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}\text{)}
 > \end{aligned}
 > \tag{2.14}$$
 >
-> Subtracting [Equation 2.13](#eq-omit-mse-without) from [Equation 2.14](#eq-omit-mse-with) gives [Equation 2.4](#eq-omit-difference):
->
 > $$\begin{aligned}
-> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
-> \\ &= d^2 \frac{\sigma^2}{S} - \beta^2 d^2
-> && \text{(} {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} \text{ cancels)}
-> \\ &= d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
-> && \text{(factor)}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} - 2 d {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+> && \text{(expand)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}}
+> && \text{(} {\mathbb{E}\mathopen{}\left[U V\right]\mathclose{}} = 0 \text{)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} + d^2 \frac{\sigma^2}{S}
+> && \text{(} {\mathbb{E}\mathopen{}\left[V^2\right]\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.15}$$
 >
-> The right side is positive exactly when the squared slope is less than $\sigma^2 / S$, which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}$ by [Equation 2.7](#eq-omit-slope-variance).
+> Subtracting [Equation 2.14](#eq-omit-mse-without) from [Equation 2.15](#eq-omit-mse-with) gives [Equation 2.4](#eq-omit-difference):
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_1\right)\mathclose{}}^{2}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_0 - P_0\right)\mathclose{}}^{2}\right]\mathclose{}}
+> \\
+> &= d^2 \frac{\sigma^2}{S} - \beta^2 d^2
+> && \text{(} {\mathbb{E}\mathopen{}\left[U^2\right]\mathclose{}} \text{ cancels)}
+> \\
+> &= d^2 \mathopen{}\left(\frac{\sigma^2}{S} - \beta^2\right)\mathclose{}
+> && \text{(factor)}
+> \end{aligned}
+> \tag{2.16}$$
+>
+> The right side is positive exactly when the squared slope is less than $\sigma^2/ S$, which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}$ by [Equation 2.8](#eq-omit-slope-variance).
 
 Shmueli [\[3\]](#ref-shmueli2010explain), Appendix compares models with and without a second [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the same way, and cites a version for several omitted covariates.
 

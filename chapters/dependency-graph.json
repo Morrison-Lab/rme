@@ -464,36 +464,6 @@
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
   {
-   "id": "pds/probability-basics#def-event",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "def-event",
-   "kind": "def",
-   "title": "event",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-event"
-  },
-  {
-   "id": "pds/probability-basics#def-odds",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "def-odds",
-   "kind": "def",
-   "title": "odds",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-odds"
-  },
-  {
-   "id": "pds/probability-basics#def-probability",
-   "site": "pds",
-   "page": "probability-basics",
-   "div": "def-probability",
-   "kind": "def",
-   "title": "probability",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
-  },
-  {
    "id": "pds/random-variables#def-discrete-hazard",
    "site": "pds",
    "page": "random-variables",
@@ -811,7 +781,7 @@
    "kind": "def",
    "title": "Fitted value",
    "external": false,
-   "position": 7
+   "position": 11
   },
   {
    "id": "rme/Linear-models-overview#def-lm-general-form",
@@ -831,7 +801,7 @@
    "kind": "def",
    "title": "Predicted value",
    "external": false,
-   "position": 5
+   "position": 9
   },
   {
    "id": "rme/Linear-models-overview#prp-predicted-value-linear",
@@ -841,7 +811,7 @@
    "kind": "prp",
    "title": "The predicted value of a linear regression model is a linear combination of the covariate values",
    "external": false,
-   "position": 6
+   "position": 10
   },
   {
    "id": "rme/Linear-models-overview#thm-intxn-two-readings",
@@ -852,6 +822,46 @@
    "title": "The interaction coefficient is a difference of slopes and a slope of differences",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-linreg-beta-mle",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-linreg-beta-mle",
+   "kind": "thm",
+   "title": "The maximum likelihood estimate of the linear regression coefficients solves the normal equations",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-linreg-hess",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-linreg-hess",
+   "kind": "thm",
+   "title": "The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-linreg-score",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-linreg-score",
+   "kind": "thm",
+   "title": "The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-linreg-var-mle",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-linreg-var-mle",
+   "kind": "thm",
+   "title": "The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations",
+   "external": false,
+   "position": 8
   },
   {
    "id": "rme/additive-hazards-models#def-aalen-est",
@@ -1051,7 +1061,7 @@
    "kind": "cor",
    "title": "The log-odds is the logit of the probability",
    "external": false,
-   "position": 38
+   "position": 40
   },
   {
    "id": "rme/binary-outcome-associations#cor-odds-neg",
@@ -1099,7 +1109,7 @@
    "page": "binary-outcome-associations",
    "div": "def-RR",
    "kind": "def",
-   "title": "Relative risk ratio (risk ratio, probability ratio)",
+   "title": "Risk ratio, relative risk ratio, probability ratio",
    "external": false,
    "position": 4
   },
@@ -1141,7 +1151,7 @@
    "kind": "def",
    "title": "Disease odds ratio",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/binary-outcome-associations#def-expit",
@@ -1151,7 +1161,7 @@
    "kind": "def",
    "title": "expit function, logistic function, inverse-logit function",
    "external": false,
-   "position": 41
+   "position": 43
   },
   {
    "id": "rme/binary-outcome-associations#def-exposure-OR",
@@ -1161,7 +1171,7 @@
    "kind": "def",
    "title": "Exposure odds ratio",
    "external": false,
-   "position": 33
+   "position": 35
   },
   {
    "id": "rme/binary-outcome-associations#def-inv-odds",
@@ -1181,7 +1191,7 @@
    "kind": "def",
    "title": "logit function",
    "external": false,
-   "position": 36
+   "position": 38
   },
   {
    "id": "rme/binary-outcome-associations#def-logodds",
@@ -1191,7 +1201,7 @@
    "kind": "def",
    "title": "log-odds",
    "external": false,
-   "position": 34
+   "position": 36
   },
   {
    "id": "rme/binary-outcome-associations#def-odds",
@@ -1251,7 +1261,7 @@
    "kind": "lem",
    "title": "The odds are the exponential of the log-odds",
    "external": false,
-   "position": 39
+   "position": 41
   },
   {
    "id": "rme/binary-outcome-associations#lem-one-minus-odds-inv",
@@ -1264,6 +1274,26 @@
    "position": 24
   },
   {
+   "id": "rme/binary-outcome-associations#prp-null-equivalence",
+   "site": "rme",
+   "page": "binary-outcome-associations",
+   "div": "prp-null-equivalence",
+   "kind": "prp",
+   "title": "Two risks are equal exactly when their difference is 0, their ratio is 1, and their odds ratio is 1",
+   "external": false,
+   "position": 33
+  },
+  {
+   "id": "rme/binary-outcome-associations#thm-2x2-or",
+   "site": "rme",
+   "page": "binary-outcome-associations",
+   "div": "thm-2x2-or",
+   "kind": "thm",
+   "title": "The estimated odds ratio in a two-by-two table is $ad/(bc)$",
+   "external": false,
+   "position": 29
+  },
+  {
    "id": "rme/binary-outcome-associations#thm-conditional-OR-swap",
    "site": "rme",
    "page": "binary-outcome-associations",
@@ -1271,7 +1301,7 @@
    "kind": "thm",
    "title": "Swapping the outcome and the condition does not change a conditional odds ratio",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/binary-outcome-associations#thm-est-odds",
@@ -1291,7 +1321,7 @@
    "kind": "thm",
    "title": "The expit function has two equivalent expressions",
    "external": false,
-   "position": 42
+   "position": 44
   },
   {
    "id": "rme/binary-outcome-associations#thm-expit-prob-logodds",
@@ -1301,7 +1331,7 @@
    "kind": "thm",
    "title": "The probability of an event is the expit of its log-odds",
    "external": false,
-   "position": 43
+   "position": 45
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-expit",
@@ -1311,7 +1341,7 @@
    "kind": "thm",
    "title": "The expit function is the inverse of the logit function",
    "external": false,
-   "position": 44
+   "position": 46
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-function",
@@ -1321,7 +1351,7 @@
    "kind": "thm",
    "title": "The logit function is the log of the probability divided by one minus the probability",
    "external": false,
-   "position": 37
+   "position": 39
   },
   {
    "id": "rme/binary-outcome-associations#thm-logodds-pi",
@@ -1331,7 +1361,7 @@
    "kind": "thm",
    "title": "The log-odds is the logarithm of the probability divided by one minus the probability",
    "external": false,
-   "position": 35
+   "position": 37
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-minus-probs",
@@ -1339,7 +1369,7 @@
    "page": "binary-outcome-associations",
    "div": "thm-odds-minus-probs",
    "kind": "thm",
-   "title": "Difference between odds and probability",
+   "title": "The odds minus the probability is the squared probability divided by 1 minus the probability",
    "external": false,
    "position": 18
   },
@@ -1381,7 +1411,7 @@
    "kind": "thm",
    "title": "Swapping the outcome and the condition does not change an odds ratio",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-from-logodds",
@@ -1391,7 +1421,7 @@
    "kind": "thm",
    "title": "The probability of an event is a function of its log-odds",
    "external": false,
-   "position": 40
+   "position": 42
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-to-odds",
@@ -1409,9 +1439,9 @@
    "page": "binary-outcome-associations",
    "div": "thm-rare-disease-or-rr",
    "kind": "thm",
-   "title": "Odds ratio as risk ratio times a correction factor",
+   "title": "The odds ratio is the risk ratio times a correction factor",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/binary-outcome-associations#thm-rd-switch-ref",
@@ -1841,7 +1871,7 @@
    "kind": "cor",
    "title": "With a canonical link and an intercept term, the residuals add up to zero",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/canonical-links#def-canonical-link",
@@ -1851,7 +1881,7 @@
    "kind": "def",
    "title": "Canonical link",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/canonical-links#def-dispersion-parameter",
@@ -1894,6 +1924,16 @@
    "position": 4
   },
   {
+   "id": "rme/canonical-links#prp-edf-variance-function",
+   "site": "rme",
+   "page": "canonical-links",
+   "div": "prp-edf-variance-function",
+   "kind": "prp",
+   "title": "The variance is the dispersion parameter times the variance function",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "rme/canonical-links#thm-canonical-link-inverse",
    "site": "rme",
    "page": "canonical-links",
@@ -1901,7 +1941,7 @@
    "kind": "thm",
    "title": "The canonical link is the inverse of the first derivative of $b$",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/canonical-links#thm-canonical-score",
@@ -1911,7 +1951,7 @@
    "kind": "thm",
    "title": "Score function of a GLM with a canonical link",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/canonical-links#thm-edf-mean-variance",
@@ -4324,6 +4364,16 @@
    "position": 0
   },
   {
+   "id": "rme/intro-to-survival-analysis#cor-exp-variance",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-exp-variance",
+   "kind": "cor",
+   "title": "The variance of the exponential distribution is the square of its mean",
+   "external": false,
+   "position": 29
+  },
+  {
    "id": "rme/intro-to-survival-analysis#cor-mle-exp-mean",
    "site": "rme",
    "page": "intro-to-survival-analysis",
@@ -4331,7 +4381,7 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4441,7 +4491,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 32
+   "position": 34
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4451,7 +4501,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 31
+   "position": 33
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -4522,6 +4572,16 @@
    "title": "Adding $T \\ge t$ to $T = t$ does not change the density",
    "external": false,
    "position": 15
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#prp-exp-score",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "prp-exp-score",
+   "kind": "prp",
+   "title": "The score of one observed exponential time is the mean minus the time",
+   "external": false,
+   "position": 30
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-inv-surv-exp",
@@ -4601,7 +4661,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -4674,6 +4734,26 @@
    "position": 5
   },
   {
+   "id": "rme/linear-model-diagnostics#cor-resid-corr",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "cor-resid-corr",
+   "kind": "cor",
+   "title": "The hat matrix gives the correlation of two residuals",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "rme/linear-model-diagnostics#cor-resid-cov",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "cor-resid-cov",
+   "kind": "cor",
+   "title": "The hat matrix gives the covariance of two residuals",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/linear-model-diagnostics#def-auxiliary-regression",
    "site": "rme",
    "page": "linear-model-diagnostics",
@@ -4681,7 +4761,7 @@
    "kind": "def",
    "title": "Auxiliary regression",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan",
@@ -4691,7 +4771,7 @@
    "kind": "def",
    "title": "Studentized Breusch--Pagan statistic",
    "external": false,
-   "position": 17
+   "position": 19
   },
   {
    "id": "rme/linear-model-diagnostics#def-breusch-pagan-original",
@@ -4701,7 +4781,7 @@
    "kind": "def",
    "title": "Original Breusch--Pagan statistic",
    "external": false,
-   "position": 18
+   "position": 20
   },
   {
    "id": "rme/linear-model-diagnostics#def-brown-forsythe-test",
@@ -4711,7 +4791,7 @@
    "kind": "def",
    "title": "Brown-Forsythe test",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance",
@@ -4721,7 +4801,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance-plot",
@@ -4731,7 +4811,7 @@
    "kind": "def",
    "title": "Cook's distance plot",
    "external": false,
-   "position": 28
+   "position": 30
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -4751,7 +4831,7 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 30
+   "position": 32
   },
   {
    "id": "rme/linear-model-diagnostics#def-fligner-killeen-test",
@@ -4761,7 +4841,7 @@
    "kind": "def",
    "title": "Fligner--Killeen test",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/linear-model-diagnostics#def-levene-test",
@@ -4771,7 +4851,7 @@
    "kind": "def",
    "title": "Levene's test",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/linear-model-diagnostics#def-lm-outlier",
@@ -4781,7 +4861,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -4801,7 +4881,7 @@
    "kind": "def",
    "title": "Residuals-versus-fitted plot",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-leverage-plot",
@@ -4811,7 +4891,7 @@
    "kind": "def",
    "title": "Residuals-versus-leverage plot",
    "external": false,
-   "position": 22
+   "position": 24
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-predictor-plot",
@@ -4821,7 +4901,7 @@
    "kind": "def",
    "title": "Residuals-versus-predictor plot",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/linear-model-diagnostics#def-residual-lineup",
@@ -4831,7 +4911,7 @@
    "kind": "def",
    "title": "Lineup",
    "external": false,
-   "position": 23
+   "position": 25
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -4841,7 +4921,7 @@
    "kind": "def",
    "title": "Scale-location plot",
    "external": false,
-   "position": 21
+   "position": 23
   },
   {
    "id": "rme/linear-model-diagnostics#def-shapiro-wilk-test",
@@ -4851,7 +4931,7 @@
    "kind": "def",
    "title": "Shapiro-Wilk test",
    "external": false,
-   "position": 20
+   "position": 22
   },
   {
    "id": "rme/linear-model-diagnostics#def-signal",
@@ -4871,7 +4951,7 @@
    "kind": "def",
    "title": "Standardized residual, internally studentized residual",
    "external": false,
-   "position": 12
+   "position": 14
   },
   {
    "id": "rme/linear-model-diagnostics#lem-loo-coef-change",
@@ -4881,7 +4961,7 @@
    "kind": "lem",
    "title": "Leaving out one observation shifts the coefficient estimates by a multiple of its residual",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "rme/linear-model-diagnostics#thm-breusch-pagan-null",
@@ -4891,7 +4971,7 @@
    "kind": "thm",
    "title": "Null distribution of the Breusch--Pagan statistic",
    "external": false,
-   "position": 19
+   "position": 21
   },
   {
    "id": "rme/linear-model-diagnostics#thm-cooks-distance-formula",
@@ -4901,7 +4981,7 @@
    "kind": "thm",
    "title": "Cook's distance combines the standardized residual and the leverage",
    "external": false,
-   "position": 27
+   "position": 29
   },
   {
    "id": "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",
@@ -4909,7 +4989,7 @@
    "page": "linear-model-diagnostics",
    "div": "thm-gaussian-resid-deviation",
    "kind": "thm",
-   "title": "Deviations in Gaussian models",
+   "title": "An outcome is Gaussian exactly when its deviation is Gaussian",
    "external": false,
    "position": 2
   },
@@ -4931,7 +5011,7 @@
    "kind": "thm",
    "title": "Residuals are Gaussian in Gaussian linear models",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/linear-model-diagnostics#thm-resid-unbiased",
@@ -4961,7 +5041,7 @@
    "kind": "thm",
    "title": "Standardized residuals do not depend on the parameters",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",
@@ -7934,26 +8014,6 @@
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio"
   },
   {
-   "id": "sds/categorical-tests#def-risk-difference",
-   "site": "sds",
-   "page": "categorical-tests",
-   "div": "def-risk-difference",
-   "kind": "def",
-   "title": "risk difference",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-difference"
-  },
-  {
-   "id": "sds/categorical-tests#def-risk-ratio",
-   "site": "sds",
-   "page": "categorical-tests",
-   "div": "def-risk-ratio",
-   "kind": "def",
-   "title": "risk ratio",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio"
-  },
-  {
    "id": "sds/correlation-regression#def-ols",
    "site": "sds",
    "page": "correlation-regression",
@@ -8450,6 +8510,54 @@
    "sds/data#def-indicator-variable"
   ],
   [
+   "rme/Linear-models-overview#thm-linreg-beta-mle",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-beta-mle",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-beta-mle",
+   "rme/Linear-models-overview#thm-linreg-hess"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-hess",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-hess",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-hess",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-score",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-score",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-score",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-var-mle",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-var-mle",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-var-mle",
+   "rme/Linear-models-overview#thm-linreg-beta-mle"
+  ],
+  [
    "rme/additive-hazards-models#def-aalen-est",
    "rme/additive-hazards-models#def-cumulative-coef"
   ],
@@ -8662,16 +8770,8 @@
    "sds/categorical-tests#def-odds-ratio"
   ],
   [
-   "rme/binary-outcome-associations#def-RD",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "rme/binary-outcome-associations#def-RD",
-   "sds/categorical-tests#def-risk-difference"
-  ],
-  [
    "rme/binary-outcome-associations#def-RR",
-   "sds/categorical-tests#def-risk-ratio"
+   "rme/count-regression#def-rate-ratio-patterns"
   ],
   [
    "rme/binary-outcome-associations#def-RRD",
@@ -8706,18 +8806,6 @@
    "rme/binary-outcome-associations#def-odds"
   ],
   [
-   "rme/binary-outcome-associations#def-odds",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "rme/binary-outcome-associations#def-odds",
-   "pds/probability-basics#def-odds"
-  ],
-  [
-   "rme/binary-outcome-associations#def-odds",
-   "pds/probability-basics#def-probability"
-  ],
-  [
    "rme/binary-outcome-associations#def-risk-epi",
    "rme/Intro-to-GLMs#def-outcome-event"
   ],
@@ -8740,6 +8828,34 @@
   [
    "rme/binary-outcome-associations#lem-one-minus-odds-inv",
    "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#prp-null-equivalence",
+   "rme/binary-outcome-associations#cor-equal-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#prp-null-equivalence",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/binary-outcome-associations#prp-null-equivalence",
+   "rme/binary-outcome-associations#def-RD"
+  ],
+  [
+   "rme/binary-outcome-associations#prp-null-equivalence",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/binary-outcome-associations#prp-null-equivalence",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#thm-2x2-or",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/binary-outcome-associations#thm-2x2-or",
+   "rme/binary-outcome-associations#thm-est-odds"
   ],
   [
    "rme/binary-outcome-associations#thm-conditional-OR-swap",
@@ -8848,6 +8964,14 @@
   [
    "rme/binary-outcome-associations#thm-rare-disease-or-rr",
    "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/binary-outcome-associations#thm-rare-disease-or-rr",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/binary-outcome-associations#thm-rare-disease-or-rr",
+   "rme/binary-outcome-associations#thm-prob-to-odds"
   ],
   [
    "rme/binary-outcome-associations#thm-rd-switch-ref",
@@ -9384,6 +9508,22 @@
   [
    "rme/canonical-links#def-variance-function",
    "rme/canonical-links#def-exponential-dispersion-family"
+  ],
+  [
+   "rme/canonical-links#def-variance-function",
+   "rme/canonical-links#def-natural-parameter"
+  ],
+  [
+   "rme/canonical-links#prp-edf-variance-function",
+   "rme/canonical-links#def-dispersion-parameter"
+  ],
+  [
+   "rme/canonical-links#prp-edf-variance-function",
+   "rme/canonical-links#def-variance-function"
+  ],
+  [
+   "rme/canonical-links#prp-edf-variance-function",
+   "rme/canonical-links#thm-edf-mean-variance"
   ],
   [
    "rme/canonical-links#thm-canonical-link-inverse",
@@ -12042,6 +12182,10 @@
    "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
+   "rme/intro-to-survival-analysis#prp-exp-score",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
    "rme/intro-to-survival-analysis#prp-inv-surv-exp",
    "rme/intro-to-survival-analysis#def-inv-surv-fn"
   ],
@@ -12166,6 +12310,26 @@
    "rme/linear-model-diagnostics#thm-ols-resid-orthogonal"
   ],
   [
+   "rme/linear-model-diagnostics#cor-resid-corr",
+   "rme/linear-model-diagnostics#cor-resid-cov"
+  ],
+  [
+   "rme/linear-model-diagnostics#cor-resid-corr",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/linear-model-diagnostics#cor-resid-corr",
+   "rme/linear-model-diagnostics#thm-resid-variance"
+  ],
+  [
+   "rme/linear-model-diagnostics#cor-resid-cov",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/linear-model-diagnostics#cor-resid-cov",
+   "rme/linear-model-diagnostics#thm-resid-variance"
+  ],
+  [
    "rme/linear-model-diagnostics#def-auxiliary-regression",
    "rme/Linear-models-overview#def-lm-general-form"
   ],
@@ -12188,6 +12352,10 @@
   [
    "rme/linear-model-diagnostics#def-cooks-distance-plot",
    "rme/linear-model-diagnostics#def-cooks-distance"
+  ],
+  [
+   "rme/linear-model-diagnostics#def-deviation-subpop-mean",
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -12335,7 +12503,7 @@
   ],
   [
    "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",
-   "pds/random-variables#def-normal"
+   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",

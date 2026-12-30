@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3135,18 +3135,20 @@ The [Other Link Functions for Binary Outcomes](../chapters/binary-outcome-link-f
 
 ## Comparing probabilities
 
-**Risk difference** ([def](../chapters/binary-outcome-associations.llms.md#def-RD)) $$\delta(\pi_1,\pi_2) \stackrel{\text{def}}{=}\pi_1 - \pi_2$$
+**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $$\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{2.90}$$
 
-**Risk ratio** ([def](../chapters/binary-outcome-associations.llms.md#def-RR)) $$\rho(\pi_1,\pi_2) \stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2}$$
+**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{2.91}$$
 
-**Relative risk difference** ([def](../chapters/binary-outcome-associations.llms.md#def-RRD); equals RR minus 1 by [thm](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr)) $$\xi(\pi_1,\pi_2) \stackrel{\text{def}}{=}\frac{\delta(\pi_1,\pi_2)}{\pi_2} = \rho(\pi_1,\pi_2) - 1$$
+**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $$\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{2.92}$$
+
+[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{2.93}$$
 
 ## Marginal risks from logistic regression
 
 **[Conditional risk](#def-cond-predicted-risk)**
 
 $${\pi\mathopen{}\left(a, z\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
-\tag{2.90}$$
+\tag{2.94}$$
 
 **[Conditional risk difference](#def-cond-rd)** and **[conditional risk ratio](#def-cond-rrr)**
 
@@ -3155,7 +3157,7 @@ $$\begin{aligned}
 \\
 \operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 \end{aligned}
-\tag{2.91}$$
+\tag{2.95}$$
 
 **[Observed marginal risk](#def-observed-marginal-risk)** (the second form is [Theorem 2.2](#thm-observed-marginal-risk))
 
@@ -3165,12 +3167,12 @@ $$\begin{aligned}
 \\
 &= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
 \end{aligned}
-\tag{2.92}$$
+\tag{2.96}$$
 
 **[Potential mean](#def-potential-mean)**
 
 $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
-\tag{2.93}$$
+\tag{2.97}$$
 
 **[Causal marginal risk](#def-causal-marginal-risk)** (the second form is [Theorem 2.4](#thm-causal-marginal-risk))
 
@@ -3180,12 +3182,12 @@ $$\begin{aligned}
 \\
 &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\tag{2.94}$$
+\tag{2.98}$$
 
 **No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
 
 $$\mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
-\tag{2.95}$$
+\tag{2.99}$$
 
 **[G-computation](#def-g-computation)** [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ by [Theorem 2.5](#thm-g-computation-consistency))
 
@@ -3194,12 +3196,12 @@ $$\begin{aligned}
 \\
 \hat{\pi}_{a, i} &= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
 \end{aligned}
-\tag{2.96}$$
+\tag{2.100}$$
 
 **[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
 $${\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
-\tag{2.97}$$
+\tag{2.101}$$
 
 **[Full-sample predictive margin](#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary 2.2](#cor-full-sample-pm))
 
@@ -3209,7 +3211,7 @@ $$\begin{aligned}
 \\
 &= \hat{\pi}_{a}
 \end{aligned}
-\tag{2.98}$$
+\tag{2.102}$$
 
 **[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem 2.6](#thm-subgroup-pm); exactly ${{\bar{Y}}_{a}}$ by [Lemma 2.1](#lem-subgroup-pm-proportion))
 
@@ -3219,7 +3221,7 @@ $$\begin{aligned}
 \\
 &= {{\bar{Y}}_{a}}
 \end{aligned}
-\tag{2.99}$$
+\tag{2.103}$$
 
 **[Observed marginal risk difference](#def-observed-marginal-rd)** and **[observed marginal risk ratio](#def-observed-marginal-rr)**
 
@@ -3228,7 +3230,7 @@ $$\begin{aligned}
 \\
 \operatorname{OMRR}&= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
 \end{aligned}
-\tag{2.100}$$
+\tag{2.104}$$
 
 **[Causal marginal risk difference](#def-causal-marginal-rd)** and **[causal marginal risk ratio](#def-causal-marginal-rr)**
 
@@ -3237,12 +3239,12 @@ $$\begin{aligned}
 \\
 \operatorname{CMRR}&= \frac{\pi_{1}}{\pi_{0}}
 \end{aligned}
-\tag{2.101}$$
+\tag{2.105}$$
 
 **Bootstrap SE and CI for marginal contrasts** ([def](#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
 **Collapsibility** ([def](#def-collapsibility)): an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is [collapsible](#def-collapsibility) over $Z$ if $$\theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
-\tag{2.102}$$
+\tag{2.106}$$
 
 [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](#thm-collapsibility); counterexample in [exm](#exm-collapsibility)).
 

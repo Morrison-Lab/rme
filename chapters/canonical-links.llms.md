@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -361,7 +361,10 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Definition 1.4 (Variance function)** In an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)), $V(\mu) \stackrel{\text{def}}{=}b''(\theta)$, written as a function of $\mu \stackrel{\text{def}}{=}b'(\theta)$, is the **variance function**.
+> **Definition 1.4 (Variance function)** Let a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) have [natural parameter](#def-natural-parameter) $\theta$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$. The **variance function** of the family is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$, written as a function of the mean $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized), [\[4\]](#ref-wikipedia_variance_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $V$:
+>
+> $$V(\mu) \stackrel{\text{def}}{=}b''(\theta)
+> \tag{1.16}$$
 
 > **NOTE:**
 >
@@ -422,7 +425,45 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> *Remark 1.1* (The variance function and the variance). By [Theorem 1.1](#thm-edf-mean-variance) and [Definition 1.4](#def-variance-function), ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)$.
+> **Proposition 1.1 (The variance is the dispersion parameter times the variance function)** If the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), then its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the [dispersion parameter](#def-dispersion-parameter) $\phi$ times the [variance function](#def-variance-function) $V$ at the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized):
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi \, V(\mu)
+> \tag{1.17}$$
+
+> **NOTE:**
+>
+> *Proof*. Start from the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Theorem 1.1](#thm-edf-mean-variance), then apply [Definition 1.4](#def-variance-function):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> &= \phi \, b''(\theta)
+> && \text{(variance in the family)}
+> \\
+> &= \phi \, V(\mu)
+> && \text{(definition of the variance function)}
+> \end{aligned}
+> \tag{1.18}$$
+
+> **NOTE:**
+>
+> **Example 1.5 (Variance of a gamma outcome with mean 3)**
+>
+> Let $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= 3$ and shape 2. Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$. The [variance function](#def-variance-function) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family is $V(\mu) = \mu^2$ [\[2, p. 221\]](#ref-dunn2018generalized). According to [Proposition 1.1](#prp-edf-variance-function), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+> &= \phi \, V(\mu)
+> && \text{(dispersion times variance function)}
+> \\
+> &= \frac{1}{2} \cdot 3^2
+> && \text{(substitute)}
+> \\
+> &= 4.5
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{1.19}$$
+>
+> A gamma variance is also the squared mean divided by the shape. That [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) gives the same value, $3^2/2 = 4.5$.
 
 # 2 Canonical links
 
@@ -430,7 +471,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > **Definition 2.1 (Canonical link)**
 >
-> In an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)), the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g(\cdot)$ that sets the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) equal to the [natural parameter](#def-natural-parameter) [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized), [\[4\]](#ref-wiktionary_canonical), [\[5\]](#ref-wiktionary_link):
+> In an exponential dispersion family ([Definition 1.1](#def-exponential-dispersion-family)), the **[canonical link](https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link)** is the [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g(\cdot)$ that sets the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) equal to the [natural parameter](#def-natural-parameter) [\[1, Ch. 3\]](#ref-dobson4e), [\[2, Ch. 5\]](#ref-dunn2018generalized), [\[5\]](#ref-wiktionary_canonical), [\[6\]](#ref-wiktionary_link):
 >
 > $${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\theta \tag{2.1}$$
 
@@ -781,12 +822,22 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) equals its mean, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+> *Solution 4.2* (The Poisson variance function is the mean). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) equals its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. The variance is $\phi$ times the variance function. So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> $$V(\mu) = \mu
+> $$\begin{aligned}
+> V(\mu)
+> &= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+> && \text{(divide by } \phi \text{)}
+> \\
+> &= \frac{\mu}{1}
+> && \text{(substitute)}
+> \\
+> &= \mu
+> && \text{(divide by 1)}
+> \end{aligned}
 > \tag{4.6}$$
 >
-> Overdispersion occurs when the empirical variance exceeds the mean.
+> A [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of [counts](https://morrison-lab.github.io/sds/data.html#def-count) shows [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) when its variance exceeds its mean by more than chance explains.
 
 > **NOTE:**
 >
@@ -796,7 +847,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution 4.2*. In the [exponential dispersion form of the Bernoulli distribution](#eq-edf-bernoulli-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi/ (1 - \pi)$. That logarithm is the [natural parameter](#def-natural-parameter), so the [canonical link](#def-canonical-link) is the [logit link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+> *Solution 4.3*. In the [exponential dispersion form of the Bernoulli distribution](#eq-edf-bernoulli-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $\pi/ (1 - \pi)$. That logarithm is the [natural parameter](#def-natural-parameter), so the [canonical link](#def-canonical-link) is the [logit link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
 >
 > $${g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
 > \tag{4.7}$$
@@ -809,9 +860,19 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) is $\pi(1-\pi)$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+> *Solution 4.4* (The Bernoulli variance function is largest at one half). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) is $\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}$, its [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $\pi$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = 1$. The variance is $\phi$ times the variance function. So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> $$V(\pi) = \pi(1-\pi)
+> $$\begin{aligned}
+> V(\pi)
+> &= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+> && \text{(divide by } \phi \text{)}
+> \\
+> &= \frac{\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}}{1} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(substitute)}
+> \\
+> &= \pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(divide by 1)}
+> \end{aligned}
 > \tag{4.8}$$
 >
 > The variance is largest at $\pi= 0.5$.
@@ -824,7 +885,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution 4.3*. In the last line of the [exponential dispersion form of the Gaussian distribution](#eq-edf-gaussian-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by $\mu$, and the product is divided by $\sigma^2$. That divisor is the [dispersion parameter](#def-dispersion-parameter), and the [natural parameter](#def-natural-parameter) is the mean itself. The [canonical link](#def-canonical-link) is therefore the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
+> *Solution 4.5*. In the last line of the [exponential dispersion form of the Gaussian distribution](#eq-edf-gaussian-form), the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y$ is multiplied by $\mu$, and the product is divided by $\sigma^2$. That divisor is the [dispersion parameter](#def-dispersion-parameter), and the [natural parameter](#def-natural-parameter) is the mean itself. The [canonical link](#def-canonical-link) is therefore the [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function):
 >
 > $${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
 > \tag{4.9}$$
@@ -837,12 +898,22 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) is $\sigma^2$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+> *Solution 4.6* (The Gaussian variance function is constant). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of this [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) is $\sigma^2$, and its [dispersion parameter](#def-dispersion-parameter) is $\phi = \sigma^2$. The variance is $\phi$ times the variance function. So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> $$V(\mu) = 1
+> $$\begin{aligned}
+> V(\mu)
+> &= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+> && \text{(divide by } \phi \text{)}
+> \\
+> &= \frac{\sigma^2}{\sigma^2}
+> && \text{(substitute)}
+> \\
+> &= 1
+> && \text{(divide)}
+> \end{aligned}
 > \tag{4.10}$$
 >
-> The variance does not depend on the mean.
+> The variance does not depend on the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$.
 
 > **NOTE:**
 >
@@ -852,7 +923,7 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution 4.4*. We rewrite the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family). Let $\Gamma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function). When $y> 0$:
+> *Solution 4.7*. We rewrite the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in the [exponential dispersion form](#def-exponential-dispersion-family). Let $\Gamma$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function). When $y> 0$:
 >
 > $$\begin{aligned}
 > &{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y; \mu, \phi\right)\mathclose{}\right\}\mathclose{}}
@@ -882,9 +953,19 @@ The [logistic regression chapter](../chapters/fitting-logistic-regression-models
 
 > **NOTE:**
 >
-> *Solution*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is its squared mean divided by its shape, so here ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$. The [dispersion parameter](#def-dispersion-parameter) is $\phi$. Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
+> *Solution 4.8* (The gamma variance function is the squared mean). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is its squared [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) divided by its shape. The shape is $1/\phi$, so here ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2$. The [dispersion parameter](#def-dispersion-parameter) is $\phi$. The variance is $\phi$ times the variance function. So dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
 >
-> $$V(\mu) = \mu^2
+> $$\begin{aligned}
+> V(\mu)
+> &= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+> && \text{(divide by } \phi \text{)}
+> \\
+> &= \frac{\phi\mu^2}{\phi}
+> && \text{(substitute)}
+> \\
+> &= \mu^2
+> && \text{(divide)}
+> \end{aligned}
 > \tag{4.13}$$
 >
 > The coefficient of variation ${\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}$ does not depend on the mean.
@@ -905,9 +986,13 @@ Wikipedia contributors, “Natural parameter — Wikipedia, the free encyclopedi
 
 \[4\]
 
-Wiktionary contributors, “Canonical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/canonical>
+Wikipedia contributors, “Variance function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_function>
 
 \[5\]
+
+Wiktionary contributors, “Canonical — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/canonical>
+
+\[6\]
 
 Wiktionary contributors, “Link — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/link>
 

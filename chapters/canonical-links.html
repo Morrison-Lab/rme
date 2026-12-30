@@ -238,7 +238,8 @@ cookieconsent.run({
 window.movedAnchors = {
   pages: {},
   renamed: {
-    "exm-canonical-links": "canonical-links.html#exm-canonical-links-by-family"
+    "exm-canonical-links": "canonical-links.html#exm-canonical-links-by-family",
+    "rem-variance-function-variance": "canonical-links.html#prp-edf-variance-function"
   }
 };
 </script><script>
@@ -274,56 +275,6 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -344,16 +295,6 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-prp.callout {
   border-left-color: #827717;
 }
@@ -364,15 +305,45 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -384,15 +355,45 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1211,7 +1212,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30: 3:17:42 (UTC)</p>
+      <p class="date">Last modified: 2026-12-30: 4:25:06 (UTC)</p>
     </div>
   </div>
   
@@ -1662,6 +1663,7 @@ b''(\theta)
 </div>
 </div>
 </div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1675,7 +1677,10 @@ b''(\theta)
 <div id="callout-10" class="callout-10-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-variance-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1.4 (Variance function)</strong></span> In an exponential dispersion family (<a href="#def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1.1</a>), <span class="math inline">\(V(\mu) \stackrel{\text{def}}{=}b''(\theta)\)</span>, written as a function of <span class="math inline">\(\mu \stackrel{\text{def}}{=}b'(\theta)\)</span>, is the <strong>variance function</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 1.4 (Variance function)</strong></span> Let a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> in the <a href="#def-exponential-dispersion-family">exponential dispersion family</a> have <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\theta\)</span> and <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu= b'(\theta)\)</span>. The <strong>variance function</strong> of the family is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> of <span class="math inline">\(b\)</span>, written as a function of the mean <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="dunn2018generalized wikipedia_variance_function"><a href="#ref-dunn2018generalized" role="doc-biblioref">[2, p. 216]</a>, <a href="#ref-wikipedia_variance_function" role="doc-biblioref">[4]</a></span>. It is <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denoted</a> <span class="math inline">\(V\)</span>:</p>
+<p><span id="eq-variance-function"><span class="math display">\[
+V(\mu) \stackrel{\text{def}}{=}b''(\theta)
+\tag{1.16}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1815,20 +1820,87 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-remark callout-titled">
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+<div class="callouty-titled callout callout-style-default callout-prp callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Remark</span><a href="#rem-variance-function-variance" class="quarto-xref">Remark&nbsp;1.1</a> (The variance function and the variance)
+<span class="screen-reader-only">Prp</span><a href="#prp-edf-variance-function" class="quarto-xref">Proposition&nbsp;1.1</a> (The variance is the dispersion parameter times the variance function)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="rem-variance-function-variance" class="proof remark">
-<p><span class="proof-title"><em>Remark 1.1</em> (The variance function and the variance). </span>By <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a> and <a href="#def-variance-function" class="quarto-xref">Definition&nbsp;1.4</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\, V(\mu)\)</span>.</p>
+<div id="prp-edf-variance-function" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1.1 (The variance is the dispersion parameter times the variance function)</strong></span> If the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(Y\)</span> satisfies the conditions of <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a>, then its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}\)</span> is the <a href="#def-dispersion-parameter">dispersion parameter</a> <span class="math inline">\(\phi\)</span> times the <a href="#def-variance-function">variance function</a> <span class="math inline">\(V\)</span> at the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#ref-dunn2018generalized" role="doc-biblioref">[2, p. 216]</a></span>:</p>
+<p><span id="eq-edf-variance-function"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi \, V(\mu)
+\tag{1.17}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Start from the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> in <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a>, then apply <a href="#def-variance-function" class="quarto-xref">Definition&nbsp;1.4</a>:</p>
+<p><span id="eq-prf-edf-variance-function"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+&amp;= \phi \, b''(\theta)
+&amp;&amp; \text{(variance in the family)}
+\\
+&amp;= \phi \, V(\mu)
+&amp;&amp; \text{(definition of the variance function)}
+\end{aligned}
+\tag{1.18}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-edf-variance-function" class="quarto-xref">Example&nbsp;1.5</a> (Variance of a gamma outcome with mean 3)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-edf-variance-function" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.5 (Variance of a gamma outcome with mean 3)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- no-figure: the example computes one variance in two ways, so there is no curve or data to plot -->
+<p>Let <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu= 3\)</span> and shape 2. <!-- check-term-links: allow: "and shape" is ordinary English here --> Its <a href="#def-dispersion-parameter">dispersion parameter</a> is one divided by its shape, <span class="math inline">\(\phi = 1/2\)</span>. The <a href="#def-variance-function">variance function</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> family is <span class="math inline">\(V(\mu) = \mu^2\)</span> <span class="citation" data-cites="dunn2018generalized"><a href="#ref-dunn2018generalized" role="doc-biblioref">[2, p. 221]</a></span>. According to <a href="#prp-edf-variance-function" class="quarto-xref">Proposition&nbsp;1.1</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is:</p>
+<p><span id="eq-exm-edf-variance-function"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
+&amp;= \phi \, V(\mu)
+&amp;&amp; \text{(dispersion times variance function)}
+\\
+&amp;= \frac{1}{2} \cdot 3^2
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= 4.5
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{1.19}\]</span></span></p>
+<p>A gamma variance is also the squared mean divided by the shape. That <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> gives the same value, <span class="math inline">\(3^2/2 = 4.5\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1837,7 +1909,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 <span class="header-section-number">2</span> Canonical links</h1>
 <!-- No slidebreak here: the heading shares its slide with the def-canonical-link div. -->
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1846,19 +1918,19 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-canonical-link" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2.1 (Canonical link)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: states the canonical link in this chapter's exponential dispersion family notation (rme#1523) -->
-<p>In an exponential dispersion family (<a href="#def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1.1</a>), the <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link" class="cross-site-xref">canonical link</a></strong> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g(\cdot)\)</span> that sets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> equal to the <a href="#def-natural-parameter">natural parameter</a> <span class="citation" data-cites="dobson4e dunn2018generalized wiktionary_canonical wiktionary_link"><a href="#ref-dobson4e" role="doc-biblioref">[1, Ch. 3]</a>, <a href="#ref-dunn2018generalized" role="doc-biblioref">[2, Ch. 5]</a>, <a href="#ref-wiktionary_canonical" role="doc-biblioref">[4]</a>, <a href="#ref-wiktionary_link" role="doc-biblioref">[5]</a></span>:</p>
+<p>In an exponential dispersion family (<a href="#def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1.1</a>), the <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-canonical-link" class="cross-site-xref">canonical link</a></strong> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g(\cdot)\)</span> that sets the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> equal to the <a href="#def-natural-parameter">natural parameter</a> <span class="citation" data-cites="dobson4e dunn2018generalized wiktionary_canonical wiktionary_link"><a href="#ref-dobson4e" role="doc-biblioref">[1, Ch. 3]</a>, <a href="#ref-dunn2018generalized" role="doc-biblioref">[2, Ch. 5]</a>, <a href="#ref-wiktionary_canonical" role="doc-biblioref">[5]</a>, <a href="#ref-wiktionary_link" role="doc-biblioref">[6]</a></span>:</p>
 <p><span id="eq-canonical-link"><span class="math display">\[{g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}\theta \tag{2.1}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1867,7 +1939,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-canonical-link-inverse" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2.1 (The canonical link is the inverse of the first derivative of <span class="math inline">\(b\)</span>)</strong></span> Suppose that an <a href="#def-exponential-dispersion-family">exponential dispersion family</a> satisfies the conditions of <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a>, and that the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(b''(\theta)\)</span> is positive for every <span class="math inline">\(\theta\)</span>. Then the <a href="#def-canonical-link">canonical link</a> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> of the first <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\(b\)</span>:</p>
@@ -1879,7 +1951,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1888,7 +1960,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(b''(\theta) &gt; 0\)</span> for every <span class="math inline">\(\theta\)</span>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(b'\)</span> is strictly increasing, <!-- check-term-links: allow: strict monotonicity, not a strict inequality --> so it has an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> <span class="math inline">\({\mathopen{}\left(b'\right)\mathclose{}}^{-1}\)</span> on its range. Start from the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> in <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a>:</p>
@@ -1907,7 +1979,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1916,7 +1988,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-canonical-links-by-family" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.1 (Canonical links of the Gaussian, Poisson, and Bernoulli distributions)</strong></span> <span class="callouty-title-only"></span></p>
@@ -1945,7 +2017,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -1954,7 +2026,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse show">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-noncanonical-link" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.2 (The probit link is not canonical (counterexample))</strong></span> <span class="callouty-title-only"></span></p>
@@ -1983,7 +2055,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1992,7 +2064,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-18" class="callout-18-contents callout-collapse collapse show">
+<div id="callout-20" class="callout-20-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-canonical-link-inverse" class="proof remark">
 <p><span class="proof-title"><em>Remark 2.1</em> (The second derivative of <span class="math inline">\(b\)</span> is positive whenever the variance is). </span>The condition <span class="math inline">\(b''(\theta) &gt; 0\)</span> in <a href="#thm-canonical-link-inverse" class="quarto-xref">Theorem&nbsp;2.1</a> holds for any <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> whose <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\phi\, b''(\theta)\)</span> is positive, that is, any distribution that is not concentrated at a single value.</p>
@@ -2004,7 +2076,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 <span class="header-section-number">3</span> The score function under a canonical link</h1>
 <!-- No slidebreak here: the heading shares its slide with the thm-canonical-score div. -->
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2013,7 +2085,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse show">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-canonical-score" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3.1 (Score function of a GLM with a canonical link)</strong></span> Consider a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> for <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="math inline">\(Y_1, \ldots, Y_{n}\)</span> with <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}\)</span>, whose outcome distribution is an exponential dispersion family (<a href="#def-exponential-dispersion-family" class="quarto-xref">Definition&nbsp;1.1</a>) satisfying the conditions of <a href="#thm-edf-mean-variance" class="quarto-xref">Theorem&nbsp;1.1</a>, with natural parameters <span class="math inline">\(\theta_i\)</span> and a common dispersion parameter <span class="math inline">\(\phi\)</span>, and whose link is the canonical link (<a href="#def-canonical-link" class="quarto-xref">Definition&nbsp;2.1</a>). Let <span class="math inline">\(\mu_i \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y_i | \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}}\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is</p>
@@ -2027,7 +2099,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2036,7 +2108,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With the canonical link, the natural parameter of observation <span class="math inline">\(i\)</span> is its linear predictor:</p>
@@ -2092,7 +2164,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2101,7 +2173,7 @@ Figure&nbsp;1.1: <a href="#def-variance-function">Variance functions</a> of the 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse show">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-canonical-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.1 (Score of a logistic model)</strong></span> <a href="../chapters/logistic-regression.html#def-logistic-regression">Logistic regression</a> uses the <a href="#def-canonical-link">canonical link</a> <!-- check-forward-crossrefs: allow: the introduction already shows this model --> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> (<a href="#exm-canonical-links-by-family" class="quarto-xref">Example&nbsp;2.1</a>), with <span class="math inline">\(\phi = 1\)</span>, so <a href="#eq-canonical-score" class="quarto-xref">Equation&nbsp;3.1</a> applies. Take three hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = {(1, x_{i})}^{\top}\)</span>, and evaluate the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(0, 1)}^{\top}\)</span>. There the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of <span class="math inline">\(Y_i\)</span> is <span class="math inline">\(\mu_i = {\operatorname{expit}\mathopen{}\left\{x_{i}\right\}\mathclose{}}\)</span>. <a href="#tbl-canonical-score" class="quarto-xref">Table&nbsp;3.1</a> lists the numbers, and <a href="#fig-canonical-score" class="quarto-xref">Figure&nbsp;3.1</a> draws them.</p>
@@ -2217,7 +2289,7 @@ Figure&nbsp;3.1: The three hypothetical <a href="https://morrison-lab.github.io/
 <p>The <a href="../chapters/fitting-logistic-regression-models.html">logistic regression chapter</a> derives this score directly from the Bernoulli likelihood, and the <a href="../chapters/count-regression.html#exr-prac-glm-score">Poisson score exercise</a> gives the same form for the log link.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2226,7 +2298,7 @@ Figure&nbsp;3.1: The three hypothetical <a href="https://morrison-lab.github.io/
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse show">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-noncanonical-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3.2 (Score of a Poisson model with the identity link (counterexample))</strong></span> <span class="callouty-title-only"></span></p>
@@ -2294,7 +2366,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 <span class="header-section-number">4</span> Residuals under a canonical link</h1>
 <!-- No slidebreak here: the heading shares its slide with the cor-canonical-resid-sum div. -->
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2303,7 +2375,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse show">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-canonical-resid-sum" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 4.1 (With a canonical link and an intercept term, the residuals add up to zero)</strong></span> Fit a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> that satisfies the conditions of <a href="#thm-canonical-score" class="quarto-xref">Theorem&nbsp;3.1</a>, and suppose that the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> solves the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equation</a>. Let <span class="math inline">\(\hat{\mu}_i\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted mean</a> of <span class="math inline">\(Y_i\)</span>, <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> and let <span class="math inline">\(x_{ij}\)</span> be entry <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span>. Then every <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors" class="cross-site-xref">orthogonal</a> to the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> <span class="math inline">\(y_i - \hat{\mu}_i\)</span>: <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --></p>
@@ -2319,7 +2391,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2328,7 +2400,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Set the score in <a href="#eq-canonical-score" class="quarto-xref">Equation&nbsp;3.1</a> to zero at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>:</p>
@@ -2360,7 +2432,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2369,7 +2441,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse show">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-canonical-resid-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.1 (Expected and observed deaths in the logistic beetle model)</strong></span> <span class="callouty-title-only"></span></p>
@@ -2391,7 +2463,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2400,7 +2472,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse show">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-noncanonical-resid-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.2 (With another link, the residuals need not add up to zero (counterexample))</strong></span> <span class="callouty-title-only"></span></p>
@@ -2422,7 +2494,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-remark callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2431,7 +2503,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse show">
+<div id="callout-29" class="callout-29-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-canonical-resid-sum" class="proof remark">
 <p><span class="proof-title"><em>Remark 4.1</em> (The same result in later chapters). </span>Two later chapters prove this result for one kind of model each: <a href="../chapters/linear-model-diagnostics.html#thm-ols-resid-orthogonal">linear regression</a> <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> and <a href="../chapters/count-regression.html#thm-pois-fitted-totals">Poisson regression</a>. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --> Each of them also has an example in which the model has no <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> and the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> do not add up to zero. <!-- check-forward-crossrefs: allow: the remark says where the result comes back --></p>
@@ -2441,7 +2513,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </section><section id="exercises" class="level1 unnumbered"><h1 class="unnumbered">Exercises</h1>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2450,7 +2522,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-28" class="callout-28-contents callout-collapse collapse show">
+<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-canonical-link" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.1 (Canonical link of the Poisson distribution)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 3, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[2]</a></span>, Chapter 5)</p>
@@ -2462,7 +2534,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -2471,7 +2543,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-prac-canonical-link" class="proof solution">
 <p><span class="proof-title"><em>Solution 4.1</em>. </span>In the <a href="#eq-edf-poisson-form">exponential dispersion form of the Poisson distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. That factor is the <a href="#def-natural-parameter">natural parameter</a>, so the <a href="#def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>:</p>
@@ -2483,7 +2555,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2492,7 +2564,7 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse show">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-variance-function-poisson" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.2 (Variance function of the Poisson distribution)</strong></span> (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[1]</a></span>, Chapter 3, and <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[2]</a></span>, Chapter 5)</p>
@@ -2503,64 +2575,35 @@ Table&nbsp;3.2: Two hypothetical <a href="https://morrison-lab.github.io/sds/exp
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> equals its mean, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
-<p><span id="eq-prac-variance-function-poisson"><span class="math display">\[
-V(\mu) = \mu
-\tag{4.6}\]</span></span></p>
-<p>Overdispersion occurs when the empirical variance exceeds the mean.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-bernoulli" class="quarto-xref">Exercise&nbsp;4.3</a> (Canonical link of the Bernoulli distribution)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="exr-prac-canonical-link-bernoulli" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.3 (Canonical link of the Bernoulli distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">event probability</a> <span class="math inline">\(\pi\)</span>, <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
-<p>Find the <a href="#def-canonical-link">canonical link</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
-</div>
-</div>
-</div>
-</div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-bernoulli" class="quarto-xref">Solution&nbsp;4.2</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-variance-function-poisson" class="quarto-xref">Solution&nbsp;4.2</a> (The Poisson variance function is the mean)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-33" class="callout-33-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="sol-prac-canonical-link-bernoulli" class="proof solution">
-<p><span class="proof-title"><em>Solution 4.2</em>. </span>In the <a href="#eq-edf-bernoulli-form">exponential dispersion form of the Bernoulli distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <span class="math inline">\(\pi/ (1 - \pi)\)</span>. That logarithm is the <a href="#def-natural-parameter">natural parameter</a>, so the <a href="#def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">logit link</a>:</p>
-<p><span id="eq-prac-canonical-link-bernoulli"><span class="math display">\[
-{g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
-\tag{4.7}\]</span></span></p>
+<div id="sol-prac-variance-function-poisson" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.2</em> (The Poisson variance function is the mean). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> equals its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span>, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. The variance is <a href="#prp-edf-variance-function"><span class="math inline">\(\phi\)</span> times the variance function</a>. So dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
+<p><span id="eq-prac-variance-function-poisson"><span class="math display">\[
+\begin{aligned}
+V(\mu)
+&amp;= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+&amp;&amp; \text{(divide by } \phi \text{)}
+\\
+&amp;= \frac{\mu}{1}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \mu
+&amp;&amp; \text{(divide by 1)}
+\end{aligned}
+\tag{4.6}\]</span></span></p>
+<p>A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> of <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> shows <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersion</a> when its variance exceeds its mean by more than chance explains. <!-- check-forward-crossrefs: allow: this note only names a problem that a later chapter covers --></p>
 </div>
 </div>
 </div>
@@ -2571,15 +2614,15 @@ V(\mu) = \mu
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-variance-function-bernoulli" class="quarto-xref">Exercise&nbsp;4.4</a> (Variance function of the Bernoulli distribution)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-bernoulli" class="quarto-xref">Exercise&nbsp;4.3</a> (Canonical link of the Bernoulli distribution)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-34" class="callout-34-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-variance-function-bernoulli" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.4 (Variance function of the Bernoulli distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
-<p>Find the <a href="#def-variance-function">variance function</a>, as in <a href="#exr-prac-variance-function-poisson" class="quarto-xref">Exercise&nbsp;4.2</a>.</p>
+<div id="exr-prac-canonical-link-bernoulli" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.3 (Canonical link of the Bernoulli distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">event probability</a> <span class="math inline">\(\pi\)</span>, <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
+<p>Find the <a href="#def-canonical-link">canonical link</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
 </div>
 </div>
 </div>
@@ -2590,18 +2633,17 @@ V(\mu) = \mu
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-bernoulli" class="quarto-xref">Solution&nbsp;4.3</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-35" class="callout-35-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> is <span class="math inline">\(\pi(1-\pi)\)</span>, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
-<p><span id="eq-prac-variance-function-bernoulli"><span class="math display">\[
-V(\pi) = \pi(1-\pi)
-\tag{4.8}\]</span></span></p>
-<p>The variance is largest at <span class="math inline">\(\pi= 0.5\)</span>.</p>
+<div id="sol-prac-canonical-link-bernoulli" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.3</em>. </span>In the <a href="#eq-edf-bernoulli-form">exponential dispersion form of the Bernoulli distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <span class="math inline">\(\pi/ (1 - \pi)\)</span>. That logarithm is the <a href="#def-natural-parameter">natural parameter</a>, so the <a href="#def-canonical-link">canonical link</a> is the <a href="../chapters/Intro-to-GLMs.html#def-link-function">logit link</a>:</p>
+<p><span id="eq-prac-canonical-link-bernoulli"><span class="math display">\[
+{g\mathopen{}\left(\pi\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}
+\tag{4.7}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2612,36 +2654,48 @@ V(\pi) = \pi(1-\pi)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-normal" class="quarto-xref">Exercise&nbsp;4.5</a> (Canonical link of the Gaussian distribution)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-variance-function-bernoulli" class="quarto-xref">Exercise&nbsp;4.4</a> (Variance function of the Bernoulli distribution)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-36" class="callout-36-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-canonical-link-normal" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.5 (Canonical link of the Gaussian distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
-<p>Find the <a href="#def-canonical-link">canonical link</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
+<div id="exr-prac-variance-function-bernoulli" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.4 (Variance function of the Bernoulli distribution)</strong></span> Consider <span class="math inline">\(Y\sim \operatorname{Bernoulli}(\pi)\)</span>.</p>
+<p>Find the <a href="#def-variance-function">variance function</a>, as in <a href="#exr-prac-variance-function-poisson" class="quarto-xref">Exercise&nbsp;4.2</a>.</p>
 </div>
 </div>
 </div>
 </div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-normal" class="quarto-xref">Solution&nbsp;4.3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-variance-function-bernoulli" class="quarto-xref">Solution&nbsp;4.4</a> (The Bernoulli variance function is largest at one half)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-37" class="callout-37-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="sol-prac-canonical-link-normal" class="proof solution">
-<p><span class="proof-title"><em>Solution 4.3</em>. </span>In the last line of the <a href="#eq-edf-gaussian-form">exponential dispersion form of the Gaussian distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by <span class="math inline">\(\mu\)</span>, and the product is divided by <span class="math inline">\(\sigma^2\)</span>. That divisor is the <a href="#def-dispersion-parameter">dispersion parameter</a>, and the <a href="#def-natural-parameter">natural parameter</a> is the mean itself. The <a href="#def-canonical-link">canonical link</a> is therefore the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>:</p>
-<p><span id="eq-prac-canonical-link-normal"><span class="math display">\[
-{g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
-\tag{4.9}\]</span></span></p>
+<div id="sol-prac-variance-function-bernoulli" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.4</em> (The Bernoulli variance function is largest at one half). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a> is <span class="math inline">\(\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}\)</span>, <!-- check-macro-expansions: allow: one minus a value, not a deviation --> its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is <span class="math inline">\(\pi\)</span>, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = 1\)</span>. The variance is <a href="#prp-edf-variance-function"><span class="math inline">\(\phi\)</span> times the variance function</a>. So dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
+<p><span id="eq-prac-variance-function-bernoulli"><span class="math display">\[
+\begin{aligned}
+V(\pi)
+&amp;= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+&amp;&amp; \text{(divide by } \phi \text{)}
+\\
+&amp;= \frac{\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}}{1} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(divide by 1)}
+\end{aligned}
+\tag{4.8}\]</span></span></p>
+<p>The variance is largest at <span class="math inline">\(\pi= 0.5\)</span>.</p>
 </div>
 </div>
 </div>
@@ -2652,15 +2706,15 @@ V(\pi) = \pi(1-\pi)
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-variance-function-normal" class="quarto-xref">Exercise&nbsp;4.6</a> (Variance function of the Gaussian distribution)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-normal" class="quarto-xref">Exercise&nbsp;4.5</a> (Canonical link of the Gaussian distribution)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-38" class="callout-38-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exr-prac-variance-function-normal" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.6 (Variance function of the Gaussian distribution)</strong></span> Consider <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
-<p>Find the <a href="#def-variance-function">variance function</a>, as in <a href="#exr-prac-variance-function-poisson" class="quarto-xref">Exercise&nbsp;4.2</a>.</p>
+<div id="exr-prac-canonical-link-normal" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.5 (Canonical link of the Gaussian distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
+<p>Find the <a href="#def-canonical-link">canonical link</a>, as in <a href="#exr-prac-canonical-link" class="quarto-xref">Exercise&nbsp;4.1</a>.</p>
 </div>
 </div>
 </div>
@@ -2671,18 +2725,17 @@ V(\pi) = \pi(1-\pi)
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-normal" class="quarto-xref">Solution&nbsp;4.5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-39" class="callout-39-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> is <span class="math inline">\(\sigma^2\)</span>, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = \sigma^2\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
-<p><span id="eq-prac-variance-function-normal"><span class="math display">\[
-V(\mu) = 1
-\tag{4.10}\]</span></span></p>
-<p>The variance does not depend on the mean.</p>
+<div id="sol-prac-canonical-link-normal" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.5</em>. </span>In the last line of the <a href="#eq-edf-gaussian-form">exponential dispersion form of the Gaussian distribution</a>, the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span> is multiplied by <span class="math inline">\(\mu\)</span>, and the product is divided by <span class="math inline">\(\sigma^2\)</span>. That divisor is the <a href="#def-dispersion-parameter">dispersion parameter</a>, and the <a href="#def-natural-parameter">natural parameter</a> is the mean itself. The <a href="#def-canonical-link">canonical link</a> is therefore the <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>:</p>
+<p><span id="eq-prac-canonical-link-normal"><span class="math display">\[
+{g\mathopen{}\left(\mu\right)\mathclose{}} = \mu
+\tag{4.9}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2693,11 +2746,63 @@ V(\mu) = 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-gamma" class="quarto-xref">Exercise&nbsp;4.7</a> (Canonical link of the gamma distribution)
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-variance-function-normal" class="quarto-xref">Exercise&nbsp;4.6</a> (Variance function of the Gaussian distribution)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-40" class="callout-40-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-prac-variance-function-normal" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4.6 (Variance function of the Gaussian distribution)</strong></span> Consider <span class="math inline">\(Y\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span>.</p>
+<p>Find the <a href="#def-variance-function">variance function</a>, as in <a href="#exr-prac-variance-function-poisson" class="quarto-xref">Exercise&nbsp;4.2</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-variance-function-normal" class="quarto-xref">Solution&nbsp;4.6</a> (The Gaussian variance function is constant)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-prac-variance-function-normal" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.6</em> (The Gaussian variance function is constant). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of this <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> is <span class="math inline">\(\sigma^2\)</span>, and its <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi = \sigma^2\)</span>. The variance is <a href="#prp-edf-variance-function"><span class="math inline">\(\phi\)</span> times the variance function</a>. So dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
+<p><span id="eq-prac-variance-function-normal"><span class="math display">\[
+\begin{aligned}
+V(\mu)
+&amp;= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+&amp;&amp; \text{(divide by } \phi \text{)}
+\\
+&amp;= \frac{\sigma^2}{\sigma^2}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= 1
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{4.10}\]</span></span></p>
+<p>The variance does not depend on the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-prac-canonical-link-gamma" class="quarto-xref">Exercise&nbsp;4.7</a> (Canonical link of the gamma distribution)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-canonical-link-gamma" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.7 (Canonical link of the gamma distribution)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span> have a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --> Its <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">rate</a> is then its shape divided by its mean, <span class="math inline">\(1/(\phi\mu)\)</span>.</p>
@@ -2707,19 +2812,19 @@ V(\mu) = 1
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-gamma" class="quarto-xref">Solution&nbsp;4.4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-canonical-link-gamma" class="quarto-xref">Solution&nbsp;4.7</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-prac-canonical-link-gamma" class="proof solution">
-<p><span class="proof-title"><em>Solution 4.4</em>. </span>We rewrite the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma density</a> in the <a href="#def-exponential-dispersion-family">exponential dispersion form</a>. Let <span class="math inline">\(\Gamma\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>. When <span class="math inline">\(y&gt; 0\)</span>:</p>
+<p><span class="proof-title"><em>Solution 4.7</em>. </span>We rewrite the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma density</a> in the <a href="#def-exponential-dispersion-family">exponential dispersion form</a>. Let <span class="math inline">\(\Gamma\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function" class="cross-site-xref">gamma function</a>. When <span class="math inline">\(y&gt; 0\)</span>:</p>
 <p><span id="eq-prac-canonical-link-gamma-edf"><span class="math display">\[
 \begin{aligned}
 &amp;{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(y; \mu, \phi\right)\mathclose{}\right\}\mathclose{}}
@@ -2742,7 +2847,7 @@ V(\mu) = 1
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2751,7 +2856,7 @@ V(\mu) = 1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
+<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-prac-variance-function-gamma" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4.8 (Variance function of the gamma distribution)</strong></span> Consider <span class="math inline">\(Y\sim \text{Gamma}(\mu, \phi)\)</span> with mean <span class="math inline">\(\mu\)</span> and shape <span class="math inline">\(1/\phi\)</span>. <!-- check-term-links: allow: "and shape" is ordinary English here --></p>
@@ -2760,22 +2865,33 @@ V(\mu) = 1
 </div>
 </div>
 </div>
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span>Solution
+<span class="screen-reader-only">Solution</span><a href="#sol-prac-variance-function-gamma" class="quarto-xref">Solution&nbsp;4.8</a> (The gamma variance function is the squared mean)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is its squared mean divided by its shape, so here <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span>. The <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi\)</span>. Dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
+<div id="sol-prac-variance-function-gamma" class="proof solution">
+<p><span class="proof-title"><em>Solution 4.8</em> (The gamma variance function is the squared mean). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is its squared <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> divided by its shape. The shape is <span class="math inline">\(1/\phi\)</span>, so here <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi\mu^2\)</span>. The <a href="#def-dispersion-parameter">dispersion parameter</a> is <span class="math inline">\(\phi\)</span>. The variance is <a href="#prp-edf-variance-function"><span class="math inline">\(\phi\)</span> times the variance function</a>. So dividing the variance by <span class="math inline">\(\phi\)</span> gives the <a href="#def-variance-function">variance function</a>:</p>
 <p><span id="eq-prac-variance-function-gamma"><span class="math display">\[
-V(\mu) = \mu^2
+\begin{aligned}
+V(\mu)
+&amp;= \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi}
+&amp;&amp; \text{(divide by } \phi \text{)}
+\\
+&amp;= \frac{\phi\mu^2}{\phi}
+&amp;&amp; \text{(substitute)}
+\\
+&amp;= \mu^2
+&amp;&amp; \text{(divide)}
+\end{aligned}
 \tag{4.13}\]</span></span></p>
 <p>The coefficient of variation <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\right)\mathclose{}}/{\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \sqrt{\phi}\)</span> does not depend on the mean. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient --></p>
 </div>
@@ -2799,13 +2915,18 @@ V(\mu) = \mu^2
 <div class="csl-right-inline">Wikipedia contributors, <span>“Natural parameter — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Natural_parameter">https://en.wikipedia.org/wiki/Natural_parameter</a>
 </div>
 </div>
-<div id="ref-wiktionary_canonical" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_variance_function" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Variance function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Variance_function">https://en.wikipedia.org/wiki/Variance_function</a>
+</div>
+</div>
+<div id="ref-wiktionary_canonical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Canonical — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/canonical">https://en.wiktionary.org/wiki/canonical</a>
 </div>
 </div>
 <div id="ref-wiktionary_link" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Link — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/link">https://en.wiktionary.org/wiki/link</a>
 </div>
 </div>
@@ -4094,78 +4215,82 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_rem-variance-function-variance.qmd &gt;}}</span>
+<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prp-edf-variance-function.qmd &gt;}}</span>
 <span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a><span class="fu"># Canonical links {#sec-canonical-link}</span></span>
+<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-canonical-link div. --&gt;</span></span>
+<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-edf-variance-function.qmd &gt;}}</span>
 <span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_def-canonical-link.qmd &gt;}}</span>
+<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a><span class="fu"># Canonical links {#sec-canonical-link}</span></span>
 <span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the def-canonical-link div. --&gt;</span></span>
 <span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_thm-canonical-link-inverse.qmd &gt;}}</span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_def-canonical-link.qmd &gt;}}</span>
 <span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-link-inverse.qmd &gt;}}</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_thm-canonical-link-inverse.qmd &gt;}}</span>
 <span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-links.qmd &gt;}}</span>
+<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-link-inverse.qmd &gt;}}</span>
 <span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-link.qmd &gt;}}</span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-links.qmd &gt;}}</span>
 <span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_rem-canonical-link-inverse.qmd &gt;}}</span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-link.qmd &gt;}}</span>
 <span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a><span class="fu"># The score function under a canonical link</span></span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-canonical-score div. --&gt;</span></span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_rem-canonical-link-inverse.qmd &gt;}}</span>
 <span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_thm-canonical-score.qmd &gt;}}</span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a><span class="fu"># The score function under a canonical link</span></span>
 <span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-score.qmd &gt;}}</span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the thm-canonical-score div. --&gt;</span></span>
 <span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_thm-canonical-score.qmd &gt;}}</span>
 <span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-score.qmd &gt;}}</span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-score.qmd &gt;}}</span>
 <span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_notes-canonical-score.qmd &gt;}}</span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-score.qmd &gt;}}</span>
 <span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-score.qmd &gt;}}</span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_notes-canonical-score.qmd &gt;}}</span>
 <span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a><span class="fu"># Residuals under a canonical link</span></span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the cor-canonical-resid-sum div. --&gt;</span></span>
+<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-score.qmd &gt;}}</span>
 <span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_cor-canonical-resid-sum.qmd &gt;}}</span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a><span class="fu"># Residuals under a canonical link</span></span>
 <span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-resid-sum.qmd &gt;}}</span>
+<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- No slidebreak here: the heading shares its slide with the cor-canonical-resid-sum div. --&gt;</span></span>
 <span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_cor-canonical-resid-sum.qmd &gt;}}</span>
 <span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-resid-sum.qmd &gt;}}</span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_prf-canonical-resid-sum.qmd &gt;}}</span>
 <span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-resid-sum.qmd &gt;}}</span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-canonical-resid-sum.qmd &gt;}}</span>
 <span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_rem-canonical-resid-sum.qmd &gt;}}</span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exm-noncanonical-resid-sum.qmd &gt;}}</span>
 <span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercises {.unnumbered}</span></span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link.qmd &gt;}}</span>
+<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_rem-canonical-resid-sum.qmd &gt;}}</span>
 <span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercises {.unnumbered}</span></span>
 <span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/Intro-to-GLMs/_exr-prac-canonical-link.qmd &gt;}}</span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-30: 3:17:42 (UTC)
+Last modified: 2026-12-30: 4:25:06 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1789,76 +1789,88 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 These association-measure results are covered in [Measures of Association for Binary Outcomes](../chapters/binary-outcome-associations.llms.md).
 
-**Odds** ([def](../chapters/binary-outcome-associations.llms.md#def-odds)) $$\omega\stackrel{\text{def}}{=}\frac{\Pr(A)}{\Pr(\neg A)}$$
+**[Odds](../chapters/binary-outcome-associations.llms.md#def-odds)** $$\omega= \frac{\Pr(A)}{\Pr(\neg A)} \tag{5.1}$$
 
-**Conditional odds** ([def](../chapters/binary-outcome-associations.llms.md#def-c-odds)) $$\omega(A|B) \stackrel{\text{def}}{=}\frac{\Pr(A|B)}{\Pr(\neg A|B)}$$
+**[Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds)** $$\omega(A \mid B) = \frac{\Pr(A \mid B)}{\Pr(\neg A \mid B)} \tag{5.2}$$
 
-**Odds function** ([def](../chapters/binary-outcome-associations.llms.md#def-odds-fn)) $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \stackrel{\text{def}}{=}\frac{\pi}{1-\pi}$$
+**[Odds function](../chapters/binary-outcome-associations.llms.md#def-odds-fn)** $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\pi}{1-\pi} \tag{5.3}$$
 
-**Probability to odds** ([thm](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds), [cor](../chapters/binary-outcome-associations.llms.md#cor-oddsf-to-odds)) $$\omega= \frac{\pi}{1-\pi} = {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}$$
+[Odds from the probability](../chapters/binary-outcome-associations.llms.md#thm-prob-to-odds), and [from the odds function](../chapters/binary-outcome-associations.llms.md#cor-oddsf-to-odds) $$\begin{aligned}
+\omega&= \frac{\pi}{1-\pi} \\
+&= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}
+\end{aligned}
+\tag{5.4}$$
 
 [Simplified odds expressions](../chapters/binary-outcome-associations.llms.md#thm-odds-simplified) $$\begin{aligned}
 {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &= \frac{1}{{\pi^{-1}}-1} \\
 &= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
 \end{aligned}
-\tag{5.1}$$
+\tag{5.5}$$
 
 [Odds of a non-event](../chapters/binary-outcome-associations.llms.md#cor-odds-neg) $$\begin{aligned}
 \omega(\neg A) &= \frac{1-\pi}{\pi} \\
 &= {\pi^{-1}}-1
 \end{aligned}
-\tag{5.2}$$
+\tag{5.6}$$
 
-**Odds ratio** ([def](../chapters/binary-outcome-associations.llms.md#def-OR)) $$\text{ϙ}(\omega_1, \omega_2) \stackrel{\text{def}}{=}\frac{\omega_1}{\omega_2}$$
+**[Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR)** $$\text{ϙ}(\omega_1, \omega_2) = \frac{\omega_1}{\omega_2} \tag{5.7}$$
 
-**OR as ratio of probability ratios** ([thm](../chapters/binary-outcome-associations.llms.md#thm-or-ratio-ratio)) $$\text{ϙ}(\omega_1, \omega_2)
-= \frac{\omega_1}{\omega_2}
-= \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}}$$
+[Odds ratio as a ratio of ratios of probabilities](../chapters/binary-outcome-associations.llms.md#thm-or-ratio-ratio) $$\text{ϙ}(\omega_1, \omega_2)
+= \frac{\mathopen{}\left(\frac{\pi_1}{1-\pi_1}\right)\mathclose{}}{\mathopen{}\left(\frac{\pi_2}{1-\pi_2}\right)\mathclose{}} \tag{5.8}$$
 
-[Odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap) $$\text{ϙ}_{\omega}(A|B) = \text{ϙ}_{\omega}(B|A) \tag{5.3}$$
+[Odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap) $$\text{ϙ}_{\omega}(A \mid B) = \text{ϙ}_{\omega}(B \mid A) \tag{5.9}$$
 
-[Reversing a conditional odds ratio](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap) $$\text{ϙ}_{\omega}(A|B,C) = \text{ϙ}_{\omega}(B|A,C) \tag{5.4}$$
+[Reversing a conditional odds ratio](../chapters/binary-outcome-associations.llms.md#thm-conditional-OR-swap) $$\text{ϙ}_{\omega}(A \mid B, C) = \text{ϙ}_{\omega}(B \mid A, C) \tag{5.10}$$
 
 ## Inverse-odds and probability recovery
 
-**Odds to probability** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob)) $$\pi = \frac{\omega}{1+\omega}$$
+[Probability from the odds](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob) $$\pi= \frac{\omega}{1+\omega} \tag{5.11}$$
 
-**[Inverse-odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{5.5}$$
+**[Inverse-odds function](../chapters/binary-outcome-associations.llms.md#def-inv-odds)** $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{\omega}{1 + \omega} \tag{5.12}$$
 
-[Inverse-odds recovers probability](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi) $$\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{5.6}$$
+[Inverse-odds recovers probability](../chapters/binary-outcome-associations.llms.md#cor-invodds-pi) $$\pi= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{5.13}$$
 
-**Simplified inverse-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-invodds-simplified)) $${\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} = \frac{1}{1+\omega^{-1}} = (1+\omega^{-1})^{-1}$$
+[Simplified inverse-odds](../chapters/binary-outcome-associations.llms.md#lem-invodds-simplified) $$\begin{aligned}
+{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} &= \frac{1}{1+{\omega^{-1}}} \\
+&= {\mathopen{}\left(1+{\omega^{-1}}\right)\mathclose{}}^{-1}
+\end{aligned}
+\tag{5.14}$$
 
-**One minus inverse-odds, and its complement** ([lem](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv), [cor](../chapters/binary-outcome-associations.llms.md#cor-inverse-odds-nonevent)) $$1 - \pi= \frac{1}{1+\omega},
-\qquad 1+\omega= \frac{1}{1-\pi}$$
+[Probability of a non-event from the odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv) $$1 - \pi= \frac{1}{1+\omega} \tag{5.15}$$
+
+[One plus the odds](../chapters/binary-outcome-associations.llms.md#cor-inverse-odds-nonevent) $$1+\omega= \frac{1}{1-\pi} \tag{5.16}$$
 
 ## Log-odds (logit) and expit
 
-**Log-odds, and log-odds from probability** ([def](../chapters/binary-outcome-associations.llms.md#def-logodds), [thm](../chapters/binary-outcome-associations.llms.md#thm-logodds-pi)) $$\eta\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}},
-\qquad \eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$$
+**[Log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds)** $$\eta= {\operatorname{log}\mathopen{}\left\{\omega\right\}\mathclose{}} \tag{5.17}$$
 
-**Logit function, and expanded form** ([def](../chapters/binary-outcome-associations.llms.md#def-logit-fn), [thm](../chapters/binary-outcome-associations.llms.md#thm-logit-function)) $$\operatorname{logit}(\pi) \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}}$$
+[Log-odds from the probability](../chapters/binary-outcome-associations.llms.md#thm-logodds-pi) $$\eta= {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{5.18}$$
 
-**Log-odds equals logit** ([cor](../chapters/binary-outcome-associations.llms.md#cor-logodds-logit)) $$\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}$$
+**[Logit function](../chapters/binary-outcome-associations.llms.md#def-logit-fn)** $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} \tag{5.19}$$
 
-**Odds and probability from log-odds** ([lem](../chapters/binary-outcome-associations.llms.md#lem-odds-from-logodds), [thm](../chapters/binary-outcome-associations.llms.md#thm-prob-from-logodds)) $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}},
-\qquad \pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}$$
+[Logit function, expanded](../chapters/binary-outcome-associations.llms.md#thm-logit-function) $${\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\frac{\pi}{1-\pi}\right\}\mathclose{}} \tag{5.20}$$
 
-**[Expit / inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit)** $$\operatorname{expit}(\eta) = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{5.7}$$
+[Log-odds as the logit of the probability](../chapters/binary-outcome-associations.llms.md#cor-logodds-logit) $$\eta= {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} \tag{5.21}$$
 
-**[Expit, expanded](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions)** $$\begin{aligned}
+[Odds from the log-odds](../chapters/binary-outcome-associations.llms.md#lem-odds-from-logodds) $$\omega= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{5.22}$$
+
+[Probability from the log-odds](../chapters/binary-outcome-associations.llms.md#thm-prob-from-logodds) $$\pi= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \tag{5.23}$$
+
+**[Expit / inverse-logit function](../chapters/binary-outcome-associations.llms.md#def-expit)** $${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} \tag{5.24}$$
+
+[Expit, expanded](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions) $$\begin{aligned}
 {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}}{1+{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}} \\
-&= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}^{-1}}
+&= {\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{-\eta\right\}\mathclose{}}\right)\mathclose{}}^{-1}
 \end{aligned}
-\tag{5.8}$$
+\tag{5.25}$$
 
-**Probability as expit** ([thm](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds)) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{5.9}$$
+[Probability as the expit of the log-odds](../chapters/binary-outcome-associations.llms.md#thm-expit-prob-logodds) $$\pi= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \tag{5.26}$$
 
-**Logit and expit are inverses** ([thm](../chapters/binary-outcome-associations.llms.md#thm-logit-expit)) $$\begin{aligned}
+[Logit and expit are inverses](../chapters/binary-outcome-associations.llms.md#thm-logit-expit) $$\begin{aligned}
 {\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}} &= \eta\\
 {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}} &= \pi
 \end{aligned}
-\tag{5.10}$$
+\tag{5.27}$$
 
 > **NOTE:**
 >
@@ -1886,10 +1898,12 @@ These association-measure results are covered in [Measures of Association for Bi
 
 ## Rare events
 
-**Odds minus probability** ([thm](../chapters/binary-outcome-associations.llms.md#thm-odds-minus-probs)) $$\omega- \pi = \frac{\pi^2}{1-\pi}, \quad \text{where } \omega= \frac{\pi}{1-\pi}$$
+[Odds minus probability](../chapters/binary-outcome-associations.llms.md#thm-odds-minus-probs), for the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) $\omega$ that correspond to the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ $$\omega- \pi= \frac{\pi^2}{1-\pi} \tag{5.28}$$
 
-**OR as RR times a correction factor** ([thm](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr)) $$\text{ϙ}(\omega_1, \omega_2)
-= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1}$$ When $\pi_1$ and $\pi_2$ are both small, the correction factor is close to 1, so the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is close to the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR).
+[Odds ratio as the risk ratio times a correction factor](../chapters/binary-outcome-associations.llms.md#thm-rare-disease-or-rr) $$\text{ϙ}(\omega_1, \omega_2)
+= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1} \tag{5.29}$$
+
+When $\pi_1$ and $\pi_2$ are both small, the correction factor is close to 1, so the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is close to the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR).
 
 ## Derivatives
 
@@ -1930,43 +1944,54 @@ $$\begin{array}{r|ccccc}
 
 Column labels indicate the numerators of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative); row labels indicate the denominators (dimensions and details in [tbl](../chapters/logistic-regression.llms.md#tbl-logistic-deriv-matrix)).
 
-**Derivative of expit** ([cor](#cor-deriv-expit)) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}})$$
+[Derivative of expit](#cor-deriv-expit) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} \tag{5.30}$$
 
 ## Logistic regression model
 
-**Logistic regression** ([def](#def-logistic-regression)) $$\begin{aligned}
-Y_i|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i)) \\
-{\operatorname{logit}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+**[Logistic regression](#def-logistic-regression)** $$\begin{aligned}
+Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}}) \\
+{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
-\tag{5.11}$$
+\tag{5.31}$$
 
 ## Odds ratios in logistic regression
 
-**General OR formula** ([lem](#lem-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}$$
+[Odds ratio from two log-odds](#lem-logistic-OR) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} \tag{5.32}$$
 
-**[Difference in log-odds](#def-difflogodds)** $$\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{5.12}$$
+**[Difference in log-odds](#def-difflogodds)** $$\Delta\eta= \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \tag{5.33}$$
 
-[OR in terms of](#cor-logistic-OR) $\Delta\eta$ $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{5.13}$$
+[Odds ratio in terms of](#cor-logistic-OR) $\Delta\eta$ $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}} \tag{5.34}$$
 
-$\Delta\eta$ from covariates ([lem](#lem-diff-logodds)) $$\Delta\eta= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\cdot\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+$\Delta\eta$ from the covariate patterns $$\Delta\eta= \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{5.35}$$
 
-**Difference in covariate patterns;** $\Delta\eta$ from $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([def](#def-diff-covs), [cor](#cor-diff-logodds)) $$\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}},
-\qquad \Delta\eta= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+**[Difference in covariate patterns](#def-diff-covs)** $$\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \tag{5.36}$$
 
-**OR in terms of** $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([thm](#thm-logistic-OR)) $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$$
+$\Delta\eta$ from $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ $$\Delta\eta= \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{5.37}$$
 
-**Log OR equals** $\Delta\eta$ ([cor](#cor-log-or)) $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta$$
+[Odds ratio in terms of](#thm-logistic-OR) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ $$\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} \tag{5.38}$$
+
+[Log of the odds ratio](#cor-log-or) $${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} = \Delta\eta \tag{5.39}$$
 
 ## Odds ratios in study designs
 
-**Disease and exposure odds ratios** ([def](../chapters/binary-outcome-associations.llms.md#def-disease-OR), [def](../chapters/binary-outcome-associations.llms.md#def-exposure-OR)) $$\text{ϙ}_{\omega}(D|E) \stackrel{\text{def}}{=}\frac{\omega(D|E)}{\omega(D|\neg E)},
-\qquad \text{ϙ}_{\omega}(E|D) \stackrel{\text{def}}{=}\frac{\omega(E|D)}{\omega(E|\neg D)}$$
+**[Disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR)**
+
+$$\text{ϙ}_{\omega}(D \mid E) = \frac{\omega(D \mid E)}{\omega(D \mid\neg E)} \tag{5.40}$$
+
+**[Exposure odds ratio](../chapters/binary-outcome-associations.llms.md#def-exposure-OR)**
+
+$$\text{ϙ}_{\omega}(E \mid D) = \frac{\omega(E \mid D)}{\omega(E \mid\neg D)} \tag{5.41}$$
 
 **Case-control studies** ([section](../chapters/binary-outcome-associations.llms.md#sec-CC-studies)): outcome-stratified sampling breaks estimation of [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi), [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR), and the components of the disease odds ratio ([def](../chapters/binary-outcome-associations.llms.md#def-disease-OR)), but the exposure odds ratio ([def](../chapters/binary-outcome-associations.llms.md#def-exposure-OR)) is estimable, and it equals the disease odds ratio by reversibility ([thm](../chapters/binary-outcome-associations.llms.md#thm-or-swap)).
 
-$2 \times 2$ table shortcut ([table](../chapters/binary-outcome-associations.llms.md#tbl-2x2-generic); cell counts $a, b$ = exposed events and non-events, $c, d$ = unexposed events and non-events): $$\hat{\omega}(Event|Exposed) = \frac{a}{b},
-\qquad \hat{\omega}(Event|\neg Exposed) = \frac{c}{d},
-\qquad \text{ϙ}_{\omega}(Exposed, \neg Exposed) = \frac{ad}{bc}$$
+$2 \times 2$ table shortcut ([table](../chapters/binary-outcome-associations.llms.md#tbl-2x2-generic); cell counts $a, b$ = exposed events and non-events, $c, d$ = unexposed events and non-events):
+
+$$\begin{aligned}
+\hat{\omega}(\text{event} \mid\text{exposed}) &= \frac{a}{b} \\
+\hat{\omega}(\text{event} \mid\text{unexposed}) &= \frac{c}{d} \\
+\hat{\text{ϙ}}_{\omega}(\text{exposed}, \text{unexposed}) &= \frac{ad}{bc}
+\end{aligned}
+\tag{5.42}$$
 
 # References
 
