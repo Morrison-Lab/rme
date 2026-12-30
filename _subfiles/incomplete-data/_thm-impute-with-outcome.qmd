@@ -1,0 +1,59 @@
+:::{#thm-impute-with-outcome}
+#### Imputing a predictor from its distribution given the outcome keeps its slope
+
+Suppose that a [predictor](#def-predictors) $\Predvar$ has values [missing completely at random](#def-mcar),
+and that its [observation indicator](#def-observation-indicator) is $R$.
+Suppose that each missing value is [imputed](#def-imputation) by a [random](@pds:def-random) draw $Z$
+from the [conditional distribution](@pds:def-cond-density) of $\Predvar$ given that person's [outcome](#def-outcome) $\Outvar$:
+
+$$\condp{Z = \predvar}{\Outvar = \outvar, R = 0} = \condp{\Predvar = \predvar}{\Outvar = \outvar}$$ {#eq-impute-draw-given-outcome}
+
+Then the [population least squares slope](#def-population-slope) of $\Outvar$ on the completed predictor $\tilde{\Predvar}$ is
+the [slope of](#def-population-slope) $\Outvar$ on $\Predvar$:
+
+$$\regcoef_{\tilde{\Predvar}} = \regcoef_\Predvar$$ {#eq-impute-with-outcome}
+
+:::
+
+::: proof
+
+Because values are [missing completely at random](#def-mcar),
+$R$ is [independent](@pds:def-indpt) of the [pair](@mcs:def-ordered-pair) $\Predvar$ and $\Outvar$.
+Find the [conditional distribution](@pds:def-cond-density) of the completed [predictor](#def-predictors) given the [outcome](#def-outcome),
+in the recorded and the [imputed](#def-imputation) values:
+
+- **If $R = 1$:**
+  the completed value $\tilde{\Predvar}$ is $\Predvar$,
+  and $R$ is independent of $\Predvar$ and $\Outvar$,
+  so the [distribution](@pds:def-distribution) is $\condp{\Predvar = \predvar}{\Outvar = \outvar}$.
+- **If $R = 0$:**
+  the completed value $\tilde{\Predvar}$ is $Z$,
+  and @eq-impute-draw-given-outcome gives the same distribution.
+
+Both values of $R$ give the same distribution.
+The distribution given the outcome alone is a [weighted average](@lads:def-weighted-average) of those two equal distributions,
+so it is the same as well:
+
+$$\condp{\tilde{\Predvar} = \predvar}{\Outvar = \outvar} = \condp{\Predvar = \predvar}{\Outvar = \outvar}$$ {#eq-prf-impute-same-conditional}
+
+Multiply by the distribution of the outcome to get the [joint distribution](@pds:def-joint-distribution):
+
+$$
+\ba
+\pf{\tilde{\Predvar} = \predvar, \Outvar = \outvar}
+&= \condp{\tilde{\Predvar} = \predvar}{\Outvar = \outvar} \pf{\Outvar = \outvar}
+\\ &\quad \text{(multiplication rule)}
+\\ &= \condp{\Predvar = \predvar}{\Outvar = \outvar} \pf{\Outvar = \outvar}
+\\ &\quad \text{(same conditional distribution)}
+\\ &= \pf{\Predvar = \predvar, \Outvar = \outvar}
+\\ &\quad \text{(multiplication rule)}
+\ea
+$$ {#eq-prf-impute-same-joint}
+
+The pair $\tilde{\Predvar}$ and $\Outvar$ has the same joint distribution as the pair $\Predvar$ and $\Outvar$.
+The two pairs therefore have the same [covariance](@pds:def-cov),
+and the two predictors have the same [variance](@pds:def-variance).
+The [slope](#def-population-slope) divides the covariance by the variance,
+so the two slopes are equal.
+
+:::
