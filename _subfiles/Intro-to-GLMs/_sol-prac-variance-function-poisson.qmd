@@ -20,6 +20,6 @@ V(\mean)
 \ea
 $$ {#eq-prac-variance-function-poisson}
 
-A sample of counts shows [overdispersion](#def-overdispersion) when its variance exceeds its mean by more than chance explains. <!-- check-forward-crossrefs: allow: this note only names a problem that a later chapter covers -->
+A [sample](@sds:def-sample) of [counts](@sds:def-count) shows [overdispersion](#def-overdispersion) when its variance exceeds its mean by more than chance explains. <!-- check-forward-crossrefs: allow: this note only names a problem that a later chapter covers -->
 
 :::

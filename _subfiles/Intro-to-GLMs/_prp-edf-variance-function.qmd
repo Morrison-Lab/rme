@@ -3,7 +3,7 @@
 #### The variance is the dispersion parameter times the variance function
 
 If the [distribution](@pds:def-distribution) of $\Outvar$ satisfies the conditions of @thm-edf-mean-variance,
-then its [variance](@pds:def-variance) is
+then its [variance](@pds:def-variance) $\Varf{\Outvar}$ is
 the [dispersion parameter](#def-dispersion-parameter) $\phi$
 times the [variance function](#def-variance-function) $V$ at the [mean](@pds:def-expectation) $\mean$
 [@dunn2018generalized, p. 216]:
