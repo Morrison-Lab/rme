@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 5:39:12 (UTC)
+Last modified: 2026-12-30: 5:53:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1112,7 +1112,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 >
 > The [saturated model](#def-saturated-model)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is not needed.
 
-Because $\sigma^2$ is unknown and must be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), we compare two [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) Gaussian models with an [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test), which is exact under Gaussian assumptions. [Theorem 2.3](#thm-partial-F-from-deviance) writes its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in terms of $D_1 - D_2$, with the two models numbered 0 and 1 there.
+Because $\sigma^2$ is unknown and must be [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), we compare two [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) Gaussian models with an [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test), which is exact under Gaussian assumptions. [Theorem 2.3](#thm-partial-F-from-deviance) gives its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in terms of $D_1 - D_2$, with the two models numbered 0 and 1 there.
 
 In R, [`deviance()`](https://rdrr.io/r/stats/deviance.html) applied to an `lm` object returns the **[RSS](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)**. It does not subtract $\operatorname{RSS}_{\text{sat}}$ or divide by $\hat{\sigma}^2$:
 
