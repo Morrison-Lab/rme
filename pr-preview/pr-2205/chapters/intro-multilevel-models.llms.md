@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:38:04 (UTC)
+Last modified: 2026-12-30: 23:01:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2531,7 +2531,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \end{aligned}
 > \tag{5.7}$$
 >
-> The first [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) uses [Proposition 5.1](#prp-group-odds) for both [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
+> The first line of [Equation 5.7](#eq-within-group-or-proof) uses [Proposition 5.1](#prp-group-odds) for both [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
 > **NOTE:**
 >
