@@ -781,7 +781,7 @@
    "kind": "def",
    "title": "Fitted value",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/Linear-models-overview#def-lm-general-form",
@@ -801,7 +801,17 @@
    "kind": "def",
    "title": "Predicted value",
    "external": false,
-   "position": 9
+   "position": 11
+  },
+  {
+   "id": "rme/Linear-models-overview#prp-linreg-loglik-i",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "prp-linreg-loglik-i",
+   "kind": "prp",
+   "title": "The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/Linear-models-overview#prp-predicted-value-linear",
@@ -811,7 +821,7 @@
    "kind": "prp",
    "title": "The predicted value of a linear regression model is a linear combination of the covariate values",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/Linear-models-overview#thm-intxn-two-readings",
@@ -831,7 +841,7 @@
    "kind": "thm",
    "title": "The maximum likelihood estimate of the linear regression coefficients solves the normal equations",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-hess",
@@ -840,6 +850,16 @@
    "div": "thm-linreg-hess",
    "kind": "thm",
    "title": "The linear regression Hessian is minus the transposed design matrix times the design matrix, divided by the residual variance",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "rme/Linear-models-overview#thm-linreg-loglik",
+   "site": "rme",
+   "page": "Linear-models-overview",
+   "div": "thm-linreg-loglik",
+   "kind": "thm",
+   "title": "The linear regression log-likelihood is a constant minus the sum of squared errors, divided by twice the residual variance",
    "external": false,
    "position": 6
   },
@@ -851,7 +871,7 @@
    "kind": "thm",
    "title": "The linear regression score function is the transposed design matrix times the error vector, divided by the residual variance",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "rme/Linear-models-overview#thm-linreg-var-mle",
@@ -861,7 +881,7 @@
    "kind": "thm",
    "title": "The maximum likelihood estimate of the residual variance is the residual sum of squares divided by the number of observations",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "rme/additive-hazards-models#def-aalen-est",
@@ -1021,7 +1041,7 @@
    "kind": "cor",
    "title": "Odds are equal exactly when probabilities are equal",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/binary-outcome-associations#cor-inverse-odds-nonevent",
@@ -1031,7 +1051,7 @@
    "kind": "cor",
    "title": "One plus odds in terms of non-event probability",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/binary-outcome-associations#cor-invodds-odds-inv",
@@ -1041,7 +1061,7 @@
    "kind": "cor",
    "title": "Inverse-odds function inverts the odds function",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/binary-outcome-associations#cor-invodds-pi",
@@ -1051,7 +1071,7 @@
    "kind": "cor",
    "title": "The probability is the inverse-odds function of the odds",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/binary-outcome-associations#cor-logodds-logit",
@@ -1061,7 +1081,7 @@
    "kind": "cor",
    "title": "The log-odds is the logit of the probability",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "rme/binary-outcome-associations#cor-odds-neg",
@@ -1071,7 +1091,7 @@
    "kind": "cor",
    "title": "The odds of a non-event are the reciprocal of the event's probability, minus 1",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/binary-outcome-associations#cor-oddsf-to-odds",
@@ -1081,7 +1101,7 @@
    "kind": "cor",
    "title": "The odds are the odds function of the probability",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/binary-outcome-associations#def-OR",
@@ -1091,7 +1111,7 @@
    "kind": "def",
    "title": "Odds ratio",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/binary-outcome-associations#def-RD",
@@ -1131,7 +1151,7 @@
    "kind": "def",
    "title": "Conditional odds",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/binary-outcome-associations#def-control-group",
@@ -1151,7 +1171,7 @@
    "kind": "def",
    "title": "Disease odds ratio",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/binary-outcome-associations#def-expit",
@@ -1161,7 +1181,7 @@
    "kind": "def",
    "title": "expit function, logistic function, inverse-logit function",
    "external": false,
-   "position": 43
+   "position": 44
   },
   {
    "id": "rme/binary-outcome-associations#def-exposure-OR",
@@ -1171,7 +1191,7 @@
    "kind": "def",
    "title": "Exposure odds ratio",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/binary-outcome-associations#def-inv-odds",
@@ -1181,7 +1201,7 @@
    "kind": "def",
    "title": "inverse odds function",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/binary-outcome-associations#def-logit-fn",
@@ -1191,7 +1211,7 @@
    "kind": "def",
    "title": "logit function",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/binary-outcome-associations#def-logodds",
@@ -1201,7 +1221,7 @@
    "kind": "def",
    "title": "log-odds",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/binary-outcome-associations#def-odds",
@@ -1211,7 +1231,7 @@
    "kind": "def",
    "title": "Odds",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/binary-outcome-associations#def-odds-fn",
@@ -1221,7 +1241,17 @@
    "kind": "def",
    "title": "Odds function",
    "external": false,
-   "position": 13
+   "position": 14
+  },
+  {
+   "id": "rme/binary-outcome-associations#def-reference-prob",
+   "site": "rme",
+   "page": "binary-outcome-associations",
+   "div": "def-reference-prob",
+   "kind": "def",
+   "title": "Reference probability, baseline probability",
+   "external": false,
+   "position": 7
   },
   {
    "id": "rme/binary-outcome-associations#def-risk-epi",
@@ -1251,7 +1281,7 @@
    "kind": "lem",
    "title": "The inverse odds are the reciprocal of 1 plus the reciprocal odds",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/binary-outcome-associations#lem-odds-from-logodds",
@@ -1261,7 +1291,7 @@
    "kind": "lem",
    "title": "The odds are the exponential of the log-odds",
    "external": false,
-   "position": 41
+   "position": 42
   },
   {
    "id": "rme/binary-outcome-associations#lem-one-minus-odds-inv",
@@ -1271,7 +1301,7 @@
    "kind": "lem",
    "title": "The probability of a non-event is one over one plus the odds",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/binary-outcome-associations#prp-null-equivalence",
@@ -1281,7 +1311,7 @@
    "kind": "prp",
    "title": "Two risks are equal exactly when their difference is 0, their ratio is 1, and their odds ratio is 1",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/binary-outcome-associations#thm-2x2-or",
@@ -1291,7 +1321,7 @@
    "kind": "thm",
    "title": "The estimated odds ratio in a two-by-two table is $ad/(bc)$",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/binary-outcome-associations#thm-conditional-OR-swap",
@@ -1301,7 +1331,7 @@
    "kind": "thm",
    "title": "Swapping the outcome and the condition does not change a conditional odds ratio",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/binary-outcome-associations#thm-est-odds",
@@ -1311,7 +1341,7 @@
    "kind": "thm",
    "title": "The estimated odds are the number of events divided by the number of non-events",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/binary-outcome-associations#thm-expit-expressions",
@@ -1321,7 +1351,7 @@
    "kind": "thm",
    "title": "The expit function has two equivalent expressions",
    "external": false,
-   "position": 44
+   "position": 45
   },
   {
    "id": "rme/binary-outcome-associations#thm-expit-prob-logodds",
@@ -1331,7 +1361,7 @@
    "kind": "thm",
    "title": "The probability of an event is the expit of its log-odds",
    "external": false,
-   "position": 45
+   "position": 46
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-expit",
@@ -1341,7 +1371,7 @@
    "kind": "thm",
    "title": "The expit function is the inverse of the logit function",
    "external": false,
-   "position": 46
+   "position": 47
   },
   {
    "id": "rme/binary-outcome-associations#thm-logit-function",
@@ -1351,7 +1381,7 @@
    "kind": "thm",
    "title": "The logit function is the log of the probability divided by one minus the probability",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "rme/binary-outcome-associations#thm-logodds-pi",
@@ -1361,7 +1391,7 @@
    "kind": "thm",
    "title": "The log-odds is the logarithm of the probability divided by one minus the probability",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-minus-probs",
@@ -1371,7 +1401,7 @@
    "kind": "thm",
    "title": "The odds minus the probability is the squared probability divided by 1 minus the probability",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-simplified",
@@ -1381,7 +1411,7 @@
    "kind": "thm",
    "title": "The odds are the reciprocal of the reciprocal probability minus 1",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/binary-outcome-associations#thm-odds-to-prob",
@@ -1391,7 +1421,7 @@
    "kind": "thm",
    "title": "The probability is the odds divided by 1 plus the odds",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/binary-outcome-associations#thm-or-ratio-ratio",
@@ -1401,7 +1431,7 @@
    "kind": "thm",
    "title": "An odds ratio is a ratio of ratios of probabilities",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/binary-outcome-associations#thm-or-swap",
@@ -1411,7 +1441,7 @@
    "kind": "thm",
    "title": "Swapping the outcome and the condition does not change an odds ratio",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-from-logodds",
@@ -1421,7 +1451,7 @@
    "kind": "thm",
    "title": "The probability of an event is a function of its log-odds",
    "external": false,
-   "position": 42
+   "position": 43
   },
   {
    "id": "rme/binary-outcome-associations#thm-prob-to-odds",
@@ -1431,7 +1461,7 @@
    "kind": "thm",
    "title": "The odds are the probability divided by 1 minus the probability",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/binary-outcome-associations#thm-rare-disease-or-rr",
@@ -1441,7 +1471,7 @@
    "kind": "thm",
    "title": "The odds ratio is the risk ratio times a correction factor",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/binary-outcome-associations#thm-rd-switch-ref",
@@ -1451,7 +1481,7 @@
    "kind": "thm",
    "title": "Switching the reference group changes the sign of a risk difference",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/binary-outcome-associations#thm-rr-switch-ref",
@@ -1461,7 +1491,7 @@
    "kind": "thm",
    "title": "Switching the reference group inverts a risk ratio",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/binary-outcome-associations#thm-rrd-switch-ref",
@@ -1471,7 +1501,7 @@
    "kind": "thm",
    "title": "Switching the reference group inverts one plus the relative risk difference",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/binary-outcome-associations#thm-rrd-vs-rr",
@@ -8490,6 +8520,22 @@
    "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
+   "rme/Linear-models-overview#prp-linreg-loglik-i",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#prp-linreg-loglik-i",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Linear-models-overview#prp-linreg-loglik-i",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Linear-models-overview#prp-linreg-loglik-i",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
    "rme/Linear-models-overview#prp-predicted-value-linear",
    "rme/Linear-models-overview#def-predicted-value"
   ],
@@ -8532,6 +8578,22 @@
   [
    "rme/Linear-models-overview#thm-linreg-hess",
    "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-loglik",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-loglik",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-loglik",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/Linear-models-overview#thm-linreg-loglik",
+   "rme/Linear-models-overview#prp-linreg-loglik-i"
   ],
   [
    "rme/Linear-models-overview#thm-linreg-score",

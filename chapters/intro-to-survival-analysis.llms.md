@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 4:25:06 (UTC)
+Last modified: 2026-12-30: 5:32:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2169,7 +2169,7 @@ Suppose that $T$ has an [exponential distribution](https://morrison-lab.github.i
 
 - The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathbb{f}(t) = {\lambda}\text{e}^{-{\lambda}t}$ ([Example 4.1](#exm-exp-pdf)).
 - The [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) is ${\mathbb{F}\mathopen{}\left(t\right)\mathclose{}} = 1 - \text{e}^{-{\lambda}t}$.
-- The [survival function](#def-surv-fn) is ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-{\lambda}t}$ (**?@exm-exp-survfn**).
+- The [survival function](#def-surv-fn) is ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = \text{e}^{-{\lambda}t}$ ([Example 4.3](#exm-exp-survf)).
 - The [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function is ${\operatorname{log}\mathopen{}\left\{{\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} = -{\lambda}t$.
 - The [hazard function](#def-hazard) is ${\mathbb{h}}(t) = {\lambda}$ ([Example 4.14](#exm-exp-haz)).
 - The logarithm of the density is ${\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}} - {\lambda}t$.
