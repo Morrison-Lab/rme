@@ -58,8 +58,8 @@ Specific problems include:
   (the [family-wise error rate](@sds:def-fwer)).
 - **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have
   overstated estimated effects,
-  because we select those that appear large by chance,
-  as @thm-testimation-bias shows.
+  because we select those that appear large by chance.
+  This section defines this bias next and proves its direction.
 - **Biased CIs**: confidence intervals are too narrow
   because they do not account for model uncertainty.
 

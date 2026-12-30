@@ -21,7 +21,9 @@ reported_digits <- c(0, 3, 2, 2, 2)
 knitr::kable(reported, digits = reported_digits, col.names = reported_columns)
 ```
 
-[Testimation bias](#def-testimation-bias) of an [estimate](@sds:def-estimate) that has a [Gaussian distribution](@pds:def-normal) and is reported only if it is greater than 1.96 [standard errors](@sds:def-SE).
+[Testimation bias](#def-testimation-bias) of an [estimate](@sds:def-estimate) with a [Gaussian distribution](@pds:def-normal).
+The estimate is reported
+only if it is greater than 1.96 [standard errors](@sds:def-SE).
 All values except the [probability](@pds:def-probability) and the [ratio](@mds:def-ratio) are in standard errors.
 
 :::

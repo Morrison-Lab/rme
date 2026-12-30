@@ -4,8 +4,8 @@
 
 <!-- no-figure: the example computes one number from three others -->
 
-Suppose that the [estimate](@sds:def-estimate) of a [coefficient](#def-linear-predictor) $\ecoef{\predvar}$ has a [Gaussian distribution](@pds:def-normal),
-and that the true value $\regcoef_{\predvar}$ is [one standard error](@sds:def-SE).
+Suppose that the [estimate](@sds:def-estimate) of a [coefficient](#def-linear-predictor) $\ecoef{\predvar}$ has a [Gaussian distribution](@pds:def-normal).
+Suppose also that the true value $\regcoef_{\predvar}$ is [one standard error](@sds:def-SE) above 0.
 In units of the [standard error](@sds:def-SE):
 
 $$
@@ -13,8 +13,8 @@ $$
 $$ {#eq-exm-testimation-bias-model}
 
 The [predictor](#def-predictors) stays in the model
-only if $\ecoef{\predvar}$ is greater than 1.96,
-which makes it [significantly](@sds:def-significance-level) greater than 0.
+only if $\ecoef{\predvar}$ is greater than 1.96.
+Such an estimate is [significantly](@sds:def-significance-level) greater than 0.
 
 ```{r}
 #| label: testimation-bias
@@ -31,7 +31,7 @@ kept_one
 
 The [estimates](@sds:def-estimate) that pass this [test](@sds:sec-hypothesis-tests) have the [mean](@pds:def-expectation) `r sprintf("%.2f", kept_one)`,
 although the true value is 1.
-The [testimation bias](#def-testimation-bias) is `r sprintf("%.2f", kept_one - 1)` standard errors:
-the reported coefficient is, on average, about `r sprintf("%.1f", kept_one)` times the true one.
+The [testimation bias](#def-testimation-bias) is `r sprintf("%.2f", kept_one - 1)` standard errors.
+The reported coefficient is, on average, about `r sprintf("%.1f", kept_one)` times the true one.
 
 :::
