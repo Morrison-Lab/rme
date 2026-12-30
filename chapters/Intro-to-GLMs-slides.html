@@ -1973,32 +1973,107 @@ Figure&nbsp;19: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 
 </section><section class="slide level2"><p>So far, we have seen models for Gaussian distributions that vary across subpopulations, and distributions for single populations. A <a href="#/def-glm">GLM</a> combines the two: it describes how a non-Gaussian distribution varies across subpopulations. The <a href="#/def-link-function">link function</a> is the piece that makes this work.</p>
 </section><section class="slide level2"><div id="exr-why-link" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5</strong></span> Suppose the outcome is a count or a binary variable. Why not model the mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> as a linear function of the covariates, as in a Gaussian model?</p>
+<p><span class="theorem-title"><strong>Exercise 5</strong></span> Suppose that the <a href="#/def-outcome">outcome</a> is a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> or a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary variable</a>.</p>
+<p>Explain why we do not model the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> as a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear function</a> of the <a href="#/def-predictors">covariates</a>, as in a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> model.</p>
 </div>
 </section><section class="slide level2"><div id="sol-why-link" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>A straight line for <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms (<a href="#/def-interaction" class="quarto-xref">Definition&nbsp;11</a>) until the fitted curve stays in range, but that is hard to get right.</p>
-<p>The link function offers a simpler route. We add all the covariate terms together first, to get the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, and then transform once, with the inverse link <span class="math inline">\(g^{-1}\)</span>. The link <span class="math inline">\(g\)</span> relates the mean to the linear predictor: <span class="math inline">\(g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. Applying <span class="math inline">\(g^{-1}\)</span> to both sides gives:</p>
-<p><span id="eqn-88e62921" class="equation-anchor-auto"><span class="math display">\[\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\]</span></span></p>
-<p>Choosing the inverse link guarantees the model structure we want:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>A straight line for the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> can take values that are impossible for the mean of the <a href="#/def-outcome">outcome</a>: it can <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">predict</a> a negative <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a>, or a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> below 0 or above 1. We could try to repair this by transforming each <a href="#/def-predictors">covariate</a> separately and adding <a href="#/def-interaction-term">interaction terms</a> until the curve of the model takes only possible values, but that is hard to get right.</p>
+<p>The <a href="#/def-link-function">link function</a> offers a simpler route. We add all the covariate terms together first, to get the <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>, and then transform once, with the <a href="#/def-inverse-link">inverse link function</a> <span class="math inline">\({g^{-1}}\)</span>. The link function <span class="math inline">\(g\)</span> relates the mean to the linear predictor:</p>
+<p><span id="eq-why-link-forward"><span class="math display">\[
+{g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+\tag{27}\]</span></span></p>
+<p>Applying <span class="math inline">\({g^{-1}}\)</span> to both sides gives:</p>
+<p><span id="eq-why-link-inverse"><span class="math display">\[
+\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
+\tag{28}\]</span></span></p>
+<p>Choosing the inverse link function guarantees the model structure that we want:</p>
 <ul>
-<li>with the log link, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} &gt; 0\)</span>, so a mean count is never negative;</li>
-<li>with the logit link, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))\)</span> lies in <span class="math inline">\((0, 1)\)</span>, so a probability is never below 0 or above 1.</li>
+<li>With the <a href="#/def-link-function">log link</a>, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span> is positive, so a mean count is never negative.</li>
+<li>With the <a href="#/def-link-function">logit link</a>, <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span> lies between 0 and 1, so a probability is never below 0 or above 1.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="prp-mean-slope-inverse-link" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (The slope of the mean is the coefficient times the derivative of the inverse link)</strong></span> In a <a href="#/def-glm">generalized linear model</a>, let <span class="math inline">\(\mu= {{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> of the <a href="#/def-outcome">outcome</a>, where the <a href="#/def-inverse-link">inverse link function</a> <span class="math inline">\({g^{-1}}\)</span> is <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable</a> and <span class="math inline">\(\eta\)</span> is the <a href="#/def-linear-predictor">linear predictor</a>. Suppose that the <a href="#/def-predictors">covariate</a> <span class="math inline">\(x_j\)</span> appears in the linear predictor only in the term <span class="math inline">\(\beta_j x_j\)</span>. Then the <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> of the mean with respect to <span class="math inline">\(x_j\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> the inverse link function times the <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span>:</p>
+<p><span id="eq-mean-slope-inverse-link"><span class="math display">\[
+\frac{\partial \mu}{\partial x_j} = \frac{d \mu}{d \eta} \cdot\beta_j
+\tag{29}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> depends on <span class="math inline">\(x_j\)</span> only through the <a href="#/def-linear-predictor">linear predictor</a>:</p>
+<p><span id="eq-mean-slope-inverse-link-proof"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \mu}{\partial x_j}
+&amp;= \frac{d \mu}{d \eta} \cdot\frac{\partial \eta}{\partial x_j}
+&amp;&amp; \text{(chain rule)}
+\\
+&amp;= \frac{d \mu}{d \eta} \cdot\beta_j
+&amp;&amp; \text{(only } \beta_j x_j \text{ depends on } x_j \text{)}
+\end{aligned}
+\tag{30}\]</span></span></p>
+<p>The first step is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-mean-slope-links" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22 (Slopes of the mean under the identity and log links)</strong></span> &nbsp;</p>
+<!-- no-figure: the example differentiates two functions and evaluates each at one point -->
+<p>With the <a href="#/def-link-function">identity link</a>, the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> is the <a href="#/def-linear-predictor">linear predictor</a>, <span class="math inline">\(\mu= \eta\)</span>. <a href="#/prp-mean-slope-inverse-link" class="quarto-xref">Proposition&nbsp;1</a> then gives the same <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> at every <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>:</p>
+<p><span id="eq-mean-slope-identity"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \mu}{\partial x_j}
+&amp;= 1 \cdot\beta_j
+&amp;&amp; \text{(derivative of } \mu= \eta\text{)}
+\\
+&amp;= \beta_j
+&amp;&amp; \text{(multiply by 1)}
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>With the <a href="#/def-link-function">log link</a>, the mean is <span class="math inline">\(\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>. Its slope is the mean times the <a href="#/def-linear-predictor">coefficient</a>:</p>
+<p><span id="eq-mean-slope-log"><span class="math display">\[
+\begin{aligned}
+\frac{\partial \mu}{\partial x_j}
+&amp;= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot\beta_j
+&amp;&amp; \text{(derivative of } \mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
+\\
+&amp;= \mu\cdot\beta_j
+&amp;&amp; \text{(} {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} = \mu\text{)}
+\end{aligned}
+\tag{32}\]</span></span></p>
+<p>For example, suppose that the coefficient is <span class="math inline">\(\beta_j = 0.5\)</span> in a model with a log link:</p>
+<ul>
+<li>
+<strong>Mean of 2:</strong> the slope is 1 per unit of <span class="math inline">\(x_j\)</span>.</li>
+<li>
+<strong>Mean of 10:</strong> the slope is 5 per unit of <span class="math inline">\(x_j\)</span>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-link-slope-interpretation" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Slopes under a non-identity link). </span>With a non-identity link, interpreting a slope gets harder. A coefficient <span class="math inline">\(\beta_j\)</span> is the change in <span class="math inline">\(g(\mu)\)</span> per unit change in <span class="math inline">\(x_j\)</span>, not the change in <span class="math inline">\(\mu\)</span>. Even without any interaction terms (<a href="#/def-interaction" class="quarto-xref">Definition&nbsp;11</a>), the change in <span class="math inline">\(\mu\)</span> per unit change in <span class="math inline">\(x_j\)</span> depends on the values of the other covariates, because <span class="math inline">\(g^{-1}\)</span> is not linear.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Slopes under a non-identity link). </span>With a non-identity link, interpreting a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> gets harder. A <a href="#/def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the change in <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}}\)</span> per unit change in the <a href="#/def-predictors">covariate</a> <span class="math inline">\(x_j\)</span>, not the change in the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span>. Even without any <a href="#/def-interaction-term">interaction terms</a>, the change in <span class="math inline">\(\mu\)</span> per unit change in <span class="math inline">\(x_j\)</span> depends on the values of the other covariates, because the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{d \mu}{d \eta}\)</span> in <a href="#/eq-mean-slope-inverse-link" class="quarto-xref">Equation&nbsp;29</a> depends on the whole <a href="#/def-linear-predictor">linear predictor</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-link-slope-numeric" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (A logistic model with no interaction)</strong></span> Suppose the mean <span class="math inline">\(\mu\)</span> of a binary outcome, which is its probability, satisfies <span class="math inline">\(\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z\)</span>, with <span class="math inline">\(z \in \{0, 1\}\)</span>. The coefficient of <span class="math inline">\(x\)</span> is the same at both values of <span class="math inline">\(z\)</span>, so the odds ratio for a one-unit increase in <span class="math inline">\(x\)</span> is <span class="math inline">\(e^1\)</span> at both values of <span class="math inline">\(z\)</span>. The code below computes the change in probability for the same increase in <span class="math inline">\(x\)</span>, from <span class="math inline">\(x = 0\)</span> to <span class="math inline">\(x = 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 23 (A logistic model with no interaction)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers, so there is no curve or data to plot -->
+<p>Suppose that the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> of a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a>, which is its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>, satisfies</p>
+<p><span id="eq-link-slope-numeric"><span class="math display">\[
+{\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}} = -2 + 1 \cdot x+ 1.5 \cdot z
+\tag{33}\]</span></span></p>
+<p>where the <a href="#/def-predictors">covariate</a> <span class="math inline">\(z\)</span> is 0 or 1. The <a href="#/def-linear-predictor">coefficient</a> of <span class="math inline">\(x\)</span> is the same at both values of <span class="math inline">\(z\)</span>, so the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> for a one-unit increase in <span class="math inline">\(x\)</span> is <span class="math inline">\(\text{e}^{1}\)</span> at both values of <span class="math inline">\(z\)</span>. <!-- check-forward-crossrefs: allow: a later chapter defines the odds ratio; this example only says that it does not change --> This code computes the change in probability for the same increase in <span class="math inline">\(x\)</span>, from <span class="math inline">\(x= 0\)</span> to <span class="math inline">\(x= 1\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>risk_diff <span class="ot">&lt;-</span> <span class="cf">function</span>(z) {</span>
 <span id="cb26-2"><a aria-label="2"></a>  <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z) <span class="sc">-</span> <span class="fu">plogis</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">*</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> z)</span>
 <span id="cb26-3"><a aria-label="3"></a>}</span>
 <span id="cb26-4"><a aria-label="4"></a>rd0 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">0</span>)</span>
-<span id="cb26-5"><a aria-label="5"></a>rd1 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb26-5"><a aria-label="5"></a>rd1 <span class="ot">&lt;-</span> <span class="fu">risk_diff</span>(<span class="dv">1</span>)</span>
+<span id="cb26-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">z0 =</span> rd0, <span class="at">z1 =</span> rd1)</span>
+<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt;       z0       z1 </span></span>
+<span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt; 0.149738 0.244919</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>For <span class="math inline">\(z = 0\)</span>, the probability rises by 0.15; for <span class="math inline">\(z = 1\)</span>, it rises by 0.245. The odds ratio is the same in both subgroups, but the difference in probabilities is not.</p>
+<ul>
+<li>
+<strong>Covariate <span class="math inline">\(z\)</span> is 0:</strong> the probability rises by 0.15.</li>
+<li>
+<strong>Covariate <span class="math inline">\(z\)</span> is 1:</strong> the probability rises by 0.245.</li>
+</ul>
+<p>The odds ratio is the same in both subgroups, <!-- check-forward-crossrefs: allow: a later chapter defines the odds ratio; this example only says that it does not change --> but the change in probability is not.</p>
 </div>
 </section><section class="slide level2"><p>Each <a href="#/def-outcome-distribution">outcome distribution</a> also singles out one <a href="#/def-link-function">link function</a>. The <a href="../chapters/canonical-links.html">Canonical Links</a> chapter shows which one, and why.</p>
 </section></section><section><section id="sec-glm-fitting" class="title-slide slide level1 center" data-number="9"><h1>
@@ -2028,7 +2103,7 @@ Figure&nbsp;19: Mean of the <a href="#/def-outcome">outcome</a> against <span cl
 </ol>
 </blockquote>
 </section><section class="slide level2 scrollable"><div id="exm-chronic-eda" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Exploring the chronic medical conditions data)</strong></span> Table 2.1 of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a></span> reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.</p>
+<p><span class="theorem-title"><strong>Example 24 (Exploring the chronic medical conditions data)</strong></span> Table 2.1 of <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.2.1]</a></span> reports the number of chronic medical conditions for 26 women living in a town and 23 women living in the country, all attending general practitioners. We will carry this dataset through all four steps of the model fitting process.</p>
 <p><a href="#/tbl-chronic-variables" class="quarto-xref">Table&nbsp;5</a> lists the variables.</p>
 <div id="tbl-chronic-variables" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chronic-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2151,7 +2226,7 @@ Figure&nbsp;20: Numbers of women who reported each number of chronic medical con
 <span class="header-section-number">9.2</span> Step 1: Model specification</h2>
 <p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.2]</a></span> describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a <a href="#/def-glm">generalized linear model</a>, those two parts are the three components in the solution to <a href="#/exr-glm-structure" class="quarto-xref">Exercise&nbsp;4</a>: an outcome distribution, a <a href="#/def-linear-predictor">linear predictor</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and a <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span> with <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \eta\)</span>. We state a model as an <a href="../chapters/common-mistakes.html#def-equation-cascade">equation cascade</a> <!-- check-forward-crossrefs: allow: the next line says where the definition is --> (defined on the Common Mistakes page), with one line for each part.</p>
 </section><section class="slide level2"><div id="exm-chronic-spec" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#/exm-chronic-eda" class="quarto-xref">Example&nbsp;23</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log <a href="#/def-link-function">link</a> (which is also its <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a>): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page --></p>
+<p><span class="theorem-title"><strong>Example 25 (Specifying a model for the chronic medical conditions data)</strong></span> The outcome in <a href="#/exm-chronic-eda" class="quarto-xref">Example&nbsp;24</a> is a count with no fixed upper limit, so a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> is a natural first choice. Since a Poisson mean must be positive, we pair the Poisson distribution with the log <a href="#/def-link-function">link</a> (which is also its <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a>): <!-- check-forward-crossrefs: allow: an aside that names the topic of the canonical links page --></p>
 <!-- no-figure: this example only writes down the model, before anything is estimated -->
 <p><span id="eq-chronic-spec"><span class="math display">\[
 \begin{aligned}
@@ -2164,7 +2239,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 \eta_i &amp;\stackrel{\text{def}}{=}\beta_0 + \beta_1 x_i
 &amp;&amp; \text{(linear predictor)}
 \end{aligned}
-\tag{27}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <p>There is one such set of equations for each of the 49 women. The <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_i\)</span> is 1 for country women and 0 for town women.</p>
 <p>Under this model, the mean number of conditions is <span class="math inline">\(\mu_{\text{town}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\)</span> for town women and <span class="math inline">\(\mu_{\text{country}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}\)</span> for country women. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two group <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> is</p>
 <p><span id="eq-chronic-mean-ratio"><span class="math display">\[
@@ -2179,13 +2254,13 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
 &amp;&amp; \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{35}\]</span></span></p>
 </div>
 </section><section id="step-2-parameter-estimation" class="slide level2" data-number="9.3"><h2>
 <span class="header-section-number">9.3</span> Step 2: Parameter estimation</h2>
 <p><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.3]</a></span> describes the next step as estimating the model’s parameters, for example by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a> or by <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">least squares</a>. The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.</p>
 </section><section class="slide level2"><div id="exm-chronic-mle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Maximum likelihood estimates for the chronic medical conditions model)</strong></span> Let <span class="math inline">\(n_{\text{town}} \stackrel{\text{def}}{=}26\)</span> and <span class="math inline">\(n_{\text{country}} \stackrel{\text{def}}{=}23\)</span> be the group sizes, and let <span class="math inline">\({\bar{y}}_{\text{town}}\)</span> and <span class="math inline">\({\bar{y}}_{\text{country}}\)</span> be the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample means</a>. For the model in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;24</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is</p>
+<p><span class="theorem-title"><strong>Example 26 (Maximum likelihood estimates for the chronic medical conditions model)</strong></span> Let <span class="math inline">\(n_{\text{town}} \stackrel{\text{def}}{=}26\)</span> and <span class="math inline">\(n_{\text{country}} \stackrel{\text{def}}{=}23\)</span> be the group sizes, and let <span class="math inline">\({\bar{y}}_{\text{town}}\)</span> and <span class="math inline">\({\bar{y}}_{\text{country}}\)</span> be the group <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample means</a>. For the model in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;25</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is</p>
 <p><span id="eq-chronic-loglik"><span class="math display">\[
 \begin{aligned}
 {\ell\mathopen{}\left(\beta_0, \beta_1\right)\mathclose{}}
@@ -2198,8 +2273,8 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= \sum_{i=1}^{49} \mathopen{}\left[y_i \eta_i - {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right]\mathclose{}
 &amp;&amp; \text{(log link: } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} = \eta_i \text{)}
 \end{aligned}
-\tag{29}\]</span></span></p>
-<p>The <a href="#/def-linear-predictor">linear predictor</a> is <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_i\)</span>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivatives</a> are <span class="math inline">\(\frac{\partial \eta_i}{\partial \beta_0} = 1\)</span> and <span class="math inline">\(\frac{\partial \eta_i}{\partial \beta_1} = x_i\)</span>. Differentiating <a href="#/eq-chronic-loglik" class="quarto-xref">Equation&nbsp;29</a> term by term gives the two parts of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a>. The first is</p>
+\tag{36}\]</span></span></p>
+<p>The <a href="#/def-linear-predictor">linear predictor</a> is <span class="math inline">\(\eta_i = \beta_0 + \beta_1 x_i\)</span>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivatives</a> are <span class="math inline">\(\frac{\partial \eta_i}{\partial \beta_0} = 1\)</span> and <span class="math inline">\(\frac{\partial \eta_i}{\partial \beta_1} = x_i\)</span>. Differentiating <a href="#/eq-chronic-loglik" class="quarto-xref">Equation&nbsp;36</a> term by term gives the two parts of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a>. The first is</p>
 <p><span id="eq-chronic-score-intercept"><span class="math display">\[
 \begin{aligned}
 \frac{\partial \ell}{\partial \beta_0}
@@ -2212,7 +2287,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= \sum_{i=1}^{49} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
 &amp;&amp; \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>The second is</p>
 <p><span id="eq-chronic-score-slope"><span class="math display">\[
 \begin{aligned}
@@ -2226,8 +2301,8 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= \sum_{i=1}^{49} x_i {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
 &amp;&amp; \text{(} \mu_i = {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} \text{)}
 \end{aligned}
-\tag{31}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_i\)</span> is 1 for country women and 0 for town women. Setting <a href="#/eq-chronic-score-slope" class="quarto-xref">Equation&nbsp;31</a> to zero gives</p>
+\tag{38}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x_i\)</span> is 1 for country women and 0 for town women. Setting <a href="#/eq-chronic-score-slope" class="quarto-xref">Equation&nbsp;38</a> to zero gives</p>
 <p><span id="eq-chronic-country-mean"><span class="math display">\[
 \begin{aligned}
 0
@@ -2244,7 +2319,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= {\bar{y}}_{\text{country}}
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>Subtracting the second <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equation</a> from the first leaves only the town women, since <span class="math inline">\(1 - x_i = 1\)</span> exactly when woman <span class="math inline">\(i\)</span> lives in the town:</p>
 <p><span id="eq-chronic-town-mean"><span class="math display">\[
 \begin{aligned}
@@ -2262,12 +2337,12 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= {\bar{y}}_{\text{town}}
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{33}\]</span></span></p>
-<p>Taking the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of <a href="#/eq-chronic-town-mean" class="quarto-xref">Equation&nbsp;33</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of the <a href="#/def-linear-predictor">intercept term</a>:</p>
+\tag{40}\]</span></span></p>
+<p>Taking the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> of <a href="#/eq-chronic-town-mean" class="quarto-xref">Equation&nbsp;40</a> gives the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of the <a href="#/def-linear-predictor">intercept term</a>:</p>
 <p><span id="eq-chronic-intercept-mle"><span class="math display">\[
 \hat{\beta}_0 = {\operatorname{log}\mathopen{}\left\{{\bar{y}}_{\text{town}}\right\}\mathclose{}}
-\tag{34}\]</span></span></p>
-<p>Taking the log of <a href="#/eq-chronic-country-mean" class="quarto-xref">Equation&nbsp;32</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the other <a href="#/def-linear-predictor">coefficient</a>:</p>
+\tag{41}\]</span></span></p>
+<p>Taking the log of <a href="#/eq-chronic-country-mean" class="quarto-xref">Equation&nbsp;39</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the other <a href="#/def-linear-predictor">coefficient</a>:</p>
 <p><span id="eq-chronic-slope-mle"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_1
@@ -2280,7 +2355,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{{\bar{y}}_{\text{country}}}{{\bar{y}}_{\text{town}}}\right\}\mathclose{}}
 &amp;&amp; \text{(difference of logs)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>ybar_town <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">0</span>])</span>
 <span id="cb30-2"><a aria-label="2"></a>ybar_country <span class="ot">&lt;-</span> <span class="fu">mean</span>(chronic<span class="sc">$</span>conditions[chronic<span class="sc">$</span>country <span class="sc">==</span> <span class="dv">1</span>])</span>
@@ -2353,9 +2428,9 @@ Figure&nbsp;21: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-chronic-concavity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Checking that the chronic medical conditions estimates are a maximum)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 27 (Checking that the chronic medical conditions estimates are a maximum)</strong></span> &nbsp;</p>
 <!-- no-figure: a sign argument about a matrix, with nothing to plot -->
-<p>To confirm that the estimates in <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;25</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximize</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>, <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">differentiate</a> <a href="#/eq-chronic-score-intercept" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-chronic-score-slope" class="quarto-xref">Equation&nbsp;31</a> once more. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a> applied to <span class="math inline">\(\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}\)</span> gives <span class="math inline">\(\frac{\partial \mu_i}{\partial \beta_0} = \mu_i\)</span> and <span class="math inline">\(\frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are</p>
+<p>To confirm that the estimates in <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;26</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximize</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>, <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">differentiate</a> <a href="#/eq-chronic-score-intercept" class="quarto-xref">Equation&nbsp;37</a> and <a href="#/eq-chronic-score-slope" class="quarto-xref">Equation&nbsp;38</a> once more. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule" class="cross-site-xref">chain rule</a> applied to <span class="math inline">\(\mu_i = {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}\)</span> gives <span class="math inline">\(\frac{\partial \mu_i}{\partial \beta_0} = \mu_i\)</span> and <span class="math inline">\(\frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are</p>
 <p><span id="eq-chronic-second-derivatives"><span class="math display">\[
 \begin{aligned}
 \frac{\partial^2 \ell}{\partial \beta_0^2}
@@ -2370,7 +2445,7 @@ Figure&nbsp;21: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 &amp;= -\sum_{i=1}^{49} x_i^2 \mu_i
 &amp;&amp; \text{(} \frac{\partial \mu_i}{\partial \beta_1} = x_i \mu_i \text{)}
 \end{aligned}
-\tag{36}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \stackrel{\text{def}}{=}{(1, x_i)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\stackrel{\text{def}}{=}{(\beta_0, \beta_1)}^{\top}\)</span>. The three second derivatives are the entries of the <a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian" class="cross-site-xref">Hessian matrix</a>:</p>
 <p><span id="eq-chronic-hessian"><span class="math display">\[
 \begin{aligned}
@@ -2381,7 +2456,7 @@ Figure&nbsp;21: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 &amp;= -\sum_{i=1}^{49} \mu_i \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{2 \times 1} \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}}_{1 \times 2}
 &amp;&amp; \text{(product of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{ and } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \text{)}
 \end{aligned}
-\tag{37}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>For any nonzero <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> with two entries,</p>
 <p><span id="eq-chronic-negative-definite"><span class="math display">\[
 \begin{aligned}
@@ -2395,7 +2470,7 @@ Figure&nbsp;21: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 &amp;&lt; 0
 &amp;&amp; \text{(every } \mu_i &gt; 0 \text{, some } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \neq 0 \text{)}
 \end{aligned}
-\tag{38}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <p>The last step holds because both groups contain women. If <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> were 0 for a town woman and for a country woman, both entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\)</span> would be 0. The log-likelihood is therefore <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave" class="cross-site-xref">strictly concave</a>. The <a href="https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point" class="cross-site-xref">stationary point</a> that solves the two <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> is its unique <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
 </div>
 </section><section id="step-3-checking-model-adequacy" class="slide level2" data-number="9.4"><h2>
@@ -2412,7 +2487,7 @@ Figure&nbsp;21: Contours of the <a href="https://morrison-lab.github.io/sds/intr
 <p>For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> in a <a href="#/def-glm">generalized linear model</a> with <a href="../chapters/canonical-links.html#def-variance-function">variance function</a> <span class="math inline">\(V(\mu)\)</span> <!-- check-forward-crossrefs: allow: the text before this definition gives the two variance functions that this page uses --> and <a href="../chapters/canonical-links.html#def-dispersion-parameter">dispersion parameter</a> <span class="math inline">\(\phi = 1\)</span>, <!-- check-forward-crossrefs: allow: the condition holds for the Poisson and Bernoulli models on this page --> the <strong>Pearson residual</strong> is</p>
 <p><span id="eq-pearson-residual-glm"><span class="math display">\[
 r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
-\tag{39}\]</span></span></p>
+\tag{46}\]</span></span></p>
 <p><span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[17, Ch. 7]</a> and 8</span></p>
 </div>
 </section><section class="slide level2"><div id="def-pearson-chisq-glm" class="theorem definition">
@@ -2430,7 +2505,7 @@ r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
           overflow: hidden!important;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-chronic-pearson" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Pearson residuals for the chronic medical conditions model)</strong></span> One town woman reports 4 conditions. Her <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted mean</a> is the mean of the town women in <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;25</a>, <!-- check-forward-crossrefs: allow: the Linear Models Overview chapter defines this term --> <span class="math inline">\(\hat{\mu}_i = 37/26\)</span>. Her <a href="#/def-pearson-residual-glm">Pearson residual</a> is</p>
+<p><span class="theorem-title"><strong>Example 28 (Pearson residuals for the chronic medical conditions model)</strong></span> One town woman reports 4 conditions. Her <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted mean</a> is the mean of the town women in <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;26</a>, <!-- check-forward-crossrefs: allow: the Linear Models Overview chapter defines this term --> <span class="math inline">\(\hat{\mu}_i = 37/26\)</span>. Her <a href="#/def-pearson-residual-glm">Pearson residual</a> is</p>
 <p><span id="eq-chronic-pearson-resid"><span class="math display">\[
 \begin{aligned}
 r_i
@@ -2446,7 +2521,7 @@ r_i
 &amp;\approx 2.160
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>r_pearson <span class="ot">&lt;-</span> <span class="fu">residuals</span>(chronic_glm, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
 <span id="cb32-2"><a aria-label="2"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>(r_pearson<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -2480,9 +2555,9 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 <span class="header-section-number">9.5</span> Step 4: Inference</h2>
 <p>The final step is inference: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[19, Sec. 2.3.5]</a></span> lists <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval">confidence intervals</a>, <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests">hypothesis tests</a> about the parameters, and interpretation of the results. By <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle">the central limit theorem for MLEs</a>, in large samples <span class="math inline">\(\hat{\beta}\)</span> is approximately Gaussian, with covariance matrix approximated by the inverse of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\)</span>. A 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci">Wald confidence interval</a> for <span class="math inline">\(\beta_j\)</span> is then <span class="math inline">\(\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald statistic</a> <span class="math inline">\(z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> tests <span class="math inline">\(H_0: \beta_j = 0\)</span>.</p>
 </section><section class="slide level2"><div id="exm-chronic-inference" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Comparing town and country women)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 29 (Comparing town and country women)</strong></span> &nbsp;</p>
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
-<p>In <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;25</a>, the fitted means sum to <span class="math inline">\(\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37\)</span> for the town women and <span class="math inline">\(\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21\)</span> for the country women. Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;26</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a> is</p>
+<p>In <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;26</a>, the fitted means sum to <span class="math inline">\(\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37\)</span> for the town women and <span class="math inline">\(\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21\)</span> for the country women. Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;27</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a> is</p>
 <p><span id="eq-chronic-observed-information"><span class="math display">\[
 \begin{aligned}
 \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -2498,7 +2573,7 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 &amp;= \underbrace{\begin{pmatrix}58 &amp; 21 \\ 21 &amp; 21\end{pmatrix}}_{2 \times 2}
 &amp;&amp; \text{(} 37 + 21 = 58 \text{)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{48}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant">determinant</a> is <span class="math inline">\(58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777\)</span>, so its inverse is</p>
 <p><span id="eqn-414436e3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -2525,7 +2600,7 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 &amp;\approx 0.0746
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p>so <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>
@@ -2624,7 +2699,7 @@ Table&nbsp;7: The parts of a statistical analysis
 <p>The two choices that are easiest to confuse are the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model">probability model</a> and the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimation</a> framework. The model says how the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> depend on the parameters. The estimation framework says how we use the data to <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> those parameters. We can fit one model by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs">maximum likelihood</a> or with <a href="https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm">Bayesian</a> methods, and we can use either framework for many models.</p>
 <p>When two analyses of the same data disagree, comparing them part by part shows where they differ.</p>
 </section><section class="slide level2"><div id="exm-analysis-parts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (The parts of the beetle analysis)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 30 (The parts of the beetle analysis)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a list of choices, not a result to plot. -->
 <p>Here are the parts of the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> analysis <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> in <a href="#/fig-beetles4b" class="quarto-xref">Figure&nbsp;9</a>, which uses <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> from <span class="citation" data-cites="bliss1935beetles">Bliss <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>:</p>
 <ul>
@@ -2647,9 +2722,9 @@ Table&nbsp;7: The parts of a statistical analysis
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-change-analysis-part" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Changing one part of the beetle analysis at a time)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 31 (Changing one part of the beetle analysis at a time)</strong></span> &nbsp;</p>
 <!-- no-figure: the results are six numbers, which the table lists. -->
-<p>We start from the analysis in <a href="#/exm-analysis-parts" class="quarto-xref">Example&nbsp;29</a> and change one part at a time.</p>
+<p>We start from the analysis in <a href="#/exm-analysis-parts" class="quarto-xref">Example&nbsp;30</a> and change one part at a time.</p>
 <p>If the <a href="#/def-link-function">link function</a> is <span class="math inline">\(g\)</span>, then the dose that kills a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion">proportion</a> <span class="math inline">\(p\)</span> of the beetles is <span class="math inline">\(10^x\)</span> mg/L, where <span class="math inline">\(x\)</span> solves <span class="math inline">\(g(p) = \beta_0 + \beta_1 x\)</span>:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>lethal_dose <span class="ot">&lt;-</span> <span class="cf">function</span>(b, <span class="at">link =</span> <span class="st">"logit"</span>, <span class="at">p =</span> <span class="fl">0.5</span>) {</span>
@@ -2931,7 +3006,7 @@ Table&nbsp;10: Link functions available in R’s <code><a href="https://rdrr.io/
 </figure>
 </div>
 </section><section class="slide level2"><div id="exm-choose-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Matching outcomes to families and links)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 32 (Matching outcomes to families and links)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a lookup from the type of outcome to a family, with no numbers to draw -->
 <p>Each <a href="#/def-outcome">outcome</a> in <a href="#/tbl-choose-family" class="quarto-xref">Table&nbsp;11</a> calls for a different choice of family and <a href="#/def-link-function">link</a>.</p>
 <div id="tbl-choose-family" class="quarto-float quarto-figure quarto-figure-center">
@@ -2965,7 +3040,7 @@ Table&nbsp;11: Four <a href="#/def-outcome">outcomes</a>, with a suitable family
 <td style="text-align: left;">logit</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">number of chronic medical conditions (<a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;24</a>)</td>
+<td style="text-align: left;">number of chronic medical conditions (<a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;25</a>)</td>
 <td style="text-align: left;">count</td>
 <td style="text-align: left;">Poisson</td>
 <td style="text-align: left;">log</td>
@@ -2981,7 +3056,7 @@ Table&nbsp;11: Four <a href="#/def-outcome">outcomes</a>, with a suitable family
 </div>
 </figure>
 </div>
-<p>For the last outcome, <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> also accepts the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> <a href="#/def-link-function">link</a>, <code>"inverse"</code>, which is the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> family. <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> But the <a href="#/def-link-function">log link</a> keeps the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> positive <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> for every value of the <a href="#/def-linear-predictor">linear predictor</a> and makes <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>, as in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;24</a>.</p>
+<p>For the last outcome, <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> also accepts the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> <a href="#/def-link-function">link</a>, <code>"inverse"</code>, which is the <a href="../chapters/canonical-links.html#def-canonical-link">canonical link</a> of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma</a> family. <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> But the <a href="#/def-link-function">log link</a> keeps the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> positive <!-- check-forward-crossrefs: allow: plain words here; the link leads to the exact definition --> for every value of the <a href="#/def-linear-predictor">linear predictor</a> and makes <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>, as in <a href="#/exm-chronic-spec" class="quarto-xref">Example&nbsp;25</a>.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="co"># the inverse link: from the linear predictor eta to the mean mu</span></span>

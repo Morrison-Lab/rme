@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:48:26 (UTC)
+Last modified: 2026-12-29: 23:58:14 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1442,7 +1442,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 

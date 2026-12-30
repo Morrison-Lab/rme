@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29: 22:48:26 (UTC)
+Last modified: 2026-12-29: 23:58:14 (UTC)
 
 # 1 Introduction
 
@@ -1501,28 +1501,99 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 
 > **NOTE:**
 >
-> **Exercise 8.1** Suppose the outcome is a count or a binary variable. Why not model the mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a linear function of the covariates, as in a Gaussian model?
+> **Exercise 8.1** Suppose that the [outcome](#def-outcome) is a [count](https://morrison-lab.github.io/sds/data.html#def-count) or a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var).
+>
+> Explain why we do not model the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ as a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of the [covariates](#def-predictors), as in a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model.
 
 > **NOTE:**
 >
-> *Solution 8.1*. A straight line for $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can leave the range of the outcome: it can predict a negative count, or a probability below 0 or above 1. We could try to repair this by transforming each covariate separately and adding interaction terms ([Definition 7.11](#def-interaction)) until the fitted curve stays in range, but that is hard to get right.
+> *Solution 8.1*. A straight line for the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ can take values that are impossible for the mean of the [outcome](#def-outcome): it can [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a negative [count](https://morrison-lab.github.io/sds/data.html#def-count), or a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) below 0 or above 1. We could try to repair this by transforming each [covariate](#def-predictors) separately and adding [interaction terms](#def-interaction-term) until the curve of the model takes only possible values, but that is hard to get right.
 >
-> The link function offers a simpler route. We add all the covariate terms together first, to get the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and then transform once, with the inverse link $g^{-1}$. The link $g$ relates the mean to the linear predictor: $g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Applying $g^{-1}$ to both sides gives:
+> The [link function](#def-link-function) offers a simpler route. We add all the covariate terms together first, to get the [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$, and then transform once, with the [inverse link function](#def-inverse-link) ${g^{-1}}$. The link function $g$ relates the mean to the linear predictor:
 >
-> $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = g^{-1}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}$$
+> $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+> \tag{8.1}$$
 >
-> Choosing the inverse link guarantees the model structure we want:
+> Applying ${g^{-1}}$ to both sides gives:
 >
-> - with the log link, $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} > 0$, so a mean count is never negative;
-> - with the logit link, $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{expit}(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))$ lies in $(0, 1)$, so a probability is never below 0 or above 1.
+> $$\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {{g^{-1}}\mathopen{}\left(\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
+> \tag{8.2}$$
+>
+> Choosing the inverse link function guarantees the model structure that we want:
+>
+> - With the [log link](#def-link-function), $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ is positive, so a mean count is never negative.
+> - With the [logit link](#def-link-function), $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{expit}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ lies between 0 and 1, so a probability is never below 0 or above 1.
 
 > **NOTE:**
 >
-> *Remark 8.1* (Slopes under a non-identity link). With a non-identity link, interpreting a slope gets harder. A coefficient $\beta_j$ is the change in $g(\mu)$ per unit change in $x_j$, not the change in $\mu$. Even without any interaction terms ([Definition 7.11](#def-interaction)), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because $g^{-1}$ is not linear.
+> **Proposition 8.1 (The slope of the mean is the coefficient times the derivative of the inverse link)** In a [generalized linear model](#def-glm), let $\mu= {{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}}$ be the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome), where the [inverse link function](#def-inverse-link) ${g^{-1}}$ is [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) and $\eta$ is the [linear predictor](#def-linear-predictor). Suppose that the [covariate](#def-predictors) $x_j$ appears in the linear predictor only in the term $\beta_j x_j$. Then the [partial derivative](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the mean with respect to $x_j$ is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the inverse link function times the [coefficient](#def-linear-predictor) $\beta_j$:
+>
+> $$\frac{\partial \mu}{\partial x_j} = \frac{d \mu}{d \eta} \cdot\beta_j
+> \tag{8.3}$$
 
 > **NOTE:**
 >
-> **Example 8.1 (A logistic model with no interaction)** Suppose the mean $\mu$ of a binary outcome, which is its probability, satisfies $\operatorname{logit}(\mu) = -2 + 1 \cdot x + 1.5 \cdot z$, with $z \in \{0, 1\}$. The coefficient of $x$ is the same at both values of $z$, so the odds ratio for a one-unit increase in $x$ is $e^1$ at both values of $z$. The code below computes the change in probability for the same increase in $x$, from $x = 0$ to $x = 1$.
+> *Proof*. The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) depends on $x_j$ only through the [linear predictor](#def-linear-predictor):
+>
+> $$\begin{aligned}
+> \frac{\partial \mu}{\partial x_j}
+> &= \frac{d \mu}{d \eta} \cdot\frac{\partial \eta}{\partial x_j}
+> && \text{(chain rule)}
+> \\
+> &= \frac{d \mu}{d \eta} \cdot\beta_j
+> && \text{(only } \beta_j x_j \text{ depends on } x_j \text{)}
+> \end{aligned}
+> \tag{8.4}$$
+>
+> The first step is the [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule).
+
+> **NOTE:**
+>
+> **Example 8.1 (Slopes of the mean under the identity and log links)**
+>
+> With the [identity link](#def-link-function), the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) is the [linear predictor](#def-linear-predictor), $\mu= \eta$. [Proposition 8.1](#prp-mean-slope-inverse-link) then gives the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern):
+>
+> $$\begin{aligned}
+> \frac{\partial \mu}{\partial x_j}
+> &= 1 \cdot\beta_j
+> && \text{(derivative of } \mu= \eta\text{)}
+> \\
+> &= \beta_j
+> && \text{(multiply by 1)}
+> \end{aligned}
+> \tag{8.5}$$
+>
+> With the [log link](#def-link-function), the mean is $\mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$. Its slope is the mean times the [coefficient](#def-linear-predictor):
+>
+> $$\begin{aligned}
+> \frac{\partial \mu}{\partial x_j}
+> &= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot\beta_j
+> && \text{(derivative of } \mu= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} \text{)}
+> \\
+> &= \mu\cdot\beta_j
+> && \text{(} {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}} = \mu\text{)}
+> \end{aligned}
+> \tag{8.6}$$
+>
+> For example, suppose that the coefficient is $\beta_j = 0.5$ in a model with a log link:
+>
+> - **Mean of 2:** the slope is 1 per unit of $x_j$.
+> - **Mean of 10:** the slope is 5 per unit of $x_j$.
+
+> **NOTE:**
+>
+> *Remark 8.1* (Slopes under a non-identity link). With a non-identity link, interpreting a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) gets harder. A [coefficient](#def-linear-predictor) $\beta_j$ is the change in ${g\mathopen{}\left(\mu\right)\mathclose{}}$ per unit change in the [covariate](#def-predictors) $x_j$, not the change in the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$. Even without any [interaction terms](#def-interaction-term), the change in $\mu$ per unit change in $x_j$ depends on the values of the other covariates, because the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d \mu}{d \eta}$ in [Equation 8.3](#eq-mean-slope-inverse-link) depends on the whole [linear predictor](#def-linear-predictor).
+
+> **NOTE:**
+>
+> **Example 8.2 (A logistic model with no interaction)**
+>
+> Suppose that the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var), which is its [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), satisfies
+>
+> $${\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}} = -2 + 1 \cdot x+ 1.5 \cdot z
+> \tag{8.7}$$
+>
+> where the [covariate](#def-predictors) $z$ is 0 or 1. The [coefficient](#def-linear-predictor) of $x$ is the same at both values of $z$, so the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) for a one-unit increase in $x$ is $\text{e}^{1}$ at both values of $z$. This code computes the change in probability for the same increase in $x$, from $x= 0$ to $x= 1$.
 >
 > Show R code
 >
@@ -1532,9 +1603,15 @@ So far, we have seen models for Gaussian distributions that vary across subpopul
 > }
 > rd0 <- risk_diff(0)
 > rd1 <- risk_diff(1)
+> c(z0 = rd0, z1 = rd1)
+> #>       z0       z1 
+> #> 0.149738 0.244919
 > ```
 >
-> For $z = 0$, the probability rises by 0.15; for $z = 1$, it rises by 0.245. The odds ratio is the same in both subgroups, but the difference in probabilities is not.
+> - **Covariate** $z$ is 0: the probability rises by 0.15.
+> - **Covariate** $z$ is 1: the probability rises by 0.245.
+>
+> The odds ratio is the same in both subgroups, but the change in probability is not.
 
 Each [outcome distribution](#def-outcome-distribution) also singles out one [link function](#def-link-function). The [Canonical Links](../chapters/canonical-links.llms.md) chapter shows which one, and why.
 

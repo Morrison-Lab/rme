@@ -713,7 +713,7 @@
    "kind": "def",
    "title": "Pearson chi-squared statistic",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/Intro-to-GLMs#def-pearson-residual-glm",
@@ -723,7 +723,7 @@
    "kind": "def",
    "title": "Pearson residual",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/Intro-to-GLMs#def-predictors",
@@ -744,6 +744,16 @@
    "title": "Regression model",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "site": "rme",
+   "page": "Intro-to-GLMs",
+   "div": "prp-mean-slope-inverse-link",
+   "kind": "prp",
+   "title": "The slope of the mean is the coefficient times the derivative of the inverse link",
+   "external": false,
+   "position": 14
   },
   {
    "id": "rme/Intro-to-GLMs#thm-linear-predictor-product",
@@ -8310,6 +8320,26 @@
   [
    "rme/Intro-to-GLMs#def-predictors",
    "rme/Intro-to-GLMs#def-regression-model"
+  ],
+  [
+   "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "rme/Intro-to-GLMs#def-inverse-link"
+  ],
+  [
+   "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/Intro-to-GLMs#prp-mean-slope-inverse-link",
+   "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/Intro-to-GLMs#thm-linear-predictor-product",
