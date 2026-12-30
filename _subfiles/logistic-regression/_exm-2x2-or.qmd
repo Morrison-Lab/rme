@@ -1,0 +1,38 @@
+:::{#exm-2x2-or}
+#### The odds ratio of a heart attack from the four counts
+
+<!-- no-figure: the example computes one number from four counts, so there is no curve or data to plot -->
+
+```{r}
+#| label: or-shortcut-counts
+#| include: false
+n_event_oc <- 13
+n_none_oc <- 4987
+n_event_no_oc <- 7
+n_none_no_oc <- 9993
+or_shortcut <- (n_event_oc * n_none_no_oc) / (n_none_oc * n_event_no_oc)
+```
+
+In @tbl-oc-mi, the [exposure](@pds:def-exposure) is oral contraceptive (OC) use,
+and the [event](@pds:def-event) is a heart attack (MI).
+The four [counts](@sds:def-count) are
+$a = `r n_event_oc`$, $b = `r n_none_oc`$, $c = `r n_event_no_oc`$, and $d = `r n_none_no_oc`$.
+According to @thm-2x2-or, the [estimated](@sds:def-estimate) [odds ratio](#def-OR) is:
+
+$$
+\ba
+\eror(MI \given OC)
+&= \frac{a \cd d}{b \cd c}
+&& \text{(two-by-two table shortcut)}
+\\
+&= \frac{`r n_event_oc` \cd `r n_none_no_oc`}{`r n_none_oc` \cd `r n_event_no_oc`}
+&& \text{(substitute the counts)}
+\\
+&\approx `r round(or_shortcut, 3)`
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-exm-2x2-or}
+
+@exm-OR found the same odds ratio from the estimated [probabilities](@pds:def-probability).
+
+:::

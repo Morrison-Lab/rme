@@ -1,0 +1,24 @@
+::: proof
+
+Start from @def-OR:
+
+$$
+\ba
+\eror(Event \given Exposed)
+&= \frac{\eodds(Event \given Exposed)}{\eodds(Event \given \neg Exposed)}
+\\ &\quad \text{(definition of the odds ratio)}
+\\
+&= \frac{a/b}{c/d}
+\\ &\quad \text{(events divided by non-events)}
+\\
+&= \frac{a}{b} \cd \frac{d}{c}
+\\ &\quad \text{(multiply by the reciprocal)}
+\\
+&= \frac{a \cd d}{b \cd c}
+\\ &\quad \text{(multiply the fractions)}
+\ea
+$$ {#eq-prf-2x2-or}
+
+The second step applies @thm-est-odds to each group.
+
+:::
