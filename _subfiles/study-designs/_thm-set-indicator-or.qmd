@@ -43,7 +43,7 @@ $$
 $$ {#eq-prf-set-indicator-negative}
 
 The [score equation](@sds:def-score-equation) for the intercept term of a pair adds @eq-prf-set-indicator-person over its two members. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
-One member is a case,
+One member is a [case](@sds:def-case),
 so the two outcomes add up to 1.
 
 - **If one member is exposed:**

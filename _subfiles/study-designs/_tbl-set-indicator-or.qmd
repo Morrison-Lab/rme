@@ -27,6 +27,6 @@ tibble::tribble(
 ```
 
 [Conditional logistic regression](#def-conditional-logistic) and [logistic regression](#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each set, <!-- check-forward-crossrefs: allow: compares with a method that a later page covers -->
-[fitted](@sds:def-fitted-model) to one [control](@sds:def-control) per case from the infertility study.
+[fitted](@sds:def-fitted-model) to one [control](@sds:def-control) per [case](@sds:def-case) from the infertility study.
 
 :::
