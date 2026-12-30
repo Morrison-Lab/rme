@@ -1,0 +1,61 @@
+:::{#exm-observed-event-risk}
+
+#### Relapse and withdrawal at constant rates
+
+<!-- no-figure: the example compares two probabilities; the next example plots both against time -->
+
+```{r}
+#| label: naive-censoring-rates
+#| code-fold: true
+# monthly rates, chosen for this example
+relapse_rate <- 0.05
+withdraw_rate <- 0.03
+total_rate <- relapse_rate + withdraw_rate
+naive_risks <- tibble::tibble(month = seq(0, 24, by = 0.5)) |>
+  dplyr::mutate(
+    risk = 1 - exp(-relapse_rate * month),
+    observed = relapse_rate * (1 - exp(-total_rate * month)) / total_rate,
+    event_free = exp(-total_rate * month),
+    known = observed + event_free,
+    dropped = observed / known
+  )
+at_12 <- dplyr::filter(naive_risks, month == 12)
+dplyr::select(at_12, month, risk, observed)
+```
+
+Suppose that the time to relapse $T$ and the time to withdrawal $C$ are [independent](@pds:def-indpt)
+and have [exponential distributions](@pds:def-exponential),
+with [rates](@pds:def-event-rate) of `r relapse_rate` and `r withdraw_rate` per month.
+The 12-month [risk](#def-risk-epi) of relapse is:
+
+$$
+\ba
+\Prf{T \le 12}
+&= 1 - \expf{-`r relapse_rate` \cd 12}
+&& \text{(exponential distribution)}
+\\ &\approx `r round(at_12$risk, 3)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-relapse-risk}
+
+The [probability](@pds:def-probability) of an observed relapse by month 12 is:
+
+$$
+\ba
+\Prf{T \le 12, T \le C}
+&= \int_0^{12} `r relapse_rate` \expf{-`r relapse_rate` u} \cd \expf{-`r withdraw_rate` u} \, du
+\\ &\quad \text{(relapse at month } u \text{, with no withdrawal before then)}
+\\ &= `r relapse_rate` \int_0^{12} \expf{-`r total_rate` u} \, du
+\\ &\quad \text{(multiply the exponentials)}
+\\ &= \frac{`r relapse_rate`}{`r total_rate`} \cd \paren{1 - \expf{-`r total_rate` \cd 12}}
+\\ &\quad \text{(integrate)}
+\\ &\approx `r round(at_12$observed, 3)`
+\\ &\quad \text{(evaluate)}
+\ea
+$$ {#eq-exm-observed-relapse}
+
+So if we count the patients who withdraw as relapse-free,
+we expect to report a risk of about `r round(at_12$observed, 3)`,
+which is less than the true risk.
+
+:::

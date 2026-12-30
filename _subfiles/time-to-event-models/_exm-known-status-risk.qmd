@@ -1,0 +1,78 @@
+:::{#exm-known-status-risk}
+
+#### Dropping the patients who withdraw
+
+In @exm-observed-event-risk,
+the [probability](@pds:def-probability) of an observed relapse by month 12 was about `r round(at_12$observed, 3)`.
+The probability of being under observation and relapse-free at month 12 is:
+
+$$
+\ba
+\Prf{T > 12, C \ge 12}
+&= \Prf{T > 12} \cd \Prf{C \ge 12}
+&& \text{(independence)}
+\\ &= \expf{-`r relapse_rate` \cd 12} \cd \expf{-`r withdraw_rate` \cd 12}
+&& \text{(exponential distributions)}
+\\ &\approx `r round(at_12$event_free, 3)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-under-observation}
+
+The status at month 12 is known for the patients in these two groups,
+so the [risk](#def-risk-epi) among them is:
+
+$$
+\ba
+\condPr{T \le 12}{K_{12}}
+&\approx \frac{`r round(at_12$observed, 3)`}{`r round(at_12$observed, 3)` + `r round(at_12$event_free, 3)`}
+&& \text{(definition of conditional probability)}
+\\ &\approx `r round(at_12$dropped, 3)`
+&& \text{(evaluate)}
+\ea
+$$ {#eq-exm-known-status}
+
+This number is more than the true risk, `r round(at_12$risk, 3)`.
+@fig-naive-censoring-bias shows the same order at every month.
+
+::::{#fig-naive-censoring-bias}
+
+```{r}
+#| label: naive-censoring-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Three curves that rise from 0 over 24 months.
+#|   The highest is the risk among patients whose status is known,
+#|   the middle one is the true risk of relapse,
+#|   and the lowest is the probability of an observed relapse.
+#|   The gaps between them widen with time.
+approaches <- c(
+  dropped = "Drop unknown status",
+  risk = "True risk",
+  observed = "Count as relapse-free"
+)
+approach_labels <- unname(approaches)
+naive_risks |>
+  dplyr::select(month, dropped, risk, observed) |>
+  tidyr::pivot_longer(-month, names_to = "approach", values_to = "value") |>
+  dplyr::mutate(
+    label = approaches[approach],
+    label = factor(label, levels = approach_labels)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = month, y = value, color = label, linetype = label) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Time since remission (months)",
+    y = "Risk of relapse",
+    color = "Approach",
+    linetype = "Approach"
+  )
+```
+
+[Risk](#def-risk-epi) of relapse by month,
+and the values that the two naive approaches [estimate](@sds:def-estimate),
+when patients relapse at `r relapse_rate` per month and withdraw at `r withdraw_rate` per month.
+
+::::
+
+:::
