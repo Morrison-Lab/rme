@@ -1,0 +1,25 @@
+::: proof
+
+Start from the definition of the [odds ratio](#def-OR):
+
+$$
+\ba
+\eror(Event \given Exposed)
+&= \frac{\eodds(Event \given Exposed)}{\eodds(Event \given \neg Exposed)}
+&& \text{(definition of the odds ratio)}
+\\
+&= \frac{a/b}{c/d}
+&& \text{(events divided by non-events)}
+\\
+&= \frac{a}{b} \cd \frac{d}{c}
+&& \text{(multiply by the reciprocal)}
+\\
+&= \frac{a \cd d}{b \cd c}
+&& \text{(multiply the fractions)}
+\ea
+$$ {#eq-prf-2x2-or}
+
+@thm-est-odds gives the [odds](#def-odds) in the exposed group,
+and @sol-odds-generic gives the odds in the non-exposed group.
+
+:::

@@ -1,24 +1,30 @@
-
 The general form of a two-by-two table is shown in @tbl-2x2-generic.
 
 {{< include _subfiles/logistic-regression/_tbl-2x2-generic.qmd >}}
 
-::: notes
-From this table, we have:
-:::
+For the exposed group, this table gives three [estimates](@sds:def-estimate):
 
-* $\eprob(Event|Exposed) = a/(a+b)$
+* The estimated [probability](@pds:def-probability) of the [event](@pds:def-event) is $\eprobf{Event \given Exposed} = a/(a+b)$.
 
-* $\eprob(\neg Event|Exposed) = b/(a+b)$
+* The estimated probability of no event is $\eprobf{\neg Event \given Exposed} = b/(a+b)$.
 
-* $\eodds(Event|Exposed) = \frac{\frac{a}{a+b}}{\frac{b}{a+b}}=\frac{a}{b}$
-
-* $\eodds(Event|\neg Exposed) = \frac{c}{d}$
-(see @exr-odds-generic)
-
-* $\ror(Exposed,\neg Exposed) = \frac{\frac{a}{b}}{\frac{c}{d}} = \frac{ad}{bc}$
-
+* The estimated [odds](#def-odds) are $\eodds(Event \given Exposed) = a/b$,
+the number of events divided by the number of non-events (@thm-est-odds).
 
 {{< slidebreak >}}
 
 {{< include _subfiles/logistic-regression/_exr-odds-generic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_sol-odds-generic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_thm-2x2-or.qmd >}}
+
+{{< include _subfiles/logistic-regression/_prf-2x2-or.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-2x2-or.qmd >}}

@@ -1,0 +1,14 @@
+:::{#thm-2x2-or}
+#### The estimated odds ratio in a two-by-two table is $ad/bc$
+
+Suppose that the four [counts](@sds:def-count) $a$, $b$, $c$, and $d$ in @tbl-2x2-generic are all positive.
+Then the [estimated](@sds:def-estimate) [odds ratio](#def-OR) of the [event](@pds:def-event),
+comparing exposed with non-exposed people,
+is the exposed events times the non-exposed non-events,
+divided by the exposed non-events times the non-exposed events:
+
+$$
+\eror(Event \given Exposed) = \frac{a \cd d}{b \cd c}
+$$ {#eq-2x2-or}
+
+:::

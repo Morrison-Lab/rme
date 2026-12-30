@@ -1,3 +1,9 @@
 :::{#exr-odds-generic}
-Given @tbl-2x2-generic, show that $\eodds(Event|\neg Exposed) = \frac{c}{d}$.
+#### Odds in the non-exposed group
+
+@tbl-2x2-generic gives the [counts](@sds:def-count) of [events](@pds:def-event) and non-events
+for exposed and non-exposed people.
+
+Show that the [estimated](@sds:def-estimate) [odds](#def-odds) in the non-exposed group are $\eodds(Event \given \neg Exposed) = c/d$.
+
 :::
