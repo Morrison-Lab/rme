@@ -4,18 +4,19 @@
 Suppose that for $i = 1, \ldots, \nobs$,
 
 $$
-\Outvar_i = \a + \b \predvar_i + \eps_i,
+\Outvar_i = \a + \b \predvar_i + \noise_i,
 $$ {#eq-omit-model}
 
 where the [covariate](@sds:def-covariate) values $\predvar_i$ are constants that aren't all equal,
-and the errors $\eps_i$ are [independent](@pds:def-indpt) with mean 0 and [variance](@pds:def-variance) $\sigma^2$.
-Let $\eb$ be the [least squares](@sds:def-ols) [estimate](@sds:def-estimate) of $\b$, and define:
+and the [errors](@sds:def-noise) $\noise_i$ are [independent](@pds:def-indpt) with [mean](@pds:def-expectation) 0 and [variance](@pds:def-variance) $\ss$.
+Let $\eb$ be the [least squares estimate](@sds:def-ols) of $\b$,
+let $\predbar$ be the [sample mean](@sds:def-sample-mean) of the covariate values, and define:
 
 $$
-S \eqdef \sumin \sqf{\predvar_i - \xbar}
+S \eqdef \sumin \sqf{\predvar_i - \predbar}
 $$ {#eq-omit-spread}
 
-A new person's covariate value differs from the mean $\xbar$ by a nonzero amount $d$,
+A new person's covariate value [differs from](@mds:def-signed-difference) the mean $\predbar$ by a nonzero amount $d$,
 and their [outcome](#def-outcome) $\Outvar_0$ follows the same model, independently of the [sample](@sds:def-sample).
 We can [predict](@pds:def-prediction) $\Outvar_0$ with the covariate or without it:
 
@@ -32,30 +33,64 @@ Then the two [expected squared prediction errors](@sds:def-epe) differ by:
 
 $$
 \E{\sqf{\Outvar_0 - P_1}} - \E{\sqf{\Outvar_0 - P_0}}
-= d^2 \paren{\frac{\sigma^2}{S} - \b^2}
+= d^2 \paren{\frac{\ss}{S} - \b^2}
 $$ {#eq-omit-difference}
 
 The [prediction](@pds:def-prediction) without the covariate has the smaller [expected squared error](@sds:def-epe)
-exactly when the squared [slope](@sds:def-slr-slope) $\b^2$ is less than the variance $\sigma^2 / S$ of its estimate.
+exactly when the squared [slope](@sds:def-slr-slope) $\b^2$ is less than the variance $\ss / S$ of its [estimate](@sds:def-estimate).
 :::
 
 :::{.proof}
 
 **The [slope](@sds:def-slr-slope) [estimate](@sds:def-estimate).**
-The [deviations](@pds:def-deviation) $\predvar_i - \xbar$ [sum](@mds:def-summation) to 0, so:
+The [deviations](@pds:def-deviation) $\predvar_i - \predbar$ [sum to 0](@sds:lem-sum-deviations-zero), so:
+
+$$
+\ba
+S
+&= \sumin \devof{\predvar_i}{\predbar} \devof{\predvar_i}{\predbar}
+&& \text{(definition of } S \text{)}
+\\
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+- \predbar \sumin \devof{\predvar_i}{\predbar}
+&& \text{(distribute)}
+\\
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+- \predbar \cdot 0
+&& \text{(deviations sum to 0)}
+\\
+&= \sumin \devof{\predvar_i}{\predbar} \predvar_i
+&& \text{(subtract 0)}
+\ea
+$$ {#eq-omit-cross-sum}
+
+The slope estimate is then:
 
 $$
 \ba
 \eb
-&= \frac{1}{S} \sumin (\predvar_i - \xbar) \Outvar_i
-&& \text{(least squares)}
-\\ &= \frac{1}{S} \sumin (\predvar_i - \xbar) (\a + \b \predvar_i + \eps_i)
-&& \text{(the model)}
-\\ &= \frac{\b}{S} \sumin (\predvar_i - \xbar) \predvar_i
-+ \frac{1}{S} \sumin (\predvar_i - \xbar) \eps_i
-&& \text{(} \a \text{ term is 0)}
-\\ &= \b + \frac{1}{S} \sumin (\predvar_i - \xbar) \eps_i
-&& \text{(first sum is } S \text{)}
+&= \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \Outvar_i
+\\
+&\quad \text{(least squares)}
+\\
+&= \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \paren{\a + \b \predvar_i + \noise_i}
+\\
+&\quad \text{(the model)}
+\\
+&= \frac{\a}{S} \sumin \devof{\predvar_i}{\predbar}
++ \frac{\b}{S} \sumin \devof{\predvar_i}{\predbar} \predvar_i
++ \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
+\\
+&\quad \text{(distribute and split the sum)}
+\\
+&= 0 + \frac{\b}{S} S
++ \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
+\\
+&\quad \text{(deviations sum to 0; the second sum is } S \text{)}
+\\
+&= \b + \frac{1}{S} \sumin \devof{\predvar_i}{\predbar} \noise_i
+\\
+&\quad \text{(simplify)}
 \ea
 $$ {#eq-omit-slope}
 
@@ -65,15 +100,22 @@ $$
 V \eqdef \eb - \b
 $$ {#eq-omit-v}
 
-By @eq-omit-slope, $V$ is a weighted sum of the errors $\eps_i$, so $\E{V} = 0$, and:
+By @eq-omit-slope, $V$ is a weighted sum of the errors $\noise_i$, so $\E{V} = 0$, and:
 
 $$
 \ba
 \E{V^2}
-&= \frac{1}{S^2} \sumin \sqf{\predvar_i - \xbar} \sigma^2
+&= \Varf{V}
+&& \text{(} V \text{ has mean 0)}
+\\
+&= \frac{1}{S^2} \sumin \sqf{\predvar_i - \predbar} \ss
 && \text{(independent errors)}
-\\ &= \frac{\sigma^2}{S}
+\\
+&= \frac{1}{S^2} S \ss
 && \text{(the sum is } S \text{)}
+\\
+&= \frac{\ss}{S}
+&& \text{(divide by } S \text{)}
 \ea
 $$ {#eq-omit-slope-variance}
 
@@ -81,28 +123,34 @@ $$ {#eq-omit-slope-variance}
 Averaging @eq-omit-model over $i$ gives:
 
 $$
-\smean{\Outvar} = \a + \b \xbar + \smean{\eps}
+\smean{\Outvar} = \a + \b \predbar + \smean{\noise}
 $$ {#eq-omit-mean}
 
 Define:
 
 $$
-U \eqdef \eps_0 - \smean{\eps}
+U \eqdef \noise_0 - \smean{\noise}
 $$ {#eq-omit-u}
 
 Then $\E{U} = 0$.
-The new error $\eps_0$ is [independent](@pds:def-indpt) of $V$, so:
+The new error $\noise_0$ has mean 0 and is [independent](@pds:def-indpt) of $V$, so:
 
 $$
 \ba
 \E{U V}
-&= \E{\eps_0 V} - \E{\smean{\eps} V}
+&= \E{\noise_0 V} - \E{\smean{\noise} V}
 && \text{(linearity)}
-\\ &= - \E{\smean{\eps} V}
-&& \text{(} \eps_0 \text{ is independent)}
-\\ &= - \frac{1}{\nobs S} \sumin (\predvar_i - \xbar) \sigma^2
+\\
+&= \E{\noise_0} \E{V} - \E{\smean{\noise} V}
+&& \text{(} \noise_0 \text{ is independent of } V \text{)}
+\\
+&= - \E{\smean{\noise} V}
+&& \text{(} \noise_0 \text{ has mean 0)}
+\\
+&= - \frac{1}{\nobs S} \sumin \devof{\predvar_i}{\predbar} \ss
 && \text{(independent errors)}
-\\ &= 0
+\\
+&= 0
 && \text{(deviations sum to 0)}
 \ea
 $$ {#eq-omit-uv}
@@ -113,11 +161,13 @@ Without the [covariate](@sds:def-covariate):
 $$
 \ba
 \Outvar_0 - P_0
-&= \a + \b (\xbar + d) + \eps_0 - \smean{\Outvar}
+&= \a + \b \paren{\predbar + d} + \noise_0 - \smean{\Outvar}
 && \text{(the model)}
-\\ &= \b d + \eps_0 - \smean{\eps}
+\\
+&= \b d + \noise_0 - \smean{\noise}
 && \text{(substitute } \smean{\Outvar} \text{)}
-\\ &= \b d + U
+\\
+&= \b d + U
 && \text{(definition of } U \text{)}
 \ea
 $$ {#eq-omit-error-without}
@@ -129,9 +179,11 @@ $$
 \Outvar_0 - P_1
 &= \Outvar_0 - P_0 - \eb d
 && \text{(definition of } P_1 \text{)}
-\\ &= \b d + U - \eb d
+\\
+&= \b d + U - \eb d
 && \text{(previous result)}
-\\ &= U - d V
+\\
+&= U - d V
 && \text{(definition of } V \text{)}
 \ea
 $$ {#eq-omit-error-with}
@@ -141,9 +193,11 @@ $$ {#eq-omit-error-with}
 $$
 \ba
 &\E{\sqf{\Outvar_0 - P_0}}
-\\ &= \b^2 d^2 + 2 \b d \E{U} + \E{U^2}
+\\
+&= \b^2 d^2 + 2 \b d \E{U} + \E{U^2}
 && \text{(expand)}
-\\ &= \b^2 d^2 + \E{U^2}
+\\
+&= \b^2 d^2 + \E{U^2}
 && \text{(} \E{U} = 0 \text{)}
 \ea
 $$ {#eq-omit-mse-without}
@@ -151,12 +205,15 @@ $$ {#eq-omit-mse-without}
 $$
 \ba
 &\E{\sqf{\Outvar_0 - P_1}}
-\\ &= \E{U^2} - 2 d \E{U V} + d^2 \E{V^2}
+\\
+&= \E{U^2} - 2 d \E{U V} + d^2 \E{V^2}
 && \text{(expand)}
-\\ &= \E{U^2} + d^2 \E{V^2}
+\\
+&= \E{U^2} + d^2 \E{V^2}
 && \text{(} \E{U V} = 0 \text{)}
-\\ &= \E{U^2} + d^2 \frac{\sigma^2}{S}
-&& \text{(}\E{V^2}\text{)}
+\\
+&= \E{U^2} + d^2 \frac{\ss}{S}
+&& \text{(} \E{V^2} \text{)}
 \ea
 $$ {#eq-omit-mse-with}
 
@@ -165,13 +222,15 @@ Subtracting @eq-omit-mse-without from @eq-omit-mse-with gives @eq-omit-differenc
 $$
 \ba
 &\E{\sqf{\Outvar_0 - P_1}} - \E{\sqf{\Outvar_0 - P_0}}
-\\ &= d^2 \frac{\sigma^2}{S} - \b^2 d^2
+\\
+&= d^2 \frac{\ss}{S} - \b^2 d^2
 && \text{(} \E{U^2} \text{ cancels)}
-\\ &= d^2 \paren{\frac{\sigma^2}{S} - \b^2}
+\\
+&= d^2 \paren{\frac{\ss}{S} - \b^2}
 && \text{(factor)}
 \ea
 $$ {#eq-omit-difference-proof}
 
-The right side is positive exactly when the squared slope is less than $\sigma^2 / S$,
+The right side is positive exactly when the squared slope is less than $\ss / S$,
 which is the [variance](@pds:def-variance) of $\eb$ by @eq-omit-slope-variance.
 :::
