@@ -76,7 +76,9 @@
     var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
     var w = cols * (W + GX) - GX, h = rows.length * (H + GY) - GY;
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "img",
+    /* A group, not an image, in every layout: ARIA lets a browser hide what is inside role="img",
+       and the boxes are links (gha#3212). */
+    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "group",
       "aria-label": "Prerequisites above, postrequisites below" }), pos = {};
     marker(svg, uid, compact);
     rows.forEach(function (r, i) {
@@ -206,7 +208,7 @@
     });
     var h = y - P.GAP;
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + width + " " + h, width: width, role: "img",
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + h, width: width, role: "group",
       "aria-label": "Definitions and results in groups; prerequisites above, postrequisites below" });
     marker(svg, uid, true);
     var pos = {}, leafOf = {};
@@ -426,7 +428,7 @@
         "L" + p2.x + " " + p2.y + "A" + r0 + " " + r0 + " 0 " + big + " 0 " + p3.x + " " + p3.y + "Z";
     }
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + 2 * half + " " + 2 * half, width: 2 * half, role: "img",
+    var svg = el("svg", { viewBox: "0 0 " + 2 * half + " " + 2 * half, width: 2 * half, role: "group",
       "aria-label": ringMode && groups.length > 1 ?
         "Definitions and results in rings by group, each group outside the groups it uses, the ones most others build on nearest the center of their ring and biggest" :
         "Definitions and results on rings, the ones most others build on at the center and biggest, in wedges by group" });

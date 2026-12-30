@@ -45,16 +45,14 @@ instead of the intended 5%.
 
 We can also find this [probability](@pds:def-probability) without a [simulation](@sds:def-simulation-study).
 Let $c$ be the critical value, `r round(lrt_crit, 2)`.
-By @eq-partial-F, the [ratio](@mds:def-ratio) $\RSS_0/\RSS_1$ equals $1 + \frac{q}{\nobs - p_2} F$, so:
+@thm-lrt-from-partial-F gives $\lrstat$ in terms of $F$,
+so:
 
 $$
 \ba
-\lambda > c
-&\iff \nobs \logf{\frac{\RSS_0}{\RSS_1}} > c
-&& \text{(formula for } \lambda \text{)}
-\\
+\lrstat > c
 &\iff \nobs \logf{1 + \frac{q}{\nobs - p_2} F} > c
-&& \text{(substitute the ratio)}
+&& \text{(substitute } \lrstat \text{)}
 \\
 &\iff \logf{1 + \frac{q}{\nobs - p_2} F} > \frac{c}{\nobs}
 && \text{(divide by } \nobs \text{)}

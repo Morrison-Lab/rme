@@ -1,6 +1,6 @@
 ::: {#exr-prac-linreg-lik}
 #### Likelihood for simple linear regression
-(adapted from @kleinbaum2014applied, Chapter 6, and @dobson4e, Chapter 6)
+(adapted from @kleinbaum2014applied, Chapter 21, and @dobson4e, Chapter 6)
 
 Suppose $\outvar_i \given \predvar_i \simind \Normal(\mean_i, \sigma^2)$,
 where $\mean_i = \regcoef_0 + \regcoef_1 \predvar_i$.

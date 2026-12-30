@@ -6,7 +6,7 @@ of the [conditional log-hazard function](#def-cond-loghaz):
 
 $$
 \ba
-\haz(t|\vx) &= \expf{\loghaz(t|\vx)}
+\condhaz{t}{\vx} &= \expf{\condloghaz{t}{\vx}}
 \ea
 $$ {#eq-haz-from-loghaz}
 :::

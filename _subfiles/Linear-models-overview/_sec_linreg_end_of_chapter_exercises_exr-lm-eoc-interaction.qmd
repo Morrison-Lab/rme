@@ -1,47 +1,19 @@
 ::: {#exr-lm-eoc-interaction}
-Interaction interpretation.
 
-Adapted from
-the interaction-slope interpretation example in
-[@dobson4e, §6.7.1].
+#### Find the slope of each line in an interaction model
 
-Use
-`ToothGrowth`
-as introduced in
-[Exercise @exr-lm-eoc-main-effects].
-Variable definitions:
+Adapted from the comparison of two [slopes](@sds:def-slr-slope) in @dobson4e [Section 2.2.2].
 
-- $Y$:
-  tooth length (`len`)
-- $X$:
-  dose (`dose`)
-- $Z$:
-  supplement indicator (`supp`)
-  with
-  $Z=1$
-  for
-  `VC`
-  and
-  $Z=0$
-  for
-  `OJ`
-
-Consider the interaction model
+Use the `ToothGrowth` [dataset](@sds:def-data-set) and the variables $\Outvar$, $D$, and $V$ of [Exercise @exr-lm-eoc-main-effects].
+Consider the [interaction](#def-interaction) model:
 
 $$
-\E{Y|X=x,Z=z}
-= \b_0 + \b_X x + \b_Z z + \b_{XZ}(x\cdot z).
-$$
+\condE{\Outvar}{D = d, V = v} = \regcoef_0 + \regcoef_D d + \regcoef_V v + \regcoef_{DV} d v
+$$ {#eq-lm-eoc-interaction}
 
-@fig-eoc-lm-interaction plots the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) lines from this model.
+@fig-eoc-lm-interaction plots the data with the [fitted](@sds:def-fitted-model) lines from this model.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_end_of_chapter_exercises_fig-eoc-lm-interaction.qmd >}}
 
-Find the [slope](@sds:def-slr-slope) with respect to
-$X$
-for
-`OJ`
-and for
-`VC`,
-using the plot.
+Find the slope with respect to $d$ for `OJ` and for `VC`.
 :::

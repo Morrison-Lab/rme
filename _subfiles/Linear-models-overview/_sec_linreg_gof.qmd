@@ -62,9 +62,10 @@ Together, they balance **goodness of fit** against **parsimony**.
 
 The BIC penalty exceeds the AIC penalty whenever $\log(n) > 2$,
 i.e., when $n > e^2 \approx 7.4$.
-In practice, BIC almost always penalizes additional parameters more
-heavily than AIC and therefore tends to select simpler (more parsimonious)
-models [@vittinghoff2e; @kleinbaum2014applied].
+In practice, BIC almost always penalizes additional [parameters](@sds:def-population-parameter) more
+heavily than AIC
+and therefore usually selects simpler (more parsimonious)
+models [@vittinghoff2e, p. 398].
 
 ---
 

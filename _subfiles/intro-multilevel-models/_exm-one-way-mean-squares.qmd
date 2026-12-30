@@ -1,0 +1,16 @@
+:::{#exm-one-way-mean-squares}
+#### The between-batch mean square of the dyestuff yields
+
+<!-- no-figure: the example computes one number from six others -->
+
+In @exm-dyestuff,
+$\text{MSA}$ is $m = 5$ times the [sample variance](@sds:def-sample-variance) of the six batch [means](@sds:def-sample-mean):
+
+```{r}
+#| label: dyestuff-msa-by-hand
+#| code-fold: show
+dyestuff_batch_means <- with(Dyestuff, tapply(Yield, Batch, mean))
+5 * var(dyestuff_batch_means)
+```
+
+:::

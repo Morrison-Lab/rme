@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: L is this chapter's letter for the covariates, and it has no macro -->
+:::{#prp-backdoor-exchangeability}
+#### Treatment is exchangeable given a set that satisfies the backdoor criterion
+
+Suppose that a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) correctly describes the [population](@sds:def-population),
+and that the set of variables $\vec{L}$ satisfies the [backdoor criterion](#def-backdoor-criterion)
+for the effect of the [treatment](@pds:def-exposure) $\Trtvar$ on the [outcome](#def-outcome) $\Outvar$.
+Then for each treatment level $a \in \cb{0, 1}$,
+the treatment is [conditionally independent](@pds:def-cind) of the [potential outcome](#def-potential-outcomes) $\Outvar(a)$ given $\vec{L}$
+[@hernan2020causal, p. 94]:
+
+$$
+\Trtvar \ind \Outvar(a) \given \vec{L}
+$$ {#eq-backdoor-exchangeability}
+:::

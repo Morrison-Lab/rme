@@ -1,0 +1,38 @@
+::: {#fig-logistic-case-control}
+
+```{r}
+#| label: logistic-case-control-plot
+#| code-fold: true
+#| fig-alt: >
+#|   Two almost parallel rising lines of the fitted log-odds of coronary
+#|   heart disease against age, from 39 to 59 years. The line for the
+#|   case-control sample lies about 2.3 above the line for the whole cohort.
+ages <- tibble::tibble(age = 39:59) |>
+  dplyr::mutate(age_45 = age - 45)
+lines_cohort <- ages |>
+  dplyr::mutate(
+    fit = "Whole cohort",
+    logodds = predict(fit_cohort, newdata = ages)
+  )
+lines_cc <- ages |>
+  dplyr::mutate(
+    fit = "Case-control sample",
+    logodds = predict(fit_cc, newdata = ages)
+  )
+dplyr::bind_rows(lines_cohort, lines_cc) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = logodds, color = fit, linetype = fit) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Fitted log-odds of CHD",
+    color = "Men in the fit",
+    linetype = "Men in the fit"
+  )
+```
+
+[Fitted log-odds](#def-logodds) of coronary heart disease (CHD) by age,
+in the whole WCGS cohort and in a case-control [sample](@sds:def-sample) from it.
+The sampling moves the line up and leaves its [slope](@mds:def-slope) almost the same.
+
+:::
