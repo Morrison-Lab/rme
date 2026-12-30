@@ -79,7 +79,8 @@ The two statistics [differ](@mds:def-signed-difference) noticeably,
 because they divide the same explained [sum](@mds:def-summation) of [squares](@mds:def-square) by different numbers:
 
 - **Original statistic:** it divides by 2,
-  which is the variance of $\noise_i^2 / \ss$ when the [errors](@sds:def-noise) are [Gaussian](@pds:def-normal),
+  which is the variance of $\noise_i^2 / \ss$
+  when the [errors](@sds:def-noise) are [Gaussian](@pds:def-normal),
   and so the variance that $g_i$ approaches in large [samples](@sds:def-sample) under Gaussian errors.
 - **Studentized statistic:** it divides by the mean squared [deviation](@pds:def-deviation) of the $g_i$ values
   (their variance, with the number of babies as divisor),

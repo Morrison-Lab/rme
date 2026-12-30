@@ -4,7 +4,7 @@
 Let $\vnoise$ be a [vector](@lads:def-column-vector) of $\nobs$ [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
 Let $\mat{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
 and let $\vZ \eqdef \frac{1}{\s} \tprod{\mat{U}}{\vnoise}$.
-Then the elements of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
+Then the entries of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
 
 $$
 Z_1, \ldots, Z_{\nobs} \siid \ndist{0, 1}
