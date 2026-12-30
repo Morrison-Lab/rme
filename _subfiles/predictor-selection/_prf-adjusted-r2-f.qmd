@@ -6,6 +6,8 @@ The smaller model has $q$ fewer [predictors](#def-predictors),
 so its residual sum of squares has $\nu + q$ degrees of freedom.
 Both models have the same [outcomes](#def-outcome),
 so they have the same [total sum of squares](@sds:def-tss) $\TSS$.
+It is positive,
+because it is at least as large as $\RSS_1$.
 Compare the two values of the [adjusted $R^2$](@sds:def-adjusted-r-squared):
 
 $$
