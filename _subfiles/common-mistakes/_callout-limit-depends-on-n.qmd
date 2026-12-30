@@ -9,7 +9,8 @@ $$ {#eq-mistake-limit-n}
 
 ::::{.solution}
 A [limit](@mds:def-sequence-limit) as $\nobs$ grows can't involve $\nobs$.
-Either use the symbol $\dsim$ for an approximate [distribution](@pds:def-distribution), as in @eq-mistake-random-center-fixed,
+Either use the symbol $\dsim$ for an approximate [distribution](@pds:def-distribution),
+as in @eq-mistake-random-center-fixed,
 or rescale the [estimation error](@sds:def-estimation-error) $\devof{\erate_{\text{ML}}}{\rate}$,
 so that its limit doesn't involve $\nobs$:
 
