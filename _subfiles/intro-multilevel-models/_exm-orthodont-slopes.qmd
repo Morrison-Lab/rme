@@ -15,17 +15,17 @@ and @fig-orthodont shows them.
 #| code-fold: true
 #| fig-height: 3.5
 #| fig-alt: >
-#|   Skull length in millimeters against age, with one line per child.
+#|   Length in the skull in millimeters against age, with one line per child.
 #|   Most lines rise with age. Lines that start high mostly stay high,
 #|   and the boys' lines are mostly above the girls' lines.
 orthodont <- tibble::as_tibble(nlme::Orthodont)
 ggplot2::ggplot(orthodont) +
   ggplot2::aes(x = age, y = distance, group = Subject, colour = Sex) +
   ggplot2::geom_line(alpha = 0.6) +
-  ggplot2::labs(x = "Age (years)", y = "Skull length (mm)", colour = "Sex")
+  ggplot2::labs(x = "Age (years)", y = "Length in the skull (mm)", colour = "Sex")
 ```
 
-Skull length of 27 children at four ages, with one line per child.
+Length in the skull of 27 children at four ages, with one line per child.
 
 :::
 
@@ -35,6 +35,8 @@ and age has the same [average](@sds:def-sample-mean) of 11 years for every child
 and @thm-within-cluster-slope applies to age.
 
 We fit both [covariates](@sds:def-covariate) in one [linear regression model](@sds:def-linear-regression).
+Age and sex are [uncorrelated](@pds:def-uncorrelated) in these data,
+so each [slope](@sds:def-slr-slope) is the same as in a model with that covariate alone.
 We then [estimate](@sds:def-estimate) $\rho$ by the average [correlation](@pds:def-correlation) between a child's [residuals](#def-resid-fitted) at two ages:
 
 ```{r}
@@ -69,7 +71,7 @@ stopifnot(
 ```
 
 The [estimate](@sds:def-estimate) is `r sprintf("%.2f", orthodont_rho)`, and each cluster has $\nreps = 4$ observations.
-@tbl-orthodont-se lists the [standard errors](@sds:def-SE) of the two [slopes](@sds:def-slr-slope).
+@tbl-orthodont-se lists the [standard errors](@sds:def-SE) of the two slopes.
 If we ignore the correlation,
 the standard error for sex is too small,
 and the standard error for age is too large.

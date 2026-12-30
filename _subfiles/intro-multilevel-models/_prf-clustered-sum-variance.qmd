@@ -16,7 +16,7 @@ $$
 && \text{(factor)}
 \\
 &= \varpar \cdot \paren{\sumto{j}{\nreps} a_j^2 + \rho \cdot \paren{\sqf{\sumto{j}{\nreps} a_j} - \sumto{j}{\nreps} a_j^2}} % <!-- check-macro-expansions: allow: a difference of two sums, neither a fixed reference -->
-&& \text{(expand the squared sum)}
+&& \text{(expand the square)}
 \\
 &= \varpar \cdot \paren{\sumto{j}{\nreps} a_j^2 + \rho \sqf{\sumto{j}{\nreps} a_j} - \rho \sumto{j}{\nreps} a_j^2}
 && \text{(distribute)}

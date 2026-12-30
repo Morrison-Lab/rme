@@ -24,7 +24,7 @@ The direction depends on what we compare.
 
 The same two directions hold in clusters of any size,
 if $\rho$ is positive.
-Two lemmas and two theorems prove them for one [covariate](@sds:def-covariate)'s [slope](@sds:def-slr-slope).
+The next four [theorems](@mcs:def-theorem) and [lemmas](@mcs:def-lemma) prove them for one [covariate](@sds:def-covariate)'s [slope](@sds:def-slr-slope).
 
 {{< slidebreak >}}
 

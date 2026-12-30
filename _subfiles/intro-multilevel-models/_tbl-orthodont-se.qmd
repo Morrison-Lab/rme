@@ -21,7 +21,7 @@ tibble::tibble(
   knitr::kable(digits = 3, col.names = orthodont_se_columns)
 ```
 
-[Standard errors](@sds:def-SE) of two [slopes](@sds:def-slr-slope) for skull length in millimeters,
+[Standard errors](@sds:def-SE) of two [slopes](@sds:def-slr-slope) for the length in the skull in millimeters,
 with and without the [correlation](@pds:def-correlation) between a child's four measurements.
 
 :::
