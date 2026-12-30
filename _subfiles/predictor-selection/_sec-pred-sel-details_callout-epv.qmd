@@ -1,7 +1,7 @@
 ::: {.callout-note}
 ## The EPV rule is a flag, not a hard limit
 
-The precision of estimates depends on more than just the EPV:
+The EPV alone does not determine the precision of estimates:
 residual variance, effect size, and correlations among predictors
 all matter.
 Adding covariates that are weakly correlated with the primary predictor

@@ -3,7 +3,8 @@
 
 <!-- wiktionary-link: no-entry: testimation bias -->
 Let $\eparam$ be an [estimator](@sds:def-estimator) of $\param$,
-and suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported only if it is greater than a chosen number $c$,
+and suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported
+only if it is greater than a chosen number $c$,
 as when a [hypothesis test](@sds:sec-hypothesis-tests) decides which [predictors](#def-predictors) stay in a model.
 The **testimation bias** is the [bias](@sds:def-bias) among the reported estimates,
 which is their [conditional mean](@pds:def-cond-expectation) $\condE{\eparam}{\eparam > c}$ minus $\param$:

@@ -3,7 +3,8 @@
 #### Testimation bias is positive for an unbiased estimator
 
 Let $\eparam$ be an [unbiased estimator](@sds:def-unbiased) of $\param$,
-and suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported only if it is greater than $c$.
+and suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported
+only if it is greater than $c$.
 Suppose that the [probability](@pds:def-probability) $\Prf{\eparam > c}$ of a report is neither 0 nor 1.
 Then the [testimation bias](#def-testimation-bias) $\bias{\eparam \given \eparam > c}$ is positive:
 

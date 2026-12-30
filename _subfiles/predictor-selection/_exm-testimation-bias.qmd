@@ -12,7 +12,8 @@ $$
 \ecoef{\predvar} \sim \ndist{1, 1}
 $$ {#eq-exm-testimation-bias-model}
 
-The [predictor](#def-predictors) stays in the model only if $\ecoef{\predvar}$ is greater than 1.96,
+The [predictor](#def-predictors) stays in the model
+only if $\ecoef{\predvar}$ is greater than 1.96,
 which makes it [significantly](@sds:def-significance-level) greater than 0.
 
 ```{r}
