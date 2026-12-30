@@ -6,20 +6,3 @@ Consider $\Outvar \sim \text{Gamma}(\mean, \phi)$ with mean $\mean$ and shape $1
 Find the [variance function](#def-variance-function),
 as in [Exercise @exr-prac-variance-function-poisson].
 :::
-
-{{< slidebreak >}}
-
-::: {.solution}
-
-The [variance](@pds:def-variance) of a [gamma distribution](@pds:def-gamma) is its squared mean divided by its shape,
-so here $\Varf{\Outvar} = \phi\mean^2$.
-The [dispersion parameter](#def-dispersion-parameter) is $\phi$.
-Dividing the variance by $\phi$ gives the [variance function](#def-variance-function):
-
-$$
-V(\mean) = \mean^2
-$$ {#eq-prac-variance-function-gamma}
-
-The coefficient of variation $\SD{\Outvar}/\E{\Outvar} = \sqrt{\phi}$ does not depend on the mean. <!-- check-term-links: allow: a coefficient of variation is not a regression coefficient -->
-
-:::

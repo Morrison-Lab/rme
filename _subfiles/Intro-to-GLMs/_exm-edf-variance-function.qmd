@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: V is the variance function and b is the function in the density of the exponential dispersion family -->
+:::{#exm-edf-variance-function}
+#### Variance of a gamma outcome with mean 3
+
+<!-- no-figure: the example computes one variance in two ways, so there is no curve or data to plot -->
+
+Let $\Outvar$ have a [gamma distribution](@pds:def-gamma) with [mean](@pds:def-expectation) $\mean = 3$ and shape 2. <!-- check-term-links: allow: "and shape" is ordinary English here -->
+Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$.
+The [variance function](#def-variance-function) of the gamma family is $V(\mean) = \mean^2$
+[@dunn2018generalized, p. 221].
+According to @prp-edf-variance-function, the [variance](@pds:def-variance) is:
+
+$$
+\ba
+\Varf{\Outvar}
+&= \phi \, V(\mean)
+&& \text{(@prp-edf-variance-function)}
+\\
+&= \frac{1}{2} \cdot 3^2
+&& \text{(substitute)}
+\\
+&= 4.5
+&& \text{(multiply)}
+\ea
+$$ {#eq-exm-edf-variance-function}
+
+A gamma variance is also the squared mean divided by the shape.
+That expression gives the same value, $3^2/2 = 4.5$.
+
+:::
