@@ -17,7 +17,7 @@ So $T$ and $C$ are not [independent](@pds:def-indpt),
 and [censoring is informative](#def-noninformative-censoring).
 
 Nobody has the [event](@pds:def-event) in the first half-year,
-and half of the patients are healthier,
+and half of the patients have $T = 5$ years,
 so the true [probability](@pds:def-probability) of surviving past 2 years is:
 
 $$
@@ -30,22 +30,23 @@ $$
 \\ &\quad \text{(surviving 2 years requires surviving half a year)}
 \\
 &= 1 \cd \frac{1}{2}
-\\ &\quad \text{(half of the patients are healthier)}
+\\ &\quad \text{(half of the patients have } T = 5 \text{)}
 \\
 &= \frac{1}{2}
 \\ &\quad \text{(multiply)}
 \ea
 $$ {#eq-informative-censoring-truth}
 
-After the frail patients drop out, we follow only healthier patients.
+After the frail patients drop out, we follow only the healthier patients.
 If we assumed that $T$ and $C$ were independent,
 we would use the patients who are still [under observation](@mds:def-follow-up) to stand for everyone:
 
 $$
 \ba
-\Prf{T > 0.5} \cd \condPr{T > 2}{T > 0.5, C > 0.5}
+&\Prf{T > 0.5} \cd \condPr{T > 2}{T > 0.5, C > 0.5}
+\\
 &= 1 \cd 1
-\\ &\quad \text{(everyone still observed is healthier)}
+\\ &\quad \text{(all of these patients have } T = 5 \text{)}
 \\
 &= 1
 \\ &\quad \text{(multiply)}
