@@ -1,0 +1,18 @@
+::: {#lem-clustered-sum-variance}
+
+#### The variance of a weighted sum in a cluster is set by the weights' sum of squares and squared sum
+
+Suppose that $\Outvar_1, \ldots, \Outvar_{\nreps}$ are the $\nreps$ [outcomes](#def-outcome) of one cluster.
+Suppose that each has [variance](@pds:def-variance) $\varpar$,
+and that any two of them have [correlation](@pds:def-correlation) $\rho$.
+Let $a_1, \ldots, a_{\nreps}$ be [real numbers](@mcs:def-real-numbers).
+Then the variance of the weighted sum is:
+
+$$
+\Var{\sumto{j}{\nreps} a_j \Outvar_j}
+= \varpar \cdot \paren{\paren{1 - \rho} \sumto{j}{\nreps} a_j^2 + \rho \sqf{\sumto{j}{\nreps} a_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-clustered-sum-variance}
+
+<!-- check-example-placement: allow: the example at the end of this section uses all four results -->
+
+:::

@@ -1,0 +1,15 @@
+::: {#thm-cluster-constant-slope}
+
+#### Correlation multiplies the variance of the slope of a cluster-level covariate by 1 + (m - 1)$\rho$
+
+Suppose that the assumptions of @lem-clustered-slope-variance hold,
+and that the [covariate](@sds:def-covariate) has one value $\predvar_i$ for the whole of cluster $i$.
+Then the [variance](@pds:def-variance) of the [slope](@sds:def-slr-slope) is:
+
+$$
+\condVar{\ecoef{\predvar}}{\vx} = \frac{\varpar}{\sspred} \cdot \paren{1 + \paren{\nreps - 1} \rho} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->
+$$ {#eq-cluster-constant-slope}
+
+<!-- check-example-placement: allow: the example at the end of this section uses all four results -->
+
+:::

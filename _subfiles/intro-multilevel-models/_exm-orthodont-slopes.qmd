@@ -1,0 +1,76 @@
+::: {#exm-orthodont-slopes}
+
+#### Age and sex in repeated measurements of children's jaws
+
+@potthoff1964generalized reported a jaw distance, in millimeters, for 27 children.
+Each child was measured at the ages of 8, 10, 12, and 14 years,
+so a child is a cluster of four [observations](@sds:def-observation).
+The nlme package has these [data](@sds:def-data-set) as `Orthodont`,
+and @fig-orthodont shows them.
+
+::: {#fig-orthodont}
+
+```{r}
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   Jaw distance in millimeters against age, with one line per child.
+#|   Most lines rise with age. Lines that start high mostly stay high,
+#|   and the boys' lines are mostly above the girls' lines.
+orthodont <- tibble::as_tibble(nlme::Orthodont)
+ggplot2::ggplot(orthodont) +
+  ggplot2::aes(x = age, y = distance, group = Subject, colour = Sex) +
+  ggplot2::geom_line(alpha = 0.6) +
+  ggplot2::labs(x = "Age (years)", y = "Jaw distance (mm)", colour = "Sex")
+```
+
+Jaw distance of 27 children at four ages, with one line per child.
+
+:::
+
+Sex is the same at all four measurements of a child,
+and age has the same [average](@sds:def-sample-mean) of 11 years for every child.
+@thm-cluster-constant-slope therefore applies to sex,
+and @thm-within-cluster-slope applies to age.
+
+We fit both [covariates](@sds:def-covariate) in one [linear regression model](@sds:def-linear-regression).
+We then [estimate](@sds:def-estimate) $\rho$ by the average [correlation](@pds:def-correlation) between a child's [residuals](@sds:def-residual) at two ages:
+
+```{r}
+#| code-fold: show
+orthodont_fit <- lm(distance ~ age + Sex, data = orthodont)
+orthodont_cors <- orthodont |>
+  dplyr::mutate(residual = resid(orthodont_fit)) |>
+  dplyr::select(Subject, age, residual) |>
+  tidyr::pivot_wider(names_from = age, values_from = residual) |>
+  dplyr::select(-Subject) |>
+  cor()
+two_ages <- upper.tri(orthodont_cors)
+orthodont_rho <- mean(orthodont_cors[two_ages])
+orthodont_rho
+```
+
+```{r}
+#| include: false
+orthodont_se <- sqrt(diag(vcov(orthodont_fit)))
+orthodont_factors <- c(
+  age = 1 - orthodont_rho,
+  SexFemale = 1 + 3 * orthodont_rho
+)
+orthodont_se_naive <- orthodont_se[names(orthodont_factors)]
+orthodont_se_cluster <- orthodont_se_naive * sqrt(orthodont_factors)
+stopifnot(
+  orthodont_se_cluster[["age"]] < orthodont_se_naive[["age"]],
+  orthodont_se_cluster[["SexFemale"]] > orthodont_se_naive[["SexFemale"]]
+)
+```
+
+The [estimate](@sds:def-estimate) is `r sprintf("%.2f", orthodont_rho)`, and each cluster has $\nreps = 4$ observations.
+@tbl-orthodont-se lists the [standard errors](@sds:def-SE) of the two [slopes](@sds:def-slr-slope).
+If we ignore the correlation,
+the standard error for sex is too small,
+and the standard error for age is too large.
+
+{{< include _subfiles/intro-multilevel-models/_tbl-orthodont-se.qmd >}}
+
+:::

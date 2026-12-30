@@ -1,0 +1,27 @@
+::: {#lem-clustered-slope-variance}
+
+#### The variance of a slope from clustered data is set by the covariate's sums within clusters
+
+Suppose that each of $\ngroups$ clusters has $\nreps$ [observations](@sds:def-observation).
+Let $\predvar_{ij}$ be the [covariate](@sds:def-covariate) value of observation $j$ of cluster $i$,
+and let $\Outvar_{ij}$ be its [outcome](#def-outcome).
+Let $\vx$ [denote](@mcs:def-denotes) all the covariate values,
+and suppose that they are not all equal.
+Suppose that, given $\vx$:
+
+- outcomes in different clusters are [independent](@pds:def-indpt);
+- each outcome has [variance](@pds:def-variance) $\varpar$;
+- any two outcomes in the same cluster have [correlation](@pds:def-correlation) $\rho$.
+
+Let $\ecoef{\predvar}$ be the [least squares](@sds:def-ols) [slope](@sds:def-slr-slope) for the covariate,
+and let $\sspred$ be the covariate's [centered sum of squares](@sds:def-centered-sums) over all $\ngroups \nreps$ observations.
+Then the variance of the slope is:
+
+$$
+\condVar{\ecoef{\predvar}}{\vx}
+= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sspred + \rho \sumto{i}{\ngroups} \sqf{\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-clustered-slope-variance}
+
+<!-- check-example-placement: allow: the example at the end of this section uses all four results -->
+
+:::
