@@ -2,6 +2,17 @@
 
 ```{r}
 #| label: rescaled-interaction-estimates
+bw <-
+  bw |>
+  mutate(
+    `age - mean` = age - mean(age),
+    `age - 36wks` = age - 36
+  )
+
+lm1_c <- lm(weight ~ sex + `age - 36wks`, data = bw)
+
+lm2_c <- lm(weight ~ sex + `age - 36wks` + sex:`age - 36wks`, data = bw)
+
 lm2_c |>
   parameters(ci_method = "wald") |>
   print_md()

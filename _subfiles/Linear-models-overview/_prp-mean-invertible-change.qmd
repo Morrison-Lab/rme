@@ -18,7 +18,7 @@ $$ {#eq-mean-invertible-change}
 ::: proof
 The [row of](@lads:def-matrix-row) the new [design matrix](@sds:def-design-matrix) for the pattern $\vx$ is $\tprod{\vx}{\matr{M}}$,
 which is the [transpose](@lads:def-transpose) of $\vz$.
-We compute the new estimated mean:
+We compute the new [estimated](@sds:def-estimate) mean:
 
 $$
 \ba
@@ -40,5 +40,5 @@ $$
 \ea
 $$ {#eq-mean-invertible-change-proof}
 
-The new estimate comes from @eq-ols-invertible-change.
+The third row uses @eq-ols-invertible-change. <!-- check-term-links: allow: a row of the display, not of a matrix -->
 :::

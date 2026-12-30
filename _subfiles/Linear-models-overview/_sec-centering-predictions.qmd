@@ -4,9 +4,9 @@ the [confidence bands](@sds:def-confidence-interval),
 or the [prediction bands](@sds:def-prediction-interval).
 A [corollary in the HERS chapter](#cor-pi-invertible-change) proves this fact for every such change. <!-- check-forward-crossrefs: allow: the proof needs the standard errors of a later chapter -->
 
-This code computes the largest [absolute difference](@mds:def-absolute-difference) between the uncentered and centered models
-in the fitted value (`fit`) and in each end of the two bands (`lwr` and `upr`).
-All of them are zero, apart from floating-point rounding:
+This code computes the largest [absolute value](@mds:def-absolute-value) of the [difference between](@mds:def-signed-difference) the uncentered and centered models
+for the center (`fit`) and the two ends (`lwr` and `upr`) of each band.
+All of these values are zero, apart from floating-point rounding:
 
 ```{r}
 #| label: centering-max-differences

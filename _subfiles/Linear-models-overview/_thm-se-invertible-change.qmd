@@ -21,7 +21,7 @@ They then have the same [residual sum of squares](@sds:def-rss) $\RSS$.
 They also have the same numbers $\nobs$ and $p$,
 so the [estimate](@sds:def-estimate) $\es^2 = \RSS / (\nobs - p)$ of the [residual variance](@sds:def-irreducible-error) $\ss$ is the same.
 
-The estimated [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficients](@sds:def-ols)
+The [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [estimated coefficients](@sds:def-ols)
 is $\es^2 \inv{\stprod{\mX}}$ in the original model.
 In the new model,
 $\mX\matr{M}$ takes the place of $\mX$.
