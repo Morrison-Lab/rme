@@ -9,6 +9,22 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_rem-deviation-names.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-deviation-mean-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-deviation-obs-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_rem-outcome-mean-plus-deviation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_def-signal.qmd >}}
 
 {{< slidebreak >}}
@@ -57,23 +73,13 @@
 
 {{< include _subfiles/Linear-models-overview/_exm-ols-resid-fitted-orthogonal.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Residuals of fitted values vs subpopulation-mean deviations
 
-The residual is a plug-in estimate
-of the deviation of an observation
-from its subpopulation mean:
+<!-- No slidebreak here: the heading shares its slide with the rem-resid-estimates-deviation div. -->
 
-$$
-\ba
-\devn(y_i) &= y_i - \E{Y_i \mid X_i}
-\\
-\hat{\devn}(y_i) &= y_i - \hat y_i
-\\
-&= \resid_i
-\ea
-$$
+{{< include _subfiles/Linear-models-overview/_rem-resid-estimates-deviation.qmd >}}
 
 Different sources are not fully consistent
 about these terms.
@@ -113,6 +119,26 @@ we use:
 {{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-resid-moments-sim.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-resid-cov.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_prf-resid-cov.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-cov-bw.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-resid-corr.qmd >}}
+
+{{< include _subfiles/Linear-models-overview/_prf-resid-corr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-resid-corr-bw.qmd >}}
 
 {{< slidebreak >}}
 
@@ -231,39 +257,10 @@ near the middle of the [fitted values](#def-fitted-value):
 
 {{< include _subfiles/Linear-models-overview/_exm-stred-bw.qmd >}}
 
-Because we divide by $\eSD{\resid_i}$, with enough [data](@sds:def-data-set) and a correct model,
-each [standardized residual](#def-stred) has an approximately [standard Gaussian](@pds:def-std-normal) **marginal** distribution;
-that is,
+{{< slidebreak >}}
 
-$$
-\stdresid_i \ddist N(0,1)
-$$
+{{< include _subfiles/Linear-models-overview/_rem-stred-dist-approx.qmd >}}
 
-but they are not [independent](@pds:def-indpt).
-If $\hatmat$ is the [hat matrix](@sds:def-hat-matrix) with entries $\leverage{ij}$,
-then
+{{< slidebreak >}}
 
-$$
-\Cov{\resid_i,\resid_j \mid \mX}
-=
-\begin{cases}
-\ss(1-\leverage{ii}), & i=j,\\
--\ss \leverage{ij}, & i\neq j,
-\end{cases}
-$$
-
-and therefore
-
-$$
-\Cov{\stdresid_i,\stdresid_j \mid \mX}
-\approx
-\begin{cases}
-1, & i=j,\\
-\dfrac{-\leverage{ij}}{\sqrt{(1-\leverage{ii})(1-\leverage{jj})}}, & i\neq j,
-\end{cases}
-$$
-
-In particular,
-for $i \neq j$,
-these [covariances](@pds:def-cov) are generally nonzero.
-
+{{< include _subfiles/Linear-models-overview/_rem-stred-corr-approx.qmd >}}

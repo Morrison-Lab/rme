@@ -1,16 +1,17 @@
 :::{#exm-exp-pdf}
-#### exponential distribution
+#### Density functions of exponential distributions
 
-Recall from Epi 202: the pdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of
-models is:
+The [exponential distribution](@pds:def-exponential) with [rate](@pds:def-event-rate) $\rate > 0$ has the [density function](@pds:def-pdf):
 
-$$p(T=t) = \1{t \ge 0} \cdot \rate \ef{-\rate t}$$ {#eq-exp-pdf}
+$$
+\pdf(t) =
+\begin{cases}
+\rate \ef{-\rate t}, & t \ge 0 \\
+0, & t < 0
+\end{cases}
+$$ {#eq-exp-pdf}
 
-where $\rate > 0$.
-
----
-
-@fig-exp-pdfs shows some examples of [exponential](@pds:def-exponential) pdfs.
+@fig-exp-pdfs shows this [density](@pds:def-pdf) for four rates.
 
 ::::{#fig-exp-pdfs}
 
@@ -38,7 +39,7 @@ ggplot() +
     aes(col = "5"),
     fun = \(x) dexp(x, rate = 5)
   ) +
-  ylab("Density,\np(T=t)") +
+  ylab("Density,\nf(t)") +
   guides(col = guide_legend(title = expr(lambda))) +
   xlab("Time (t)") +
   xlim(0, 2.5) +

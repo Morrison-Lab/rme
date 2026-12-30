@@ -1,59 +1,13 @@
 :::{#def-deviation-subpop-mean}
 #### Deviation of an observation from its subpopulation mean
 
+Let $\outvari$ [denote](@mcs:def-denotes) the [observed value](@pds:def-realization) of the [outcome](#def-outcome) $\Outvar_i$ of [observation](@sds:def-observation) $i$,
+whose [covariate vector](#def-predictors) is $\vx_i$.
 The **deviation of an observation from its subpopulation mean**
-in a probabilistic model $p(Y \mid X)$,
-is the difference between an observed value
-and its model-implied mean given [covariates](#def-predictors):
-
-$$\devn(y_i) \eqdef y_i - \E{Y_i \mid X_i}$$ {#eq-def-deviation-subpop-mean}
-:::
-
-:::{.notes}
-Many sources call deviations "error" or "noise."
-The model-implied mean
-can be viewed as an estimate of $Y_i$,
-before $y_i$ is observed.
-However, an estimation error is defined as an estimate minus its estimand
-(see [estimation error](@sds:def-estimation-error)),
-and deviation is the observed value minus its estimand,
-so the deviation is actually the *negative* of the estimation error of the mean $\E{Y_i \mid X_i}$
-with respect to its estimand $Y_i$:
-
-$$\devn(y_i) = -\paren{\E{Y_i \mid X_i} - y_i}$$
-
-On the other hand,
-each observation $y_i$ can be viewed
-as a nonparametric estimate of $\mu_i = \E{Y_i \mid X_i}$
-(albeit an imprecise one, individually, since $n=1$):
-
-$$y_i = \hat{\mu}_i^{(NP)}$$
-
-where $\hat{\mu}_i^{(NP)}$ denotes
-the nonparametric estimate from a single observed value $y_i$.
-
-Thus,
-the deviation can be interpreted as the estimation error of $y_i$
-with respect to $\E{Y_i \mid X_i}$:
+is the [deviation](@pds:def-deviation-pop-mean) $\devn\paren{\outvari}$ of its observed value
+from the [conditional mean](@pds:def-cond-expectation) that the model gives for $\vx_i$:
 
 $$
-\ba
-\devn(y_i)
-&= y_i - \mu_i
-\\
-&= \hat{\mu}_i^{(NP)} - \mu_i
-\\
-&= \erf{\hat{\mu}_i^{(NP)}}
-\ea
-$$
-
+\devn\paren{\outvari} \eqdef \outvari - \condE{\Outvar_i}{\vPredvar_i = \vx_i}
+$$ {#eq-def-deviation-subpop-mean}
 :::
-
----
-
-We can rearrange @eq-def-deviation-subpop-mean
-to view $y_i$ as
-the sum of its mean plus the deviation
-(often called error/noise):
-
-$$y_i = \E{Y_i \mid X_i} + \devn(y_i)$$
