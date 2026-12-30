@@ -1,7 +1,7 @@
 :::{#exm-2x2-or}
 #### The odds ratio of a heart attack from the four counts
 
-<!-- no-figure: the example computes one number in two ways, so there is no curve or data to plot -->
+<!-- no-figure: the example computes one number from four counts, so there is no curve or data to plot -->
 
 ```{r}
 #| label: or-shortcut-counts

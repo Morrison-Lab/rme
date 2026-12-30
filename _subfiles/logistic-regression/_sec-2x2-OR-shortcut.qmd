@@ -2,14 +2,14 @@ The general form of a two-by-two table is shown in @tbl-2x2-generic.
 
 {{< include _subfiles/logistic-regression/_tbl-2x2-generic.qmd >}}
 
-For the exposed group, this table gives three [estimates](@sds:def-estimate):
+For the exposed group, this table gives three estimates:
 
-* The estimated [probability](@pds:def-probability) of the [event](@pds:def-event) is $\eprobf{Event \given Exposed} = a/(a+b)$.
+* The [estimated](@sds:def-estimate) [probability](@pds:def-probability) of the [event](@pds:def-event) is $\eprobf{Event \given Exposed} = a/(a+b)$.
 
 * The estimated probability of no event is $\eprobf{\neg Event \given Exposed} = b/(a+b)$.
 
 * The estimated [odds](#def-odds) are $\eodds(Event \given Exposed) = a/b$,
-the number of events divided by the number of non-events (@thm-est-odds).
+because @thm-est-odds says to divide the [number of events](@sds:def-count) by the number of non-events.
 
 {{< slidebreak >}}
 

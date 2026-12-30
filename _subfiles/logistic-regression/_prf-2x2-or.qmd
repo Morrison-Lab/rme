@@ -1,6 +1,6 @@
 ::: proof
 
-Start from the definition of the [odds ratio](#def-OR):
+Start from @def-OR:
 
 $$
 \ba
@@ -19,7 +19,6 @@ $$
 \ea
 $$ {#eq-prf-2x2-or}
 
-@thm-est-odds gives the [odds](#def-odds) in the exposed group,
-and @sol-odds-generic gives the odds in the non-exposed group.
+The second step applies @thm-est-odds to each group.
 
 :::
