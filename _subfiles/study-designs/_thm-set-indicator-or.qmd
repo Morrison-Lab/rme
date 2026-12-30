@@ -1,10 +1,11 @@
 :::{#thm-set-indicator-or}
 #### With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate
 
-Suppose that the [matched sets](#def-matched-set), the exposure, $a$ and $b$ are as in @thm-matched-pairs-or.
+Take the [matched sets](#def-matched-set) and the binary [exposure](@pds:def-exposure) of @thm-matched-pairs-or,
+with the same two positive counts $a$ and $b$.
 Fit the [logistic model for matched sets](#def-set-logistic) by [maximum likelihood](@sds:def-mle),
 with one [estimated](@sds:def-estimate) [intercept term](@sds:def-slr-intercept) $\est{\alpha}_s$ for each pair. <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
-The estimated [odds ratio](#def-OR) $\expf{\eb}$ is the [square](@mds:def-square) of the [conditional logistic regression](#def-conditional-logistic) estimate $a / b$:
+The [estimate](@sds:def-estimate) $\expf{\eb}$ of the [odds ratio](#def-OR) is the [square](@mds:def-square) of the [conditional logistic regression](#def-conditional-logistic) estimate $a / b$:
 
 $$
 \expf{\eb} = \paren{\frac{a}{b}}^2
@@ -49,7 +50,7 @@ $$
 \ea
 $$ {#eq-prf-set-indicator-intercept}
 
-- **If both members have the same exposure:**
+- **If both members have the same [exposure](@pds:def-exposure):**
   they have the same log-odds.
   The score equation says that their two equal [probabilities](@pds:def-probability) add up to 1,
   so each is $1/2$.
@@ -98,7 +99,7 @@ According to @cor-deriv-expit, <!-- check-forward-crossrefs: allow: the derivati
 the [derivative of](@mds:def-derivative) @eq-prf-set-indicator-person is $-\expitf{\lincomp} \paren{1 - \expitf{\lincomp}}$,
 which is negative.
 Each person's term is therefore [concave](@mds:def-concave) in $\lincomp$,
-and $\lincomp$ is a [linear combination](@lads:def-linear-combination) of the parameters.
-The log-likelihood is concave in the parameters,
+and $\lincomp$ is a [linear combination](@lads:def-linear-combination) of the intercept terms and $\regcoef$.
+The log-likelihood is therefore concave in them too,
 so the solution is its [maximum](@mds:def-maximum).
 :::

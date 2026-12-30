@@ -1,18 +1,18 @@
 :::{#exm-set-indicator-or}
 #### Set indicators for the infertility pairs
 
-@kleinbaum2010logistic [p. 398] state the result of @thm-set-indicator-or without a proof.
-We fit [logistic regression](#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each pair in @exm-matched-pairs-or, <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
+@kleinbaum2010logistic [p. 398] state @thm-set-indicator-or without a proof.
+We fit [logistic regression](#def-logistic-regression) with an [indicator variable](@sds:def-indicator-variable) for each pair in @exm-matched-pairs-or, <!-- check-forward-crossrefs: allow: compares with a method that a later page covers --> <!-- check-term-links: allow: a pair here is a case and her control, not an ordered pair of a Cartesian product -->
 and compare it with `clogit()`:
 
 {{< include _subfiles/study-designs/_tbl-set-indicator-or.qmd >}}
 
 In @tbl-set-indicator-or,
-the [estimated](@sds:def-estimate) [odds ratio](#def-OR) from the set indicators is `r round(pairs_glm_or, 1)`,
+the [estimated](@sds:def-estimate) [odds ratio](#def-OR) from the [set indicators](@sds:def-indicator-variable) is `r round(pairs_glm_or, 1)`,
 which is the [square](@mds:def-square) of `r only_case`/`r only_control`.
 The estimated [log odds ratio](#def-logodds) is twice as large as the one from `clogit()`.
-A larger study with the same [ratio](@mds:def-ratio) of $a$ to $b$ would have the same error,
-because @eq-set-indicator-or depends only on that ratio.
+More pairs would not help:
+@eq-set-indicator-or depends only on the [ratio](@mds:def-ratio) of $a$ to $b$.
 
 <!-- no-figure: the example compares two pairs of numbers, which its table shows -->
 
