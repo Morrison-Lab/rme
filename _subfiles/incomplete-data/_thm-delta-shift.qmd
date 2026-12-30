@@ -1,0 +1,45 @@
+:::{#thm-delta-shift}
+#### A delta adjustment moves a mean by the missing share of the added amount
+
+Suppose that $m$ of the $\nobs$ people in a group have a missing [outcome](#def-outcome),
+and that an [imputation](#def-imputation) fills in those $m$ values.
+Let $\samplemean{\outvar}{0}$ be the group's [mean](@sds:def-sample-mean) after the imputation,
+and let $\samplemean{\outvar}{\delta}$ be its mean
+after a [delta adjustment](#def-delta-adjustment) also adds $\delta$ to each imputed value.
+The adjustment moves the mean by $\delta$ times the [proportion](@mds:def-proportion) of the group with a missing outcome:
+
+$$\samplemean{\outvar}{\delta} = \samplemean{\outvar}{0} + \delta \frac{m}{\nobs}$$ {#eq-delta-shift}
+
+:::
+
+::: proof
+
+Let $r_i$ be 1 if person $i$'s outcome is recorded and 0 if it is missing.
+Let $\outvar_{i0}$ be person $i$'s value after the [imputation](#def-imputation),
+and let $\outvar_{i\delta}$ be their value after the [delta adjustment](#def-delta-adjustment).
+The adjustment adds $\delta$
+if $r_i = 0$ and adds nothing if $r_i = 1$:
+
+$$\outvar_{i\delta} = \outvar_{i0} + (1 - r_i) \delta$$ {#eq-prf-delta-shift-one}
+
+Average over the group:
+
+$$
+\ba
+\samplemean{\outvar}{\delta}
+&\eqdef \avgto{i}{\nobs} \outvar_{i\delta}
+\\ &\quad \text{(definition of the mean)}
+\\ &= \avgto{i}{\nobs} \paren{\outvar_{i0} + (1 - r_i) \delta}
+\\ &\quad \text{(substitute the value after the adjustment)}
+\\ &= \avgto{i}{\nobs} \outvar_{i0} + \avgto{i}{\nobs} (1 - r_i) \delta
+\\ &\quad \text{(split the sum)}
+\\ &= \avgto{i}{\nobs} \outvar_{i0} + \delta \avgto{i}{\nobs} (1 - r_i)
+\\ &\quad \text{(factor out } \delta \text{)}
+\\ &= \samplemean{\outvar}{0} + \delta \avgto{i}{\nobs} (1 - r_i)
+\\ &\quad \text{(definition of the mean)}
+\\ &= \samplemean{\outvar}{0} + \delta \frac{m}{\nobs}
+\\ &\quad \text{(} m \text{ people have } r_i = 0 \text{)}
+\ea
+$$ {#eq-prf-delta-shift}
+
+:::

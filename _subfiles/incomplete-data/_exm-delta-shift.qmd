@@ -1,0 +1,25 @@
+:::{#exm-delta-shift}
+#### The added amount that would remove the effect in HERS
+
+<!-- no-figure: the example compares three differences, which its table shows -->
+
+{{< include _subfiles/incomplete-data/_tbl-delta-shift.qmd >}}
+
+@tbl-delta-shift uses the same [imputations](#def-imputation) as @exm-delta-adjustment,
+without the adjustment for baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+The hormone therapy arm has `r sum(missing_ht)` missing values among its `r format(length(missing_ht), big.mark = ",")` women.
+According to @thm-delta-shift,
+adding 50 mg/dL to those values moves the arm's [mean](@sds:def-sample-mean) by
+50 × `r sum(missing_ht)` / `r length(missing_ht)` = `r sprintf("%.1f", 50 * missing_share)` mg/dL.
+The placebo arm keeps its mean,
+so the [difference](@mds:def-signed-difference) between the arms moves by the same amount.
+
+The theorem also gives the $\delta$
+that would make the difference 0.
+It is the size of the difference at $\delta = 0$, divided by the [proportion](@mds:def-proportion) missing:
+`r sprintf("%.1f", -difference_at_zero)` / `r sprintf("%.4f", missing_share)`, or about `r round(removing_delta)` mg/dL.
+The women with missing values would need a mean year 1 LDL that much higher than the model [predicts](#def-predicted-value).
+The mean of the recorded values in that arm is only `r round(recorded_mean)` mg/dL,
+so the missing values are not a plausible explanation for the whole effect.
+
+:::

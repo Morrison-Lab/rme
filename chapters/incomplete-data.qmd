@@ -419,6 +419,14 @@ and the recorded [data](@sds:def-data-set) can't confirm that assumption.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/incomplete-data/_thm-delta-shift.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-delta-shift.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/incomplete-data/_rem-delta-binary.qmd >}}
 
 # Further reading {#sec-incomplete-data-further-reading}
