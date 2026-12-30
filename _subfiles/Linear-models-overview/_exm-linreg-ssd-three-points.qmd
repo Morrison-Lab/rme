@@ -4,7 +4,7 @@
 
 <!-- no-figure: the example computes two vectors by hand, so there is no curve or data to plot -->
 
-A line with [intercept term](@mds:def-intercept-term) $\regcoef_0$ and [slope](@mds:def-slope) $\regcoef_1$ is fitted to $(1, 1)$, $(2, 3)$, and $(3, 2)$:
+A line with [intercept term](@mds:def-intercept-term) $\regcoef_0$ and [slope](@mds:def-slope) $\regcoef_1$ is [fitted](@sds:def-fitted-model) to $(1, 1)$, $(2, 3)$, and $(3, 2)$:
 
 $$
 \mX = \sbmat{1 & 1 \\ 1 & 2 \\ 1 & 3}, \quad
@@ -13,7 +13,8 @@ $$
 \tprod{\mX}{\vy} = \sbmat{6 \\ 13}
 $$ {#eq-ssd-three-points-matrices}
 
-Since $\stprod{\vy} = 14$, @lem-linreg-ssd-expanded gives:
+Since $\stprod{\vy} = 14$,
+@lem-linreg-ssd-expanded gives:
 
 $$
 \sumin \noise_i^2
@@ -21,15 +22,16 @@ $$
 $$ {#eq-ssd-three-points}
 
 - **At $\regcoef_0 = 1$ and $\regcoef_1 = 0.5$:**
-  the sum is 1.5.
-  The errors are $-0.5$, 1, and $-0.5$.
+  the [sum](@mds:def-summation) is 1.5.
+  The [errors](@pds:def-deviation-pop-mean) are $-0.5$, 1, and $-0.5$.
   They add up to 0,
   and so do their products with 1, 2, and 3,
-  so the [gradient](@vcods:def-vector-derivative) is zero.
+  so the [gradient](@vcods:def-vector-derivative) $\deriv{\vb} \sumin \noise_i^2$ is the [zero vector](@lads:def-zero-vector).
 - **At $\regcoef_0 = 0$ and $\regcoef_1 = 0$:**
   the sum is 14.
   The errors are the [outcomes](@pds:def-outcome),
-  so the gradient is $-2\tprod{\mX}{\vy}$, whose entries are $-12$ and $-26$.
+  so $\deriv{\vb} \sumin \noise_i^2 = -2\tprod{\mX}{\vy}$.
+  Its entries are $-12$ and $-26$.
   Both are negative,
   so a larger intercept term or a larger slope would make the sum smaller.
 :::

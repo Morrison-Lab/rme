@@ -11,8 +11,11 @@ $$
 &= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\vnoise}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(score function in matrix form)}
 \\
+&= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\paren{\vy - \mX\vb}}} % <!-- check-macro-expansions: allow: a vector of errors written out as a derivation step -->
+\\ &\quad \text{(definition of the errors)}
+\\
 &= \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\tprod{\mX}{\vy} - \frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
-\\ &\quad \text{(substitute the errors and distribute)}
+\\ &\quad \text{(distribute)}
 \\
 &= \mathbf{0}_{(p+1) \times (p+1)} - \deriv{\tp{\vb}} \paren{\frac{1}{\ss}\stprod{\mX}\vb} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(the first term does not depend on } \vb \text{)}

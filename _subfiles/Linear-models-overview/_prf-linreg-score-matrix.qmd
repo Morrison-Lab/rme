@@ -1,7 +1,7 @@
 ::: proof
 **A second proof of @thm-linreg-score.**
 @thm-linreg-loglik gives the [log-likelihood](@sds:def-loglik) $\llik$ as a constant minus the [sum](@mds:def-summation) of the $\noise_i^2$ divided by $2\ss$.
-Differentiate it:
+[Differentiate](@mds:def-derivative) it:
 
 $$
 \ba
