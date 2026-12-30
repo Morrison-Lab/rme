@@ -1,0 +1,18 @@
+:::{#def-covariate-autocorrelation}
+#### Autocorrelation of a covariate
+
+<!-- wiktionary-link: no-entry: lag -->
+
+Let $\predvar_1, \ldots, \predvar_\nobs$ be the values of a [covariate](@sds:def-covariate) in ordered [data](@sds:def-data-set),
+and suppose that they are not all equal.
+The **autocorrelation of the covariate at lag $k$** describes
+how strongly each value resembles the one $k$ positions later
+[@wiktionary_autocorrelation]:
+
+$$
+a_k \eqdef \frac{\sumto{t}{\nobs - k} \devof{\predvar_t}{\predbar} \devof{\predvar_{t+k}}{\predbar}}{\sumn{t} \devof{\predvar_t}{\predbar}^2}
+$$ {#eq-covariate-autocorrelation}
+
+Here $\predbar$ is the [sample mean](@sds:def-sample-mean) of the covariate,
+and $k = 1, \ldots, \nobs - 1$.
+:::

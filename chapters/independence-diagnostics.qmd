@@ -92,6 +92,14 @@ the true [variance](@pds:def-variance) [differs from](@mds:def-signed-difference
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_def-covariate-autocorrelation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-covariate-autocorrelation-nile.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_thm-slope-variance-ar1.qmd >}}
 
 {{< slidebreak >}}

@@ -2,15 +2,10 @@
 #### The variance of the slope estimate is the usual variance times a factor that depends on the autocorrelation
 
 In a [simple linear regression model](@sds:def-slr) for ordered [observations](@sds:def-observation) $t = 1, \ldots, \nobs$,
-suppose that the [errors](@pds:def-deviation-pop-mean) satisfy the conditions of @prp-ar1-error-correlation,
-and that the [covariate](@sds:def-covariate) values $\predvar_t$ are constants that are not all equal.
-Let $c_t \eqdef \devof{\predvar_t}{\predbar}$ be the [deviation](@pds:def-deviation) of $\predvar_t$ from the [sample mean](@sds:def-sample-mean) $\predbar$,
-and let $\sspred \eqdef \sumn{t} c_t^2$ be the [centered sum of squares](@sds:def-centered-sums).
-For $k = 1, \ldots, \nobs - 1$, define the autocorrelation of the covariate at lag $k$:
-
-$$
-a_k \eqdef \frac{1}{\sspred} \sumto{t}{\nobs - k} c_t c_{t+k}
-$$ {#eq-covariate-autocorrelation}
+suppose that the [errors](@pds:def-deviation-pop-mean) satisfy the conditions of @prp-ar1-error-correlation.
+Suppose also that the [covariate](@sds:def-covariate) values $\predvar_t$ are constants that are not all equal.
+Let $\sspred$ be their [centered sum of squares](@sds:def-centered-sums),
+and let $a_k$ be their [autocorrelation](#def-covariate-autocorrelation) at lag $k$.
 
 The [least squares estimate](@sds:def-ols) $\ecoef{\predvar}$ of the [slope](@sds:def-slr-slope) $\coef{\predvar}$
 has the [variance](@pds:def-variance) $\Var{\ecoef{\predvar}}$, which is:
@@ -21,8 +16,9 @@ $$ {#eq-slope-variance-ar1}
 :::
 
 :::{.proof}
+Let $c_t = \devof{\predvar_t}{\predbar}$ be the [deviation](@pds:def-deviation) of $\predvar_t$ from the [sample mean](@sds:def-sample-mean) $\predbar$.
 The [least squares estimate](@sds:thm-ols-slr) of the [slope](@sds:def-slr-slope) $\coef{\predvar}$ is $\ecoef{\predvar} = \sspredout / \sspred$.
-The [deviations](@pds:def-deviation) $c_t$ [add up to 0](@sds:lem-sum-deviations-zero),
+The deviations $c_t$ [add up to 0](@sds:lem-sum-deviations-zero),
 so the [numerator](@mds:def-numerator) is $\sspredout = \sumn{t} c_t \Outvar_t$.
 Each [outcome](#def-outcome) $\Outvar_t$ is a constant plus the [error](@pds:def-deviation-pop-mean) $\noise_t$,
 so two outcomes have the same [covariance](@pds:def-cov) as their errors:
@@ -56,8 +52,8 @@ $$
 \ea
 $$ {#eq-slope-variance-ar1-proof}
 
-The second step uses @pds:thm-var-lincom,
-and the third uses @eq-ar1-error-correlation.
+The second step uses @pds:thm-var-lincom.
+The third step uses @eq-ar1-error-correlation.
 In the fourth step, each [pair](@mcs:def-ordered-pair) of positions $k$ apart appears twice,
 once in each order.
 :::
