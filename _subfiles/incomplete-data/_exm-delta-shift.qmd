@@ -14,7 +14,7 @@ adding 50 mg/dL to those values moves the arm's [mean](@sds:def-sample-mean) by
 The placebo arm keeps its mean,
 so the [difference](@mds:def-signed-difference) between the arms moves by the same amount.
 
-The theorem also gives the $\delta$
+@thm-delta-shift also gives the $\delta$
 that would make the difference 0.
 It is the size of the difference at $\delta = 0$, divided by the [proportion](@mds:def-proportion) missing:
 `r sprintf("%.1f", -difference_at_zero)` / `r sprintf("%.4f", missing_share)`, or about `r round(removing_delta)` mg/dL.

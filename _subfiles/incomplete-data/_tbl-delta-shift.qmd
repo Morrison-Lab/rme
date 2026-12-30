@@ -25,7 +25,8 @@ removing_delta <- -difference_at_zero / missing_share
 delta_headings <- c(
   "Added (mg/dL)", "Hormone therapy mean", "Placebo mean", "Difference"
 )
-tibble::tibble(delta = c(0, 50, removing_delta)) |>
+added_amounts <- c(0, 50, removing_delta)
+tibble::tibble(delta = added_amounts) |>
   dplyr::mutate(
     ht_mean = purrr::map_dbl(delta, shifted_mean),
     placebo_mean = placebo_mean,
@@ -36,6 +37,6 @@ tibble::tibble(delta = c(0, 50, removing_delta)) |>
 
 [Mean](@sds:def-sample-mean) year 1 LDL in each arm of HERS (mg/dL),
 averaged over the [imputations](#def-imputation),
-for three amounts added to the imputed values in the hormone therapy arm.
+for three amounts added to the [imputed](#def-imputation) values in the hormone therapy arm.
 
 :::
