@@ -49,7 +49,7 @@ $$
 \ea
 $$ {#eq-or-swap-a}
 
-@eq-or-swap-a holds for any two [events](@pds:def-event) whose four combinations all have positive probability,
+@eq-or-swap-a holds for any two [events](@pds:def-event) whose four combinations all have positive [probability](@pds:def-probability),
 so it also holds with $A$ and $B$ exchanged:
 
 $$
