@@ -11,7 +11,7 @@ and their [sum](@mds:def-summation) is the number of possible orders:
 
 $$
 \ba
-\sumtof{k}{0}{3} \frac{3!}{\paren{3 - k}!} % <!-- check-macro-expansions: allow: a count minus a count, not a deviation -->
+\sumover{k=0}^{3} \frac{3!}{\paren{3 - k}!} % <!-- check-macro-expansions: allow: a count minus a count, not a deviation -->
 &= \frac{3!}{3!} + \frac{3!}{2!} + \frac{3!}{1!} + \frac{3!}{0!}
 && \text{(write out the sum)}
 \\ &= 1 + 3 + 6 + 6
