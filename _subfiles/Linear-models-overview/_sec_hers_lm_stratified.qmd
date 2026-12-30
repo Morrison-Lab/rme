@@ -1,19 +1,27 @@
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_stratified_notes-1.qmd >}}
 
 $$
-\E{LDL|B=b, V=v} =
-\beta_{no} (1-v) + \beta_{no,B}\, b(1-v) +
-\beta_{yes} v + \beta_{yes,B}\, bv
+\condE{\Outvar}{B=b, V=v} =
+\g_{\text{no}} (1-v) + \g_{B,\text{no}}\, b (1-v) +
+\g_{\text{yes}} v + \g_{B,\text{yes}}\, b v
 $$ {#eq-hers-strat}
 
-Equivalently, we can fit the same model using reference (indicator) coding,
-with an overall intercept, a main effect for statin use,
-a BMI slope, and a statin--BMI [interaction](#def-interaction):
+Here $\Outvar$ is LDL.
+We can [fit](@sds:def-fitted-model) the same model using reference coding,
+also called [indicator](@sds:def-indicator-variable) coding,
+with an overall [intercept term](@mds:def-intercept-term), a main effect for statin use,
+a BMI [slope](@mds:def-slope), and a statin--BMI [interaction](#def-interaction):
 
 $$
-\E{LDL|B=b, V=v} =
-\beta_0 + \beta_V\, v + \beta_B\, b + \beta_{VB}\, (v \cdot b)
+\condE{\Outvar}{B=b, V=v} =
+\regcoef_0 + \regcoef_V\, v + \regcoef_B\, b + \regcoef_{VB}\, (v \cdot b)
 $$ {#eq-hers-strat-interact}
+
+@prp-stratified-interaction states the same relation for the birthweight models.
+Its proof also applies here,
+with statin use $V$ in place of sex and BMI $B$ in place of age:
+each statin group has its own line,
+and matching the lines gives the [coefficients](#def-linear-predictor) of one model from those of the other.
 
 :::: {.columns}
 

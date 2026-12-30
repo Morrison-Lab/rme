@@ -2,13 +2,14 @@
 
 ## Interpreting a hazard ratio as a survival-probability ratio
 
-$\hr(t| \vx : \vxs) = 2$ and $\surv(t|\vxs) = 0.8$:
+$\hrf{t \given \vx : \vxs} = 2$ and $\condsurvf{t}{\vxs} = 0.8$:
 "the exposed group has half the probability of surviving to $t$,
-$\surv(t|\vx) = 0.4$."
+$\condsurvf{t}{\vx} = 0.4$."
 :::
 
 ::::{.solution}
-$\surv(t|\vx) = 0.8^2 = 0.64$,
+$\condsurvf{t}{\vx} = 0.8^2$,
+which is 0.64,
 so the ratio of survival probabilities is $0.64/0.8 = 0.8$,
 and the ratio of cumulative risks is $\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8$.
 Neither ratio equals the hazard ratio of 2.

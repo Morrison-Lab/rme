@@ -50,6 +50,8 @@ def is_proof_open(line):
     attrs = m.group(1)
     return attrs is None or bool(PROOF_CLASS.search(QUOTED.sub('""', attrs)))
 HEADING = re.compile(r"^#{2,6}\s+(.*?)\s*(?:\{.*\})?\s*$")
+# A comment, or the part of one on this line when it closes on a later line.
+COMMENT = re.compile(r"<!--.*?(?:--!?>|\Z)", re.S)
 TITLE = re.compile(r"^title:\s*(.+?)\s*$", re.M)
 # Front matter opens on the file's first line; a later "---" is a horizontal rule.
 FRONT_MATTER = re.compile(r"---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.S)
@@ -289,7 +291,8 @@ def parse_page(qmd, site):
             closed = None
         if cur is not None:
             if not cur["title"]:
-                h = HEADING.match(line)
+                # A check's allow comment is not part of the title.
+                h = HEADING.match(COMMENT.sub("", line))
                 if h:
                     cur["title"] = h.group(1)
             cur["text"].append(line)

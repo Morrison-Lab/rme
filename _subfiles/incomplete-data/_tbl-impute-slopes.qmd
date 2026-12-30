@@ -1,0 +1,51 @@
+:::{#tbl-impute-slopes}
+
+```{r}
+#| label: impute-slopes
+#| code-fold: true
+slope_on <- function(x) {
+  cov(x, hers_ldl$LDL1) / var(x)
+}
+
+# hide some baseline values, impute them in two ways,
+# and return the slope from each completed data set
+slopes_after_imputing <- function() {
+  n_women <- nrow(hers_ldl)
+  recorded <- rbinom(n_women, size = 1, prob = pr_mcar) == 1
+  recorded_ldl <- hers_ldl$LDL[recorded]
+  without_outcome <- sample(recorded_ldl, n_women, replace = TRUE)
+  recorded_women <- hers_ldl[recorded, ]
+  ldl_fit <- lm(LDL ~ LDL1, data = recorded_women)
+  ldl_fitted <- predict(ldl_fit, newdata = hers_ldl)
+  ldl_sigma <- sigma(ldl_fit)
+  with_outcome <- rnorm(n_women, mean = ldl_fitted, sd = ldl_sigma)
+  without_outcome[recorded] <- recorded_ldl
+  with_outcome[recorded] <- recorded_ldl
+  slope_without <- slope_on(without_outcome)
+  slope_with <- slope_on(with_outcome)
+  c(slope_without, slope_with)
+}
+
+set.seed(447)
+n_hidings <- 500
+slope_all <- slope_on(hers_ldl$LDL)
+mean_slopes <- replicate(n_hidings, {
+  slopes_after_imputing()
+}) |>
+  rowMeans()
+slope_values <- c(slope_all, mean_slopes)
+slope_factors <- c(pr_mcar, 1)
+slope_gaps <- abs(mean_slopes - slope_factors * slope_all)
+largest_gap <- max(slope_gaps)
+slope_sources <- c(
+  "All values", "Imputed without the outcome", "Imputed with the outcome"
+)
+slope_headings <- c("Baseline LDL values", "Slope")
+tibble::tibble(source = slope_sources, slope = slope_values) |>
+  knitr::kable(digits = 3, col.names = slope_headings)
+```
+
+[Slope](#def-population-slope) of year 1 LDL on baseline LDL among the HERS women with both values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+with all the values and after two ways to [impute](#def-imputation) hidden baseline values. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+
+:::

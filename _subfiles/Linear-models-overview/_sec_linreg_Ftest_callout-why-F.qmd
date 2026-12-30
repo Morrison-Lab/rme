@@ -3,10 +3,11 @@
 
 For Gaussian linear regression:
 
-- The **F-test** is **exact** --- it has the correct $F_{q,n-p_2}$ null distribution
-  for any sample size $n$,
-  provided the errors are Gaussian.
-  It accounts for the estimation of $\sigma^2$ via the residual degrees of freedom.
+- The [F-test](@sds:def-partial-f-test) is **exact**. <!-- check-term-links: allow: a test with an exact null distribution, not an exact confidence interval -->
+  If the [errors](@sds:def-noise) are [Gaussian](@pds:def-normal) and $H_0$ is true,
+  then @thm-partial-F-null-dist gives the [distribution](@pds:def-distribution) of its [statistic](#def-partial-F-statistic),
+  which is $F_{q,\, \nobs - p_2}$ in every [sample](@sds:def-sample) with $\nobs > p_2$.
+  The [residual degrees of freedom](@sds:def-chi-square-dist) account for the [estimation](@sds:def-estimate) of $\ss$.
 
 - The **LRT** is **approximate** --- it relies on the asymptotic $\chi^2_q$ distribution,
   which requires large $\nobs$ and ignores the uncertainty in the [estimates](@sds:def-estimate) of $\sigma^2$.

@@ -1,1 +1,0 @@
-$$\surv_0(t) \eqdef \surv(t | \vX = \vzero)$$

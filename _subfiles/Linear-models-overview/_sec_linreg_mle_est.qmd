@@ -42,95 +42,28 @@
 
 ### Alternative approach using matrix derivatives
 
-We can obtain the score function and Hessian directly in matrix-vector form without differentiating and summing term-by-term for each observation.
+We can also find the [score function](@sds:def-score) and [Hessian](@sds:def-hessian) directly in matrix-vector form,
+without differentiating and summing term by term for each [observation](@sds:def-observation).
 
-The total log-likelihood gradient with respect to $\vb$ is:
+{{< slidebreak >}}
 
-$$
-\ba
-&\score_{\vb}(\vy \given \mx, \vb, \ss)
-\\
-&\eqdef \deriv{\vb}\llik(\vy \given \mx, \vb, \ss) % <!-- check-informal-definitions: allow: opens the derivation by writing out the symbol it starts from -->
-&& \text{(definition of score vector)}
-\\
-&= -\frac{1}{2\ss}\deriv{\vb}\paren{\sumin \devof{\outvar_i}{\paren{\vxi \cdot \vb}}^2}
-&& \text{(substitute scalar sum of squares)}
-\ea
-$$ {#eq-linreg-score}
+{{< include _subfiles/Linear-models-overview/_lem-linreg-ssd-expanded.qmd >}}
 
----
+{{< slidebreak >}}
 
-{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-2.qmd >}}
+{{< include _subfiles/Linear-models-overview/_prp-linreg-ssd-gradient.qmd >}}
 
-The sum of squared deviations can be rewritten in vector notation using the inner product:
+{{< slidebreak >}}
 
-$$
-\sumin (y_i - \tp{\vx_i} \vb)^2 = (\vy - \mX\vb) \cdot (\vy - \mX\vb) = \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
-$$
+{{< include _subfiles/Linear-models-overview/_exm-linreg-ssd-three-points.qmd >}}
 
----
+{{< slidebreak >}}
 
-Expanding this quadratic vector form gives:
+{{< include _subfiles/Linear-models-overview/_prf-linreg-score-matrix.qmd >}}
 
-$$
-\ba
-&\tp{(\vy - \mX\vb)}(\vy - \mX\vb)
-\\
-&= \paren{\tp{\vy} - \tp{\vb}\tp{\mX}}(\vy - \mX\vb)
-\\ &\quad \text{(transpose of difference)}
-\\
-&= \stprod{\vy} - \tp{\vb}\ccprod{\mX}{\vy} - \bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
-\\ &\quad \text{(expand matrix product)}
-\\
-&= \stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}
-\\ &\quad \text{(combine scalar transpose terms } \tp{\vb}\ccprod{\mX}{\vy} = \bform{\mX}{\vy}{\vb}\text{)}
-\ea
-$$ {#eq-linreg-ssd-expanded}
+{{< slidebreak >}}
 
----
-
-{{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est_notes-3.qmd >}}
-
-Differentiating each term in the expanded sum-of-squared-deviations quadratic form with respect to $\vb$:
-
-$$
-\ba
-&\deriv{\vb}\paren{\sumin \devof{\outvar_i}{\ccprod{\vx_i}{\vb}}^2}
-\\
-&= \deriv{\vb} \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
-\\ &\quad \text{(express in matrix vector form)}
-\\
-&= \deriv{\vb} \paren{\stprod{\vy} - 2\bform{\mX}{\vy}{\vb} + \qform{\stprod{\mX}}{\vb}}
-\\ &\quad \text{(substitute expanded form)}
-\\
-&= \mathbf{0}_{(p+1) \times 1} - 2\ccprod{\mX}{\vy} + 2\stprod{\mX}\vb
-\\ &\quad \text{(matrix derivatives w.r.t. } \vb\text{)}
-\\
-&= -2\tp{\mX}(\vy - \mX\vb)
-\\ &\quad \text{(factor out } -2\tp{\mX}\text{)}
-\\
-&= -2\tp{\mX}(\vy - \condE{\vY}{\mX})
-\\ &\quad \text{(substitute conditional mean } \condE{\vY}{\mX} = \mX\vb\text{)}
-\\
-&= -2\ccprod{\mX}{\vnoise}
-\\ &\quad \text{(substitute deviation vector } \vnoise = \vy - \mX\vb\text{)}
-\ea
-$${#eq-scorefun-linreg}
-
-Multiplying the sum-of-squared-deviations gradient by the scalar factor $-\frac{1}{2\ss}$ yields the full log-likelihood score vector $\score_{\vb}$:
-
-$$
-\ba
-\score_{\vb}
-&= -\frac{1}{2\ss} \paren{-2\tprod{\mX}{\vnoise}}
-&& \text{(scale gradient by log-likelihood factor)}
-\\
-&= \frac{1}{\ss}\tprod{\mX}{\vnoise}
-&& \text{(simplify factor } -\frac{1}{2\ss} \cdot (-2) = \frac{1}{\ss}\text{)}
-\ea
-$$ {#eq-linreg-score-scaled}
-
-This gradient is the [score function](@sds:def-score) of @thm-linreg-score.
+{{< include _subfiles/Linear-models-overview/_prf-linreg-hess-matrix.qmd >}}
 
 ## Maximum likelihood estimates {#solving-the-score-equation}
 

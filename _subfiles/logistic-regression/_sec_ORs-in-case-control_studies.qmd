@@ -1,110 +1,30 @@
-
-::: notes
-@tbl-oc-mi simulates a follow-up study in which two populations were followed and the number of MI's was observed.
-The risks are $P(MI|OC)$ and $P(MI|\neg OC)$ and we can estimate these risks from the data.
-
-But suppose we had a [case-control study](#sec-CC-studies) in which we had 100 women with MI and selected a comparison group of 100 women without MI (matched as groups on age, etc.).
-Then MI is not random, and we cannot compute P(MI|OC) and we cannot compute the [risk ratio](#def-RR).
-However, the [odds ratio](#def-OR) can be computed.
-:::
+{{< include _subfiles/logistic-regression/_notes-or-case-control-risks.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-disease-OR}
+{{< include _subfiles/logistic-regression/_def-disease-OR.qmd >}}
 
-#### Disease odds ratio
-
-For a disease $D$ and an exposure $E$,
-the **disease odds ratio** is
-the [odds](#def-odds) of disease in the exposed group
-divided by the odds of disease in the unexposed group:
-
-$$\ror(D|E) \eqdef \frac{\odds(D|E)}{\odds(D|\neg E)}$$
-
-:::
-
-::: notes
-In a [case-control study](#sec-CC-studies),
-disease status is not random,
-so we cannot validly compute or use the separate parts
-$\odds(D|E)$ and $\odds(D|\neg E)$ of the [disease odds ratio](#def-disease-OR).
-:::
+{{< include _subfiles/logistic-regression/_notes-disease-or-parts.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#def-exposure-OR}
+{{< include _subfiles/logistic-regression/_def-exposure-OR.qmd >}}
 
-#### Exposure odds ratio
-
-For a disease $D$ and an exposure $E$,
-the **exposure odds ratio** is
-the [odds](#def-odds) of exposure in the diseased group
-divided by the odds of exposure in the non-diseased group:
-
-$$\ror(E|D) \eqdef \frac{\odds(E|D)}{\odds(E|\neg D)}$$
-
-:::
-
-::: notes
-We can still validly compute and use the [exposure odds ratio](#def-exposure-OR),
-because exposure can be treated as random.
-:::
+{{< include _subfiles/logistic-regression/_notes-exposure-or-valid.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exm-exposure-OR-oc-mi}
-
-#### Exposure odds ratio in the OC-MI study
-
-For the OC-MI study,
-the estimated [exposure odds ratio](#def-exposure-OR) is:
-
-$$
-\eror(OC|MI) =
-\frac{\eodds(OC|MI)}{\eodds(OC|\neg MI)}
-$$
-
-::: notes
-And these two [odds ratios](#def-OR), $\eror(MI|OC)$ and $\eror(OC|MI)$,
-are mathematically equivalent, as we saw in @sec-OR-props:
-:::
-
-$$\eror(MI|OC) = \eror(OC|MI)$$
-
-:::
+{{< include _subfiles/logistic-regression/_exm-exposure-OR-oc-mi.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#exr-or-rev}
-
-Calculate the odds ratio of MI with respect to OC use,
-assuming that @tbl-oc-mi comes from a [case-control study](#sec-CC-studies).
-Confirm that the result is the same as in @exm-OR.
-
-:::
+{{< include _subfiles/logistic-regression/_exr-or-rev.qmd >}}
 
 {{< slidebreak >}}
 
-:::: {.solution}
+{{< include _subfiles/logistic-regression/_sol-or-rev.qmd >}}
 
-:::{#tbl-oc-mi2}
+{{< slidebreak >}}
 
-```{r}
-tbl_oc_mi |> pander::pander()
-```
-
-Simulated data from study of oral contraceptive use and heart attack risk
-
-:::
-
-* $\odds(OC|MI) = P(OC|MI)/(1 - P(OC|MI)) = \frac{13}{7} = `r 13/7`$
-
-* $\odds(OC|\neg MI) = P(OC|\neg MI)/(1 - P(OC|\neg MI)) = \frac{4987}{9993} = `r 4987/9993`$
-
-* $\ror(OC|MI) = \frac{\odds(OC|MI)}{\odds(OC|\neg MI)} = \frac{13/7}{4987/9993} = `r (13/7)/(4987/9993)`$
-
-::: notes
-This odds-ratio estimate is the same one we calculated in @exm-OR.
-:::
-
-::::
+The chapter on study designs shows
+why [sampling](#sec-control-sampling) people by their [outcome](#def-outcome) keeps the [odds ratio](#def-OR). <!-- check-forward-crossrefs: allow: names a later chapter that proves this fact -->
