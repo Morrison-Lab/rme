@@ -1,0 +1,110 @@
+:::{#thm-impute-without-outcome}
+#### Imputing a predictor without the outcome shrinks its slope
+
+<!-- check-example-placement: allow: the example after the next theorem uses this theorem -->
+
+Suppose that a [predictor](#def-predictors) $\Predvar$ has values [missing completely at random](#def-mcar),
+and that its [observation indicator](#def-observation-indicator) is $R$.
+Suppose that each missing value is [imputed](#def-imputation) by a random draw $Z$ with these properties:
+
+- $Z$ has the same [expectation](@pds:def-expectation) and the same [variance](@pds:def-variance) as $\Predvar$.
+- $Z$ is [independent](@pds:def-indpt) of the pair of the indicator $R$ and the [outcome](#def-outcome) $\Outvar$.
+
+Then the [population least squares slope](#def-population-slope) of $\Outvar$ on the completed predictor $\tilde{\Predvar}$ is
+the [slope of](#def-population-slope) $\Outvar$ on $\Predvar$
+times the [probability](@pds:def-probability) that $\Predvar$ is recorded:
+
+$$\regcoef_{\tilde{\Predvar}} = \Prf{R = 1} \regcoef_\Predvar$$ {#eq-impute-without-outcome}
+
+:::
+
+::: proof
+
+Because values are [missing completely at random](#def-mcar),
+$R$ is [independent](@pds:def-indpt) of the pair $\Predvar$ and $\Outvar$.
+Compare the recorded values with the imputed ones:
+
+- **Recorded** ($R = 1$):
+  the completed value $\tilde{\Predvar}$ is $\Predvar$,
+  which is independent of $R$.
+- **Imputed** ($R = 0$):
+  the completed value $\tilde{\Predvar}$ is $Z$,
+  which is independent of $R$
+  and has the same [expectation](@pds:def-expectation) and [variance](@pds:def-variance) as $\Predvar$.
+
+In both cases:
+
+$$\condE{\tilde{\Predvar}}{R} = \E{\Predvar}$$ {#eq-prf-impute-mean}
+
+$$\condVar{\tilde{\Predvar}}{R} = \Var{\Predvar}$$ {#eq-prf-impute-var}
+
+The [covariance](@pds:def-cov) with the [outcome](#def-outcome) differs between the two cases:
+
+- **Recorded** ($R = 1$):
+  the covariance is $\Cov{\Predvar, \Outvar}$.
+- **Imputed** ($R = 0$):
+  the covariance is 0,
+  because $Z$ is independent of $\Outvar$.
+
+Because $R$ is 1 in the first case and 0 in the second,
+one formula covers both:
+
+$$\condCov{\tilde{\Predvar}}{\Outvar}{R} = R \Cov{\Predvar, \Outvar}$$ {#eq-prf-impute-cov}
+
+The completed predictor has the same variance as $\Predvar$:
+
+$$
+\ba
+\Var{\tilde{\Predvar}}
+&= \E{\condVar{\tilde{\Predvar}}{R}} + \Var{\condE{\tilde{\Predvar}}{R}}
+\\ &\quad \text{(law of total variance)}
+\\ &= \E{\Var{\Predvar}} + \Var{\E{\Predvar}}
+\\ &\quad \text{(substitute both conditional moments)}
+\\ &= \Var{\Predvar} + \Var{\E{\Predvar}}
+\\ &\quad \text{(expectation of a constant)}
+\\ &= \Var{\Predvar} + 0
+\\ &\quad \text{(a constant has variance 0)}
+\\ &= \Var{\Predvar}
+\\ &\quad \text{(adding 0)}
+\ea
+$$ {#eq-prf-impute-total-var}
+
+These steps use the [law of total variance](@pds:thm-total-variance), @eq-prf-impute-mean, and @eq-prf-impute-var.
+The [law of total covariance](@pds:thm-total-cov), @eq-prf-impute-mean, and @eq-prf-impute-cov give the covariance:
+
+$$
+\ba
+\Cov{\tilde{\Predvar}, \Outvar}
+&= \E{\condCov{\tilde{\Predvar}}{\Outvar}{R}}
+\\ &\quad + \Cov{\condE{\tilde{\Predvar}}{R}, \condE{\Outvar}{R}}
+\\ &\quad \text{(law of total covariance)}
+\\ &= \E{R \Cov{\Predvar, \Outvar}} + \Cov{\E{\Predvar}, \condE{\Outvar}{R}}
+\\ &\quad \text{(substitute both conditional moments)}
+\\ &= \E{R \Cov{\Predvar, \Outvar}} + 0
+\\ &\quad \text{(a constant has covariance 0)}
+\\ &= \E{R \Cov{\Predvar, \Outvar}}
+\\ &\quad \text{(adding 0)}
+\\ &= \E{R} \Cov{\Predvar, \Outvar}
+\\ &\quad \text{(factor out a constant)}
+\\ &= \Prf{R = 1} \Cov{\Predvar, \Outvar}
+\\ &\quad \text{(expectation of an indicator)}
+\ea
+$$ {#eq-prf-impute-total-cov}
+
+Divide the covariance by the variance:
+
+$$
+\ba
+\regcoef_{\tilde{\Predvar}}
+&= \frac{\Cov{\tilde{\Predvar}, \Outvar}}{\Var{\tilde{\Predvar}}}
+\\ &\quad \text{(definition of the slope)}
+\\ &= \frac{\Prf{R = 1} \Cov{\Predvar, \Outvar}}{\Var{\tilde{\Predvar}}}
+\\ &\quad \text{(substitute the covariance)}
+\\ &= \frac{\Prf{R = 1} \Cov{\Predvar, \Outvar}}{\Var{\Predvar}}
+\\ &\quad \text{(substitute the variance)}
+\\ &= \Prf{R = 1} \regcoef_\Predvar
+\\ &\quad \text{(definition of the slope)}
+\ea
+$$ {#eq-prf-impute-slope}
+
+:::

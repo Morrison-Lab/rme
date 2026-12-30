@@ -1,0 +1,29 @@
+:::{#exm-impute-slopes}
+#### Imputing baseline LDL with and without year 1 LDL
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+{{< include _subfiles/incomplete-data/_tbl-impute-slopes.qmd >}}
+
+We hide each woman's baseline LDL with [probability](@pds:def-probability) `r 1 - pr_mcar`, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+whatever her two LDL values are,
+so the values are [missing completely at random](#def-mcar).
+The [outcome](#def-outcome) is year 1 LDL.
+We [impute](#def-imputation) the hidden values in two ways:
+
+- **Without the outcome**:
+  draw one of the recorded baseline values [at random](@pds:def-random-choice). <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+- **With the outcome**:
+  fit a [linear regression](@sds:def-linear-regression) of baseline LDL on year 1 LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+  and add a random [normal](@pds:def-normal) error to each woman's [predicted value](#def-predicted-value).
+
+@tbl-impute-slopes shows the [slope](#def-population-slope) of year 1 LDL on baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+averaged over `r n_hidings` repetitions.
+According to @thm-impute-without-outcome,
+the draws without the outcome multiply the slope by the [probability](@pds:def-probability) of recording a value:
+`r pr_mcar` times `r sprintf("%.3f", slope_all)` is `r sprintf("%.3f", pr_mcar * slope_all)`.
+According to @thm-impute-with-outcome,
+the draws with the outcome keep the slope.
+The averages in the table agree with both theorems.
+
+:::
