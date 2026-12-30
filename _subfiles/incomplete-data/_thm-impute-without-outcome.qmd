@@ -69,7 +69,7 @@ $$
 \ea
 $$ {#eq-prf-impute-total-var}
 
-The rows of @eq-prf-impute-total-var use the [law of total variance](@pds:thm-total-variance), @eq-prf-impute-mean, and @eq-prf-impute-var.
+@eq-prf-impute-total-var uses the [law of total variance](@pds:thm-total-variance), @eq-prf-impute-mean, and @eq-prf-impute-var.
 The [law of total covariance](@pds:thm-total-cov), @eq-prf-impute-mean, and @eq-prf-impute-cov give the covariance:
 
 $$
