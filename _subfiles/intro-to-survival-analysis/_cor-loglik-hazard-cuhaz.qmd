@@ -1,30 +1,30 @@
 :::{#cor-loglik-hazard-cuhaz}
-#### The log of the event time's factor is minus the cumulative hazard, plus the log-hazard if the event was observed
+#### The log of the event time's factor is minus the cumulative hazard, plus the log of the hazard if the event was observed
 
-Suppose that the conditions of @prp-lik-hazard-survival and @cor-surv-int-haz hold at time $y$,
-and that $\haz_T(y)$ is positive.
-Then the [logarithm](@mds:def-natural-log) of the factor $\Lik_T(y, d)$ in @prp-lik-hazard-survival is minus the [cumulative hazard](#def-cuhaz) at $y$,
-plus $d$ times the [log-hazard](#def-loghaz) at $y$:
+Suppose that the conditions of @prp-lik-hazard-survival and @cor-surv-int-haz hold at time $\outvar$,
+and that $\haz_T(\outvar)$ is positive.
+Then the [logarithm](@mds:def-natural-log) of the factor $\Lik_T(\outvar, d)$ in @prp-lik-hazard-survival is minus the [cumulative hazard](#def-cuhaz) at $\outvar$,
+plus $d$ times the logarithm of the [hazard](#def-hazard) at $\outvar$:
 
 $$
-\llik_T(y, d) = -\cuhaz_T(y) + d \cd \logf{\haz_T(y)}
+\llik_T(\outvar, d) = -\cuhaz_T(\outvar) + d \cd \logf{\haz_T(\outvar)}
 $$ {#eq-loglik-hazard-cuhaz}
 :::
 
 ::: proof
 $$
 \ba
-\llik_T(y, d)
-&= \logf{\surv_T(y) \cd \haz_T(y)^d}
+\llik_T(\outvar, d)
+&= \logf{\surv_T(\outvar) \cd \haz_T(\outvar)^d}
 && \text{(log of the factor)}
 \\
-&= \logf{\surv_T(y)} + \logf{\haz_T(y)^d}
+&= \logf{\surv_T(\outvar)} + \logf{\haz_T(\outvar)^d}
 && \text{(log of a product)}
 \\
-&= \logf{\surv_T(y)} + d \cd \logf{\haz_T(y)}
+&= \logf{\surv_T(\outvar)} + d \cd \logf{\haz_T(\outvar)}
 && \text{(log of a power)}
 \\
-&= -\cuhaz_T(y) + d \cd \logf{\haz_T(y)}
+&= -\cuhaz_T(\outvar) + d \cd \logf{\haz_T(\outvar)}
 && \text{(log-survival is minus } \cuhaz_T \text{)}
 \ea
 $$ {#eq-loglik-hazard-cuhaz-steps}

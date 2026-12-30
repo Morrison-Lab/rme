@@ -1,40 +1,40 @@
 :::{#thm-lik-noninformative-censoring}
-#### Under non-informative censoring, the likelihood splits into a factor for the event time and a factor for the censoring time
+#### When censoring is non-informative, the likelihood is an event-time factor times a censoring-time factor
 
 Suppose that the conditions of @lem-lik-followup-and-status hold,
 and that [censoring is non-informative](#def-noninformative-censoring).
 Let $\pdf_T$ and $\pdf_C$ be the [densities](@pds:def-pdf) of $T$ and $C$,
 and let $\surv_T$ and $\surv_C$ be their [survival functions](#def-surv-fn).
-Then the [likelihood](@sds:def-lik) of $(Y, D) = (y, d)$ has one factor for the [distribution](@pds:def-distribution) of $T$ and one for that of $C$:
+Then the [likelihood](@sds:def-lik) of $(\Outvar, D) = (\outvar, d)$ has one factor for the [distribution](@pds:def-distribution) of $T$ and one for that of $C$:
 
 $$
-\Lik(y, d)
-= \sb{\pdf_T(y)^d \cd \surv_T(y)^{1-d}}
-\cd \sb{\pdf_C(y)^{1-d} \cd \surv_C(y)^{d}}
+\Lik(\outvar, d)
+= \sb{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}}
+\cd \sb{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
 $$ {#eq-lik-noninformative-censoring}
 :::
 
 ::: proof
 $$
 \ba
-\Lik(y, d)
-&= \sb{\pf{T = y, C > y}}^d \cd \sb{\pf{T > y, C = y}}^{1-d}
+\Lik(\outvar, d)
+&= \sb{\pf{T = \outvar, C > \outvar}}^d \cd \sb{\pf{T > \outvar, C = \outvar}}^{1-d}
 \\
-&\quad \text{(likelihood of } Y \text{ and } D \text{)}
+&\quad \text{(likelihood of } \Outvar \text{ and } D \text{)}
 \\
-&= \sb{\pdf_T(y)\, \Prf{C > y}}^d \cd \sb{\Prf{T > y}\, \pdf_C(y)}^{1-d}
+&= \sb{\pdf_T(\outvar)\, \Prf{C > \outvar}}^d \cd \sb{\Prf{T > \outvar}\, \pdf_C(\outvar)}^{1-d}
 \\
 &\quad \text{(} T \text{ and } C \text{ are independent)}
 \\
-&= \sb{\pdf_T(y)\, \surv_C(y)}^d \cd \sb{\surv_T(y)\, \pdf_C(y)}^{1-d}
+&= \sb{\pdf_T(\outvar)\, \surv_C(\outvar)}^d \cd \sb{\surv_T(\outvar)\, \pdf_C(\outvar)}^{1-d}
 \\
 &\quad \text{(definition of the survival functions)}
 \\
-&= \pdf_T(y)^d\, \surv_C(y)^d \cd \surv_T(y)^{1-d}\, \pdf_C(y)^{1-d}
+&= \pdf_T(\outvar)^d\, \surv_C(\outvar)^d \cd \surv_T(\outvar)^{1-d}\, \pdf_C(\outvar)^{1-d}
 \\
 &\quad \text{(power of a product)}
 \\
-&= \sb{\pdf_T(y)^d \cd \surv_T(y)^{1-d}} \cd \sb{\pdf_C(y)^{1-d} \cd \surv_C(y)^{d}}
+&= \sb{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} \cd \sb{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
 \\
 &\quad \text{(group the factors by variable)}
 \ea

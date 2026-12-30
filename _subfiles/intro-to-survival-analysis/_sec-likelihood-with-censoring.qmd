@@ -10,8 +10,8 @@
 
 {{< slidebreak >}}
 
-These likelihoods leave out how the [censoring](#def-right-censor) happens.
-We also observe whether each time was censored.
+These [likelihoods](@sds:def-lik) leave out how the [censoring](#def-right-censor) happens.
+We also [observe](@pds:def-realization) whether each time was censored.
 
 {{< slidebreak >}}
 
@@ -27,7 +27,7 @@ We also observe whether each time was censored.
 
 {{< slidebreak >}}
 
-Survival analyses typically assume that [censoring is non-informative](#def-noninformative-censoring).
+Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
 
 {{< slidebreak >}}
 
@@ -35,13 +35,21 @@ Survival analyses typically assume that [censoring is non-informative](#def-noni
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_exm-lik-constant-hazards.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_cor-score-noninformative-censoring.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/intro-to-survival-analysis/_exm-score-constant-hazard.qmd >}}
+
+{{< slidebreak >}}
+
 The second factor in @thm-lik-noninformative-censoring multiplies the [likelihood](@sds:def-lik) by the same number for every $\th_T$.
-So the [maximum likelihood estimate](@sds:def-mle) of $\th_T$ does not depend on the parameters $\th_C$ of the distribution of $C$,
-and we can ignore that [distribution](@pds:def-distribution) when we [estimate](@sds:def-estimate) $\th_T$.
+So the [maximum likelihood estimate](@sds:def-mle) of $\th_T$ does not depend on the [parameters](@sds:def-population-parameter) $\th_C$ of the [distribution](@pds:def-distribution) of $C$,
+and we can ignore that distribution when we [estimate](@sds:def-estimate) $\th_T$.
 
 {{< slidebreak >}}
 

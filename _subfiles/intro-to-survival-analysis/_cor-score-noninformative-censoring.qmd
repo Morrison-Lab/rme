@@ -2,13 +2,13 @@
 #### Under non-informative censoring, the score function for the event time's parameters does not involve the censoring distribution
 
 Suppose that the conditions of @thm-lik-noninformative-censoring hold,
-and that $\Lik(y, d)$ is positive.
+and that $\Lik(\outvar, d)$ is positive.
 Let $\th_T$ be the [parameters](@sds:def-population-parameter) of the [distribution](@pds:def-distribution) of $T$.
-Then only the first factor in @thm-lik-noninformative-censoring contributes to the [score function](@sds:def-score) for $\th_T$:
+Then the [score function](@sds:def-score) for $\th_T$ is the [derivative](@mds:def-derivative) of the [logarithm](@mds:def-natural-log) of the first factor in @thm-lik-noninformative-censoring:
 
 $$
-\deriv{\th_T} \llik(y, d)
-= \deriv{\th_T} \logf{\pdf_T(y)^d \cd \surv_T(y)^{1-d}}
+\deriv{\th_T} \llik(\outvar, d)
+= \deriv{\th_T} \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}}
 $$ {#eq-score-noninformative-censoring}
 :::
 
@@ -17,12 +17,12 @@ Take the [logarithm](@mds:def-natural-log) of @eq-lik-noninformative-censoring:
 
 $$
 \ba
-\llik(y, d)
-&= \logf{\sb{\pdf_T(y)^d \cd \surv_T(y)^{1-d}} \cd \sb{\pdf_C(y)^{1-d} \cd \surv_C(y)^{d}}}
+\llik(\outvar, d)
+&= \logf{\sb{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} \cd \sb{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}}
 \\
 &\quad \text{(log of the likelihood)}
 \\
-&= \logf{\pdf_T(y)^d \cd \surv_T(y)^{1-d}} + \logf{\pdf_C(y)^{1-d} \cd \surv_C(y)^{d}}
+&= \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} + \logf{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
 \\
 &\quad \text{(log of a product)}
 \ea
@@ -33,16 +33,16 @@ the last term does not involve $\th_T$, so its [derivative](@mds:def-derivative)
 
 $$
 \ba
-\deriv{\th_T} \llik(y, d)
-&= \deriv{\th_T} \logf{\pdf_T(y)^d \cd \surv_T(y)^{1-d}} + \deriv{\th_T} \logf{\pdf_C(y)^{1-d} \cd \surv_C(y)^{d}}
+\deriv{\th_T} \llik(\outvar, d)
+&= \deriv{\th_T} \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} + \deriv{\th_T} \logf{\pdf_C(\outvar)^{1-d} \cd \surv_C(\outvar)^{d}}
 \\
 &\quad \text{(derivative of a sum)}
 \\
-&= \deriv{\th_T} \logf{\pdf_T(y)^d \cd \surv_T(y)^{1-d}} + 0
+&= \deriv{\th_T} \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}} + 0
 \\
 &\quad \text{(the last term does not involve } \th_T \text{)}
 \\
-&= \deriv{\th_T} \logf{\pdf_T(y)^d \cd \surv_T(y)^{1-d}}
+&= \deriv{\th_T} \logf{\pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}}
 \\
 &\quad \text{(add 0)}
 \ea

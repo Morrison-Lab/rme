@@ -1,11 +1,11 @@
 :::{#prp-loglik-exact-time}
-#### An event time that is observed exactly contributes its log-hazard minus its cumulative hazard
+#### The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard
 <!-- check-example-placement: allow: the example after the next result works out both contributions -->
 
-Suppose that we observe the [event time](#def-time-to-event) $T$ exactly, as $T = t$.
+Suppose that we [observe](@pds:def-realization) the [event time](#def-time-to-event) $T$ exactly, as $T = t$.
 Suppose also that the conditions of @cor-surv-int-haz hold,
 and that the [density](@pds:def-pdf) $\pdf_T(t)$ is positive.
-Then the [log-likelihood](@sds:def-loglik) of this [observation](@sds:def-observation) is the [log-hazard](#def-loghaz) at $t$ minus the [cumulative hazard](#def-cuhaz) at $t$:
+Then the [log-likelihood](@sds:def-loglik) of this [observation](@sds:def-observation) is the [logarithm](@mds:def-natural-log) of the [hazard](#def-hazard) at $t$, minus the [cumulative hazard](#def-cuhaz) at $t$:
 
 $$
 \llik(t) = \logf{\haz_T(t)} - \cuhaz_T(t)

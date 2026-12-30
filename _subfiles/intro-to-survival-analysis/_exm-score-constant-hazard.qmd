@@ -1,0 +1,24 @@
+:::{#exm-score-constant-hazard}
+#### The score function of a constant hazard after an event at 3 years
+
+<!-- no-figure: the example computes one derivative, and the last example of this section plots the function -->
+
+In @exm-lik-constant-hazards, the first factor of $\Lik(3, 1)$ is $\rate\, \expf{-3\rate}$.
+According to @cor-score-noninformative-censoring, its [logarithm](@mds:def-natural-log) is all we need for the [score function](@sds:def-score) for $\rate$:
+
+$$
+\ba
+\deriv{\rate} \llik(3, 1)
+&= \deriv{\rate} \logf{\rate\, \expf{-3\rate}}
+&& \text{(first factor only)}
+\\
+&= \deriv{\rate} \sb{\logf{\rate} - 3\rate}
+&& \text{(log of a product)}
+\\
+&= \frac{1}{\rate} - 3
+&& \text{(take each derivative)}
+\ea
+$$ {#eq-score-constant-hazard}
+
+The hazard of $C$, 0.1 per year, does not appear.
+:::
