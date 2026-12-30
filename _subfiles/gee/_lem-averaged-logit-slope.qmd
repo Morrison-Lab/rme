@@ -24,7 +24,7 @@ $$ {#eq-averaged-logit-slope}
 
 ::: proof
 
-**Step 1: the [derivative of](@mds:def-derivative) the average.**
+**Part 1: the [derivative of](@mds:def-derivative) the average.**
 The derivative of the [expit function](#def-expit) is positive and never more than $1/4$,
 whatever the [random effect](#def-random-effect) is.
 With such a bound, <!-- check-term-links: allow: the bound is the number 1/4 in the previous sentence -->
@@ -46,7 +46,7 @@ $$ {#eq-averaged-probability-deriv}
 
 The last [row](@lads:def-matrix-row) uses @cor-deriv-expit.
 
-**Step 2: the average times one minus the average.**
+**Part 2: the average times one minus the average.**
 
 $$
 \ba
@@ -74,7 +74,7 @@ $$ {#eq-averaged-probability-spread}
 
 The fourth row uses the [simplified expression for variance](@pds:thm-variance).
 
-**Step 3: the derivative of the [logit function](#def-logit-fn) at the average.**
+**Part 3: the derivative of the [logit function](#def-logit-fn) at the average.**
 
 $$
 \ba
@@ -90,13 +90,13 @@ $$
 && \text{(one fraction)}
 \\
 &\quad = \frac{\E{\prob_j \paren{1 - \prob_j}}}{\E{\prob_j \paren{1 - \prob_j}} + \Var{\prob_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-&& \text{(steps 1 and 2)}
+&& \text{(parts 1 and 2)}
 \ea
 $$ {#eq-averaged-logit-slope-proof}
 
 The third row uses @cor-deriv-logit.
 
-**Step 4: the [derivative](@mds:def-derivative) is between 0 and 1.**
+**Part 4: the [derivative](@mds:def-derivative) is between 0 and 1.**
 Every $\prob_j$ is greater than 0 and less than 1,
 so the mean of $\prob_j \paren{1 - \prob_j}$ is positive. <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 The [random effects](#def-random-effect) are not all equal,
