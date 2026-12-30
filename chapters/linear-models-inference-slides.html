@@ -2710,26 +2710,23 @@ Figure&nbsp;10: Each <a href="https://morrison-lab.github.io/sds/model-validatio
 </section></section><section><section id="end-of-chapter-exercises" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> End-of-chapter exercises</h1>
 
-</section><section class="slide level2"><p>These paper-and-pencil exercises use actual datasets. No numerical computation is required.</p>
-<div id="exr-lm-eoc-main-effects" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7</strong></span> Main-effects model interpretation.</p>
-<p>Adapted from the main-effects interpretation exercise in <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 4]</a></span>.</p>
-<p>Dataset summary: The <code>ToothGrowth</code> dataset contains one row per guinea pig. Variable definitions:</p>
+</section><section class="slide level2"><p>Each exercise in this section is a paper-and-pencil exercise about an actual <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a>. No numerical computation is required.</p>
+</section><section class="slide level2"><div id="exr-lm-eoc-main-effects" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (Interpret the coefficients of a main-effects model)</strong></span> Adapted from the main-effects interpretation exercise in <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[9, Ch. 4]</a></span>.</p>
+<p>The <code>ToothGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> contains one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per guinea pig. The variables are:</p>
 <ul>
 <li>
 <span class="math inline">\(Y\)</span>: tooth length (<code>len</code>)</li>
 <li>
-<span class="math inline">\(X\)</span>: dose (<code>dose</code>)</li>
+<span class="math inline">\(D\)</span>: dose of vitamin C, in mg per day (<code>dose</code>)</li>
 <li>
-<span class="math inline">\(Z\)</span>: supplement indicator (<code>supp</code>) with <span class="math inline">\(Z=1\)</span> for <code>VC</code> and <span class="math inline">\(Z=0\)</span> for <code>OJ</code>
-</li>
+<span class="math inline">\(V\)</span>: <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of the supplement (<code>supp</code>), with <span class="math inline">\(V = 1\)</span> for ascorbic acid (<code>VC</code>) and <span class="math inline">\(V = 0\)</span> for orange juice (<code>OJ</code>)</li>
 </ul>
-<p>Consider the additive model</p>
-<p><span id="eqn-255eb476" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
-= \beta_0 + \beta_X x + \beta_Z z.
-\]</span></span></p>
-<p>State the interpretation of <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_X\)</span>, and <span class="math inline">\(\beta_Z\)</span>.</p>
+<p>Consider the additive <a href="../chapters/Linear-models-overview.html#def-lm-general-form">model</a>:</p>
+<p><span id="eq-lm-eoc-additive"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}} = \beta_0 + \beta_D d + \beta_V v
+\tag{78}\]</span></span></p>
+<p>State the interpretation of <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_D\)</span>, and <span class="math inline">\(\beta_V\)</span>.</p>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>eoc_tg <span class="ot">&lt;-</span></span>
@@ -2785,40 +2782,71 @@ Figure&nbsp;11: Tooth length against dose for each supplement in the <code>Tooth
 </div>
 </figure>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p><span class="math inline">\(\beta_0\)</span> is the mean tooth length for guinea pigs given <code>OJ</code> at dose 0.</p>
-<p><span class="math inline">\(\beta_X\)</span> is the change in mean tooth length for each one-unit increase in dose. In this additive model, that dose effect is the same for <code>OJ</code> and <code>VC</code>, so the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> lines in <a href="#/fig-eoc-lm-main-effects" class="quarto-xref">Figure&nbsp;11</a> are parallel.</p>
-<p><span class="math inline">\(\beta_Z\)</span> is the mean tooth-length difference between <code>VC</code> and <code>OJ</code> at the same dose. In <a href="#/fig-eoc-lm-main-effects" class="quarto-xref">Figure&nbsp;11</a>, the <code>VC</code> line is lower than the <code>OJ</code> line, <!-- check-term-links: allow: "lower" here compares sizes, not a lower bound --> so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of <span class="math inline">\(\beta_Z\)</span> is negative.</p>
-</div>
-</section><section class="slide level2"><div id="exr-lm-eoc-main-effects-reference" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8</strong></span> <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">Reference-level</a> dependence.</p>
-<p>Consider the additive model of <a href="#/exr-lm-eoc-main-effects" class="quarto-xref">Exercise&nbsp;7</a>.</p>
-<p>Which of the interpretations of <span class="math inline">\(\beta_0\)</span>, <!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model --> <span class="math inline">\(\beta_X\)</span>, and <!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model --> <span class="math inline">\(\beta_Z\)</span> depend on the reference level <code>OJ</code>?</p>
-</div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>The interpretations that depend on <code>OJ</code> as the reference level are <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_Z\)</span>.</p>
-</div>
-</section><section class="slide level2"><div id="exr-lm-eoc-interaction" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9</strong></span> Interaction interpretation.</p>
-<p>Adapted from the interaction-slope interpretation example in <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 6.7.1]</a></span>.</p>
-<p>Use <code>ToothGrowth</code> as introduced in <a href="#/exr-lm-eoc-main-effects" class="quarto-xref">Exercise&nbsp;7</a>. Variable definitions:</p>
+</section><section class="slide level2"><div id="sol-lm-eoc-main-effects" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em> (Interpret the coefficients of a main-effects model). </span></p>
 <ul>
 <li>
-<span class="math inline">\(Y\)</span>: tooth length (<code>len</code>)</li>
+<p><span class="math inline">\(\beta_0\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> tooth length at dose 0 for guinea pigs given <code>OJ</code>:</p>
+<p><span id="eq-lm-eoc-intercept"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{E}\mathopen{}\left[Y \mid D = 0, V = 0\right]\mathclose{}}}
+&amp;= \beta_0 + \beta_D \cdot 0 + \beta_V \cdot 0
+\\ &amp;\quad \text{(the model)}
+\\ &amp;= \beta_0
+\\ &amp;\quad \text{(drop the zeros)}
+\end{aligned}
+\tag{79}\]</span></span></p>
+<p>The lowest dose in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> is 0.5 mg per day, so this interpretation extrapolates.</p>
+</li>
 <li>
-<span class="math inline">\(X\)</span>: dose (<code>dose</code>)</li>
+<p><span class="math inline">\(\beta_D\)</span> is the change in mean tooth length per 1 mg per day increase in dose, with the supplement held constant:</p>
+<p><span id="eq-lm-eoc-dose-slope"><span class="math display">\[
+\begin{aligned}
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid D = d + 1, V = v\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}}
+\\ &amp;= \mathopen{}\left(\beta_0 + \beta_D (d + 1) + \beta_V v\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V v\right)\mathclose{}
+\\ &amp;\quad \text{(the model)}
+\\ &amp;= \beta_D (d + 1) - \beta_D d
+\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_V v \text{)}
+\\ &amp;= \beta_D d + \beta_D - \beta_D d
+\\ &amp;\quad \text{(distribute)}
+\\ &amp;= \beta_D
+\\ &amp;\quad \text{(cancel } \beta_D d \text{)}
+\end{aligned}
+\tag{80}\]</span></span></p>
+<p>This change doesn’t involve <span class="math inline">\(v\)</span>: it is the same for <code>OJ</code> and <code>VC</code>. This equality makes the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> in <a href="#/fig-eoc-lm-main-effects" class="quarto-xref">Figure&nbsp;11</a> parallel.</p>
+</li>
 <li>
-<span class="math inline">\(Z\)</span>: supplement indicator (<code>supp</code>) with <span class="math inline">\(Z=1\)</span> for <code>VC</code> and <span class="math inline">\(Z=0\)</span> for <code>OJ</code>
+<p><span class="math inline">\(\beta_V\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> mean tooth length between <code>VC</code> and <code>OJ</code> at the same dose:</p>
+<p><span id="eq-lm-eoc-supplement-gap"><span class="math display">\[
+\begin{aligned}
+&amp;{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 0\right]\mathclose{}}}
+\\ &amp;= \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 1\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 0\right)\mathclose{}
+\\ &amp;\quad \text{(the model)}
+\\ &amp;= \beta_V \cdot 1 - \beta_V \cdot 0
+\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_D d \text{)}
+\\ &amp;= \beta_V
+\\ &amp;\quad \text{(simplify)}
+\end{aligned}
+\tag{81}\]</span></span></p>
+<p>In <a href="#/fig-eoc-lm-main-effects" class="quarto-xref">Figure&nbsp;11</a>, the <code>VC</code> line is under the <code>OJ</code> line, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\beta_V\)</span> is negative.</p>
 </li>
 </ul>
-<p>Consider the interaction model</p>
-<p><span id="eqn-ed61c878" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|X=x,Z=z\right]\mathclose{}}
-= \beta_0 + \beta_X x + \beta_Z z + \beta_{XZ}(x\cdot z).
-\]</span></span></p>
-<p><a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a> plots the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> lines from this model.</p>
+</div>
+</section><section class="slide level2"><div id="exr-lm-eoc-main-effects-reference" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (Find the interpretations that depend on the reference level)</strong></span> Consider the additive model of <a href="#/exr-lm-eoc-main-effects" class="quarto-xref">Exercise&nbsp;7</a>, with <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a> <code>OJ</code>.</p>
+<p>Which of the interpretations of <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_D\)</span>, and <span class="math inline">\(\beta_V\)</span> depend on that choice of reference level?</p>
+</div>
+</section><section class="slide level2"><div id="sol-lm-eoc-main-effects-reference" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em> (Find the interpretations that depend on the reference level). </span>The interpretations of <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_V\)</span> depend on the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>.</p>
+<p>If <code>VC</code> were the reference level instead, then the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> would be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> tooth length at dose 0 for <code>VC</code>, and the supplement <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> would compare <code>OJ</code> with <code>VC</code>, with the opposite sign. The dose coefficient <span class="math inline">\(\beta_D\)</span> would not change, because it compares two doses of the same supplement.</p>
+</div>
+</section><section class="slide level2"><div id="exr-lm-eoc-interaction" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (Find the slope of each line in an interaction model)</strong></span> Adapted from the comparison of two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slopes</a> in <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.2.2]</a></span>.</p>
+<p>Use the <code>ToothGrowth</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> and the variables <span class="math inline">\(Y\)</span>, <span class="math inline">\(D\)</span>, and <span class="math inline">\(V\)</span> of <a href="#/exr-lm-eoc-main-effects" class="quarto-xref">Exercise&nbsp;7</a>. Consider the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model:</p>
+<p><span id="eq-lm-eoc-interaction"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = v\right]\mathclose{}}} = \beta_0 + \beta_D d + \beta_V v + \beta_{DV} d v
+\tag{82}\]</span></span></p>
+<p><a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a> plots the data with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> lines from this model.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>eoc_tg_int <span class="ot">&lt;-</span> <span class="fu">lm</span>(len <span class="sc">~</span> dose <span class="sc">*</span> supp, <span class="at">data =</span> eoc_tg)</span>
 <span id="cb48-2"><a aria-label="2"></a></span>
 <span id="cb48-3"><a aria-label="3"></a>dose_ends <span class="ot">&lt;-</span> <span class="fu">range</span>(eoc_tg<span class="sc">$</span>dose)</span>
@@ -2851,41 +2879,70 @@ Figure&nbsp;12: Tooth length against dose for each supplement in the <code>Tooth
 </div>
 </figure>
 </div>
-<p>Find the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> with respect to <span class="math inline">\(X\)</span> for <code>OJ</code> and for <code>VC</code>, using the plot.</p>
+<p>Find the slope with respect to <span class="math inline">\(d\)</span> for <code>OJ</code> and for <code>VC</code>.</p>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>For <code>OJ</code>, the dose slope is <span class="math inline">\(\beta_X\)</span>.</p>
-<p>For <code>VC</code>, the dose slope is <span class="math inline">\(\beta_X + \beta_{XZ}\)</span>.</p>
+</section><section class="slide level2"><div id="sol-lm-eoc-interaction" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em> (Find the slope of each line in an interaction model). </span>For <code>OJ</code>, set <span class="math inline">\(v = 0\)</span> in <a href="#/eq-lm-eoc-interaction" class="quarto-xref">Equation&nbsp;82</a>:</p>
+<p><span id="eq-lm-eoc-oj-line"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 0\right]\mathclose{}}}
+&amp;= \beta_0 + \beta_D d + \beta_V \cdot 0 + \beta_{DV} d \cdot 0
+\\ &amp;\quad \text{(the model)}
+\\ &amp;= \beta_0 + {{\color{teal}{\beta_D}}} d
+\\ &amp;\quad \text{(drop the zeros)}
+\end{aligned}
+\tag{83}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> for <code>OJ</code> is <span class="math inline">\(\beta_D\)</span>.</p>
+<p>For <code>VC</code>, set <span class="math inline">\(v = 1\)</span>:</p>
+<p><span id="eq-lm-eoc-vc-line"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{E}\mathopen{}\left[Y \mid D = d, V = 1\right]\mathclose{}}}
+&amp;= \beta_0 + \beta_D d + \beta_V \cdot 1 + \beta_{DV} d \cdot 1
+\\ &amp;\quad \text{(the model)}
+\\ &amp;= \mathopen{}\left(\beta_0 + \beta_V\right)\mathclose{} + \mathopen{}\left(\beta_D d + \beta_{DV} d\right)\mathclose{}
+\\ &amp;\quad \text{(group the terms that contain } d \text{)}
+\\ &amp;= \mathopen{}\left(\beta_0 + \beta_V\right)\mathclose{} + \mathopen{}\left({{\color{teal}{\beta_D}}} + {{\color{red}{\beta_{DV}}}}\right)\mathclose{} d
+\\ &amp;\quad \text{(factor out } d \text{)}
+\end{aligned}
+\tag{84}\]</span></span></p>
+<p>The slope for <code>VC</code> is <span class="math inline">\(\beta_D + \beta_{DV}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-lm-eoc-interaction-coefficient" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10</strong></span> Interaction coefficient. <!-- check-term-links: allow: the title names the exercise topic; the model below links interaction at its first use --></p>
-<p>Consider the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model of <a href="#/exr-lm-eoc-interaction" class="quarto-xref">Exercise&nbsp;9</a>, which <a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a> displays.</p>
-<p>Interpret <span class="math inline">\(\beta_{XZ}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Interpret the interaction coefficient)</strong></span> Consider the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> model of <a href="#/exr-lm-eoc-interaction" class="quarto-xref">Exercise&nbsp;9</a>, which <a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a> displays.</p>
+<p>Interpret <span class="math inline">\(\beta_{DV}\)</span>.</p>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>The dose <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> is <!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model --> <span class="math inline">\(\beta_X\)</span> for <code>OJ</code> and <!-- check-literal-math-letters: allow: X and Z are the covariates in this exercise's model --> <span class="math inline">\(\beta_X + \beta_{XZ}\)</span> for <code>VC</code>, so <span class="math inline">\(\beta_{XZ}\)</span> is the difference in dose slopes between <code>VC</code> and <code>OJ</code>. In <a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a>, the <code>VC</code> line is steeper than the <code>OJ</code> line, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate">estimate</a> of <span class="math inline">\(\beta_{XZ}\)</span> is positive.</p>
+</section><section class="slide level2"><div id="sol-lm-eoc-interaction-coefficient" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em> (Interpret the interaction coefficient). </span>According to <a href="#/sol-lm-eoc-interaction" class="quarto-xref">Solution&nbsp;8</a>, the dose <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> is <span class="math inline">\(\beta_D\)</span> for <code>OJ</code> and <span class="math inline">\(\beta_D + \beta_{DV}\)</span> for <code>VC</code>. Subtract the slope for <code>OJ</code> from the slope for <code>VC</code>:</p>
+<p><span id="eq-lm-eoc-slope-difference"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left(\beta_D + \beta_{DV}\right)\mathclose{} - \beta_D
+&amp;= \beta_{DV}
+&amp;&amp; \text{(cancel } \beta_D \text{)}
+\end{aligned}
+\tag{85}\]</span></span></p>
+<p>So <span class="math inline">\(\beta_{DV}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> dose slopes between <code>VC</code> and <code>OJ</code>. In <a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a>, the <code>VC</code> line is steeper than the <code>OJ</code> line, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\beta_{DV}\)</span> is positive.</p>
 </div>
 </section><section class="slide level2"><div id="exr-lm-eoc-centering" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 11</strong></span> Centering and coefficient changes.</p>
-<p>Adapted from the centering/reparameterization exercise in <span class="citation" data-cites="kleinbaum2014applied"><a href="#/references" role="doc-biblioref" onclick="">[10, Ch. 14]</a></span>.</p>
-<p>Dataset summary: The <code>PLOS</code> dataset contains one row per paper. Variable definitions:</p>
+<p><span class="theorem-title"><strong>Exercise 11 (Find how centering changes the coefficients)</strong></span> Adapted from the discussion of centering in <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 14.5.2]</a></span>. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> are from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 6.7.1]</a></span>.</p>
+<p>The <code>PLOS</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> contains one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per paper. The variables are:</p>
 <ul>
 <li>
-<span class="math inline">\(Y\)</span>: title length (<code>nchar</code>)</li>
+<span class="math inline">\(Y\)</span>: title length, in characters (<code>nchar</code>)</li>
 <li>
-<span class="math inline">\(X\)</span>: number of authors (<code>authors</code>)</li>
+<span class="math inline">\(A\)</span>: number of authors (<code>authors</code>)</li>
 <li>
-<span class="math inline">\(X^*\)</span>: centered author count (<code>authors_centered</code>), constructed from <code>authors</code>, defined as <span class="math inline">\(X^* = X - 10\)</span>
+<span class="math inline">\(A^* \stackrel{\text{def}}{=}A - 10\)</span>: centered number of authors (<code>authors_centered</code>) <!-- check-informal-definitions: allow: a variable of this exercise only -->
 </li>
 </ul>
-<p>Start from</p>
-<p><span id="eqn-65520324" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|X=x\right]\mathclose{}}
-= \beta_0 + \beta_Xx.
-\]</span></span></p>
-<p>Rewrite the model in terms of <span class="math inline">\(X^*\)</span>. Express <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(\gamma_X\)</span> in terms of <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_X\)</span>.</p>
+<p>Start from this model:</p>
+<p><span id="eq-lm-eoc-uncentered"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid A = a\right]\mathclose{}}} = \beta_0 + \beta_A a
+\tag{86}\]</span></span></p>
+<p>Rewrite it in terms of the centered variable:</p>
+<p><span id="eq-lm-eoc-centered"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid A^* = a^*\right]\mathclose{}}} = \gamma_0 + \gamma_A a^*
+\tag{87}\]</span></span></p>
+<p>Express <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(\gamma_A\)</span> in terms of <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_A\)</span>.</p>
 </div>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="fu">data</span>(PLOS, <span class="at">package =</span> <span class="st">"dobson"</span>)</span>
@@ -2949,41 +3006,48 @@ Figure&nbsp;13: Title length against number of authors in the <code>PLOS</code> 
 </div>
 </figure>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>Since <span class="math inline">\(x = x^* + 10\)</span>:</p>
-<p><span id="eqn-2f30a8b9" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-lm-eoc-centering" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em> (Find how centering changes the coefficients). </span></p>
+<!-- restated-ok: this answer is about one model, and the exercise asks readers to find it -->
+<p>Since <span class="math inline">\(A^*\)</span> is <span class="math inline">\(A - 10\)</span>, <span class="math inline">\(A^*\)</span> equals <span class="math inline">\(a^*\)</span> exactly when <span class="math inline">\(A\)</span> equals <span class="math inline">\(a^* + 10\)</span>:</p>
+<p><span id="eq-lm-eoc-centering-steps"><span class="math display">\[
 \begin{aligned}
-{\mathbb{E}\mathopen{}\left[Y|X^*=x^*\right]\mathclose{}}
-&amp;= \beta_0 + \beta_X(x^* + 10)\\
-&amp;= (\beta_0 + 10\beta_X) + \beta_Xx^*.
+{{\mathbb{E}\mathopen{}\left[Y \mid A^* = a^*\right]\mathclose{}}}
+&amp;= {{\mathbb{E}\mathopen{}\left[Y \mid A = a^* + 10\right]\mathclose{}}}
+\\ &amp;\quad \text{(definition of } A^* \text{)}
+\\ &amp;= \beta_0 + \beta_A \mathopen{}\left(a^* + 10\right)\mathclose{}
+\\ &amp;\quad \text{(the original model)}
+\\ &amp;= \beta_0 + \beta_A a^* + 10 \beta_A
+\\ &amp;\quad \text{(distribute)}
+\\ &amp;= \mathopen{}\left(\beta_0 + 10 \beta_A\right)\mathclose{} + \beta_A a^*
+\\ &amp;\quad \text{(group the constant terms)}
 \end{aligned}
-\]</span></span></p>
-<p>So</p>
-<p><span id="eqn-f5ee0522" class="equation-anchor-auto"><span class="math display">\[
-\gamma_0 = \beta_0 + 10\beta_X,
-\quad
-\gamma_X = \beta_X.
-\]</span></span></p>
-<p>Centering shifts the intercept, but does not change the slope. The two parameterizations give the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> line, so their lines coincide in <a href="#/fig-eoc-lm-centering" class="quarto-xref">Figure&nbsp;13</a>.</p>
+\tag{88}\]</span></span></p>
+<p>Match the constant term and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of <span class="math inline">\(a^*\)</span> with <a href="#/eq-lm-eoc-centered" class="quarto-xref">Equation&nbsp;87</a>:</p>
+<p><span id="eq-lm-eoc-centering-coefs"><span class="math display">\[
+\begin{aligned}
+\gamma_0 &amp;= \beta_0 + 10 \beta_A
+\\
+\gamma_A &amp;= \beta_A
+\end{aligned}
+\tag{89}\]</span></span></p>
+<p>Centering changes the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>, which is now the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> title length for a paper with 10 authors. It doesn’t change the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a>. The two parametrizations give the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted line</a>, so their lines coincide in <a href="#/fig-eoc-lm-centering" class="quarto-xref">Figure&nbsp;13</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-lm-eoc-diagnostics" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 12</strong></span> Diagnostics from observed residual patterns.</p>
-<p>Adapted from the residual-diagnostics example in <span class="citation" data-cites="dunn2018generalized"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p>
-<p>Dataset summary: The <code>mtcars</code> dataset contains one row per car model. Variable definitions:</p>
+<p><span class="theorem-title"><strong>Exercise 12 (Find questionable assumptions in diagnostic plots)</strong></span> Adapted from the residual-diagnostics example in <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p>
+<p>The <code>mtcars</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">dataset</a> contains one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per car model. The variables are:</p>
 <ul>
 <li>
-<span class="math inline">\(Y\)</span>: fuel economy (<code>mpg</code>)</li>
+<span class="math inline">\(Y\)</span>: fuel economy, in miles per gallon (<code>mpg</code>)</li>
 <li>
-<span class="math inline">\(X\)</span>: vehicle weight (<code>wt</code>)</li>
+<span class="math inline">\(W\)</span>: vehicle weight, in 1000 pounds (<code>wt</code>)</li>
 <li>
-<span class="math inline">\(H\)</span>: horsepower (<code>hp</code>)</li>
+<span class="math inline">\(H\)</span>: gross horsepower (<code>hp</code>)</li>
 </ul>
-<p>Consider the model</p>
-<p><span id="eqn-4bb2afe1" class="equation-anchor-auto"><span class="math display">\[
-{\mathbb{E}\mathopen{}\left[Y|X=x,H=h\right]\mathclose{}}
-= \beta_0 + \beta_Xx + \beta_Hh.
-\]</span></span></p>
+<p>Consider this model:</p>
+<p><span id="eq-lm-eoc-mtcars"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[Y \mid W = w, H = h\right]\mathclose{}}} = \beta_0 + \beta_W w + \beta_H h
+\tag{90}\]</span></span></p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-label="1"></a>eoc_mtcars <span class="ot">&lt;-</span></span>
 <span id="cb52-2"><a aria-label="2"></a>  mtcars <span class="sc">|&gt;</span></span>
@@ -3061,19 +3125,20 @@ Figure&nbsp;14: Diagnostic plots for the linear model of fuel economy in the <co
 </div>
 <p>Based on the plot of <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> against <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> (<a href="#/fig-eoc-lm-diagnostics-resid" class="quarto-xref">Figure&nbsp;14 (a)</a>) and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot" class="cross-site-xref">QQ plot</a> (<a href="#/fig-eoc-lm-diagnostics-qq" class="quarto-xref">Figure&nbsp;14 (b)</a>) in <a href="#/fig-eoc-lm-diagnostics" class="quarto-xref">Figure&nbsp;14</a>, which assumptions look most questionable?</p>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>The residual-vs-fitted plot shows nonlinearity and non-constant spread. The Q-Q plot shows mild tail departures from normality.</p>
-<p>The correct conclusion is that linearity and constant-variance assumptions are the most questionable here.</p>
+</section><section class="slide level2"><div id="sol-lm-eoc-diagnostics" class="proof solution">
+<p><span class="proof-title"><em>Solution 11</em> (Find questionable assumptions in diagnostic plots). </span></p>
+<ul>
+<li>The plot of <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> against <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> shows curvature and non-constant spread.</li>
+<li>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot" class="cross-site-xref">QQ plot</a> shows mild departures from a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> in the tails.</li>
+</ul>
+<p>The assumptions of linearity and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked" class="cross-site-xref">constant variance</a> look the most questionable here.</p>
 </div>
 </section><section class="slide level2"><div id="exr-lm-eoc-diagnostics-follow-up" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 13</strong></span> Follow-up to the diagnostics. <!-- check-term-links: allow: "follow-up" here means a next step, not the time during which subjects are observed --></p>
-<p>Consider the model and plots of <a href="#/exr-lm-eoc-diagnostics" class="quarto-xref">Exercise&nbsp;12</a>.</p>
-<p>State one practical follow-up step.</p>
+<p><span class="theorem-title"><strong>Exercise 13 (Choose a next step after the diagnostics)</strong></span> Consider the model and plots of <a href="#/exr-lm-eoc-diagnostics" class="quarto-xref">Exercise&nbsp;12</a>.</p>
+<p>State one practical next step.</p>
 </div>
-<div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>&nbsp;</p>
-<p>A practical next step is to fit a model with a nonlinear weight term (for example, a spline or <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-polynomial">polynomial</a> in <code>wt</code>) and then re-check diagnostics.</p>
+</section><section class="slide level2"><div id="sol-lm-eoc-diagnostics-follow-up" class="proof solution">
+<p><span class="proof-title"><em>Solution 12</em> (Choose a next step after the diagnostics). </span>A practical next step is to fit a model with a nonlinear term for weight (<code>wt</code>), such as a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> or a <a href="../chapters/generalized-additive-models.html#def-spline">spline</a>, <!-- check-forward-crossrefs: allow: a pointer to a later chapter for readers who want to try one --> and then to check the diagnostic plots of that model.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

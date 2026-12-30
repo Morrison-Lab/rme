@@ -397,7 +397,11 @@ text-align: center;
 </style></section></section><section><section id="parameters-versus-random-variables" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Parameters versus random variables</h1>
 
-</section><section class="slide level2"><p>The parameters of a probability distribution shouldn’t involve the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a> being modeled:</p>
+</section><section class="slide level2"><p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distribution</a> shouldn’t involve the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> being modeled. For example, let <span class="math inline">\(Y_1, \ldots, Y_{n}\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">iid</a> <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> random variables with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\lambda}\)</span>:</p>
+<p><span id="eq-mistake-poisson-model"><span class="math display">\[
+Y_i \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})
+\tag{1}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimator</a> <span class="math inline">\(\hat{{\lambda}}_{\text{ML}}\)</span> of <span class="math inline">\({\lambda}\)</span> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> <span class="math inline">\({\bar{Y}}\)</span>. As <span class="math inline">\(n\)</span> grows, its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> approaches a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -407,12 +411,40 @@ text-align: center;
 <p><strong>Incorrect parameter dependency on random variables</strong></p>
 </div>
 <div class="callout-content">
-<p><span id="eqn-5fdc3b6f" class="equation-anchor-auto"><span class="math display">\[X \sim Pois(\lambda)\]</span></span> <span id="eqn-a92333c4" class="equation-anchor-auto"><span class="math display">\[\hat{\lambda}_{ML} \rightarrow_D N(\bar{X}, \lambda/n)\]</span></span></p>
+<p><span id="eq-mistake-random-center"><span class="math display">\[
+\hat{{\lambda}}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\bar{Y}}, \frac{{\lambda}}{n}\right)\mathclose{}}
+\tag{2}\]</span></span></p>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span id="eqn-5ab39cf7" class="equation-anchor-auto"><span class="math display">\[\hat{\lambda}_{ML} \rightarrow_D N(\lambda, \lambda/n)\]</span></span></p>
+<p><span class="proof-title"><em>Solution</em>. </span>The approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> is centered at the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameter</a> <span class="math inline">\({\lambda}\)</span>, not at the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\({\bar{Y}}\)</span>:</p>
+<p><span id="eq-mistake-random-center-fixed"><span class="math display">\[
+\hat{{\lambda}}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}
+\tag{3}\]</span></span></p>
+<p>The sds notes <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#exm-dist-mle-poisson" class="cross-site-xref">derive this approximation</a>.</p>
+</div>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>A limit that still depends on <span class="math inline">\(n\)</span></strong></p>
+</div>
+<div class="callout-content">
+<p><span id="eq-mistake-limit-n"><span class="math display">\[
+\hat{{\lambda}}_{\text{ML}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}
+\tag{4}\]</span></span></p>
+</div>
+</div>
+</div>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>A <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit" class="cross-site-xref">limit</a> as <span class="math inline">\(n\)</span> grows can’t involve <span class="math inline">\(n\)</span>. Either use the symbol <span class="math inline">\(\ \dot{\sim} \ \)</span> for an approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>, as in <a href="#/eq-mistake-random-center-fixed" class="quarto-xref">Equation&nbsp;3</a>, or rescale the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimation-error" class="cross-site-xref">estimation error</a> <span class="math inline">\({\mathopen{}\left(\hat{{\lambda}}_{\text{ML}} - {\lambda}\right)\mathclose{}}\)</span>, so that its limit doesn’t involve <span class="math inline">\(n\)</span>:</p>
+<p><span id="eq-mistake-limit-n-fixed"><span class="math display">\[
+\sqrt{n} {\mathopen{}\left(\hat{{\lambda}}_{\text{ML}} - {\lambda}\right)\mathclose{}} \overset{\scriptstyle d}{\longrightarrow}{\operatorname{N}\mathopen{}\left(0, {\lambda}\right)\mathclose{}}
+\tag{5}\]</span></span></p>
+<p>This limit is the <a href="https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt" class="cross-site-xref">central limit theorem</a> for <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a>, whose <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> equals their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>.</p>
 </div>
 <p><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">Expectations are means</a>, not <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>, despite the similarity of <span class="math inline">\(\Sigma\)</span> and <span class="math inline">\(\mathbb{E}\)</span>. Really, we should use <span class="math inline">\(\mu\)</span> instead of <span class="math inline">\(\mathbb{E}\)</span>.</p>
 </section></section><section><section id="regression-modeling" class="title-slide slide level1 center" data-number="2"><h1>
@@ -421,7 +453,7 @@ text-align: center;
 </section><section class="slide level2"><p>Each mistake in this section is shown in a warning callout, followed by a corrected version.</p>
 </section><section id="logistic-regression-coefficients-are-log-odds-ratios" class="slide level2" data-number="2.1"><h2>
 <span class="header-section-number">2.1</span> Logistic-regression coefficients are log odds ratios</h2>
-<p>In a logistic regression model, a coefficient <span class="math inline">\(\beta_j\)</span> is a difference in <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a>, so <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> (see the <a href="../chapters/logistic-regression.html#thm-logistic-OR">odds ratio theorem for logistic regression</a>), not a <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a>:</p>
+<p>In a logistic regression model, a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is a <a href="../chapters/logistic-regression.html#def-difflogodds">difference in log-odds</a>, so <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> (see the <a href="../chapters/logistic-regression.html#thm-logistic-OR">odds ratio theorem for logistic regression</a>), not a <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a>:</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -431,16 +463,16 @@ text-align: center;
 <p><strong>Interpreting <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> as a risk ratio</strong></p>
 </div>
 <div class="callout-content">
-<p>“<span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5\)</span>, so a one-unit increase in <span class="math inline">\(x_1\)</span> makes the outcome 50% more likely.”</p>
+<p>“<span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5\)</span>, so a one-unit increase in <span class="math inline">\(x_1\)</span> makes the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> 50% more likely.”</p>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>“<span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5\)</span>, so a one-unit increase in <span class="math inline">\(x_1\)</span> multiplies the <strong>odds</strong> of the outcome by 1.5, holding the other covariates fixed: <span class="math inline">\(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 1.5\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> differ by one unit in <span class="math inline">\(x_1\)</span> only.”</p>
+<p><span class="proof-title"><em>Solution</em>. </span>“<span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}} = 1.5\)</span>, so a one-unit increase in <span class="math inline">\(x_1\)</span> multiplies the <strong><a href="../chapters/binary-outcome-associations.html#def-odds">odds</a></strong> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> by 1.5, holding the other covariates fixed: <span class="math inline">\(\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 1.5\)</span> when <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ by</a> one unit in <span class="math inline">\(x_1\)</span> only.”</p>
 </div>
 </section><section id="odds-ratios-approximate-risk-ratios-only-for-rare-outcomes" class="slide level2" data-number="2.2"><h2>
 <span class="header-section-number">2.2</span> Odds ratios approximate risk ratios only for rare outcomes</h2>
-<p>The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> equals the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> times the correction factor <span class="math inline">\(\frac{1-\pi_2}{1-\pi_1}\)</span> (see the <a href="../chapters/binary-outcome-associations.html#thm-rare-disease-or-rr">odds ratio correction-factor theorem</a>). That correction factor is close to 1 only when both risks are small.</p>
+<p>The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> equals the <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> times the correction factor <span class="math inline">\(\frac{1 - \pi_2}{1 - \pi_1}\)</span> (see the <a href="../chapters/binary-outcome-associations.html#thm-rare-disease-or-rr">odds ratio correction-factor theorem</a>). That correction factor is close to 1 only when both risks are small.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -450,16 +482,39 @@ text-align: center;
 <p><strong>Reporting an odds ratio as a risk ratio for a common outcome</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math inline">\(\pi_1 = 0.4\)</span>, <span class="math inline">\(\pi_2 = 0.2\)</span>, odds ratio <span class="math inline">\(= 2.67\)</span>: “exposed participants had 2.67 times the risk of unexposed participants.”</p>
+<p>The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> are <span class="math inline">\(\pi_1 = 0.4\)</span> among exposed participants and <span class="math inline">\(\pi_2 = 0.2\)</span> among unexposed participants, and the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is 2.67: <!-- check-hardcoded-values: allow: follows from the two chosen risks --> “exposed participants had 2.67 times the risk of unexposed participants.”</p>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The risk ratio is <span class="math inline">\(\frac{\pi_1}{\pi_2} = \frac{0.4}{0.2} = 2\)</span>. The odds ratio is <span class="math inline">\(\frac{0.4/0.6}{0.2/0.8} = \frac{0.667}{0.25} = 2.67\)</span>, which equals <span class="math inline">\(2 \cdot \frac{0.8}{0.6}\)</span>. Report “2.67 times the odds”, or estimate the risk ratio directly.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>The <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 2:</p>
+<p><span id="eq-mistake-common-rr"><span class="math display">\[
+\begin{aligned}
+\frac{\pi_1}{\pi_2}
+&amp;= \frac{0.4}{0.2}
+&amp;&amp; \text{(substitute the risks)}
+\\ &amp;= 2
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p>The <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is larger:</p>
+<p><span id="eq-mistake-common-or"><span class="math display">\[
+\begin{aligned}
+\frac{\pi_1 / \mathopen{}\left(1 - \pi_1\right)\mathclose{}}{\pi_2 / \mathopen{}\left(1 - \pi_2\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;= \frac{0.4 / 0.6}{0.2 / 0.8}
+&amp;&amp; \text{(substitute the risks)}
+\\ &amp;\approx \frac{0.667}{0.25}
+&amp;&amp; \text{(divide)}
+\\ &amp;\approx 2.67
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p>This odds ratio is the risk ratio times the correction factor, <span class="math inline">\(2 \cdot\frac{0.8}{0.6}\)</span>.</p>
+<p>Report “2.67 times the odds”, or estimate the risk ratio directly.</p>
 </div>
 </section><section id="poisson-rate-models-need-an-offset" class="slide level2" data-number="2.3"><h2>
 <span class="header-section-number">2.3</span> Poisson rate models need an offset</h2>
-<p>When subjects have different amounts of follow-up time <span class="math inline">\(t\)</span>, a Poisson model for an event rate includes <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> as an <a href="https://morrison-lab.github.io/pds/distributions.html#def-offset" class="cross-site-xref">offset</a> (see the <a href="../chapters/count-regression.html#eq-mean-poisson">Poisson rate model’s mean</a>). Without the offset term, the model describes expected counts, not rates, and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is a ratio of expected counts rather than a <a href="../chapters/count-regression.html#thm-poisson-rate-ratio">rate ratio</a>.</p>
+<p>When subjects have different amounts of follow-up time <span class="math inline">\(t\)</span>, a Poisson model for an event rate includes <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> as an <a href="https://morrison-lab.github.io/pds/distributions.html#def-offset" class="cross-site-xref">offset</a> (see the <a href="../chapters/count-regression.html#eq-mean-poisson">Poisson rate model’s mean</a>). Without the offset term, the model describes expected counts, not rates, and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of expected counts rather than a <a href="../chapters/count-regression.html#thm-poisson-rate-ratio">rate ratio</a>.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -469,16 +524,16 @@ text-align: center;
 <p><strong>Omitting the offset</strong></p>
 </div>
 <div class="callout-content">
-<p>Group A: 10 events in 1000 person-years; group B: 10 events in 500 person-years. A Poisson model fit to the counts alone gives <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = 10/10 = 1\)</span>: “the groups have the same event rate.”</p>
+<p>Group A had 10 <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">events</a> in 1000 <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a>. Group B had 10 events in 500 person-years. A <a href="../chapters/count-regression.html#def-poisson-reg">Poisson model</a> fit to the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> alone gives <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_1\right\}\mathclose{}} = 10/10\)</span>, which is 1: “the groups have the same event rate.”</p>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Include <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> as an offset (in R, <code>offset(log(t))</code> in the model formula). The <a href="../chapters/intro-to-survival-analysis.html#def-incidence-rate">incidence rates</a> are <span class="math inline">\(10/1000 = 0.01\)</span> and <span class="math inline">\(10/500 = 0.02\)</span> events per person-year, so the rate ratio for A versus B is <span class="math inline">\(0.01/0.02 = 0.5\)</span>.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Include <span class="math inline">\({\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span> as an offset (in R, <code>offset(log(t))</code> in the model formula). The <a href="../chapters/intro-to-survival-analysis.html#def-incidence-rate">incidence rates</a> are <span class="math inline">\(10/1000\)</span>, or 0.01, <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">events</a> per <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-year</a> in group A, and <span class="math inline">\(10/500\)</span>, or 0.02, events per person-year in group B. The <a href="../chapters/count-regression.html#def-rate-ratio-patterns">rate ratio</a> for A versus B is therefore <span class="math inline">\(0.01/0.02\)</span>, which is 0.5.</p>
 </div>
 </section><section id="hazard-ratios-are-not-ratios-of-survival-probabilities" class="slide level2" data-number="2.4"><h2>
 <span class="header-section-number">2.4</span> Hazard ratios are not ratios of survival probabilities</h2>
-<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> compares <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, which are instantaneous event rates, not <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival probabilities</a>. Under proportional hazards, <span class="math inline">\(\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\)</span> (see the <a href="../chapters/proportional-hazards-models.html#thm-ph-surv">proportional hazards survival theorem</a>), so the hazard ratio enters the survival function as an exponent, not as a multiplier.</p>
+<p>A <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> compares <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a>, which are instantaneous event rates, not <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival probabilities</a>. Under proportional hazards, <span class="math inline">\({{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\)</span> (see the <a href="../chapters/proportional-hazards-models.html#thm-ph-surv">proportional hazards survival theorem</a>), so the hazard ratio enters the survival function as an exponent, not as a multiplier.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -488,12 +543,12 @@ text-align: center;
 <p><strong>Interpreting a hazard ratio as a survival-probability ratio</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math inline">\(\text{ϙ}_{{\mathbb{h}}}(t| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 2\)</span> and <span class="math inline">\(\mathbb{S}(t|\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = 0.8\)</span>: “the exposed group has half the probability of surviving to <span class="math inline">\(t\)</span>, <span class="math inline">\(\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.4\)</span>.”</p>
+<p><span class="math inline">\({\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} = 2\)</span> and <span class="math inline">\({{\mathbb{S}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}} = 0.8\)</span>: “the exposed group has half the probability of surviving to <span class="math inline">\(t\)</span>, <span class="math inline">\({{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = 0.4\)</span>.”</p>
 </div>
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\(\mathbb{S}(t|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0.8^2 = 0.64\)</span>, so the ratio of survival probabilities is <span class="math inline">\(0.64/0.8 = 0.8\)</span>, and the ratio of cumulative risks is <span class="math inline">\(\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8\)</span>. Neither ratio equals the hazard ratio of 2.</p>
+<p><span class="proof-title"><em>Solution</em>. </span><span class="math inline">\({{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = 0.8^2\)</span>, which is 0.64, so the ratio of survival probabilities is <span class="math inline">\(0.64/0.8 = 0.8\)</span>, and the ratio of cumulative risks is <span class="math inline">\(\frac{1-0.64}{1-0.8} = \frac{0.36}{0.2} = 1.8\)</span>. Neither ratio equals the hazard ratio of 2.</p>
 </div>
 </section><section id="censored-observations-are-not-event-free" class="slide level2" data-number="2.5"><h2>
 <span class="header-section-number">2.5</span> Censored observations are not event-free</h2>
@@ -512,7 +567,7 @@ text-align: center;
 </div>
 </div>
 <div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>Counting censored participants as event-free for the whole period biases the estimated risk downward. Use a survival-analysis method that keeps each censored participant in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> only until their censoring time, such as the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a> or a proportional hazards model, under the assumption of <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">non-informative censoring</a>.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>Counting censored participants as event-free for the whole period <a href="../chapters/intro-to-survival-analysis.html#prp-observed-event-risk">biases the estimated risk downward</a>. Use a survival-analysis method that keeps each censored participant in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> only until their censoring time, such as the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a> or a proportional hazards model, under the assumption of <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">non-informative censoring</a>.</p>
 </div>
 </section></section><section><section id="sec-equation-cascade" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Models and likelihoods</h1>
@@ -539,9 +594,9 @@ Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vp
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &amp;= {(1, a_i)}^{\top}
 &amp;&amp; \text{(covariates)}
 \end{aligned}
-\tag{1}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>A later line explains each new quantity, until only the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="math inline">\(a_i\)</span> and the parameters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> are left.</p>
-<p>Each line of <a href="#/eq-cascade-model" class="quarto-xref">Equation&nbsp;1</a> is one modeling choice, and we can change one line without rewriting the others. For a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, we would change the first two lines. To add cholesterol to the model, we would add it to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the last line, and add its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
+<p>Each line of <a href="#/eq-cascade-model" class="quarto-xref">Equation&nbsp;8</a> is one modeling choice, and we can change one line without rewriting the others. For a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, we would change the first two lines. To add cholesterol to the model, we would add it to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the last line, and add its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 <p><a href="#/fig-cascade-model" class="quarto-xref">Figure&nbsp;1</a> shows two lines of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wcgs <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"inst/extdata/wcgs.rds"</span>))</span>
 <span id="cb3-2"><a aria-label="2"></a>wcgs<span class="sc">$</span>chd <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(wcgs<span class="sc">$</span>chd69 <span class="sc">==</span> <span class="st">"Yes"</span>)</span>
@@ -586,7 +641,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 y_i {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
 + (1 - y_i) {\operatorname{log}\mathopen{}\left\{1 - \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
 \right\}\mathclose{}
-\tag{2}\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>That line is correct, but it writes <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> four times, and it doesn’t show which part comes from which assumption. Here is the same function as a cascade:</p>
 <p><span id="eq-loglik-cascade"><span class="math display">\[
 \begin{aligned}
@@ -605,7 +660,7 @@ y_i {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\le
 \eta_i &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>Code can follow the same steps, with one short function for each equation, starting from the last one:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>eta <span class="ot">&lt;-</span> <span class="cf">function</span>(beta) <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(chd_fit) <span class="sc">%*%</span> beta)</span>
@@ -660,8 +715,8 @@ y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{
 - t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
 \right\}\mathclose{}
-\tag{4}\]</span></span></p>
-<p>Rewrite <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;4</a> as an <a href="#/def-equation-cascade">equation cascade</a> that names the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood</a> of one person, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected count</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a>, and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>.</p>
+\tag{11}\]</span></span></p>
+<p>Rewrite <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;11</a> as an <a href="#/def-equation-cascade">equation cascade</a> that names the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood</a> of one person, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected count</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a>, and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-cascade-poisson" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em> (Rewrite a Poisson log-likelihood as a cascade). </span>Let <span class="math inline">\(\mu_i\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected count</a> and <span class="math inline">\(\lambda_i\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rate</a> for person <span class="math inline">\(i\)</span>:</p>
@@ -685,10 +740,10 @@ y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{
 \eta_i &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-cascade-poisson-check" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Recover the one-line log-likelihood)</strong></span> Derive <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;4</a> by substituting the lines of <a href="#/eq-poisson-cascade" class="quarto-xref">Equation&nbsp;5</a> into each other.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Recover the one-line log-likelihood)</strong></span> Derive <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;11</a> by substituting the lines of <a href="#/eq-poisson-cascade" class="quarto-xref">Equation&nbsp;12</a> into each other.</p>
 </div>
 </section><section class="slide level2"><div id="sol-cascade-poisson-check" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em> (Recover the one-line log-likelihood). </span></p>
@@ -730,8 +785,8 @@ y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{
 &amp;= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} - t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
 &amp;&amp; \text{(line 6)}
 \end{aligned}
-\tag{6}\]</span></span></p>
-<p>Adding up the <span class="math inline">\(n\)</span> people, by line 1, gives <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;4</a>.</p>
+\tag{13}\]</span></span></p>
+<p>Adding up the <span class="math inline">\(n\)</span> people, by line 1, gives <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;11</a>.</p>
 </div>
 </section></section><section><section id="r" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> R</h1>

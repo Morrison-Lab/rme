@@ -1561,8 +1561,205 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="thm-impute-without-outcome" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Imputing a predictor without the outcome shrinks its slope)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example after the next theorem uses this theorem -->
+<p>Suppose that a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> has values <a href="#/def-mcar">missing completely at random</a>, and that its <a href="#/def-observation-indicator">observation indicator</a> is <span class="math inline">\(R\)</span>. Suppose that each missing value is <a href="#/def-imputation">imputed</a> by a <a href="https://morrison-lab.github.io/pds/notation.html#def-random" class="cross-site-xref">random</a> draw <span class="math inline">\(Z\)</span> with these properties:</p>
+<ul>
+<li>
+<span class="math inline">\(Z\)</span> has the same <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\)</span> and the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span> as <span class="math inline">\(X\)</span>.</li>
+<li>
+<span class="math inline">\(Z\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pair</a> <span class="math inline">\(R\)</span> and <span class="math inline">\(Y\)</span>, where <span class="math inline">\(Y\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>.</li>
+</ul>
+<p>Then the <a href="../chapters/causal-inference.html#def-population-slope">population least squares slope</a> of <span class="math inline">\(Y\)</span> on the completed predictor <span class="math inline">\(\tilde{X}\)</span> is the <a href="../chapters/causal-inference.html#def-population-slope">slope of</a> <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> times the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(R = 1\right)\mathclose{}}\)</span> that <span class="math inline">\(X\)</span> is recorded:</p>
+<p><span id="eq-impute-without-outcome"><span class="math display">\[\beta_{\tilde{X}} = {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X \tag{26}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Because values are <a href="#/def-mcar">missing completely at random</a>, <span class="math inline">\(R\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pair</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. Compare the recorded values with the <a href="#/def-imputation">imputed</a> ones:</p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(R = 1\)</span>:</strong> the completed value <span class="math inline">\(\tilde{X}\)</span> is <span class="math inline">\(X\)</span>, which is independent of <span class="math inline">\(R\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(R = 0\)</span>:</strong> the completed value <span class="math inline">\(\tilde{X}\)</span> is <span class="math inline">\(Z\)</span>, which is independent of <span class="math inline">\(R\)</span> and has the same <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> as <span class="math inline">\(X\)</span>.</li>
+</ul>
+<p>For both values of <span class="math inline">\(R\)</span>:</p>
+<p><span id="eq-prf-impute-mean"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \tag{27}\]</span></span></p>
+<p><span id="eq-prf-impute-var"><span class="math display">\[{{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{28}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a> with the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> depends on <span class="math inline">\(R\)</span>:</p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(R = 1\)</span>:</strong> the covariance is <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(R = 0\)</span>:</strong> the covariance is 0, because <span class="math inline">\(Z\)</span> is independent of the pair <span class="math inline">\(R\)</span> and <span class="math inline">\(Y\)</span>.</li>
+</ul>
+<p>The product of <span class="math inline">\(R\)</span> and <span class="math inline">\({\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\)</span> is right for both values:</p>
+<p><span id="eq-prf-impute-cov"><span class="math display">\[{{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}} = R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} \tag{29}\]</span></span></p>
+<p>The completed <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> has the same variance as <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-prf-impute-total-var"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}}\right)\mathclose{}}
+\\ &amp;\quad \text{(law of total variance)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(substitute both conditional moments)}
+\\ &amp;= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}
+\\ &amp;\quad \text{(expectation of a constant)}
+\\ &amp;= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + 0
+\\ &amp;\quad \text{(a constant has variance 0)}
+\\ &amp;= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+\\ &amp;\quad \text{(adding 0)}
+\end{aligned}
+\tag{30}\]</span></span></p>
+<p><a href="#/eq-prf-impute-total-var" class="quarto-xref">Equation&nbsp;30</a> uses the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance" class="cross-site-xref">law of total variance</a>, <a href="#/eq-prf-impute-mean" class="quarto-xref">Equation&nbsp;27</a>, and <a href="#/eq-prf-impute-var" class="quarto-xref">Equation&nbsp;28</a>. The <a href="https://morrison-lab.github.io/pds/covariance.html#thm-total-cov" class="cross-site-xref">law of total covariance</a>, <a href="#/eq-prf-impute-mean" class="quarto-xref">Equation&nbsp;27</a>, and <a href="#/eq-prf-impute-cov" class="quarto-xref">Equation&nbsp;29</a> give the covariance:</p>
+<p><span id="eq-prf-impute-total-cov"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}}\right]\mathclose{}}
+\\ &amp;\quad + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[Y \mid R\right]\mathclose{}}}\right)\mathclose{}}
+\\ &amp;\quad \text{(law of total covariance)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}, {{\mathbb{E}\mathopen{}\left[Y \mid R\right]\mathclose{}}}\right)\mathclose{}}
+\\ &amp;\quad \text{(substitute both conditional moments)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}} + 0
+\\ &amp;\quad \text{(a constant has covariance 0)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}\right]\mathclose{}}
+\\ &amp;\quad \text{(adding 0)}
+\\ &amp;= {\mathbb{E}\mathopen{}\left[R\right]\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
+\\ &amp;\quad \text{(factor out a constant)}
+\\ &amp;= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
+\\ &amp;\quad \text{(expectation of an indicator)}
+\end{aligned}
+\tag{31}\]</span></span></p>
+<p>Divide the covariance by the variance:</p>
+<p><span id="eq-prf-impute-slope"><span class="math display">\[
+\begin{aligned}
+\beta_{\tilde{X}}
+&amp;= \frac{{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}}
+\\ &amp;\quad \text{(definition of the slope)}
+\\ &amp;= \frac{{\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(\tilde{X}\right)\mathclose{}}}
+\\ &amp;\quad \text{(substitute the covariance)}
+\\ &amp;= \frac{{\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+\\ &amp;\quad \text{(substitute the variance)}
+\\ &amp;= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X
+\\ &amp;\quad \text{(definition of the slope)}
+\end{aligned}
+\tag{32}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-impute-with-outcome" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (Imputing a predictor from its distribution given the outcome keeps its slope)</strong></span> Suppose that a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> has values <a href="#/def-mcar">missing completely at random</a>, and that its <a href="#/def-observation-indicator">observation indicator</a> is <span class="math inline">\(R\)</span>. Suppose that each missing value is <a href="#/def-imputation">imputed</a> by a <a href="https://morrison-lab.github.io/pds/notation.html#def-random" class="cross-site-xref">random</a> draw <span class="math inline">\(Z\)</span> from the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density" class="cross-site-xref">conditional distribution</a> of <span class="math inline">\(X\)</span> given that person’s <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span>:</p>
+<p><span id="eq-impute-draw-given-outcome"><span class="math display">\[{{\mathbb{p}\mathopen{}\left(Z = x \mid Y= y, R = 0\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{33}\]</span></span></p>
+<p>Then the <a href="../chapters/causal-inference.html#def-population-slope">population least squares slope</a> of <span class="math inline">\(Y\)</span> on the completed predictor <span class="math inline">\(\tilde{X}\)</span> is the <a href="../chapters/causal-inference.html#def-population-slope">slope of</a> <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-impute-with-outcome"><span class="math display">\[\beta_{\tilde{X}} = \beta_X \tag{34}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Because values are <a href="#/def-mcar">missing completely at random</a>, <span class="math inline">\(R\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair" class="cross-site-xref">pair</a> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. Find the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density" class="cross-site-xref">conditional distribution</a> of the completed <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> given the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, in the recorded and the <a href="#/def-imputation">imputed</a> values:</p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(R = 1\)</span>:</strong> the completed value <span class="math inline">\(\tilde{X}\)</span> is <span class="math inline">\(X\)</span>, and <span class="math inline">\(R\)</span> is independent of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, so the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> is <span class="math inline">\({{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}}\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(R = 0\)</span>:</strong> the completed value <span class="math inline">\(\tilde{X}\)</span> is <span class="math inline">\(Z\)</span>, and <a href="#/eq-impute-draw-given-outcome" class="quarto-xref">Equation&nbsp;33</a> gives the same distribution.</li>
+</ul>
+<p>Both values of <span class="math inline">\(R\)</span> give the same distribution. The distribution given the outcome alone is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of those two equal distributions, so it is the same as well:</p>
+<p><span id="eq-prf-impute-same-conditional"><span class="math display">\[{{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{35}\]</span></span></p>
+<p>Multiply by the distribution of the outcome to get the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution" class="cross-site-xref">joint distribution</a>:</p>
+<p><span id="eq-prf-impute-same-joint"><span class="math display">\[
+\begin{aligned}
+{\mathbb{p}\mathopen{}\left(\tilde{X} = x, Y= y\right)\mathclose{}}
+&amp;= {{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} {\mathbb{p}\mathopen{}\left(Y= y\right)\mathclose{}}
+\\ &amp;\quad \text{(multiplication rule)}
+\\ &amp;= {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} {\mathbb{p}\mathopen{}\left(Y= y\right)\mathclose{}}
+\\ &amp;\quad \text{(same conditional distribution)}
+\\ &amp;= {\mathbb{p}\mathopen{}\left(X= x, Y= y\right)\mathclose{}}
+\\ &amp;\quad \text{(multiplication rule)}
+\end{aligned}
+\tag{36}\]</span></span></p>
+<p>The pair <span class="math inline">\(\tilde{X}\)</span> and <span class="math inline">\(Y\)</span> has the same joint distribution as the pair <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. The two pairs therefore have the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-cov" class="cross-site-xref">covariance</a>, and the two predictors have the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>. The <a href="../chapters/causal-inference.html#def-population-slope">slope</a> divides the covariance by the variance, so the two slopes are equal.</p>
+</div>
+</section><section class="slide level2"><div id="exm-impute-slopes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 23 (Imputing baseline LDL with and without year 1 LDL)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares three numbers, which its table shows -->
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>slope_on <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">cov</span>(x, hers_ldl<span class="sc">$</span>LDL1) <span class="sc">/</span> <span class="fu">var</span>(x)</span>
+<span id="cb32-3"><a aria-label="3"></a>}</span>
+<span id="cb32-4"><a aria-label="4"></a></span>
+<span id="cb32-5"><a aria-label="5"></a><span class="co"># hide some baseline values, impute them in two ways,</span></span>
+<span id="cb32-6"><a aria-label="6"></a><span class="co"># and return the slope from each completed data set</span></span>
+<span id="cb32-7"><a aria-label="7"></a>slopes_after_imputing <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb32-8"><a aria-label="8"></a>  n_women <span class="ot">&lt;-</span> <span class="fu">nrow</span>(hers_ldl)</span>
+<span id="cb32-9"><a aria-label="9"></a>  recorded <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n_women, <span class="at">size =</span> <span class="dv">1</span>, <span class="at">prob =</span> pr_mcar) <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb32-10"><a aria-label="10"></a>  recorded_ldl <span class="ot">&lt;-</span> hers_ldl<span class="sc">$</span>LDL[recorded]</span>
+<span id="cb32-11"><a aria-label="11"></a>  without_outcome <span class="ot">&lt;-</span> <span class="fu">sample</span>(recorded_ldl, n_women, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb32-12"><a aria-label="12"></a>  recorded_women <span class="ot">&lt;-</span> hers_ldl[recorded, ]</span>
+<span id="cb32-13"><a aria-label="13"></a>  ldl_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL <span class="sc">~</span> LDL1, <span class="at">data =</span> recorded_women)</span>
+<span id="cb32-14"><a aria-label="14"></a>  ldl_fitted <span class="ot">&lt;-</span> <span class="fu">predict</span>(ldl_fit, <span class="at">newdata =</span> hers_ldl)</span>
+<span id="cb32-15"><a aria-label="15"></a>  ldl_sigma <span class="ot">&lt;-</span> <span class="fu">sigma</span>(ldl_fit)</span>
+<span id="cb32-16"><a aria-label="16"></a>  with_outcome <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_women, <span class="at">mean =</span> ldl_fitted, <span class="at">sd =</span> ldl_sigma)</span>
+<span id="cb32-17"><a aria-label="17"></a>  without_outcome[recorded] <span class="ot">&lt;-</span> recorded_ldl</span>
+<span id="cb32-18"><a aria-label="18"></a>  with_outcome[recorded] <span class="ot">&lt;-</span> recorded_ldl</span>
+<span id="cb32-19"><a aria-label="19"></a>  slope_without <span class="ot">&lt;-</span> <span class="fu">slope_on</span>(without_outcome)</span>
+<span id="cb32-20"><a aria-label="20"></a>  slope_with <span class="ot">&lt;-</span> <span class="fu">slope_on</span>(with_outcome)</span>
+<span id="cb32-21"><a aria-label="21"></a>  <span class="fu">c</span>(slope_without, slope_with)</span>
+<span id="cb32-22"><a aria-label="22"></a>}</span>
+<span id="cb32-23"><a aria-label="23"></a></span>
+<span id="cb32-24"><a aria-label="24"></a><span class="fu">set.seed</span>(<span class="dv">447</span>)</span>
+<span id="cb32-25"><a aria-label="25"></a>n_hidings <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span id="cb32-26"><a aria-label="26"></a>slope_all <span class="ot">&lt;-</span> <span class="fu">slope_on</span>(hers_ldl<span class="sc">$</span>LDL)</span>
+<span id="cb32-27"><a aria-label="27"></a>mean_slopes <span class="ot">&lt;-</span> <span class="fu">replicate</span>(n_hidings, {</span>
+<span id="cb32-28"><a aria-label="28"></a>  <span class="fu">slopes_after_imputing</span>()</span>
+<span id="cb32-29"><a aria-label="29"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb32-30"><a aria-label="30"></a>  <span class="fu">rowMeans</span>()</span>
+<span id="cb32-31"><a aria-label="31"></a>slope_values <span class="ot">&lt;-</span> <span class="fu">c</span>(slope_all, mean_slopes)</span>
+<span id="cb32-32"><a aria-label="32"></a>slope_factors <span class="ot">&lt;-</span> <span class="fu">c</span>(pr_mcar, <span class="dv">1</span>)</span>
+<span id="cb32-33"><a aria-label="33"></a>slope_gaps <span class="ot">&lt;-</span> <span class="fu">abs</span>(mean_slopes <span class="sc">-</span> slope_factors <span class="sc">*</span> slope_all)</span>
+<span id="cb32-34"><a aria-label="34"></a>largest_gap <span class="ot">&lt;-</span> <span class="fu">max</span>(slope_gaps)</span>
+<span id="cb32-35"><a aria-label="35"></a>slope_sources <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb32-36"><a aria-label="36"></a>  <span class="st">"All values"</span>, <span class="st">"Imputed without the outcome"</span>, <span class="st">"Imputed with the outcome"</span></span>
+<span id="cb32-37"><a aria-label="37"></a>)</span>
+<span id="cb32-38"><a aria-label="38"></a>slope_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline LDL values"</span>, <span class="st">"Slope"</span>)</span>
+<span id="cb32-39"><a aria-label="39"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">source =</span> slope_sources, <span class="at">slope =</span> slope_values) <span class="sc">|&gt;</span></span>
+<span id="cb32-40"><a aria-label="40"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">3</span>, <span class="at">col.names =</span> slope_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-impute-slopes" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-impute-slopes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: <a href="../chapters/causal-inference.html#def-population-slope">Slope</a> of year 1 LDL on baseline LDL among the HERS women with both values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> with all the values and after two ways to <a href="#/def-imputation">impute</a> hidden baseline values. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+</figcaption><div aria-describedby="tbl-impute-slopes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Baseline LDL values</th>
+<th style="text-align: right;">Slope</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">All values</td>
+<td style="text-align: right;">0.611</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Imputed without the outcome</td>
+<td style="text-align: right;">0.368</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Imputed with the outcome</td>
+<td style="text-align: right;">0.612</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>We hide each woman’s baseline LDL with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0.4, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> whatever her two LDL values are, so the values are <a href="#/def-mcar">missing completely at random</a>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is year 1 LDL. We <a href="#/def-imputation">impute</a> the hidden values in two ways:</p>
+<ul>
+<li>
+<strong>Without the outcome</strong>: draw one of the recorded baseline values <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice" class="cross-site-xref">at random</a>. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+</li>
+<li>
+<strong>With the outcome</strong>: fit a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression</a> of baseline LDL on year 1 LDL to the recorded values, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> and add a <a href="https://morrison-lab.github.io/pds/notation.html#def-random" class="cross-site-xref">random</a> draw from a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> to each woman’s <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicted value</a>. The draw has mean 0, and its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is the <a href="https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error" class="cross-site-xref">residual standard error</a>.</li>
+</ul>
+<p><a href="#/tbl-impute-slopes" class="quarto-xref">Table&nbsp;2</a> shows the <a href="../chapters/causal-inference.html#def-population-slope">slope</a> of year 1 LDL on baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> averaged over 500 repetitions. According to <a href="#/thm-impute-without-outcome" class="quarto-xref">Theorem&nbsp;5</a>, the draws without the outcome multiply the <a href="../chapters/causal-inference.html#def-population-slope">slope</a> by the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of recording a value: 0.6 times 0.611 is 0.367. According to <a href="#/thm-impute-with-outcome" class="quarto-xref">Theorem&nbsp;6</a>, the draws with the outcome keep the slope if they come from the <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density" class="cross-site-xref">conditional distribution</a> of the hidden value given year 1 LDL. The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a> only approximates that condition. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">averages</a> in the table are within 0.001 of what <a href="#/thm-impute-without-outcome" class="quarto-xref">Theorem&nbsp;5</a> and <a href="#/thm-impute-with-outcome" class="quarto-xref">Theorem&nbsp;6</a> give.</p>
+</div>
 </section><section class="slide level2"><div id="rem-impute-with-outcome" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Use the outcome to impute a predictor). </span>When a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> has missing values, include the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> in the model that <a href="#/def-imputation">imputes</a> it. Leaving the outcome out <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biases</a> the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the predictor’s association with the outcome <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5.1]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Use the outcome to impute a predictor). </span>When a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> has missing values, include the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> in the model that <a href="#/def-imputation">imputes</a> it. Leaving the outcome out <a href="https://morrison-lab.github.io/sds/estimation.html#def-bias" class="cross-site-xref">biases</a> the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the predictor’s association with the outcome <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 447]</a></span>. <a href="#/thm-impute-without-outcome" class="quarto-xref">Theorem&nbsp;5</a> gives the size of that bias for one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> with values <a href="#/def-mcar">missing completely at random</a>.</p>
 </div>
 </section><section class="slide level2"><p>When several variables have missing values, each one can have its own <a href="../chapters/Intro-to-GLMs.html#def-regression-model">regression model</a> that <a href="#/def-imputation">imputes</a> it from the others. The models take turns until the imputed values settle down <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 11.5.2.1]</a></span>. The R package <a href="https://cran.r-project.org/package=mice"><code>mice</code></a> does this <a href="#/def-multiple-imputation">multiple imputation</a> by chained equations, and computes the <a href="#/def-pooled-estimate">pooled estimate</a>.</p>
 </section><section id="sec-missing-data-sensitivity" class="slide level2" data-number="6.5"><h2>
@@ -1585,59 +1782,59 @@ Figure&nbsp;11: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 Y&amp; \text{if } R = 1 \\
 Z + \delta &amp; \text{if } R = 0
 \end{cases}
-\tag{26}\]</span></span></p>
+\tag{37}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-delta-adjustment" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (The effect of hormone therapy on LDL in HERS)</strong></span> We now <a href="#/def-multiple-imputation">impute</a> the values that HERS really failed to record. We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">difference</a> in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> among the women with a baseline value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a>. This <a href="#/def-mar-sensitivity-analysis">sensitivity analysis</a> therefore adds <span class="math inline">\(\delta\)</span> to the <a href="#/def-imputation">imputed</a> values in that arm, and 0 to the imputed values in the placebo arm.</p>
+<p><span class="theorem-title"><strong>Example 24 (The effect of hormone therapy on LDL in HERS)</strong></span> We now <a href="#/def-multiple-imputation">impute</a> the values that HERS really failed to record. We <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the <a href="../chapters/Linear-models-overview.html#def-coef-interp-procedure">difference</a> in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> among the women with a baseline value. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a>. This <a href="#/def-mar-sensitivity-analysis">sensitivity analysis</a> therefore adds <span class="math inline">\(\delta\)</span> to the <a href="#/def-imputation">imputed</a> values in that arm, and 0 to the imputed values in the placebo arm.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>hers_trial <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(hers_all, <span class="sc">!</span><span class="fu">is.na</span>(LDL))</span>
-<span id="cb32-2"><a aria-label="2"></a>missing_ht <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1[hers_trial<span class="sc">$</span>HT <span class="sc">==</span> <span class="dv">1</span>])</span>
-<span id="cb32-3"><a aria-label="3"></a>trial_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> hers_trial)</span>
-<span id="cb32-4"><a aria-label="4"></a>trial_draws <span class="ot">&lt;-</span> <span class="fu">replicate</span>(n_imputations, {</span>
-<span id="cb32-5"><a aria-label="5"></a>  <span class="fu">draw_imputation</span>(trial_fit, hers_trial)</span>
-<span id="cb32-6"><a aria-label="6"></a>})</span>
-<span id="cb32-7"><a aria-label="7"></a>trial_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(draw, delta) {</span>
-<span id="cb32-8"><a aria-label="8"></a>  completed_trial <span class="ot">&lt;-</span> hers_trial</span>
-<span id="cb32-9"><a aria-label="9"></a>  missing <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1)</span>
-<span id="cb32-10"><a aria-label="10"></a>  completed_trial<span class="sc">$</span>LDL1[missing] <span class="ot">&lt;-</span> (draw <span class="sc">+</span> delta <span class="sc">*</span> hers_trial<span class="sc">$</span>HT)[missing]</span>
-<span id="cb32-11"><a aria-label="11"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> completed_trial)</span>
-<span id="cb32-12"><a aria-label="12"></a>  fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)</span>
-<span id="cb32-13"><a aria-label="13"></a>  fit_summary<span class="sc">$</span>coefficients[<span class="st">"HT"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb32-14"><a aria-label="14"></a>}</span>
-<span id="cb32-15"><a aria-label="15"></a>effect_at_delta <span class="ot">&lt;-</span> <span class="cf">function</span>(delta) {</span>
-<span id="cb32-16"><a aria-label="16"></a>  fits <span class="ot">&lt;-</span> <span class="fu">apply</span>(trial_draws, <span class="dv">2</span>, trial_effect, <span class="at">delta =</span> delta)</span>
-<span id="cb32-17"><a aria-label="17"></a>  <span class="co"># pool_estimates() is defined in an earlier example</span></span>
-<span id="cb32-18"><a aria-label="18"></a>  pooled <span class="ot">&lt;-</span> <span class="fu">pool_estimates</span>(fits[<span class="dv">1</span>, ], fits[<span class="dv">2</span>, ]) <span class="co"># nolint: object_usage_linter</span></span>
-<span id="cb32-19"><a aria-label="19"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb32-20"><a aria-label="20"></a>    <span class="at">delta =</span> delta,</span>
-<span id="cb32-21"><a aria-label="21"></a>    <span class="at">estimate =</span> pooled[[<span class="st">"estimate"</span>]],</span>
-<span id="cb32-22"><a aria-label="22"></a>    <span class="at">se =</span> pooled[[<span class="st">"se"</span>]]</span>
-<span id="cb32-23"><a aria-label="23"></a>  )</span>
-<span id="cb32-24"><a aria-label="24"></a>}</span>
-<span id="cb32-25"><a aria-label="25"></a>effects <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">50</span>, <span class="at">by =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb32-26"><a aria-label="26"></a>  <span class="fu">lapply</span>(effect_at_delta) <span class="sc">|&gt;</span></span>
-<span id="cb32-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
-<span id="cb32-28"><a aria-label="28"></a>effects</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>hers_trial <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(hers_all, <span class="sc">!</span><span class="fu">is.na</span>(LDL))</span>
+<span id="cb33-2"><a aria-label="2"></a>missing_ht <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1[hers_trial<span class="sc">$</span>HT <span class="sc">==</span> <span class="dv">1</span>])</span>
+<span id="cb33-3"><a aria-label="3"></a>trial_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> hers_trial)</span>
+<span id="cb33-4"><a aria-label="4"></a>trial_draws <span class="ot">&lt;-</span> <span class="fu">replicate</span>(n_imputations, {</span>
+<span id="cb33-5"><a aria-label="5"></a>  <span class="fu">draw_imputation</span>(trial_fit, hers_trial)</span>
+<span id="cb33-6"><a aria-label="6"></a>})</span>
+<span id="cb33-7"><a aria-label="7"></a>trial_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(draw, delta) {</span>
+<span id="cb33-8"><a aria-label="8"></a>  completed_trial <span class="ot">&lt;-</span> hers_trial</span>
+<span id="cb33-9"><a aria-label="9"></a>  missing <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1)</span>
+<span id="cb33-10"><a aria-label="10"></a>  completed_trial<span class="sc">$</span>LDL1[missing] <span class="ot">&lt;-</span> (draw <span class="sc">+</span> delta <span class="sc">*</span> hers_trial<span class="sc">$</span>HT)[missing]</span>
+<span id="cb33-11"><a aria-label="11"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(LDL1 <span class="sc">~</span> HT <span class="sc">+</span> LDL, <span class="at">data =</span> completed_trial)</span>
+<span id="cb33-12"><a aria-label="12"></a>  fit_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(fit)</span>
+<span id="cb33-13"><a aria-label="13"></a>  fit_summary<span class="sc">$</span>coefficients[<span class="st">"HT"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb33-14"><a aria-label="14"></a>}</span>
+<span id="cb33-15"><a aria-label="15"></a>effect_at_delta <span class="ot">&lt;-</span> <span class="cf">function</span>(delta) {</span>
+<span id="cb33-16"><a aria-label="16"></a>  fits <span class="ot">&lt;-</span> <span class="fu">apply</span>(trial_draws, <span class="dv">2</span>, trial_effect, <span class="at">delta =</span> delta)</span>
+<span id="cb33-17"><a aria-label="17"></a>  <span class="co"># pool_estimates() is defined in an earlier example</span></span>
+<span id="cb33-18"><a aria-label="18"></a>  pooled <span class="ot">&lt;-</span> <span class="fu">pool_estimates</span>(fits[<span class="dv">1</span>, ], fits[<span class="dv">2</span>, ]) <span class="co"># nolint: object_usage_linter</span></span>
+<span id="cb33-19"><a aria-label="19"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb33-20"><a aria-label="20"></a>    <span class="at">delta =</span> delta,</span>
+<span id="cb33-21"><a aria-label="21"></a>    <span class="at">estimate =</span> pooled[[<span class="st">"estimate"</span>]],</span>
+<span id="cb33-22"><a aria-label="22"></a>    <span class="at">se =</span> pooled[[<span class="st">"se"</span>]]</span>
+<span id="cb33-23"><a aria-label="23"></a>  )</span>
+<span id="cb33-24"><a aria-label="24"></a>}</span>
+<span id="cb33-25"><a aria-label="25"></a>effects <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">50</span>, <span class="at">by =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb33-26"><a aria-label="26"></a>  <span class="fu">lapply</span>(effect_at_delta) <span class="sc">|&gt;</span></span>
+<span id="cb33-27"><a aria-label="27"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>()</span>
+<span id="cb33-28"><a aria-label="28"></a>effects</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":["delta"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["se"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"-15.3944","3":"1.19223"},{"1":"10","2":"-14.7392","3":"1.19426"},{"1":"20","2":"-14.0840","3":"1.19999"},{"1":"30","2":"-13.4289","3":"1.20938"},{"1":"40","2":"-12.7737","3":"1.22233"},{"1":"50","2":"-12.1186","3":"1.23875"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":["delta"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["se"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"-15.4620","3":"1.20619"},{"1":"10","2":"-14.8068","3":"1.20798"},{"1":"20","2":"-14.1517","3":"1.21345"},{"1":"30","2":"-13.4965","3":"1.22252"},{"1":"40","2":"-12.8413","3":"1.23514"},{"1":"50","2":"-12.1862","3":"1.25119"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
 </div>
-<p><a href="#/fig-delta-adjustment" class="quarto-xref">Figure&nbsp;12</a> shows an effect of -15.4 mg/dL when the values are <a href="#/def-mar">missing at random</a>, <span class="math inline">\(\delta = 0\)</span>. With <span class="math inline">\(\delta = 50\)</span> mg/dL, the effect is -12.1 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(effects) <span class="sc">+</span></span>
-<span id="cb33-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> delta, <span class="at">y =</span> estimate) <span class="sc">+</span></span>
-<span id="cb33-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb33-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb33-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">yend =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
-<span id="cb33-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb33-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">colour =</span> <span class="st">"#1F82C0"</span>) <span class="sc">+</span></span>
-<span id="cb33-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb33-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Added to imputed values in the hormone therapy arm (mg/dL)"</span>,</span>
-<span id="cb33-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Difference in mean LDL (mg/dL)"</span></span>
-<span id="cb33-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-delta-adjustment" class="quarto-xref">Figure&nbsp;12</a> shows an effect of -15.5 mg/dL when the values are <a href="#/def-mar">missing at random</a>, <span class="math inline">\(\delta = 0\)</span>. With <span class="math inline">\(\delta = 50\)</span> mg/dL, the effect is -12.2 mg/dL. The effect moves so little because few values are missing: 90 of the 1,373 women in the hormone therapy arm, or 6.6%. The whole <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> is still under 0. The conclusion therefore holds that hormone therapy reduces LDL, even if the missing values in that arm are 50 mg/dL higher than the model says.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(effects) <span class="sc">+</span></span>
+<span id="cb34-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> delta, <span class="at">y =</span> estimate) <span class="sc">+</span></span>
+<span id="cb34-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb34-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb34-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, <span class="at">yend =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
+<span id="cb34-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb34-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">colour =</span> <span class="st">"#1F82C0"</span>) <span class="sc">+</span></span>
+<span id="cb34-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb34-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">"Added to imputed values in the hormone therapy arm (mg/dL)"</span>,</span>
+<span id="cb34-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">"Difference in mean LDL (mg/dL)"</span></span>
+<span id="cb34-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-delta-adjustment" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-delta-adjustment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> effect of hormone therapy on mean year 1 LDL in HERS, adjusted for baseline LDL, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>, after a <a href="#/def-delta-adjustment">delta adjustment</a> in the hormone therapy arm.
@@ -1653,6 +1850,107 @@ Figure&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 </div>
 </figure>
 </div>
+</div>
+</section><section class="slide level2"><div id="thm-delta-shift" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (A delta adjustment moves a mean by the missing share of the added amount)</strong></span> Suppose that <span class="math inline">\(m\)</span> of the <span class="math inline">\(n\)</span> people in a group have a missing <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and that an <a href="#/def-imputation">imputation</a> fills in those <span class="math inline">\(m\)</span> values. Let <span class="math inline">\({{\bar{y}}_{0}}\)</span> be the group’s <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> after the imputation, and let <span class="math inline">\({{\bar{y}}_{\delta}}\)</span> be its mean after a <a href="#/def-delta-adjustment">delta adjustment</a> also adds <span class="math inline">\(\delta\)</span> to each <a href="#/def-imputation">imputed</a> value. The adjustment moves the mean <span class="math inline">\({{\bar{y}}_{0}}\)</span> by <span class="math inline">\(\delta\)</span> times the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of the group with a missing outcome:</p>
+<p><span id="eq-delta-shift"><span class="math display">\[{{\bar{y}}_{\delta}} = {{\bar{y}}_{0}} + \delta \frac{m}{n} \tag{38}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(r_i\)</span> be 1 if person <span class="math inline">\(i\)</span>’s <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is recorded and 0 if it is missing. Let <span class="math inline">\(y_{i0}\)</span> be person <span class="math inline">\(i\)</span>’s value after the <a href="#/def-imputation">imputation</a>, and let <span class="math inline">\(y_{i\delta}\)</span> be their value after the <a href="#/def-delta-adjustment">delta adjustment</a>. The adjustment adds <span class="math inline">\(\delta\)</span> if <span class="math inline">\(r_i = 0\)</span> and adds nothing if <span class="math inline">\(r_i = 1\)</span>:</p>
+<p><span id="eq-prf-delta-shift-one"><span class="math display">\[y_{i\delta} = y_{i0} + (1 - r_i) \delta \tag{39}\]</span></span></p>
+<p>Average over the group:</p>
+<p><span id="eq-prf-delta-shift"><span class="math display">\[
+\begin{aligned}
+{{\bar{y}}_{\delta}}
+&amp;\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^{n} y_{i\delta}
+\\ &amp;\quad \text{(definition of the mean)}
+\\ &amp;= {\frac{1}{n}\sum_{i=1}^{n} \mathopen{}\left(y_{i0} + (1 - r_i) \delta\right)\mathclose{}}
+\\ &amp;\quad \text{(substitute the value after the adjustment)}
+\\ &amp;= \frac{1}{n}\sum_{i=1}^{n} y_{i0} + \frac{1}{n}\sum_{i=1}^{n} (1 - r_i) \delta
+\\ &amp;\quad \text{(split the sum)}
+\\ &amp;= \frac{1}{n}\sum_{i=1}^{n} y_{i0} + \delta \frac{1}{n}\sum_{i=1}^{n} (1 - r_i)
+\\ &amp;\quad \text{(factor out } \delta \text{)}
+\\ &amp;= {{\bar{y}}_{0}} + \delta \frac{1}{n}\sum_{i=1}^{n} (1 - r_i)
+\\ &amp;\quad \text{(definition of the mean)}
+\\ &amp;= {{\bar{y}}_{0}} + \delta \frac{m}{n}
+\\ &amp;\quad \text{(} m \text{ people have } r_i = 0 \text{)}
+\end{aligned}
+\tag{40}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-delta-shift" class="theorem example">
+<p><span class="theorem-title"><strong>Example 25 (The added amount that would remove the effect in HERS)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares three differences, which its table shows -->
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>in_ht <span class="ot">&lt;-</span> hers_trial<span class="sc">$</span>HT <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb35-2"><a aria-label="2"></a>value_missing <span class="ot">&lt;-</span> <span class="fu">is.na</span>(hers_trial<span class="sc">$</span>LDL1)</span>
+<span id="cb35-3"><a aria-label="3"></a>missing_share <span class="ot">&lt;-</span> <span class="fu">mean</span>(missing_ht)</span>
+<span id="cb35-4"><a aria-label="4"></a>recorded_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(hers_trial<span class="sc">$</span>LDL1[in_ht], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb35-5"><a aria-label="5"></a></span>
+<span id="cb35-6"><a aria-label="6"></a><span class="co"># one row for each woman, and one column for each imputation</span></span>
+<span id="cb35-7"><a aria-label="7"></a>completed_ldl <span class="ot">&lt;-</span> trial_draws</span>
+<span id="cb35-8"><a aria-label="8"></a>completed_ldl[<span class="sc">!</span>value_missing, ] <span class="ot">&lt;-</span> hers_trial<span class="sc">$</span>LDL1[<span class="sc">!</span>value_missing]</span>
+<span id="cb35-9"><a aria-label="9"></a>placebo_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(completed_ldl[<span class="sc">!</span>in_ht, ])</span>
+<span id="cb35-10"><a aria-label="10"></a></span>
+<span id="cb35-11"><a aria-label="11"></a>shifted_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(delta) {</span>
+<span id="cb35-12"><a aria-label="12"></a>  shifted_ldl <span class="ot">&lt;-</span> completed_ldl</span>
+<span id="cb35-13"><a aria-label="13"></a>  shifted_rows <span class="ot">&lt;-</span> in_ht <span class="sc">&amp;</span> value_missing</span>
+<span id="cb35-14"><a aria-label="14"></a>  shifted_ldl[shifted_rows, ] <span class="ot">&lt;-</span> shifted_ldl[shifted_rows, ] <span class="sc">+</span> delta</span>
+<span id="cb35-15"><a aria-label="15"></a>  <span class="fu">mean</span>(shifted_ldl[in_ht, ])</span>
+<span id="cb35-16"><a aria-label="16"></a>}</span>
+<span id="cb35-17"><a aria-label="17"></a></span>
+<span id="cb35-18"><a aria-label="18"></a>difference_at_zero <span class="ot">&lt;-</span> <span class="fu">shifted_mean</span>(<span class="dv">0</span>) <span class="sc">-</span> placebo_mean</span>
+<span id="cb35-19"><a aria-label="19"></a>removing_delta <span class="ot">&lt;-</span> <span class="sc">-</span>difference_at_zero <span class="sc">/</span> missing_share</span>
+<span id="cb35-20"><a aria-label="20"></a>delta_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb35-21"><a aria-label="21"></a>  <span class="st">"Added (mg/dL)"</span>, <span class="st">"Hormone therapy mean"</span>, <span class="st">"Placebo mean"</span>, <span class="st">"Difference"</span></span>
+<span id="cb35-22"><a aria-label="22"></a>)</span>
+<span id="cb35-23"><a aria-label="23"></a>added_amounts <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">50</span>, removing_delta)</span>
+<span id="cb35-24"><a aria-label="24"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">delta =</span> added_amounts) <span class="sc">|&gt;</span></span>
+<span id="cb35-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb35-26"><a aria-label="26"></a>    <span class="at">ht_mean =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(delta, shifted_mean),</span>
+<span id="cb35-27"><a aria-label="27"></a>    <span class="at">placebo_mean =</span> placebo_mean,</span>
+<span id="cb35-28"><a aria-label="28"></a>    <span class="at">difference =</span> <span class="fu">round</span>(ht_mean <span class="sc">-</span> placebo_mean, <span class="dv">6</span>)</span>
+<span id="cb35-29"><a aria-label="29"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb35-30"><a aria-label="30"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>, <span class="at">col.names =</span> delta_headings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-delta-shift" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-delta-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">Mean</a> year 1 LDL in each arm of HERS (mg/dL), averaged over the <a href="#/def-imputation">imputations</a>, for three amounts added to the <a href="#/def-imputation">imputed</a> values in the hormone therapy arm.
+</figcaption><div aria-describedby="tbl-delta-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Added (mg/dL)</th>
+<th style="text-align: right;">Hormone therapy mean</th>
+<th style="text-align: right;">Placebo mean</th>
+<th style="text-align: right;">Difference</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">124.8</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">-15.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">128.1</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">-12.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">232.5</td>
+<td style="text-align: right;">140.0</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#/tbl-delta-shift" class="quarto-xref">Table&nbsp;3</a> uses the same <a href="#/def-imputation">imputations</a> as <a href="#/exm-delta-adjustment" class="quarto-xref">Example&nbsp;24</a>, without the adjustment for baseline LDL. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard --> The hormone therapy arm has 90 missing values among its 1,373 women. According to <a href="#/thm-delta-shift" class="quarto-xref">Theorem&nbsp;7</a>, adding 50 mg/dL to those values moves the arm’s <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a> by 50 mg/dL times the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> missing, which is 3.3 mg/dL. The placebo arm keeps its mean, so the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> between the arms moves by the same amount.</p>
+<p><a href="#/thm-delta-shift" class="quarto-xref">Theorem&nbsp;7</a> also gives the <span class="math inline">\(\delta\)</span> that would make the difference 0. It is the size of the difference at <span class="math inline">\(\delta = 0\)</span>, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> missing: 15.2 / 0.0655, or about 233 mg/dL. The women with missing values would need a mean year 1 LDL that much higher than the model <a href="../chapters/Linear-models-overview.html#def-predicted-value">predicts</a>. The mean of the recorded values in that arm is only 125 mg/dL, so the missing values are not a plausible explanation for the whole effect.</p>
 </div>
 </section><section class="slide level2"><div id="rem-delta-binary" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (Binary variables shift on the log-odds scale). </span>If <span class="math inline">\(Y\)</span> is 0 or 1, adding <span class="math inline">\(\delta\)</span> to an <a href="#/def-imputation">imputed</a> value would give values other than 0 and 1. The <a href="#/def-delta-adjustment">delta adjustment</a> then adds <span class="math inline">\(\delta\)</span> to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds" class="cross-site-xref">log-odds</a> that <span class="math inline">\(Y= 1\)</span>, before each value is drawn <span class="citation" data-cites="leacy2017delta"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>

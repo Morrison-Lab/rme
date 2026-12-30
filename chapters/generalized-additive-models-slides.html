@@ -1416,16 +1416,16 @@ title-only slide. -->
 &amp;&amp; \text{(only the term } j = i \text{ depends on } y_{i}\text{)}
 \end{aligned}
 \tag{21}\]</span></span></p>
-<p>Adding these up gives</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the partial derivatives in <a href="#/eq-edf-sensitivity-one" class="quarto-xref">Equation&nbsp;21</a> is the <a href="#/def-effective-degrees-of-freedom">effective degrees of freedom</a> <span class="math inline">\(\text{EDF}(\lambda)\)</span>:</p>
 <p><span id="eq-edf-sensitivity-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i
 &amp;= \sum_{i=1}^n(\mathbf{S}_\lambda)_{ii}
-&amp;&amp; \text{(@eq-edf-sensitivity-one)}
+&amp;&amp; \text{(each partial derivative)}
 \\ &amp;= {\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}}
 &amp;&amp; \text{(definition of the trace)}
 \\ &amp;= \text{EDF}(\lambda)
-&amp;&amp; \text{(@def-effective-degrees-of-freedom)}
+&amp;&amp; \text{(definition of } \text{EDF}(\lambda)\text{)}
 \end{aligned}
 \tag{22}\]</span></span></p>
 </div>
