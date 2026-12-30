@@ -19,11 +19,11 @@ $$ {#eq-ols-invertible-change}
 ::: proof
 First we show that $\mX\matr{M}$ has [full column rank](@lads:def-full-column-rank),
 so that it has an [ordinary least squares estimate](@sds:def-ols).
-Let $\vec{u}$ be a [vector](@lads:def-column-vector) that solves $\mX\matr{M}\vec{u} = \vzero$.
+Let $\vu$ be a [vector](@lads:def-column-vector) that solves $\mX\matr{M}\vu = \vzero$.
 Since $\mX$ has full column rank,
-$\matr{M}\vec{u} = \vzero$.
+$\matr{M}\vu = \vzero$.
 Since $\matr{M}$ is [invertible](@lads:def-invertible-matrix),
-$\vec{u} = \vzero$.
+$\vu = \vzero$.
 Only the [zero vector](@lads:def-zero-vector) solves the first equation,
 so $\mX\matr{M}$ has full column rank.
 
