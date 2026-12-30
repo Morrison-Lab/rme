@@ -34,6 +34,9 @@ mean_slopes <- replicate(n_hidings, {
 }) |>
   rowMeans()
 slope_values <- c(slope_all, mean_slopes)
+slope_factors <- c(pr_mcar, 1)
+slope_gaps <- abs(mean_slopes - slope_factors * slope_all)
+largest_gap <- max(slope_gaps)
 slope_sources <- c(
   "All values", "Imputed without the outcome", "Imputed with the outcome"
 )

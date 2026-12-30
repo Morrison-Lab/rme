@@ -45,9 +45,9 @@ The [covariance](@pds:def-cov) with the [outcome](#def-outcome) depends on $R$:
   the covariance is $\Cov{\Predvar, \Outvar}$.
 - **If $R = 0$:**
   the covariance is 0,
-  because $Z$ is independent of $\Outvar$.
+  because $Z$ is independent of the pair $R$ and $\Outvar$.
 
-Multiplying $\Cov{\Predvar, \Outvar}$ by $R$ gives the right value for both:
+The product of $R$ and $\Cov{\Predvar, \Outvar}$ is right for both values:
 
 $$\condCov{\tilde{\Predvar}}{\Outvar}{R} = R \Cov{\Predvar, \Outvar}$$ {#eq-prf-impute-cov}
 

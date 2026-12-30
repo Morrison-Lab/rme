@@ -30,8 +30,9 @@ in the recorded and the [imputed](#def-imputation) values:
   the completed value $\tilde{\Predvar}$ is $Z$,
   and @eq-impute-draw-given-outcome gives the same distribution.
 
-Both values of $R$ give the same distribution,
-and conditioning on $R$ is not needed:
+Both values of $R$ give the same distribution.
+The distribution given the outcome alone is a [weighted average](@lads:def-weighted-average) of those two equal distributions,
+so it is the same as well:
 
 $$\condp{\tilde{\Predvar} = \predvar}{\Outvar = \outvar} = \condp{\Predvar = \predvar}{\Outvar = \outvar}$$ {#eq-prf-impute-same-conditional}
 
