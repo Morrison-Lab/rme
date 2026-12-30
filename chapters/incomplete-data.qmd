@@ -337,6 +337,14 @@ and then analyzes everyone.
 
 {{< include _subfiles/incomplete-data/_exm-single-imputation.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-single-imputation-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-single-imputation-variance.qmd >}}
+
 ## Multiple imputation {#sec-multiple-imputation}
 
 Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:def-estimate) depend on the values

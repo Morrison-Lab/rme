@@ -1,0 +1,86 @@
+:::{#thm-single-imputation-variance}
+#### Imputing the conditional mean lowers the variance
+
+Suppose that some values of the [outcome](#def-outcome) $\Outvar$ are [missing at random](#def-mar) given the [predictors](#def-predictors) $\Predvar$,
+and that its [observation indicator](#def-observation-indicator) is $R$.
+Suppose that $\Outvar$ has the same positive [conditional variance](@pds:def-cond-variance) $\varpar$ for every value of $\Predvar$.
+Each missing value is [imputed](#def-imputation) by its [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar}$.
+
+Then the [variance](@pds:def-variance) of the completed outcome $\tilde{\Outvar}$ is smaller than the variance of $\Outvar$.
+The [difference between](@mds:def-signed-difference) them is the [probability](@pds:def-probability) $\Prf{R = 0}$ of a missing value times $\varpar$:
+
+$$\Var{\Outvar} - \Var{\tilde{\Outvar}} = \Prf{R = 0} \varpar$$ {#eq-single-imputation-variance}
+
+:::
+
+::: proof
+
+@def-mar says that $R$ and $\Outvar$ are [conditionally independent given](@pds:def-cind) $\Predvar$.
+So $R$ changes neither the [conditional mean](@pds:def-cond-expectation) nor the [conditional variance](@pds:def-cond-variance) of $\Outvar$ given $\Predvar$.
+Compare the recorded values with the [imputed](#def-imputation) ones:
+
+- **If $R = 1$:**
+  the completed value $\tilde{\Outvar}$ is $\Outvar$.
+  Given $\Predvar$, its mean is $\condE{\Outvar}{\Predvar}$ and its variance is $\varpar$.
+- **If $R = 0$:**
+  the completed value $\tilde{\Outvar}$ is $\condE{\Outvar}{\Predvar}$.
+  Given $\Predvar$, it is a constant,
+  so its mean is $\condE{\Outvar}{\Predvar}$ and its variance is 0.
+
+For both values of $R$:
+
+$$\condE{\tilde{\Outvar}}{\Predvar, R} = \condE{\Outvar}{\Predvar}$$ {#eq-prf-single-mean}
+
+$$\condVar{\tilde{\Outvar}}{\Predvar, R} = R \varpar$$ {#eq-prf-single-var}
+
+The [law of total variance](@pds:thm-total-variance), given $\Predvar$ and $R$, gives the variance of the completed outcome:
+
+$$
+\ba
+\Var{\tilde{\Outvar}}
+&= \E{\condVar{\tilde{\Outvar}}{\Predvar, R}} + \Var{\condE{\tilde{\Outvar}}{\Predvar, R}}
+\\ &\quad \text{(law of total variance)}
+\\ &= \E{R \varpar} + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(substitute both conditional moments)}
+\\ &= \E{R} \varpar + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(factor out a constant)}
+\\ &= \Prf{R = 1} \varpar + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(expectation of an indicator)}
+\ea
+$$ {#eq-prf-single-completed}
+
+The same law, given $\Predvar$ alone, gives the variance of the outcome:
+
+$$
+\ba
+\Var{\Outvar}
+&= \E{\condVar{\Outvar}{\Predvar}} + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(law of total variance)}
+\\ &= \E{\varpar} + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(the conditional variance is constant)}
+\\ &= \varpar + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(expectation of a constant)}
+\ea
+$$ {#eq-prf-single-outcome}
+
+Subtract @eq-prf-single-completed from @eq-prf-single-outcome:
+
+$$
+\ba
+\Var{\Outvar} - \Var{\tilde{\Outvar}}
+&= \varpar + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad - \paren{\Prf{R = 1} \varpar + \Var{\condE{\Outvar}{\Predvar}}}
+\\ &\quad \text{(substitute both variances)}
+\\ &= \varpar + \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad - \Prf{R = 1} \varpar - \Var{\condE{\Outvar}{\Predvar}}
+\\ &\quad \text{(distribute the minus sign)}
+\\ &= \varpar - \Prf{R = 1} \varpar
+\\ &\quad \text{(cancel the equal terms)}
+\\ &= \paren{1 - \Prf{R = 1}} \varpar % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(factor out the conditional variance)}
+\\ &= \Prf{R = 0} \varpar
+\\ &\quad \text{(complement)}
+\ea
+$$ {#eq-prf-single-difference}
+
+:::

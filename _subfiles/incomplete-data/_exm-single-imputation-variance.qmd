@@ -1,0 +1,18 @@
+:::{#exm-single-imputation-variance}
+#### The spread that single imputation loses in the HERS data
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+@exm-single-imputation [imputes](#def-imputation) the hidden year 1 LDL values by their [predicted values](#def-predicted-value).
+Those predictions [estimate](@sds:def-estimate) the [conditional means](@pds:def-cond-expectation) in @thm-single-imputation-variance.
+The [linear regression](@sds:def-linear-regression) also estimates $\varpar$,
+by the [square](@mds:def-square) of its [residual standard error](@lds:def-residual-standard-error).
+
+{{< include _subfiles/incomplete-data/_tbl-single-imputation-variance.qmd >}}
+
+Of the `r n_women_sim` women, `r n_women_hidden` have a hidden value.
+@eq-single-imputation-variance, with the [sample variance](@sds:def-sample-variance) of all the values in place of $\Var{\Outvar}$,
+gives the last row of @tbl-single-imputation-variance.
+It is within `r sprintf("%.1f", sd_gap)` mg/dL of the completed [data](@sds:def-data-set).
+
+:::
