@@ -13,9 +13,8 @@ $$ {#eq-gaussian-f-from-deviances}
 :::
 
 ::: proof
-Take models 1 and 2 in @cor-gaussian-deviance-difference to be the reduced and full models,
-models 0 and 1 here.
-Then that result says that $D_0 - D_1 = (\RSS_0 - \RSS_1)/\es^2$.
+Models 0 and 1 here take the place of models 1 and 2 in @cor-gaussian-deviance-difference,
+which says that $D_0 - D_1 = (\RSS_0 - \RSS_1)/\es^2$.
 Start from @def-partial-F-statistic:
 
 $$

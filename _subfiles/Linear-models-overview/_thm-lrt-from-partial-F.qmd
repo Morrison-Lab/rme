@@ -3,7 +3,7 @@
 
 Let $\lrstat$ be the [likelihood ratio statistic](@sds:def-lrt-stat) that compares the [reduced and full models](#def-nested-lm),
 where each model has its own [maximum likelihood estimate](@sds:def-mle) of $\ss$.
-Suppose that the full model has $q$ extra [coefficients](#def-linear-predictor), where $q > 0$,
+Suppose that the [full model](#def-nested-lm) has a positive number $q$ of extra [coefficients](#def-linear-predictor),
 that $\nobs$ is greater than $p_2$,
 and that the [residual sum of squares](@sds:def-rss) $\RSS_1$ of the [full model](#def-nested-lm) is positive.
 Then the [partial F-statistic](#def-partial-F-statistic) $F$ determines $\lrstat$,
