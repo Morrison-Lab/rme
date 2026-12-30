@@ -2,8 +2,8 @@
 #### The hazard ratio at baseline
 
 Use the notation of @thm-population-hazard for a [randomized experiment](causal-inference.qmd#sec-causal-rct)
-with $A = 1$ for treatment and $A = 0$ for control.
-Suppose that treatment multiplies the [hazard](#def-hazard) in every [risk](#def-risk-epi) group by the same number $\param$ at every time:
+with $A = 1$ for the [treated](@pds:def-exposure) arm and $A = 0$ for the untreated arm.
+Suppose that the [treatment](@pds:def-exposure) multiplies the [hazard](#def-hazard) in every [risk](#def-risk-epi) group by the same number $\param$ at every time:
 
 $$
 \condhaz{t}{g, 1} = \param \, \condhaz{t}{g, 0}

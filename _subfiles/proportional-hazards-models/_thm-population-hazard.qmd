@@ -4,7 +4,7 @@
 <!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
 
 Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event),
-let $A$ be the treatment,
+let $A$ be the [treatment](@pds:def-exposure),
 and let $G$ be a [risk](#def-risk-epi) group with values $1, \ldots, K$.
 Let $\condhaz{t}{g, a}$ be the [hazard](#def-hazard) among people with $G = g$ and $A = a$,
 and let $\condhaz{t}{a}$ be the [hazard](#def-hazard) among everyone with $A = a$.
@@ -22,9 +22,9 @@ $$ {#eq-population-hazard}
 :::
 
 ::: proof
-Write the hazard as a [ratio](@mds:def-ratio),
+Start from the [hazard](#def-hazard) as a [ratio](@mds:def-ratio),
 split its [density](@pds:def-pdf) by [risk](#def-risk-epi) group,
-and collect the factors that make up each weight:
+and combine the factors that make up each weight:
 
 $$
 \ba
@@ -52,9 +52,9 @@ $$
 \ea
 $$ {#eq-population-hazard-proof}
 
-The proof uses three results:
+The reasons in parentheses refer to these facts:
 
-- @thm-hazard-dens-surv relates the hazard, the [density](@pds:def-pdf), and the [survival function](#def-surv-fn).
+- @thm-hazard-dens-surv relates the [hazard](#def-hazard), the [density](@pds:def-pdf), and the [survival function](#def-surv-fn).
 - @pds:cor-total-prob-density splits a [density](@pds:def-pdf) by group.
 - @pds:thm-bayes gives the last step.
 
