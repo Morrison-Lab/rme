@@ -1,0 +1,11 @@
+:::{#tbl-pred-inf-causal}
+
+Goal | Question | What the analysis must get right
+:--- | :------- | :-------------------------------
+[Prediction](@pds:def-prediction) | What will the outcome be? | The predicted outcomes
+[Statistical inference](@sds:def-inference) | How is the outcome associated with each [predictor](#def-predictors)? | The size of each association, and its uncertainty
+Causal inference | What would the outcome be if we changed one [predictor](#def-predictors)? | The effect of the change
+
+Three goals of a [regression analysis](@sds:def-linear-regression), and the question that each goal answers about an [outcome](#def-outcome)
+
+:::
