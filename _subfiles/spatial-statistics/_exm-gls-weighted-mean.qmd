@@ -1,0 +1,19 @@
+:::{#exm-gls-weighted-mean}
+#### Weighting counties by their houses
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+{{< include _subfiles/spatial-statistics/_tbl-gls-weighted-mean.qmd >}}
+
+The model for [uncorrelated](@pds:def-uncorrelated) errors in @exm-gls-radon takes the [variance](@pds:def-variance) of a county's value to be [proportional](@mds:def-proportional) to 1 divided by its number of houses.
+The weight $w_i$ in @thm-gls-weighted-mean is therefore the number of houses in county $i$.
+@tbl-gls-weighted-mean shows that this [weighted average](@lads:def-weighted-average) equals the [estimate](@sds:def-estimate) from `gls()`.
+
+Weighting by houses turns the county averages back into the average over all `r sum(counties$houses)` houses.
+The house values are [residuals](#def-resid-fitted) from a [linear regression](@sds:def-linear-regression) with an [intercept term](@sds:def-slr-intercept),
+so their average is 0 by @cor-ols-resid-sum-zero.
+Without weights,
+the average is `r sprintf("%.2f", unweighted_radon)`,
+because a county with few houses counts as much as a county with many.
+
+:::
