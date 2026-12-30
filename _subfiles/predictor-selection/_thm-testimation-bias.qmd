@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#thm-testimation-bias}
+#### Testimation bias is positive for an unbiased estimator
+
+Let $\eparam$ be an [unbiased estimator](@sds:def-unbiased) of $\param$.
+Suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported
+only if it is greater than $c$.
+Suppose that the [probability](@pds:def-probability) $\Prf{\eparam > c}$ of a report is neither 0 nor 1.
+Then the [testimation bias](#def-testimation-bias) $\bias{\eparam \given \eparam > c}$ is positive:
+
+$$
+\bias{\eparam \given \eparam > c} > 0
+$$ {#eq-testimation-bias-positive}
+
+:::
+
+::: proof
+
+Let $\prob$ [denote](@mcs:def-denotes) the [probability](@pds:def-probability) $\Prf{\eparam > c}$ of a report.
+
+First, compare the [estimates](@sds:def-estimate) that are reported with those that are not.
+Every reported estimate is greater than $c$,
+so their [mean](@pds:def-cond-expectation) is greater than $c$ too.
+No other estimate is greater than $c$,
+so the mean of the others is at most $c$.
+Therefore the others have the smaller mean:
+
+$$
+\condE{\eparam}{\eparam \le c} < \condE{\eparam}{\eparam > c}
+$$ {#eq-testimation-bias-compare}
+
+Now split $\param$ into these two [means](@pds:def-cond-expectation):
+
+$$
+\ba
+\param
+&= \E{\eparam}
+\\ &\quad \text{(} \eparam \text{ is unbiased)}
+\\ &= \prob \condE{\eparam}{\eparam > c} + (1 - \prob) \condE{\eparam}{\eparam \le c}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &< \prob \condE{\eparam}{\eparam > c} + (1 - \prob) \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(the others have the smaller mean, and } 1 - \prob \text{ is positive)}
+\\ &= \paren{\prob + 1 - \prob} \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(factor out the mean)}
+\\ &= \condE{\eparam}{\eparam > c}
+\\ &\quad \text{(add the two weights)}
+\ea
+$$ {#eq-prf-testimation-bias}
+
+The second line of @eq-prf-testimation-bias uses the [law of iterated expectations](@pds:thm-lie).
+The [mean](@pds:def-cond-expectation) of the reported estimates is therefore greater than $\param$.
+The [testimation bias](#def-testimation-bias) is that mean minus $\param$.
+It is positive.
+
+:::

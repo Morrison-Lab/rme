@@ -9,16 +9,7 @@ relative to information in the data,
 coefficient estimates become imprecise and logistic/Cox models
 can behave poorly (e.g., converge to extreme estimates).
 
-::: {.callout-note}
-## The EPV rule is a flag, not a hard limit
-
-The precision of estimates depends on more than just the EPV:
-residual variance, effect size, and correlations among predictors
-all matter.
-Adding covariates that are weakly correlated with the primary predictor
-but explain substantial outcome variance can *improve* precision.
-Conversely, adding a single collinear covariate can degrade it severely.
-:::
+{{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-epv.qmd >}}
 
 The rule is best used as a **warning flag**:
 if the EPV falls below 10,
@@ -52,16 +43,7 @@ The main alternatives to backward selection are:
   individually before multivariable modeling.
   Convenient but shares the limitation of forward selection.
 
-::: {.callout-note}
-## Why backward selection is preferred
-
-Backward selection begins with the full set of candidates,
-so it is **less likely to miss negatively confounded sets** of variables ---
-groups of variables that appear unimportant individually
-but are jointly important.
-Forward and stepwise selection will only include such sets
-if at least one member passes the inclusion criterion on its own.
-:::
+{{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-backward.qmd >}}
 
 ## Model selection complicates inference {#sec-pred-sel-inference}
 
@@ -72,12 +54,32 @@ were pre-specified are no longer valid.
 Specific problems include:
 
 - **Inflated type-I error**: searching over many models
-  greatly increases the chance of at least one spurious finding.
-- **Testimation bias**: selected predictors tend to have
+  greatly increases the chance of at least one spurious finding
+  (the [family-wise error rate](@sds:def-fwer)).
+- **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have
   overstated estimated effects,
   because we select those that appear large by chance.
+  The [definition of](@mcs:def-definition) this [bias](@sds:def-bias) and a proof of its direction come next.
 - **Biased CIs**: confidence intervals are too narrow
   because they do not account for model uncertainty.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_def-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_thm-testimation-bias.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-testimation-bias-size.qmd >}}
+
+{{< slidebreak >}}
 
 How much these issues matter depends on the inferential goal:
 
@@ -99,15 +101,4 @@ How much these issues matter depends on the inferential goal:
   and the Allen--Cady procedure (see @sec-pred-sel-allen-cady)
   reduce, but do not eliminate, this problem.
 
-::: {.callout-tip}
-## Best practices for reporting
-
-When selection procedures are used:
-
-1. Report the **full candidate predictor list**.
-2. Report the **selection criterion and procedure** used.
-3. Interpret **novel, weak, and borderline significant** findings
-   with explicit caution.
-4. Examine **alternative models** with different predictor subsets
-   and report consistency of key results.
-:::
+{{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-reporting.qmd >}}
