@@ -7,7 +7,8 @@ $$
 $$ {#eq-hers-strat}
 
 Here $\Outvar$ is LDL.
-We can [fit](@sds:def-fitted-model) the same model using reference ([indicator](@sds:def-indicator-variable)) coding,
+We can [fit](@sds:def-fitted-model) the same model using reference coding,
+also called [indicator](@sds:def-indicator-variable) coding,
 with an overall [intercept term](@mds:def-intercept-term), a main effect for statin use,
 a BMI [slope](@mds:def-slope), and a statin--BMI [interaction](#def-interaction):
 
