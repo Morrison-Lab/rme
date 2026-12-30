@@ -1,7 +1,7 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Odds to probability** ([thm](#thm-odds-to-prob))
-$$\pi = \frac{\odds}{1+\odds}$$
+[Probability from the odds](#thm-odds-to-prob)
+$$\prob = \frac{\odds}{1+\odds}$$ {#eq-summary-prob-from-odds}
 
 **[Inverse-odds function](#def-inv-odds)**
 $$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$ {#eq-summary-inv-odds}
@@ -9,11 +9,18 @@ $$\invoddsf{\odds} = \frac{\odds}{1 + \odds}$$ {#eq-summary-inv-odds}
 [Inverse-odds recovers probability](#cor-invodds-pi)
 $$\prob = \invoddsf{\odds}$$ {#eq-summary-invodds-pi}
 
-**Simplified inverse-odds** ([lem](#lem-invodds-simplified))
-$$\invoddsf{\odds} = \frac{1}{1+\odds^{-1}} = (1+\odds^{-1})^{-1}$$
+[Simplified inverse-odds](#lem-invodds-simplified)
+$$
+\ba
+\invoddsf{\odds} &= \frac{1}{1+\invn{\odds}} \\
+&= \invf{1+\invn{\odds}}
+\ea
+$$ {#eq-summary-invodds-simplified}
 
-**One minus inverse-odds, and its complement** ([lem](#lem-one-minus-odds-inv), [cor](#cor-inverse-odds-nonevent))
-$$1 - \prob = \frac{1}{1+\odds},
-\qquad 1+\odds = \frac{1}{1-\prob}$$
+[Probability of a non-event from the odds](#lem-one-minus-odds-inv)
+$$1 - \prob = \frac{1}{1+\odds}$$ {#eq-summary-nonevent-prob}
+
+[One plus the odds](#cor-inverse-odds-nonevent)
+$$1+\odds = \frac{1}{1-\prob}$$ {#eq-summary-one-plus-odds}
 
 :::

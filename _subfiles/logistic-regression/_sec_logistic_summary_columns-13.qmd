@@ -1,12 +1,15 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Risk difference** ([def](#def-RD))
-$$\delta(\pi_1,\pi_2) \eqdef \pi_1 - \pi_2$$
+**[Risk difference](#def-RD)**
+$$\delta(\prob_1,\prob_2) = \prob_1 - \prob_2$$ {#eq-summary-rd}
 
-**Risk ratio** ([def](#def-RR))
-$$\rho(\pi_1,\pi_2) \eqdef \frac{\pi_1}{\pi_2}$$
+**[Risk ratio](#def-RR)**
+$$\rho(\prob_1,\prob_2) = \frac{\prob_1}{\prob_2}$$ {#eq-summary-rr}
 
-**Relative risk difference** ([def](#def-RRD); equals RR minus 1 by [thm](#thm-rrd-vs-rr))
-$$\xi(\pi_1,\pi_2) \eqdef \frac{\delta(\pi_1,\pi_2)}{\pi_2} = \rho(\pi_1,\pi_2) - 1$$
+**[Relative risk difference](#def-RRD)**
+$$\xi(\prob_1,\prob_2) = \frac{\delta(\prob_1,\prob_2)}{\prob_2}$$ {#eq-summary-rrd}
+
+[Relative risk difference from the risk ratio](#thm-rrd-vs-rr)
+$$\xi(\prob_1,\prob_2) = \rho(\prob_1,\prob_2) - 1$$ {#eq-summary-rrd-rr}
 
 :::

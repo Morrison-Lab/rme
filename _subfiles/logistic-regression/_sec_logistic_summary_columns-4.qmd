@@ -1,12 +1,13 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Odds minus probability** ([thm](#thm-odds-minus-probs))
-$$\odds - \pi = \frac{\pi^2}{1-\pi}, \quad \text{where } \odds = \frac{\pi}{1-\pi}$$
+[Odds minus probability](#thm-odds-minus-probs), for the [odds](#def-odds) $\odds$ that correspond to the [probability](@pds:def-probability) $\prob$
+$$\odds - \prob = \frac{\sqf{\prob}}{1-\prob}$$ {#eq-summary-odds-minus-prob}
 
-**OR as RR times a correction factor** ([thm](#thm-rare-disease-or-rr))
+[Odds ratio as the risk ratio times a correction factor](#thm-rare-disease-or-rr)
 $$\ratio(\odds_1, \odds_2)
-= \rho(\pi_1, \pi_2) \cdot \frac{1-\pi_2}{1-\pi_1}$$
-When $\pi_1$ and $\pi_2$ are both small,
+= \rho(\prob_1, \prob_2) \cdot \frac{1-\prob_2}{1-\prob_1}$$ {#eq-summary-or-rr}
+
+When $\prob_1$ and $\prob_2$ are both small,
 the correction factor is close to 1,
 so the [odds ratio](#def-OR) is close to the [risk ratio](#def-RR).
 

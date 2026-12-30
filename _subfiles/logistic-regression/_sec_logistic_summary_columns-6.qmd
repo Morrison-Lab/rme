@@ -1,10 +1,10 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Logistic regression** ([def](#def-logistic-regression))
+**[Logistic regression](#def-logistic-regression)**
 $$
 \ba
-\Outvar_i|\vX_i &\simind \Ber(\pi(\vX_i)) \\
-\logitf{\pi(\vx)} &= \tprod{\vx}{\vb}
+\Outvar_i \given \vX_i &\simind \Bernoulli(\probf{\vX_i}) \\
+\logitf{\probf{\vx}} &= \tprod{\vx}{\vb}
 \ea
 $$ {#eq-summary-logistic-model}
 

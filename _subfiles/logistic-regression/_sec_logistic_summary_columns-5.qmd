@@ -1,6 +1,6 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
-**Derivative of expit** ([cor](#cor-deriv-expit))
-$$\dexpitf{\logodds} = \expitf{\logodds}(1 - \expitf{\logodds})$$
+[Derivative of expit](#cor-deriv-expit)
+$$\dexpitf{\logodds} = \expitf{\logodds} \cdot \paren{1 - \expitf{\logodds}}$$ {#eq-summary-deriv-expit} <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 
 :::
