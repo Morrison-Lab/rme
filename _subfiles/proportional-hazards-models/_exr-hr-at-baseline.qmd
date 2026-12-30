@@ -1,8 +1,13 @@
 :::{#exr-hr-at-baseline}
 #### The hazard ratio at baseline
 
-In a [randomized experiment](causal-inference.qmd#sec-causal-rct), treatment multiplies the [hazard](#def-hazard) in every [risk](#def-risk-epi) group by $\param$ at every time:
-$\haz(t \given g, 1) = \param \, \haz(t \given g, 0)$.
+Use the notation of @thm-population-hazard for a [randomized experiment](causal-inference.qmd#sec-causal-rct)
+with $A = 1$ for treatment and $A = 0$ for control.
+Suppose that treatment multiplies the [hazard](#def-hazard) in every [risk](#def-risk-epi) group by the same number $\param$ at every time:
+
+$$
+\condhaz{t}{g, 1} = \param \, \condhaz{t}{g, 0}
+$$ {#eq-hr-at-baseline-effect}
 
 Show that the [population](@sds:def-population) [hazard ratio](#def-hazard-ratio) at time 0 is $\param$.
 :::

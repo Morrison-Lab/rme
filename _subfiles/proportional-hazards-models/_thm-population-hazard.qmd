@@ -3,46 +3,59 @@
 
 <!-- check-example-placement: allow: @exm-depletion-susceptibles, after the definition and the theorem, uses both -->
 
-Let $A$ be the treatment,
-and let $G$ be a [risk](#def-risk-epi) group with values $g = 1, \ldots, K$.
-Let $\haz(t \given g, a)$ be the [hazard](#def-hazard) in risk group $g$ under treatment $a$,
-for a [continuous](@pds:def-continuous-rv) time-to-event variable $T$.
-Then the hazard among everyone with treatment $a$ is the mean of the group hazards,
-weighted by the share of each group among the people still [at risk](#def-number-at-risk):
+Let $T$ be a [continuous](@pds:def-continuous-rv) [event time](#def-time-to-event),
+let $A$ be the treatment,
+and let $G$ be a [risk](#def-risk-epi) group with values $1, \ldots, K$.
+Let $\condhaz{t}{g, a}$ be the [hazard](#def-hazard) among people with $G = g$ and $A = a$,
+and let $\condhaz{t}{a}$ be the [hazard](#def-hazard) among everyone with $A = a$.
+Assume that some people with treatment $a$ are still [at risk](#def-number-at-risk) at time $t$:
+$\condPr{T \ge t}{A = a} > 0$.
+
+Then the [hazard](#def-hazard) among everyone with treatment $a$ is the [weighted average](@lads:def-weighted-average) of the group hazards,
+and the weight of a group is its share of the people still [at risk](#def-number-at-risk):
 
 $$
-\haz(t \given a)
-= \sumto{g}{K} \P(G = g \given T \ge t, A = a) \, \haz(t \given g, a)
+\condhaz{t}{a}
+= \sumto{g}{K} \condPr{G = g}{T \ge t, A = a} \, \condhaz{t}{g, a}
 $$ {#eq-population-hazard}
 
 :::
 
 ::: proof
+Write the hazard as a [ratio](@mds:def-ratio),
+split its [density](@pds:def-pdf) by [risk](#def-risk-epi) group,
+and collect the factors that make up each weight:
+
 $$
 \ba
-\haz(t \given a)
-&= \frac{\dens(t \given a)}{\surv(t \given a)}
-&& \text{(hazard)}
+\condhaz{t}{a}
+&= \frac{\condpdf{t}{a}}{\condsurvf{t}{a}}
+\\ &\quad \text{(hazard as density over survival)}
 \\
-&= \frac{\sumto{g}{K} \P(G = g \given a) \, \dens(t \given g, a)}{\surv(t \given a)}
-&& \text{(total prob.)}
+&= \frac{\sumto{g}{K} \condPr{G = g}{A = a} \, \condpdf{t}{g, a}}{\condsurvf{t}{a}}
+\\ &\quad \text{(law of total probability for densities)}
 \\
-&= \frac{\sumto{g}{K} \P(G = g \given a) \, \surv(t \given g, a) \, \haz(t \given g, a)}{\surv(t \given a)}
-&& (\dens = \surv \haz)
+&= \frac{\sumto{g}{K} \condPr{G = g}{A = a} \, \condhaz{t}{g, a} \, \condsurvf{t}{g, a}}{\condsurvf{t}{a}}
+\\ &\quad \text{(density as hazard times survival)}
 \\
-&= \sumto{g}{K} \frac{\P(G = g \given a) \, \surv(t \given g, a)}{\surv(t \given a)} \, \haz(t \given g, a)
-&& \text{(distribute)}
+&= \sumto{g}{K} \frac{\condPr{G = g}{A = a} \, \condhaz{t}{g, a} \, \condsurvf{t}{g, a}}{\condsurvf{t}{a}}
+\\ &\quad \text{(divide each term of the sum)}
 \\
-&= \sumto{g}{K} \frac{\P(G = g \given a) \, \P(T \ge t \given g, a)}{\P(T \ge t \given a)} \, \haz(t \given g, a)
-&& \text{(continuous)}
+&= \sumto{g}{K} \frac{\condPr{G = g}{A = a} \, \condsurvf{t}{g, a}}{\condsurvf{t}{a}} \, \condhaz{t}{g, a}
+\\ &\quad \text{(reorder the factors)}
 \\
-&= \sumto{g}{K} \P(G = g \given T \ge t, a) \, \haz(t \given g, a)
-&& \text{(Bayes)}
+&= \sumto{g}{K} \frac{\condPr{G = g}{A = a} \, \condPr{T \ge t}{G = g, A = a}}{\condPr{T \ge t}{A = a}} \, \condhaz{t}{g, a}
+\\ &\quad \text{(survival probabilities of a continuous time)}
+\\
+&= \sumto{g}{K} \condPr{G = g}{T \ge t, A = a} \, \condhaz{t}{g, a}
+\\ &\quad \text{(Bayes' theorem, given treatment } a \text{)}
 \ea
 $$ {#eq-population-hazard-proof}
 
-The first and third lines use the relation between
-[the hazard, the density, and the survival function](#thm-hazard-dens-surv).
-The second line uses the [law of total probability](@pds:thm-total-prob),
-and the last line uses [Bayes' theorem](@pds:thm-bayes).
+The proof uses three results:
+
+- @thm-hazard-dens-surv relates the hazard, the [density](@pds:def-pdf), and the [survival function](#def-surv-fn).
+- @pds:cor-total-prob-density splits a [density](@pds:def-pdf) by group.
+- @pds:thm-bayes gives the last step.
+
 :::
