@@ -1,6 +1,6 @@
 :::{#rem-slope-variance-ar1-sign}
 #### The usual standard error is often too small for data ordered by time
-<!-- one-point-remark-ok: both paragraphs say how the sign of the autocorrelation decides the direction of the error -->
+<!-- one-point-remark-ok: the bullets are the cases of one point, how the sign of the autocorrelation decides the direction of the error -->
 
 The size of the factor in @thm-slope-variance-ar1 depends on the signs of $\rho_1$
 and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](@sds:def-covariate) at short lags:
