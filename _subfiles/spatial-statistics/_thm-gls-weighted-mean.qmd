@@ -3,7 +3,7 @@
 
 Suppose that the [outcomes](#def-outcome) $\Outvar_1, \ldots, \Outvar_{\nobs}$ share one [mean](@pds:def-expectation) $\mean$.
 The [design matrix](@sds:def-design-matrix) is then a single [column of](@lads:def-matrix-column) ones, $\vone$.
-Suppose that they are [uncorrelated](@pds:def-uncorrelated),
+Suppose that the outcomes are [uncorrelated](@pds:def-uncorrelated),
 and that outcome $i$ has the [variance](@pds:def-variance) $\varpar / w_i$ for a known positive number $w_i$.
 Then the [generalized least squares](#def-gls) [estimator](@sds:def-estimator) $\emean_{\text{GLS}}$ is the [weighted average](@lads:def-weighted-average) of the outcomes with weights $w_i$:
 
