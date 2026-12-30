@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 2:14:19 (UTC)
+Last modified: 2026-12-30: 3:17:42 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -570,118 +570,165 @@ Recall [Model 2.3](#eq-lm-parallel):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \mu(m,a) = \beta_0 + \beta_M m + \beta_A a  \tag{2.8}$$
 
-Slope (of the mean with respect to age) for males: $$\begin{aligned}
-\frac{\partial}{\partial a}\mu(1,a)
-&= \frac{\partial}{\partial a}(\beta_0 + \beta_M \cdot 1 + {{\color{red}{\beta_A}}} \cdot a)
-\\ &\quad \text{(the model)}
-\\ &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}(\beta_M \cdot 1) + \frac{\partial}{\partial a}({{\color{red}{\beta_A}}} \cdot a)
-\\ &\quad \text{(linearity)}
-\\ &= 0 + 0 + {{\color{red}{\beta_A}}}
-\\ &\quad \text{(differentiate each term)}
-\\ &= {{\color{red}{\beta_A}}}
-\\ &\quad \text{(drop the zeros)}
-\end{aligned}
-\tag{2.9}$$
-
-Slope for females:
-
-$$\begin{aligned}
-\frac{\partial}{\partial a}\mu(0,a)
-&= \frac{\partial}{\partial a}(\beta_0 + \beta_M \cdot 0 + {{\color{red}{\beta_A}}} \cdot a)
-\\ &\quad \text{(the model)}
-\\ &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}(\beta_M \cdot 0) + \frac{\partial}{\partial a}({{\color{red}{\beta_A}}} \cdot a)
-\\ &\quad \text{(linearity)}
-\\ &= 0 + 0 + {{\color{red}{\beta_A}}}
-\\ &\quad \text{(differentiate each term)}
-\\ &= {{\color{red}{\beta_A}}}
-\\ &\quad \text{(drop the zeros)}
-\end{aligned}
-\tag{2.10}$$
+> **NOTE:**
+>
+> **Exercise 2.4** [Model 2.3](#eq-lm-parallel) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+>
+> Interpret the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$.
 
 > **NOTE:**
 >
-> **Exercise 2.4** What is the interpretation of $\beta_A$ in [Model 2.3](#eq-lm-parallel)?
-
-------------------------------------------------------------------------
-
-> **NOTE:**
+> *Solution 2.1* (The age coefficient is the slope of mean birthweight over gestational age). $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight with respect to gestational age, among babies of the same sex.
 >
-> *Solution*. $$\begin{aligned}
+> For either value of $m$:
+>
+> $$\begin{aligned}
 > \frac{\partial}{\partial a}\mu(m,a)
-> &= \frac{\partial}{\partial a}(\beta_0 + \beta_M \cdot m + {{\color{red}{\beta_A}}} \cdot a)
+> &= \frac{\partial}{\partial a}\mathopen{}\left(\beta_0 + \beta_M \cdot m + {{\color{red}{\beta_A}}} \cdot a\right)\mathclose{}
 > \\ &\quad \text{(the model)}
-> \\ &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}(\beta_M \cdot m) + \frac{\partial}{\partial a}({{\color{red}{\beta_A}}} \cdot a)
+> \\
+> &= \frac{\partial}{\partial a}\beta_0 + \frac{\partial}{\partial a}\mathopen{}\left(\beta_M \cdot m\right)\mathclose{} + \frac{\partial}{\partial a}\mathopen{}\left({{\color{red}{\beta_A}}} \cdot a\right)\mathclose{}
 > \\ &\quad \text{(linearity)}
-> \\ &= 0 + 0 + {{\color{red}{\beta_A}}}
+> \\
+> &= 0 + 0 + {{\color{red}{\beta_A}}}
 > \\ &\quad \text{(differentiate each term)}
-> \\ &= {{\color{red}{\beta_A}}}
+> \\
+> &= {{\color{red}{\beta_A}}}
 > \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
+> \tag{2.9}$$
+>
+> This [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) does not depend on $m$. Males and females have the same slope, so their lines are parallel.
+>
+> The slope among males is:
+>
+> $$\frac{\partial}{\partial a}\mu(1,a) = {{\color{red}{\beta_A}}}
+> \tag{2.10}$$
+>
+> The slope among females is:
+>
+> $$\frac{\partial}{\partial a}\mu(0,a) = {{\color{red}{\beta_A}}}
 > \tag{2.11}$$
 >
-> Conclusion:
+> The same slope is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in mean birthweight between babies of the same sex one week apart in gestational age:
 >
-> $$\beta_A = \frac{\partial}{\partial a}\mu(m,a) \tag{2.12}$$
-
-$\beta_A$ is the slope of mean birthweight with respect to gestational age, adjusting for sex.
-
-Or we can plug in the definition of slope:
-
-$$\beta_A = {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} \tag{2.13}$$
+> $$\begin{aligned}
+> &{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}
+> \\
+> &= \mathopen{}\left(\beta_0 + \beta_M \cdot m + {{\color{red}{\beta_A}}} \cdot (a+1)\right)\mathclose{}
+> - \mathopen{}\left(\beta_0 + \beta_M \cdot m + {{\color{red}{\beta_A}}} \cdot a\right)\mathclose{}
+> \\ &\quad \text{(substitute into the model)}
+> \\
+> &= {{\color{red}{\beta_A}}} \cdot (a+1) - {{\color{red}{\beta_A}}} \cdot a
+> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \cdot m \text{)}
+> \\
+> &= {{\color{red}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
+> \\ &\quad \text{(factor out } \beta_A \text{)}
+> \\
+> &= {{\color{red}{\beta_A}}}
+> \\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
+> \end{aligned}
+> \tag{2.12}$$
+>
+> Both versions give $\beta_A$:
+>
+> $$\begin{aligned}
+> {{\color{red}{\beta_A}}}
+> &= \frac{\partial}{\partial a}\mu(m,a)
+> \\ &\quad \text{(slope)}
+> \\
+> &= {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}
+> \\ &\quad \text{(one-week difference)}
+> \end{aligned}
+> \tag{2.13}$$
 
 Exchangeability and consistency have not been assessed; so we are not discussing potential outcomes (causality), only observed outcomes.
 
 > **NOTE:**
 >
-> **Exercise 2.5** What is the interpretation of $\beta_M$ in [Model 2.3](#eq-lm-parallel)?
-
-------------------------------------------------------------------------
+> **Exercise 2.5** [Model 2.3](#eq-lm-parallel) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+>
+> Interpret the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_M$.
 
 > **NOTE:**
 >
-> *Solution*.
+> *Solution 2.2* (The male coefficient is the sex difference at any one gestational age). $\beta_M$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight between males and females with the same gestational age.
 >
-> More precisely written: $${\mathbb{E}\mathopen{}\left[Y|M=m,A=a\right]\mathclose{}} = \mu(m,a) = \begin{cases}
-> \beta_0 + \beta_M m +\beta_A a, & \text{for } m\in {\mathopen{}\left\{0,1\right\}\mathclose{}} \\
-> \text{undefined}, & \text{for } m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}
+> The model defines the mean only for the two values that the sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) can take:
+>
+> $$\mu(m,a) =
+> \begin{cases}
+> \beta_0 + \beta_M \cdot m + \beta_A \cdot a, & \text{if } m \in {\mathopen{}\left\{0,1\right\}\mathclose{}}
+> \\
+> \text{undefined}, & \text{if } m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}
 > \end{cases}
-> \tag{2.14}$$ The model is undefined for $m \notin {\mathopen{}\left\{0,1\right\}\mathclose{}}$, so the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $m$ doesn’t exist.
+> \tag{2.14}$$
+>
+> The mean has no [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $m$, so $\beta_M$ is a difference and not a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+>
+> For males at gestational age $a$ weeks:
 >
 > $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} &= \beta_0 + {{\color{red}{\beta_M}}} 1 + \beta_A a \\
-> & = \beta_0 + {{\color{red}{\beta_M}}} + \beta_A a \\
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} &= \beta_0 + {{\color{red}{\beta_M}}} 0 + \beta_A a \\
-> & = \beta_0 + \beta_A a
+> \mu(1,a)
+> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 1 + \beta_A \cdot a
+> && \text{(substitute into the model)}
+> \\
+> &= \beta_0 + {{\color{red}{\beta_M}}} + \beta_A \cdot a
+> && \text{(multiply by 1)}
 > \end{aligned}
-> \tag{2.15}$$ So: $$\begin{aligned}
-> {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}} &= (\beta_0 + {{\color{red}{\beta_M}}} + \beta_A a) - (\beta_0 + \beta_A a) \\
+> \tag{2.15}$$
+>
+> For females at gestational age $a$ weeks:
+>
+> $$\begin{aligned}
+> \mu(0,a)
+> &= \beta_0 + {{\color{red}{\beta_M}}} \cdot 0 + \beta_A \cdot a
+> && \text{(substitute into the model)}
+> \\
+> &= \beta_0 + \beta_A \cdot a
+> && \text{(drop the zero)}
+> \end{aligned}
+> \tag{2.16}$$
+>
+> Subtract:
+>
+> $$\begin{aligned}
+> \mu(1,a) - \mu(0,a)
+> &= \mathopen{}\left(\beta_0 + {{\color{red}{\beta_M}}} + \beta_A \cdot a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A \cdot a\right)\mathclose{}
+> \\ &\quad \text{(substitute both means)}
+> \\
 > &= {{\color{red}{\beta_M}}}
-> \end{aligned}
-> \tag{2.16}$$ Therefore: $$\begin{aligned}
-> \beta_M &= {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\\
-> & =\mu(1,a) - \mu(0,a)\\
+> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_A \cdot a \text{)}
 > \end{aligned}
 > \tag{2.17}$$
 >
-> In words: $\beta_M$ is the difference in mean birthweight between males and females adjusting for age.
-
-> **NOTE:**
+> In terms of the birthweights themselves:
 >
-> **Exercise 2.6** $\beta_0 = ?$
-
-------------------------------------------------------------------------
-
-> **NOTE:**
->
-> *Solution*. $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}} &= \mu(0,0)\\
-> &= {{\color{red}{\beta_0}}} + \beta_M 0 + \beta_A 0\\
-> &= {{\color{red}{\beta_0}}}\\
-> {{\color{red}{\beta_0}}} &= {\mathbb{E}\mathopen{}\left[Y|M = 0,A = 0\right]\mathclose{}} = \mu(0,0)
-> \end{aligned}
+> $${{\color{red}{\beta_M}}} = {{\mathbb{E}\mathopen{}\left[Y \mid M=1, A=a\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 > \tag{2.18}$$
+
+> **NOTE:**
 >
-> $\beta_0$ is the mean birthweight for a female with gestational age 0 weeks.
+> **Exercise 2.6** [Model 2.3](#eq-lm-parallel) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+>
+> Interpret the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_0$.
+
+> **NOTE:**
+>
+> *Solution 2.3* (The intercept term is the mean birthweight of females at gestational age 0). $\beta_0$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight of females with gestational age 0 weeks:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid M = 0, A = 0\right]\mathclose{}}}
+> &= \mu(0,0)
+> \\ &\quad \text{(definition of } \mu(m,a) \text{)}
+> \\
+> &= {{\color{red}{\beta_0}}} + \beta_M \cdot 0 + \beta_A \cdot 0
+> \\ &\quad \text{(substitute into the model)}
+> \\
+> &= {{\color{red}{\beta_0}}}
+> \\ &\quad \text{(drop the zeros)}
+> \end{aligned}
+> \tag{2.19}$$
 
 ## 2.5 Interactions
 
@@ -689,7 +736,7 @@ What if we don’t like that parallel lines assumption?
 
 Then we need to allow an “interaction” ([definition](../chapters/Intro-to-GLMs.llms.md#def-interaction)) between age $A$ and sex $S$:
 
-$${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m) \tag{2.19}$$
+$${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \beta_0 + \beta_A a+ \beta_M m + \beta_{AM} (a \cdot m) \tag{2.20}$$
 
 Now, the [slope of](#def-coef-interp-procedure) mean birthweight ${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}}$ with respect to gestational age $A$ depends on sex, through the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $M$ for male.
 
@@ -745,13 +792,13 @@ Now, the [slope of](#def-coef-interp-procedure) mean birthweight ${{\mathbb{E}\m
 Here’s another way we could rewrite this model (by collecting terms involving $M$):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M, A\right]\mathclose{}}} = \beta_0 + \beta_M M+ (\beta_A + \beta_{AM} M) A
-\tag{2.20}$$
+\tag{2.21}$$
 
 If you want to understand a coefficient in a model with interactions, collect terms for the corresponding variable, and you will see which other covariates interact with the variable whose coefficient you are interested in. In this case, the association between $A$ (age) varies between males and females (that is, by sex $S$). [^4] So the slope of $Y$ with respect to $A$ depends on the value of $M$. According to this model, there is no such thing as “*the* slope of birthweight with respect to age”. There are two slopes, one for each sex. We can only talk about “the slope of birthweight with respect to age among males” and “the slope of birthweight with respect to age among females”. Then: each non-interaction slope coefficient is the difference in means per unit difference in its corresponding variable, when all interacting variables are set to 0.
 
 > **NOTE:**
 >
-> *Remark 2.1* (Interactions and the number of subgroups). If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction ([Equation 2.19](#eq-BW-lm-interact) with $\beta_{AM} = 0$) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.
+> *Remark 2.1* (Interactions and the number of subgroups). If every subgroup has its own line, then each line is estimated from less data: the more subgroups we compare, the fewer observations each one has. When there are too many subgroups, we restrict how they may differ. The parallel-lines model without an interaction ([Equation 2.20](#eq-BW-lm-interact) with $\beta_{AM} = 0$) is one such restriction: the subgroups share one slope, and only their intercepts differ. Adding the interaction term relaxes the restriction, so that the slopes can also differ.
 >
 > This relaxation is symmetric. If the slope of birthweight with respect to age differs by sex, then the difference in mean birthweight between the sexes differs by age, which is visible in [Figure 2.4](#fig-bw-interaction) as vertical gaps that are narrower at some ages than at others.
 >
@@ -788,7 +835,7 @@ To learn what this model is assuming, let’s plug in a few values.
 > &= 2552.733333
 > && \text{(estimates)}
 > \end{aligned}
-> \tag{2.21}$$
+> \tag{2.22}$$
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2553 grams.
 
@@ -825,7 +872,7 @@ To learn what this model is assuming, let’s plug in a few values.
 > &= 2762.706897
 > && \text{(estimates)}
 > \end{aligned}
-> \tag{2.22}$$
+> \tag{2.23}$$
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean birthweight is 2763 grams.
 
@@ -854,7 +901,7 @@ To learn what this model is assuming, let’s plug in a few values.
 > &= 209.973563
 > && \text{(estimates)}
 > \end{aligned}
-> \tag{2.23}$$
+> \tag{2.24}$$
 
 Note that age now does show up in the difference: in other words, according to this model, the difference in mean birthweights between females and males with the same gestational age can vary by gestational age.
 
@@ -866,13 +913,13 @@ That’s how the lines in the graph ended up non-parallel.
 
 > **NOTE:**
 >
-> **Exercise 2.10** [Model 2.19](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+> **Exercise 2.10** [Model 2.20](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
 >
 > Interpret the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_M$.
 
 > **NOTE:**
 >
-> *Solution 2.1* (The male coefficient is the sex difference at gestational age 0). $\beta_M$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.
+> *Solution 2.4* (The male coefficient is the sex difference at gestational age 0). $\beta_M$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight between males with gestational age 0 weeks and females with gestational age 0 weeks.
 >
 > For males with gestational age 0 weeks:
 >
@@ -887,7 +934,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= \beta_0 + {{\color{red}{\beta_M}}}
 > \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
-> \tag{2.24}$$
+> \tag{2.25}$$
 >
 > For females with gestational age 0 weeks:
 >
@@ -902,7 +949,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= \beta_0
 > \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
-> \tag{2.25}$$
+> \tag{2.26}$$
 >
 > Subtract:
 >
@@ -914,17 +961,17 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{red}{\beta_M}}}
 > && \text{(cancel } \beta_0 \text{)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.27}$$
 
 > **NOTE:**
 >
-> **Exercise 2.11** [Model 2.19](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
+> **Exercise 2.11** [Model 2.20](#eq-BW-lm-interact) gives the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight $\mu(m,a)$ of babies with sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($m = 1$ for males) and gestational age $a$ weeks.
 >
 > Interpret the [interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) $\beta_{AM}$.
 
 > **NOTE:**
 >
-> *Solution 2.2* (The interaction coefficient is the difference between two slopes). $\beta_{AM}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between males and females in the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight with respect to gestational age.
+> *Solution 2.5* (The interaction coefficient is the difference between two slopes). $\beta_{AM}$ is the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between males and females in the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) birthweight with respect to gestational age.
 >
 > The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) among males is:
 >
@@ -942,7 +989,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
 > \\ &\quad \text{(drop the zeros)}
 > \end{aligned}
-> \tag{2.27}$$
+> \tag{2.28}$$
 >
 > The slope among females is:
 >
@@ -963,7 +1010,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{teal}{\beta_A}}}
 > \\ &\quad \text{(drop the zero)}
 > \end{aligned}
-> \tag{2.28}$$
+> \tag{2.29}$$
 >
 > Subtract:
 >
@@ -975,7 +1022,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{red}{\beta_{AM}}}}
 > && \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 > \end{aligned}
-> \tag{2.29}$$
+> \tag{2.30}$$
 >
 > The same slopes are differences in mean birthweight between babies one week apart in gestational age. Among males:
 >
@@ -995,7 +1042,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{teal}{\beta_A}}} + {{\color{red}{\beta_{AM}}}}
 > \\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
 > \end{aligned}
-> \tag{2.30}$$
+> \tag{2.31}$$
 >
 > Among females:
 >
@@ -1018,7 +1065,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{teal}{\beta_A}}}
 > \\ &\quad \text{(simplify } (a+1) - a = 1 \text{)}
 > \end{aligned}
-> \tag{2.31}$$
+> \tag{2.32}$$
 >
 > Subtract:
 >
@@ -1032,7 +1079,7 @@ That’s how the lines in the graph ended up non-parallel.
 > &= {{\color{red}{\beta_{AM}}}}
 > \\ &\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
 > \end{aligned}
-> \tag{2.32}$$
+> \tag{2.33}$$
 >
 > Both versions give $\beta_{AM}$:
 >
@@ -1045,7 +1092,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad - \mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a+1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}\right)\mathclose{}
 > \\ &\quad \text{(difference in one-week differences)}
 > \end{aligned}
-> \tag{2.33}$$
+> \tag{2.34}$$
 
 ------------------------------------------------------------------------
 
@@ -1089,7 +1136,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > **Example 2.2 (Interpreting the coefficients of the parallel-lines model)** The [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [Model 2.3](#eq-lm-parallel) is the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) birthweight at sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ and gestational age $a$ in weeks. The indicator is 1 for males and 0 for females:
 >
 > $$\eta(m,a) = \beta_0 + \beta_M m + \beta_A a
-> \tag{2.34}$$
+> \tag{2.35}$$
 >
 > Gestational age is [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var), so step 2 of the [procedure](#def-coef-interp-procedure) [differentiates](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
@@ -1104,7 +1151,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > \\ &= \beta_A
 > && \text{(add)}
 > \end{aligned}
-> \tag{2.35}$$
+> \tag{2.36}$$
 >
 > No other [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) is left, so step 3 changes nothing. The [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_A$ is the [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) mean birthweight with respect to gestational age, for either sex.
 >
@@ -1119,7 +1166,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > \\ &= \beta_M
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{2.36}$$
+> \tag{2.37}$$
 >
 > The covariate $a$ cancels, so step 3 changes nothing here either. The coefficient $\beta_M$ is the difference in mean birthweight between males and females with the same gestational age. [Figure 2.5](#fig-coef-interp-procedure) marks both quantities on the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model).
 >
@@ -1190,7 +1237,7 @@ In the model with an interaction term multiplying $A\times M$, the interpretatio
 > \\ &= \beta_0
 > && \text{(multiply and add)}
 > \end{aligned}
-> \tag{2.37}$$
+> \tag{2.38}$$
 >
 > The [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_0$ is the [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) birthweight of females at a gestational age of 0 weeks.
 
@@ -1221,13 +1268,13 @@ We could re-write the [interaction](../chapters/Intro-to-GLMs.llms.md#def-intera
 $${\mathbb{E}\mathopen{}\left[Y|A=a, S=s\right]\mathclose{}} =
 \beta_M m + \beta_{AM} (a \cdot m) +
 \beta_F f + \beta_{AF} (a \cdot f)
-\tag{2.38}$$
+\tag{2.39}$$
 
-Compare this stratified model ([Equation 2.38](#eq-model-strat)) with our interaction model, [Equation 2.19](#eq-BW-lm-interact):
+Compare this stratified model ([Equation 2.39](#eq-model-strat)) with our interaction model, [Equation 2.20](#eq-BW-lm-interact):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} =
 \beta_0 + \beta_A a + \beta_M m + \beta_{AM} (a \cdot m)
-\tag{2.39}$$
+\tag{2.40}$$
 
 In the stratified model, the intercept term $\beta_0$ has been relabeled as $\beta_F$. [Table 2.6](#tbl-bw-model-coefs-interact2) and [Table 2.7](#tbl-bw-model-coefs-strat) show the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the two models.
 
@@ -1350,16 +1397,16 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> **Exercise 2.12 (Coefficients after rescaling gestational age)** Let $A^* \stackrel{\text{def}}{=}A - 32$, the gestational age in weeks minus 32. Replace $A$ by $A^*$ in the model of [Equation 2.19](#eq-BW-lm-interact), and name the new [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\gamma$ instead of $\beta$:
+> **Exercise 2.12 (Coefficients after rescaling gestational age)** Let $A^* \stackrel{\text{def}}{=}A - 32$, the gestational age in weeks minus 32. Replace $A$ by $A^*$ in the model of [Equation 2.20](#eq-BW-lm-interact), and name the new [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\gamma$ instead of $\beta$:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}} = \gamma_0 + \gamma_M m + \gamma_{A^*} a^* + \gamma_{A^*M} (m \cdot a^*)
-> \tag{2.40}$$
+> \tag{2.41}$$
 >
 > Write each $\gamma$ in terms of the $\beta$s.
 
 > **NOTE:**
 >
-> *Solution 2.3* (Coefficients after rescaling gestational age). Substitute $a = a^* + 32$ in [Equation 2.19](#eq-BW-lm-interact):
+> *Solution 2.6* (Coefficients after rescaling gestational age). Substitute $a = a^* + 32$ in [Equation 2.20](#eq-BW-lm-interact):
 >
 > $$\begin{aligned}
 > &{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A^*=a^*\right]\mathclose{}}}
@@ -1372,9 +1419,9 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \\ &= \mathopen{}\left(\beta_0 + 32\beta_A\right)\mathclose{} + \mathopen{}\left(\beta_M + 32\beta_{AM}\right)\mathclose{} m + \beta_A a^* + \beta_{AM} (m \cdot a^*)
 > \\ &\quad \text{(collect the terms)}
 > \end{aligned}
-> \tag{2.41}$$
+> \tag{2.42}$$
 >
-> Now match the terms with [Equation 2.40](#eq-BW-lm-interact-rescaled):
+> Now match the terms with [Equation 2.41](#eq-BW-lm-interact-rescaled):
 >
 > $$\begin{aligned}
 > \gamma_0 &= \beta_0 + 32\beta_A
@@ -1389,15 +1436,15 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \gamma_{A^*M} &= \beta_{AM}
 > && \text{(terms in } m \cdot a^* \text{)}
 > \end{aligned}
-> \tag{2.42}$$
+> \tag{2.43}$$
 
 > **NOTE:**
 >
-> **Exercise 2.13 (Interpretations after rescaling gestational age)** Interpret each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the rescaled model in [Equation 2.40](#eq-BW-lm-interact-rescaled), where $A^*$ is the gestational age in weeks minus 32.
+> **Exercise 2.13 (Interpretations after rescaling gestational age)** Interpret each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the rescaled model in [Equation 2.41](#eq-BW-lm-interact-rescaled), where $A^*$ is the gestational age in weeks minus 32.
 
 > **NOTE:**
 >
-> *Solution 2.4* (Interpretations after rescaling gestational age). [Table 2.5](#tbl-compare-coef-interps) interprets the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the original model. The rescaled model has the same form, so the same interpretations hold with $A^*$ in place of $A$. Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
+> *Solution 2.7* (Interpretations after rescaling gestational age). [Table 2.5](#tbl-compare-coef-interps) interprets the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the original model. The rescaled model has the same form, so the same interpretations hold with $A^*$ in place of $A$. Setting $A^* = 0$ is the same as setting $A = 32$ weeks.
 >
 > The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A^*$ is also the slope with respect to $A$. For females:
 >
@@ -1410,7 +1457,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \\ &= \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 > \\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 > \end{aligned}
-> \tag{2.43}$$
+> \tag{2.44}$$
 >
 > The same steps for each sex give the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two slopes:
 >
@@ -1423,9 +1470,9 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 > \\ &\quad - \frac{\partial}{\partial a}{{\mathbb{E}\mathopen{}\left[Y \mid M=0, A=a\right]\mathclose{}}}
 > \\ &\quad \text{(chain rule, with } a = a^* + 32 \text{)}
 > \end{aligned}
-> \tag{2.44}$$
+> \tag{2.45}$$
 >
-> [Table 2.8](#tbl-rescaled-coef-interp) lists the four interpretations. [Equation 2.42](#eq-lm-rescaled-coefs) gives the values.
+> [Table 2.8](#tbl-rescaled-coef-interp) lists the four interpretations. [Equation 2.43](#eq-lm-rescaled-coefs) gives the values.
 >
 > > **NOTE:**
 > >
@@ -1440,13 +1487,13 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> **Exercise 2.14 (Coefficients that rescaling changes)** [Equation 2.42](#eq-lm-rescaled-coefs) shows that rescaling $A$ changes only some of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> **Exercise 2.14 (Coefficients that rescaling changes)** [Equation 2.43](#eq-lm-rescaled-coefs) shows that rescaling $A$ changes only some of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 >
 > Explain which coefficients change, and why the others stay the same.
 
 > **NOTE:**
 >
-> *Solution 2.5* (Coefficients that rescaling changes). Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
+> *Solution 2.8* (Coefficients that rescaling changes). Rescaling $A$ moves the reference age from $A = 0$ weeks to $A = 32$ weeks.
 >
 > - **[Coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) that change:** $\beta_0$ and $\beta_M$ describe [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) at $A = 0$. After rescaling, $\gamma_0$ and $\gamma_M$ describe the same quantities at $A = 32$.
 > - **Coefficients that stay the same:** $\beta_A$ and $\beta_{AM}$ describe [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to $A$. Shifting a line sideways does not change its slope.
@@ -1455,7 +1502,7 @@ For example, the intercept $\beta_0$ in our interaction model represents the mea
 
 > **NOTE:**
 >
-> **Exercise 2.15 (Rescaled interaction model in R)** Consider the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 2.19](#eq-BW-lm-interact).
+> **Exercise 2.15 (Rescaled interaction model in R)** Consider the rescaled [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model, with $A^* = A - 36$ weeks in place of $A$ in [Model 2.20](#eq-BW-lm-interact).
 >
 > Compare its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in R with those of the original model.
 
@@ -1934,7 +1981,7 @@ In [Figure 2.10](#fig-hers-dm-no-intcpt), the red line connects the three [esti
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \beta_{0} + \sum_{j=2}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
-> \tag{2.45}$$
+> \tag{2.46}$$
 
 > **NOTE:**
 >
@@ -1958,7 +2005,7 @@ In [Figure 2.10](#fig-hers-dm-no-intcpt), the red line connects the three [esti
 > &\approx 139.0 + 28.5
 > \\ &\approx 167.5 \text{ mg/dL}
 > \end{aligned}
-> \tag{2.46}$$
+> \tag{2.47}$$
 >
 > [Figure 2.11](#fig-corner-point-coefs) shows the three [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 >
@@ -2031,7 +2078,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \sum_{j=1}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
-> \tag{2.47}$$
+> \tag{2.48}$$
 >
 > So $\beta_{k}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) at level $k$.
 
@@ -2051,7 +2098,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 > ```
 >
 > $$\hat{\beta}_{2} \approx 167.5 \text{ mg/dL}
-> \tag{2.48}$$
+> \tag{2.49}$$
 >
 > This value is the same mean that [Example 2.4](#exm-corner-point-parametrization) found by adding two coefficients. [Figure 2.12](#fig-cell-means-coefs) shows all three.
 >
@@ -2159,7 +2206,7 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 
 > **NOTE:**
 >
-> **Theorem 3.1 (The interaction coefficient is a difference of slopes and a slope of differences)** In [Model 2.19](#eq-BW-lm-interact), let $\mu(m,a) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}$ be the mean birthweight for sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($1$ for males and $0$ for females) and gestational age $a$. Let $\delta(a) \stackrel{\text{def}}{=}\mu(1,a) - \mu(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight between males and females with gestational age $a$. Then the [slope of](#def-coef-interp-procedure) $\delta$ is the difference between the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for males and the slope for females, and both are equal to $\beta_{AM}$:
+> **Theorem 3.1 (The interaction coefficient is a difference of slopes and a slope of differences)** In [Model 2.20](#eq-BW-lm-interact), let $\mu(m,a) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}}$ be the mean birthweight for sex [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $m$ ($1$ for males and $0$ for females) and gestational age $a$. Let $\delta(a) \stackrel{\text{def}}{=}\mu(1,a) - \mu(0,a)$ be the [difference](#def-coef-interp-procedure) in mean birthweight between males and females with gestational age $a$. Then the [slope of](#def-coef-interp-procedure) $\delta$ is the difference between the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for males and the slope for females, and both are equal to $\beta_{AM}$:
 >
 > $$\frac{d }{d a}\delta(a)
 > = \frac{\partial}{\partial a}\mu(1,a) - \frac{\partial}{\partial a}\mu(0,a)
@@ -2302,9 +2349,9 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png "Figure 3.1: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 2.19. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
+> > [![Two panels against gestational age from 35 to 42 weeks. In the left panel, two rising lines show mean birthweight. The line for males is higher, the line for females is steeper, and three dashed vertical segments between the lines get shorter with age. In the right panel, a falling line shows the gap, from about 230 grams at 35 weeks to about 100 grams at 42 weeks. Its confidence band is wide and includes 0 at most ages.](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png)](Linear-models-overview_files/figure-revealjs/intxn-two-readings-plot-1.png "Figure 3.1: Mean birthweight by sex, and the gap between the sexes, in the fitted interaction model. Left: the two lines from Model 2.20. Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% confidence band.")
 > >
-> > Figure 3.1: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 2.19](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+> > Figure 3.1: Mean birthweight by sex, and the gap between the sexes, in the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model. Left: the two lines from [Model 2.20](#eq-BW-lm-interact). Dashed segments mark the gaps between the lines at 36, 38, and 40 weeks. Right: the same gaps, plotted against gestational age, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 > **NOTE:**
 >
