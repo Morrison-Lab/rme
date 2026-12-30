@@ -58,6 +58,8 @@ project:
     - chapters/exam-formula-sheet.qmd
     - chapters/package-versions.qmd
     - chapters/concept-map.qmd
+    - chapters/dependency-tree.qmd
+    - chapters/dependency-tree-all.qmd
     - 404.qmd
     # Old pages that the site does not publish. They are named here so that
     # `cross-page-refs.lua` does not send a short link such as `#def-foo` to them.
@@ -211,6 +213,10 @@ website:
             href: chapters/package-versions.qmd
           - text: "Concept Map"
             href: chapters/concept-map.qmd
+          - text: "Dependency Tree"
+            href: chapters/dependency-tree.qmd
+          - text: "Dependency Tree with Prerequisite Sites"
+            href: chapters/dependency-tree-all.qmd
 
   # The sidebar sets the previous/next page links, so keep it in the same
   # order as the navbar and add each new page to both.
@@ -281,6 +287,8 @@ website:
           - chapters/intro-to-R.qmd
           - chapters/package-versions.qmd
           - chapters/concept-map.qmd
+          - chapters/dependency-tree.qmd
+          - chapters/dependency-tree-all.qmd
 
 bibliography: references.bib
 

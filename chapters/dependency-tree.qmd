@@ -1,0 +1,28 @@
+---
+title: "Dependency Tree"
+format:
+  html: default
+---
+
+<!-- check-sources-record: allow: this page only holds a diagram that a script draws from the notes -->
+<!-- chapters/dependency-graph.js draws the tree in the div at the end of this page. -->
+<!-- The lds site has the same page, so a change here may belong there too. -->
+
+Each dot is one definition or [result](@mcs:def-theorem) in these notes.
+An arrow points from it to each one that uses it. <!-- check-term-links: allow: "points" is the verb here, not a mathematical point -->
+In the radial layout,
+which is shown first,
+the dots near the center support the most others. <!-- check-term-links: allow: "support" is the verb here, not the support of a random variable -->
+
+Each wedge is a topic,
+which is one section of the sidebar.
+Each shaded part of a wedge is a page.
+The *Group by* menu calls a topic a module.
+
+The [dependency tree with prerequisite sites](dependency-tree-all.qmd) adds the sites that these notes build on.
+The [concept map](concept-map.qmd) ranks the definitions and results in a table, <!-- check-term-links: allow: "ranks" is the verb here, not the rank of a matrix -->
+by how many others use them.
+It leaves out the ones that no other uses.
+
+::: {#dependency-graph-site}
+:::

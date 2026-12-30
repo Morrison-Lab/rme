@@ -41,6 +41,11 @@ which other courses share:
 These pages replace the appendices that this book used to carry on those topics;
 links elsewhere in these notes point to them directly.
 
+::: {.content-visible when-format="html"}
+The [dependency tree with prerequisite sites](dependency-tree-all.qmd) shows
+what each definition and [result](@mcs:def-theorem) in these notes rests on in those sites.
+:::
+
 ---
 
 Please test yourself on this material; 
