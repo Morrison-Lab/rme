@@ -48,7 +48,7 @@ Next, we use the fact that a sum of [squares](@mds:def-square) is not negative:
 $$
 \ba
 0
-&\le \sumto{i}{k} d_i \paren{q_i - \frac{E_1}{d}}^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\le \sumto{i}{k} d_i {\paren{q_i - \frac{E_1}{d}}}^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\ &\quad \text{(no term is negative)}
 \\
 &= \sumto{i}{k} d_i \paren{q_i^2 - 2 q_i \frac{E_1}{d} + \frac{E_1^2}{d^2}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
