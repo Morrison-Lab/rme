@@ -18,7 +18,7 @@ $$
 \ea
 $$ {#eq-exp-loglik-i}
 
-The people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+The people are [independent](@pds:def-indpt),
 so their log-likelihoods add up,
 and each person's part is @eq-exp-loglik-i:
 
@@ -69,7 +69,7 @@ $$
 \ea
 $$ {#eq-exp-cens-hess}
 
-So the log-likelihood is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave),
+So the log-likelihood is [concave](@mds:def-concave),
 and $\erate$ is its only [maximum](@mds:def-maximum).
 
 :::

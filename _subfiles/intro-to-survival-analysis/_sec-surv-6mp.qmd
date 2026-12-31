@@ -40,7 +40,7 @@ following the help page (`?KMsurv::drug6mp`).
 The help page gives the times in months,
 but they are in weeks.
 Other copies of the same 42 times say so:
-the `gehan` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `MASS` package [@venables2002modern]
+the `gehan` [data set](@sds:def-data-set) in the `MASS` package [@venables2002modern]
 and the [`leuk2` data](https://search.r-project.org/CRAN/refmans/bpcp/html/leuk2.html) in the `bpcp` package.
 
 ##### Descriptive Statistics {.smaller}
@@ -56,7 +56,7 @@ Some of the 6-MP patients have not relapsed at the time recorded,
 while all of the placebo patients have relapsed.
 -   The median time is not really useful either because so many of the
 6-MP patients have not relapsed (12/21).
--   Both are [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) down in the 6-MP group.
+-   Both are [biased](@sds:def-bias) down in the 6-MP group.
 Remember that lower times
 are worse since they indicate sooner recurrence.
 :::

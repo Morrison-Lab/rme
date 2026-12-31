@@ -1,15 +1,15 @@
 :::{#exm-surv-dist-compare}
 #### Distributions with the same median can differ in their tails
 
-@fig-surv-dist-compare and @tbl-surv-dist-compare put the five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) together.
+@fig-surv-dist-compare and @tbl-surv-dist-compare put the five [distributions](@pds:def-distribution) together.
 All of them have a [median](#def-median-survival) of 5 years,
-but the chance of getting past 10 years runs from 6% for the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull)
-to 25% for the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+but the chance of getting past 10 years runs from 6% for the [Weibull](@pds:def-weibull)
+to 25% for the [exponential](@pds:def-exponential).
 All five chances are 50% at 5 years,
 so the order at 10 years depends on the area under each [hazard](#def-hazard) between 5 and 10 years.
-That area is largest for the [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull),
+That area is largest for the [Weibull distribution](@pds:def-weibull),
 whose hazard keeps rising,
-and smallest for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential),
+and smallest for the [exponential distribution](@pds:def-exponential),
 whose hazard stays at 0.139.
 
 ::::{#fig-surv-dist-compare}
@@ -44,7 +44,7 @@ dist_hazards |>
   theme(legend.position = "bottom")
 ```
 
-[Hazards](#def-hazard) of five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that all have a [median](#def-median-survival) of 5 years.
+[Hazards](#def-hazard) of five [distributions](@pds:def-distribution) that all have a [median](#def-median-survival) of 5 years.
 
 ::::
 
@@ -76,7 +76,7 @@ tibble::tibble(
   knitr::kable(digits = 2)
 ```
 
-Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+Shape of the [hazard](#def-hazard), and chance of getting past 2, 5, and 10 years, for the same five [distributions](@pds:def-distribution).
 
 ::::
 

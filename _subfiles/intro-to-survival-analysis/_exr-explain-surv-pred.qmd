@@ -2,11 +2,11 @@
 
 #### Explain the wide prediction intervals
 
-*(Hint: compare how the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) depends on the mean
-in the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential),
-the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson),
-and the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli).)*
+*(Hint: compare how the [standard deviation](@pds:def-sd) depends on the mean
+in the [exponential distribution](@pds:def-exponential),
+the [Poisson distribution](@pds:def-poisson),
+and the [Bernoulli distribution](@pds:def-bernoulli).)*
 
-Why does the exponential distribution have such wide [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval)?
+Why does the exponential distribution have such wide [prediction intervals](@sds:def-prediction-interval)?
 
 :::

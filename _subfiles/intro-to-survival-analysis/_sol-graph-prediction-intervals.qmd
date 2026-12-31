@@ -1,6 +1,6 @@
 :::{#sol-graph-prediction-intervals}
 
-At each mean, the 0.025 and 0.975 [quantiles](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) are the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of the [prediction interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
+At each mean, the 0.025 and 0.975 [quantiles](@pds:def-quantile-function) are the [endpoints](@mcs:def-interval) of the [prediction interval](@sds:def-prediction-interval). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 
 :::{#fig-prediction-intervals-by-mean}
 
@@ -34,17 +34,17 @@ dplyr::bind_rows(
   ggplot2::labs(x = "Mean", y = "Outcome value")
 ```
 
-The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) has the widest 95% [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) once the mean is large.
+The [exponential distribution](@pds:def-exponential) has the widest 95% [prediction intervals](@sds:def-prediction-interval) once the mean is large.
 Lines show the mean,
-and bands run from the 0.025 to the 0.975 [quantile](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
+and bands run from the 0.025 to the 0.975 [quantile](@pds:def-quantile-function). <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result -->
 
 :::
 
-@fig-prediction-intervals-by-mean shows the four [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) on the same axes.
-The width of the [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is `r round(diff(qexp(c(0.025, 0.975))), 2)` times the mean,
+@fig-prediction-intervals-by-mean shows the four [distributions](@pds:def-distribution) on the same axes.
+The width of the [exponential](@pds:def-exponential) [interval](@mcs:def-interval) is `r round(diff(qexp(c(0.025, 0.975))), 2)` times the mean,
 so doubling the mean doubles the width.
 At a mean of 10,
 that interval is `r round(10 * diff(qexp(c(0.025, 0.975))), 1)` units wide,
-and the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) interval is `r diff(qpois(c(0.025, 0.975), 10))` units wide.
+and the [Poisson](@pds:def-poisson) interval is `r diff(qpois(c(0.025, 0.975), 10))` units wide.
 
 :::

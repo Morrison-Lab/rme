@@ -30,10 +30,10 @@ $$ {#eq-exm-mle-exp}
 
 The estimated hazard is `r signif(exp_mle, 3)` events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 or about `r signif(100 * exp_mle, 2)` events per 100 person-years. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
-@fig-mle-exp shows that the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) peaks there.
+@fig-mle-exp shows that the [log-likelihood](@sds:def-loglik) peaks there.
 
-The two [censored](#def-right-censor) people add nothing to the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator),
-but their `r exp_time - exp_time_events` years without the event add to the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+The two [censored](#def-right-censor) people add nothing to the [numerator](@mds:def-numerator),
+but their `r exp_time - exp_time_events` years without the event add to the [denominator](@mds:def-denominator). <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 Leaving them out would give $`r exp_events`/`r exp_time_events` = `r exp_events / exp_time_events`$ events per year, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 which is more than twice as high.
 
@@ -55,8 +55,8 @@ ggplot2::ggplot() +
   ggplot2::labs(x = "Hazard (events per year)", y = "Log-likelihood")
 ```
 
-[Log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [hazard](#def-hazard) for the five people in @exm-mle-exp.
-The dotted line is the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `r signif(exp_mle, 3)`.
+[Log-likelihood](@sds:def-loglik) of the [hazard](#def-hazard) for the five people in @exm-mle-exp.
+The dotted line is the [maximum likelihood estimate](@sds:def-mle), `r signif(exp_mle, 3)`.
 
 ::::
 

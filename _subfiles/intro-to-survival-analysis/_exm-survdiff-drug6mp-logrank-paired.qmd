@@ -1,5 +1,5 @@
 By default, `survdiff()` ignores any pairing,
-but we can use `strata()` to perform something similar to a [paired t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-paired-t-test):
+but we can use `strata()` to perform something similar to a [paired t-test](@sds:def-paired-t-test):
 
 ```{r}
 #| code-fold: show

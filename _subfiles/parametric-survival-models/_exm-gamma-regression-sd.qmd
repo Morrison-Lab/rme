@@ -2,7 +2,7 @@
 #### Spread of urinary copper by stage
 
 By @thm-gamma-regression-sd,
-the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) to the mean
+the [ratio](@mds:def-ratio) of the [standard deviation](@pds:def-sd) to the mean
 should be about the same in every disease stage.
 @fig-gamma-copper-sd compares the two quantities by stage.
 
@@ -23,7 +23,7 @@ copper_slope <- sqrt(summary(copper_gamma)$dispersion)
 
 The four ratios are
 `r paste(round(copper_spread$ratio, 2), collapse = ", ")`.
-The model's single [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the ratio, $1/\sqrt{\est{\alpha}}$,
+The model's single [estimate](@sds:def-estimate) of the ratio, $1/\sqrt{\est{\alpha}}$,
 is `r round(copper_slope, 2)`.
 
 :::: {#fig-gamma-copper-sd}
@@ -55,7 +55,7 @@ ggplot2::ggplot(copper_spread) +
   )
 ```
 
-The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of urinary copper is nearly [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to its mean.
+The [standard deviation](@pds:def-sd) of urinary copper is nearly [proportional](@mds:def-proportional) to its mean.
 The line shows the standard deviation that the [gamma regression model](#def-gamma-regression) implies.
 
 ::::
