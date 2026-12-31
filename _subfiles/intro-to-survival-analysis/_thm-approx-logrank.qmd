@@ -1,0 +1,117 @@
+:::{#thm-approx-logrank}
+#### With two groups, the approximate log-rank statistic is at most the log-rank statistic
+
+Suppose that there are two groups,
+and that the [variance](@pds:def-variance) [estimate](@sds:def-estimate) $\varhf{O_1 - E_1}$ of @eq-logrank-var-2grp is positive.
+Then the [approximate log-rank statistic](#def-approx-logrank) $\chi^2_{\text{approx}}$ is at most the [log-rank statistic](#def-logrank-test) $\chi^2_{\text{LR}}$:
+
+$$
+\chi^2_{\text{approx}} \le \chi^2_{\text{LR}}
+$$ {#eq-approx-logrank-bound}
+
+:::
+
+::: proof
+
+Let $q_i \eqdef r_{1i}/r_i$ be the [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk) at time $t_i$ who are in group 1,
+and let $d \eqdef \sumto{i}{k} d_i$ be the [total](@mds:def-summation) [number of failures](@sds:def-count).
+According to @eq-logrank-expected, $E_1 = \sumto{i}{k} d_i q_i$.
+The two [expected](@pds:def-expectation) numbers add up to $d$, so $E_2 = d - E_1$. <!-- check-macro-expansions: allow: d counts failures here -->
+
+First, we find an [upper bound](@mds:def-upper-bound) for the [variance](@pds:def-variance) [estimate](@sds:def-estimate).
+At a failure time with at least two people at risk, its term is:
+
+$$
+\ba
+\frac{r_{1i}\, r_{2i}\, d_i \paren{r_i - d_i}}{r_i^2 \paren{r_i - 1}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= d_i \cd \frac{r_{1i}}{r_i} \cd \frac{r_{2i}}{r_i} \cd \frac{r_i - d_i}{r_i - 1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(split the fraction)}
+\\
+&= d_i q_i \paren{1 - q_i} \cd \frac{r_i - d_i}{r_i - 1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(definition of } q_i \text{)}
+\\
+&\le d_i q_i \paren{1 - q_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(} d_i \ge 1 \text{)}
+\ea
+$$ {#eq-approx-logrank-term}
+
+At a failure time with one person at risk, $q_i$ is 0 or 1,
+so $d_i q_i \paren{1 - q_i}$ is 0. <!-- check-macro-expansions: allow: one minus a proportion, not a deviation -->
+We [sum](@mds:def-summation) @eq-approx-logrank-term over the failure times:
+
+$$
+\varhf{O_1 - E_1} \le \sumto{i}{k} d_i q_i \paren{1 - q_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+$$ {#eq-approx-logrank-var-bound}
+
+Next, we use the fact that a sum of [squares](@mds:def-square) is not negative:
+
+$$
+\ba
+0
+&\le \sumto{i}{k} d_i \paren{q_i - \frac{E_1}{d}}^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(no term is negative)}
+\\
+&= \sumto{i}{k} d_i \paren{q_i^2 - 2 q_i \frac{E_1}{d} + \frac{E_1^2}{d^2}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(expand the square)}
+\\
+&= \sumto{i}{k} d_i q_i^2 - 2 \frac{E_1}{d} \sumto{i}{k} d_i q_i + \frac{E_1^2}{d^2} \sumto{i}{k} d_i % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(split the sum)}
+\\
+&= \sumto{i}{k} d_i q_i^2 - 2 \frac{E_1^2}{d} + \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(substitute } E_1 \text{ and } d \text{)}
+\\
+&= \sumto{i}{k} d_i q_i^2 - \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(add the last two terms)}
+\ea
+$$ {#eq-approx-logrank-squares}
+
+According to @eq-approx-logrank-squares, $\sumto{i}{k} d_i q_i^2$ is at least $E_1^2/d$.
+This fact gives an [upper bound](@mds:def-upper-bound) for the right side of @eq-approx-logrank-var-bound:
+
+$$
+\ba
+\sumto{i}{k} d_i q_i \paren{1 - q_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= \sumto{i}{k} d_i q_i - \sumto{i}{k} d_i q_i^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(distribute)}
+\\
+&= E_1 - \sumto{i}{k} d_i q_i^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(substitute } E_1 \text{)}
+\\
+&\le E_1 - \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(result of the last display)}
+\\
+&= \frac{\paren{d - E_1} E_1}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\\ &\quad \text{(factor out } E_1/d \text{)}
+\\
+&= \frac{E_1 E_2}{d}
+\\ &\quad \text{(substitute } E_2 \text{)}
+\ea
+$$ {#eq-approx-logrank-e-bound}
+
+Finally, we compare the two [statistics](@sds:def-statistic).
+The gaps in the two groups have the same square,
+because $O_2 - E_2 = -\paren{O_1 - E_1}$. <!-- check-macro-expansions: allow: a gap between two counts -->
+The variance estimate is positive,
+so $E_1 E_2$ is positive too:
+
+$$
+\ba
+\chi^2_{\text{approx}}
+&= \frac{\paren{O_1 - E_1}^2}{E_1} + \frac{\paren{O_1 - E_1}^2}{E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+\\ &\quad \text{(the gaps have the same square)}
+\\
+&= \paren{O_1 - E_1}^2 \cd \frac{E_2 + E_1}{E_1 E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+\\ &\quad \text{(common denominator)}
+\\
+&= \paren{O_1 - E_1}^2 \cd \frac{d}{E_1 E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+\\ &\quad \text{(} E_1 + E_2 = d \text{)}
+\\
+&\le \frac{\paren{O_1 - E_1}^2}{\varhf{O_1 - E_1}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+\\ &\quad \text{(the variance bounds)}
+\\
+&= \chi^2_{\text{LR}}
+\\ &\quad \text{(log-rank statistic)}
+\ea
+$$ {#eq-approx-logrank-compare}
+
+:::
