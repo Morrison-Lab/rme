@@ -43,15 +43,17 @@ cost_of_smooth
 
 ```{r}
 #| include: false
-error_line <- cost_of_smooth$mean_squared_error[[1]]
-error_smooth <- cost_of_smooth$mean_squared_error[[2]]
-percent_more_error <- 100 * (error_smooth / error_line - 1)
-percent_significant <- 100 * cost_of_smooth$share_significant
+cost_line <- dplyr::filter(cost_of_smooth, model == "line")
+cost_gam <- dplyr::filter(cost_of_smooth, model == "smooth")
+error_ratio <- cost_gam$mean_squared_error / cost_line$mean_squared_error
+percent_more_error <- 100 * (error_ratio - 1)
+percent_significant_line <- 100 * cost_line$share_significant
+percent_significant_smooth <- 100 * cost_gam$share_significant
 stopifnot(
   "the text says that the smooth has the larger error" =
     percent_more_error > 10,
   "the text says that the two tests detect the slope about equally often" =
-    abs(percent_significant[[1]] - percent_significant[[2]]) < 3
+    abs(percent_significant_line - percent_significant_smooth) < 3
 )
 ```
 
@@ -62,6 +64,6 @@ because in some data sets the smooth bends to follow the noise.
 `share_significant` is the [proportion](@mds:def-proportion) of the data sets
 where the [p-value](@sds:def-p-value) for $\predvar$ is less than 0.05.
 Here the two models are nearly equal:
-`r round(percent_significant[[1]])`% for the line
-and `r round(percent_significant[[2]])`% for the smooth.
+`r round(percent_significant_line)`% for the line
+and `r round(percent_significant_smooth)`% for the smooth.
 :::::
