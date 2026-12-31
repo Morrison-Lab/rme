@@ -88,6 +88,10 @@ GCV and REML have opposite strengths [@wood2017generalized, p. 266]:
 
 {{< slidebreak >}}
 
+{{< include _subfiles/generalized-additive-models/_exm-gcv-overfits-noise.qmd >}}
+
+{{< slidebreak >}}
+
 **Recommendation: use `method = "REML"`** for routine work.
 To compare a GAM with a [GLM](#def-glm), use `AIC()` on the two fits, with no refit.
 Set `select = TRUE`

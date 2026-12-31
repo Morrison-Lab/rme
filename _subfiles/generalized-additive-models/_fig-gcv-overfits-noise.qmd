@@ -1,0 +1,47 @@
+::::{#fig-gcv-overfits-noise}
+
+```{r}
+#| label: plot-gcv-overfits-noise
+#| code-fold: true
+#| fig-alt: >
+#|   Scatterplot of 100 points with no trend.
+#|   The curve from GCV rises and falls many times.
+#|   The line from REML is nearly flat, close to the true horizontal line at zero.
+worst_set <- which.max(edf_gcv)
+estimated_curves <- c("GCV", "REML")
+worst_curves <- noise_sets[[worst_set]] |>
+  dplyr::mutate(
+    GCV = fitted(fits_gcv[[worst_set]]),
+    REML = fitted(fits_reml[[worst_set]])
+  ) |>
+  tidyr::pivot_longer(
+    cols = dplyr::all_of(estimated_curves),
+    names_to = "method",
+    values_to = "curve"
+  )
+
+ggplot2::ggplot(worst_curves) +
+  ggplot2::aes(x = x) +
+  ggplot2::geom_point(
+    data = noise_sets[[worst_set]],
+    ggplot2::aes(y = y),
+    alpha = 0.4
+  ) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dotted") +
+  ggplot2::geom_line(
+    ggplot2::aes(y = curve, color = method, linetype = method),
+    linewidth = 1
+  ) +
+  ggplot2::labs(
+    x = "Predictor, x",
+    y = "Outcome, y",
+    color = "Method",
+    linetype = "Method"
+  )
+```
+
+The simulated [data set](@sds:def-data-set) in which [GCV](@lds:def-gcv) chooses the largest EDF,
+with the curves from GCV and [REML](@lds:def-reml).
+The dotted line is the true mean, 0.
+
+::::

@@ -1,0 +1,55 @@
+:::::{#exm-gcv-overfits-noise}
+#### In simulated noise, GCV sometimes chooses a wiggly curve and REML rarely does
+
+We [simulate](@sds:def-simulation-study) 300 [data sets](@sds:def-data-set) of 100 [observations](@sds:def-observation) each,
+where the [outcome](#def-outcome) does not depend on the [predictor](#def-predictors) $\predvar$ at all.
+We fit a smooth to each one with [GCV](@lds:def-gcv) and with [REML](@lds:def-reml),
+and compute the [proportion](@mds:def-proportion) of the fits with more than 4 [effective degrees of freedom](#def-effective-degrees-of-freedom) (EDF):
+
+```{r}
+#| label: gcv-overfits-noise
+#| code-fold: show
+n_noise_sets <- 300
+x_noise <- seq(0, 1, length.out = 100)
+set.seed(1)
+simulate_noise <- function(set_number) {
+  y_noise <- rnorm(100)
+  tibble::tibble(x = x_noise, y = y_noise)
+}
+noise_sets <- purrr::map(1:n_noise_sets, simulate_noise)
+
+fit_noise <- function(noise_set, method) {
+  mgcv::gam(y ~ s(x), data = noise_set, method = method)
+}
+# the EDF of the smooth, without the intercept
+smooth_edf_noise <- function(fit) sum(fit$edf) - 1
+
+fits_gcv <- purrr::map(noise_sets, fit_noise, method = "GCV.Cp")
+fits_reml <- purrr::map(noise_sets, fit_noise, method = "REML")
+edf_gcv <- purrr::map_dbl(fits_gcv, smooth_edf_noise)
+edf_reml <- purrr::map_dbl(fits_reml, smooth_edf_noise)
+
+share_above_4 <- function(edf) mean(edf > 4)
+share_wiggly <- list(GCV = edf_gcv, REML = edf_reml) |>
+  purrr::map_dbl(share_above_4)
+round(share_wiggly, 3)
+```
+
+```{r}
+#| include: false
+stopifnot(
+  "the text says that GCV chooses a wiggly curve more often than REML" =
+    share_wiggly[["GCV"]] > 3 * share_wiggly[["REML"]]
+)
+```
+
+The true curve is a horizontal line,
+so an EDF of about 1 is enough,
+which is the smallest EDF that this smooth can have.
+GCV went above 4 in `r round(100 * share_wiggly[["GCV"]])`% of the data sets,
+and REML in `r round(100 * share_wiggly[["REML"]])`%.
+@fig-gcv-overfits-noise shows the data set in which GCV [overfits](#def-overfitting) most.
+
+{{< include _subfiles/generalized-additive-models/_fig-gcv-overfits-noise.qmd >}}
+
+:::::
