@@ -141,7 +141,7 @@ $$
 $$ {#eq-midterm-2-na-cuhaz}
 
 and then converts it to a survival estimate using
-$\survf{t} = \expf{-\cuhazf{t}}$:
+$\survf{t} = \expf{-\cuhaz(t)}$:
 
 $$\esnaaf{t} = \exp{-\ecuhaz(t)}$$ {#eq-midterm-2-na-surv}
 
