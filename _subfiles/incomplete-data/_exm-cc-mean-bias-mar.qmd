@@ -21,7 +21,6 @@ This [bias](@sds:def-bias) is the same number as in @exm-cc-mean-bias,
 as @cor-cc-mean-bias-mar says.
 It is negative
 because the group with the larger mean has the smaller chance of a complete case.
-If the two groups had the same mean,
-or the same chance of a complete case,
-the [covariance](@pds:def-cov) and the bias would be 0.
+The [covariance](@pds:def-cov) and the bias would be 0 if the two groups had the same mean.
+They would also be 0 if the two groups had the same chance of a complete case.
 :::
