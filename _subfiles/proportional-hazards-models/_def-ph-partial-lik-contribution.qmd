@@ -21,7 +21,7 @@ divided by the [total](@mds:def-summation) risk score of the risk set
 
 $$
 \Lik^*_i(\vb) \eqdef
-\frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+\frac{\red{\hazfactorf{\vx_{(i)}}}}{\sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 $$ {#eq-ph-partial-lik-contribution}
 
 :::

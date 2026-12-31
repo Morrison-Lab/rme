@@ -5,11 +5,11 @@ Without [covariates](@sds:def-covariate), every subject has [risk score](#def-ri
 $$
 \ba
 \ebasecuhazf{t}
-&= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}}
+&= \sumover{t_i \le t} \frac{d_i}{\sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}}
 \\ &\quad \text{(definition of the Breslow estimator)}
-\\ &= \sum_{t_i \le t} \frac{d_i}{\sum_{k \in R(t_i)} 1}
+\\ &= \sumover{t_i \le t} \frac{d_i}{\sumover{k \in \risksetf{t_i}} 1}
 \\ &\quad \text{(every risk score is 1)}
-\\ &= \sum_{t_i \le t} \frac{d_i}{r_i}
+\\ &= \sumover{t_i \le t} \frac{d_i}{r_i}
 \\ &\quad \text{(the sum counts the subjects at risk)}
 \ea
 $$ {#eq-breslow-nelson-aalen-steps}

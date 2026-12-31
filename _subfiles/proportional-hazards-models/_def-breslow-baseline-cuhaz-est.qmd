@@ -21,7 +21,7 @@ the number of events divided by the [total](@mds:def-summation) risk score of th
 
 $$
 \teal{\ebasecuhazf{t}} \eqdef
-\sum_{t_i \le t} \frac{d_i}{\sum_{k \in \risksetf{t_i}} \red{\ehazfactorf{\vx_k}}}
+\sumover{t_i \le t} \frac{d_i}{\sumover{k \in \risksetf{t_i}} \red{\ehazfactorf{\vx_k}}}
 $$ {#eq-breslow-baseline-cuhaz-est}
 
 :::

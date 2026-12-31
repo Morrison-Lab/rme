@@ -3,16 +3,22 @@
 
 <!-- no-figure: one short calculation -->
 
-In @exm-ph-risk-set-mean, the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is 0 or 1,
+In @exm-ph-risk-set-mean, the [covariate](@sds:def-covariate) is 0 or 1,
 and the exposed subjects' share of the [risk-set score total](#def-ph-risk-set-score) is $\samplemean{\predvar}{i}$.
-So the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has one element,
-which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable with mean $\samplemean{\predvar}{i}$:
+So the [matrix](@lads:def-matrix) has one element,
+which is the [variance](@pds:def-variance) of a [Bernoulli](@pds:def-bernoulli) variable with mean $\samplemean{\predvar}{i}$:
 
 $$
 \ba
-V_i &= \samplemean{\predvar}{i} \sqf{1 - \samplemean{\predvar}{i}} + \paren{1 - \samplemean{\predvar}{i}} \sqf{0 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+V_i
+&= \samplemean{\predvar}{i} \sqf{1 - \samplemean{\predvar}{i}} + \paren{1 - \samplemean{\predvar}{i}} \sqf{0 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &\quad \text{(average of the two squared deviations)}
+\\ &= \samplemean{\predvar}{i} \sqf{1 - \samplemean{\predvar}{i}} + \paren{1 - \samplemean{\predvar}{i}} \sqf{\samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &\quad \text{(the square of a negative number)}
 \\ &= \samplemean{\predvar}{i} \paren{1 - \samplemean{\predvar}{i}} \cb{\paren{1 - \samplemean{\predvar}{i}} + \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &\quad \text{(factor out the shared terms)}
 \\ &= \samplemean{\predvar}{i} \paren{1 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &\quad \text{(the two shares add up to 1)}
 \ea
 $$ {#eq-cox-four-cov}
 

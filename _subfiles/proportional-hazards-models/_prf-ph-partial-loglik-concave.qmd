@@ -1,18 +1,40 @@
 :::{.proof}
 
+First, we show that the [quadratic form](@lads:def-quadratic-form) of each [risk-set covariance matrix](#def-ph-risk-set-cov) is never negative:
+
+$$
+\ba
+\qform{\matr{V}_i}{\va}
+&= \tp{\va} \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\devof{\vx_k}{\samplemean{\vx}{i}}}} \va
+\\ &\quad \text{(definition of the covariance matrix)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \tprod{\va}{\soprod{\devof{\vx_k}{\samplemean{\vx}{i}}} \va}
+\\ &\quad \text{(move } \va \text{ inside the sum)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \sqf{\tprod{\va}{\devof{\vx_k}{\samplemean{\vx}{i}}}}
+\\ &\quad \text{(the two scalar factors are equal)}
+\\ &\ge 0
+\\ &\quad \text{(risk scores are positive, and squares are at least 0)}
+\ea
+$$ {#eq-ph-risk-set-cov-psd}
+
+Next, we add these quadratic forms over the event times: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
 $$
 \ba
 \qform{\hess^*(\vb)}{\va}
-&= -\sumto{i}{K} \qform{\mat{V}_i}{\va}
+&= -\sumto{i}{K} \qform{\matr{V}_i}{\va}
 \\ &\quad \text{(partial Hessian)}
-\\ &= -\sumto{i}{K} \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
- \sqf{\tprod{\va}{\devof{\vx_k}{\samplemean{\vx}{i}}}}
-\\ &\quad \text{(definition of the covariance matrix)}
 \\ &\le 0
-\\ &\quad \text{(risk scores are positive, and squares are at least 0)}
+\\ &\quad \text{(each quadratic form is at least 0)}
 \ea
 $$ {#eq-ph-partial-concave-steps}
 
-Therefore, every [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the partial [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) is a global [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik).
+Each $\matr{V}_i$ is a [symmetric matrix](@lads:def-symmetric-matrix),
+so $-\hess^*(\vb)$ [is positive semidefinite](@lads:def-positive-semidefinite) at every $\vb$.
+According to @vcods:thm-concave-hessian,
+the [log](@mds:def-natural-log) [partial likelihood](#def-ph-partial-lik) is [concave](@mds:def-concave).
+
+The negative of a [concave function](@mds:def-concave) is a [convex function](@mds:def-convex-function).
+According to @vcods:cor-convex-stationary,
+every [solution of](@mds:def-equation-solution) the partial [score equation](@sds:def-score-equation) is therefore a global [maximum](@mds:def-maximum) of the log partial likelihood.
 
 :::
