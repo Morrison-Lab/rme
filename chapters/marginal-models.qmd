@@ -57,6 +57,14 @@ From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
 
 {{< include _subfiles/gee/_exm-averaged-odds-ratio.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-averaged-toward-half.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-averaged-toward-half.qmd >}}
+
 # Working correlation
 
 {{< include _subfiles/gee/_def-working-correlation.qmd >}}
