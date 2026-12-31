@@ -8,8 +8,8 @@ When selection procedures are used:
    [@heinze2018variable, Section 3.2].
 2. Report the selection criterion and procedure used.
    Item 10b of the TRIPOD checklist asks for them [@collins2015tripod].
-3. Interpret **novel, weak, and borderline significant** findings
+3. Interpret novel, weak, and borderline [significant](@sds:def-statistically-significant) findings
    with explicit caution [@vittinghoff2e, p. 426].
-4. Examine **alternative models** with different predictor subsets
-   and report consistency of key results.
+4. Fit other models with different [predictors](#def-predictors),
+   and report whether the main conclusions stay the same [@heinze2018variable, Section 3.1.3].
 :::
