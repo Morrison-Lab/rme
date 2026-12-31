@@ -32,25 +32,35 @@
 
 {{< include _subfiles/intro-to-survival-analysis/_rem-na-km-factors.qmd >}}
 
----
+{{< slidebreak >}}
 
-Compare these with the corresponding Kaplan-Meier estimates:
+{{< include _subfiles/intro-to-survival-analysis/_thm-na-above-km.qmd >}}
 
-$$
-\ba
-\hat{\cuhaz}_{KM}(t) &= -\sum_{t_i \le t}\logf{1-\frac{d_i}{r_i}}\\
-\eskmf{t} &= \prod_{t_i \le t}\sb{1-\frac{d_i}{r_i}}
-\ea
-$$
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-na-above-km.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_def-km-cuhaz-est.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_prp-km-cuhaz-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-km-cuhaz-sum.qmd >}}
 
 ::: notes
-The product limit estimate and the Nelson-Aalen estimate often do not
-differ by much. The latter is considered more accurate in small samples
-and also directly estimates the cumulative hazard.
+The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not
+[differ by](@mds:def-signed-difference) much.
+For the [cumulative hazard](#def-cuhaz),
+the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](@sds:def-sample)
+than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [@klein2003survival, pp. 93--94].
+It also directly [estimates](@sds:def-estimate) the cumulative hazard.
 The `"fleming-harrington"` method for `survfit()` reduces to Nelson-Aalen
 when the data are unweighted.
-We can also estimate the cumulative hazard
-as the negative log of the KM survival function estimate.
 :::
 
 ## Application to `bmt` dataset

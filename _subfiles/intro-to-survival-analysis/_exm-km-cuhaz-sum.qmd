@@ -1,0 +1,27 @@
+:::{#exm-km-cuhaz-sum}
+#### Two cumulative hazard estimates for the 6-MP patients
+
+<!-- no-figure: the example compares two numbers, which its text shows -->
+
+At week 7, @prp-km-cuhaz-sum gives:
+
+$$
+\ba
+\ecuhaz_{KM}(7)
+&= -\logf{\frac{18}{21}} - \logf{\frac{16}{17}}
+&& \text{(two event times)}
+\\
+&\approx 0.154 + 0.061
+&& \text{(evaluate the logs)}
+\\
+&= 0.215
+&& \text{(add)}
+\ea
+$$ {#eq-km-cuhaz-sum-example}
+
+The [Nelson-Aalen estimate](#def-na-cuhaz-est) in @exm-na-cuhaz-est is smaller,
+at $\ecuhaz_{NA}(7) \approx 0.202$.
+The order is the reverse of the order of the [survival](#def-surv-fn) [estimates](@sds:def-estimate),
+because minus the [logarithm](@mds:def-natural-log) of a larger number is smaller.
+
+:::
