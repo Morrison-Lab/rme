@@ -31,8 +31,9 @@ copied_names <- c(
   "Rows entered", "Coefficient", "Usual standard error",
   "Robust standard error"
 )
+three_places <- list(nsmall = 3)
 copied_rows |>
-  knitr::kable(col.names = copied_names, digits = 3)
+  knitr::kable(col.names = copied_names, digits = 3, format.args = three_places)
 ```
 
 [Cox model](#def-ph-model) for [treatment](@pds:def-exposure) in the leukemia [data](@sds:def-data-set), with every row entered once or twice. <!-- check-term-links: allow: a row of a data set, not of a matrix -->

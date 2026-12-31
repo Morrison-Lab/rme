@@ -1,7 +1,7 @@
 :::{#exr-copied-t-test}
 #### Copying the values of a t-test
 
-A study has 5 treatment values and 5 [control](#def-control-group) values.
+A study has 5 [treatment](@pds:def-exposure) values and 5 [control](#def-control-group) values.
 Someone enters each of the 10 values twice,
 and does a [pooled two-sample t-test](@sds:def-pooled-t-test) as if the [sample size](@sds:def-sample) were 20.
 

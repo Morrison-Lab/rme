@@ -7,7 +7,7 @@ Copying the values does not change the two [means](@sds:def-sample-mean).
 Let $\RSS$ be the [residual sum of squares](@sds:def-rss) of the 10 values.
 The 20 values have $2 \RSS$,
 with $20 - 2 = 18$ [degrees of freedom](@sds:def-chi-square-dist) in place of $10 - 2 = 8$.
-The [ratio](@mds:def-ratio) of the [squared](@mds:def-square) standard errors is:
+The [ratio](@mds:def-ratio) of the [squared](@mds:def-square) [standard errors](@sds:def-estimated-standard-error) is:
 
 $$
 \ba

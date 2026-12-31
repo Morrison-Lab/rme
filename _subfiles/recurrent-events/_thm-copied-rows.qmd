@@ -3,7 +3,7 @@
 
 Suppose that we fit a [Cox model](#def-ph-model) by [Breslow's partial likelihood](#def-breslow-ties).
 Let a second [data set](@sds:def-data-set) hold $m$ copies of every row, <!-- check-term-links: allow: a row of a data set, not of a matrix -->
-and suppose that we fit the same model to it as if all its rows were [independent](@pds:def-indpt).
+and suppose that we fit the same model to it as if all its rows were [independent](@pds:def-indpt). <!-- check-term-links: allow: a row of a data set, not of a matrix -->
 Then the [estimated coefficients](@sds:def-estimate) $\evb$ do not change.
 Let $s_j$ and $s_j^{(m)}$ be the [estimated standard errors](@sds:def-estimated-standard-error) of the [coefficient](@lads:def-linear-combination) $\eb_j$ in the two fits,
 computed from the [observed information](@sds:def-oinf).
@@ -19,7 +19,8 @@ At each failure time $t_i$,
 the copied [data set](@sds:def-data-set) has $m d_i$ failures and the [risk-set score total](#def-ph-risk-set-score) $m S_i$.
 Each subject in the set of failures $D_i$ appears $m$ times.
 
-First, we write the [log-likelihood](@sds:def-loglik) of the copied data set with @eq-breslow-ties:
+First, we write the [log-likelihood](@sds:def-loglik) of the copied data set
+with the formula of [Breslow's partial likelihood](#def-breslow-ties):
 
 $$
 \ba
@@ -61,7 +62,7 @@ $$
 \inv{\oinf^{(m)}} = \frac{1}{m} \inv{\oinf^{(1)}}
 $$ {#eq-copied-rows-inverse}
 
-The [squared](@mds:def-square) standard errors are the [diagonal entries](@lads:def-diagonal-matrix) of these inverses:
+The [squared](@mds:def-square) [standard errors](@sds:def-estimated-standard-error) are the [diagonal entries](@lads:def-diagonal-matrix) of these [inverses](@lads:def-matrix-inverse):
 
 $$
 {\paren{s_j^{(m)}}}^2 = \frac{s_j^2}{m}
