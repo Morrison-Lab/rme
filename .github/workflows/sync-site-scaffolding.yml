@@ -28,6 +28,10 @@ jobs:
         dependency-graph
       dest-files: |
         Morrison-Lab/gha:build-dependency-graph/dependency-graph.js=chapters/dependency-graph.js
+        Morrison-Lab/qwt:offwhite.scss=offwhite.scss
+        Morrison-Lab/qwt:theme-picker.html=theme-picker.html
+        Morrison-Lab/qwt:anchor-landing.html=anchor-landing.html
+        Morrison-Lab/qwt:anchor-index.py=anchor-index.py
         Morrison-Lab/qwt:fit-slide-math.html=fit-slide-math.html
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding

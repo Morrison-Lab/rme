@@ -28,6 +28,42 @@
       "source_ref": "main"
     },
     {
+      "path": "offwhite.scss",
+      "source_path": "offwhite.scss",
+      "commit": "9d62fb7791437017ddf5ede01c329ca45dfaa86a",
+      "sha256": "2b11f359a6760a2e16ee9e5defaa9c51b752a969a6db35725132642f86b9e2df",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/9d62fb7791437017ddf5ede01c329ca45dfaa86a/offwhite.scss",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
+      "path": "theme-picker.html",
+      "source_path": "theme-picker.html",
+      "commit": "fdb49ba5d1f72f972449d408ac81f2599af7a17f",
+      "sha256": "64ae8da54eedf856baafd4fd10fca109f3cf58dd29d4bc43061032fa0b49da52",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/fdb49ba5d1f72f972449d408ac81f2599af7a17f/theme-picker.html",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
+      "path": "anchor-landing.html",
+      "source_path": "anchor-landing.html",
+      "commit": "7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e",
+      "sha256": "b882508779c4ad2830cbd6abc27f559f87264db9743181dd22678a317842fe85",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e/anchor-landing.html",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
+      "path": "anchor-index.py",
+      "source_path": "anchor-index.py",
+      "commit": "b1e10dc05bb5432795ad9fdaa7917ba656a1c0aa",
+      "sha256": "a1bf3edc7b134b0e6ac2514c02916df8b3802247cec583a04666ce36aad52390",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/b1e10dc05bb5432795ad9fdaa7917ba656a1c0aa/anchor-index.py",
+      "source_repo": "Morrison-Lab/qwt",
+      "source_ref": "main"
+    },
+    {
       "path": "fit-slide-math.html",
       "source_path": "fit-slide-math.html",
       "commit": "83a0ac020f0bbbc77da838f81c9dff515d241c17",
