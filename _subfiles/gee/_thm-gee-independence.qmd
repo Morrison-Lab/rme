@@ -13,7 +13,7 @@ Each term is the observation's covariate vector times its [error](@pds:def-devia
 
 $$
 \sumin \bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vy_i}{\vm_i}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
-= \sumin \sumtof{\vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}}{j}{\groupsize{i}}
+= \sumin \sumto{j}{\groupsize{i}} \vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}
 $$ {#eq-gee-independence}
 
 The right side of @eq-gee-independence is the [score function](@sds:def-score) of a [logistic regression model](#def-logistic-regression)
@@ -70,11 +70,11 @@ Finally, we multiply the three factors for cluster $i$:
 $$
 \ba
 &\bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vy_i}{\vm_i}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
-\\ &= \sumtof{\paren{\deriv{\vb} \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}}}{j}{\groupsize{i}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &= \sumto{j}{\groupsize{i}} \paren{\deriv{\vb} \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(product with a diagonal matrix)}
-\\ &= \sumtof{\vx_{ij} \mean_{ij} \paren{1 - \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}}}{j}{\groupsize{i}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &= \sumto{j}{\groupsize{i}} \vx_{ij} \mean_{ij} \paren{1 - \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(derivative of one mean)}
-\\ &= \sumtof{\vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}}{j}{\groupsize{i}}
+\\ &= \sumto{j}{\groupsize{i}} \vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}
 \\ &\quad \text{(a number times its reciprocal is 1)}
 \ea
 $$ {#eq-gee-independence-proof}

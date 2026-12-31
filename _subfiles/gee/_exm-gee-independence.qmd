@@ -4,7 +4,7 @@
 <!-- no-figure: the example compares four pairs of numbers, which its table shows -->
 
 @exm-gee-mean-zero fits the cattle [data](@sds:def-data-set) with an [independence](@pds:def-indpt) [working correlation](#def-working-correlation).
-@tbl-gee-independence compares that fit with ordinary [logistic regression](#def-logistic-regression) on the same `r nrow(cbpp_animals)` animals.
+@tbl-gee-independence compares that fit with ordinary [logistic regression](#def-logistic-regression) on the same data, which have `r nrow(cbpp_animals)` [rows](@lads:def-matrix-row).
 
 ::::{#tbl-gee-independence}
 
@@ -40,7 +40,7 @@ and from [generalized estimating equations](#def-gee) with an [independence](@pd
 
 ::::
 
-The two [estimates](@sds:def-estimate) in each [row](@lads:def-matrix-row) are equal,
+The two [estimates](@sds:def-estimate) in each row are equal,
 as @thm-gee-independence says.
 The [standard errors](@sds:def-SE) are not equal,
 because logistic regression treats the animals of one herd as [independent](@pds:def-indpt),
