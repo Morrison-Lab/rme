@@ -19,7 +19,7 @@ tests $H_0: \beta_j = 0$.
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
 
 In @exm-chronic-mle, the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) of each woman is the [sample mean](@sds:def-sample-mean) of her group.
-The estimates in a group therefore add up to the number of conditions in the group:
+The [estimates](@sds:def-estimate) in a group therefore add up to the number of conditions in the group:
 
 $$
 \ba
