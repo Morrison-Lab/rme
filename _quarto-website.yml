@@ -19,6 +19,7 @@ project:
     - chapters/Intro-to-GLMs.qmd
     - chapters/canonical-links.qmd
     - chapters/Linear-models-overview.qmd
+    - chapters/linear-models-categorical-covariates.qmd
     - chapters/linear-models-fit-and-selection.qmd
     - chapters/linear-model-diagnostics.qmd
     - chapters/independence-diagnostics.qmd
@@ -122,6 +123,8 @@ website:
           - text: "Linear Models"
           - text: "Linear Models Overview"
             href: chapters/Linear-models-overview.qmd
+          - text: "Categorical and Ordinal Covariates in Linear Models"
+            href: chapters/linear-models-categorical-covariates.qmd
           - text: "Goodness of Fit and Model Selection for Linear Models"
             href: chapters/linear-models-fit-and-selection.qmd
           - text: "Diagnostics for Linear Models"
@@ -249,6 +252,7 @@ website:
       - section: "Linear Models"
         contents:
           - chapters/Linear-models-overview.qmd
+          - chapters/linear-models-categorical-covariates.qmd
           - chapters/linear-models-fit-and-selection.qmd
           - chapters/linear-model-diagnostics.qmd
           - chapters/independence-diagnostics.qmd
