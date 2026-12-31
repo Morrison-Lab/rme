@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -153,7 +153,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > && \text{(log undoes the exponential)}
 > \\
 > &= {\lambda}t
-> && \text{(cancel the signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{1.2}$$
 >
@@ -323,7 +323,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > && \text{(distribute)}
 > \\
 > &= \text{e}^{-{\lambda}t}
-> && \text{(cancel } {\lambda}s \text{)}
+> && \text{(} {-{\lambda}s} + {\lambda}s = 0 \text{)}
 > \\
 > &= \mathbb{S}(t)
 > && \text{(exponential survival function)}
@@ -509,7 +509,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 
 > **NOTE:**
 >
-> *Proof*. The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](../chapters/intro-to-survival-analysis.llms.md#eq-exp-cens-hess), and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) at ${\lambda}= \hat{{\lambda}}$:
+> *Proof*. The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](../chapters/intro-to-survival-analysis.llms.md#eq-exp-cens-hess), and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) at ${\lambda}= \hat{{\lambda}}$:
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{{\lambda}}\right)\mathclose{}}
@@ -710,7 +710,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > && \text{(log undoes the exponential)}
 > \\
 > &= (\lambda t)^p
-> && \text{(cancel the signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{1.23}$$
 >
@@ -873,7 +873,7 @@ The linked definition uses one symbol for $\lambda^p$.
 >
 > - $\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty}u^{t-1}\text{e}^{-u}du$
 >
-> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$
+> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$
 >
 > - It is implemented by the [`gamma()`](https://rdrr.io/r/base/Special.html) function in R.
 >
@@ -1228,16 +1228,16 @@ Exponential regression models the hazard rate using a log [link function](../cha
 > *Proof*. $$\begin{aligned}
 > {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
 > &= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
-> && \text{(definition of the baseline hazard)}
+> \\ &\quad \text{(definition of the baseline hazard)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\right\}\mathclose{}}
-> && \text{(exponential regression model)}
+> \\ &\quad \text{(exponential regression model)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 \cdot 0 + \dots + \beta_p \cdot 0\right\}\mathclose{}}
-> && \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+> \\ &\quad \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
-> && \text{(terms with a factor of 0 vanish)}
+> \\ &\quad \text{(terms with a factor of 0 vanish)}
 > \end{aligned}
 > \tag{1.39}$$
 
@@ -1342,14 +1342,14 @@ Exponential regression models the hazard rate using a log [link function](../cha
 
 ## 1.4 Accelerated Failure Time
 
-In a [proportional hazards (PH) model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) multiply the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) by the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) $\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. That one assumption also fixes the [cumulative hazard](../chapters/proportional-hazards-models.llms.md#thm-ph-cuhaz) and the [survival function](../chapters/proportional-hazards-models.llms.md#thm-ph-surv):
+In a [proportional hazards (PH) model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) multiply the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) by the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. That one assumption also fixes the [cumulative hazard](../chapters/proportional-hazards-models.llms.md#thm-ph-cuhaz) and the [survival function](../chapters/proportional-hazards-models.llms.md#thm-ph-surv):
 
 $$\begin{aligned}
-{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 \\
-{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
+{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
 \\
-{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 \end{aligned}
 \tag{1.44}$$
 
@@ -1359,7 +1359,7 @@ An alternative modeling framework is the **Accelerated Failure Time (AFT)** mode
 >
 > **Definition 1.2 (Acceleration factor)**
 >
-> Let $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_1 x_1 + \dots + \beta_p x_p$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with no [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **acceleration factor** for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, denoted ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of that linear predictor [\[3, p. 394\]](#ref-klein2003survival):
+> Let $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_1 x_1 + \dots + \beta_p x_p$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with no [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **acceleration factor** for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, denoted ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$, is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of that linear predictor [\[3, p. 394\]](#ref-klein2003survival):
 >
 > $${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
 > \tag{1.45}$$
@@ -1419,7 +1419,7 @@ An alternative modeling framework is the **Accelerated Failure Time (AFT)** mode
 
 > **NOTE:**
 >
-> **Definition 1.3 (Accelerated failure time model, AFT model)** An **accelerated failure time model** (also called an **AFT model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for a time $T$ in which the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) ${\mathbb{S}_0}$, evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ [\[3, p. 394\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_aft):
+> **Definition 1.3 (Accelerated failure time model, AFT model)** An **accelerated failure time model** (also called an **AFT model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for a time $T$ in which the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) ${\mathbb{S}_0}$, evaluated at the time multiplied by the [acceleration factor](#def-acceleration-factor) ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ [\[3, p. 394\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_aft):
 >
 > $${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \stackrel{\text{def}}{=}{{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}
 > \tag{1.47}$$
@@ -1736,7 +1736,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > && \text{(substitute)}
 > \\
 > &= {\mathopen{}\left(\frac{t}{10}\right)\mathclose{}}^{2}
-> && \text{(cancel 4)}
+> && \text{(divide top and bottom by 4)}
 > \end{aligned}
 > \tag{1.60}$$
 >
@@ -2172,7 +2172,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 
 > **NOTE:**
 >
-> **Definition 1.4 (Standard extreme value distribution)** The **standard extreme value distribution** is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $W$ that exceeds each [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $w$ with this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [\[3, p. 396\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_gumbel):
+> **Definition 1.4 (Standard extreme value distribution)** The **standard extreme value distribution** is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $W$ that exceeds each [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $w$ with this [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) [\[3, p. 396\]](#ref-klein2003survival), [\[5\]](#ref-wikipedia_gumbel):
 >
 > $${\Pr\mathopen{}\left(W > w\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\text{e}^{w}\right\}\mathclose{}}
 > \tag{1.77}$$
@@ -2233,7 +2233,7 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 
 > **NOTE:**
 >
-> **Theorem 1.18 (The log of a Weibull event time is a linear predictor plus a scaled extreme value variable)** Suppose that an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ follows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of [Theorem 1.17](#thm-weibull-ph-aft), with [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ for a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$ and $\sigma \stackrel{\text{def}}{=}1/p$. Let $W$ have the [standard extreme value distribution](#def-std-extreme-value). Then for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event time has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as [\[3, p. 398\]](#ref-klein2003survival):
+> **Theorem 1.18 (The log of a Weibull event time is a linear predictor plus a scaled extreme value variable)** Suppose that an [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $T$ follows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of [Theorem 1.17](#thm-weibull-ph-aft), with [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ for a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\alpha \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}$ and $\sigma \stackrel{\text{def}}{=}1/p$. Let $W$ have the [standard extreme value distribution](#def-std-extreme-value). Then for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the event time has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as [\[3, p. 398\]](#ref-klein2003survival):
 >
 > $$\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W
 > \tag{1.79}$$
@@ -2245,37 +2245,37 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} > y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > &= {{\Pr\mathopen{}\left(T > \text{e}^{y} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-> && \text{(exponentiate)}
+> \\ &\quad \text{(exponentiate)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(Weibull PH survival)}
+> \\ &\quad \text{(Weibull PH survival)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(risk score)}
+> \\ &\quad \text{(risk score)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\lambda^p \cdot\text{e}^{p y}\right\}\mathclose{}}
-> && \text{(power of a product)}
+> \\ &\quad \text{(power of a product)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \cdot\text{e}^{p y}\right\}\mathclose{}}
-> && \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
+> \\ &\quad \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p y}\right\}\mathclose{}}
-> && \text{(add exponents)}
+> \\ &\quad \text{(add exponents)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \alpha/\sigma + y/\sigma}\right\}\mathclose{}}
-> && \text{(substitute } \alpha \text{ and } \sigma \text{)}
+> \\ &\quad \text{(substitute } \alpha \text{ and } \sigma \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{(y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))/\sigma}\right\}\mathclose{}}
-> && \text{(common denominator)}
+> \\ &\quad \text{(common denominator)}
 > \\
 > &= {\Pr\mathopen{}\left(W > \frac{y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sigma}\right)\mathclose{}}
-> && \text{(extreme value tail)}
+> \\ &\quad \text{(extreme value tail)}
 > \\
 > &= {\Pr\mathopen{}\left(\sigma W > y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-> && \text{(multiply by } \sigma > 0 \text{)}
+> \\ &\quad \text{(multiply by } \sigma > 0 \text{)}
 > \\
 > &= {\Pr\mathopen{}\left(\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W > y\right)\mathclose{}}
-> && \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
+> \\ &\quad \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
 > \end{aligned}
 > \tag{1.80}$$
 >
@@ -2362,7 +2362,7 @@ $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vpha
 
 R’s [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}$ and $\sigma$. Both sides of [Equation 1.83](#eq-weibull-aft-ph-coef) belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function fits a different model, which does not assume a Weibull [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), so its estimates do not satisfy [Equation 1.83](#eq-weibull-aft-ph-coef) exactly. [Example 1.27](#exm-aft-ph-hr) compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) is the only [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) that is both a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) and an [accelerated failure time model](#def-aft) [\[3, p. 49\]](#ref-klein2003survival). The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the Weibull distribution with $p = 1$. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are [AFT](#def-aft) families rather than PH families. The [log-logistic distribution](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) is additionally a proportional-odds model.
+The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) is the only [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) that is both a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) and an [accelerated failure time model](#def-aft) [\[3, p. 49\]](#ref-klein2003survival). The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the Weibull distribution with $p = 1$. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are [AFT](#def-aft) families rather than PH families. The [log-logistic distribution](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) is additionally a proportional-odds model.
 
 ## 1.5 Dataset: Leukemia treatments
 
@@ -2732,7 +2732,7 @@ haz_week <- anderson |>
 > 0.1154 \ \frac{\text{relapses}}{\text{week}}
 > \times 52.18 \ \frac{\text{weeks}}{\text{year}}
 > &\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
-> && \text{(cancel weeks)}
+> && \text{(weeks} / \text{weeks} = 1 \text{)}
 > \end{aligned}
 > \tag{1.85}$$
 
@@ -2842,7 +2842,7 @@ haz_week <- anderson |>
 > $$\begin{aligned}
 > \frac{c \cdot 0.1154}{c \cdot 0.0251}
 > &= \frac{0.1154}{0.0251}
-> && \text{(cancel } c \text{)} \\
+> && \text{(divide top and bottom by } c \text{)} \\
 > &\approx 4.6
 > && \text{(divide)}
 > \end{aligned}
@@ -2866,7 +2866,7 @@ haz_week <- anderson |>
 > &= \frac{c \, {\mathbb{h}}_{T_1}(cu)}{c \, {\mathbb{h}}_{T_0}(cu)}
 > && \text{(new unit)} \\
 > &= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-> && \text{(cancel } c \text{)}
+> && \text{(divide top and bottom by } c \text{)}
 > \end{aligned}
 > \tag{1.92}$$
 
@@ -2901,7 +2901,7 @@ haz_week <- anderson |>
 >
 > *Remark 1.2* (A hazard can be any number from 0 upward).
 >
-> [A hazard is never negative](https://morrison-lab.github.io/pds/random-variables.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.19](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
+> [A hazard is never negative](https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.19](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
 >
 > For the standard treatment in the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.1154 relapses per week. This hazard is larger than 1 in every unit of time longer than $1 / 0.1154 \approx 8.7$ weeks.
 >
@@ -2937,7 +2937,7 @@ The other models on this page describe times, which may be [censored](../chapter
 >
 > **Definition 3.1 (Gamma regression model)**
 >
-> Let $Y$ be a positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **gamma regression model** is the [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) in which $Y$ has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape $\alpha$ and mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ [\[7, Sec. 8.2\]](#ref-vittinghoff2e), pp. 314–316:
+> Let $Y$ be a positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **gamma regression model** is the [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) in which $Y$ has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape $\alpha$ and mean $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ [\[7, Sec. 8.2, pp. 314–316\]](#ref-vittinghoff2e):
 >
 > $$Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{3.1}$$
 >
@@ -2961,7 +2961,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > stopifnot(copper_gamma$converged)
 > ```
 >
-> The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean, and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). So if $\hat{\beta}_j$ is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$, then ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), stage $j$ divided by stage 1 [\[7, Sec. 8.2.3\]](#ref-vittinghoff2e), p. 316.
+> The model describes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the mean, and stage 1 is the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). So if $\hat{\beta}_j$ is the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for stage $j$, then ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}$ is an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), stage $j$ divided by stage 1 [\[7, Sec. 8.2.3, p. 316\]](#ref-vittinghoff2e).
 >
 > In [Figure 3.1](#fig-gamma-copper-fit), the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval): 1.32, 3.10).
 >
@@ -3027,7 +3027,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > &= \sqrt{\frac{\alpha}{\lambda^2}} && \text{(gamma variance)} \\
 > &= \frac{\sqrt{\alpha}}{\lambda} && \text{(root of a quotient)} \\
 > &= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} && \text{(substitute } \lambda \text{)} \\
-> &= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} && \text{(cancel } \sqrt{\alpha} \text{)}
+> &= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} && \text{(} \sqrt{\alpha} / \alpha = 1 / \sqrt{\alpha} \text{)}
 > \end{aligned}
 > \tag{3.4}$$
 
@@ -3083,7 +3083,7 @@ The other models on this page describe times, which may be [censored](../chapter
 
 > **NOTE:**
 >
-> **Example 3.3 (Gamma regression compared with a model for log copper)** Another way to analyze a skewed positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Exponentiating that model’s [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome. If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [\[7, Sec. 8.2\]](#ref-vittinghoff2e), p. 314.
+> **Example 3.3 (Gamma regression compared with a model for log copper)** Another way to analyze a skewed positive [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is to fit a linear model to its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). Exponentiating that model’s [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome. If the logarithm of the outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), then the result estimates the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) [\[7, Sec. 8.2, p. 314\]](#ref-vittinghoff2e).
 >
 > Show R code
 >

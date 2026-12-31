@@ -102,18 +102,18 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-bd4546de38a953b10c3333bd66d223e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67347e916c86cdff010dfcfbe94219b1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.18.0/collapse-all.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.18.0/collapse-all.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-zoom-equations-0.18.0/zoom-equations.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-zoom-equations-0.18.0/zoom-equations.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -234,6 +234,16 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -243,46 +253,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -304,16 +274,6 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-proof.callout {
   border-left-color: #37474F;
 }
@@ -323,6 +283,46 @@ div.callout-proof.callout-style-default .callout-header {
 div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -334,6 +334,16 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -343,16 +353,6 @@ div.callout-tbl.callout-style-default .callout-header {
 div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -672,7 +672,7 @@ window.Quarto = {
  <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Model Building and Extensions</li>
+        <li class="dropdown-header">Causal Inference and Predictor Selection</li>
         <li>
     <a class="dropdown-item" href="../chapters/causal-inference.html">
  <span class="dropdown-text">Causal Inference</span></a>
@@ -685,10 +685,8 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/automated-predictor-selection.html">
  <span class="dropdown-text">Automated Predictor Selection</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
- <span class="dropdown-text">Multilevel Models</span></a>
-  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Flexible Models and Incomplete Data</li>
         <li>
     <a class="dropdown-item" href="../chapters/generalized-additive-models.html">
  <span class="dropdown-text">Generalized Additive Models</span></a>
@@ -696,6 +694,16 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/incomplete-data.html">
  <span class="dropdown-text">Incomplete Data</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Correlated Data</li>
+        <li>
+    <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
+ <span class="dropdown-text">Multilevel Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/marginal-models.html">
+ <span class="dropdown-text">Marginal Models and GEE</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/spatial-statistics.html">
@@ -975,7 +983,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Model Building and Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Causal Inference and Predictor Selection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -996,13 +1004,15 @@ window.Quarto = {
  <span class="menu-text">Automated Predictor Selection</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to Multi-level Models</span></a>
-  </div>
+      </ul>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Flexible Models and Incomplete Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/generalized-additive-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generalized Additive Models</span></a>
@@ -1012,6 +1022,26 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/incomplete-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Incomplete Data</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Correlated Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Multi-level Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/marginal-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Marginal Models and Generalized Estimating Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1024,10 +1054,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Survival Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Survival Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/time-to-event-models.html" class="sidebar-item-text sidebar-link">
@@ -1086,10 +1116,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Review</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Review</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/midterm-2-review-session.html" class="sidebar-item-text sidebar-link">
@@ -1118,10 +1148,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendices-are-prereqs.html" class="sidebar-item-text sidebar-link">
@@ -1191,7 +1221,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30: 22:21:16 (UTC)</p>
+      <p class="date">Last modified: 2026-12-31: 19:40:40 (UTC)</p>
     </div>
   </div>
   
@@ -1290,7 +1320,7 @@ text-align: center;
 }
 </style>
 <!-- check-sources-record: allow: this page holds the independence section of the linear model diagnostics chapter and adds no topic --><p>The <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> assumption means that the model errors are independent, or at least <a href="https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated" class="cross-site-xref">uncorrelated</a>, across observations after conditioning on the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> in the model. Because those errors are unobserved, we usually assess this assumption using residual-based plots and formal tests.</p>
-<p>For data with a natural ordering (for example, time, spatial location, or clinic visit sequence), we usually assess independence with both plots and formal tests <span class="citation" data-cites="kutner2005applied chatterjee2015regression"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, Ch. 8]</a></span>.</p>
+<p>For data with a natural ordering (for example, time, spatial location, or clinic visit sequence), we usually assess independence with both plots and formal tests <span class="citation" data-cites="kutner2005applied chatterjee2015regression"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, <span class="nocase">Ch. 8</span>]</a></span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1357,7 +1387,7 @@ text-align: center;
 <!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
 <p>Let <span class="math inline">\(\hat{\varepsilon}_t\)</span> be the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(t\)</span> in a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">linear regression model</a> with an <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>. The <strong>lag-1 residual autocorrelation</strong> describes how strongly each residual resembles the one before it <span class="citation" data-cites="wiktionary_residual wiktionary_autocorrelation"><a href="#ref-wiktionary_residual" role="doc-biblioref">[3]</a>, <a href="#ref-wiktionary_autocorrelation" role="doc-biblioref">[4]</a></span>:</p>
 <p><span id="eq-resid-autocorrelation"><span class="math display">\[
-r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^n\hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
+r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} \hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
 \tag{1.2}\]</span></span></p>
 </div>
 </div>
@@ -1379,7 +1409,7 @@ r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^n\hat{\varepsilon}_t \hat{\varepsil
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-durbin-watson-diagnostic" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.1 (Durbin-Watson statistic)</strong></span> The <strong>Durbin-Watson statistic</strong> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of squared changes between successive <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>, divided by the sum of squared residuals <span class="citation" data-cites="kutner2005applied chatterjee2015regression wikipedia_durbin-watson_statistic"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, Ch. 8]</a>, <a href="#ref-wikipedia_durbin-watson_statistic" role="doc-biblioref">[5]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 2.1 (Durbin-Watson statistic)</strong></span> The <strong>Durbin-Watson statistic</strong> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of squared changes between successive <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a>, divided by the sum of squared residuals <span class="citation" data-cites="kutner2005applied chatterjee2015regression wikipedia_durbin-watson_statistic"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, <span class="nocase">Ch. 8</span>]</a>, <a href="#ref-wikipedia_durbin-watson_statistic" role="doc-biblioref">[5]</a></span>:</p>
 <p><span id="eq-durbin-watson"><span class="math display">\[
 d \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} {\mathopen{}\left(\hat{\varepsilon}_t - \hat{\varepsilon}_{t-1}\right)\mathclose{}}^2}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
 \tag{2.1}\]</span></span></p>
@@ -1421,7 +1451,7 @@ d \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} {\mathopen{}\left(\hat{\varepsilo
 <div id="thm-durbin-watson-autocorrelation" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2.1 (The Durbin-Watson statistic is about twice one minus the lag-1 autocorrelation)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: @exm-durbin-watson-nile, at the end of this section, uses all four ideas -->
-<p>The <a href="#def-durbin-watson-diagnostic">Durbin-Watson statistic</a> equals twice one minus the <a href="#def-resid-autocorrelation">lag-1 residual autocorrelation</a>, less the share of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss">residual sum of squares</a> that comes from the first and last <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observations</a>:</p>
+<p>The <a href="#def-durbin-watson-diagnostic">Durbin-Watson statistic</a> equals twice one minus the <a href="#def-resid-autocorrelation">lag-1 residual autocorrelation</a>, less the share of the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> that comes from the first and last <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>:</p>
 <p><span id="eq-durbin-watson-autocorrelation"><span class="math display">\[
 d = 2(1 - r_1) - \frac{\hat{\varepsilon}_1^2 + \hat{\varepsilon}_n^2}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
 \tag{2.2}\]</span></span></p>
@@ -1443,7 +1473,7 @@ d = 2(1 - r_1) - \frac{\hat{\varepsilon}_1^2 + \hat{\varepsilon}_n^2}{\sum_{t=1}
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(S \stackrel{\text{def}}{=}\sum_{t=1}^n \hat{\varepsilon}_t^2\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss">residual sum of squares</a>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator">numerator</a> of <span class="math inline">\(d\)</span> is:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(S \stackrel{\text{def}}{=}\sum_{t=1}^n \hat{\varepsilon}_t^2\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> of <span class="math inline">\(d\)</span> is:</p>
 <p><span id="eq-prf-durbin-watson-numerator"><span class="math display">\[
 \begin{aligned}
 \sum_{t=2}^{n} {\mathopen{}\left(\hat{\varepsilon}_t - \hat{\varepsilon}_{t-1}\right)\mathclose{}}^2
@@ -1472,7 +1502,7 @@ d = 2(1 - r_1) - \frac{\hat{\varepsilon}_1^2 + \hat{\varepsilon}_n^2}{\sum_{t=1}
 </div>
 </div>
 <p>A <a href="#def-durbin-watson-diagnostic">Durbin-Watson statistic</a> near 2 suggests little first-order autocorrelation. Values well under 2 suggest positive autocorrelation, and values well over 2 suggest negative autocorrelation.</p>
-<p>The <a href="#def-durbin-watson-diagnostic">Durbin-Watson test</a> assumes <a href="#def-autoregressive-errors">AR(1) errors</a>, with <a href="#def-autoregressive-errors">coefficient</a> <span class="math inline">\(\rho_1\)</span>. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> is that <span class="math inline">\(\rho_1\)</span> is zero, and the alternative can be one-sided or two-sided, depending on whether we suspect positive, negative, or any serial correlation <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a></span>. It is less straightforward in models with lagged <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a></span>.</p>
+<p>The <a href="#def-durbin-watson-diagnostic">Durbin-Watson test</a> assumes <a href="#def-autoregressive-errors">AR(1) errors</a>, with <a href="#def-autoregressive-errors">coefficient</a> <span class="math inline">\(\rho_1\)</span>. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> is that <span class="math inline">\(\rho_1\)</span> is zero, and the alternative can be one-sided or two-sided, depending on whether we suspect positive, negative, or any serial correlation <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a></span>. It is less straightforward in models with lagged <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a></span>.</p>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1643,7 +1673,7 @@ v_k
 &amp;&amp; \text{(definition of correlation)}
 \\
 &amp;= \rho_1^k
-&amp;&amp; \text{(cancel } \sigma^2\text{)}
+&amp;&amp; \text{(divide top and bottom by } \sigma\cdot \sigma= \sigma^2\text{)}
 \end{aligned}
 \tag{3.5}\]</span></span></p>
 </div>
@@ -1941,7 +1971,7 @@ Table&nbsp;3.1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p>The size of the factor in <a href="#thm-slope-variance-ar1" class="quarto-xref">Theorem&nbsp;3.1</a> depends on the signs of <span class="math inline">\(\rho_1\)</span> and of the <a href="#def-covariate-autocorrelation">autocorrelations</a> <span class="math inline">\(a_k\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> at short lags:</p>
 <ul>
 <li>
-<strong>Both positive:</strong> the factor is usually greater than 1, and the usual <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is too small. <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">Confidence intervals</a> are then too narrow, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are too small <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[6, p. 94]</a></span>. This case is common in <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> ordered by time, where the covariate often has a trend.</li>
+<strong>Both positive:</strong> the factor is usually greater than 1, and the usual <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> is too small. <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">Confidence intervals</a> are then too narrow, and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> are too small <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;94</span>]</a></span>. This case is common in <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> ordered by time, where the covariate often has a trend.</li>
 <li>
 <strong>No autocorrelation of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a>:</strong> <span class="math inline">\(\rho_1\)</span> is 0, so the factor is 1.</li>
 <li>
@@ -1993,7 +2023,7 @@ Table&nbsp;3.1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <div id="def-breusch-godfrey-diagnostic" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.2 (Breusch-Godfrey statistic)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: @exm-breusch-godfrey-nile, at the end of this section, uses all three ideas -->
-<p>Let <span class="math inline">\(R^2_{\text{BG}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes">denote</a> the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared">coefficient of determination</a> <!-- check-prose-symbols: allow: the sentence itself gives the symbol --> of the <a href="#def-breusch-godfrey-regression">Breusch-Godfrey regression</a> of order <span class="math inline">\(p\)</span>. The <strong>Breusch-Godfrey statistic</strong> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">sample</a> size times this <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared">coefficient</a> <span class="citation" data-cites="breusch1978testing godfrey1978testing wikipedia_breusch-godfrey wiktionary_statistic"><a href="#ref-wikipedia_breusch-godfrey" role="doc-biblioref">[7]</a>, <a href="#ref-breusch1978testing" role="doc-biblioref">[9]</a>, <a href="#ref-godfrey1978testing" role="doc-biblioref">[10]</a>, <a href="#ref-wiktionary_statistic" role="doc-biblioref">[11]</a></span>:</p>
+<p>Let <span class="math inline">\(R^2_{\text{BG}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref">coefficient of determination</a> <!-- check-prose-symbols: allow: the sentence itself gives the symbol --> of the <a href="#def-breusch-godfrey-regression">Breusch-Godfrey regression</a> of order <span class="math inline">\(p\)</span>. The <strong>Breusch-Godfrey statistic</strong> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a> size times this <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared" class="cross-site-xref">coefficient</a> <span class="citation" data-cites="breusch1978testing godfrey1978testing wikipedia_breusch-godfrey wiktionary_statistic"><a href="#ref-wikipedia_breusch-godfrey" role="doc-biblioref">[7]</a>, <a href="#ref-breusch1978testing" role="doc-biblioref">[9]</a>, <a href="#ref-godfrey1978testing" role="doc-biblioref">[10]</a>, <a href="#ref-wiktionary_statistic" role="doc-biblioref">[11]</a></span>:</p>
 <p><span id="eq-breusch-godfrey"><span class="math display">\[
 \text{BG} \stackrel{\text{def}}{=}nR^2_{\text{BG}}
 \tag{4.2}\]</span></span></p>
@@ -2016,7 +2046,7 @@ Table&nbsp;3.1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <div id="thm-breusch-godfrey-null" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4.1 (The Breusch-Godfrey statistic is approximately chi-squared when the errors are independent)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- check-example-placement: allow: @exm-breusch-godfrey-nile, at the end of this section, uses all three ideas -->
-<p>Suppose the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">errors</a> are <a href="#def-autoregressive-errors">autoregressive of order</a> <span class="math inline">\(p\)</span>. <!-- check-prose-symbols: allow: the linked definition gives the symbol --> Under the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis">null hypothesis</a> that <span class="math inline">\(\rho_1, \ldots, \rho_p\)</span> are all zero, the <a href="#def-breusch-godfrey-diagnostic">Breusch-Godfrey statistic</a> has approximately a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist">chi-squared</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a> with <span class="math inline">\(p\)</span> degrees of freedom in large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample">samples</a> <!-- check-term-links: allow: "degrees" here is part of "degrees of freedom", not the degree of a polynomial --> <span class="citation" data-cites="breusch1978testing godfrey1978testing"><a href="#ref-breusch1978testing" role="doc-biblioref">[9]</a>, <a href="#ref-godfrey1978testing" role="doc-biblioref">[10]</a></span>:</p>
+<p>Suppose the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">errors</a> are <a href="#def-autoregressive-errors">autoregressive of order</a> <span class="math inline">\(p\)</span>. <!-- check-prose-symbols: allow: the linked definition gives the symbol --> Under the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> that <span class="math inline">\(\rho_1, \ldots, \rho_p\)</span> are all zero, the <a href="#def-breusch-godfrey-diagnostic">Breusch-Godfrey statistic</a> has approximately a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">chi-squared</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> with <span class="math inline">\(p\)</span> degrees of freedom in large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> <!-- check-term-links: allow: "degrees" here is part of "degrees of freedom", not the degree of a polynomial --> <span class="citation" data-cites="breusch1978testing godfrey1978testing"><a href="#ref-breusch1978testing" role="doc-biblioref">[9]</a>, <a href="#ref-godfrey1978testing" role="doc-biblioref">[10]</a></span>:</p>
 <p><span id="eq-breusch-godfrey-null"><span class="math display">\[
 \text{BG} \ \dot{\sim} \ \chi^2_p
 \tag{4.3}\]</span></span></p>
@@ -2097,9 +2127,9 @@ Table&nbsp;3.1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p><span class="theorem-title"><strong>Definition 5.1 (Common diagnostics for independence)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- def-prose-ok: a list of plots and tests -->
 <ol type="1">
-<li><p><a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a> versus observation order (or time) plots: patterns, runs, or drifts can indicate dependence <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a></span>.</p></li>
+<li><p><a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a> versus observation order (or time) plots: patterns, runs, or drifts can indicate dependence <span class="citation" data-cites="kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a></span>.</p></li>
 <li><p>Correlograms: plot the sample autocorrelation function (ACF), and often the partial autocorrelation function (PACF), to look for serial structure <span class="citation" data-cites="venables2002modern"><a href="#ref-venables2002modern" role="doc-biblioref">[12]</a></span>.</p></li>
-<li><p><a href="#def-durbin-watson-diagnostic">Durbin-Watson test</a>: tests for first-order serial <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> in regression residuals <span class="citation" data-cites="chatterjee2015regression kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, Ch. 8]</a></span>.</p></li>
+<li><p><a href="#def-durbin-watson-diagnostic">Durbin-Watson test</a>: tests for first-order serial <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> in regression residuals <span class="citation" data-cites="chatterjee2015regression kutner2005applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a>, <a href="#ref-chatterjee2015regression" role="doc-biblioref">[2, <span class="nocase">Ch. 8</span>]</a></span>.</p></li>
 <li><p><a href="#def-breusch-godfrey-diagnostic">Breusch-Godfrey test</a>: tests for higher-order serial correlation, and is more flexible than Durbin-Watson in many regression settings <span class="citation" data-cites="breusch1978testing godfrey1978testing"><a href="#ref-breusch1978testing" role="doc-biblioref">[9]</a>, <a href="#ref-godfrey1978testing" role="doc-biblioref">[10]</a></span>.</p></li>
 </ol>
 </div>
@@ -2384,7 +2414,7 @@ Figure&nbsp;5.3: <a href="../chapters/linear-model-diagnostics.html#def-resid-fi
 </div>
 </div>
 </div>
-<p>No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design <span class="citation" data-cites="kutner2005applied draper2014applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, Ch. 12]</a>, <a href="#ref-draper2014applied" role="doc-biblioref">[13, Ch. 7]</a></span>.</p>
+<p>No single diagnostic is definitive. In practice, we combine visual and formal diagnostics, and interpret them in the context of study design <span class="citation" data-cites="kutner2005applied draper2014applied"><a href="#ref-kutner2005applied" role="doc-biblioref">[1, <span class="nocase">Ch. 12</span>]</a>, <a href="#ref-draper2014applied" role="doc-biblioref">[13, <span class="nocase">Ch. 7</span>]</a></span>.</p>
 </section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-kutner2005applied" class="csl-entry" role="listitem">
@@ -2575,9 +2605,10 @@ function markCollapseTogglesExpanded(collapseEl) {
   });
 }
 
+// Returns whether it opened anything.
 function expandCollapsedAncestors(target) {
   if (!target) {
-    return;
+    return false;
   }
 
   const collapsedAncestors = [];
@@ -2599,6 +2630,8 @@ function expandCollapsedAncestors(target) {
 
     markCollapseTogglesExpanded(collapseEl);
   });
+
+  return collapsedAncestors.length > 0;
 }
 
 // Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
@@ -2614,6 +2647,12 @@ function legacyCounterTarget(id) {
   return autoTargets[Number(match[1]) - 1] || null;
 }
 
+let revealTimer = null;
+
+// The browser already lands a link to a heading or to an open box, and the
+// site's own styles say where. So scroll only for an equation, or for a target
+// that the browser could not reach because it was inside a closed box.
+// Centering every target put a long section's heading far above the window.
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
@@ -2635,10 +2674,15 @@ function revealEquationHashTarget() {
     return;
   }
 
-  expandCollapsedAncestors(target);
+  const opened = expandCollapsedAncestors(target);
+  const isEquation = target.classList.contains("equation-anchor-target");
+  if (!opened && !isEquation) {
+    return;
+  }
 
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
+  window.clearTimeout(revealTimer);
+  revealTimer = window.setTimeout(function () {
+    target.scrollIntoView({ block: isEquation ? "center" : "start" });
   }, 400);
 }
 
@@ -2658,6 +2702,9 @@ function ensureEquationAnchorStyles() {
     .equation-anchor {
       position: absolute;
       left: calc(-1 * var(--equation-anchor-offset));
+      /* An older site stylesheet may set the right offset too,
+         which would stretch the link over the equation. */
+      right: auto;
       top: 50%;
       transform: translateY(-50%);
       text-decoration: none;
@@ -2671,6 +2718,28 @@ function ensureEquationAnchorStyles() {
       width: 0.9em;
       height: 0.9em;
       vertical-align: -0.125em;
+    }
+    /* In a default or minimal callout, the text starts too close to the
+       colored border for the icon.
+       So in every callout the icon is smaller,
+       and the equation is indented 0.45em to make room for it.
+       The !important rules override the inline style copied from Quarto's
+       heading anchors, and the longer selector overrides the position that
+       slide themes give every link. */
+    .callout .equation-anchor-target {
+      padding-left: 0.45em;
+    }
+    .callout .equation-anchor-target .equation-anchor {
+      position: absolute;
+      left: 0.3em;
+      right: auto;
+      transform: translate(-100%, -50%);
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .callout .equation-anchor-icon {
+      width: 0.7em;
+      height: 0.7em;
     }
   `;
   document.head.appendChild(style);
@@ -2724,7 +2793,11 @@ window.addEventListener("load", function () {
   alignEquationAnchorsWithDefault();
   revealEquationHashTarget();
 });
-window.addEventListener("hashchange", revealEquationHashTarget);
+window.addEventListener("hashchange", function () {
+  // A new link cancels the scroll still waiting for the last one.
+  window.clearTimeout(revealTimer);
+  revealEquationHashTarget();
+});
 </script></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script>
   // Mobile within-chapter table of contents.
   //

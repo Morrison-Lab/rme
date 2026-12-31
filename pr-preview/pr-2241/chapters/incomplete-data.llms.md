@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -632,7 +632,7 @@ The simplest way to handle missing values is to leave out the people who have th
 
 > **NOTE:**
 >
-> **Theorem 4.1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2\]](#ref-mohan2021graphical), Corollary 1:
+> **Theorem 4.1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, Corollary 1\]](#ref-mohan2021graphical):
 >
 > $${{\mathbb{p}\mathopen{}\left(Y= y \mid X= x, C = 1\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
 > \tag{4.2}$$
@@ -646,7 +646,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > \\ &= \frac{{{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}
 > \\ &\quad \text{(conditional independence)}
 > \\ &= {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{4.3}$$
 
@@ -762,6 +762,56 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > ```
 >
 > Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is negative. [Theorem 4.2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+
+> **NOTE:**
+>
+> **Corollary 4.1 (The complete-case bias is a covariance of two conditional means if completeness depends only on the predictors)** In the setting of [Theorem 4.2](#thm-cc-mean-bias), suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the predictors matter:
+>
+> - the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ of the outcome
+> - the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) ${{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}$ of a [complete case](#def-complete-case)
+>
+> The mean outcome ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$ among the complete cases differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}$ of these two functions, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{{\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
+> \tag{4.7}$$
+
+> **NOTE:**
+>
+> *Proof*. The [law of total covariance](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov) splits the covariance in [Equation 4.5](#eq-cc-mean-bias):
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, C \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total covariance)}
+> \\ &= {\mathbb{E}\mathopen{}\left[0\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(conditional independence)}
+> \\ &= {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(the mean of 0 is 0)}
+> \\ &= {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(mean of an indicator)}
+> \end{aligned}
+> \tag{4.8}$$
+>
+> Substitute the last line into [Equation 4.5](#eq-cc-mean-bias).
+
+> **NOTE:**
+>
+> **Example 4.5 (The bias from the two baseline groups)**
+>
+> Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), the chance of a [complete case](#def-complete-case) depends only on the baseline group. The next chunk replaces each woman’s year 1 LDL by the mean of her group.
+>
+> Show R code
+>
+> ``` downlit
+> group_mean <- ave(hers_ldl$LDL1, hers_ldl$high_ldl)
+> cov_group <- mean(group_mean * pr_mar) - mean(group_mean) * mean(pr_mar)
+> bias_from_groups <- cov_group / mean(pr_mar)
+> stopifnot(abs(bias_from_groups - bias_from_covariance) < 1e-8)
+> bias_from_groups
+> #> [1] -5.71896
+> ```
+>
+> This [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) is the same number as in [Example 4.4](#exm-cc-mean-bias), as [Corollary 4.1](#cor-cc-mean-bias-mar) says. It is negative because the group with the larger mean has the smaller chance of a complete case. The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) and the bias would be 0 if the two groups had the same mean. They would also be 0 if the two groups had the same chance of a complete case.
 
 # 5 Checking the mechanism
 
@@ -939,7 +989,7 @@ Each recorded person can also stand for the people like them whose values are mi
 > \\ &= {\mathbb{E}\mathopen{}\left[\frac{\pi(X) \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
 > \\ &\quad \text{(mean of an indicator)}
 > \\ &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(} \pi(X)/\pi(X) = 1 \text{)}
 > \\ &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > \\ &\quad \text{(law of iterated expectations)}
 > \end{aligned}
@@ -1078,6 +1128,126 @@ Another approach fills in the missing values and then analyzes everyone.
 > >
 > > Figure 6.2: Year 1 LDL against baseline LDL, with each missing value [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression).
 
+> **NOTE:**
+>
+> **Theorem 6.3 (Imputing the conditional mean lowers the variance)** Suppose that the values of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [missing at random](#def-mar) given the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Let $R$ be the [observation indicator](#def-observation-indicator) of $Y$, and suppose that a value can be missing: ${\Pr\mathopen{}\left(R = 0\right)\mathclose{}} > 0$. Suppose that the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$ is positive for every value of $X$. Each missing value is [imputed](#def-imputation) by its [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$.
+>
+> Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the completed outcome $\tilde{Y}$ is smaller than the variance of $Y$. The [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) them is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(R = 0\right)\mathclose{}}$ of a missing value times the mean conditional variance among the missing values:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} - {\operatorname{Var}\mathopen{}\left(\tilde{Y}\right)\mathclose{}} = {\Pr\mathopen{}\left(R = 0\right)\mathclose{}} {{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \mid R = 0\right]\mathclose{}}} \tag{6.7}$$
+
+> **NOTE:**
+>
+> *Proof*. [Definition 2.3](#def-mar) says that $R$ and $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) $X$. Therefore, $R$ changes neither the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) nor the [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of $Y$ given $X$. Compare the recorded values with the [imputed](#def-imputation) ones:
+>
+> - **If** $R = 1$: the completed value $\tilde{Y}$ is $Y$. Given $X$, its mean is ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}$.
+> - **If** $R = 0$: the completed value $\tilde{Y}$ is ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$. Given $X$, it is a constant, so its mean is ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ and its variance is 0.
+>
+> For both values of $R$:
+>
+> $${{\mathbb{E}\mathopen{}\left[\tilde{Y} \mid X, R\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}} \tag{6.8}$$
+>
+> $${{\operatorname{Var}\mathopen{}\left(\tilde{Y} \mid X, R\right)\mathclose{}}} = R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \tag{6.9}$$
+>
+> The [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance), given $X$ and $R$, gives the variance of the completed [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\tilde{Y}\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\tilde{Y} \mid X, R\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\tilde{Y} \mid X, R\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total variance)}
+> \\ &= {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(substitute both conditional moments)}
+> \end{aligned}
+> \tag{6.10}$$
+>
+> The same law, given $X$ alone, gives the variance of the outcome:
+>
+> $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}} \tag{6.11}$$
+>
+> Subtract [Equation 6.10](#eq-prf-single-completed) from [Equation 6.11](#eq-prf-single-outcome):
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} - {\operatorname{Var}\mathopen{}\left(\tilde{Y}\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad - \mathopen{}\left({\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(substitute both variances)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(distribute the minus sign)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(subtract the equal terms)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} - R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(1 - R\right)\mathclose{} {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus an indicator, not a deviation -->
+> \\ &\quad \text{(factor out the conditional variance)}
+> \end{aligned}
+> \tag{6.12}$$
+>
+> The factor $1 - R$ is 1 for a missing value and 0 for a recorded one. The [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), given $R$, splits that mean into those two groups:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\mathopen{}\left(1 - R\right)\mathclose{} {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus an indicator, not a deviation -->
+> \\ &\quad = {\Pr\mathopen{}\left(R = 0\right)\mathclose{}} {{\mathbb{E}\mathopen{}\left[1 \cdot {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \mid R = 0\right]\mathclose{}}}
+> \\ &\qquad + {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {{\mathbb{E}\mathopen{}\left[0 \cdot {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \mid R = 1\right]\mathclose{}}}
+> \\ &\qquad \text{(law of iterated expectations)}
+> \\ &\quad = {\Pr\mathopen{}\left(R = 0\right)\mathclose{}} {{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \mid R = 0\right]\mathclose{}}} + {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \cdot 0
+> \\ &\qquad \text{(multiply by 1 and by 0)}
+> \\ &\quad = {\Pr\mathopen{}\left(R = 0\right)\mathclose{}} {{\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} \mid R = 0\right]\mathclose{}}}
+> \\ &\qquad \text{(adding 0)}
+> \end{aligned}
+> \tag{6.13}$$
+>
+> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(R = 0\right)\mathclose{}}$ is positive. The other factor is the mean of a positive quantity, so it is positive too. The completed outcome therefore has the smaller variance.
+
+> **NOTE:**
+>
+> **Example 6.5 (The spread that single imputation loses in the HERS data)**
+>
+> [Example 6.4](#exm-single-imputation) [imputes](#def-imputation) the hidden year 1 LDL values by their [predicted values](../chapters/Linear-models-overview.llms.md#def-predicted-value). Those [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) in [Theorem 6.3](#thm-single-imputation-variance).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > n_women_sim <- nrow(hers_sim)
+> > is_hidden <- !hers_sim$observed
+> > n_women_hidden <- sum(is_hidden)
+> > share_hidden <- n_women_hidden / n_women_sim
+> > squared_errors <- (hers_sim$LDL1_full - ldl_predicted)^2
+> > hidden_variance <- mean(squared_errors[is_hidden])
+> > recorded_variance <- mean(squared_errors[hers_sim$observed])
+> > is_high <- hers_sim$high_ldl == 1
+> > high_variance <- mean(squared_errors[is_high])
+> > low_variance <- mean(squared_errors[!is_high])
+> > variance_full <- var(hers_sim$LDL1_full)
+> > variance_from_theorem <- variance_full - share_hidden * hidden_variance
+> > sd_full <- sd(hers_sim$LDL1_full)
+> > sd_completed <- sd(ldl_single)
+> > sd_from_theorem <- sqrt(variance_from_theorem)
+> > sd_gap <- abs(sd_completed - sd_from_theorem)
+> > spread_headings <- c("Year 1 LDL values", "Standard deviation (mg/dL)")
+> > tibble::tribble(
+> >   ~values, ~spread,
+> >   "All values", sd_full,
+> >   "Recorded and imputed values", sd_completed,
+> >   "Recorded and imputed values, from the theorem", sd_from_theorem
+> > ) |>
+> >   knitr::kable(digits = 1, col.names = spread_headings)
+> > ```
+> >
+> > | Year 1 LDL values                             | Standard deviation (mg/dL) |
+> > |:----------------------------------------------|---------------------------:|
+> > | All values                                    |                       39.0 |
+> > | Recorded and imputed values                   |                       31.6 |
+> > | Recorded and imputed values, from the theorem |                       32.5 |
+> >
+> > Table 6.1: [Standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) of year 1 LDL among the HERS women, before some values are hidden and after each hidden value is [imputed](#def-imputation) by its [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value).
+>
+> We know the hidden values here, so the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of their [squared prediction errors](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-squared-prediction-error) estimates the mean [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) among them: 1181. Of the 2597 women, 1025 have a hidden value. [Equation 6.7](#eq-single-imputation-variance), with the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of all the values in place of ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$, gives the third [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) in [Table 6.1](#tbl-single-imputation-variance). That value is within 0.9 mg/dL of the second one, which comes from the completed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+>
+> In this example, the recorded values alone understate how much [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is lost. Their average squared prediction error is only 867. Women with a baseline LDL above the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) are hidden more often, and their year 1 values are more variable: their average squared prediction error is 1267, compared with 718 for the other women.
+
 ## 6.4 Multiple imputation
 
 Repeating the [imputation](#def-imputation) shows how much the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) depend on the values that were filled in.
@@ -1097,11 +1267,11 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > Let $\hat{\Delta}_1, \ldots, \hat{\Delta}_M$ be the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\Delta$ from the $M$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of a [multiple imputation](#def-multiple-imputation). The **pooled estimate** is their average [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$\bar{\Delta} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} \hat{\Delta}_k
-> \tag{6.7}$$
+> \tag{6.14}$$
 
 > **NOTE:**
 >
-> **Example 6.5 (Body mass index and blood pressure in HERS)**
+> **Example 6.6 (Body mass index and blood pressure in HERS)**
 >
 > Vittinghoff et al. [\[1, Sec. 11.5\]](#ref-vittinghoff2e) model blood pressure in HERS. They use $M = 5$ [imputations](#def-multiple-imputation) of missing glucose values, and report five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for body mass index with their [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error):
 >
@@ -1124,13 +1294,13 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > Let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) from completed [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $k$ of a [multiple imputation](#def-multiple-imputation). The **within-imputation variance** is the average of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$W \stackrel{\text{def}}{=}\frac{1}{M}\sum_{k=1}^{M} {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\Delta}_k\right)\mathclose{}}^2
-> \tag{6.8}$$
+> \tag{6.15}$$
 
 > **NOTE:**
 >
-> **Example 6.6 (Within-imputation variance for body mass index)**
+> **Example 6.7 (Within-imputation variance for body mass index)**
 >
-> For the five analyses in [Example 6.5](#exm-pooled-estimate),
+> For the five analyses in [Example 6.6](#exm-pooled-estimate),
 >
 > Show R code
 >
@@ -1149,13 +1319,13 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > The **between-imputation variance** is the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the $M$ [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) around the [pooled estimate](#def-pooled-estimate) $\bar{\Delta}$ [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$B \stackrel{\text{def}}{=}\frac{1}{M - 1} {\sum_{k=1}^{M} \mathopen{}\left(\hat{\Delta}_k - \bar{\Delta}\right)\mathclose{}}^2
-> \tag{6.9}$$
+> \tag{6.16}$$
 
 > **NOTE:**
 >
-> **Example 6.7 (Between-imputation variance for body mass index)**
+> **Example 6.8 (Between-imputation variance for body mass index)**
 >
-> For the five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 6.5](#exm-pooled-estimate),
+> For the five [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in [Example 6.6](#exm-pooled-estimate),
 >
 > Show R code
 >
@@ -1165,7 +1335,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > #> [1] 3.07e-05
 > ```
 >
-> so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 6.6](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
+> so the [between-imputation variance](#def-between-variance) is $B = 0.000031$. It is much smaller than the [within-imputation variance](#def-within-variance) in [Example 6.7](#exm-within-variance), so not knowing the missing glucose values adds little uncertainty to this coefficient.
 
 > **NOTE:**
 >
@@ -1174,15 +1344,15 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > Let $\bar{\Delta}$ be the [pooled estimate](#def-pooled-estimate) from $M$ [imputations](#def-imputation). The **total variance of a pooled estimate** combines the [within-imputation variance](#def-within-variance) $W$ and the [between-imputation variance](#def-between-variance) $B$ [\[10, Sec. 3.8\]](#ref-rms2e):
 >
 > $$T \stackrel{\text{def}}{=}W + \frac{M + 1}{M} B
-> \tag{6.10}$$
+> \tag{6.17}$$
 >
 > The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) $\sqrt{T}$ is the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\bar{\Delta}$.
 
 > **NOTE:**
 >
-> **Example 6.8 (Standard error for body mass index)**
+> **Example 6.9 (Standard error for body mass index)**
 >
-> From [Example 6.6](#exm-within-variance) and [Example 6.7](#exm-between-variance),
+> From [Example 6.7](#exm-within-variance) and [Example 6.8](#exm-between-variance),
 >
 > Show R code
 >
@@ -1198,7 +1368,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Example 6.9 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 6.4](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
+> **Example 6.10 (Multiple imputation of year 1 LDL)** We [impute](#def-multiple-imputation) the hidden year 1 values $M = 20$ times from the [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in [Example 6.4](#exm-single-imputation). Each [imputation](#def-imputation) draws two kinds of [random values](https://morrison-lab.github.io/pds/notation.html#def-random):
 >
 > - new values of the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error) and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), because we only have [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of them
 > - a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) for each woman, because her value wouldn’t fall exactly on the line
@@ -1287,7 +1457,103 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> **Theorem 6.3 (Imputing a predictor without the outcome shrinks its slope)**
+> **Theorem 6.4 (Stopping at** $M$ imputations adds the between-imputation variance divided by $M$) Let $\mathbf{D}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the recorded [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Suppose that the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\Delta}_1, \ldots, \hat{\Delta}_M$ from $M \ge 2$ completed [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) given $\mathbf{D}$, with a finite [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). Let $B$ be the [between-imputation variance](#def-between-variance), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[B\right]\mathclose{}}$. Then the variance of the [pooled estimate](#def-pooled-estimate) $\bar{\Delta}$ is the variance of the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}$ of one estimate, plus ${\mathbb{E}\mathopen{}\left[B\right]\mathclose{}}$ divided by $M$:
+>
+> $${\operatorname{Var}\mathopen{}\left(\bar{\Delta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + \frac{{\mathbb{E}\mathopen{}\left[B\right]\mathclose{}}}{M}
+> \tag{6.18}$$
+
+> **NOTE:**
+>
+> *Proof*. Given $\mathbf{D}$, the [pooled estimate](#def-pooled-estimate) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of $M$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) values. [Corollary 2 in Limit theorems (Probability for Data Science)](https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments) gives its [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) and its [conditional variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance):
+>
+> $${{\mathbb{E}\mathopen{}\left[\bar{\Delta} \mid\mathbf{D}\right]\mathclose{}}} = {{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}
+> \tag{6.19}$$
+>
+> $${{\operatorname{Var}\mathopen{}\left(\bar{\Delta} \mid\mathbf{D}\right)\mathclose{}}} = \frac{1}{M} {{\operatorname{Var}\mathopen{}\left(\hat{\Delta}_1 \mid\mathbf{D}\right)\mathclose{}}}
+> \tag{6.20}$$
+>
+> [Definition 6.6](#def-between-variance) makes $B$ the [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of the same $M$ values. A sample variance is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased), as [Example 12 in Estimation (Statistics for Data Science)](https://morrison-lab.github.io/sds/estimation.html#exm-biased-variance-mle) shows:
+>
+> $${{\mathbb{E}\mathopen{}\left[B \mid\mathbf{D}\right]\mathclose{}}} = {{\operatorname{Var}\mathopen{}\left(\hat{\Delta}_1 \mid\mathbf{D}\right)\mathclose{}}}
+> \tag{6.21}$$
+>
+> The [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance) combines these pieces:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\bar{\Delta}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\bar{\Delta} \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\bar{\Delta} \mid\mathbf{D}\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(law of total variance)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\bar{\Delta} \mid\mathbf{D}\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(substitute the conditional mean)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + {\mathbb{E}\mathopen{}\left[\frac{1}{M} {{\operatorname{Var}\mathopen{}\left(\hat{\Delta}_1 \mid\mathbf{D}\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(substitute the conditional variance)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + \frac{1}{M} {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(\hat{\Delta}_1 \mid\mathbf{D}\right)\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(} 1 / M \text{ is constant)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + \frac{1}{M} {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[B \mid\mathbf{D}\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(} B \text{ is unbiased given } \mathbf{D} \text{)}
+> \\ &= {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\Delta}_1 \mid\mathbf{D}\right]\mathclose{}}}\right)\mathclose{}} + \frac{1}{M} {\mathbb{E}\mathopen{}\left[B\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \end{aligned}
+> \tag{6.22}$$
+
+> **NOTE:**
+>
+> **Example 6.11 (Changing the number of imputations of year 1 LDL)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > ldl_within <- mean(completed_ses^2)
+> > ldl_between <- var(completed_means)
+> > ldl_limit_se <- sqrt(ldl_within + ldl_between)
+> > finite_imputations <- tibble::tribble(
+> >   ~shown, ~imputations,
+> >   "2", 2,
+> >   "5", 5,
+> >   "20", 20,
+> >   "100", 100,
+> >   "infinitely many", Inf
+> > ) |>
+> >   dplyr::mutate(
+> >     added = ldl_between / imputations,
+> >     se = sqrt(ldl_within + ldl_between + added),
+> >     excess = se / ldl_limit_se - 1
+> >   )
+> > twenty_se <- finite_imputations$se[finite_imputations$imputations == 20]
+> > stopifnot(abs(twenty_se - ldl_pooled[["se"]]) < 1e-8)
+> > extra_two <- finite_imputations$excess[finite_imputations$imputations == 2]
+> > extra_twenty <- finite_imputations$excess[finite_imputations$imputations == 20]
+> > finite_columns <- c("Imputations", "$B / M$", "Standard error")
+> > finite_imputations |>
+> >   dplyr::select(shown, added, se) |>
+> >   knitr::kable(digits = 3, col.names = finite_columns, align = "lrr")
+> > ```
+> >
+> > | Imputations     | $B / M$ | Standard error |
+> > |:----------------|--------:|---------------:|
+> > | 2               |   0.116 |          0.932 |
+> > | 5               |   0.046 |          0.894 |
+> > | 20              |   0.012 |          0.874 |
+> > | 100             |   0.002 |          0.869 |
+> > | infinitely many |   0.000 |          0.868 |
+> >
+> > Table 6.2: Part of the [total variance](#def-pooled-total-variance) that comes from the number of [imputations](#def-imputation), and the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of mean year 1 LDL (mg/dL).
+>
+> The [total variance](#def-pooled-total-variance) has the same two parts as the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Theorem 6.4](#thm-finite-imputations):
+>
+> $$T = \mathopen{}\left(W + B\right)\mathclose{} + \frac{B}{M}
+> \tag{6.23}$$
+>
+> - The part $W + B$ would remain with infinitely many [imputations](#def-imputation).
+> - The part $B / M$ is the variance that stopping at $M$ imputations adds.
+>
+> [Table 6.2](#tbl-finite-imputations) keeps the values of $W$ and $B$ from the 20 imputations in [Example 6.10](#exm-multiple-imputation), and changes only $M$. Two imputations would give a [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) 7.4% larger than infinitely many. Twenty give one that is 0.8% larger, so more imputations would hardly shorten the [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+
+> **NOTE:**
+>
+> **Theorem 6.5 (Imputing a predictor without the outcome shrinks its slope)**
 >
 > Suppose that a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ has values [missing completely at random](#def-mcar), and that its [observation indicator](#def-observation-indicator) is $R$. Suppose that each missing value is [imputed](#def-imputation) by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw $Z$ with these properties:
 >
@@ -1296,7 +1562,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > Then the [population least squares slope](../chapters/causal-inference.llms.md#def-population-slope) of $Y$ on the completed predictor $\tilde{X}$ is the [slope of](../chapters/causal-inference.llms.md#def-population-slope) $Y$ on $X$ times the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(R = 1\right)\mathclose{}}$ that $X$ is recorded:
 >
-> $$\beta_{\tilde{X}} = {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X \tag{6.11}$$
+> $$\beta_{\tilde{X}} = {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X \tag{6.24}$$
 
 > **NOTE:**
 >
@@ -1307,9 +1573,9 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > For both values of $R$:
 >
-> $${{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \tag{6.12}$$
+> $${{\mathbb{E}\mathopen{}\left[\tilde{X} \mid R\right]\mathclose{}}} = {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \tag{6.25}$$
 >
-> $${{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{6.13}$$
+> $${{\operatorname{Var}\mathopen{}\left(\tilde{X} \mid R\right)\mathclose{}}} = {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \tag{6.26}$$
 >
 > The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) with the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) depends on $R$:
 >
@@ -1318,7 +1584,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 >
 > The product of $R$ and ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ is right for both values:
 >
-> $${{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}} = R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} \tag{6.14}$$
+> $${{\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y \mid R\right)\mathclose{}}} = R {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}} \tag{6.27}$$
 >
 > The completed [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has the same variance as $X$:
 >
@@ -1335,9 +1601,9 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > \\ &= {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
 > \\ &\quad \text{(adding 0)}
 > \end{aligned}
-> \tag{6.15}$$
+> \tag{6.28}$$
 >
-> [Equation 6.15](#eq-prf-impute-total-var) uses the [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance), [Equation 6.12](#eq-prf-impute-mean), and [Equation 6.13](#eq-prf-impute-var). The [law of total covariance](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov), [Equation 6.12](#eq-prf-impute-mean), and [Equation 6.14](#eq-prf-impute-cov) give the covariance:
+> [Equation 6.28](#eq-prf-impute-total-var) uses the [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance), [Equation 6.25](#eq-prf-impute-mean), and [Equation 6.26](#eq-prf-impute-var). The [law of total covariance](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov), [Equation 6.25](#eq-prf-impute-mean), and [Equation 6.27](#eq-prf-impute-cov) give the covariance:
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(\tilde{X}, Y\right)\mathclose{}}
@@ -1355,7 +1621,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > \\ &= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} {\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
 > \\ &\quad \text{(expectation of an indicator)}
 > \end{aligned}
-> \tag{6.16}$$
+> \tag{6.29}$$
 >
 > Divide the covariance by the variance:
 >
@@ -1370,28 +1636,28 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > \\ &= {\Pr\mathopen{}\left(R = 1\right)\mathclose{}} \beta_X
 > \\ &\quad \text{(definition of the slope)}
 > \end{aligned}
-> \tag{6.17}$$
+> \tag{6.30}$$
 
 > **NOTE:**
 >
-> **Theorem 6.4 (Imputing a predictor from its distribution given the outcome keeps its slope)** Suppose that a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ has values [missing completely at random](#def-mcar), and that its [observation indicator](#def-observation-indicator) is $R$. Suppose that each missing value is [imputed](#def-imputation) by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw $Z$ from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $X$ given that person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$:
+> **Theorem 6.6 (Imputing a predictor from its distribution given the outcome keeps its slope)** Suppose that a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ has values [missing completely at random](#def-mcar), and that its [observation indicator](#def-observation-indicator) is $R$. Suppose that each missing value is [imputed](#def-imputation) by a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw $Z$ from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $X$ given that person’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$:
 >
-> $${{\mathbb{p}\mathopen{}\left(Z = x \mid Y= y, R = 0\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.18}$$
+> $${{\mathbb{p}\mathopen{}\left(Z = x \mid Y= y, R = 0\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.31}$$
 >
 > Then the [population least squares slope](../chapters/causal-inference.llms.md#def-population-slope) of $Y$ on the completed predictor $\tilde{X}$ is the [slope of](../chapters/causal-inference.llms.md#def-population-slope) $Y$ on $X$:
 >
-> $$\beta_{\tilde{X}} = \beta_X \tag{6.19}$$
+> $$\beta_{\tilde{X}} = \beta_X \tag{6.32}$$
 
 > **NOTE:**
 >
 > *Proof*. Because values are [missing completely at random](#def-mcar), $R$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [pair](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $X$ and $Y$. Find the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of the completed [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) given the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), in the recorded and the [imputed](#def-imputation) values:
 >
 > - **If** $R = 1$: the completed value $\tilde{X}$ is $X$, and $R$ is independent of $X$ and $Y$, so the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is ${{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}}$.
-> - **If** $R = 0$: the completed value $\tilde{X}$ is $Z$, and [Equation 6.18](#eq-impute-draw-given-outcome) gives the same distribution.
+> - **If** $R = 0$: the completed value $\tilde{X}$ is $Z$, and [Equation 6.31](#eq-impute-draw-given-outcome) gives the same distribution.
 >
 > Both values of $R$ give the same distribution. The distribution given the outcome alone is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of those two equal distributions, so it is the same as well:
 >
-> $${{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.20}$$
+> $${{\mathbb{p}\mathopen{}\left(\tilde{X} = x \mid Y= y\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(X= x \mid Y= y\right)\mathclose{}}} \tag{6.33}$$
 >
 > Multiply by the distribution of the outcome to get the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution):
 >
@@ -1404,13 +1670,13 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > \\ &= {\mathbb{p}\mathopen{}\left(X= x, Y= y\right)\mathclose{}}
 > \\ &\quad \text{(multiplication rule)}
 > \end{aligned}
-> \tag{6.21}$$
+> \tag{6.34}$$
 >
 > The pair $\tilde{X}$ and $Y$ has the same joint distribution as the pair $X$ and $Y$. The two pairs therefore have the same [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the two predictors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The [slope](../chapters/causal-inference.llms.md#def-population-slope) divides the covariance by the variance, so the two slopes are equal.
 
 > **NOTE:**
 >
-> **Example 6.10 (Imputing baseline LDL with and without year 1 LDL)**
+> **Example 6.12 (Imputing baseline LDL with and without year 1 LDL)**
 >
 > > **NOTE:**
 > >
@@ -1465,18 +1731,18 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 > > | Imputed without the outcome | 0.368 |
 > > | Imputed with the outcome    | 0.612 |
 > >
-> > Table 6.1: [Slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL among the HERS women with both values, with all the values and after two ways to [impute](#def-imputation) hidden baseline values.
+> > Table 6.3: [Slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL among the HERS women with both values, with all the values and after two ways to [impute](#def-imputation) hidden baseline values.
 >
 > We hide each woman’s baseline LDL with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.4, whatever her two LDL values are, so the values are [missing completely at random](#def-mcar). The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is year 1 LDL. We [impute](#def-imputation) the hidden values in two ways:
 >
 > - **Without the outcome**: draw one of the recorded baseline values [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
 > - **With the outcome**: fit a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) of baseline LDL on year 1 LDL to the recorded values, and add a [random](https://morrison-lab.github.io/pds/notation.html#def-random) draw from a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) to each woman’s [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value). The draw has mean 0, and its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) is the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error).
 >
-> [Table 6.1](#tbl-impute-slopes) shows the [slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL, averaged over 500 repetitions. According to [Theorem 6.3](#thm-impute-without-outcome), the draws without the outcome multiply the [slope](../chapters/causal-inference.llms.md#def-population-slope) by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recording a value: 0.6 times 0.611 is 0.367. According to [Theorem 6.4](#thm-impute-with-outcome), the draws with the outcome keep the slope if they come from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of the hidden value given year 1 LDL. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) only approximates that condition. The [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in the table are within 0.001 of what [Theorem 6.3](#thm-impute-without-outcome) and [Theorem 6.4](#thm-impute-with-outcome) give.
+> [Table 6.3](#tbl-impute-slopes) shows the [slope](../chapters/causal-inference.llms.md#def-population-slope) of year 1 LDL on baseline LDL, averaged over 500 repetitions. According to [Theorem 6.5](#thm-impute-without-outcome), the draws without the outcome multiply the [slope](../chapters/causal-inference.llms.md#def-population-slope) by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recording a value: 0.6 times 0.611 is 0.367. According to [Theorem 6.6](#thm-impute-with-outcome), the draws with the outcome keep the slope if they come from the [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of the hidden value given year 1 LDL. The [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) only approximates that condition. The [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) in the table are within 0.001 of what [Theorem 6.5](#thm-impute-without-outcome) and [Theorem 6.6](#thm-impute-with-outcome) give.
 
 > **NOTE:**
 >
-> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, p. 447\]](#ref-vittinghoff2e). [Theorem 6.3](#thm-impute-without-outcome) gives the size of that bias for one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with values [missing completely at random](#def-mcar).
+> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, p. 447\]](#ref-vittinghoff2e). [Theorem 6.5](#thm-impute-without-outcome) gives the size of that bias for one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with values [missing completely at random](#def-mcar).
 
 When several variables have missing values, each one can have its own [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that [imputes](#def-imputation) it from the others. The models take turns until the imputed values settle down [\[1, Sec. 11.5.2.1\]](#ref-vittinghoff2e). The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations, and computes the [pooled estimate](#def-pooled-estimate).
 
@@ -1501,11 +1767,11 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > Y& \text{if } R = 1 \\
 > Z + \delta & \text{if } R = 0
 > \end{cases}
-> \tag{6.22}$$
+> \tag{6.35}$$
 
 > **NOTE:**
 >
-> **Example 6.11 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
+> **Example 6.13 (The effect of hormone therapy on LDL in HERS)** We now [impute](#def-multiple-imputation) the values that HERS really failed to record. We [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) in mean year 1 LDL between the hormone therapy arm and the placebo arm, adjusted for baseline LDL, among the women with a baseline value. Perhaps the women in the hormone therapy arm who missed the visit had stopped their pills, so their year 1 LDL was higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). This [sensitivity analysis](#def-mar-sensitivity-analysis) therefore adds $\delta$ to the [imputed](#def-imputation) values in that arm, and 0 to the imputed values in the placebo arm.
 >
 > Show R code
 >
@@ -1566,15 +1832,15 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 
 > **NOTE:**
 >
-> **Theorem 6.5 (A delta adjustment moves a mean by the missing share of the added amount)** Suppose that $m$ of the $n$ people in a group have a missing [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and that an [imputation](#def-imputation) fills in those $m$ values. Let ${{\bar{y}}_{0}}$ be the group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) after the imputation, and let ${{\bar{y}}_{\delta}}$ be its mean after a [delta adjustment](#def-delta-adjustment) also adds $\delta$ to each [imputed](#def-imputation) value. The adjustment moves the mean ${{\bar{y}}_{0}}$ by $\delta$ times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group with a missing outcome:
+> **Theorem 6.7 (A delta adjustment moves a mean by the missing share of the added amount)** Suppose that $m$ of the $n$ people in a group have a missing [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), and that an [imputation](#def-imputation) fills in those $m$ values. Let ${{\bar{y}}_{0}}$ be the group’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) after the imputation, and let ${{\bar{y}}_{\delta}}$ be its mean after a [delta adjustment](#def-delta-adjustment) also adds $\delta$ to each [imputed](#def-imputation) value. The adjustment moves the mean ${{\bar{y}}_{0}}$ by $\delta$ times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the group with a missing outcome:
 >
-> $${{\bar{y}}_{\delta}} = {{\bar{y}}_{0}} + \delta \frac{m}{n} \tag{6.23}$$
+> $${{\bar{y}}_{\delta}} = {{\bar{y}}_{0}} + \delta \frac{m}{n} \tag{6.36}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $r_i$ be 1 if person $i$’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is recorded and 0 if it is missing. Let $y_{i0}$ be person $i$’s value after the [imputation](#def-imputation), and let $y_{i\delta}$ be their value after the [delta adjustment](#def-delta-adjustment). The adjustment adds $\delta$ if $r_i = 0$ and adds nothing if $r_i = 1$:
 >
-> $$y_{i\delta} = y_{i0} + (1 - r_i) \delta \tag{6.24}$$
+> $$y_{i\delta} = y_{i0} + (1 - r_i) \delta \tag{6.37}$$
 >
 > Average over the group:
 >
@@ -1593,11 +1859,11 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > \\ &= {{\bar{y}}_{0}} + \delta \frac{m}{n}
 > \\ &\quad \text{(} m \text{ people have } r_i = 0 \text{)}
 > \end{aligned}
-> \tag{6.25}$$
+> \tag{6.38}$$
 
 > **NOTE:**
 >
-> **Example 6.12 (The added amount that would remove the effect in HERS)**
+> **Example 6.14 (The added amount that would remove the effect in HERS)**
 >
 > > **NOTE:**
 > >
@@ -1642,11 +1908,11 @@ The corrections so far assume that values are [missing at random](#def-mar), and
 > > |          50.0 |                128.1 |          140 |      -12.0 |
 > > |         232.5 |                140.0 |          140 |        0.0 |
 > >
-> > Table 6.2: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL in each arm of HERS (mg/dL), averaged over the [imputations](#def-imputation), for three amounts added to the [imputed](#def-imputation) values in the hormone therapy arm.
+> > Table 6.4: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) year 1 LDL in each arm of HERS (mg/dL), averaged over the [imputations](#def-imputation), for three amounts added to the [imputed](#def-imputation) values in the hormone therapy arm.
 >
-> [Table 6.2](#tbl-delta-shift) uses the same [imputations](#def-imputation) as [Example 6.11](#exm-delta-adjustment), without the adjustment for baseline LDL. The hormone therapy arm has 90 missing values among its 1,373 women. According to [Theorem 6.5](#thm-delta-shift), adding 50 mg/dL to those values moves the arm’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) by 50 mg/dL times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing, which is 3.3 mg/dL. The placebo arm keeps its mean, so the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the arms moves by the same amount.
+> [Table 6.4](#tbl-delta-shift) uses the same [imputations](#def-imputation) as [Example 6.13](#exm-delta-adjustment), without the adjustment for baseline LDL. The hormone therapy arm has 90 missing values among its 1,373 women. According to [Theorem 6.7](#thm-delta-shift), adding 50 mg/dL to those values moves the arm’s [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) by 50 mg/dL times the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing, which is 3.3 mg/dL. The placebo arm keeps its mean, so the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the arms moves by the same amount.
 >
-> [Theorem 6.5](#thm-delta-shift) also gives the $\delta$ that would make the difference 0. It is the size of the difference at $\delta = 0$, divided by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing: 15.2 / 0.0655, or about 233 mg/dL. The women with missing values would need a mean year 1 LDL that much higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). The mean of the recorded values in that arm is only 125 mg/dL, so the missing values are not a plausible explanation for the whole effect.
+> [Theorem 6.7](#thm-delta-shift) also gives the $\delta$ that would make the difference 0. It is the size of the difference at $\delta = 0$, divided by the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) missing: 15.2 / 0.0655, or about 233 mg/dL. The women with missing values would need a mean year 1 LDL that much higher than the model [predicts](../chapters/Linear-models-overview.llms.md#def-predicted-value). The mean of the recorded values in that arm is only 125 mg/dL, so the missing values are not a plausible explanation for the whole effect.
 
 > **NOTE:**
 >

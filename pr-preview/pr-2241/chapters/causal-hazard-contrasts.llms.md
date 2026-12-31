@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -372,18 +372,18 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > \end{aligned}
 > \tag{3.4}$$
 >
-> The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$, so it cancels:
+> The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$, so it does not affect the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
 >
 > $$\begin{aligned}
 > \text{ϙ}_{{\mathbb{h}}}^*(t)
 > &= \frac{{\mathbb{h}}_1^*(t)}{{\mathbb{h}}_0^*(t)}
-> && \text{(definition)}
+> \\ &\quad \text{(definition of the causal hazard ratio)}
 > \\
 > &= \frac{g_1(t) \, {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}}}{g_0(t) \, {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}}}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute the two mean hazards)}
 > \\
 > &= \frac{g_1(t)}{g_0(t)}
-> && \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{3.5}$$
 
@@ -429,16 +429,16 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(gamma integral)}
 > \\
 > &= \frac{r^r}{\mathopen{}\left(r + G_a(t)\right)\mathclose{}^r}
-> && \text{(cancel)}
+> && \text{(divide by } \Gamma(r) \text{)}
 > \\
 > &= \mathopen{}\left(\frac{r}{r + G_a(t)}\right)\mathclose{}^r
 > && \text{(one power)}
 > \\
 > &= \mathopen{}\left(\frac{1/\phi}{1/\phi + G_a(t)}\right)\mathclose{}^{1/\phi}
-> && (r = 1/\phi)
+> && \text{(substitute } r = 1/\phi \text{)}
 > \\
 > &= \mathopen{}\left(\frac{1}{1 + \phi \, G_a(t)}\right)\mathclose{}^{1/\phi}
-> && (\times \phi / \phi)
+> && \text{(multiply top and bottom by } \phi \text{)}
 > \\
 > &= \mathopen{}\left(1 + \phi \, G_a(t)\right)\mathclose{}^{-1/\phi}
 > && \text{(reciprocal)}
@@ -459,7 +459,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(log of a power)}
 > \\
 > &= \frac{1}{\phi} {\operatorname{log}\mathopen{}\left\{1 + \phi \, G_a(t)\right\}\mathclose{}}
-> && \text{(cancel signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{3.8}$$
 >
@@ -467,7 +467,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > $$\begin{aligned}
 > \phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{1 + \phi \, G_a(t)\right\}\mathclose{}}
-> && (\times \phi)
+> && \text{(multiply by } \phi \text{)}
 > \\
 > {\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}} &= 1 + \phi \, G_a(t)
 > && \text{(exponentiate)}
@@ -476,7 +476,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(subtract 1)}
 > \\
 > \frac{{\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}} - 1}{\phi} &= G_a(t)
-> && (\div \phi)
+> && \text{(divide by } \phi \text{)}
 > \end{aligned}
 > \tag{3.9}$$
 >
@@ -491,7 +491,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(chain rule)}
 > \\
 > &= {{\mathbb{h}}\mathopen{}\left(t \mid a\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(cancel } \phi)
+> && \text{(} \phi / \phi = 1 \text{)}
 > \end{aligned}
 > \tag{3.10}$$
 >
@@ -509,7 +509,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(subtract powers)}
 > \\
 > &= \frac{{{\mathbb{h}}\mathopen{}\left(t \mid 1\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid 0\right)\mathclose{}}} \cdot {\operatorname{exp}\mathopen{}\left\{\phi \mathopen{}\left[{{\mathbb{H}}\mathopen{}\left(t \mid 1\right)\mathclose{}} - {{\mathbb{H}}\mathopen{}\left(t \mid 0\right)\mathclose{}}\right]\mathclose{}\right\}\mathclose{}}
-> && \text{(factor out } \phi)
+> && \text{(factor out } \phi \text{)}
 > \end{aligned}
 > \tag{3.11}$$
 
@@ -642,7 +642,8 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > The first step is [the relation between survival and hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz). Then, for $a = 0$ and for $a = 1$,
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = a\right)\mathclose{}}}
+> &{{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = a\right)\mathclose{}}}
+> \\
 > &= \frac{{{\Pr\mathopen{}\left(Z = z \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = z\right)\mathclose{}}}}
 > {\sum_{k=1}^{K} {{\Pr\mathopen{}\left(Z = k \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = k\right)\mathclose{}}}}
 > \\ &\quad \text{(Bayes' theorem)}
@@ -661,11 +662,11 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
 > {{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, \sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
-> \\ &\quad \text{(factor out)}
+> \\ &\quad \text{(factor } {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \text{ out of the sum)}
 > \\
 > &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
 > {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{4.4}$$
 >
@@ -707,13 +708,14 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same for $a = 1$ and $a = 0$, so it cancels when we subtract:
 >
 > $$\begin{aligned}
-> {{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}}
+> &{{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}}
+> \\
 > &= \mathopen{}\left\{\psi(t) \cdot 1 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
 > - \mathopen{}\left\{\psi(t) \cdot 0 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
 > \\ &\quad \text{(substitute)}
 > \\
 > &= \psi(t) \cdot 1 - \psi(t) \cdot 0
-> \\ &\quad \text{(cancel the sums)}
+> \\ &\quad \text{(subtract the shared sum)}
 > \\
 > &= \psi(t)
 > \\ &\quad \text{(simplify)}
@@ -860,7 +862,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > - *The balance is between two different groups of people.* [Theorem 4.1](#thm-additive-balance) compares the treated people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) with the untreated people who are. They needn’t be the same kind of people in ways that $Z$ leaves out [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
 > - *The conditions of [Theorem 4.2](#thm-causal-haz-diff) are strong.* They ask for a $Z$ that explains everything that the two [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event times share, and for [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) that are additive given that $Z$. If both hold in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct) with [consistency](../chapters/causal-inference.llms.md#def-consistency), the hazard difference in [Corollary 4.1](#cor-additive-collapse) is also the always-survivors’ difference, even when nobody measured $Z$. The authors say that additive hazards are often unlikely for such a rich $Z$ [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
-> - *A good fit doesn’t show that the hazards are additive given* $Z$. With only $A$ in the model, $\psi(t)$ can be any function, so an [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz) fits every two-group trial. In [Example 3.2](#exm-hr-becomes-one), the two groups’ hazards are equal after year 4, although the treatment still protects people with the same [frailty](#def-frailty). In that example, the frailty multiplies the hazards, so the treatment’s effect on the hazard depends on the frailty, and the hazards aren’t additive given it.
+> - *A good fit doesn’t show that the hazards are additive given* $Z$. With only $A$ in the model, $\psi(t)$ can be any function, so an [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz) fits every two-group trial, according to [Proposition: Any two hazard functions follow an additive hazards model](../chapters/additive-hazards-models.llms.md#prp-additive-two-group). In [Example 3.2](#exm-hr-becomes-one), the two groups’ hazards are equal after year 4, although the treatment still protects people with the same [frailty](#def-frailty). In that example, the frailty multiplies the hazards, so the treatment’s effect on the hazard depends on the frailty, and the hazards aren’t additive given it.
 >
 > The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has no balance result like [Theorem 4.1](#thm-additive-balance), as the second treatment in [Example 4.1](#exm-additive-balance) shows. Aalen et al. [\[6\]](#ref-aalen2015does) describe this problem for randomized trials that are analyzed with a Cox model: when the treatment has an effect and the Cox model leaves out causes of the event, later [risk sets](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) can lose the balance that randomization gave, even without [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
 

@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -245,9 +245,9 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > \frac{\partial}{\partial \theta}\mathopen{}\left[\frac{y\theta- b(\theta)}{\phi} + c(y, \phi)\right]\mathclose{}
-> && \text{(chain rule for the exponential)}
+> \\ &\quad \text{(chain rule for the exponential)}
 > \\ &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{} \frac{y- b'(\theta)}{\phi}
-> && \text{(differentiate term by term)}
+> \\ &\quad \text{(differentiate term by term)}
 > \end{aligned}
 > \tag{1.7}$$
 >
@@ -274,17 +274,17 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > $$\begin{aligned}
 > 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
-> && \text{(derivative of 0)}
+> \\ &\quad \text{(derivative of 0)}
 > \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > + \frac{y- b'(\theta)}{\phi} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\right]\mathclose{}\, dy
-> && \text{(product rule)}
+> \\ &\quad \text{(product rule)}
 > \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi}
 > + \frac{{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}}^2}{\phi^2}\right]\mathclose{} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
-> && \text{(derivative of } \mathbb{f}\text{)}
+> \\ &\quad \text{(derivative of } \mathbb{f}\text{)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - b'(\theta)\right)\mathclose{}}^2\right]\mathclose{}}}{\phi^2}
-> && \text{(def. of expectation)}
+> \\ &\quad \text{(def. of expectation)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi^2}
-> && \text{(def. of variance)}
+> \\ &\quad \text{(def. of variance)}
 > \end{aligned}
 > \tag{1.10}$$
 >
@@ -343,7 +343,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
 > && \text{(distribute)}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
-> && \text{(cancel)}
+> && \text{(} {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} = 0 \text{)}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
 > && \text{(split into two fractions)}
 > \\ &= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
@@ -361,7 +361,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Definition 1.4 (Variance function)** Let a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) have [natural parameter](#def-natural-parameter) $\theta$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$. The **variance function** of the family is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$, written as a function of the mean $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized), [\[4\]](#ref-wikipedia_variance_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $V$:
+> **Definition 1.4 (Variance function)** Let a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) have [natural parameter](#def-natural-parameter) $\theta$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$. The **variance function** of the family is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$, written as a function of the mean $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized), [\[4\]](#ref-wikipedia_variance_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $V$:
 >
 > $$V(\mu) \stackrel{\text{def}}{=}b''(\theta)
 > \tag{1.16}$$
@@ -425,7 +425,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Proposition 1.1 (The variance is the dispersion parameter times the variance function)** If the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), then its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the [dispersion parameter](#def-dispersion-parameter) $\phi$ times the [variance function](#def-variance-function) $V$ at the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized):
+> **Proposition 1.1 (The variance is the dispersion parameter times the variance function)** If the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), then its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the [dispersion parameter](#def-dispersion-parameter) $\phi$ times the [variance function](#def-variance-function) $V$ at the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized):
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi \, V(\mu)
 > \tag{1.17}$$
@@ -448,7 +448,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > **Example 1.5 (Variance of a gamma outcome with mean 3)**
 >
-> Let $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= 3$ and shape 2. Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$. The [variance function](#def-variance-function) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family is $V(\mu) = \mu^2$ [\[2, p. 221\]](#ref-dunn2018generalized). According to [Proposition 1.1](#prp-edf-variance-function), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
+> Let $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= 3$ and shape 2. Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$. The [variance function](#def-variance-function) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family is $V(\mu) = \mu^2$ [\[2, p. 221\]](#ref-dunn2018generalized). According to [Proposition 1.1](#prp-edf-variance-function), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}
@@ -661,13 +661,13 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}\mathopen{}\left({(0, 1)}^{\top}\right)\mathclose{}
 > &= \sum_{i=1}^{3} \begin{pmatrix} 1 \\ x_{i}\end{pmatrix} (y_{i}- \mu_i)
-> && \text{(canonical-link score)}
+> \\ &\quad \text{(canonical-link score)}
 > \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 \cdot (-0.5000) + 1 \cdot 0.2689 + 2 \cdot 0.1192 \end{pmatrix}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 + 0.2689 + 0.2384 \end{pmatrix}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\ &= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{3.2}$$
 >

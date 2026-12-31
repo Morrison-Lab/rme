@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -193,7 +193,7 @@ This chapter defines the model, derives its properties, and checks its main assu
 > \\ &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
 > \\ &\quad \text{(substitute the exponential density and survival function)}
 > \\ &= {\lambda}
-> \\ &\quad \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+> \\ &\quad \text{(divide top and bottom by } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}
 > \tag{1.4}$$
 >
@@ -240,7 +240,7 @@ Let’s make two generalizations. First, we let the [hazard](../chapters/intro-t
 >
 > **Definition 2.1 (Conditional hazard function, conditional hazard)**
 >
-> The **conditional hazard function**, or **conditional hazard**, of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[2, p. 49\]](#ref-klein2003survival):
+> The **conditional hazard function**, or **conditional hazard**, of [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $T$ at value $t$, given [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf) of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T=t$, given $T \ge t$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[2, p. 49\]](#ref-klein2003survival):
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > \tag{2.1}$$
@@ -249,7 +249,7 @@ Let’s make two generalizations. First, we let the [hazard](../chapters/intro-t
 >
 > **Definition 2.2 (Baseline hazard, base hazard, reference hazard)**
 >
-> The **baseline hazard** (also called the **base hazard** or **reference hazard**) is the [conditional hazard function](#def-cond-hazard) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[3, p. 228\]](#ref-dobson4e). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ or $\lambda_0(t)$:
+> The **baseline hazard** (also called the **base hazard** or **reference hazard**) is the [conditional hazard function](#def-cond-hazard) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[3, p. 228\]](#ref-dobson4e). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ or $\lambda_0(t)$:
 >
 > $${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} \tag{2.2}$$
 
@@ -303,7 +303,7 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 >
 > **Definition 2.3 (Baseline cumulative hazard, base cumulative hazard, reference cumulative hazard)**
 >
-> The **baseline cumulative hazard** (also called the **base cumulative hazard** or **reference cumulative hazard**) is the [cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[2, p. 283\]](#ref-klein2003survival). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ or $\Lambda_0(t)$:
+> The **baseline cumulative hazard** (also called the **base cumulative hazard** or **reference cumulative hazard**) is the [cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[2, p. 283\]](#ref-klein2003survival). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ or $\Lambda_0(t)$:
 >
 > $${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} \tag{2.3}$$
 
@@ -346,7 +346,7 @@ The baseline hazard is *somewhat* analogous to the intercept term in [linear reg
 >
 > **Definition 2.4 (Baseline survival function)**
 >
-> The **baseline survival function** is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[2, p. 283\]](#ref-klein2003survival):
+> The **baseline survival function** is the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the subpopulation of individuals whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are all equal to their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[2, p. 283\]](#ref-klein2003survival):
 >
 > $${{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}} \tag{2.4}$$
 
@@ -574,7 +574,7 @@ In contrast with Poisson regression, here ${\eta\mathopen{}\left(t \mid\mathord{
 > \\ &\quad \text{(definition of baseline log-hazard)}
 > \\
 > &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> \\ &\quad \text{(cancel } {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}\text{)}
+> \\ &\quad \text{(} {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.19}$$
 
@@ -803,7 +803,7 @@ In a proportional hazards model, the [baseline log-hazard](#def-base-loghaz) is 
 > \\ &\quad \text{(distribute the subtraction)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \\ &\quad \text{(cancel the baseline log-hazard } {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}\text{)}
+> \\ &\quad \text{(} {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} - {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} = 0 \text{)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \\ &\quad \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
@@ -824,19 +824,19 @@ In a proportional hazards model, the [baseline log-hazard](#def-base-loghaz) is 
 > *Proof*. $$\begin{aligned}
 > {\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-> && \text{(definition of the hazard ratio)}
+> \\ &\quad \text{(definition of the hazard ratio)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(ratio from log-hazards)}
+> \\ &\quad \text{(ratio from log-hazards)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of the difference)}
+> \\ &\quad \text{(definition of the difference)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> && \text{(difference in log-hazards)}
+> \\ &\quad \text{(difference in log-hazards)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> && \text{(definition of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\ &\quad \text{(definition of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \end{aligned}
 > \tag{2.34}$$
 >
@@ -965,11 +965,11 @@ $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\
 
 > **NOTE:**
 >
-> *Remark 2.2* (Some sources give the name “risk score” to the linear predictor ). Some sources use the name [risk score](#def-risk-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the quantity defined here [\[2, pp. 381–382\]](#ref-klein2003survival). A negative “risk score” in a published table or figure is a value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, since ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ is always positive.
+> *Remark 2.2* (Some sources give the name “risk score” to the linear predictor ). Some sources use the name [risk score](#def-risk-score) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the quantity defined here [\[2, pp. 381–382\]](#ref-klein2003survival). A negative “risk score” in a published table or figure is a value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, since ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ is always positive.
 
 > **NOTE:**
 >
-> **Theorem 2.7 (The log-hazard is the baseline log-hazard plus a linear combination of the covariates)** If ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$, then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors):
+> **Theorem 2.7 (The log-hazard is the baseline log-hazard plus a linear combination of the covariates)** If ${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ and ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$, then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors):
 >
 > $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \beta_1x_1+\cdots+\beta_px_p
 > \tag{2.44}$$
@@ -979,9 +979,9 @@ $${\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\
 > *Proof*. $$\begin{aligned}
 > {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} && \text{(definition of log-hazard)} \\
-> &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(first hypothesis)} \\
-> &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(logarithm of a product)} \\
-> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} && \text{(definition of } {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}\text{)} \\
+> &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} && \text{(first hypothesis)} \\
+> &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} && \text{(logarithm of a product)} \\
+> &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} && \text{(definition of } {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}\text{)} \\
 > &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}} && \text{(second hypothesis)} \\
 > &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&& \text{(log inverts exp)} \\
 > &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \beta_1x_1+\cdots+\beta_px_p && \text{(definition of dot product)}
@@ -1187,7 +1187,7 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > && \text{(hazard decomposition)}
 > \\
 > &= \frac{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-> && \text{(cancel } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
+> && \text{(divide top and bottom by } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.54}$$
 >
@@ -1254,13 +1254,17 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 >
 > $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}\right\}\mathclose{}}
-> &= {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}} && \text{(logarithm of a quotient)}
+> &= {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(logarithm of a quotient)}
 > \\
-> &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} && \text{(definition of log-hazard)}
+> &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
+> \\ &\quad \text{(definition of log-hazard)}
 > \\
-> &= {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}} && \text{(definition of log-hazard difference)}
+> &= {\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
+> \\ &\quad \text{(definition of log-hazard difference)}
 > \\
-> &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} && \text{(log-hazard difference lemma)}
+> &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(log-hazard difference lemma)}
 > \end{aligned}
 > \tag{2.59}$$
 
@@ -1517,16 +1521,16 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > &{\operatorname{log}\mathopen{}\left\{{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} {{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(cumulative hazards are proportional)}
+> \\ &\quad \text{(cumulative hazards are proportional)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(log of a product)}
+> \\ &\quad \text{(log of a product)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(risk score under the model)}
+> \\ &\quad \text{(risk score under the model)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(the log inverts the exponential)}
+> \\ &\quad \text{(the log inverts the exponential)}
 > \end{aligned}
 > \tag{2.69}$$
 
@@ -2486,7 +2490,7 @@ The mean of all the survival times is hard to estimate, because some people are 
 
 # 6 Fitting and building these models
 
-- The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) with the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) and the [baseline cumulative hazard](#def-base-cuhaz) with the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est).
+- The [Fitting Proportional Hazards Models](../chapters/fitting-proportional-hazards-models.llms.md) chapter [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) with the [partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) and the [baseline cumulative hazard](#def-base-cuhaz) with the [Breslow estimator](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-baseline-cuhaz-est).
 - The [Building Cox Models](../chapters/building-cox-models.llms.md) chapter covers diagnostics, stratified models, time-varying [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), and [competing risks](../chapters/building-cox-models.llms.md#def-competing-risks).
 - The [Additive Hazards Models](../chapters/additive-hazards-models.llms.md) chapter compares hazards by their difference.
 - The [Causal Effects and Hazards](../chapters/causal-hazard-contrasts.llms.md) chapter asks when a [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) describes the effect of a treatment.

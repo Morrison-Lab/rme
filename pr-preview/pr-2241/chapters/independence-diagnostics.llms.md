@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ For data with a natural ordering (for example, time, spatial location, or clinic
 >
 > Let $\hat{\varepsilon}_t$ be the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $t$ in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **lag-1 residual autocorrelation** describes how strongly each residual resembles the one before it [\[3\]](#ref-wiktionary_residual), [\[4\]](#ref-wiktionary_autocorrelation):
 >
-> $$r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^n\hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
+> $$r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} \hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
 > \tag{1.2}$$
 
 # 2 The Durbin-Watson test
@@ -330,7 +330,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 > && \text{(definition of correlation)}
 > \\
 > &= \rho_1^k
-> && \text{(cancel } \sigma^2\text{)}
+> && \text{(divide top and bottom by } \sigma\cdot \sigma= \sigma^2\text{)}
 > \end{aligned}
 > \tag{3.5}$$
 
@@ -501,7 +501,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > The size of the factor in [Theorem 3.1](#thm-slope-variance-ar1) depends on the signs of $\rho_1$ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) at short lags:
 >
-> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
+> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
 > - **No autocorrelation of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean):** $\rho_1$ is 0, so the factor is 1.
 > - **Opposite signs:** the factor can be less than 1.
 
@@ -522,7 +522,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > **Definition 4.2 (Breusch-Godfrey statistic)**
 >
-> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) [\[7\]](#ref-wikipedia_breusch-godfrey), [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing), [\[11\]](#ref-wiktionary_statistic):
+> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) [\[7\]](#ref-wikipedia_breusch-godfrey), [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing), [\[11\]](#ref-wiktionary_statistic):
 >
 > $$\text{BG} \stackrel{\text{def}}{=}nR^2_{\text{BG}}
 > \tag{4.2}$$

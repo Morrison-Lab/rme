@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -172,7 +172,7 @@ include_reference_lines <- FALSE
 >
 > **Definition 2.1 (Gaussian linear regression model, normal linear model)**
 >
-> A **Gaussian linear regression model** (also called a **normal linear model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, and each outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_i$ is the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$ and whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ is the same for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[1, p. 58\]](#ref-dobson4e):
+> A **Gaussian linear regression model** (also called a **normal linear model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, and each outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_i$ is the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$ and whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ is the same for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[1, p. 58\]](#ref-dobson4e):
 >
 > $$\begin{aligned}
 > Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)
@@ -204,13 +204,13 @@ Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\
 
 Terminology varies across texts:
 
-- Dobson and Barnett [\[1, p. 36\]](#ref-dobson4e) describes a model as a [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) and an equation for the mean, and calls the right-hand side of that equation the “[linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)”.
-- Vittinghoff et al. [\[3, pp. 72–73\]](#ref-vittinghoff2e) use the names “systematic part” and “random part”.
-- Dunn and Smyth [\[2, p. 11\]](#ref-dunn2018generalized) use the names “[random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)” and “systematic component”.
+- Dobson and Barnett [\[1, p. 36\]](#ref-dobson4e) describes a model as a [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) and an equation for the mean, and calls the right-hand side of that equation the “[linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)”.
+- Vittinghoff et al. [\[3, pp. 72–73\]](#ref-vittinghoff2e) use the names “systematic part” and “random part”.
+- Dunn and Smyth [\[2, p. 11\]](#ref-dunn2018generalized) use the names “[random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)” and “systematic component”.
 
 > **NOTE:**
 >
-> **Example 2.1 (Birthweights of girls)** The Dobson `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1\]](#ref-dobson4e), Example 2.2.2 hold the birthweights $y_i$ (in grams) and gestational ages $x_i$ (in weeks) of 12 girls.
+> **Example 2.1 (Birthweights of girls)** The Dobson `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Example 2.2.2\]](#ref-dobson4e) hold the birthweights $y_i$ (in grams) and gestational ages $x_i$ (in weeks) of 12 girls.
 >
 > Show R code
 >
@@ -546,16 +546,19 @@ coef(bw_lm1)
 > & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 > \\
 > &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
+> \\
+> &= \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= \hat{\beta}_M
-> && \text{(cancel)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= 163.039303
-> && \text{(estimate)}
+> \\ &\quad \text{(estimate)}
 > \end{aligned}
 > \tag{2.7}$$
 
@@ -621,7 +624,7 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \mu(m,a) =
 > \\ &\quad \text{(substitute into the model)}
 > \\
 > &= {{\color{red}{\beta_A}}} \cdot (a+1) - {{\color{red}{\beta_A}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \cdot m \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= {{\color{red}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out } \beta_A \text{)}
@@ -699,7 +702,7 @@ Exchangeability and consistency have not been assessed; so we are not discussing
 > \\ &\quad \text{(substitute both means)}
 > \\
 > &= {{\color{red}{\beta_M}}}
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_A \cdot a \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{2.17}$$
 >
@@ -891,16 +894,16 @@ To learn what this model is assuming, let’s plug in a few values.
 > & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 > \\
 > &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36 + \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
 > \\
 > &= \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= 209.973563
-> && \text{(estimates)}
+> \\ &\quad \text{(estimates)}
 > \end{aligned}
 > \tag{2.24}$$
 
@@ -960,7 +963,7 @@ That’s how the lines in the graph ended up non-parallel.
 > && \text{(substitute both means)}
 > \\
 > &= {{\color{red}{\beta_M}}}
-> && \text{(cancel } \beta_0 \text{)}
+> && \text{(} \beta_0 - \beta_0 = 0 \text{)}
 > \end{aligned}
 > \tag{2.27}$$
 
@@ -1021,7 +1024,7 @@ That’s how the lines in the graph ended up non-parallel.
 > && \text{(substitute both slopes)}
 > \\
 > &= {{\color{red}{\beta_{AM}}}}
-> && \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+> && \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.30}$$
 >
@@ -1035,7 +1038,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(substitute into the model)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot (a+1) - {{\color{red}{\beta_{AM}}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{} + {{\color{red}{\beta_{AM}}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out each coefficient)}
@@ -1058,7 +1061,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(drop the zeros)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{)}
+> \\ &\quad \text{(} \beta_0 - \beta_0 = 0 \text{)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out } {{\color{teal}{\beta_A}}} \text{)}
@@ -1078,7 +1081,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(substitute both differences)}
 > \\
 > &= {{\color{red}{\beta_{AM}}}}
-> \\ &\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+> \\ &\quad \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.33}$$
 >
@@ -1161,11 +1164,11 @@ That’s how the lines in the graph ended up non-parallel.
 > $$\begin{aligned}
 > \eta(1,a) - \eta(0,a)
 > &= \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + \beta_A a\right)\mathclose{}
-> && \text{(the model)}
+> \\ &\quad \text{(the model)}
 > \\ &= \mathopen{}\left(\beta_0 + \beta_M + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\ &= \beta_M
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{2.37}$$
 >
@@ -1896,14 +1899,14 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 > &= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 1 + \beta_{AM} (a \cdot 1)\right)\mathclose{}
 > \\
 > &\quad - \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 0 + \beta_{AM} (a \cdot 0)\right)\mathclose{}
-> && \text{(the model)}
+> \\ &\quad \text{(the model)}
 > \\
 > &= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M + \beta_{AM} a\right)\mathclose{}
 > - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= \beta_M + \beta_{AM} a
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{3.3}$$
 >
@@ -2061,7 +2064,7 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 >
 > Josh Starmer’s StatQuest video [*Linear Regression, Clearly Explained!!!*](https://www.youtube.com/watch?v=nk2CQITm_eo) explains fitting a line by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), $R^2$, and the $p$-value for $R^2$ [\[15\]](#ref-starmer-statquest).
 
-In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), we learned how to fit outcome-only models of the form $p(X=x|\theta)$ to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), we learned how to fit outcome-only models of the form ${{\mathbb{p}\mathopen{}\left(Y= y \mid\theta\right)\mathclose{}}}$ to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathopen{}\left(y_1, \ldots, y_{n}\right)\mathclose{}$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
 
@@ -2296,7 +2299,7 @@ Now, we apply the same procedure to [linear regression models](#def-lm-general-f
 > \\ &\quad \text{(chain rule)}
 > \\
 > &= -\frac{1}{\sigma^2} \frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \varepsilon_i
-> \\ &\quad \text{(cancel the 2s)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \\
 > &= -\frac{1}{\sigma^2} \mathopen{}\left(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{} \varepsilon_i % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
 > \\ &\quad \text{(gradient of the error)}
@@ -2754,8 +2757,6 @@ We can also find the [score function](https://morrison-lab.github.io/sds/intro-M
 >
 > The maximum likelihood estimate is 27184 g$^2$, which is the value of $\sigma^2$ in [Example 4.1](#exm-linreg-loglik). R’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is larger, 32621 g$^2$, because [`sigma()`](https://rdrr.io/r/stats/sigma.html) divides the residual sum of squares by $n- (p+1) = 20$ instead of by $n= 24$.
 
-------------------------------------------------------------------------
-
 ## 4.4 Residual Standard Deviation
 
 $\hat{\sigma}$ represents an *estimate* of the *Residual Standard Deviation* parameter, $\sigma$. We can extract $\hat{\sigma}$ from the fitted model, using the [`sigma()`](https://rdrr.io/r/stats/sigma.html) function:
@@ -2800,8 +2801,6 @@ summary(bw_lm2)
 ```
 
 However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io/r/stats/sigma.html)
-
-------------------------------------------------------------------------
 
 ## 4.5 Predicted and fitted values
 
@@ -2934,6 +2933,11 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
 >
 > Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ tend to understate how far off the model’s predictions will be for new data.
+>
+> Suppose that the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) terms are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and let $h_{ii}$ be the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) of observation $i$. Two variances show the size of this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
+>
+> - **Residual of observation** $i$: its variance is $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$, according to [Theorem: Residuals at high-leverage observations have smaller variances](../chapters/linear-model-diagnostics.llms.md#thm-resid-variance).
+> - **[Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) for a new observation with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):** its variance is $\sigma^2\mathopen{}\left(1 + h_{ii}\right)\mathclose{}$, according to [Theorem: The variance of the prediction error is the noise variance plus the variance of the predicted value](../chapters/linear-models-inference.llms.md#thm-prediction-error-var).
 
 > **NOTE:**
 >
@@ -3037,13 +3041,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_0}
 > &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> && \text{(first term is free of } \beta_0 \text{)}
+> \\ &\quad \text{(first term is free of } \beta_0 \text{)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
-> && \text{(chain rule)}
+> \\ &\quad \text{(chain rule)}
+> \\
+> &= \frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)
+> \\ &\quad \text{(multiply the two minus signs)}
 > \\
 > &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(cancel the 2 and the signs)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \end{aligned}
 > \tag{4.45}$$
 >
@@ -3069,13 +3076,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_1}
 > &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> && \text{(first term is free of } \beta_1 \text{)}
+> \\ &\quad \text{(first term is free of } \beta_1 \text{)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
-> && \text{(chain rule)}
+> \\ &\quad \text{(chain rule)}
+> \\
+> &= \frac{1}{2\sigma^2}\sum_{i=1}^n2x_i(y_i - \beta_0 - \beta_1 x_i)
+> \\ &\quad \text{(multiply the two minus signs)}
 > \\
 > &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(cancel the 2 and the signs)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \end{aligned}
 > \tag{4.47}$$
 >
@@ -3083,16 +3093,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > $$\begin{aligned}
 > 0 &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(score equation)}
+> \\ &\quad \text{(score equation)}
 > \\
 > 0 &= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(multiply by } \sigma^2\text{)}
+> \\ &\quad \text{(multiply by } \sigma^2\text{)}
 > \\
 > 0 &= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
-> && \text{(distribute and split the sum)}
+> \\ &\quad \text{(distribute and split the sum)}
 > \\
 > \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
-> && \text{(rearrange)}
+> \\ &\quad \text{(rearrange)}
 > \end{aligned}
 > \tag{4.48}$$
 >
@@ -3102,14 +3112,17 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score), show that the closed-form solutions are:
+> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** The [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score) have these closed-form [solutions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution):
 >
 > $$\begin{aligned}
-> \hat\beta_1 &= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
->                     {\sum_{i=1}^n (x_i - \bar{x})^2}
+> \hat{\beta}_{1} &= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
+>                   {\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}}
 > \\
-> \hat\beta_0 &= \bar{y} - \hat\beta_1\bar{x}
-> \end{aligned}$$
+> \hat{\beta}_{0} &= {\bar{y}}- \hat{\beta}_{1} {\bar{x}}
+> \end{aligned}
+> \tag{4.49}$$
+>
+> Derive both solutions from the normal equations.
 
 > **NOTE:**
 >
@@ -3118,7 +3131,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{4.49}$$
+> \tag{4.50}$$
 >
 > Substituting into the second normal equation:
 >
@@ -3133,14 +3146,14 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{4.50}$$
+> \tag{4.51}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{4.51}$$
+> \tag{4.52}$$
 
 ------------------------------------------------------------------------
 
@@ -3151,7 +3164,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{4.52}$$
+> \tag{4.53}$$
 >
 > where:
 >
@@ -3206,7 +3219,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{4.53}$$
+> \tag{4.54}$$
 
 > **NOTE:**
 >

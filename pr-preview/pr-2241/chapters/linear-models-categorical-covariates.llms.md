@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -277,11 +277,11 @@ In [Figure 1.1](#fig-hers-dm-numeric), the line passes above the [sample means]
 > \\ &\quad = \beta_{0} + \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{0} - \beta_{x} k
 > && \text{(distribute the minus sign)}
 > \\ &\quad = \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{x} k
-> && \text{(cancel the intercept term)}
+> && \text{(} \beta_{0} - \beta_{0} = 0 \text{)}
 > \\ &\quad = \beta_{x} k + \beta_{x} - \beta_{x} k
 > && \text{(distribute the slope)}
 > \\ &\quad = \beta_{x}
-> && \text{(cancel)}
+> && \text{(} \beta_{x} k - \beta_{x} k = 0 \text{)}
 > \end{aligned}
 > \tag{1.2}$$
 >
@@ -451,7 +451,7 @@ In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estim
 >
 > **Definition 1.1 (Corner-point parametrization)**
 >
-> The **corner-point parametrization**, also called **treatment coding**, of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level except the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). With level 1 as the reference level [\[1, p. 43\]](#ref-dobson4e), [\[2, p. 11\]](#ref-dunn2018generalized):
+> The **corner-point parametrization**, also called **treatment coding**, of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level except the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). With level 1 as the reference level [\[1, p. 43\]](#ref-dobson4e), [\[2, p. 11\]](#ref-dunn2018generalized):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \beta_{0} + \sum_{j=2}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
@@ -477,7 +477,10 @@ In [Figure 1.2](#fig-hers-dm-no-intcpt), the red line connects the three [estim
 > $$\begin{aligned}
 > \hat{\beta}_{0} + \hat{\beta}_{2}
 > &\approx 139.0 + 28.5
-> \\ &\approx 167.5 \text{ mg/dL}
+> && \text{(substitute the estimates)}
+> \\
+> &\approx 167.5 \text{ mg/dL}
+> && \text{(add)}
 > \end{aligned}
 > \tag{1.4}$$
 >
@@ -548,7 +551,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >
 > **Definition 1.2 (Cell means parametrization)**
 >
-> The **cell means parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level [\[1, p. 42\]](#ref-dobson4e), [\[3\]](#ref-wikipedia_design_matrix):
+> The **cell means parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level [\[1, p. 42\]](#ref-dobson4e), [\[3\]](#ref-wikipedia_design_matrix):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \sum_{j=1}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
@@ -699,48 +702,51 @@ There are more options; see Dobson and Barnett [\[1\]](#ref-dobson4e) §6.4.1 an
 
 # 2 Ordinal covariates
 
-(c.f. Dobson and Barnett [\[1\]](#ref-dobson4e) §2.4.4)
-
-------------------------------------------------------------------------
-
-We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) in R using the [`ordered()`](https://rdrr.io/r/base/factor.html) function[^1].
+We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) in R using the [`ordered()`](https://rdrr.io/r/base/factor.html) function[^1]. In a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`lm()`](https://rdrr.io/r/stats/lm.html) gives an ordered factor [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [contrasts](https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast), which use the order of the [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var). The default [treatment contrasts](https://morrison-lab.github.io/sds/data.html#def-reference-level) of an unordered factor ignore the order.
 
 > **NOTE:**
 >
-> **Example 2.1** The `hers` data [\[5\]](#ref-vittinghoff2e) is available in the `rmb` package:
+> **Example 2.1 (Physical activity in the HERS data)**
 >
-> Show R code
->
-> ``` downlit
-> hers <- rmb::hers |> haven::zap_labels()
-> ```
+> In the [HERS data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[5\]](#ref-vittinghoff2e), the `physact` variable records each participant’s physical activity compared with other women of the same age, as the participant reported it. Its five [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var) run from 1 (much less active) to 5 (much more active):
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
-> > hers |> head()
+> > hers <- rmb::hers |> haven::zap_labels()
+> > physact_means <- hers |>
+> >   dplyr::filter(!is.na(LDL)) |>
+> >   dplyr::summarize(
+> >     participants = dplyr::n(),
+> >     mean_ldl = mean(LDL),
+> >     .by = physact
+> >   ) |>
+> >   dplyr::arrange(physact)
+> > physact_means |> knitr::kable(digits = 1)
 > > ```
 > >
-> > Table 2.1: HERS data
+> > | physact | participants | mean_ldl |
+> > |--------:|-------------:|---------:|
+> > |       1 |          197 |    143.7 |
+> > |       2 |          499 |    145.9 |
+> > |       3 |          914 |    145.3 |
+> > |       4 |          837 |    145.1 |
+> > |       5 |          305 |    143.6 |
+> >
+> > Table 2.1: Number of participants with an LDL cholesterol measurement, and their [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL (mg/dL), at each [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) of physical activity.
 >
-> The `physact` variable records each participant’s self-reported physical activity, relative to other women her age, on an ordered five-level scale (1 = much less active, …, 5 = much more active). We make it an ordered factor so that [`lm()`](https://rdrr.io/r/stats/lm.html) uses polynomial contrasts, which respect the ordering, instead of the default treatment contrasts:
->
-> Show R code
->
-> ``` downlit
-> hers <- hers |>
->   dplyr::mutate(physact_ord = ordered(physact))
->
-> lm_physact <- lm(LDL ~ physact_ord, data = hers)
-> ```
+> We make `physact` an ordered factor and fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form):
 >
 > > **NOTE:**
 > >
 > > Show R code
 > >
 > > ``` downlit
+> > hers <- hers |>
+> >   dplyr::mutate(physact_ord = ordered(physact))
+> > lm_physact <- lm(LDL ~ physact_ord, data = hers)
 > > lm_physact |>
 > >   parameters::model_parameters() |>
 > >   parameters::print_md()
@@ -754,13 +760,164 @@ We can create [ordinal variables](https://morrison-lab.github.io/sds/data.html#d
 > > | physact ord (cubic)      |    0.47     | 1.74 |  (-2.94, 3.89)   |  0.27   |  0.785  |
 > > | physact ord (4th degree) |    -0.58    | 1.42 |  (-3.36, 2.21)   |  -0.40  |  0.686  |
 > >
-> > Table 2.2: Mean LDL by physical-activity level, using polynomial contrasts
+> > Table 2.2: [Linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for LDL cholesterol (mg/dL) by physical activity [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var), with [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [contrasts](https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast).
 >
-> With polynomial contrasts, each coefficient summarizes a trend component across the ordered levels: the linear term measures the strength and direction of a straight-line (monotone) trend in mean LDL across the levels, and the quadratic and higher terms capture curvature. The contrasts are orthonormal, so the linear coefficient is scaled by the contrast normalization; it is not the raw change in mean LDL per level. Here the linear-trend coefficient is small and not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant), so these data show little evidence of a monotone association between physical-activity level and mean LDL cholesterol.
+> The linear, [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial), [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial), and fourth-degree [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) describe how the five [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) vary with the level. The linear one describes a straight-line trend, and the others describe departures from that line.
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Theorem 2.1 (The linear polynomial contrast is a multiple of the slope through the level means)** Let an [ordinal covariate](https://morrison-lab.github.io/sds/data.html#def-ordinal-var) have $K \ge 2$ [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var), coded $1, \ldots, K$, and let $\mu_j$ be the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) at level $j$. Suppose that a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) [contrasts](https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast) with weights $w_{dj}$:
+>
+> $$\mu_j = \beta_0 + \sum_{d=1}^{K-1} \beta_d w_{dj}
+> \tag{2.1}$$
+>
+> Suppose that the weights of each contrast add to 0, and that the weights form [orthonormal vectors](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors). Let $m$ be the mean of the codes, $(K + 1)/2$, and suppose that the weights of the linear contrast are
+>
+> $$w_{1j} = \frac{j - m}{s}, \qquad s \stackrel{\text{def}}{=}\sqrt{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}^2}
+> \tag{2.2}$$
+>
+> Let $b$ be the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) the [least-squares line](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) through the $K$ [points](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) $(j, \mu_j)$. Then the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the linear contrast is $s$ times $b$:
+>
+> $$\beta_1 = s \, b
+> \tag{2.3}$$
 
-For ordinal variables, we might want to use contrasts that respect the ordering of the categories. The default treatment contrasts don’t account for ordering.
+> **NOTE:**
+>
+> *Proof*. First, we show that $\beta_1$ is the linear [contrast](https://morrison-lab.github.io/sds/multiple-testing.html#def-contrast) of the [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+>
+> $$\begin{aligned}
+> \sum_{j=1}^{K} w_{1j} \mu_j
+> &= \sum_{j=1}^{K} w_{1j} \mathopen{}\left(\beta_0 + \sum_{d=1}^{K-1} \beta_d w_{dj}\right)\mathclose{}
+> \\ &\quad \text{(substitute the model)}
+> \\
+> &= \beta_0 \sum_{j=1}^{K} w_{1j} + \sum_{j=1}^{K} \sum_{d=1}^{K-1} \beta_d w_{1j} w_{dj}
+> \\ &\quad \text{(distribute)}
+> \\
+> &= \beta_0 \sum_{j=1}^{K} w_{1j} + \sum_{d=1}^{K-1} \beta_d \sum_{j=1}^{K} w_{1j} w_{dj}
+> \\ &\quad \text{(add over } j \text{ first)}
+> \\
+> &= \beta_0 \cdot 0 + \sum_{d=1}^{K-1} \beta_d \sum_{j=1}^{K} w_{1j} w_{dj}
+> \\ &\quad \text{(the linear weights add to 0)}
+> \\
+> &= \beta_0 \cdot 0 + \beta_1
+> \\ &\quad \text{(the weights are orthonormal)}
+> \\
+> &= \beta_1
+> \\ &\quad \text{(multiply by 0, and add 0)}
+> \end{aligned}
+> \tag{2.4}$$
+>
+> Because the weights form [orthonormal vectors](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthonormal-vectors), the last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $j$ is 1 for the linear contrast and 0 for every other contrast.
+>
+> Next, we rewrite the [least-squares slope](https://morrison-lab.github.io/sds/correlation-regression.html#thm-ols-slr). Let ${\bar{\mu}}$ be the average of $\mu_1, \ldots, \mu_K$. Then:
+>
+> $$\begin{aligned}
+> b
+> &= \frac{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} {\mathopen{}\left(\mu_j - {\bar{\mu}}\right)\mathclose{}}}{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}^2}
+> \\ &\quad \text{(least-squares slope)}
+> \\
+> &= \frac{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} \mu_j - {\bar{\mu}} \sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}}{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}^2}
+> \\ &\quad \text{(distribute)}
+> \\
+> &= \frac{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} \mu_j - {\bar{\mu}} \cdot 0}{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}^2}
+> \\ &\quad \text{(deviations from the mean add to 0)}
+> \\
+> &= \frac{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} \mu_j}{\sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}}^2}
+> \\ &\quad \text{(subtract 0)}
+> \\
+> &= \frac{1}{s^2} \sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} \mu_j
+> \\ &\quad \text{(definition of } s \text{)}
+> \end{aligned}
+> \tag{2.5}$$
+>
+> Finally, we combine [Equation 2.4](#eq-linear-polynomial-contrast-first) and [Equation 2.5](#eq-linear-polynomial-contrast-slope):
+>
+> $$\begin{aligned}
+> \beta_1
+> &= \sum_{j=1}^{K} w_{1j} \mu_j
+> && \text{(linear contrast of the means)}
+> \\
+> &= \frac{1}{s} \sum_{j=1}^{K} {\mathopen{}\left(j - m\right)\mathclose{}} \mu_j
+> && \text{(substitute the linear weights)}
+> \\
+> &= \frac{1}{s} \cdot s^2 \, b
+> && \text{(substitute the slope)}
+> \\
+> &= s \, b
+> && \text{(divide by } s \text{)}
+> \end{aligned}
+> \tag{2.6}$$
+
+> **NOTE:**
+>
+> **Example 2.2 (Trend in LDL cholesterol across physical activity levels)** In [Example 2.1](#exm-ordinal-variable), the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) has $K = 5$ [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var), coded 1 to 5. The mean of the codes is 3, so the factor $s$ in [Theorem 2.1](#thm-linear-polynomial-contrast) is:
+>
+> $$\begin{aligned}
+> s
+> &= \sqrt{{\mathopen{}\left(1 - 3\right)\mathclose{}}^{2} + {\mathopen{}\left(2 - 3\right)\mathclose{}}^{2} + {\mathopen{}\left(3 - 3\right)\mathclose{}}^{2} + {\mathopen{}\left(4 - 3\right)\mathclose{}}^{2} + {\mathopen{}\left(5 - 3\right)\mathclose{}}^{2}}
+> \\ &\quad \text{(definition of } s \text{)}
+> \\
+> &= \sqrt{4 + 1 + 0 + 1 + 4}
+> \\ &\quad \text{(square each deviation)}
+> \\
+> &= \sqrt{10}
+> \\ &\quad \text{(add)}
+> \end{aligned}
+> \tag{2.7}$$
+>
+> The model has as many [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) as levels, so its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are the [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in [Table 2.1](#tbl-hers-ordinal). Dividing the linear coefficient and its [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by $s$ gives the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) the line through the five sample means:
+>
+> Show R code
+>
+> ``` downlit
+> scale_factor <- sqrt(10)
+> linear_term <- "physact_ord.L"
+> linear_ci <- confint(lm_physact)[linear_term, ]
+> slope_per_level <- c(
+>   estimate = coef(lm_physact)[[linear_term]],
+>   lower = linear_ci[[1]],
+>   upper = linear_ci[[2]]
+> ) / scale_factor
+> round(slope_per_level, 2)
+> #> estimate    lower    upper 
+> #>    -0.10    -1.52     1.32
+> means_line <- lm(mean_ldl ~ physact, data = physact_means)
+> line_slope <- coef(means_line)[["physact"]]
+> stopifnot(abs(line_slope - slope_per_level[["estimate"]]) < 1e-6)
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > physact_se <- sigma(lm_physact) / sqrt(physact_means$participants)
+> > residual_df <- df.residual(lm_physact)
+> > t_critical <- qt(0.975, df = residual_df)
+> > physact_means |>
+> >   dplyr::mutate(
+> >     lower = mean_ldl - t_critical * physact_se,
+> >     upper = mean_ldl + t_critical * physact_se
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = physact, y = mean_ldl) +
+> >   ggplot2::geom_abline(
+> >     intercept = coef(means_line)[[1]],
+> >     slope = line_slope,
+> >     color = "#0072B2"
+> >   ) +
+> >   ggplot2::geom_pointrange(ggplot2::aes(ymin = lower, ymax = upper)) +
+> >   ggplot2::labs(
+> >     x = "Physical activity level",
+> >     y = "Mean LDL (mg/dL)"
+> >   )
+> > ```
+> >
+> > [![Five dots, one for the mean LDL cholesterol at each physical activity level, all between 143 and 147 mg/dL, with a nearly flat straight line through them. Vertical bars of about 5 to 10 mg/dL surround the dots and overlap.](linear-models-categorical-covariates_files/figure-html/hers-ordinal-plot-1.png)](linear-models-categorical-covariates_files/figure-html/hers-ordinal-plot-1.png "Figure 2.1: Mean LDL cholesterol at each physical activity level in the HERS data, with 95% confidence intervals from the linear model, and the least-squares line through the five sample means.")
+> >
+> > Figure 2.1: [Mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) LDL cholesterol at each physical activity [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) in the [HERS data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) from the [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), and the [least-squares line](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) through the five [sample means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+>
+> [Figure 2.1](#fig-linear-polynomial-contrast) shows that this line barely falls. The trend is -0.1 mg/dL per level. Its 95% confidence interval runs from -1.5 to 1.3 mg/dL per level, so it includes 0. It also includes trends of about 1 mg/dL per level in either direction.
 
 > **NOTE:**
 >
@@ -771,7 +928,7 @@ For ordinal variables, we might want to use contrasts that respect the ordering 
 > 3.  Alternatively, treat the ordinal variable as numeric if equal spacing is reasonable
 > 4.  Check `?codingMatrices::contr.diff` for additional contrast options
 >
-> See Dobson and Barnett [\[1\]](#ref-dobson4e) §2.4.4 for more details on contrasts for ordinal variables.
+> See Dobson and Barnett [\[1, Sec. 2.4.4, p. 43\]](#ref-dobson4e) and Vittinghoff et al. [\[5, Sec. 4.3.5, pp. 84–87\]](#ref-vittinghoff2e) for more details on contrasts for ordinal variables.
 
 # References
 

@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -266,7 +266,7 @@ In [Figure 1.1](#fig-hers-scatter), each point is one patient. The two groups c
 
 ### 1.1.3 Key variables
 
-[Figure 1.2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with BMI and with age.
+[Figure 1.2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) with BMI and with age.
 
 > **NOTE:**
 >
@@ -321,8 +321,9 @@ Just as the birthweight parallel-lines model assumes that sex shifts the interce
 We use age ($A$) and BMI ($B$) as predictors—not hormone therapy ($H$)—because LDL is measured at **baseline**, before treatment was administered.
 
 $$\begin{aligned}
-Y|A,B &\ \sim_{\operatorname{ciid}}\ N(\mu(A,B), \sigma^2)\\
-\mu(a,b) &= \beta_0 + \beta_A a + \beta_B b
+Y\mid A, B &\ \sim_{\operatorname{ciid}}\ {\operatorname{N}\mathopen{}\left(\mu\mathopen{}\left(A, B\right)\mathclose{}, \sigma^2\right)\mathclose{}}
+\\
+\mu\mathopen{}\left(a, b\right)\mathclose{} &= \beta_{0} + \beta_{A} a + \beta_{B} b
 \end{aligned}
 \tag{1.1}$$
 
@@ -452,19 +453,23 @@ The coefficient estimates in [Table 1.2](#tbl-hers-lm1) quantify the shape of t
 In the parallel-planes model, the BMI slope is the same regardless of age. Just as we added a sex-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) to the birthweight model to allow the age slope to differ between males and females, we now add an age-BMI interaction to allow the BMI slope to vary with age.
 
 $$\begin{aligned}
-Y|A,B &\ \sim_{\operatorname{ciid}}\ N(\mu(A,B), \sigma^2)\\
-\mu(a,b) &= \beta_0 + \beta_A a + \beta_B b + \beta_{AB}(a \cdot b)
+Y\mid A, B &\ \sim_{\operatorname{ciid}}\ {\operatorname{N}\mathopen{}\left(\mu\mathopen{}\left(A, B\right)\mathclose{}, \sigma^2\right)\mathclose{}}
+\\
+\mu\mathopen{}\left(a, b\right)\mathclose{} &= \beta_{0} + \beta_{A} a + \beta_{B} b + \beta_{AB} \mathopen{}\left(a \cdot b\right)\mathclose{}
 \end{aligned}
 \tag{1.2}$$
 
-The slope of mean LDL with respect to BMI now depends on age:
+The [slope of mean LDL](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to BMI now depends on age. At age 0, it is $\beta_{B}$:
 
 $$\begin{aligned}
-\frac{\partial}{\partial b}\mu(A={{\color{red}{0}}}, B=b) &= \beta_B + \beta_{AB} \cdot {{\color{red}{0}}} = \beta_B \\
-\frac{\partial}{\partial b}\mu(A={{\color{red}{a}}}, B=b) &= \beta_B + \beta_{AB} {{\color{red}{a}}}
-\end{aligned}$$
+\frac{\partial}{\partial b} \mu\mathopen{}\left({{\color{red}{a}}}, b\right)\mathclose{} &= \beta_{B} + \beta_{AB} \cdot{{\color{red}{a}}}
+\\
+\frac{\partial}{\partial b} \mu\mathopen{}\left({{\color{red}{0}}}, b\right)\mathclose{} &= \beta_{B} + \beta_{AB} \cdot{{\color{red}{0}}}
+\\ &= \beta_{B}
+\end{aligned}
+\tag{1.3}$$
 
-So the slope of LDL with respect to BMI changes by $\beta_{AB}$ for each one-year increase in age.
+So the [slope of mean LDL](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) with respect to BMI changes by $\beta_{AB}$ for each one-year increase in age.
 
 > **NOTE:**
 >
@@ -580,7 +585,7 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > **Example 1.1 (Effect of hormone therapy among statin users)** HERS randomly assigned participants to hormone therapy or placebo. We model LDL cholesterol after one year ($Y$) as a function of hormone therapy ($H$) and statin use at baseline ($V$):
 >
 > $$\mu(h, v) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid H=h, V=v\right]\mathclose{}}} = \beta_0 + \beta_H h + \beta_V v + \beta_{HV} (h \cdot v)
-> \tag{1.3}$$
+> \tag{1.4}$$
 >
 > Among statin users, the difference in mean LDL cholesterol between hormone therapy and placebo is:
 >
@@ -593,9 +598,9 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > && \text{(use the model)}
 > \\
 > &= \beta_H + \beta_{HV}
-> && \text{(cancel)}
+> && \text{(subtract the equal terms)}
 > \end{aligned}
-> \tag{1.4}$$
+> \tag{1.5}$$
 >
 > This effect is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so no single line of the regression table shows its [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE). We compute the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and its 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by the [formula for a difference in means](../chapters/linear-models-inference.llms.md#thm-ci-diff-means), with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0, 1, 0, 1)$:
 >
@@ -696,13 +701,13 @@ As an alternative to the age–BMI models fit previously, we can model LDL as a 
 $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 \gamma_{\text{no}} (1-v) + \gamma_{B,\text{no}}\, b (1-v) +
 \gamma_{\text{yes}} v + \gamma_{B,\text{yes}}\, b v
-\tag{1.5}$$
+\tag{1.6}$$
 
 Here $Y$ is LDL. We can [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the same model using reference coding, also called [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) coding, with an overall [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), a main effect for statin use, a BMI [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), and a statin–BMI [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 \beta_0 + \beta_V\, v + \beta_B\, b + \beta_{VB}\, (v \cdot b)
-\tag{1.6}$$
+\tag{1.7}$$
 
 [Proposition: The stratified model is the interaction model with other coefficients](../chapters/Linear-models-overview.llms.md#prp-stratified-interaction) states the same relation for the birthweight models. Its proof also applies here, with statin use $V$ in place of sex and BMI $B$ in place of age: each statin group has its own line, and matching the lines gives the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of one model from those of the other.
 
@@ -733,7 +738,7 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 > | statins (no) × BMI  |    0.64     |
 > | statins (yes) × BMI |    -0.08    |
 >
-> Table 1.4: Stratified regression estimates for `hers` data ([Model 1.5](#eq-hers-strat))
+> Table 1.4: Stratified regression estimates for `hers` data ([Model 1.6](#eq-hers-strat))
 
 > **NOTE:**
 >
@@ -760,7 +765,7 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid B=b, V=v\right]\mathclose{}}} =
 > | BMI                 |    0.64     |
 > | statins (yes) × BMI |    -0.72    |
 >
-> Table 1.5: Regression parameter estimates for [Model 1.6](#eq-hers-strat-interact)
+> Table 1.5: Regression parameter estimates for [Model 1.7](#eq-hers-strat-interact)
 
 ## 1.5 Predictions after rescaling covariates
 
@@ -773,7 +778,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{M}$ times $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
 >
 > $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}}_{p \times 1} = \underbrace{{\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1}}_{p \times p} \, \underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}_{p \times 1}
-> \tag{1.7}$$
+> \tag{1.8}$$
 
 > **NOTE:**
 >
@@ -794,7 +799,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > \\ &= {\mathopen{}\left(\mathbf{M}\right)\mathclose{}}^{-1} \, \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > \\ &\quad \text{(ordinary least squares estimate)}
 > \end{aligned}
-> \tag{1.8}$$
+> \tag{1.9}$$
 >
 > These steps use the rules for [the transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-transposes.html#thm-transpose-product) and for [the inverse of a product](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-inverse-product).
 
@@ -806,9 +811,9 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 >
 > $$\underbrace{\begin{pmatrix}1 & h & v & hv\end{pmatrix}}_{1 \times 4} \, \underbrace{\begin{pmatrix}1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1\end{pmatrix}}_{\mathbf{M}: \, 4 \times 4}
 > = \underbrace{\begin{pmatrix}1 & h & 1 - v & h(1 - v)\end{pmatrix}}_{1 \times 4}
-> \tag{1.9}$$
+> \tag{1.10}$$
 >
-> Making the change twice gives back the original design matrix, so $\mathbf{M}$ is its own [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). According to [Theorem 1.1](#thm-ols-invertible-change), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hormone therapy [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in the second fit is the second entry of $\mathbf{M}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which is $\hat{\beta}_H + \hat{\beta}_{HV}$. That [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the effect among statin users in [Equation 1.4](#eq-hers-lincom).
+> Making the change twice gives back the original design matrix, so $\mathbf{M}$ is its own [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). According to [Theorem 1.1](#thm-ols-invertible-change), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) hormone therapy [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) in the second fit is the second entry of $\mathbf{M}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which is $\hat{\beta}_H + \hat{\beta}_{HV}$. That [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the effect among statin users in [Equation 1.5](#eq-hers-lincom).
 >
 > This code compares $\mathbf{M}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the second fit:
 >
@@ -836,7 +841,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}$ in the new model is equal to the estimated mean $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in the original model:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
-> \tag{1.10}$$
+> \tag{1.11}$$
 
 > **NOTE:**
 >
@@ -859,9 +864,9 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > && \text{(matrix product as a dot product)}
 > \end{aligned}
-> \tag{1.11}$$
+> \tag{1.12}$$
 >
-> The third row uses [Equation 1.7](#eq-ols-invertible-change).
+> The third row uses [Equation 1.8](#eq-ols-invertible-change).
 
 > **NOTE:**
 >
@@ -870,7 +875,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}$ in the new model is equal to the estimated standard error ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ in the original model:
 >
 > $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}} = {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> \tag{1.12}$$
+> \tag{1.13}$$
 
 > **NOTE:**
 >
@@ -893,9 +898,9 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > \\ &= {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
 > \\ &\quad \text{(quadratic form in the original model)}
 > \end{aligned}
-> \tag{1.13}$$
+> \tag{1.14}$$
 >
-> Neither estimated standard error is negative, so taking the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of both sides gives [Equation 1.12](#eq-se-invertible-change).
+> Neither estimated standard error is negative, so taking the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of both sides gives [Equation 1.13](#eq-se-invertible-change).
 
 > **NOTE:**
 >
@@ -905,11 +910,11 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}
 > = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> \tag{1.14}$$
+> \tag{1.15}$$
 
 > **NOTE:**
 >
-> *Proof*. Each side is the [interval for a mean](../chapters/linear-models-inference.llms.md#thm-ci-mean) in one of the models. The two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are equal because of [Equation 1.10](#eq-mean-invertible-change). The two [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are equal because of [Equation 1.12](#eq-se-invertible-change). The [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
+> *Proof*. Each side is the [interval for a mean](../chapters/linear-models-inference.llms.md#thm-ci-mean) in one of the models. The two [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) are equal because of [Equation 1.11](#eq-mean-invertible-change). The two [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are equal because of [Equation 1.13](#eq-se-invertible-change). The [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
 
 > **NOTE:**
 >
@@ -919,11 +924,11 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}}\right)\mathclose{}}
 > = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \cdot{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> \tag{1.15}$$
+> \tag{1.16}$$
 
 > **NOTE:**
 >
-> *Proof*. Each side is the [interval for a new observation](../chapters/linear-models-inference.llms.md#thm-prediction-interval) in one of the models. The two centers are equal because of [Equation 1.10](#eq-mean-invertible-change), and the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
+> *Proof*. Each side is the [interval for a new observation](../chapters/linear-models-inference.llms.md#thm-prediction-interval) in one of the models. The two centers are equal because of [Equation 1.11](#eq-mean-invertible-change), and the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ is the same because both models have $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist).
 >
 > The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two terms:
 >
@@ -938,7 +943,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > &= \hat{\sigma}^2 + {\mathopen{}\left({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(estimated mean)}
 > \end{aligned}
-> \tag{1.16}$$
+> \tag{1.17}$$
 >
 > The proof of [Theorem 1.2](#thm-se-invertible-change) shows that both terms are the same in the new model.
 
@@ -952,7 +957,7 @@ Centering a [covariate](https://morrison-lab.github.io/sds/model-validation.html
 > &\begin{pmatrix}1 & a & b & ab\end{pmatrix} \begin{pmatrix}1 & -65 & -25 & 1625 \\ 0 & 1 & 0 & -25 \\ 0 & 0 & 1 & -65 \\ 0 & 0 & 0 & 1\end{pmatrix}
 > \\ &= \begin{pmatrix}1 & a - 65 & b - 25 & (a - 65)(b - 25)\end{pmatrix}
 > \end{aligned}
-> \tag{1.17}$$
+> \tag{1.18}$$
 >
 > Adding 65 and 25 back gives the original design matrix, so this matrix is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix).
 >
@@ -1195,11 +1200,11 @@ We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`) and the [in
 >
 > Table 2.3: Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
 
-Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 2.3](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 2.1](#tbl-hers-aic-bic).
+Here, the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 2.3](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 2.1](#tbl-hers-aic-bic).
 
 ### 2.3.2 Adding statin use to the model
 
-The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the parallel-planes model have different [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in the two statin groups ([Figure 2.1](#fig-hers-resid-fitted)). We therefore add statin use ($V$) to the model, together with its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with BMI from [Equation 1.6](#eq-hers-strat-interact):
+The [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of the parallel-planes model have different [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) in the two statin groups ([Figure 2.1](#fig-hers-resid-fitted)). We therefore add statin use ($V$) to the model, together with its [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) with BMI from [Equation 1.7](#eq-hers-strat-interact):
 
 $${{\mathbb{E}\mathopen{}\left[Y \mid A=a, B=b, V=v\right]\mathclose{}}}
 = \beta_0 + \beta_A a + \beta_B b + \beta_V v + \beta_{BV} (b \cdot v)

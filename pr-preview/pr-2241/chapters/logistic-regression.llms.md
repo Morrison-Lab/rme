@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-30: 22:21:16 (UTC)
+Last modified: 2026-12-31: 19:40:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -839,7 +839,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1-\pi+ \pi}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(add the fractions)}
 > \\ &= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(} {-\pi} + \pi= 0 \text{)}
 > \end{aligned}
 > \tag{3.2}$$
 
@@ -913,7 +913,7 @@ $$\begin{aligned}
 \\ &= \frac{1+\omega- \omega}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 \\ &\quad \text{(subtract the fractions)}
 \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} \omega- \omega= 0 \text{)}
 \\ &= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
 \\ &\quad \text{(one minus the probability)}
 \end{aligned}
@@ -969,7 +969,7 @@ $$\begin{aligned}
 > \\ &= \frac{1-\pi}{\pi} \cdot\frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > && \text{(substitute both derivatives)}
 > \\ &= \frac{1}{\pi(1-\pi)}
-> && \text{(cancel)}
+> && \text{(divide top and bottom by } 1-\pi\text{)}
 > \end{aligned}
 > \tag{3.13}$$
 
@@ -1049,7 +1049,7 @@ $$\begin{aligned}
 > \\ &= {{\color{green}{\frac{\pi}{1-\pi}}}} \cdot{{\color{teal}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}}}
 > && \text{(substitute both derivatives)}
 > \\ &= \pi(1-\pi)
-> && \text{(cancel)}
+> && \text{(divide top and bottom by } 1-\pi\text{)}
 > \end{aligned}
 > \tag{3.21}$$
 >
@@ -1191,7 +1191,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 - **Scalar/scalar** (upper-left $3 \times 3$ block): row and column are both scalars ($\pi$, $\omega$, or $\eta$); derivative is a scalar.
 - **Gradient** (lower-left $2 \times 3$ block): row is a $p$-vector ($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$), column is a scalar; derivative is a $p$-vector (gradient).
-- **[Jacobian](https://morrison-lab.github.io/mds/vector-calculus.html#def-jacobian-matrix)** (lower-right $2 \times 2$ block): both row and column are $p$-vectors; derivative is a $p \times p$ matrix.
+- **[Jacobian](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix)** (lower-right $2 \times 2$ block): both row and column are $p$-vectors; derivative is a $p \times p$ matrix.
 - **Undefined** (upper-right $3 \times 2$ block): row is a scalar ($\pi$, $\omega$, or $\eta$), column is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Each of these entries would be the derivative of a $p$-vector with respect to a scalar, which would require expressing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ (or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) as a function of that scalar. No such function exists, because the map from the vector to the scalar is **not invertible**: for $p > 1$, many distinct vectors produce the same value of $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (and hence the same $\omega$ and $\pi$), so the scalar does not determine the vector, and these derivatives are undefined.
 
 > **NOTE:**
@@ -1457,10 +1457,10 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > *Proof*. $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
-> && \text{(odds ratio from log-odds)}
+> \\ &\quad \text{(odds ratio from log-odds)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
-> && \text{(definition of the difference in log-odds)}
+> \\ &\quad \text{(definition of the difference in log-odds)}
 > \end{aligned}
 > \tag{4.12}$$
 
@@ -1596,10 +1596,10 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > *Proof*. $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(odds ratio from the difference in log-odds)}
+> \\ &\quad \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= \Delta\eta
-> && \text{(natural logarithm and exponential are inverse functions)}
+> \\ &\quad \text{(natural logarithm and exponential are inverse functions)}
 > \end{aligned}
 > \tag{4.22}$$
 
@@ -1722,7 +1722,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 ## 4.2 Logistic regression in case-control studies
 
-A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
+A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -1759,7 +1759,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > }{
 >   {{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > }
-> \\ &\quad \text{(cancel } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
 > \\ &= \frac{s_1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{s_0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
 > \\ &\quad \text{(sampling probabilities)}
 > \\ &= \frac{s_1}{s_0} \cdot\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
@@ -1890,7 +1890,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > >
 > > Figure 4.3: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
 >
-> In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
+> In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
 
 # 5 Further reading
 
@@ -1963,9 +1963,9 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 
 These association-measure results are covered in [Measures of Association for Binary Outcomes](../chapters/binary-outcome-associations.llms.md).
 
-**[Odds](../chapters/binary-outcome-associations.llms.md#def-odds)** $$\omega= \frac{\Pr(A)}{\Pr(\neg A)} \tag{5.1}$$
+**[Odds](../chapters/binary-outcome-associations.llms.md#def-odds)** $$\omega= \frac{{\Pr\mathopen{}\left(A\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}}} \tag{5.1}$$
 
-**[Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds)** $$\omega(A \mid B) = \frac{\Pr(A \mid B)}{\Pr(\neg A \mid B)} \tag{5.2}$$
+**[Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds)** $$\omega(A \mid B) = \frac{{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A \mid B\right)\mathclose{}}}} \tag{5.2}$$
 
 **[Odds function](../chapters/binary-outcome-associations.llms.md#def-odds-fn)** $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\pi}{1-\pi} \tag{5.3}$$
 
@@ -2118,13 +2118,17 @@ $$\begin{array}{r|ccccc}
 
 Column labels indicate the numerators of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative); row labels indicate the denominators (dimensions and details in [tbl](../chapters/logistic-regression.llms.md#tbl-logistic-deriv-matrix)).
 
-[Derivative of expit](#cor-deriv-expit) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} \tag{5.30}$$
+[Derivative of expit](#cor-deriv-expit) $$\begin{aligned}
+&{\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}
+\\ &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot\mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\end{aligned}
+\tag{5.30}$$
 
 ## Logistic regression model
 
 **[Logistic regression](#def-logistic-regression)** $$\begin{aligned}
-Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}}) \\
-{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+&Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}})
+\\ &{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
 \tag{5.31}$$
 

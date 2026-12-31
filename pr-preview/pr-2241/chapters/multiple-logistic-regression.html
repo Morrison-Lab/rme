@@ -102,18 +102,18 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-bd4546de38a953b10c3333bd66d223e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67347e916c86cdff010dfcfbe94219b1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.18.0/collapse-all.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.18.0/collapse-all.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/qwx-zoom-equations-0.18.0/zoom-equations.js"></script>
-<link href="../site_libs/quarto-contrib/qwx-zoom-equations-0.18.0/zoom-equations.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-collapse-all-0.19.2/collapse-all.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-zoom-equations-0.19.2/zoom-equations.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -234,35 +234,45 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-exr.callout {
+  border-left-color: #FFA500;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -284,55 +294,35 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -344,15 +334,25 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -672,7 +672,7 @@ window.Quarto = {
  <span class="dropdown-text">Overdispersion and Excess Zeros</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">Model Building and Extensions</li>
+        <li class="dropdown-header">Causal Inference and Predictor Selection</li>
         <li>
     <a class="dropdown-item" href="../chapters/causal-inference.html">
  <span class="dropdown-text">Causal Inference</span></a>
@@ -685,10 +685,8 @@ window.Quarto = {
     <a class="dropdown-item" href="../chapters/automated-predictor-selection.html">
  <span class="dropdown-text">Automated Predictor Selection</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
- <span class="dropdown-text">Multilevel Models</span></a>
-  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Flexible Models and Incomplete Data</li>
         <li>
     <a class="dropdown-item" href="../chapters/generalized-additive-models.html">
  <span class="dropdown-text">Generalized Additive Models</span></a>
@@ -696,6 +694,16 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../chapters/incomplete-data.html">
  <span class="dropdown-text">Incomplete Data</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Correlated Data</li>
+        <li>
+    <a class="dropdown-item" href="../chapters/intro-multilevel-models.html">
+ <span class="dropdown-text">Multilevel Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../chapters/marginal-models.html">
+ <span class="dropdown-text">Marginal Models and GEE</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../chapters/spatial-statistics.html">
@@ -975,7 +983,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Model Building and Extensions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Causal Inference and Predictor Selection</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
@@ -996,13 +1004,15 @@ window.Quarto = {
  <span class="menu-text">Automated Predictor Selection</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to Multi-level Models</span></a>
-  </div>
+      </ul>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Flexible Models and Incomplete Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/generalized-additive-models.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Generalized Additive Models</span></a>
@@ -1012,6 +1022,26 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../chapters/incomplete-data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Incomplete Data</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Correlated Data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/intro-multilevel-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Multi-level Models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/marginal-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Marginal Models and Generalized Estimating Equations</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1024,10 +1054,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Survival Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Survival Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/time-to-event-models.html" class="sidebar-item-text sidebar-link">
@@ -1086,10 +1116,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Review</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Review</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/midterm-2-review-session.html" class="sidebar-item-text sidebar-link">
@@ -1118,10 +1148,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 ">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/appendices-are-prereqs.html" class="sidebar-item-text sidebar-link">
@@ -1259,7 +1289,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-30: 22:21:16 (UTC)</p>
+      <p class="date">Last modified: 2026-12-31: 19:40:40 (UTC)</p>
     </div>
   </div>
   
@@ -1592,23 +1622,23 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
 </figcaption><div aria-describedby="tbl-wcgs-demos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="tuyocmafem" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tuyocmafem table {
+<div id="egdyzbovjc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#egdyzbovjc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tuyocmafem thead, #tuyocmafem tbody, #tuyocmafem tfoot, #tuyocmafem tr, #tuyocmafem td, #tuyocmafem th {
+#egdyzbovjc thead, #egdyzbovjc tbody, #egdyzbovjc tfoot, #egdyzbovjc tr, #egdyzbovjc td, #egdyzbovjc th {
   border-style: none;
 }
 
-#tuyocmafem p {
+#egdyzbovjc p {
   margin: 0;
   padding: 0;
 }
 
-#tuyocmafem .gt_table {
+#egdyzbovjc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1634,12 +1664,12 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-left-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_caption {
+#egdyzbovjc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tuyocmafem .gt_title {
+#egdyzbovjc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1651,7 +1681,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-width: 0;
 }
 
-#tuyocmafem .gt_subtitle {
+#egdyzbovjc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1663,7 +1693,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-top-width: 0;
 }
 
-#tuyocmafem .gt_heading {
+#egdyzbovjc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1675,13 +1705,13 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_bottom_border {
+#egdyzbovjc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_col_headings {
+#egdyzbovjc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1696,7 +1726,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_col_heading {
+#egdyzbovjc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1716,7 +1746,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#tuyocmafem .gt_column_spanner_outer {
+#egdyzbovjc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1728,15 +1758,15 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 4px;
 }
 
-#tuyocmafem .gt_column_spanner_outer:first-child {
+#egdyzbovjc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tuyocmafem .gt_column_spanner_outer:last-child {
+#egdyzbovjc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tuyocmafem .gt_column_spanner {
+#egdyzbovjc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1748,11 +1778,11 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   width: 100%;
 }
 
-#tuyocmafem .gt_spanner_row {
+#egdyzbovjc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tuyocmafem .gt_group_heading {
+#egdyzbovjc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1778,7 +1808,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   text-align: left;
 }
 
-#tuyocmafem .gt_empty_group_heading {
+#egdyzbovjc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1793,15 +1823,15 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: middle;
 }
 
-#tuyocmafem .gt_from_md > :first-child {
+#egdyzbovjc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tuyocmafem .gt_from_md > :last-child {
+#egdyzbovjc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tuyocmafem .gt_row {
+#egdyzbovjc .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1820,7 +1850,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   overflow-x: hidden;
 }
 
-#tuyocmafem .gt_stub {
+#egdyzbovjc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1833,7 +1863,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#tuyocmafem .gt_stub_row_group {
+#egdyzbovjc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1847,15 +1877,15 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   vertical-align: top;
 }
 
-#tuyocmafem .gt_row_group_first td {
+#egdyzbovjc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tuyocmafem .gt_row_group_first th {
+#egdyzbovjc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tuyocmafem .gt_summary_row {
+#egdyzbovjc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1865,16 +1895,16 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#tuyocmafem .gt_first_summary_row {
+#egdyzbovjc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_first_summary_row.thick {
+#egdyzbovjc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tuyocmafem .gt_last_summary_row {
+#egdyzbovjc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1884,7 +1914,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_grand_summary_row {
+#egdyzbovjc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1894,7 +1924,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#tuyocmafem .gt_first_grand_summary_row {
+#egdyzbovjc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1904,7 +1934,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-top-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_last_grand_summary_row_top {
+#egdyzbovjc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1914,11 +1944,11 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_striped {
+#egdyzbovjc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tuyocmafem .gt_table_body {
+#egdyzbovjc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1927,7 +1957,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-bottom-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_footnotes {
+#egdyzbovjc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1941,7 +1971,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_footnote {
+#egdyzbovjc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1950,7 +1980,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#tuyocmafem .gt_sourcenotes {
+#egdyzbovjc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1964,7 +1994,7 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   border-right-color: #D3D3D3;
 }
 
-#tuyocmafem .gt_sourcenote {
+#egdyzbovjc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1972,72 +2002,72 @@ Table&nbsp;1.2: Baseline characteristics by CHD status at end of follow-up
   padding-right: 5px;
 }
 
-#tuyocmafem .gt_left {
+#egdyzbovjc .gt_left {
   text-align: left;
 }
 
-#tuyocmafem .gt_center {
+#egdyzbovjc .gt_center {
   text-align: center;
 }
 
-#tuyocmafem .gt_right {
+#egdyzbovjc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tuyocmafem .gt_font_normal {
+#egdyzbovjc .gt_font_normal {
   font-weight: normal;
 }
 
-#tuyocmafem .gt_font_bold {
+#egdyzbovjc .gt_font_bold {
   font-weight: bold;
 }
 
-#tuyocmafem .gt_font_italic {
+#egdyzbovjc .gt_font_italic {
   font-style: italic;
 }
 
-#tuyocmafem .gt_super {
+#egdyzbovjc .gt_super {
   font-size: 65%;
 }
 
-#tuyocmafem .gt_footnote_marks {
+#egdyzbovjc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tuyocmafem .gt_asterisk {
+#egdyzbovjc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tuyocmafem .gt_indent_1 {
+#egdyzbovjc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tuyocmafem .gt_indent_2 {
+#egdyzbovjc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tuyocmafem .gt_indent_3 {
+#egdyzbovjc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tuyocmafem .gt_indent_4 {
+#egdyzbovjc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tuyocmafem .gt_indent_5 {
+#egdyzbovjc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tuyocmafem .katex-display {
+#egdyzbovjc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tuyocmafem div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#egdyzbovjc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2778,18 +2808,18 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 <p><span id="eq-wcgs-intxn-beta0"><span class="math display">\[
 \begin{aligned}
 \eta(0, 0) &amp;= \beta_0 + \beta_P \cdot 0 + \beta_A \cdot 0 + \beta_{PA} \cdot 0 \cdot 0
-&amp;&amp; \text{(model equation at } p = 0, a = 0 \text{)}
+\\ &amp;\quad \text{(model equation at } p = 0, a = 0 \text{)}
 \\
 &amp;= \beta_0 + 0 + 0 + 0
-&amp;&amp; \text{(multiply by zero)}
+\\ &amp;\quad \text{(multiply by zero)}
 \\
 &amp;= \beta_0
-&amp;&amp; \text{(add zeros)}
+\\ &amp;\quad \text{(add zeros)}
 \end{aligned}
 \tag{1.3}\]</span></span></p>
 <p><span class="math inline">\(\beta_0\)</span> is the log-odds of CHD for a 0-year-old person with a type B personality.</p>
 <div class="notes">
-<p>WCGS participants were 39 to 59 years old at enrollment <span class="citation" data-cites="rosenman1975coronary"><a href="#ref-rosenman1975coronary" role="doc-biblioref">[1, p. 872]</a></span>. Age 0 is far outside the observed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. This <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> is therefore an extrapolation. Centering age at a representative value (replacing <span class="math inline">\(A\)</span> with <span class="math inline">\(A - \bar{A}\)</span>) is the standard remedy. The intercept term is then the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> at the mean age. There are <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> near that age.</p>
+<p>WCGS participants were 39 to 59 years old at enrollment <span class="citation" data-cites="rosenman1975coronary"><a href="#ref-rosenman1975coronary" role="doc-biblioref">[1, <span class="nocase">p.&nbsp;872</span>]</a></span>. Age 0 is far outside the observed <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. This <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">intercept term</a> is therefore an extrapolation. Centering age at a representative value (replacing <span class="math inline">\(A\)</span> with <span class="math inline">\(A - \bar{A}\)</span>) is the standard remedy. The intercept term is then the <a href="../chapters/binary-outcome-associations.html#def-logodds">log-odds</a> at the mean age. There are <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> near that age.</p>
 </div>
 <p>On the <a href="../chapters/binary-outcome-associations.html#def-odds">odds scale</a>,</p>
 <p><span id="eq-wcgs-exp-beta0"><span class="math display">\[
@@ -2817,22 +2847,22 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 \begin{aligned}
 \frac{\partial \eta(0, a)}{\partial a}
 &amp;= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P \cdot 0 + \beta_A a + \beta_{PA} \cdot 0 \cdot a\right)\mathclose{}
-&amp;&amp; \text{(model equation at } p = 0 \text{)}
+\\ &amp;\quad \text{(model equation at } p = 0 \text{)}
 \\
 &amp;= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + 0 + \beta_A a + 0\right)\mathclose{}
-&amp;&amp; \text{(multiply by zero)}
+\\ &amp;\quad \text{(multiply by zero)}
 \\
 &amp;= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-&amp;&amp; \text{(add zeros)}
+\\ &amp;\quad \text{(add zeros)}
 \\
 &amp;= \frac{\partial}{\partial a} \beta_0 + \frac{\partial}{\partial a} \mathopen{}\left(\beta_A a\right)\mathclose{}
-&amp;&amp; \text{(derivative of a sum)}
+\\ &amp;\quad \text{(derivative of a sum)}
 \\
 &amp;= 0 + \beta_A
-&amp;&amp; \text{(differentiate)}
+\\ &amp;\quad \text{(differentiate)}
 \\
 &amp;= \beta_A
-&amp;&amp; \text{(add zero)}
+\\ &amp;\quad \text{(add zero)}
 \end{aligned}
 \tag{1.5}\]</span></span></p>
 <p><span class="math inline">\(\beta_A\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> the log-odds of CHD over age, among people with type B personalities.</p>
@@ -2851,7 +2881,7 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 &amp;&amp; \text{(distribute the minus sign)}
 \\
 &amp;= \beta_A
-&amp;&amp; \text{(cancel } \beta_0 \text{ and } \beta_A a \text{)}
+&amp;&amp; \text{(subtract the equal terms)}
 \end{aligned}
 \tag{1.6}\]</span></span></p>
 <p><span class="math inline">\(\beta_A\)</span> is the difference in log-odds of CHD per one-year <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> in age, between two people with type B personalities.</p>
@@ -2862,16 +2892,16 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 \begin{aligned}
 {\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}
 &amp;= {\operatorname{exp}\mathopen{}\left\{\eta(0, a + 1) - \eta(0, a)\right\}\mathclose{}}
-&amp;&amp; \text{(} \beta_A \text{ as a difference in log-odds)}
+\\ &amp;\quad \text{(} \beta_A \text{ as a difference in log-odds)}
 \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(0, a + 1)\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(0, a)\right\}\mathclose{}}}
-&amp;&amp; \text{(exponential of a difference)}
+\\ &amp;\quad \text{(exponential of a difference)}
 \\
 &amp;= \frac{\omega(0, a + 1)}{\omega(0, a)}
-&amp;&amp; \text{(exponential of log-odds)}
+\\ &amp;\quad \text{(exponential of log-odds)}
 \\
 &amp;= \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
-&amp;&amp; \text{(definition of this odds ratio)}
+\\ &amp;\quad \text{(definition of this odds ratio)}
 \end{aligned}
 \tag{1.8}\]</span></span></p>
 <p>Among people with type B personalities, the odds of CHD are multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}\)</span> per one-year difference in age.</p>
@@ -2887,7 +2917,7 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 &amp;&amp; \text{(simplify the products)}
 \\
 &amp;= \beta_P
-&amp;&amp; \text{(cancel } \beta_0 \text{)}
+&amp;&amp; \text{(} \beta_0 - \beta_0 = 0 \text{)}
 \end{aligned}
 \tag{1.9}\]</span></span></p>
 <p><span class="math inline">\(\beta_P\)</span> is the difference in log-odds of CHD between a 0-year-old person with a type A personality and a 0-year-old person with a type B personality.</p>
@@ -2911,19 +2941,19 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 \begin{aligned}
 \frac{\partial \eta(1, a)}{\partial a}
 &amp;= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P \cdot 1 + \beta_A a + \beta_{PA} \cdot 1 \cdot a\right)\mathclose{}
-&amp;&amp; \text{(model at } p = 1 \text{)}
+\\ &amp;\quad \text{(model at } p = 1 \text{)}
 \\
 &amp;= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P + \beta_A a + \beta_{PA} a\right)\mathclose{}
-&amp;&amp; \text{(multiply by one)}
+\\ &amp;\quad \text{(multiply by one)}
 \\
 &amp;= \frac{\partial}{\partial a} \beta_0 + \frac{\partial}{\partial a} \beta_P + \frac{\partial}{\partial a} \mathopen{}\left(\beta_A a\right)\mathclose{} + \frac{\partial}{\partial a} \mathopen{}\left(\beta_{PA} a\right)\mathclose{}
-&amp;&amp; \text{(derivative of a sum)}
+\\ &amp;\quad \text{(derivative of a sum)}
 \\
 &amp;= 0 + 0 + \beta_A + \beta_{PA}
-&amp;&amp; \text{(differentiate)}
+\\ &amp;\quad \text{(differentiate)}
 \\
 &amp;= {{\color{red}{\beta_A + \beta_{PA}}}}
-&amp;&amp; \text{(add zeros)}
+\\ &amp;\quad \text{(add zeros)}
 \end{aligned}
 \tag{1.11}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> at <span class="math inline">\(p = 0\)</span> is <span class="math inline">\({{\color{teal}{\beta_A}}}\)</span>, by <a href="#eq-wcgs-intxn-betaA" class="quarto-xref">Equation&nbsp;1.5</a>. The difference between the two slopes is</p>
@@ -2934,7 +2964,7 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 &amp;&amp; \text{(substitute the two slopes)}
 \\
 &amp;= \beta_{PA}
-&amp;&amp; \text{(cancel } \beta_A \text{)}
+&amp;&amp; \text{(} \beta_A - \beta_A = 0 \text{)}
 \end{aligned}
 \tag{1.12}\]</span></span></p>
 <p><span class="math inline">\(\beta_{PA}\)</span> is the difference in the slopes of log-odds over age between people with type A personalities and people with type B personalities.</p>
@@ -2944,13 +2974,16 @@ Figure&nbsp;1.6: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 &amp;\eta(1, a + 1) - \eta(1, a)
 \\
 &amp;= \mathopen{}\left(\beta_0 + \beta_P + (\beta_A + \beta_{PA}) (a + 1)\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_P + (\beta_A + \beta_{PA}) a\right)\mathclose{}
-&amp;&amp; \text{(model)}
+\\ &amp;\quad \text{(model)}
+\\
+&amp;= \beta_0 + \beta_P + (\beta_A + \beta_{PA}) (a + 1) - \beta_0 - \beta_P - (\beta_A + \beta_{PA}) a
+\\ &amp;\quad \text{(distribute the minus sign)}
 \\
 &amp;= (\beta_A + \beta_{PA}) (a + 1) - (\beta_A + \beta_{PA}) a
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= \beta_A + \beta_{PA}
-&amp;&amp; \text{(factor)}
+\\ &amp;\quad \text{(factor)}
 \end{aligned}
 \tag{1.13}\]</span></span></p>
 <p>The odds ratio in this group is</p>
@@ -4344,7 +4377,7 @@ Table&nbsp;1.10: Exponentiated <a href="https://morrison-lab.github.io/sds/estim
 <div id="callout-35" class="callout-35-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-deviance-test-interpretation" class="proof remark">
-<p><span class="proof-title"><em>Remark 2.1</em> (Interpreting the deviance test). </span>A significant <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-value</a> for this deviance statistic indicates that there’s some detectable pattern in the data that our model isn’t flexible enough to catch.</p>
+<p><span class="proof-title"><em>Remark 2.1</em> (Interpreting the deviance test). </span>A significant <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> for this deviance statistic indicates that there’s some detectable pattern in the data that our model isn’t flexible enough to catch.</p>
 </div>
 </div>
 </div>
@@ -4359,7 +4392,7 @@ Caution
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The deviance statistic needs to have a large amount of data <strong>for each covariate pattern</strong> for the <span class="math inline">\(\chi^2\)</span> approximation to hold. A guideline from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, Sec. 7.5]</a>, p.&nbsp;163</span> is that if there are <span class="math inline">\(q\)</span> distinct covariate patterns <span class="math inline">\(x_1...,x_q\)</span>, with <span class="math inline">\(n_1,...,n_q\)</span> observations per pattern, then the expected frequencies <span class="math inline">\(n_k \cdot \pi(x_k)\)</span> should be at least 1 for every pattern <span class="math inline">\(k\in 1:q\)</span>.</p>
+<p>The deviance statistic needs to have a large amount of data <strong>for each covariate pattern</strong> for the <span class="math inline">\(\chi^2\)</span> approximation to hold. A guideline from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Sec.&nbsp;7.5, p.&nbsp;163</span>]</a></span> is that if there are <span class="math inline">\(q\)</span> distinct covariate patterns <span class="math inline">\(x_1...,x_q\)</span>, with <span class="math inline">\(n_1,...,n_q\)</span> observations per pattern, then the expected frequencies <span class="math inline">\(n_k \cdot \pi(x_k)\)</span> should be at least 1 for every pattern <span class="math inline">\(k\in 1:q\)</span>.</p>
 </div>
 </div>
 <p>If you have covariates measured on a continuous scale, you may not be able to use the <a href="#def-deviance-test">deviance tests</a> to assess goodness of fit.</p>
@@ -4449,8 +4482,8 @@ Figure&nbsp;2.1: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-
 </div>
 </div>
 <p><a href="#fig-deviance-test-wcgs" class="quarto-xref">Figure&nbsp;2.1</a> compares the grouped data with the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>. The <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">deviance</a> <span class="math inline">\(D\)</span> is large when the dots are far from the curves, and the larger dots matter more.</p>
-<p>The smallest expected event frequency across the covariate patterns is <span class="math inline">\(\min_k {\mathopen{}\left\{ n_k \cdot \hat{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \right\}\mathclose{}} = 1.74\)</span>, which is at least 1, so these grouped data meet the minimum-expected-frequency guideline from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, Sec. 7.5]</a>, p.&nbsp;163</span> for using the <span class="math inline">\(\chi^2\)</span> approximation.</p>
-<p>The grouped data have <span class="math inline">\(q = 42\)</span> distinct covariate patterns, and the model has <span class="math inline">\(p = 4\)</span> parameters, so the deviance statistic <span class="math inline">\(D = 45\)</span> has <span class="math inline">\(q - p = 38\)</span> degrees of freedom. The corresponding <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value">p-value</a> is <span class="math inline">\(p(\chi^2(38) &gt; 45) = 0.202\)</span>, so the deviance test finds no significant evidence of lack of fit for this model.</p>
+<p>The smallest expected event frequency across the covariate patterns is <span class="math inline">\(\min_k {\mathopen{}\left\{ n_k \cdot \hat{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \right\}\mathclose{}} = 1.74\)</span>, which is at least 1, so these grouped data meet the minimum-expected-frequency guideline from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Sec.&nbsp;7.5, p.&nbsp;163</span>]</a></span> for using the <span class="math inline">\(\chi^2\)</span> approximation.</p>
+<p>The grouped data have <span class="math inline">\(q = 42\)</span> distinct covariate patterns, and the model has <span class="math inline">\(p = 4\)</span> parameters, so the deviance statistic <span class="math inline">\(D = 45\)</span> has <span class="math inline">\(q - p = 38\)</span> degrees of freedom. The corresponding <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is <span class="math inline">\(p(\chi^2(38) &gt; 45) = 0.202\)</span>, so the deviance test finds no significant evidence of lack of fit for this model.</p>
 </div>
 </div>
 </div>
@@ -4668,7 +4701,7 @@ Table&nbsp;2.1: <a href="../chapters/linear-models-fit-and-selection.html#def-de
 </div>
 </div>
 <p>The two printed numbers come from the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> alone. They equal the ungrouped <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">deviances</a> in <a href="#tbl-ungrouped-deviance-fitted" class="quarto-xref">Table&nbsp;2.1</a>, as <a href="#thm-ungrouped-deviance-fitted" class="quarto-xref">Theorem&nbsp;2.1</a> says.</p>
-<p>The grouped deviance shows that the intercept-only model fits badly. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is less than 0.001. The ungrouped deviance of the same model is smaller than its <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">residual degrees of freedom</a>, and the <span class="math inline">\(\chi^2\)</span> tail <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> is close to 1 for both models. An ungrouped deviance therefore cannot show that a model fits badly. <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[7, p. 354]</a></span> give the same reason: for binary data, the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">residual deviance</a> is “determined entirely by the fitted values”.</p>
+<p>The grouped deviance shows that the intercept-only model fits badly. Its <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is less than 0.001. The ungrouped deviance of the same model is smaller than its <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">residual degrees of freedom</a>, and the <span class="math inline">\(\chi^2\)</span> tail <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> is close to 1 for both models. An ungrouped deviance therefore cannot show that a model fits badly. <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[7, <span class="nocase">p.&nbsp;354</span>]</a></span> give the same reason: for binary data, the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">residual deviance</a> is “determined entirely by the fitted values”.</p>
 </div>
 </div>
 </div>
@@ -4691,7 +4724,7 @@ Table&nbsp;2.1: <a href="../chapters/linear-models-fit-and-selection.html#def-de
 <div id="def-hosmer-lemeshow-stat" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2.2 (Hosmer-Lemeshow statistic)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: Hosmer-Lemeshow -->
-<p><span class="citation" data-cites="hosmer1980goodness">Hosmer and Lemeshow <a href="#ref-hosmer1980goodness" role="doc-biblioref">[8]</a></span> proposed that we group the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> by their <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probabilities</a> according to the model of interest. Typically, we make about <span class="math inline">\(g = 10\)</span> groups of approximately equal size <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, Sec. 7.5]</a>, pp.&nbsp;163–164</span>. For each group <span class="math inline">\(c\)</span>, let:</p>
+<p><span class="citation" data-cites="hosmer1980goodness">Hosmer and Lemeshow <a href="#ref-hosmer1980goodness" role="doc-biblioref">[8]</a></span> proposed that we group the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> by their <a href="https://morrison-lab.github.io/sds/classification.html#def-predicted-probability" class="cross-site-xref">predicted probabilities</a> according to the model of interest. Typically, we make about <span class="math inline">\(g = 10\)</span> groups of approximately equal size <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Sec. 7.5, pp.&nbsp;163–164</span>]</a></span>. For each group <span class="math inline">\(c\)</span>, let:</p>
 <ul>
 <li>
 <span class="math inline">\(n_c\)</span> be the number of observations</li>
@@ -4702,9 +4735,9 @@ Table&nbsp;2.1: <a href="../chapters/linear-models-fit-and-selection.html#def-de
 </ul>
 <p>The <strong>Hosmer-Lemeshow statistic</strong> compares the observed and expected numbers of both the events and the non-events <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes --> <span class="citation" data-cites="wiktionary_statistic"><a href="#ref-wiktionary_statistic" role="doc-biblioref">[9]</a></span>:</p>
 <!-- check-literal-math-letters: allow: X^2 names the statistic, and o and e are the symbols of the cited textbook -->
-<p><span id="eq-hosmer-lemeshow"><span class="math display">\[X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.5}\]</span></span></p>
+<p><span id="eq-hosmer-lemeshow"><span class="math display">\[X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[\mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.5}\]</span></span></p>
 <!-- check-literal-math-letters: allow: X^2 names the statistic, and o and e are the symbols of the cited textbook -->
-<p>In <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, Sec. 7.8]</a>, p.&nbsp;169</span>, the observed frequencies are <span class="math inline">\(o\)</span> and the expected frequencies are <span class="math inline">\(e\)</span>.</p>
+<p>In <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Sec. 7.8, p.&nbsp;169</span>]</a></span>, the observed frequencies are <span class="math inline">\(o\)</span> and the expected frequencies are <span class="math inline">\(e\)</span>.</p>
 </div>
 </div>
 </div>
@@ -4722,7 +4755,7 @@ Table&nbsp;2.1: <a href="../chapters/linear-models-fit-and-selection.html#def-de
 <div id="callout-42" class="callout-42-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-hosmer-lemeshow" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2.3 (Hosmer-Lemeshow test)</strong></span> If each group has enough <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> in it, the <a href="#def-hosmer-lemeshow-stat">Hosmer-Lemeshow statistic</a> approximately follows a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref"><span class="math inline">\(\chi^2\)</span> distribution</a>. Simulations found that it has approximately <span class="math inline">\(g-2\)</span> degrees of freedom <!-- check-term-links: allow: degrees of freedom are not degrees of an angle --> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, Sec. 7.5]</a>, p.&nbsp;164</span>. The <strong>Hosmer-Lemeshow test</strong> compares the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">statistic</a> to that distribution, using a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(V\)</span> that has it <span class="citation" data-cites="wikipedia_hosmer-lemeshow_test"><a href="#ref-wikipedia_hosmer-lemeshow_test" role="doc-biblioref">[10]</a></span>. The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is:</p>
+<p><span class="theorem-title"><strong>Definition 2.3 (Hosmer-Lemeshow test)</strong></span> If each group has enough <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> in it, the <a href="#def-hosmer-lemeshow-stat">Hosmer-Lemeshow statistic</a> approximately follows a <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref"><span class="math inline">\(\chi^2\)</span> distribution</a>. Simulations found that it has approximately <span class="math inline">\(g-2\)</span> degrees of freedom <!-- check-term-links: allow: degrees of freedom are not degrees of an angle --> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Sec. 7.5, p.&nbsp;164</span>]</a></span>. The <strong>Hosmer-Lemeshow test</strong> compares the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">statistic</a> to that distribution, using a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(V\)</span> that has it <span class="citation" data-cites="wikipedia_hosmer-lemeshow_test"><a href="#ref-wikipedia_hosmer-lemeshow_test" role="doc-biblioref">[10]</a></span>. The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is:</p>
 <!-- check-literal-math-letters: allow: X^2 names the statistic in def-hosmer-lemeshow-stat -->
 <p><span id="eq-hosmer-lemeshow-pval"><span class="math display">\[\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{2.6}\]</span></span></p>
 <p>A small p-value indicates a lack of fit.</p>
@@ -4748,36 +4781,38 @@ Table&nbsp;2.1: <a href="../chapters/linear-models-fit-and-selection.html#def-de
 <p>In each group of the <a href="#def-hosmer-lemeshow-stat">Hosmer-Lemeshow statistic</a>, the events and the non-events miss their expected numbers by the same amount, <!-- check-term-links: allow: the event is the outcome of interest, not a set of outcomes --> in opposite directions:</p>
 <p><span id="eq-hosmer-lemeshow-nonevent-diff"><span class="math display">\[
 \begin{aligned}
-(n_c - s_c) - (n_c - \hat{s}_c)
+\mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}
 &amp;= n_c - s_c - n_c + \hat{s}_c
 &amp;&amp; \text{(distribute)}
 \\ &amp;= -s_c + \hat{s}_c
-&amp;&amp; \text{(cancel } n_c \text{)}
-\\ &amp;= -(s_c - \hat{s}_c)
+&amp;&amp; \text{(} n_c - n_c = 0 \text{)}
+\\ &amp;= -{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}
 &amp;&amp; \text{(factor out } -1 \text{)}
 \end{aligned}
 \tag{2.7}\]</span></span></p>
 <p>So we can combine the two terms for group <span class="math inline">\(c\)</span> in <a href="#eq-hosmer-lemeshow" class="quarto-xref">Equation&nbsp;2.5</a>:</p>
 <p><span id="eq-hosmer-lemeshow-one-term"><span class="math display">\[
 \begin{aligned}
-&amp;\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
-\\ &amp;\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[-(s_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
+&amp;\frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[\mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}\right]\mathclose{}^2}{n_c - \hat{s}_c}
+\\ &amp;= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[-{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}\right]\mathclose{}^2}{n_c - \hat{s}_c}
 &amp;&amp; \text{(substitute)}
-\\ &amp;\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{(s_c - \hat{s}_c)^2}{n_c - \hat{s}_c}
-&amp;&amp; \text{(square)}
-\\ &amp;\quad = (s_c - \hat{s}_c)^2 \mathopen{}\left(\frac{1}{\hat{s}_c} + \frac{1}{n_c - \hat{s}_c}\right)\mathclose{}
+\\ &amp;= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{n_c - \hat{s}_c}
+&amp;&amp; \text{(square of a negative)}
+\\ &amp;= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \mathopen{}\left(\frac{1}{\hat{s}_c} + \frac{1}{n_c - \hat{s}_c}\right)\mathclose{}
 &amp;&amp; \text{(factor)}
-\\ &amp;\quad = (s_c - \hat{s}_c)^2 \mathopen{}\left(\frac{n_c - \hat{s}_c}{\hat{s}_c (n_c - \hat{s}_c)} + \frac{\hat{s}_c}{\hat{s}_c (n_c - \hat{s}_c)}\right)\mathclose{}
+\\ &amp;= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \mathopen{}\left(\frac{n_c - \hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}} + \frac{\hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}\right)\mathclose{}
 &amp;&amp; \text{(common denominator)}
-\\ &amp;\quad = (s_c - \hat{s}_c)^2 \cdot \frac{n_c}{\hat{s}_c (n_c - \hat{s}_c)}
-&amp;&amp; \text{(add)}
-\\ &amp;\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (n_c - \hat{s}_c) / n_c}
-&amp;&amp; \text{(rearrange)}
-\\ &amp;\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (1 - \hat{s}_c / n_c)}
-&amp;&amp; \text{(divide by } n_c \text{)}
+\\ &amp;= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \cdot\frac{n_c - \hat{s}_c + \hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}
+&amp;&amp; \text{(add the fractions)}
+\\ &amp;= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \cdot\frac{n_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}
+&amp;&amp; \text{(} -\hat{s}_c + \hat{s}_c = 0 \text{)}
+\\ &amp;= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{} / n_c}
+&amp;&amp; \text{(divide top and bottom by } n_c \text{)}
+\\ &amp;= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c \mathopen{}\left(1 - \hat{s}_c / n_c\right)\mathclose{}}
+&amp;&amp; \text{(divide each term by } n_c \text{)}
 \end{aligned}
 \tag{2.8}\]</span></span></p>
-<p>Some books and software give the <a href="#def-hosmer-lemeshow-stat">statistic</a> with this single term per group. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> is smaller than <span class="math inline">\(\hat{s}_c\)</span>, so adding up <span class="math inline">\((s_c - \hat{s}_c)^2 / \hat{s}_c\)</span> without the non-events gives a smaller number than the statistic unless <span class="math inline">\(s_c = \hat{s}_c\)</span> in every group.</p>
+<p>Some books and software give the <a href="#def-hosmer-lemeshow-stat">statistic</a> with this single term per group. The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> is smaller than <span class="math inline">\(\hat{s}_c\)</span>, so adding up <span class="math inline">\({\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 / \hat{s}_c\)</span> without the non-events gives a smaller number than the statistic unless <span class="math inline">\(s_c = \hat{s}_c\)</span> in every group.</p>
 </div>
 </div>
 </div>
@@ -5063,7 +5098,7 @@ Figure&nbsp;2.2: Observed and expected numbers of CHD events in the WCGS study, 
 <div id="callout-45" class="callout-45-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-hosmer-lemeshow-limits" class="proof remark">
-<p><span class="proof-title"><em>Remark 2.3</em> (Limitations of the Hosmer-Lemeshow test). </span><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, Sec. 5.4.3.2]</a>, p.&nbsp;178</span> list several limitations of the <a href="#def-hosmer-lemeshow">Hosmer-Lemeshow test</a>:</p>
+<p><span class="proof-title"><em>Remark 2.3</em> (Limitations of the Hosmer-Lemeshow test). </span><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, <span class="nocase">Sec. 5.4.3.2, p.&nbsp;178</span>]</a></span> list several limitations of the <a href="#def-hosmer-lemeshow">Hosmer-Lemeshow test</a>:</p>
 <ul>
 <li>
 <strong>Low <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power" class="cross-site-xref">power</a></strong>: it often misses a misspecified model, so a large <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> does not show that the model fits well.</li>
@@ -5178,9 +5213,16 @@ Table&nbsp;2.3: <a href="#def-hosmer-lemeshow">Hosmer-Lemeshow tests</a> of the 
 <span class="header-section-number">2.3</span> Comparing models</h2>
 <p>The deviance test (<a href="#def-deviance-test" class="quarto-xref">Definition&nbsp;2.1</a>) and the Hosmer-Lemeshow test (<a href="#def-hosmer-lemeshow" class="quarto-xref">Definition&nbsp;2.3</a>) assess the fit of a single model in absolute terms. To choose between two competing models, we can instead compare their fits against each other, using criteria that trade off fit against complexity:</p>
 <ul>
-<li>AIC = <span class="math inline">\(-2 * \ell(\hat\theta) + 2 * p\)</span> [lower is better] <span class="citation" data-cites="akaike1974new"><a href="#ref-akaike1974new" role="doc-biblioref">[12]</a></span> (see <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">the AIC definition</a>)</li>
-<li>BIC = <span class="math inline">\(-2 * \ell(\hat\theta) + p * \text{log}(n)\)</span> [lower is better] <span class="citation" data-cites="schwarz1978estimating"><a href="#ref-schwarz1978estimating" role="doc-biblioref">[13]</a></span> (see <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">the BIC definition</a>)</li>
+<li>
+<p>the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">Akaike information criterion (AIC)</a> <span class="citation" data-cites="akaike1974new"><a href="#ref-akaike1974new" role="doc-biblioref">[12]</a></span>:</p>
+<p><span id="eq-logistic-gof-aic"><span class="math display">\[\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{2.9}\]</span></span></p>
+</li>
+<li>
+<p>the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">Bayesian information criterion (BIC)</a> <span class="citation" data-cites="schwarz1978estimating"><a href="#ref-schwarz1978estimating" role="doc-biblioref">[13]</a></span>:</p>
+<p><span id="eq-logistic-gof-bic"><span class="math display">\[\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{2.10}\]</span></span></p>
+</li>
 </ul>
+<p>Here <span class="math inline">\({\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximized</a> <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>, <span class="math inline">\(p^{*}\)</span> is the number of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>, and <span class="math inline">\(n\)</span> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">number of observations</a>. A smaller value of either criterion is better.</p>
 <p>The next comparison needs two models of a particular kind.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
@@ -5220,13 +5262,13 @@ Table&nbsp;2.3: <a href="#def-hosmer-lemeshow">Hosmer-Lemeshow tests</a> of the 
 <p><span class="theorem-title"><strong>Example 2.5 (Nested and non-nested models of coronary heart disease)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: this example only compares model formulas, with no data or results to plot -->
 <p>The model in <a href="#eq-wcgs-model-1" class="quarto-xref">Equation&nbsp;1.1</a> has this <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> for personality type <span class="math inline">\(p\)</span> and age <span class="math inline">\(a\)</span>:</p>
-<p><span id="eq-nested-wcgs-full"><span class="math display">\[\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{2.9}\]</span></span></p>
+<p><span id="eq-nested-wcgs-full"><span class="math display">\[\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{2.11}\]</span></span></p>
 <p>Setting <span class="math inline">\(\beta_{PA} = 0\)</span> removes the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a>:</p>
-<p><span id="eq-nested-wcgs-reduced"><span class="math display">\[\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{2.10}\]</span></span></p>
-<p>So the model in <a href="#eq-nested-wcgs-reduced" class="quarto-xref">Equation&nbsp;2.10</a> is <a href="#def-nested-regression">nested</a> in the model in <a href="#eq-nested-wcgs-full" class="quarto-xref">Equation&nbsp;2.9</a>.</p>
+<p><span id="eq-nested-wcgs-reduced"><span class="math display">\[\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{2.12}\]</span></span></p>
+<p>So the model in <a href="#eq-nested-wcgs-reduced" class="quarto-xref">Equation&nbsp;2.12</a> is <a href="#def-nested-regression">nested</a> in the model in <a href="#eq-nested-wcgs-full" class="quarto-xref">Equation&nbsp;2.11</a>.</p>
 <p>Now replace age with height <span class="math inline">\(h\)</span>:</p>
-<p><span id="eq-nested-wcgs-height"><span class="math display">\[\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{2.11}\]</span></span></p>
-<p>The models in <a href="#eq-nested-wcgs-reduced" class="quarto-xref">Equation&nbsp;2.10</a> and <a href="#eq-nested-wcgs-height" class="quarto-xref">Equation&nbsp;2.11</a> are not nested. A constraint on the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a model never adds a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.</p>
+<p><span id="eq-nested-wcgs-height"><span class="math display">\[\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{2.13}\]</span></span></p>
+<p>The models in <a href="#eq-nested-wcgs-reduced" class="quarto-xref">Equation&nbsp;2.12</a> and <a href="#eq-nested-wcgs-height" class="quarto-xref">Equation&nbsp;2.13</a> are not nested. A constraint on the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> of a model never adds a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.</p>
 </div>
 </div>
 </div>
@@ -5248,7 +5290,7 @@ Table&nbsp;2.3: <a href="#def-hosmer-lemeshow">Hosmer-Lemeshow tests</a> of the 
 <p><span class="theorem-title"><strong>Definition 2.5 (Likelihood ratio test statistic)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: restates the sds likelihood ratio statistic for two nested models, in the full and reduced notation that this section uses -->
 <p>Suppose a <a href="../chapters/linear-models-fit-and-selection.html#def-reduced-model">reduced model</a> with <span class="math inline">\(p_{\text{red}}\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> is <a href="#def-nested-regression">nested</a> in a <a href="../chapters/linear-models-fit-and-selection.html#def-full-model">full model</a> with <span class="math inline">\(p_{\text{full}} &gt; p_{\text{red}}\)</span> coefficients. Let <span class="math inline">\(\hat{\theta}_{\text{full}}\)</span> and <span class="math inline">\(\hat{\theta}_{\text{red}}\)</span> be the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimates</a> of the full and reduced models, respectively. The <strong>likelihood ratio test statistic</strong> is twice the gap between the two maximized <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a> <span class="citation" data-cites="wikipedia_likelihood_ratio_test"><a href="#ref-wikipedia_likelihood_ratio_test" role="doc-biblioref">[15]</a></span>:</p>
-<p><span id="eq-lrt-statistic"><span class="math display">\[\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{2.12}\]</span></span></p>
+<p><span id="eq-lrt-statistic"><span class="math display">\[\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{2.14}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5376,15 +5418,15 @@ Figure&nbsp;2.3: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-
 \begin{aligned}
 \Lambda
 &amp;\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}}
-&amp;&amp; \text{(definition of the LRT statistic)}
+\\ &amp;\quad \text{(definition of the LRT statistic)}
 \\ &amp;= 2 \times (-851.99 - (-852.08))
-&amp;&amp; \text{(substituting the two maximized log-likelihoods)}
+\\ &amp;\quad \text{(substituting the two maximized log-likelihoods)}
 \\ &amp;= 2 \times 0.09
-&amp;&amp; \text{(subtraction)}
+\\ &amp;\quad \text{(subtraction)}
 \\ &amp;= 0.18
-&amp;&amp; \text{(multiplication)}
+\\ &amp;\quad \text{(multiplication)}
 \end{aligned}
-\tag{2.13}\]</span></span></p>
+\tag{2.15}\]</span></span></p>
 <p>The <a href="../chapters/linear-models-fit-and-selection.html#def-full-model">full model</a> has <span class="math inline">\(p_{\text{full}} = 4\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> and the <a href="../chapters/linear-models-fit-and-selection.html#def-reduced-model">reduced model</a> has <span class="math inline">\(p_{\text{red}} = 3\)</span>, so the null distribution is <span class="math inline">\(\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(1)\)</span>, and the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is <span class="math inline">\(p(\chi^2(1) &gt; 0.18) = 0.674\)</span>. The LRT finds no significant evidence that the interaction term improves the fit.</p>
 <p>The <code>lrtest()</code> function from the <a href="https://cran.r-project.org/package=lmtest">{lmtest}</a> package performs the same test:</p>
 <div class="cell">
@@ -5451,7 +5493,7 @@ Figure&nbsp;2.3: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-
 </div>
 <section id="logistic-regression-residuals-only-work-for-grouped-data" class="level2" data-number="3.1"><h2 data-number="3.1" class="anchored" data-anchor-id="logistic-regression-residuals-only-work-for-grouped-data">
 <span class="header-section-number">3.1</span> Logistic regression residuals only work for grouped data</h2>
-<p>The residual and <a href="#def-leverage-glm">leverage</a> diagnostics in this section follow the logistic-regression diagnostics developed by <span class="citation" data-cites="pregibon1981logistic">Pregibon <a href="#ref-pregibon1981logistic" role="doc-biblioref">[16]</a></span>; see also <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, Ch. 7]</a></span> and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, Ch. 5]</a></span> for textbook treatments.</p>
+<p>The residual and <a href="#def-leverage-glm">leverage</a> diagnostics in this section follow the logistic-regression diagnostics developed by <span class="citation" data-cites="pregibon1981logistic">Pregibon <a href="#ref-pregibon1981logistic" role="doc-biblioref">[16]</a></span>; see also <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">Ch. 7</span>]</a></span> and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, <span class="nocase">Ch. 5</span>]</a></span> for textbook treatments.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haven.tidyverse.org">haven</a></span><span class="op">)</span></span>
 <span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span></span>
@@ -5835,7 +5877,7 @@ Figure&nbsp;3.4: <a href="#def-response-residual-logistic">Response residuals</a
 <!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
 <!-- local-definition-ok: this one covers a covariate pattern of a logistic model; the Intro to GLMs page covers one observation of any generalized linear model -->
 <!-- X_k is the cited textbook's symbol for this residual. -->
-<p>The <strong>Pearson residual</strong> <span class="math inline">\(X_k\)</span> for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span>, also called the <strong>chi-squared residual</strong>, is the pattern’s <a href="#def-response-residual-logistic">response residual</a> <span class="math inline">\({\bar{y}}_k - \hat{\pi}_k\)</span>, divided by the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">observed proportion</a> <span class="math inline">\({\bar{y}}_k\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, p. 166]</a></span>:</p>
+<p>The <strong>Pearson residual</strong> <span class="math inline">\(X_k\)</span> for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span>, also called the <strong>chi-squared residual</strong>, is the pattern’s <a href="#def-response-residual-logistic">response residual</a> <span class="math inline">\({\bar{y}}_k - \hat{\pi}_k\)</span>, divided by the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}\)</span> of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">observed proportion</a> <span class="math inline">\({\bar{y}}_k\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;166</span>]</a></span>:</p>
 <p><span id="eq-pearson-residual"><span class="math display">\[
 X_k \stackrel{\text{def}}{=}\frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}},
 \qquad
@@ -6043,7 +6085,7 @@ X_i
 &amp;&amp; \text{(substitute } y_i = 1 \text{)}
 \\
 &amp;= \sqrt{\frac{1 - \hat{\pi}_i}{\hat{\pi}_i}}
-&amp;&amp; \text{(cancel } \sqrt{1 - \hat{\pi}_i} \text{)}
+&amp;&amp; \text{(divide top and bottom by } \sqrt{1 - \hat{\pi}_i} \text{)}
 \\
 &amp;= \frac{1}{\sqrt{\hat{\omega}_i}}
 &amp;&amp; \text{(definition of the estimated odds)}
@@ -6059,7 +6101,7 @@ X_i
 &amp;&amp; \text{(substitute } y_i = 0 \text{)}
 \\
 &amp;= -\sqrt{\frac{\hat{\pi}_i}{1 - \hat{\pi}_i}}
-&amp;&amp; \text{(cancel } \sqrt{\hat{\pi}_i} \text{)}
+&amp;&amp; \text{(divide top and bottom by } \sqrt{\hat{\pi}_i} \text{)}
 \\
 &amp;= -\sqrt{\hat{\omega}_i}
 &amp;&amp; \text{(definition of the estimated odds)}
@@ -6264,7 +6306,7 @@ Figure&nbsp;3.8: <a href="#def-pearson-residual">Pearson residuals</a> of the CH
 <!-- local-definition-ok: this one sums over the covariate patterns of a logistic model; the Intro to GLMs page sums over single observations -->
 <!-- X_k and X^2 are the cited textbook's symbols for the residual and the statistic. -->
 <!-- check-example-placement: allow: the example follows the statistic's null distribution, which it uses -->
-<p>Suppose the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have <span class="math inline">\(q\)</span> distinct <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a>. The <strong>Pearson chi-squared statistic</strong> <span class="math inline">\(X^2\)</span> is a <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistic</a> for goodness of fit. It is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the patterns’ <a href="#def-pearson-residual">Pearson residuals</a> <span class="math inline">\(X_k\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, p. 166]</a></span>:</p>
+<p>Suppose the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have <span class="math inline">\(q\)</span> distinct <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a>. The <strong>Pearson chi-squared statistic</strong> <span class="math inline">\(X^2\)</span> is a <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistic</a> for goodness of fit. It is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of the patterns’ <a href="#def-pearson-residual">Pearson residuals</a> <span class="math inline">\(X_k\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;166</span>]</a></span>:</p>
 <p><span id="eq-pearson-chisq-logistic"><span class="math display">\[X^2 \stackrel{\text{def}}{=}\sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \tag{3.8}\]</span></span></p>
 </div>
 </div>
@@ -6310,7 +6352,7 @@ Figure&nbsp;3.8: <a href="#def-pearson-residual">Pearson residuals</a> of the CH
 <span><span class="co">#&gt;         43.012965         38.000000          0.265236          1.740525</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is 0.27, so the <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a> finds no <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> lack of fit at the 0.05 level. The <span class="math inline">\(\chi^2\)</span> approximation is likely to be poor if some <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count" class="cross-site-xref">expected counts</a> are less than 1 <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, p. 163]</a></span>. The smallest expected count of CHD <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in a pattern is 1.7, so our CHD model meets that condition.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> is 0.27, so the <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">test</a> finds no <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> lack of fit at the 0.05 level. The <span class="math inline">\(\chi^2\)</span> approximation is likely to be poor if some <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count" class="cross-site-xref">expected counts</a> are less than 1 <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;163</span>]</a></span>. The smallest expected count of CHD <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> in a pattern is 1.7, so our CHD model meets that condition.</p>
 </div>
 </div>
 </div>
@@ -6356,19 +6398,19 @@ X^2 = n
 \begin{aligned}
 X^2
 &amp;= \sum_{i=1}^n{\mathopen{}\left(X_i\right)\mathclose{}}^{2}
-&amp;&amp; \text{(definition of the Pearson statistic)}
+\\ &amp;\quad \text{(definition of the Pearson statistic)}
 \\
 &amp;= s\cdot\frac{1}{\hat{\omega}} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\hat{\omega}% &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
-&amp;&amp; \text{(square and add)}
+\\ &amp;\quad \text{(square and add)}
 \\
 &amp;= s\cdot\frac{n- s}{s} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\frac{s}{n- s} % &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
-&amp;&amp; \text{(substitute for } \hat{\omega}\text{)}
+\\ &amp;\quad \text{(substitute for } \hat{\omega}\text{)}
 \\
 &amp;= \mathopen{}\left(n- s\right)\mathclose{} + s% &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
-&amp;&amp; \text{(cancel the common factors)}
+\\ &amp;\quad \text{(} s/ s= 1 \text{ and } \mathopen{}\left(n- s\right)\mathclose{} / \mathopen{}\left(n- s\right)\mathclose{} = 1 \text{)} % &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
 \\
 &amp;= n
-&amp;&amp; \text{(add)}
+\\ &amp;\quad \text{(add)}
 \end{aligned}
 \tag{3.11}\]</span></span></p>
 </div>
@@ -6468,7 +6510,7 @@ Table&nbsp;3.3: <a href="#def-pearson-chisq-logistic">Pearson statistics</a> of 
 </div>
 </div>
 </div>
-<p>In <a href="#tbl-ungrouped-pearson-null" class="quarto-xref">Table&nbsp;3.3</a>, the grouped <a href="#def-pearson-chisq-logistic">statistic</a> shows that the model fits badly. The ungrouped statistic is the number of men, as <a href="#cor-ungrouped-pearson-null" class="quarto-xref">Corollary&nbsp;3.1</a> says, so it cannot show any lack of fit. <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[7, p. 354]</a></span> warn that goodness-of-fit <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">tests</a> “are not meaningful” for binary data.</p>
+<p>In <a href="#tbl-ungrouped-pearson-null" class="quarto-xref">Table&nbsp;3.3</a>, the grouped <a href="#def-pearson-chisq-logistic">statistic</a> shows that the model fits badly. The ungrouped statistic is the number of men, as <a href="#cor-ungrouped-pearson-null" class="quarto-xref">Corollary&nbsp;3.1</a> says, so it cannot show any lack of fit. <span class="citation" data-cites="dunn2018generalized">Dunn and Smyth <a href="#ref-dunn2018generalized" role="doc-biblioref">[7, <span class="nocase">p.&nbsp;354</span>]</a></span> warn that goodness-of-fit <a href="https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests" class="cross-site-xref">tests</a> “are not meaningful” for binary data.</p>
 </div>
 </div>
 </div>
@@ -6565,7 +6607,7 @@ Table&nbsp;3.3: <a href="#def-pearson-chisq-logistic">Pearson statistics</a> of 
 <!-- wiktionary-link: allow: Pearson is a person's name, and the cited textbook defines the whole phrase -->
 <!-- local-definition-ok: the count regression page defines this residual for one observation in a Poisson model -->
 <!-- X_k is the cited textbook's symbol for the Pearson residual. -->
-<p>The <strong>standardized Pearson residual</strong> <span class="math inline">\(r_{P_k}\)</span> of <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span> is its <a href="#def-pearson-residual">Pearson residual</a> <span class="math inline">\(X_k\)</span>, corrected for its <a href="#def-leverage-glm">leverage</a> <span class="math inline">\(h_{k}\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, p. 166]</a></span>:</p>
+<p>The <strong>standardized Pearson residual</strong> <span class="math inline">\(r_{P_k}\)</span> of <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span> is its <a href="#def-pearson-residual">Pearson residual</a> <span class="math inline">\(X_k\)</span>, corrected for its <a href="#def-leverage-glm">leverage</a> <span class="math inline">\(h_{k}\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;166</span>]</a></span>:</p>
 <p><span id="eq-standardized-pearson-residual"><span class="math display">\[r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1 - h_{k}}} \tag{3.15}\]</span></span></p>
 </div>
 </div>
@@ -6679,8 +6721,11 @@ g'(t)
 &amp;= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} + 1 - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} - 1
 \\ &amp;\quad \text{(product rule and chain rule)}
 \\
+&amp;= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{}
+\\ &amp;\quad \text{(} 1 - 1 = 0 \text{)}
+\\
 &amp;= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}}\right]\mathclose{} - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{}
-\\ &amp;\quad \text{(cancel the 1s and reorder)}
+\\ &amp;\quad \text{(reorder)}
 \\
 &amp;= {\operatorname{logit}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}
 \\ &amp;\quad \text{(definition of the logit function)}
@@ -6767,10 +6812,13 @@ d_k
 \\ &amp;\quad \text{(divide by the Pearson residual)}
 \\
 &amp;= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{} / n_k}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{} / n_k}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
-\\ &amp;\quad \text{(cancel } {\bar{y}}_k - \hat{\pi}_k \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } {\bar{y}}_k - \hat{\pi}_k \text{)}
+\\
+&amp;= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(multiply top and bottom by } \sqrt{n_k} \text{)}
 \\
 &amp;= \sqrt{\frac{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
-\\ &amp;\quad \text{(cancel } n_k \text{)}
+\\ &amp;\quad \text{(a ratio of square roots is the square root of the ratio)}
 \end{aligned}
 \tag{3.25}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(c_k\)</span> is between <span class="math inline">\({\bar{y}}_k\)</span> and <span class="math inline">\(\hat{\pi}_k\)</span>. It therefore approaches <span class="math inline">\(\hat{\pi}_k\)</span> as <span class="math inline">\({\bar{y}}_k\)</span> does, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> approaches 1.</p>
@@ -6889,7 +6937,7 @@ Figure&nbsp;3.9: <a href="#def-deviance-residual-logistic">Deviance residuals</a
 <div id="def-standardized-deviance-residual" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.8 (Standardized deviance residual)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: standardized deviance residual -->
-<p>The <strong>standardized deviance residual</strong> <span class="math inline">\(r_{D_k}\)</span> of <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span> is its <a href="#def-deviance-residual-logistic">deviance residual</a> <span class="math inline">\(d_k\)</span>, corrected for its <a href="#def-leverage-glm">leverage</a> <span class="math inline">\(h_{k}\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, p. 166]</a></span>:</p>
+<p>The <strong>standardized deviance residual</strong> <span class="math inline">\(r_{D_k}\)</span> of <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(k\)</span> is its <a href="#def-deviance-residual-logistic">deviance residual</a> <span class="math inline">\(d_k\)</span>, corrected for its <a href="#def-leverage-glm">leverage</a> <span class="math inline">\(h_{k}\)</span> <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[6, <span class="nocase">p.&nbsp;166</span>]</a></span>:</p>
 <p><span id="eq-standardized-deviance-residual"><span class="math display">\[r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1 - h_{k}}} \tag{3.26}\]</span></span></p>
 </div>
 </div>
@@ -7229,7 +7277,8 @@ Figure&nbsp;3.11: Diagnostic plots for the <a href="../chapters/logistic-regress
 <p><span class="proof-title"><em>Solution 4.1</em> (Two people in a bin). </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is</p>
 <p><span id="eq-binned-pair-variance"><span class="math display">\[
 \begin{aligned}
-{\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
+&amp;{\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
+\\
 &amp;= \frac{1}{4} {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out the square of 1/2)}
 \\ &amp;= \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_1 + Y_2\right)\mathclose{}}
@@ -7466,7 +7515,7 @@ Figure&nbsp;4.2: <a href="#def-binned-residual">Binned residuals</a> of a model 
 <div id="def-partial-residual" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.2 (Partial residual)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: allow: the phrase has no entry of its own, and the cited book gives this formula -->
-<p>The <strong>partial residual</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> is <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a>, <a href="#ref-rms2e" role="doc-biblioref">[20, Sec. 10.4]</a></span></p>
+<p>The <strong>partial residual</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(j\)</span> in a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> is <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a>, <a href="#ref-rms2e" role="doc-biblioref">[20, <span class="nocase">Sec. 10.4</span>]</a></span></p>
 <p><span id="eq-partial-residual"><span class="math display">\[
 \hat{\varepsilon}_{ij}^{\text{partial}} \stackrel{\text{def}}{=}\hat{\beta}_j x_{ij} + \frac{{\mathopen{}\left(y_i - \hat{\pi}_i\right)\mathclose{}}}{\hat{\pi}_i {\mathopen{}\left(1 - \hat{\pi}_i\right)\mathclose{}}}
 \tag{4.5}\]</span></span></p>
@@ -7627,7 +7676,7 @@ Figure&nbsp;4.4: <a href="#def-partial-residual">Partial residuals</a> for dose,
 <p><span class="theorem-title"><strong>Definition 4.3 (dfbeta)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
 <!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
-<p>The <strong>dfbeta</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the change in its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\beta}_j\)</span> when the model is refitted without observation <span class="math inline">\(i\)</span> <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rms2e" role="doc-biblioref">[20]</a>, Equation 20.29, <a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a></span>:</p>
+<p>The <strong>dfbeta</strong> of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the change in its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\beta}_j\)</span> when the model is refitted without observation <span class="math inline">\(i\)</span> <span class="citation" data-cites="rms2e rocke2021epi204"><a href="#ref-rocke2021epi204" role="doc-biblioref">[3]</a>, <a href="#ref-rms2e" role="doc-biblioref">[20, Equation 20.29]</a></span>:</p>
 <p><span id="eq-dfbeta"><span class="math display">\[
 \text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
 \tag{4.6}\]</span></span></p>
@@ -7652,7 +7701,7 @@ Figure&nbsp;4.4: <a href="#def-partial-residual">Partial residuals</a> for dose,
 <p><span class="theorem-title"><strong>Definition 4.4 (Standardized dfbeta, dfbetas)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: allow: the statistic has no dictionary entry, and the cited book describes it -->
 <!-- local-definition-ok: dfbeta is the raw change in a coefficient, and dfbetas divides that change by a standard error -->
-<p>The <strong>standardized dfbeta</strong> (<strong>dfbetas</strong>) of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the <a href="#def-dfbeta">dfbeta</a> <!-- check-term-links: allow: "dfbetas" here is the name being defined, not the plural of dfbeta --> divided by the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> from the fit to all observations <span class="citation" data-cites="rms2e"><a href="#ref-rms2e" role="doc-biblioref">[20]</a>, Equation 20.29</span>:</p>
+<p>The <strong>standardized dfbeta</strong> (<strong>dfbetas</strong>) of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> for <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> <span class="math inline">\(\beta_j\)</span> is the <a href="#def-dfbeta">dfbeta</a> <!-- check-term-links: allow: "dfbetas" here is the name being defined, not the plural of dfbeta --> divided by the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard error</a> <span class="math inline">\({\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\)</span> from the fit to all observations <span class="citation" data-cites="rms2e"><a href="#ref-rms2e" role="doc-biblioref">[20, Equation 20.29]</a></span>:</p>
 <p><span id="eq-dfbetas"><span class="math display">\[
 \text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
 \tag{4.7}\]</span></span></p>
@@ -7804,9 +7853,9 @@ Figure&nbsp;4.5: The <a href="#def-dfbetas">dfbetas</a> for the BMI <a href="../
 <p><strong><a href="#def-pearson-chisq-logistic">Pearson chi-squared goodness-of-fit test</a></strong></p>
 <!-- check-literal-math-letters: allow: X^2 and X_k name the statistic and the residual, as in def-pearson-chisq-logistic -->
 <p><span id="eq-summary-pearson-chisq"><span class="math display">\[X^2 = \sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \ \dot{\sim} \ \chi^2(q - p) \tag{4.10}\]</span></span></p>
-<p><strong>AIC and BIC</strong> [lower is better] (<a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> <span class="citation" data-cites="akaike1974new"><a href="#ref-akaike1974new" role="doc-biblioref">[12]</a></span>; <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> <span class="citation" data-cites="schwarz1978estimating"><a href="#ref-schwarz1978estimating" role="doc-biblioref">[13]</a></span>)</p>
-<p><span id="eq-summary-aic"><span class="math display">\[\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + 2p \tag{4.11}\]</span></span></p>
-<p><span id="eq-summary-bic"><span class="math display">\[\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.12}\]</span></span></p>
+<p><strong>AIC and BIC</strong> [lower is better] (<a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> <span class="citation" data-cites="akaike1974new"><a href="#ref-akaike1974new" role="doc-biblioref">[12]</a></span>; <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a> <span class="citation" data-cites="schwarz1978estimating"><a href="#ref-schwarz1978estimating" role="doc-biblioref">[13]</a></span>), for a model with <span class="math inline">\(p^{*}\)</span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> (in <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a>, <span class="math inline">\(p^{*}= p\)</span>)</p>
+<p><span id="eq-summary-aic"><span class="math display">\[\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{4.11}\]</span></span></p>
+<p><span id="eq-summary-bic"><span class="math display">\[\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.12}\]</span></span></p>
 <p><strong>Likelihood ratio test</strong> (<a href="#def-lrt">def</a>; for a <a href="https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models" class="cross-site-xref">nested model</a> with <span class="math inline">\(p_0\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> and a larger one with <span class="math inline">\(p_1\)</span> — here <span class="math inline">\(\ell_1\)</span> and <span class="math inline">\(\ell_0\)</span> are the two fitted models’ <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihoods</a>, not the <a href="../chapters/linear-models-fit-and-selection.html#def-saturated-model">saturated model</a>’s)</p>
 <p><span id="eq-summary-lrt-statistic"><span class="math display">\[\Lambda= 2{\mathopen{}\left(\ell_1(\hat{\theta}_1) - \ell_0(\hat{\theta}_0)\right)\mathclose{}} \tag{4.13}\]</span></span></p>
 <p>Under the <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypothesis</a> that the smaller model is correct,</p>
@@ -8069,9 +8118,10 @@ function markCollapseTogglesExpanded(collapseEl) {
   });
 }
 
+// Returns whether it opened anything.
 function expandCollapsedAncestors(target) {
   if (!target) {
-    return;
+    return false;
   }
 
   const collapsedAncestors = [];
@@ -8093,6 +8143,8 @@ function expandCollapsedAncestors(target) {
 
     markCollapseTogglesExpanded(collapseEl);
   });
+
+  return collapsedAncestors.length > 0;
 }
 
 // Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
@@ -8108,6 +8160,12 @@ function legacyCounterTarget(id) {
   return autoTargets[Number(match[1]) - 1] || null;
 }
 
+let revealTimer = null;
+
+// The browser already lands a link to a heading or to an open box, and the
+// site's own styles say where. So scroll only for an equation, or for a target
+// that the browser could not reach because it was inside a closed box.
+// Centering every target put a long section's heading far above the window.
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
@@ -8129,10 +8187,15 @@ function revealEquationHashTarget() {
     return;
   }
 
-  expandCollapsedAncestors(target);
+  const opened = expandCollapsedAncestors(target);
+  const isEquation = target.classList.contains("equation-anchor-target");
+  if (!opened && !isEquation) {
+    return;
+  }
 
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
+  window.clearTimeout(revealTimer);
+  revealTimer = window.setTimeout(function () {
+    target.scrollIntoView({ block: isEquation ? "center" : "start" });
   }, 400);
 }
 
@@ -8152,6 +8215,9 @@ function ensureEquationAnchorStyles() {
     .equation-anchor {
       position: absolute;
       left: calc(-1 * var(--equation-anchor-offset));
+      /* An older site stylesheet may set the right offset too,
+         which would stretch the link over the equation. */
+      right: auto;
       top: 50%;
       transform: translateY(-50%);
       text-decoration: none;
@@ -8165,6 +8231,28 @@ function ensureEquationAnchorStyles() {
       width: 0.9em;
       height: 0.9em;
       vertical-align: -0.125em;
+    }
+    /* In a default or minimal callout, the text starts too close to the
+       colored border for the icon.
+       So in every callout the icon is smaller,
+       and the equation is indented 0.45em to make room for it.
+       The !important rules override the inline style copied from Quarto's
+       heading anchors, and the longer selector overrides the position that
+       slide themes give every link. */
+    .callout .equation-anchor-target {
+      padding-left: 0.45em;
+    }
+    .callout .equation-anchor-target .equation-anchor {
+      position: absolute;
+      left: 0.3em;
+      right: auto;
+      transform: translate(-100%, -50%);
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .callout .equation-anchor-icon {
+      width: 0.7em;
+      height: 0.7em;
     }
   `;
   document.head.appendChild(style);
@@ -8218,7 +8306,11 @@ window.addEventListener("load", function () {
   alignEquationAnchorsWithDefault();
   revealEquationHashTarget();
 });
-window.addEventListener("hashchange", revealEquationHashTarget);
+window.addEventListener("hashchange", function () {
+  // A new link cancels the scroll still waiting for the last one.
+  window.clearTimeout(revealTimer);
+  revealEquationHashTarget();
+});
 </script></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script>
   // Mobile within-chapter table of contents.
   //
