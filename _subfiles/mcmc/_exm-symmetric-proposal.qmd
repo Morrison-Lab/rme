@@ -4,7 +4,7 @@
 #### The Gaussian proposal is symmetric
 
 <!-- no-figure: the example checks an algebraic identity between two values of one formula -->
-The Gaussian proposal of @exm-proposal-distribution is a [symmetric proposal](#def-symmetric-proposal).
+The [Gaussian](@pds:def-normal) proposal of @exm-proposal-distribution is a [symmetric proposal](#def-symmetric-proposal).
 Its [density](@pds:def-pdf) depends on the two values only through the [square](@mds:def-square) of one value minus the other.
 That square is the same in both directions:
 

@@ -10,8 +10,8 @@ Use the [proposal distribution](#def-proposal-distribution) of @exm-proposal-dis
 Suppose that the current value is 0.5 and the candidate is 0.6.
 The proposal is a [symmetric proposal](#def-symmetric-proposal),
 so its [ratio](@mds:def-ratio) is 1.
-The prior ratio is 1
-because the [prior](@sds:def-prior) is uniform.
+The [prior](@sds:def-prior) ratio is 1
+because the prior is uniform.
 The [acceptance ratio](#def-acceptance-ratio) is the ratio of the two [likelihoods](@sds:def-lik):
 
 $$
