@@ -65,7 +65,9 @@ because the values of the [expit function](#def-expit) are greater than 0 and le
 The [inverse](@lads:def-matrix-inverse) of $\matr{V}_i$ is therefore diagonal,
 and it holds the [reciprocals](@mcs:def-reciprocal) of the variances.
 
-Finally, we multiply the three factors for cluster $i$:
+Finally, we multiply the three factors for cluster $i$.
+[Column](@lads:def-matrix-column) $j$ in the first factor $\tp{\paren{\deriv{\tp{\vb}} \vm_i}}$ is $\deriv{\vb} \mean_{ij}$, <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+so the product is a [sum](@mds:def-summation) over the [observations](@sds:def-observation) of the cluster:
 
 $$
 \ba

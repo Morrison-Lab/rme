@@ -14,5 +14,6 @@ $$
 = \mathbf{0}_{p \times 1}
 $$ {#eq-gee}
 
-[@gallis2020xtgeebcv; @dobson4e, p. 258].
+[@gallis2020xtgeebcv; @dobson4e, p. 258;
+@wiktionary_generalized_estimating_equations].
 :::

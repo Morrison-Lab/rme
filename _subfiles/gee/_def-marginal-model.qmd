@@ -10,5 +10,5 @@ with no [random effects](#def-random-effect):
 
 $$\linkf{\condE{\Outvar_{ij}}{\vX_{ij} = \vx_{ij}}} = \dprodf{\vx_{ij}}{\vb}$$ {#eq-marginal-model}
 
-[@gallis2020xtgeebcv].
+[@gallis2020xtgeebcv; @wikipedia_marginal_model].
 :::

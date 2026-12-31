@@ -42,7 +42,7 @@ and from [generalized estimating equations](#def-gee) with an [independence](@pd
 
 The two [estimates](@sds:def-estimate) in each row are equal,
 as @thm-gee-independence says.
-The [standard errors](@sds:def-SE) are not equal,
-because logistic regression treats the animals of one herd as [independent](@pds:def-indpt),
-and the [robust standard errors](#def-robust-se) do not.
+The [standard errors](@sds:def-SE) are not equal.
+Logistic regression treats the animals of one herd as [independent](@pds:def-indpt).
+The [robust standard errors](#def-robust-se) do not.
 :::
