@@ -155,7 +155,7 @@ Contrast this with [Kaplan-Meier](#def-KM-estimator), which multiplies [conditio
 probabilities](#def-kappa):
 
 $$
-\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus an estimated hazard, not a deviation -->
+\eskmf{t} = \prodover{j: t_j \le t}\paren{1 - \frac{d_j}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus an estimated hazard, not a deviation -->
 $$ {#eq-midterm-2-km}
 
 At $t = 10$, the [Kaplan-Meier estimate](#def-KM-estimator) is:
