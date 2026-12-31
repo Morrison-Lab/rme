@@ -27,7 +27,7 @@ jobs:
       actions: write
       issues: write
       checks: read
-      pull-requests: read
+      pull-requests: write
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
     with:
