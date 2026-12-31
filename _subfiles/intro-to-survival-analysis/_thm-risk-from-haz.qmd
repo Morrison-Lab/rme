@@ -24,7 +24,7 @@ so conditioning on $T \ge j$ is allowed.
 Next, we write the [probability](@pds:def-probability) $\Prf{T > j}$ in terms of $\Prf{T > j - 1}$.
 $T$ takes [integer](@mcs:def-integers) values,
 so $T > j - 1$ and $T \ge j$ are the same [event](@pds:def-event).
-The second row of the next display uses the [definition of](@mcs:def-definition) a [conditional probability](@pds:def-conditional-prob):
+The next display uses the [definition of](@mcs:def-definition) a [conditional probability](@pds:def-conditional-prob):
 
 $$
 \ba
