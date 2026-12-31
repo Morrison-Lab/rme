@@ -20,10 +20,10 @@ fit_surface <- function(age_in_unit, formula) {
   mgcv::gam(formula, data = wcgs_in_unit, method = "REML")
 }
 
-fits_isotropic <- ages_by_unit |>
-  purrr::map(fit_surface, formula = chol ~ s(age, bmi))
-fits_tensor <- ages_by_unit |>
-  purrr::map(fit_surface, formula = chol ~ te(age, bmi))
+isotropic <- chol ~ s(age, bmi)
+tensor <- chol ~ te(age, bmi)
+fits_isotropic <- purrr::map(ages_by_unit, fit_surface, isotropic)
+fits_tensor <- purrr::map(ages_by_unit, fit_surface, tensor)
 
 total_edf <- function(fit) sum(fit$edf)
 edf_isotropic <- purrr::map_dbl(fits_isotropic, total_edf)
@@ -37,9 +37,12 @@ rbind("s(age, bmi)" = edf_isotropic, "te(age, bmi)" = edf_tensor) |>
 #| include: false
 fitted_years <- fitted(fits_isotropic$years)
 fitted_months <- fitted(fits_isotropic$months)
-largest_change <- max(abs(fitted_years - fitted_months))
+change_isotropic <- abs(fitted_years - fitted_months)
+largest_change <- max(change_isotropic)
 change_tensor <- fitted(fits_tensor$years) - fitted(fits_tensor$months)
-range_edf_tensor <- diff(range(edf_tensor))
+range_edf_tensor <- edf_tensor |>
+  range() |>
+  diff()
 stopifnot(
   "the text says that the tensor-product fits agree" =
     abs(change_tensor) < 1e-6,

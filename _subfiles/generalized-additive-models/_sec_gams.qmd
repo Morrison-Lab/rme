@@ -48,8 +48,7 @@ In return, GAMs gain:
 
 ## Adding interactions and tensor smooths
 
-The strict-additivity restriction can be relaxed when needed.
-We can relax it in these ways:
+The strict-additivity restriction can be relaxed in these ways:
 
 - **Predictor-by-factor interactions.**
   A smooth that varies by category ---
@@ -83,7 +82,7 @@ We can relax it in these ways:
 We recommend starting with the additive model,
 and adding a tensor-product smooth
 when the interaction between two continuous predictors is part of the scientific question.
-Examples are models of an outcome by location and time, and of mortality by age and calendar year.
+Examples are models of air pollution by location and time, and of mortality by age and calendar year.
 
 {{< slidebreak >}}
 
