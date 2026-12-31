@@ -1,0 +1,41 @@
+::: {#tbl-backward-selection-hers}
+
+```{r}
+#| label: backward-selection-hers
+#| code-fold: true
+
+treatment_fit <- lm(LDL1 ~ HT, data = hers_followup)
+first_ldl_fit <- lm(LDL1 ~ HT + LDL, data = hers_followup)
+selection_fits <- list(
+  "None" = treatment_fit,
+  "First LDL value" = first_ldl_fit,
+  "Selected by AIC" = selected_fit,
+  "All seven covariates" = all_covariates_fit
+)
+selection_headings <- c(
+  "Covariates",
+  "Difference for hormone therapy (mg/dL)",
+  "Standard error (mg/dL)",
+  "AIC"
+)
+selection_aic <- purrr::map_dbl(selection_fits, AIC)
+selection_rows <- selection_fits |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "covariates") |>
+  dplyr::filter(term == "HTHT") |>
+  dplyr::mutate(aic = selection_aic) |>
+  dplyr::select(covariates, estimate, std.error, aic)
+selection_se <- selection_rows$std.error
+se_after_ldl <- selection_se[-1]
+se_range <- range(se_after_ldl)
+stopifnot(diff(se_range) < 0.01)
+
+selection_rows |>
+  knitr::kable(digits = c(0, 2, 3, 1), col.names = selection_headings)
+```
+
+[Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups,
+in the `r nrow(hers_followup)` HERS participants with complete [data](@sds:def-data-set).
+"First LDL value" is the one measured before [treatment](@pds:def-exposure) started.
+
+:::

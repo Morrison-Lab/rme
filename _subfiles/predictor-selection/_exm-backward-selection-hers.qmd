@@ -1,0 +1,43 @@
+::::{#exm-backward-selection-hers}
+#### Backward selection for the effect of hormone therapy on LDL cholesterol
+<!-- no-figure: the example compares fits of one coefficient, which its table shows -->
+
+HERS assigned women to hormone therapy or placebo [at random](@pds:def-random-choice).
+The [outcome](#def-outcome) is LDL cholesterol after one year.
+All seven [covariates](#def-predictors) were measured before [treatment](@pds:def-exposure) started,
+so they cause no [confounding](#def-confounding-obs).
+They can still improve the [precision](@pds:def-precision) of the [estimated](@sds:def-estimate) effect.
+
+Backward selection by [AIC](@sds:def-aic) can drop any variable, treatment included.
+The `scope` setting makes `stepAIC()` keep treatment in every model:
+
+```{r}
+#| label: backward-sel-ldl-hers
+#| code-fold: show
+
+hers_followup <- hers_ldl |>
+  tidyr::drop_na(LDL1, LDL, age, BMI, diabetes, smoking, statins, SBP)
+all_covariates_fit <- lm(
+  LDL1 ~ HT + LDL + age + BMI + diabetes + smoking + statins + SBP,
+  data = hers_followup
+)
+selected_fit <- MASS::stepAIC(
+  all_covariates_fit,
+  scope = list(lower = ~HT),
+  direction = "backward",
+  trace = FALSE
+)
+formula(selected_fit)
+```
+
+{{< include _subfiles/predictor-selection/_tbl-backward-selection-hers.qmd >}}
+
+The selected model keeps age and the LDL cholesterol measured before treatment started.
+In @tbl-backward-selection-hers,
+the first adjustment for that LDL value reduces the [standard error](@sds:def-SE)
+from `r sprintf("%.2f", selection_se[[1]])` to `r sprintf("%.2f", selection_se[[2]])` mg/dL.
+After that,
+neither selection nor adjustment for all seven covariates changes the standard error by as much as 0.01 mg/dL. <!-- check-term-links: allow: "for all" is ordinary English here, not the quantifier -->
+A trial protocol could therefore name the LDL value measured before treatment as the only covariate,
+and selection would add nothing.
+::::
