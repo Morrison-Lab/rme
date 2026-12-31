@@ -49,10 +49,14 @@ stopifnot(
 )
 ```
 
-[Cases](@sds:def-case) per 1,000 is the [expected number](@sds:def-expected-count) of additional cases if 1,000 unexposed people become exposed,
-and the exposure causes the whole risk difference.
-It is `r round(additional_cases[[1]])` when the disease is rare,
-and `r round(additional_cases[[4]])` when half of the unexposed people get the disease.
+[Cases](@sds:def-case) per 1,000 is 1,000 times the risk difference.
+If the exposure causes the whole risk difference,
+this quantity is the [expected number](@sds:def-expected-count) of additional cases
+when 1,000 unexposed people become exposed.
+That number is `r round(additional_cases[[1]])`
+when the disease is rare,
+and `r round(additional_cases[[4]])`
+when half of the unexposed people get the disease.
 The odds ratio is 2 in both populations,
 so the odds ratio alone does not tell us how many cases an intervention would prevent.
 @fig-same-or-many-rds shows the risk difference for every risk in the unexposed group.
