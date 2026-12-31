@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 22:41:07 (UTC)
+Last modified: 2026-12-31: 23:28:01 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2597,11 +2597,55 @@ cat("95% Percentile CI: (",
 
     Non-collapsibility is not the same as [effect-measure modification](../chapters/causal-inference.llms.md#def-effect-measure-modification).
 
-3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[13, Ch. 6\]](#ref-efron1993introduction), [\[16, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
+3.  **Number of [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample)**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[13, Ch. 6\]](#ref-efron1993introduction), [\[16, Ch. 2\]](#ref-davison1997bootstrap). Vittinghoff et al. [\[9\]](#ref-vittinghoff2e) recommend 500 or more bootstrap samples for [percentile intervals](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile) \[p. 119\]. We recommend at least 1,000 for standard errors and at least 2,000 for confidence intervals. [Example 1.29](#exm-bootstrap-sample-count) shows how much both quantities then vary from run to run.
 
 4.  **Alternative methods**: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The [`margins`](https://cran.r-project.org/package=margins) package in R provides implementations of the delta method for marginal effects.
 
-5.  **Case-control studies**: These methods are **not valid** for case-control studies, where sampling is stratified by outcome. In case-control designs, only odds ratios can be estimated consistently (see [Odds Ratios in Case-Control Studies](../chapters/binary-outcome-associations.llms.md#sec-CC-studies)).
+5.  **Case-control studies**: Do not apply these methods to a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) if the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) come from a case-control study. According to [Theorem: In a case-control study, only the intercept term of the logistic regression model is different](../chapters/logistic-regression.llms.md#thm-logistic-case-control), the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of that model depends on the sampling [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the [cases](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) and the [controls](https://morrison-lab.github.io/sds/categorical-tests.html#def-control). If we do not know those probabilities, we cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the risks [\[17, p. 14\]](#ref-kleinbaum2010logistic), so we cannot compute risk differences or risk ratios from the model. We can still estimate odds ratios (see [Odds Ratios in Case-Control Studies](../chapters/binary-outcome-associations.llms.md#sec-CC-studies)).
+
+> **NOTE:**
+>
+> **Example 1.29 (Percentile limits vary more from run to run than bootstrap standard errors)**
+>
+> Suppose that a [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1, so that 1 is the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) that we want. We repeat the whole computation 2,000 times for each number of [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample). Each time, we compute the [bootstrap standard error](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-se) and the 2.5% [percentile limit](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-ci-percentile):
+>
+> Show R code
+>
+> ``` downlit
+> n_repeats <- 2000
+> bootstrap_sample_counts <- c(200, 500, 1000, 2000)
+>
+> summarize_one_bootstrap <- function(repeat_index, n_samples) {
+>   bootstrap_estimates <- rnorm(n_samples)
+>   lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
+>   standard_error <- sd(bootstrap_estimates)
+>   tibble::tibble(standard_error, lower_limit)
+> }
+>
+> vary_between_repeats <- function(n_samples) {
+>   seq_len(n_repeats) |>
+>     purrr::map(summarize_one_bootstrap, n_samples = n_samples) |>
+>     purrr::list_rbind() |>
+>     dplyr::summarize(
+>       bootstrap_samples = n_samples,
+>       sd_of_standard_error = sd(standard_error),
+>       sd_of_lower_limit = sd(lower_limit)
+>     )
+> }
+>
+> set.seed(204)
+> bootstrap_variation <- bootstrap_sample_counts |>
+>   purrr::map(vary_between_repeats) |>
+>   purrr::list_rbind()
+> bootstrap_variation |>
+>   dplyr::mutate(
+>     sd_of_standard_error = round(sd_of_standard_error, 3),
+>     sd_of_lower_limit = round(sd_of_lower_limit, 3)
+>   )
+> ```
+>
+> - **Standard error:** with 1,000 bootstrap samples, it varies from run to run by about 2% of its value.
+> - **Percentile limit:** for every number of bootstrap samples, the percentile limit varies more than 3 times as much as the standard error. With 2,000 bootstrap samples, it varies by about 6% of a standard error.
 
 Counterparts in the lab’s other notes:
 
@@ -2667,7 +2711,7 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> **Example 1.29 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 1.20](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
+> **Example 1.30 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 1.20](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
 >
 > > **NOTE:**
 > >
@@ -2697,7 +2741,7 @@ Counterparts in the lab’s other notes:
 > >   theme_bw(base_size = 14)
 > > ```
 > >
-> > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-6-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-6-1.png "Figure 1.20: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")
+> > [![Four curves of the risk ratio against the reference risk, from 0 to 1, for odds ratios 0.5, 1.5, 3, and 5. Each curve starts at its odds ratio when the reference risk is 0 and moves steadily to a risk ratio of 1 when the reference risk is 1.](odds-ratio-alternatives_files/figure-html/unnamed-chunk-7-1.png)](odds-ratio-alternatives_files/figure-html/unnamed-chunk-7-1.png "Figure 1.20: Risk ratio by the risk at the reference pattern, one curve for each odds ratio. Each curve starts at the odds ratio and ends at 1.")
 > >
 > > Figure 1.20: [Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) by the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at the reference pattern, one curve for each [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR). Each curve starts at the odds ratio and ends at 1.
 
@@ -2893,5 +2937,9 @@ S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemio
 \[16\]
 
 A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <https://doi.org/10.1017/CBO9780511802843>
+
+\[17\]
+
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 Back to top
