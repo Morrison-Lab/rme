@@ -2,7 +2,7 @@
 #### Trace plot of the Bernoulli sampler
 
 @fig-trace-plot is a [trace plot](#def-trace-plot) of the first chain in @exm-mh-bernoulli.
-Flat stretches are runs of rejected candidates.
+Horizontal stretches are runs of rejected candidates.
 
 ::: {#fig-trace-plot}
 

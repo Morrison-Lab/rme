@@ -5,8 +5,8 @@
 
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
-We draw from the [posterior](@sds:def-posterior) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli), with 55 successes in 91 trials and a uniform [prior](@sds:def-prior).
-The [Metropolis--Hastings algorithm](#def-mh) uses the random walk of @exm-proposal-distribution.
+We draw from the [posterior](@sds:def-posterior) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli), with 55 successes in 91 trials and a [uniform prior](@sds:def-flat-prior).
+The [Metropolis--Hastings algorithm](#def-mh) uses the [proposal distribution](#def-proposal-distribution) of @exm-proposal-distribution.
 The code runs three chains side by side, from the starting values 0.5, 0.05, and 0.95.
 
 It works with [logarithms](@mds:def-logarithm),
@@ -73,7 +73,7 @@ so the comparison in the code accepts with the right probability.
 Every accepted candidate changes the chain's value.
 The share of iterations that change the value is therefore the share of candidates accepted.
 
-@fig-mh-bernoulli compares the first chain with the exact [density](@pds:def-pdf).
+@fig-mh-bernoulli compares the first chain with the [density](@pds:def-pdf) of the posterior.
 
 ::: {#fig-mh-bernoulli}
 

@@ -1,4 +1,4 @@
-The [Gibbs sampler](#def-gibbs-sampler) is a special case of the [Metropolis--Hastings algorithm](#def-mh), applied to one entry at a time.
+The [Gibbs sampler](#def-gibbs-sampler) is the [Metropolis--Hastings algorithm](#def-mh) applied to one entry at a time.
 Its [proposal distribution](#def-proposal-distribution) is the [full conditional distribution](#def-full-conditional).
 With that proposal, the [acceptance ratio](#def-acceptance-ratio) is always 1,
 so every candidate is accepted

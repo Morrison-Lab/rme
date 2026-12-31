@@ -8,7 +8,7 @@
 <!-- def-prose-ok: the term names a procedure, which its steps define -->
 The **Metropolis--Hastings algorithm** is an [MCMC](#def-mcmc) method that draws a candidate from a [proposal distribution](#def-proposal-distribution) and then accepts or rejects it
 [@dobson4e, {in Chapter 13, p. 291}].
-From a starting value $\iterpoint{\vparam}{1}$, it repeats these steps for $t = 1, 2, \ldots$:
+From a starting value $\iterpoint{\vparam}{1}$, it repeats the following for $t = 1, 2, \ldots$:
 
 1. Draw a candidate $\vparam^*$ from the proposal distribution, given the current value $\iterpoint{\vparam}{t}$.
 2. Compute the [acceptance ratio](#def-acceptance-ratio) $\accept$.
