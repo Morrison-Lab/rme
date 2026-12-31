@@ -132,6 +132,14 @@ the model's ability to rank [events](#def-outcome-event) above non-events.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/predictor-selection/_thm-c-statistic-auc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-c-statistic-auc.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/predictor-selection/_thm-c-statistic-binary.qmd >}}
 
 {{< slidebreak >}}

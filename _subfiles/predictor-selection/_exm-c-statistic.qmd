@@ -13,12 +13,19 @@ wcgs_age_fit <- glm(
   data = rmb::wcgs
 )
 stopifnot(wcgs_age_fit$converged)
-age_probs <- fitted(wcgs_age_fit)
+# Rounding keeps men of the same age tied on every computer.
+age_probs <- fitted(wcgs_age_fit) |> round(digits = 10)
 had_chd <- rmb::wcgs$chd69 == 1
 pair_gaps <- outer(age_probs[had_chd], age_probs[!had_chd], "-")
 n_pairs <- length(pair_gaps)
 n_larger <- sum(pair_gaps > 0)
 n_equal <- sum(pair_gaps == 0)
+age_gaps <- outer(
+  rmb::wcgs$age[had_chd],
+  rmb::wcgs$age[!had_chd],
+  "-"
+)
+stopifnot(n_equal == sum(age_gaps == 0))
 c_age <- (n_larger + n_equal / 2) / n_pairs
 pair_counts <- c(pairs = n_pairs, larger = n_larger, equal = n_equal)
 pair_counts

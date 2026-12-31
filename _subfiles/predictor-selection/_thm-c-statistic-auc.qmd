@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#thm-c-statistic-auc}
+#### The estimated C-statistic is the area under the ROC curve
+
+Suppose that $\nobs_1$ people in a [dataset](@sds:def-data-set) had the [event](#def-outcome-event) and $\nobs_0$ people did not.
+Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](@sds:def-predicted-probability),
+from the largest to the smallest.
+For each value $t_k$,
+consider the rule that [predicts](@pds:def-prediction) an event for everyone whose predicted probability is at least $t_k$.
+Plot the [sensitivity](@sds:def-sensitivity) of the rule against one minus its [specificity](@sds:def-specificity).
+Start at the [point](@sds:def-scatterplot) $(0, 0)$,
+and join the points in order with straight lines
+to draw the [ROC curve](@lds:def-roc-curve).
+Then the [area under the ROC curve](@lds:def-roc-auc), $\text{AUC}$, is the [estimated](@sds:def-estimate) [C-statistic](#def-c-statistic) $\est{C}$ from @eq-c-statistic-estimate:
+
+$$
+\text{AUC} = \est{C}
+$$ {#eq-c-statistic-auc}
+
+@kleinbaum2010logistic [p. 358] state this [result](@mcs:def-theorem) without a proof.
+
+:::
+
+::: proof
+
+Among the people with the [predicted probability](@sds:def-predicted-probability) $t_k$,
+let $a_k$ be the number who had the [event](#def-outcome-event)
+and let $b_k$ be the number who did not.
+Let $A_k$ be the number of people who had the event and have a predicted probability of at least $t_k$,
+and let $A_0 = 0$.
+Then $A_k = A_{k-1} + a_k$.
+
+From [point](@sds:def-scatterplot) $k - 1$ to point $k$ of the curve,
+the horizontal coordinate rises by $b_k / \nobs_0$,
+and the height rises from $A_{k-1} / \nobs_1$ to $A_k / \nobs_1$.
+The region under this piece of the curve is a trapezoid.
+Its area $r_k$ is its width times its average height:
+
+$$
+\ba
+r_k
+&= \frac{b_k}{\nobs_0} \cd \frac{1}{2} \paren{\frac{A_{k-1}}{\nobs_1} + \frac{A_k}{\nobs_1}}
+\\ &\quad \text{(area of a trapezoid)}
+\\ &= \frac{b_k}{\nobs_0} \cd \frac{1}{2} \paren{\frac{A_{k-1}}{\nobs_1} + \frac{A_{k-1} + a_k}{\nobs_1}}
+\\ &\quad \text{(substitute } A_k = A_{k-1} + a_k \text{)}
+\\ &= \frac{b_k}{\nobs_0} \cd \frac{1}{2} \cd \frac{2 A_{k-1} + a_k}{\nobs_1}
+\\ &\quad \text{(add the two fractions)}
+\\ &= \frac{b_k}{\nobs_0} \cd \frac{A_{k-1} + \frac{1}{2} a_k}{\nobs_1}
+\\ &\quad \text{(multiply by one half)}
+\\ &= \frac{1}{\nobs_1 \nobs_0} \paren{A_{k-1} b_k + \frac{1}{2} a_k b_k}
+\\ &\quad \text{(multiply by } b_k \text{)}
+\ea
+$$ {#eq-c-statistic-trapezoid}
+
+Both products in the last line [count](@sds:def-count) [pairs](@mcs:def-ordered-pair)
+of a person who had the event and a person who did not,
+where the second person has the predicted probability $t_k$:
+
+- **Product $A_{k-1} b_k$:** the person with the event has a larger predicted probability.
+- **Product $a_k b_k$:** the two people have the same predicted probability.
+
+The whole area is the [sum](@mds:def-summation) of the $K$ pieces.
+So it is the number of pairs in which the person with the event has the larger predicted probability,
+plus half of the number of pairs with equal predicted probabilities,
+divided by $\nobs_1 \nobs_0$.
+This number is $\est{C}$ in @eq-c-statistic-estimate.
+
+:::
