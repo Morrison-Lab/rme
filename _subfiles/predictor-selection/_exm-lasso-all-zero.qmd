@@ -2,7 +2,8 @@
 #### The penalty that removes every predictor of LDL
 <!-- no-figure: the example compares seven numbers, which its table shows -->
 
-`glmnet()` [standardizes](@sds:def-standardization) each [predictor](#def-predictors) before it fits the [LASSO](#def-lasso).
+`glmnet()` [standardizes](@sds:def-standardization) each [predictor](#def-predictors)
+before it fits the [LASSO](#def-lasso).
 Let $\predvar_{ij}$ [denote](@mcs:def-denotes) the [standardized value](@sds:def-standardization) of predictor $j$ for woman $i$.
 For a [Gaussian linear model](#def-lm-general-form), `glmnet()` [maximizes](@mds:def-maximum)
 [the penalized average](https://glmnet.stanford.edu/articles/glmnet.html#linear-regression-family-gaussian-default)
@@ -50,7 +51,8 @@ knitr::kable(zero_table, digits = 2, col.names = zero_names)
 :::
 
 The largest [absolute value](@mds:def-absolute-value) is `r round(largest_score, 2)`, for `statins`.
-According to @thm-lasso-all-zero, all seven [coefficients](#def-linear-predictor) are zero at a penalty of `r round(largest_score, 2)` or more.
+According to @thm-lasso-all-zero,
+all seven [coefficients](#def-linear-predictor) are zero at a penalty of `r round(largest_score, 2)` or more.
 `glmnet()` starts at the same penalty: `max(lasso_fit$lambda)` is `r round(path_start, 2)`.
 
 :::

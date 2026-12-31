@@ -457,6 +457,8 @@ uses the year 1 value instead.
 
 ## Penalties that remove every predictor {#sec-lasso-all-zero}
 
+<!-- No slidebreak here: the heading shares its slide with the thm-lasso-all-zero div. -->
+
 {{< include _subfiles/predictor-selection/_thm-lasso-all-zero.qmd >}}
 
 {{< slidebreak >}}
