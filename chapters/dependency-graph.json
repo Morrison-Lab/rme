@@ -992,6 +992,16 @@
    "position": 2
   },
   {
+   "id": "rme/additive-hazards-models#prp-aalen-no-covariates",
+   "site": "rme",
+   "page": "additive-hazards-models",
+   "div": "prp-aalen-no-covariates",
+   "kind": "prp",
+   "title": "With no covariates, the Aalen estimator is the Nelson-Aalen estimator",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "rme/additive-hazards-models#thm-aalen-est-binary",
    "site": "rme",
    "page": "additive-hazards-models",
@@ -999,7 +1009,7 @@
    "kind": "thm",
    "title": "With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/additive-hazards-models#thm-additive-cuhaz",
@@ -1092,6 +1102,16 @@
    "position": 3
   },
   {
+   "id": "rme/automated-predictor-selection#thm-lasso-all-zero",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "thm-lasso-all-zero",
+   "kind": "thm",
+   "title": "The LASSO estimate is the zero vector when the penalty is large",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/automated-predictor-selection#thm-lasso-soft-threshold",
    "site": "rme",
    "page": "automated-predictor-selection",
@@ -1109,7 +1129,7 @@
    "kind": "thm",
    "title": "The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/automated-predictor-selection#thm-press-shortcut",
@@ -1689,7 +1709,7 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/building-cox-models#cor-stratified-cox-within",
@@ -1699,7 +1719,7 @@
    "kind": "cor",
    "title": "Hazards are proportional within a stratum",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/building-cox-models#def-CS-resid",
@@ -1707,7 +1727,7 @@
    "page": "building-cox-models",
    "div": "def-CS-resid",
    "kind": "def",
-   "title": "Cox-Snell generalized residuals",
+   "title": "Cox-Snell residual, Cox-Snell generalized residual",
    "external": false,
    "position": 8
   },
@@ -1719,7 +1739,7 @@
    "kind": "def",
    "title": "Cause-Specific Hazard Function",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/building-cox-models#def-competing-risks",
@@ -1729,7 +1749,7 @@
    "kind": "def",
    "title": "Competing Risks Data",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/building-cox-models#def-cox-time-dependent",
@@ -1739,7 +1759,7 @@
    "kind": "def",
    "title": "Cox model with time-dependent covariates",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/building-cox-models#def-cumulative-incidence",
@@ -1749,7 +1769,7 @@
    "kind": "def",
    "title": "Cumulative Incidence Function",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/building-cox-models#def-deviance-residual",
@@ -1759,7 +1779,7 @@
    "kind": "def",
    "title": "Deviance Residual",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/building-cox-models#def-estimated-risk-score",
@@ -1779,7 +1799,7 @@
    "kind": "def",
    "title": "Event type indicator",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/building-cox-models#def-fine-gray",
@@ -1789,7 +1809,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -1797,7 +1817,7 @@
    "page": "building-cox-models",
    "div": "def-martingale-residual",
    "kind": "def",
-   "title": "Martingale Residual",
+   "title": "Martingale residual",
    "external": false,
    "position": 9
   },
@@ -1809,7 +1829,7 @@
    "kind": "def",
    "title": "Covariate-by-time interaction in a Cox model",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/building-cox-models#def-scaled-schoenfeld",
@@ -1839,7 +1859,7 @@
    "kind": "def",
    "title": "Score residual",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/building-cox-models#def-stratified-cox",
@@ -1849,7 +1869,7 @@
    "kind": "def",
    "title": "Stratified Cox model",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/building-cox-models#def-subdist-hazard",
@@ -1859,7 +1879,7 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/building-cox-models#def-time-dependent-covariate",
@@ -1869,7 +1889,7 @@
    "kind": "def",
    "title": "Time-dependent covariate, time-varying covariate",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/building-cox-models#lem-nlog-uniform",
@@ -1892,6 +1912,16 @@
    "position": 5
   },
   {
+   "id": "rme/building-cox-models#prp-martingale-bound",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "prp-martingale-bound",
+   "kind": "prp",
+   "title": "A martingale residual is at most 1",
+   "external": false,
+   "position": 10
+  },
+  {
    "id": "rme/building-cox-models#thm-cif-sum",
    "site": "rme",
    "page": "building-cox-models",
@@ -1899,7 +1929,7 @@
    "kind": "thm",
    "title": "Cumulative incidences add up to the probability of any event",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/building-cox-models#thm-cox-time-dependent-hr",
@@ -1909,7 +1939,7 @@
    "kind": "thm",
    "title": "The hazard ratio depends on the covariate values at that time",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/building-cox-models#thm-cuhaz-exponential",
@@ -1929,7 +1959,7 @@
    "kind": "thm",
    "title": "The change from removing one subject is approximately the score residual times the estimated covariance matrix",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/building-cox-models#thm-martingale-sum",
@@ -1939,7 +1969,7 @@
    "kind": "thm",
    "title": "The sum of the martingale residuals is zero",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/building-cox-models#thm-naive-cause-risk",
@@ -1949,7 +1979,7 @@
    "kind": "thm",
    "title": "The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/building-cox-models#thm-naive-km-cif",
@@ -1959,7 +1989,7 @@
    "kind": "thm",
    "title": "The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/building-cox-models#thm-ph-time-interaction-hr",
@@ -1969,7 +1999,7 @@
    "kind": "thm",
    "title": "A covariate-by-time interaction makes the hazard ratio depend on time",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/building-cox-models#thm-scaled-schoenfeld",
@@ -1999,7 +2029,7 @@
    "kind": "thm",
    "title": "The hazard ratio between strata is the ratio of their baseline hazards times a constant",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cause",
@@ -2009,7 +2039,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -2019,7 +2049,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -6249,7 +6279,7 @@
    "kind": "def",
    "title": "Generalized estimating equations",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/marginal-models#def-marginal-model",
@@ -6270,6 +6300,16 @@
    "title": "Working correlation",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "rme/marginal-models#def-working-covariance",
+   "site": "rme",
+   "page": "marginal-models",
+   "div": "def-working-covariance",
+   "kind": "def",
+   "title": "Working covariance matrix",
+   "external": false,
+   "position": 6
   },
   {
    "id": "rme/marginal-models#lem-averaged-logit-slope",
@@ -6302,6 +6342,16 @@
    "position": 3
   },
   {
+   "id": "rme/marginal-models#thm-gee-independence",
+   "site": "rme",
+   "page": "marginal-models",
+   "div": "thm-gee-independence",
+   "kind": "thm",
+   "title": "With an independence working correlation, the equations of a logistic marginal model are the logistic score equations",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/marginal-models#thm-gee-mean-zero",
    "site": "rme",
    "page": "marginal-models",
@@ -6309,7 +6359,7 @@
    "kind": "thm",
    "title": "The generalized estimating equations have mean zero under any working correlation",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
@@ -9152,16 +9202,6 @@
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-leverage"
   },
   {
-   "id": "sds/model-validation#def-tuning-parameter",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-tuning-parameter",
-   "kind": "def",
-   "title": "tuning parameter",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter"
-  },
-  {
    "id": "sds/nonparametric-models#def-empirical-cdf",
    "site": "sds",
    "page": "nonparametric-models",
@@ -9542,6 +9582,18 @@
    "rme/additive-hazards-models#def-additive-haz"
   ],
   [
+   "rme/additive-hazards-models#prp-aalen-no-covariates",
+   "rme/additive-hazards-models#def-aalen-est"
+  ],
+  [
+   "rme/additive-hazards-models#prp-aalen-no-covariates",
+   "rme/additive-hazards-models#def-additive-haz"
+  ],
+  [
+   "rme/additive-hazards-models#prp-aalen-no-covariates",
+   "rme/nonparametric-survival-analysis#def-na-cuhaz-est"
+  ],
+  [
    "rme/additive-hazards-models#thm-aalen-est-binary",
    "rme/additive-hazards-models#def-aalen-est"
   ],
@@ -9579,11 +9631,7 @@
   ],
   [
    "rme/automated-predictor-selection#def-lasso",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/automated-predictor-selection#def-lasso",
-   "sds/model-validation#def-tuning-parameter"
+   "rme/Intro-to-GLMs#def-linear-predictor"
   ],
   [
    "rme/automated-predictor-selection#def-press",
@@ -9602,12 +9650,24 @@
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
-   "rme/automated-predictor-selection#thm-lasso-soft-threshold",
-   "rme/automated-predictor-selection#def-lasso"
+   "rme/automated-predictor-selection#thm-lasso-all-zero",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-lasso-all-zero",
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/automated-predictor-selection#thm-lasso-soft-threshold",
-   "sds/correlation-regression#def-ols"
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-lasso-soft-threshold",
+   "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/automated-predictor-selection#thm-lasso-soft-threshold",
+   "rme/automated-predictor-selection#def-lasso"
   ],
   [
    "rme/automated-predictor-selection#thm-penalized-leave-one-out",
@@ -10126,6 +10186,14 @@
    "rme/intro-to-survival-analysis#def-hazard-ratio"
   ],
   [
+   "rme/building-cox-models#def-CS-resid",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/building-cox-models#def-CS-resid",
+   "rme/intro-to-survival-analysis#def-right-censor"
+  ],
+  [
    "rme/building-cox-models#def-cause-specific-hazard",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -10176,6 +10244,10 @@
   [
    "rme/building-cox-models#def-martingale-residual",
    "rme/building-cox-models#def-CS-resid"
+  ],
+  [
+   "rme/building-cox-models#def-martingale-residual",
+   "rme/intro-to-survival-analysis#def-right-censor"
   ],
   [
    "rme/building-cox-models#def-ph-time-interaction",
@@ -10260,6 +10332,18 @@
   [
    "rme/building-cox-models#lem-surv-uniform",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/building-cox-models#prp-martingale-bound",
+   "rme/building-cox-models#def-CS-resid"
+  ],
+  [
+   "rme/building-cox-models#prp-martingale-bound",
+   "rme/building-cox-models#def-martingale-residual"
+  ],
+  [
+   "rme/building-cox-models#prp-martingale-bound",
+   "rme/intro-to-survival-analysis#def-cuhaz"
   ],
   [
    "rme/building-cox-models#thm-cif-sum",
@@ -14791,15 +14875,7 @@
   ],
   [
    "rme/marginal-models#def-gee",
-   "rme/Intro-to-GLMs#def-glm"
-  ],
-  [
-   "rme/marginal-models#def-gee",
    "rme/Intro-to-GLMs#def-linear-predictor"
-  ],
-  [
-   "rme/marginal-models#def-gee",
-   "rme/Intro-to-GLMs#def-outcome"
   ],
   [
    "rme/marginal-models#def-gee",
@@ -14807,7 +14883,7 @@
   ],
   [
    "rme/marginal-models#def-gee",
-   "rme/marginal-models#def-working-correlation"
+   "rme/marginal-models#def-working-covariance"
   ],
   [
    "rme/marginal-models#def-marginal-model",
@@ -14828,6 +14904,18 @@
   [
    "rme/marginal-models#def-working-correlation",
    "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/marginal-models#def-working-covariance",
+   "rme/Intro-to-GLMs#def-glm"
+  ],
+  [
+   "rme/marginal-models#def-working-covariance",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/marginal-models#def-working-covariance",
+   "rme/marginal-models#def-working-correlation"
   ],
   [
    "rme/marginal-models#lem-averaged-logit-slope",
@@ -14908,6 +14996,46 @@
   [
    "rme/marginal-models#thm-averaged-toward-half",
    "rme/marginal-models#thm-averaged-odds-ratio"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/binary-outcome-associations#def-expit"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/binary-outcome-associations#def-logit-fn"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/fitting-logistic-regression-models#thm-logistic-score-fn"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/marginal-models#def-gee"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/marginal-models#def-marginal-model"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/marginal-models#def-working-correlation"
+  ],
+  [
+   "rme/marginal-models#thm-gee-independence",
+   "rme/marginal-models#def-working-covariance"
   ],
   [
    "rme/marginal-models#thm-gee-mean-zero",

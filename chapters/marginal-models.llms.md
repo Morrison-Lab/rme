@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2026-12-31: 3:49:38 (UTC)
+Last modified: 2026-12-31: 4:37:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -124,9 +124,9 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > **Definition 1.1 (Marginal model, population-averaged model)** Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ in cluster $i$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$ be its [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), and let $g$ be a [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function). A **marginal model** (or **[population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population)-averaged model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) for the mean outcome averaged over the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) of clusters, with no [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect):
 >
-> $$g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{1.1}$$
+> $${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_{ij} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{1.1}$$
 >
-> [\[1\]](#ref-gallis2020xtgeebcv).
+> [\[1\]](#ref-gallis2020xtgeebcv), [\[2\]](#ref-wikipedia_marginal_model).
 
 > **NOTE:**
 >
@@ -202,7 +202,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> *Proof*. **Part 1: the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the average.** The derivative of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) is positive and never more than $1/4$, whatever the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) is. With such a bound, the Leibniz [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) rule [\[2\]](#ref-wikipedia_leibniz_integral_rule) lets us [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) inside the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+> *Proof*. **Part 1: the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the average.** The derivative of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) is positive and never more than $1/4$, whatever the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) is. With such a bound, the Leibniz [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) rule [\[3\]](#ref-wikipedia_leibniz_integral_rule) lets us [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) inside the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
 >
 > $$\begin{aligned}
 > \frac{d }{d \eta} \bar{\pi}(\eta)
@@ -280,7 +280,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > $${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta^*)\right\}\mathclose{}} < \eta- \eta^* \tag{1.7}$$
 >
-> Neuhaus et al. [\[3\]](#ref-neuhaus1991comparison) report this direction for any [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect).
+> Neuhaus et al. [\[4\]](#ref-neuhaus1991comparison) report this direction for any [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect).
 
 > **NOTE:**
 >
@@ -495,7 +495,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 2.2 (Exchangeable working correlation)** An **[exchangeable](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is a [working correlation](#def-working-correlation) that gives every pair of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a cluster the same [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $\rho$. For [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
+> **Definition 2.2 (Exchangeable working correlation)** An **[exchangeable](https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable) working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is a [working correlation](#def-working-correlation) that gives any two [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in a cluster the same [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) $\rho$. For [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
 >
 > $${\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{2.1}$$
 >
@@ -522,24 +522,62 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > >
 > > Figure 2.2: [Exchangeable working correlation](#def-exchangeable-correlation) for four animals in one herd.
 
+> **NOTE:**
+>
+> **Definition 2.3 (Working covariance matrix)** Let cluster $i$ have ${n_{i}}$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) with [working correlation](#def-working-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{R}_i$. Let $\mathbf{S}_i$ be the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) of the [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) that the outcomes’ [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) family gives. The **working covariance matrix** $\mathbf{V}_i$ of the cluster is the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) that has these standard deviations and this [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation):
+>
+> $$\underbrace{\mathbf{V}_i}_{{n_{i}} \times {n_{i}}}
+> \stackrel{\text{def}}{=}
+> \underbrace{\mathbf{S}_i}_{{n_{i}} \times {n_{i}}}
+> \underbrace{\mathbf{R}_i}_{{n_{i}} \times {n_{i}}}
+> \underbrace{\mathbf{S}_i}_{{n_{i}} \times {n_{i}}}
+> \tag{2.2}$$
+>
+> [\[5, p. 258\]](#ref-dobson4e).
+
+> **NOTE:**
+>
+> **Example 2.3 (Two animals of one herd)**
+>
+> Take two animals of one herd in the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), one seen in period 1 and one seen in period 4. [Example 1.1](#exm-marginal-model) gives their population-averaged [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case). Each one is an average over all herds, not a value for this herd. We use the [exchangeable working correlation](#def-exchangeable-correlation) from [Example 2.2](#exm-exchangeable-correlation).
+>
+> Show R code
+>
+> ``` downlit
+> pair_prob <- cbpp_average[c(1, 4)]
+> pair_sd <- sqrt(pair_prob * (1 - pair_prob))
+> sd_matrix <- diag(pair_sd)
+> pair_correlation <- 0.03
+> correlation_matrix <- diag(2)
+> correlation_matrix[1, 2] <- pair_correlation
+> correlation_matrix[2, 1] <- pair_correlation
+> working_covariance <- sd_matrix %*% correlation_matrix %*% sd_matrix
+> working_covariance |> round(digits = 4)
+> #>        [,1]   [,2]
+> #> [1,] 0.1694 0.0029
+> #> [2,] 0.0029 0.0540
+> ```
+>
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) is 0.1694 in period 1, and it is 0.0540 in period 4. The other two entries are the working [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), which is 0.03 times the two [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd).
+
 # 3 Generalized estimating equations
 
 > **NOTE:**
 >
-> **Definition 3.1 (Generalized estimating equations)** Let cluster $i$ have $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$ and mean [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\mathbf{V}_i$ be the working [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$, which combines the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) from the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome)’s [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm) family with a [working correlation](#def-working-correlation). The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> **Definition 3.1 (Generalized estimating equations)** Let cluster $i$ have ${n_{i}}$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), with [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$ and mean [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Let $\mathbf{V}_i$ be the [working covariance matrix](#def-working-covariance) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i$. The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
 > $$\sum_{i=1}^n
-> \underbrace{{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top}}_{p \times n_i}
-> \underbrace{{\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1}}_{n_i \times n_i}
-> \underbrace{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i)}_{n_i \times 1}
+> \underbrace{{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top}}_{p \times {n_{i}}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> \underbrace{{\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1}}_{{n_{i}} \times {n_{i}}}
+> \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}}_{{n_{i}} \times 1}
 > = \mathbf{0}_{p \times 1}
 > \tag{3.1}$$
 >
-> [\[1\]](#ref-gallis2020xtgeebcv).
+> [\[1\]](#ref-gallis2020xtgeebcv), [\[5, p. 258\]](#ref-dobson4e), [\[6\]](#ref-wiktionary_generalized_estimating_equations).
 
 > **NOTE:**
 >
-> **Example 3.1 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[4\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
+> **Example 3.1 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[7\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
 >
 > Show R code
 >
@@ -630,7 +668,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{3.3}$$
 >
-> [\[5\]](#ref-liang1986longitudinal), [\[6, p. 281\]](#ref-vittinghoff2e).
+> [\[8\]](#ref-liang1986longitudinal), [\[9, p. 281\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -703,15 +741,117 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
+> **Theorem 3.2 (With an independence working correlation, the equations of a logistic marginal model are the logistic score equations)** Consider a [marginal model](#def-marginal-model) with the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) for [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var). Let $y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $j$ in cluster $i$, let $\mu_{ij}$ be its mean, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}$ be its [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector). Suppose that the [working correlation](#def-working-correlation) assumes [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt), so that $\mathbf{R}_i$ is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix).
+>
+> Then the left side of the [generalized estimating equations](#def-gee) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over every observation in every cluster. Each term is the observation’s covariate vector times its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) ${\mathopen{}\left(y_{ij} - \mu_{ij}\right)\mathclose{}}$:
+>
+> $$\sum_{i=1}^n{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top} {\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+> = \sum_{i=1}^n\sum_{j=1}^{{n_{i}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} {\mathopen{}\left(y_{ij} - \mu_{ij}\right)\mathclose{}}
+> \tag{3.5}$$
+>
+> The right side of [Equation 3.5](#eq-gee-independence) is the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) that treats all the observations as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) ([Theorem: The logistic score function is the transposed design matrix times the error vector](../chapters/fitting-logistic-regression-models.llms.md#thm-logistic-score-fn)). A [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ solves the generalized estimating equations [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-biconditional) it solves the [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) of that logistic regression model.
+
+> **NOTE:**
+>
+> *Proof*. First, we find the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) one mean. The mean is $\mu_{ij} = {\operatorname{expit}\mathopen{}\left\{\eta_{ij}\right\}\mathclose{}}$, where $\eta_{ij} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mu_{ij}
+> &= \mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \eta_{ij}\right)\mathclose{} {\operatorname{expit}'\mathopen{}\left\{\eta_{ij}\right\}\mathclose{}}
+> && \text{(chain rule)}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} {\operatorname{expit}'\mathopen{}\left\{\eta_{ij}\right\}\mathclose{}}
+> && \text{(derivative of a dot product)}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \mu_{ij} \mathopen{}\left(1 - \mu_{ij}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> && \text{(derivative of expit)}
+> \end{aligned}
+> \tag{3.6}$$
+>
+> Next, we find the [working covariance matrix](#def-working-covariance):
+>
+> $$\begin{aligned}
+> \mathbf{V}_i
+> &= \mathbf{S}_i \mathbf{R}_i \mathbf{S}_i
+> && \text{(working covariance matrix)}
+> \\ &= \mathbf{S}_i \mathbb{I}_{{n_{i}}} \mathbf{S}_i
+> && \text{(independence)}
+> \\ &= \mathbf{S}_i \mathbf{S}_i
+> && \text{(identity matrix)}
+> \end{aligned}
+> \tag{3.7}$$
+>
+> The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{S}_i$ is [diagonal](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix), and it holds the [standard deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), so $\mathbf{V}_i$ is diagonal and holds the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). According to [Theorem 2 in Key distributions (Probability for Data Science)](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) with one trial, the variance of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) is $\mu_{ij} \mathopen{}\left(1 - \mu_{ij}\right)\mathclose{}$. This variance is positive, because the values of the [expit function](../chapters/binary-outcome-associations.llms.md#def-expit) are greater than 0 and less than 1. The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of $\mathbf{V}_i$ is therefore diagonal, and it holds the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the variances.
+>
+> Finally, we multiply the three factors for cluster $i$. [Column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $j$ in the first factor ${\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top}$ is $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mu_{ij}$, so the product is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) of the cluster:
+>
+> $$\begin{aligned}
+> &{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top} {\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+> \\[1.5ex] &= \sum_{j=1}^{{n_{i}}} \mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mu_{ij}\right)\mathclose{} \frac{1}{\mu_{ij} \mathopen{}\left(1 - \mu_{ij}\right)\mathclose{}} {\mathopen{}\left(y_{ij} - \mu_{ij}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(product with a diagonal matrix)}
+> \\ &= \sum_{j=1}^{{n_{i}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \mu_{ij} \mathopen{}\left(1 - \mu_{ij}\right)\mathclose{} \frac{1}{\mu_{ij} \mathopen{}\left(1 - \mu_{ij}\right)\mathclose{}} {\mathopen{}\left(y_{ij} - \mu_{ij}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(derivative of one mean)}
+> \\ &= \sum_{j=1}^{{n_{i}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} {\mathopen{}\left(y_{ij} - \mu_{ij}\right)\mathclose{}}
+> \\ &\quad \text{(a number times its reciprocal is 1)}
+> \end{aligned}
+> \tag{3.8}$$
+>
+> Adding the clusters gives [Equation 3.5](#eq-gee-independence). The left side of the [generalized estimating equations](#def-gee) equals the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so both are zero for the same values of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$.
+
+> **NOTE:**
+>
+> **Example 3.3 (Logistic regression and an independence working correlation for the cattle data)**
+>
+> [Example 3.2](#exm-gee-mean-zero) fits the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with an [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation). [Table 3.2](#tbl-gee-independence) compares that fit with ordinary [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) on the same data, which have 842 [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > cbpp_glm <- glm(case ~ period, data = cbpp_animals, family = "binomial")
+> > stopifnot(cbpp_glm$converged)
+> > independence_fits <- list(
+> >   `Logistic regression` = cbpp_glm,
+> >   `Estimating equations` = cbpp_gee_indep
+> > )
+> > independence_columns <- c(
+> >   "Coefficient", "Logistic regression, estimate",
+> >   "Estimating equations, estimate", "Logistic regression, standard error",
+> >   "Estimating equations, robust standard error"
+> > )
+> > gee_independence_table <- independence_fits |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "method") |>
+> >   dplyr::select(method, term, estimate, std.error) |>
+> >   tidyr::pivot_wider(
+> >     names_from = method,
+> >     values_from = estimate:std.error
+> >   )
+> > gee_independence_table |>
+> >   knitr::kable(digits = 3, col.names = independence_columns)
+> > ```
+> >
+> > | Coefficient | Logistic regression, estimate | Estimating equations, estimate | Logistic regression, standard error | Estimating equations, robust standard error |
+> > |:---|---:|---:|---:|---:|
+> > | (Intercept) | -1.269 | -1.269 | 0.145 | 0.275 |
+> > | period2 | -1.171 | -1.171 | 0.291 | 0.440 |
+> > | period3 | -1.301 | -1.301 | 0.313 | 0.496 |
+> > | period4 | -1.782 | -1.782 | 0.413 | 0.388 |
+> >
+> > Table 3.2: [Estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) and from [generalized estimating equations](#def-gee) with an [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation).
+>
+> The two [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in each row are equal, as [Theorem 3.2](#thm-gee-independence) says. The [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are not equal. Logistic regression treats the animals of one herd as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). The [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) do not.
+
+> **NOTE:**
+>
 > *Remark 3.1* (Robust standard errors need many clusters). GEE software reports a robust (“sandwich”) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default, which uses the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each cluster instead of trusting the [working correlation](#def-working-correlation). If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other, the model for the mean is correct, and there are many clusters, then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid even if the [working correlation](#def-working-correlation) is wrong [\[1\]](#ref-gallis2020xtgeebcv). With fewer than 30 to 40 clusters, the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small, so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) are rejected too often [\[1\]](#ref-gallis2020xtgeebcv). The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds, so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in [Figure 3.1](#fig-gee) are probably too narrow.
 
 > **NOTE:**
 >
-> *Remark 3.2* (Sort the rows by cluster first). Both packages treat each run of consecutive [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with the same `id` as one cluster. If the rows of a cluster are not together, the software [counts](https://morrison-lab.github.io/sds/data.html#def-count) too many clusters, as [Example 3.3](#exm-gee-row-order) shows.
+> *Remark 3.2* (Sort the rows by cluster first). Both packages treat each run of consecutive [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) with the same `id` as one cluster. If the rows of a cluster are not together, the software [counts](https://morrison-lab.github.io/sds/data.html#def-count) too many clusters, as [Example 3.4](#exm-gee-row-order) shows.
 
 > **NOTE:**
 >
-> **Example 3.3 (The cattle data sorted by period)**
+> **Example 3.4 (The cattle data sorted by period)**
 >
 > Sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd changes how many clusters `geeglm()` finds:
 >
@@ -732,7 +872,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> *Remark 3.3* (Choosing between `gee` and `geepack`). Two long-standing R packages fit GEE models: [`geepack`](https://cran.r-project.org/package=geepack) and [`gee`](https://cran.r-project.org/package=gee). For the model in [Example 3.1](#exm-gee), their [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) differ by less than 0.002, and their robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) by less than 0.001. We use `geepack` because its output works with more of the tools in this book ([Table 3.2](#tbl-gee-packages)).
+> *Remark 3.3* (Choosing between `gee` and `geepack`). Two long-standing R packages fit GEE models: [`geepack`](https://cran.r-project.org/package=geepack) and [`gee`](https://cran.r-project.org/package=gee). For the model in [Example 3.1](#exm-gee), their [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) differ by less than 0.002, and their robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) by less than 0.001. We use `geepack` because its output works with more of the tools in this book ([Table 3.3](#tbl-gee-packages)).
 >
 > Avoid [`broom::tidy()`](https://generics.r-lib.org/reference/tidy.html) on a `gee` fit. The function warns that its `gee` method is not maintained, and the [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) named `p.value` holds the robust [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
 
@@ -748,7 +888,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > | Autoregressive correlation | order 1 | any order |
 > | `tbl_regression()` | works | cannot list the variables |
 >
-> Table 3.2: Comparison of `geepack` 1.3.13 and `gee` 4.13-31. The `tbl_regression()` function is from the `gtsummary` package.
+> Table 3.3: Comparison of `geepack` 1.3.13 and `gee` 4.13-31. The `tbl_regression()` function is from the `gtsummary` package.
 
 # References
 
@@ -758,21 +898,33 @@ J. A. Gallis, F. Li, and E. L. Turner, “Xtgeebcv: A command for bias-corrected
 
 \[2\]
 
-Wikipedia contributors, “Leibniz integral rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Leibniz_integral_rule>
+Wikipedia contributors, “Marginal model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Marginal_model>
 
 \[3\]
 
-J. M. Neuhaus, J. D. Kalbfleisch, and W. W. Hauck, “A comparison of cluster-specific and population-averaged approaches for analyzing correlated binary data,” *International Statistical Review*, vol. 59, no. 1, pp. 25–35, 1991, doi: [10.2307/1403572](https://doi.org/10.2307/1403572).
+Wikipedia contributors, “Leibniz integral rule — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Leibniz_integral_rule>
 
 \[4\]
 
-U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
+J. M. Neuhaus, J. D. Kalbfleisch, and W. W. Hauck, “A comparison of cluster-specific and population-averaged approaches for analyzing correlated binary data,” *International Statistical Review*, vol. 59, no. 1, pp. 25–35, 1991, doi: [10.2307/1403572](https://doi.org/10.2307/1403572).
 
 \[5\]
 
-K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[6\]
+
+Wiktionary contributors, “Generalized estimating equations — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/generalized_estimating_equations>
+
+\[7\]
+
+U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
+
+\[8\]
+
+K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
+
+\[9\]
 
 E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 

@@ -678,7 +678,7 @@ Figure&nbsp;4: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}}(t) \stackrel{\text{def}}{=}\sum_{i:\, t_i \le t}
 \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
 \underbrace{{\mathbf{X}_i}^{\top}}_{(p+1) \times r_i}
-\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{r_i \times 1}
+\; \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{r_i \times 1}
 \tag{10}\]</span></span></p>
 <p>For the <span class="math inline">\(i\)</span>-th distinct event time, <span class="math inline">\(t_i\)</span>: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <ul>
@@ -741,11 +741,148 @@ Figure&nbsp;5: Relapse in week 1 by sex in the leukemia <a href="https://morriso
 </section><section class="slide level2"><div id="rem-aalen-est-rank" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Omitting a regression that has no unique solution). </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> is defined only if the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns of</a> <span class="math inline">\(\mathbf{X}_i\)</span> are <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a>. When it is not defined, that term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is set to 0 <span class="citation" data-cites="lu2022additive"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 3]</a></span>. For example, <!-- check-inline-examples: allow: one sentence that says where the rule applies in this section --> only men are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> in week 23 of the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, so the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> for that week cannot separate the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> for sex from the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>.</p>
 </div>
+</section><section class="slide level2"><div id="prp-aalen-no-covariates" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (With no covariates, the Aalen estimator is the Nelson-Aalen estimator)</strong></span> Let an <a href="#/def-additive-haz">additive hazards model</a> have no <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>. Its only <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> is <span class="math inline">\(\beta_0(t)\)</span>. Let <span class="math inline">\(\hat{{\mathbb{H}}}(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimate</a> from everyone in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Then the <a href="#/def-aalen-est">Aalen estimate</a> of <span class="math inline">\(B_0(t)\)</span> equals the Nelson-Aalen estimate:</p>
+<p><span id="eq-aalen-no-covariates"><span class="math display">\[
+\hat{B}_0(t) = \hat{{\mathbb{H}}}(t)
+\tag{11}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(d_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> at time <span class="math inline">\(t_i\)</span>. With no <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}_i\)</span> is one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of 1s</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\)</span>, with <span class="math inline">\(r_i\)</span> entries.</p>
+<p>First, we find the two products in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a>:</p>
+<ul>
+<li>
+<p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of this <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> with itself adds up <span class="math inline">\(r_i\)</span> ones:</p>
+<p><span id="eq-aalen-no-covariates-ones"><span class="math display">\[
+{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = r_i
+\tag{12}\]</span></span></p>
+</li>
+<li>
+<p>The dot product of this column with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span> adds up the event indicators, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which counts the events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
+<p><span id="eq-aalen-no-covariates-events"><span class="math display">\[
+{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i = d_i
+\tag{13}\]</span></span></p>
+</li>
+</ul>
+<p>Next, we substitute <a href="#/eq-aalen-no-covariates-ones" class="quarto-xref">Equation&nbsp;12</a> and <a href="#/eq-aalen-no-covariates-events" class="quarto-xref">Equation&nbsp;13</a> into <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a>:</p>
+<p><span id="eq-aalen-no-covariates-sum"><span class="math display">\[
+\begin{aligned}
+\hat{B}_0(t)
+&amp;= \sum_{i:\, t_i \le t} {\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\right)\mathclose{}}^{-1} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i
+\\ &amp;\quad \text{(Aalen estimator)}
+\\ &amp;= \sum_{i:\, t_i \le t} \frac{1}{r_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i
+\\ &amp;\quad \text{(product of the 1s)}
+\\ &amp;= \sum_{i:\, t_i \le t} \frac{1}{r_i} d_i
+\\ &amp;\quad \text{(count of the events)}
+\\ &amp;= \sum_{i:\, t_i \le t} \frac{d_i}{r_i}
+\\ &amp;\quad \text{(multiply the fraction)}
+\\ &amp;= \hat{{\mathbb{H}}}(t)
+\\ &amp;\quad \text{(Nelson-Aalen estimator)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-aalen-no-covariates" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The leukemia data without covariates)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+<p><a href="#/tbl-aalen-no-covariates" class="quarto-xref">Table&nbsp;1</a> fits a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">regression</a> with only an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> in each of the first four weeks with a relapse, to everyone in the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> who is still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>anderson_km <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">survfit</span>(</span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb12-4"><a aria-label="4"></a>)</span>
+<span id="cb12-5"><a aria-label="5"></a></span>
+<span id="cb12-6"><a aria-label="6"></a><span class="co"># intercept term of the regression at one event time</span></span>
+<span id="cb12-7"><a aria-label="7"></a>week_intercept <span class="ot">&lt;-</span> <span class="cf">function</span>(week) {</span>
+<span id="cb12-8"><a aria-label="8"></a>  still_at_risk <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(anderson, survt <span class="sc">&gt;=</span> week)</span>
+<span id="cb12-9"><a aria-label="9"></a>  relapse_now <span class="ot">&lt;-</span> <span class="fu">with</span>(still_at_risk, survt <span class="sc">==</span> week <span class="sc">&amp;</span> status <span class="sc">==</span> <span class="st">"relapse"</span>)</span>
+<span id="cb12-10"><a aria-label="10"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(relapse_now <span class="sc">~</span> <span class="dv">1</span>)</span>
+<span id="cb12-11"><a aria-label="11"></a>  <span class="fu">coef</span>(fit)[[<span class="st">"(Intercept)"</span>]]</span>
+<span id="cb12-12"><a aria-label="12"></a>}</span>
+<span id="cb12-13"><a aria-label="13"></a></span>
+<span id="cb12-14"><a aria-label="14"></a>aalen_none <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb12-15"><a aria-label="15"></a>  <span class="at">week =</span> anderson_km<span class="sc">$</span>time,</span>
+<span id="cb12-16"><a aria-label="16"></a>  <span class="at">at_risk =</span> anderson_km<span class="sc">$</span>n.risk,</span>
+<span id="cb12-17"><a aria-label="17"></a>  <span class="at">relapses =</span> anderson_km<span class="sc">$</span>n.event,</span>
+<span id="cb12-18"><a aria-label="18"></a>  <span class="at">nelson_aalen =</span> anderson_km<span class="sc">$</span>cumhaz</span>
+<span id="cb12-19"><a aria-label="19"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb12-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(relapses <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-23"><a aria-label="23"></a>    <span class="at">intercept =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(week, week_intercept),</span>
+<span id="cb12-24"><a aria-label="24"></a>    <span class="at">aalen =</span> <span class="fu">cumsum</span>(intercept)</span>
+<span id="cb12-25"><a aria-label="25"></a>  )</span>
+<span id="cb12-26"><a aria-label="26"></a>largest_gap <span class="ot">&lt;-</span> <span class="fu">with</span>(aalen_none, <span class="fu">abs</span>(aalen <span class="sc">-</span> nelson_aalen)) <span class="sc">|&gt;</span> <span class="fu">max</span>()</span>
+<span id="cb12-27"><a aria-label="27"></a><span class="fu">stopifnot</span>(largest_gap <span class="sc">&lt;</span> <span class="fl">1e-10</span>)</span>
+<span id="cb12-28"><a aria-label="28"></a></span>
+<span id="cb12-29"><a aria-label="29"></a>none_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb12-30"><a aria-label="30"></a>  <span class="st">"Week"</span>, <span class="st">"At risk"</span>, <span class="st">"Relapses"</span>,</span>
+<span id="cb12-31"><a aria-label="31"></a>  <span class="st">"Intercept term"</span>, <span class="st">"Sum so far"</span>, <span class="st">"Nelson-Aalen"</span></span>
+<span id="cb12-32"><a aria-label="32"></a>)</span>
+<span id="cb12-33"><a aria-label="33"></a>none_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb12-34"><a aria-label="34"></a>aalen_none <span class="sc">|&gt;</span></span>
+<span id="cb12-35"><a aria-label="35"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(week, at_risk, relapses, intercept, aalen, nelson_aalen) <span class="sc">|&gt;</span></span>
+<span id="cb12-36"><a aria-label="36"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> none_names, <span class="at">digits =</span> none_digits)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-aalen-no-covariates" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aalen-no-covariates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">Intercept terms</a> of the weekly <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">regressions</a> without <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>, and the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a>.
+</figcaption><div aria-describedby="tbl-aalen-no-covariates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Week</th>
+<th style="text-align: right;">At risk</th>
+<th style="text-align: right;">Relapses</th>
+<th style="text-align: right;">Intercept term</th>
+<th style="text-align: right;">Sum so far</th>
+<th style="text-align: right;">Nelson-Aalen</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.048</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.050</td>
+<td style="text-align: right;">0.098</td>
+<td style="text-align: right;">0.098</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">0.124</td>
+<td style="text-align: right;">0.124</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.178</td>
+<td style="text-align: right;">0.178</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>In week 1, the intercept term is 2 / 42, or 0.048. As <a href="#/prp-aalen-no-covariates" class="quarto-xref">Proposition&nbsp;1</a> says, the intercept terms add up to the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> from <code>survfit()</code>.</p>
+</div>
 </section><section class="slide level2"><div id="thm-aalen-est-binary" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates)</strong></span> Suppose that the only <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> is an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x\)</span> for group 1 versus group 0, and that both groups have someone <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at every event time up to time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Let <span class="math inline">\(\hat{{\mathbb{H}}}_1(t)\)</span> and <span class="math inline">\(\hat{{\mathbb{H}}}_0(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> in the two groups. Then the <a href="#/def-aalen-est">Aalen estimate</a> for <span class="math inline">\(x\)</span> is their difference: <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --></p>
 <p><span id="eq-aalen-est-binary"><span class="math display">\[
 \hat{B}_1(t) = \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
-\tag{11}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>At event time <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> let <span class="math inline">\(r_{1i}\)</span> and <span class="math inline">\(r_{0i}\)</span> be the numbers <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> in groups 1 and 0, and let <span class="math inline">\(d_{1i}\)</span> and <span class="math inline">\(d_{0i}\)</span> be their numbers of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then <span class="math inline">\(r_i = r_{1i} + r_{0i}\)</span>, and let <span class="math inline">\(d_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> <span class="math inline">\(d_{1i} + d_{0i}\)</span>. The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> has a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of 1s</a> and a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> for <span class="math inline">\(x\)</span>, so its cross-products are</p>
@@ -753,7 +890,7 @@ Figure&nbsp;5: Relapse in week 1 by sex in the leukemia <a href="https://morriso
 \underbrace{{\mathbf{X}_i}^{\top} \mathbf{X}_i}_{2 \times 2} = \begin{pmatrix} r_i &amp; r_{1i} \\ r_{1i} &amp; r_{1i} \end{pmatrix},
 \qquad
 \underbrace{{\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{2 \times 1} = \begin{pmatrix} d_i \\ d_{1i} \end{pmatrix}
-\tag{12}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant" class="cross-site-xref">determinant</a> of <span class="math inline">\({\mathbf{X}_i}^{\top} \mathbf{X}_i\)</span> is</p>
 <p><span id="eq-aalen-binary-determinant"><span class="math display">\[
 \begin{aligned}
@@ -763,12 +900,12 @@ r_i r_{1i} - r_{1i} r_{1i}
 \\ &amp;= r_{1i} r_{0i}
 \\ &amp;\quad \text{(definition of } r_i \text{)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>The determinant is not 0, because both groups have someone at risk. The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> of a <span class="math inline">\(2 \times 2\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> is therefore</p>
 <p><span id="eq-aalen-binary-inverse"><span class="math display">\[
 \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} &amp; -r_{1i} \\ -r_{1i} &amp; r_i \end{pmatrix}
-\tag{14}\]</span></span></p>
-<p>The second entry of the <span class="math inline">\(i\)</span>-th term in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> is the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> this inverse times <span class="math inline">\({\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span>:</p>
+\tag{18}\]</span></span></p>
+<p>The second entry of the <span class="math inline">\(i\)</span>-th term in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> is the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> this <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> times <span class="math inline">\({\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span>:</p>
 <p><span id="eq-aalen-binary-term"><span class="math display">\[
 \begin{aligned}
 \frac{-r_{1i} d_i + r_i d_{1i}}{r_{1i} r_{0i}}
@@ -776,70 +913,74 @@ r_i r_{1i} - r_{1i} r_{1i}
 \\ &amp;\quad \text{(definitions of } d_i \text{ and } r_i \text{)}
 \\ &amp;= \frac{-r_{1i} d_{1i} - r_{1i} d_{0i} + r_{1i} d_{1i} + r_{0i} d_{1i}}{r_{1i} r_{0i}}
 \\ &amp;\quad \text{(distribute)}
+\\ &amp;= \frac{-r_{1i} d_{1i} + r_{1i} d_{1i} + r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
+\\ &amp;\quad \text{(reorder)}
 \\ &amp;= \frac{r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
-\\ &amp;\quad \text{(cancel } r_{1i} d_{1i} \text{)}
+\\ &amp;\quad \text{(the first two terms add to 0)}
 \\ &amp;= \frac{r_{0i} d_{1i}}{r_{1i} r_{0i}} - \frac{r_{1i} d_{0i}}{r_{1i} r_{0i}}
 \\ &amp;\quad \text{(split the fraction)}
+\\ &amp;= \frac{d_{1i}}{r_{1i}} - \frac{r_{1i} d_{0i}}{r_{1i} r_{0i}}
+\\ &amp;\quad \text{(divide by } r_{0i} \text{)}
 \\ &amp;= \frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}
-\\ &amp;\quad \text{(cancel } r_{0i} \text{ and } r_{1i} \text{)}
+\\ &amp;\quad \text{(divide by } r_{1i} \text{)}
 \end{aligned}
-\tag{15}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>Adding these terms over the event times up to <span class="math inline">\(t\)</span> gives <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-aalen-binary-sum"><span class="math display">\[
 \begin{aligned}
 \hat{B}_1(t)
-&amp;= \sum_{i:\, t_i \le t} \mathopen{}\left(\frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}\right)\mathclose{}
+&amp;= {\sum_{i:\, t_i \le t} \mathopen{}\left(\frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}\right)\mathclose{}}
 \\ &amp;\quad \text{(Aalen estimator)}
 \\ &amp;= \sum_{i:\, t_i \le t} \frac{d_{1i}}{r_{1i}} - \sum_{i:\, t_i \le t} \frac{d_{0i}}{r_{0i}}
 \\ &amp;\quad \text{(sum of differences)}
 \\ &amp;= \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
 \\ &amp;\quad \text{(Nelson-Aalen estimator)}
 \end{aligned}
-\tag{16}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-est-sex" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Sex and leukemia relapse)</strong></span> In the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the <a href="../chapters/building-cox-models.html#fig-cuhaz-anderson">cumulative hazard curves</a> for the two sexes cross, and a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> cannot describe that pattern with one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>. The <code>aareg()</code> function in the <code>survival</code> package fits an <a href="#/def-additive-haz">additive hazards model</a>:</p>
+<p><span class="theorem-title"><strong>Example 7 (Sex and leukemia relapse)</strong></span> In the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the <a href="../chapters/building-cox-models.html#fig-cuhaz-anderson">cumulative hazard curves</a> for the two sexes cross, and a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> cannot describe that pattern with one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>. The <code>aareg()</code> function in the <code>survival</code> package fits an <a href="#/def-additive-haz">additive hazards model</a>:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>anderson_aareg_sex <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> sex,</span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb12-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>anderson_aareg_sex <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> sex,</span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb13-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p><a href="#/fig-aalen-est-sex" class="quarto-xref">Figure&nbsp;6</a> shows the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-coef">cumulative coefficient</a> for men versus women. By <a href="#/thm-aalen-est-binary" class="quarto-xref">Theorem&nbsp;3</a>, it is the men’s <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen</a> curve minus the women’s. The curve rises until week 5, so the men’s estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is higher in those weeks. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one --> It falls after week 5, when the women’s estimated hazard is higher, and it goes below 0 at week 12.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="co"># cumulative coefficients with pointwise 95% confidence limits,</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="co"># computed as in the plot method for `aareg` objects</span></span>
-<span id="cb13-3"><a aria-label="3"></a>aareg_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
-<span id="cb13-4"><a aria-label="4"></a>  terms <span class="ot">&lt;-</span> <span class="fu">colnames</span>(fit<span class="sc">$</span>coefficient)</span>
-<span id="cb13-5"><a aria-label="5"></a>  rows <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">duplicated</span>(fit<span class="sc">$</span>times, <span class="at">fromLast =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-6"><a aria-label="6"></a>  estimate <span class="ot">&lt;-</span> <span class="fu">apply</span>(fit<span class="sc">$</span>coefficient, <span class="dv">2</span>, cumsum)[rows, ]</span>
-<span id="cb13-7"><a aria-label="7"></a>  se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">apply</span>(fit<span class="sc">$</span>coefficient<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span>, cumsum))[rows, ]</span>
-<span id="cb13-8"><a aria-label="8"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb13-9"><a aria-label="9"></a>    <span class="at">week =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, fit<span class="sc">$</span>times[rows]), <span class="at">times =</span> <span class="fu">length</span>(terms)),</span>
-<span id="cb13-10"><a aria-label="10"></a>    <span class="at">term =</span> <span class="fu">rep</span>(terms, <span class="at">each =</span> <span class="fu">sum</span>(rows) <span class="sc">+</span> <span class="dv">1</span>),</span>
-<span id="cb13-11"><a aria-label="11"></a>    <span class="at">estimate =</span> <span class="fu">c</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, estimate)),</span>
-<span id="cb13-12"><a aria-label="12"></a>    <span class="at">se =</span> <span class="fu">c</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, se))</span>
-<span id="cb13-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb13-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb13-15"><a aria-label="15"></a>      <span class="at">lower =</span> estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se,</span>
-<span id="cb13-16"><a aria-label="16"></a>      <span class="at">upper =</span> estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se</span>
-<span id="cb13-17"><a aria-label="17"></a>    )</span>
-<span id="cb13-18"><a aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># cumulative coefficients with pointwise 95% confidence limits,</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co"># computed as in the plot method for `aareg` objects</span></span>
+<span id="cb14-3"><a aria-label="3"></a>aareg_curves <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
+<span id="cb14-4"><a aria-label="4"></a>  terms <span class="ot">&lt;-</span> <span class="fu">colnames</span>(fit<span class="sc">$</span>coefficient)</span>
+<span id="cb14-5"><a aria-label="5"></a>  rows <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">duplicated</span>(fit<span class="sc">$</span>times, <span class="at">fromLast =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>  estimate <span class="ot">&lt;-</span> <span class="fu">apply</span>(fit<span class="sc">$</span>coefficient, <span class="dv">2</span>, cumsum)[rows, ]</span>
+<span id="cb14-7"><a aria-label="7"></a>  se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">apply</span>(fit<span class="sc">$</span>coefficient<span class="sc">^</span><span class="dv">2</span>, <span class="dv">2</span>, cumsum))[rows, ]</span>
+<span id="cb14-8"><a aria-label="8"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb14-9"><a aria-label="9"></a>    <span class="at">week =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">0</span>, fit<span class="sc">$</span>times[rows]), <span class="at">times =</span> <span class="fu">length</span>(terms)),</span>
+<span id="cb14-10"><a aria-label="10"></a>    <span class="at">term =</span> <span class="fu">rep</span>(terms, <span class="at">each =</span> <span class="fu">sum</span>(rows) <span class="sc">+</span> <span class="dv">1</span>),</span>
+<span id="cb14-11"><a aria-label="11"></a>    <span class="at">estimate =</span> <span class="fu">c</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, estimate)),</span>
+<span id="cb14-12"><a aria-label="12"></a>    <span class="at">se =</span> <span class="fu">c</span>(<span class="fu">rbind</span>(<span class="dv">0</span>, se))</span>
+<span id="cb14-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb14-15"><a aria-label="15"></a>      <span class="at">lower =</span> estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se,</span>
+<span id="cb14-16"><a aria-label="16"></a>      <span class="at">upper =</span> estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se</span>
+<span id="cb14-17"><a aria-label="17"></a>    )</span>
+<span id="cb14-18"><a aria-label="18"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">aareg_curves</span>(anderson_aareg_sex) <span class="sc">|&gt;</span></span>
-<span id="cb14-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"sexmale"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb14-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> week) <span class="sc">+</span></span>
-<span id="cb14-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb14-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate)) <span class="sc">+</span></span>
-<span id="cb14-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> lower), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb14-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> upper), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb14-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb14-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Weeks since remission"</span>,</span>
-<span id="cb14-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Cumulative coefficient, men vs. women"</span></span>
-<span id="cb14-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">aareg_curves</span>(anderson_aareg_sex) <span class="sc">|&gt;</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">==</span> <span class="st">"sexmale"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> week) <span class="sc">+</span></span>
+<span id="cb15-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb15-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate)) <span class="sc">+</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> lower), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb15-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> upper), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb15-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb15-10"><a aria-label="10"></a>    <span class="at">x =</span> <span class="st">"Weeks since remission"</span>,</span>
+<span id="cb15-11"><a aria-label="11"></a>    <span class="at">y =</span> <span class="st">"Cumulative coefficient, men vs. women"</span></span>
+<span id="cb15-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-aalen-est-sex" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-aalen-est-sex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="#/def-aalen-est">Aalen estimate</a> of the <a href="#/def-cumulative-coef">cumulative coefficient</a> for men versus women in the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The dashed curves are pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence limits</a>.
@@ -858,35 +999,35 @@ Figure&nbsp;6: <a href="#/def-aalen-est">Aalen estimate</a> of the <a href="#/de
 <p>For sex, <code>aareg()</code> gives a <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> of 0.51. The p-value comes from <a href="https://search.r-project.org/CRAN/refmans/survival/html/aareg.html">an average of the coefficient over time</a>, and here the early and late differences have opposite signs, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --> which makes them partly cancel.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-est-leukemia" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Treatment, sex, and white blood cell count)</strong></span> We now fit an <a href="#/def-additive-haz">additive hazards model</a> with the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> as the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <code>anderson_cox1</code> in the <a href="../chapters/building-cox-models.html">Building Cox Models</a> chapter:</p>
+<p><span class="theorem-title"><strong>Example 8 (Treatment, sex, and white blood cell count)</strong></span> We now fit an <a href="#/def-additive-haz">additive hazards model</a> with the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> as the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <code>anderson_cox1</code> in the <a href="../chapters/building-cox-models.html">Building Cox Models</a> chapter:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>anderson_aareg <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
-<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> rx <span class="sc">+</span> sex <span class="sc">+</span> logwbc,</span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb15-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>anderson_aareg <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> rx <span class="sc">+</span> sex <span class="sc">+</span> logwbc,</span>
+<span id="cb16-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb16-4"><a aria-label="4"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In <a href="#/fig-aalen-est-leukemia" class="quarto-xref">Figure&nbsp;7</a>, the curve for the new treatment falls for the first 5 weeks, so its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is less than the standard treatment's in those weeks. <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one --> After that, the curve moves up and down. The curve for <code>logwbc</code> rises through most of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, so patients with more white blood cells have a higher estimated hazard. The curve for sex rises until week 8 and then falls. Without the other two covariates, it peaks earlier, at week 5 (<a href="#/fig-aalen-est-sex" class="quarto-xref">Figure&nbsp;6</a>).</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">aareg_curves</span>(anderson_aareg) <span class="sc">|&gt;</span></span>
-<span id="cb16-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"Intercept"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb16-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb16-4"><a aria-label="4"></a>    <span class="at">term =</span> <span class="fu">factor</span>(</span>
-<span id="cb16-5"><a aria-label="5"></a>      term,</span>
-<span id="cb16-6"><a aria-label="6"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"rxnew"</span>, <span class="st">"sexmale"</span>, <span class="st">"logwbc"</span>),</span>
-<span id="cb16-7"><a aria-label="7"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"New vs. standard"</span>, <span class="st">"Men vs. women"</span>, <span class="st">"Log WBC"</span>)</span>
-<span id="cb16-8"><a aria-label="8"></a>    )</span>
-<span id="cb16-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb16-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb16-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> week) <span class="sc">+</span></span>
-<span id="cb16-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(term)) <span class="sc">+</span></span>
-<span id="cb16-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
-<span id="cb16-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate)) <span class="sc">+</span></span>
-<span id="cb16-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> lower), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb16-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> upper), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb16-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb16-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Weeks since remission"</span>,</span>
-<span id="cb16-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Cumulative coefficient"</span></span>
-<span id="cb16-20"><a aria-label="20"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">aareg_curves</span>(anderson_aareg) <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"Intercept"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="at">term =</span> <span class="fu">factor</span>(</span>
+<span id="cb17-5"><a aria-label="5"></a>      term,</span>
+<span id="cb17-6"><a aria-label="6"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"rxnew"</span>, <span class="st">"sexmale"</span>, <span class="st">"logwbc"</span>),</span>
+<span id="cb17-7"><a aria-label="7"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"New vs. standard"</span>, <span class="st">"Men vs. women"</span>, <span class="st">"Log WBC"</span>)</span>
+<span id="cb17-8"><a aria-label="8"></a>    )</span>
+<span id="cb17-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> week) <span class="sc">+</span></span>
+<span id="cb17-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(term)) <span class="sc">+</span></span>
+<span id="cb17-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="st">"grey60"</span>) <span class="sc">+</span></span>
+<span id="cb17-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> estimate)) <span class="sc">+</span></span>
+<span id="cb17-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> lower), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb17-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> upper), <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb17-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb17-18"><a aria-label="18"></a>    <span class="at">x =</span> <span class="st">"Weeks since remission"</span>,</span>
+<span id="cb17-19"><a aria-label="19"></a>    <span class="at">y =</span> <span class="st">"Cumulative coefficient"</span></span>
+<span id="cb17-20"><a aria-label="20"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-aalen-est-leukemia" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-aalen-est-leukemia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: <a href="#/def-aalen-est">Aalen estimates</a> of the <a href="#/def-cumulative-coef">cumulative coefficients</a> for treatment, sex, and <code>logwbc</code>, the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the white blood cell measurement. The dashed curves are pointwise 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence limits</a>.
@@ -902,17 +1043,17 @@ Figure&nbsp;7: <a href="#/def-aalen-est">Aalen estimates</a> of the <a href="#/d
 </div>
 </figure>
 </div>
-<p><a href="#/tbl-aalen-est-leukemia" class="quarto-xref">Table&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> from <code>aareg()</code>. The signs of the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistics</a> agree with the signs of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> in <code>anderson_cox1</code>: the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is less with the new treatment and greater with a larger <code>logwbc</code>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>aareg_tests <span class="ot">&lt;-</span> <span class="fu">summary</span>(anderson_aareg)<span class="sc">$</span>table[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb17-2"><a aria-label="2"></a><span class="fu">data.frame</span>(</span>
-<span id="cb17-3"><a aria-label="3"></a>  <span class="at">Covariate =</span> <span class="fu">c</span>(<span class="st">"New vs. standard"</span>, <span class="st">"Men vs. women"</span>, <span class="st">"Log WBC"</span>),</span>
-<span id="cb17-4"><a aria-label="4"></a>  <span class="at">z =</span> <span class="fu">unname</span>(aareg_tests[, <span class="st">"z"</span>]),</span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="at">p =</span> <span class="fu">unname</span>(aareg_tests[, <span class="st">"p"</span>])</span>
-<span id="cb17-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb17-7"><a aria-label="7"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/tbl-aalen-est-leukemia" class="quarto-xref">Table&nbsp;2</a> gives the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> from <code>aareg()</code>. The signs of the <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">test statistics</a> agree with the signs of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> in <code>anderson_cox1</code>: the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is less with the new treatment and greater with a larger <code>logwbc</code>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>aareg_tests <span class="ot">&lt;-</span> <span class="fu">summary</span>(anderson_aareg)<span class="sc">$</span>table[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb18-2"><a aria-label="2"></a><span class="fu">data.frame</span>(</span>
+<span id="cb18-3"><a aria-label="3"></a>  <span class="at">Covariate =</span> <span class="fu">c</span>(<span class="st">"New vs. standard"</span>, <span class="st">"Men vs. women"</span>, <span class="st">"Log WBC"</span>),</span>
+<span id="cb18-4"><a aria-label="4"></a>  <span class="at">z =</span> <span class="fu">unname</span>(aareg_tests[, <span class="st">"z"</span>]),</span>
+<span id="cb18-5"><a aria-label="5"></a>  <span class="at">p =</span> <span class="fu">unname</span>(aareg_tests[, <span class="st">"p"</span>])</span>
+<span id="cb18-6"><a aria-label="6"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb18-7"><a aria-label="7"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-aalen-est-leukemia" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aalen-est-leukemia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">Test statistics</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> from <code>aareg()</code> for the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+Table&nbsp;2: <a href="https://morrison-lab.github.io/sds/inference.html#def-test-statistic" class="cross-site-xref">Test statistics</a> and <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a> from <code>aareg()</code> for the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="tbl-aalen-est-leukemia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

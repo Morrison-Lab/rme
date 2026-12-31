@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-31: 3:49:38 (UTC)
+Last modified: 2026-12-31: 4:37:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -960,14 +960,14 @@ When there are many candidate predictors, penalized regression methods simultane
 
 > **NOTE:**
 >
-> **Definition 4.1 (LASSO estimate)** The **LASSO** (Least Absolute Shrinkage and Selection Operator) estimate of the coefficients $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_1, \dots, \beta_p)}^{\top}$ maximizes the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) minus an $\ell_{1}$ penalty:
+> **Definition 4.1 (LASSO estimate)** The **LASSO** (Least Absolute Shrinkage and Selection Operator) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left(\beta_1, \dots, \beta_p\right)\mathclose{}}^{\top}$ [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) minus an $\ell_{1}$ penalty:
 >
-> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
-> \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
+> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda} \stackrel{\text{def}}{=}\arg \max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
+> {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \right\}\mathclose{}}
 > \tag{4.1}$$
 >
-> where $\lambda \ge 0$ is a [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). The intercept, if any, is not penalized.
+> where $\lambda\ge 0$ is a [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). The [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), if any, is not penalized.
 
 The [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) $\lambda$ controls the strength of the penalty:
 
@@ -980,60 +980,70 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 
 > **NOTE:**
 >
-> **Theorem 4.1 (The LASSO with one predictor soft-thresholds)** Consider a Gaussian linear model with no intercept, one predictor $x$ scaled so that $\sum_{i=1}^nx_i^2 = 1$, and error variance $\sigma^2 = 1$, so that the log-likelihood is $\ell(\beta) = c - \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2$ for a constant $c$ that does not depend on $\beta$. Let $z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i$, the [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate of $\beta$ in this model. Then the LASSO estimate ([Definition 4.1](#def-lasso)) is
+> **Theorem 4.1 (The LASSO with one predictor soft-thresholds)** Consider a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) and one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $x$. Suppose that $x$ is scaled, with $\sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} = 1$, and that the [error variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) is $\sigma^2= 1$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is then ${\ell\mathopen{}\left(\beta\right)\mathclose{}} = c - \frac{1}{2} \sum_{i=1}^n{\mathopen{}\left(y_{i}- x_i \beta\right)\mathclose{}}^{2}$ for a constant $c$ that does not depend on $\beta$. Let $z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_{i}$, the [ordinary least squares estimate](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) of $\beta$ in this model. Then the [LASSO estimate](#def-lasso) $\hat{\beta}_{\lambda}$ is
 >
-> $$\hat{\beta}_\lambda =
+> $$\hat{\beta}_{\lambda} =
 > \begin{cases}
-> z - \lambda & \text{if } z > \lambda \\
-> 0 & \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
-> z + \lambda & \text{if } z < -\lambda
+> z - \lambda& \text{if } z > \lambda\\
+> 0 & \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda\\
+> z + \lambda& \text{if } z < -\lambda
 > \end{cases}
 > \tag{4.2}$$
 
 > **NOTE:**
 >
-> *Proof*. Maximizing $\ell(\beta) - \lambda \mathopen{}\left|\beta\right|\mathclose{}$ is the same as minimizing its negative with $c$ dropped. Expanding the sum of squares:
+> *Proof*. Maximizing ${\ell\mathopen{}\left(\beta\right)\mathclose{}} - \lambda\mathopen{}\left|\beta\right|\mathclose{}$ is the same as minimizing its negative with $c$ dropped. Expanding the sum of squares:
 >
 > $$\begin{aligned}
-> \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2 + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-> &= \frac{1}{2} \sum_{i=1}^n\mathopen{}\left(y_i^2 - 2 x_i y_i \beta + x_i^2 \beta^2\right)\mathclose{} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-> && \text{(expand the square)} \\
-> &= \frac{1}{2} \sum_{i=1}^ny_i^2 - \beta \sum_{i=1}^nx_i y_i + \frac{\beta^2}{2} \sum_{i=1}^nx_i^2 + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-> && \text{(distribute the sum over the terms)} \\
-> &= \frac{1}{2} \sum_{i=1}^ny_i^2 - z \beta + \frac{\beta^2}{2} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-> && \text{(} z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i \text{; } \sum_{i=1}^nx_i^2 = 1 \text{)}
-> \end{aligned}$$
+> & \frac{1}{2} \sum_{i=1}^n{\mathopen{}\left(y_{i}- x_i \beta\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \\ &\quad = \frac{1}{2} \sum_{i=1}^n\mathopen{}\left(y_{i}^2 - 2 x_i y_{i}\beta+ {\mathopen{}\left(x_i\right)\mathclose{}}^{2} \beta^2\right)\mathclose{} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \\ &\quad \quad \text{(expand the square)}
+> \\ &\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - \beta\sum_{i=1}^nx_i y_{i}+ \frac{\beta^2}{2} \sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \\ &\quad \quad \text{(distribute the sum over the terms)}
+> \\ &\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - z \beta+ \frac{\beta^2}{2} \sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \\ &\quad \quad \text{(definition of } z \text{)}
+> \\ &\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - z \beta+ \frac{\beta^2}{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \\ &\quad \quad \text{(scaled predictor)}
+> \end{aligned}
+> \tag{4.3}$$
 >
-> The first term does not depend on $\beta$, so $\hat{\beta}_\lambda$ minimizes
+> The first term does not depend on $\beta$, so $\hat{\beta}_{\lambda}$ [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the rest of [Equation 4.3](#eq-lasso-soft-threshold-expand):
 >
-> $$f(\beta) \stackrel{\text{def}}{=}\frac{1}{2} \beta^2 - z \beta + \lambda \mathopen{}\left|\beta\right|\mathclose{}$$
+> $$\psi(\beta) = \frac{1}{2} \beta^2 - z \beta+ \lambda\mathopen{}\left|\beta\right|\mathclose{}
+> \tag{4.4}$$
 >
-> The function $f$ is strictly convex (a strictly convex quadratic plus the convex function $\lambda \mathopen{}\left|\beta\right|\mathclose{}$), so it has exactly one minimizer. On each side of $0$, $f$ is a smooth quadratic:
+> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\psi$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) (a strictly convex [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) plus the [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $\lambda\mathopen{}\left|\beta\right|\mathclose{}$), so it has exactly one minimizer. On each side of $0$, $\psi$ is a smooth quadratic:
 >
 > $$\begin{aligned}
-> f'(\beta) &= \beta - (z - \lambda)
-> && \text{for } \beta > 0
-> && \text{(} \mathopen{}\left|\beta\right|\mathclose{} = \beta \text{)} \\
-> f'(\beta) &= \beta - (z + \lambda)
-> && \text{for } \beta < 0
-> && \text{(} \mathopen{}\left|\beta\right|\mathclose{} = -\beta \text{)}
-> \end{aligned}$$
+> \psi'(\beta) &= \beta- (z - \lambda)
+> && \text{for } \beta> 0
+> && \text{(} \mathopen{}\left|\beta\right|\mathclose{} = \beta\text{)} \\
+> \psi'(\beta) &= \beta- (z + \lambda)
+> && \text{for } \beta< 0
+> && \text{(} \mathopen{}\left|\beta\right|\mathclose{} = -\beta\text{)}
+> \end{aligned}
+> \tag{4.5}$$
 >
-> - If $z > \lambda$, then $z - \lambda > 0$ lies in the region $\beta > 0$, and $f'(z - \lambda) = 0$ there, so the unique minimizer is $\hat{\beta}_\lambda = z - \lambda$.
-> - If $z < -\lambda$, then $z + \lambda < 0$ lies in the region $\beta < 0$, and $f'(z + \lambda) = 0$ there, so the unique minimizer is $\hat{\beta}_\lambda = z + \lambda$.
-> - If $\mathopen{}\left|z\right|\mathclose{} \le \lambda$, then $z - \lambda \le 0$ and $z + \lambda \ge 0$. So $f'(\beta) = \beta - (z - \lambda) > 0$ for every $\beta > 0$, and $f'(\beta) = \beta - (z + \lambda) < 0$ for every $\beta < 0$: $f$ decreases up to $0$ and increases after it, so the unique minimizer is $\hat{\beta}_\lambda = 0$.
+> - **If** $z > \lambda$: the value $z - \lambda> 0$ lies in the region $\beta> 0$, and $\psi'(z - \lambda) = 0$ there. The unique minimizer is $\hat{\beta}_{\lambda} = z - \lambda$.
+> - **If** $z < -\lambda$: the value $z + \lambda< 0$ lies in the region $\beta< 0$, and $\psi'(z + \lambda) = 0$ there. The unique minimizer is $\hat{\beta}_{\lambda} = z + \lambda$.
+> - **If** $\mathopen{}\left|z\right|\mathclose{} \le \lambda$: both $z - \lambda\le 0$ and $z + \lambda\ge 0$ hold.
+>   - For every $\beta> 0$, $\psi'(\beta) = \beta- (z - \lambda)$ is positive.
+>   - For every $\beta< 0$, $\psi'(\beta) = \beta- (z + \lambda)$ is negative.
+>   - The function $\psi$ decreases up to $0$ and increases after it. The unique minimizer is $\hat{\beta}_{\lambda} = 0$.
 >
 > Together, these three cases give [Equation 4.2](#eq-lasso-soft-threshold).
 
 > **NOTE:**
 >
-> **Example 4.1 (Soft-thresholding three estimates)** Under the conditions of [Theorem 4.1](#thm-lasso-soft-threshold) with $\lambda = 1$:
+> **Example 4.1 (Soft-thresholding three estimates)**
 >
-> - If $z = 3$, then $z > \lambda$, so $\hat{\beta}_1 = 3 - 1 = 2$: the predictor stays in the model, with its coefficient shrunk toward zero by $\lambda = 1$.
+> Under the conditions of [Theorem 4.1](#thm-lasso-soft-threshold) with $\lambda= 1$:
+>
+> - If $z = 3$, then $z > \lambda$, so $\hat{\beta}_1 = 3 - 1 = 2$: the predictor stays in the model, with its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) shrunk toward zero by $\lambda= 1$.
 > - If $z = -2.5$, then $z < -\lambda$, so $\hat{\beta}_1 = -2.5 + 1 = -1.5$: again shrunk toward zero by 1.
 > - If $z = 0.5$, then $\mathopen{}\left|z\right|\mathclose{} \le \lambda$, so $\hat{\beta}_1 = 0$: the predictor is dropped from the model.
 >
-> With $\lambda = 0$, all three estimates equal their least squares values $z$. Raising $\lambda$ to $3$ would set all three to zero, since then $\mathopen{}\left|z\right|\mathclose{} \le 3$ in every case.
+> With $\lambda= 0$, all three estimates equal their least squares values $z$. Raising $\lambda$ to $3$ would set all three to zero, since then $\mathopen{}\left|z\right|\mathclose{} \le 3$ in every case.
 
 ## 4.2 Example: LASSO for LDL
 
@@ -1109,21 +1119,121 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 
 `HT` is the first predictor that the LASSO drops. `LDL` was measured before treatment started, so hormone therapy cannot have changed it. The [hormone therapy and LDL example](../chapters/causal-inference.llms.md#sec-pred-sel-hers-ldl) uses the year 1 value instead.
 
-## 4.3 Leave-one-out error of a penalized fit
+## 4.3 Penalties that remove every predictor
+
+> **NOTE:**
+>
+> **Theorem 4.2 (The LASSO estimate is the zero vector when the penalty is large)** Consider a [model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Suppose that its [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) and has [continuous](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-several) first [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) $\frac{\partial \ell}{\partial \beta_j}$. Let $\ell'_j$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the value of $\frac{\partial \ell}{\partial \beta_j}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{p \times 1}$. Suppose that $\lambda\ge \mathopen{}\left|\ell'_j\right|\mathclose{}$ for every $j$.
+>
+> Then the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized log-likelihood in [Equation 4.1](#eq-lasso). Every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ satisfies
+>
+> $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{} \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}}
+> \tag{4.6}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we use the [concavity](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik). According to [Theorem 1 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order) for the [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) $-\ell$,
+>
+> $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \ell'_j \beta_j
+> \tag{4.7}$$
+>
+> Next, we find an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for each term of the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation):
+>
+> $$\begin{aligned}
+> \ell'_j \beta_j
+> &\le \mathopen{}\left|\ell'_j \beta_j\right|\mathclose{}
+> && \text{(property of absolute values)}
+> \\ &= \mathopen{}\left|\ell'_j\right|\mathclose{} \mathopen{}\left|\beta_j\right|\mathclose{}
+> && \text{(absolute value of a product)}
+> \\ &\le \lambda\mathopen{}\left|\beta_j\right|\mathclose{}
+> && \text{(the penalty is large)}
+> \end{aligned}
+> \tag{4.8}$$
+>
+> Finally, we subtract the penalty from both sides of [Equation 4.7](#eq-lasso-all-zero-tangent) and apply [Equation 4.8](#eq-lasso-all-zero-term):
+>
+> $$\begin{aligned}
+> & {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+> \\ &\quad \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \ell'_j \beta_j - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+> && \text{(tangent plane)}
+> \\ &\quad \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \lambda\mathopen{}\left|\beta_j\right|\mathclose{} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+> && \text{(bound on each term)}
+> \\ &\quad = {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+> && \text{(constant factor)}
+> \\ &\quad = {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}}
+> && \text{(equal terms)}
+> \end{aligned}
+> \tag{4.9}$$
+
+> **NOTE:**
+>
+> **Example 4.2 (The penalty that removes every predictor of LDL)**
+>
+> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+>
+> $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+> \tag{4.10}$$
+>
+> The first part of [Equation 4.10](#eq-lasso-glmnet) is a [concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. It takes the place of the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) in [Theorem 4.2](#thm-lasso-all-zero). Its [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{p \times 1}$ are
+>
+> $$\ell'_j = \frac{1}{n} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_{i}- {\bar{y}}\right)\mathclose{}
+> \tag{4.11}$$
+>
+> [Table 4.2](#tbl-lasso-all-zero) gives them for the seven predictors in [Figure 4.1](#fig-lasso-ldl).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > n_ldl <- nrow(x_ldl)
+> > # scale() divides by n - 1 inside its standard deviation, and glmnet() by n
+> > x_scaled <- scale(x_ldl) * sqrt(n_ldl / (n_ldl - 1))
+> > y_centered <- y_ldl - mean(y_ldl)
+> > score_at_zero <- colMeans(x_scaled * y_centered)
+> >
+> > zero_table <-
+> >   tibble::enframe(score_at_zero, name = "predictor", value = "derivative") |>
+> >   mutate(size = abs(derivative)) |>
+> >   arrange(-size)
+> >
+> > largest_score <- max(zero_table$size)
+> > path_start <- max(lasso_fit$lambda)
+> > stopifnot(abs(largest_score - path_start) < 1e-6)
+> >
+> > zero_names <- c("Predictor", "Derivative at zero", "Absolute value")
+> > knitr::kable(zero_table, digits = 2, col.names = zero_names)
+> > ```
+> >
+> > | Predictor | Derivative at zero | Absolute value |
+> > |:----------|-------------------:|---------------:|
+> > | statins   |              -8.05 |           8.05 |
+> > | BMI       |               2.29 |           2.29 |
+> > | age       |              -2.00 |           2.00 |
+> > | SBP       |               1.95 |           1.95 |
+> > | smoking   |               1.60 |           1.60 |
+> > | diabetes  |              -1.01 |           1.01 |
+> > | HT        |               0.13 |           0.13 |
+> >
+> > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
+>
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+
+## 4.4 Leave-one-out error of a penalized fit
 
 The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) of a [cross-validation](../chapters/predictor-selection.llms.md#def-kfold). Fits with a [quadratic](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) penalty do not, because the [PRESS shortcut](#thm-press-shortcut) extends to them. Two examples are [ridge regression](https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression) and [smoothing splines](../chapters/generalized-additive-models.llms.md#def-smoothing-spline).
 
 > **NOTE:**
 >
-> **Theorem 4.2 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)** Let $\mathbf{X}$ be an $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) whose [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, let $\mathbf{P}$ be a [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) $p \times p$ penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\lambda$ be a nonnegative [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}$ minimize the penalized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
+> **Theorem 4.3 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)** Let $\mathbf{X}$ be an $n\times p$ [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) whose [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$, let $\mathbf{P}$ be a [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) $p \times p$ penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $\lambda$ be a nonnegative [tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter). Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}$ minimize the penalized [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
 >
-> $$\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.3}$$
+> $$\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{4.12}$$
 >
 > and suppose that this [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) is unique. The [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) $\hat{y}_1, \ldots, \hat{y}_{n}$ are then the entries of [the product](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) $\mathbf{S}_{\lambda} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for a smoother matrix $\mathbf{S}_{\lambda}$. Choose an [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ whose [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) $(\mathbf{S}_{\lambda})_{ii}$ is less than one. Suppose that the minimizer without observation $i$ is unique too.
 >
 > Then the left-out [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) $y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ is the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ divided by one minus that diagonal entry:
 >
-> $$y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{4.4}$$
+> $$y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{4.13}$$
 >
 > [\[8, pp. 256–257\]](#ref-wood2017generalized).
 
@@ -1145,7 +1255,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > \\ &= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 > \\ &\quad \text{(factor out } s_{ii} \text{)}
 > \end{aligned}
-> \tag{4.5}$$
+> \tag{4.14}$$
 >
 > The [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) is then
 >
@@ -1158,17 +1268,17 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > \\ &= {\mathopen{}\left(1 - s_{ii}\right)\mathclose{}} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 > \\ &\quad \text{(factor out } y_{i}- u \text{)}
 > \end{aligned}
-> \tag{4.6}$$
+> \tag{4.15}$$
 >
-> Dividing both sides of [Equation 4.6](#eq-penalized-leave-one-out-residual) by $1 - s_{ii}$, which is not zero, gives [Equation 4.4](#eq-penalized-leave-one-out).
+> Dividing both sides of [Equation 4.15](#eq-penalized-leave-one-out-residual) by $1 - s_{ii}$, which is not zero, gives [Equation 4.13](#eq-penalized-leave-one-out).
 
 > **NOTE:**
 >
-> **Example 4.2 (Leaving out one of three observations)**
+> **Example 4.3 (Leaving out one of three observations)**
 >
 > A [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has three [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $(x_{i}, y_{i})$: $(-1, 1)$, $(0, 0)$, and $(1, 2)$. Fit a line with a penalty on its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) only, and take $\lambda= 2$. The [penalized fit](../chapters/generalized-additive-models.llms.md#exm-penalized-least-squares) is $1 + x/4$, and the [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of its [smoother matrix](../chapters/generalized-additive-models.llms.md#exm-edf-sensitivity) are $1/3 + x_{i}^2/4$.
 >
-> For the third observation, $\hat{y}_3 = 5/4$ and $(\mathbf{S}_2)_{33} = 7/12$. [Theorem 4.2](#thm-penalized-leave-one-out) gives its left-out [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error):
+> For the third observation, $\hat{y}_3 = 5/4$ and $(\mathbf{S}_2)_{33} = 7/12$. [Theorem 4.3](#thm-penalized-leave-one-out) gives its left-out [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error):
 >
 > $$\begin{aligned}
 > y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3\right)\mathclose{}}
@@ -1179,7 +1289,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > \\ &= \frac{9}{5}
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4.7}$$
+> \tag{4.16}$$
 >
 > To check this value, fit the line to the first two observations alone, with the same penalty:
 >
@@ -1192,16 +1302,16 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > \\ &= \begin{bmatrix}2/5 \\ -1/5\end{bmatrix}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{4.8}$$
+> \tag{4.17}$$
 >
 > Its [prediction](../chapters/Linear-models-overview.llms.md#def-predicted-value) at $x= 1$ is $2/5 - 1/5 = 1/5$, and $2 - 1/5 = 9/5$ again.
 
 > **NOTE:**
 >
-> **Example 4.3 (Choosing the smoothness of a curve for LDL)** Fit a [smoothing spline](../chapters/generalized-additive-models.llms.md#def-smoothing-spline) of LDL cholesterol on body mass index to the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), at several values of $\lambda$. At each value, [Theorem 4.2](#thm-penalized-leave-one-out) gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) from one fit, with the same [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) and penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for every fit:
+> **Example 4.4 (Choosing the smoothness of a curve for LDL)** Fit a [smoothing spline](../chapters/generalized-additive-models.llms.md#def-smoothing-spline) of LDL cholesterol on body mass index to the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), at several values of $\lambda$. At each value, [Theorem 4.3](#thm-penalized-leave-one-out) gives the [leave-one-out cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-loocv) [error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) from one fit, with the same [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) and penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for every fit:
 >
 > $$\text{CV}(\lambda) \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left(\frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}}\right)\mathclose{}}^{2}
-> \tag{4.9}$$
+> \tag{4.18}$$
 >
 > [Generalized cross-validation](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv) replaces every $(\mathbf{S}_{\lambda})_{ii}$ by their [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean), which is the [effective degrees of freedom](../chapters/generalized-additive-models.llms.md#def-effective-degrees-of-freedom) divided by $n$.
 >
@@ -1267,7 +1377,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 >
 > In [Figure 4.3](#fig-penalized-leave-one-out), the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) mean [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) always prefers a more flexible curve, so it cannot choose $\lambda$. Both [cross-validation](../chapters/predictor-selection.llms.md#def-kfold) scores can: the leave-one-out score is smallest at 3.3 effective degrees of freedom, and the generalized score at 3.3.
 >
-> The 41 scores needed 41 fits. Without [Theorem 4.2](#thm-penalized-leave-one-out), each score would need 2747 fits of its own.
+> The 41 scores needed 41 fits. Without [Theorem 4.3](#thm-penalized-leave-one-out), each score would need 2747 fits of its own.
 
 # Learning Objectives
 

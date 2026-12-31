@@ -1459,13 +1459,13 @@ Table&nbsp;6: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 <span class="header-section-number">4.1</span> The LASSO</h2>
 <!-- No slidebreak here: the heading shares its slide with the def-lasso div. -->
 <div id="def-lasso" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (LASSO estimate)</strong></span> The <strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator) estimate of the coefficients <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(\beta_1, \dots, \beta_p)}^{\top}\)</span> maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> minus an <span class="math inline">\(\ell_{1}\)</span> penalty:</p>
+<p><span class="theorem-title"><strong>Definition 3 (LASSO estimate)</strong></span> The <strong>LASSO</strong> (Least Absolute Shrinkage and Selection Operator) <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left(\beta_1, \dots, \beta_p\right)\mathclose{}}^{\top}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> minus an <span class="math inline">\(\ell_{1}\)</span> penalty:</p>
 <p><span id="eq-lasso"><span class="math display">\[
-\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda \stackrel{\text{def}}{=}\arg\max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
-\ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - \lambda \sum_{j=1}^p \mathopen{}\left|\beta_j\right|\mathclose{}
+\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda} \stackrel{\text{def}}{=}\arg \max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\mathopen{}\left\{
+{\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 \right\}\mathclose{}}
 \tag{26}\]</span></span></p>
-<p>where <span class="math inline">\(\lambda \ge 0\)</span> is a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter">tuning parameter</a>. The intercept, if any, is not penalized.</p>
+<p>where <span class="math inline">\(\lambda\ge 0\)</span> is a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, if any, is not penalized.</p>
 </div>
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a> <span class="math inline">\(\lambda\)</span> controls the strength of the penalty:</p>
 <ul>
@@ -1477,59 +1477,72 @@ Table&nbsp;6: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 <p>For intermediate values of <span class="math inline">\(\lambda\)</span>, some coefficients are exactly zero (excluded), while others are shrunk but non-zero.</p>
 <p>The optimal <span class="math inline">\(\lambda\)</span> is usually chosen by <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a>.</p>
 </section><section class="slide level2"><div id="thm-lasso-soft-threshold" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (The LASSO with one predictor soft-thresholds)</strong></span> Consider a Gaussian linear model with no intercept, one predictor <span class="math inline">\(x\)</span> scaled so that <span class="math inline">\(\sum_{i=1}^nx_i^2 = 1\)</span>, and error variance <span class="math inline">\(\sigma^2 = 1\)</span>, so that the log-likelihood is <span class="math inline">\(\ell(\beta) = c - \frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2\)</span> for a constant <span class="math inline">\(c\)</span> that does not depend on <span class="math inline">\(\beta\)</span>. Let <span class="math inline">\(z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i\)</span>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols">ordinary least squares</a> estimate of <span class="math inline">\(\beta\)</span> in this model. Then the LASSO estimate (<a href="#/def-lasso" class="quarto-xref">Definition&nbsp;3</a>) is</p>
+<p><span class="theorem-title"><strong>Theorem 6 (The LASSO with one predictor soft-thresholds)</strong></span> Consider a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear model</a> with no <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> and one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(x\)</span>. Suppose that <span class="math inline">\(x\)</span> is scaled, with <span class="math inline">\(\sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} = 1\)</span>, and that the <a href="https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance" class="cross-site-xref">error variance</a> is <span class="math inline">\(\sigma^2= 1\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> is then <span class="math inline">\({\ell\mathopen{}\left(\beta\right)\mathclose{}} = c - \frac{1}{2} \sum_{i=1}^n{\mathopen{}\left(y_{i}- x_i \beta\right)\mathclose{}}^{2}\)</span> for a constant <span class="math inline">\(c\)</span> that does not depend on <span class="math inline">\(\beta\)</span>. Let <span class="math inline">\(z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_{i}\)</span>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">ordinary least squares estimate</a> of <span class="math inline">\(\beta\)</span> in this model. Then the <a href="#/def-lasso">LASSO estimate</a> <span class="math inline">\(\hat{\beta}_{\lambda}\)</span> is</p>
 <p><span id="eq-lasso-soft-threshold"><span class="math display">\[
-\hat{\beta}_\lambda =
+\hat{\beta}_{\lambda} =
 \begin{cases}
-z - \lambda &amp; \text{if } z &gt; \lambda \\
-0 &amp; \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda \\
-z + \lambda &amp; \text{if } z &lt; -\lambda
+z - \lambda&amp; \text{if } z &gt; \lambda\\
+0 &amp; \text{if } \mathopen{}\left|z\right|\mathclose{} \le \lambda\\
+z + \lambda&amp; \text{if } z &lt; -\lambda
 \end{cases}
 \tag{27}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Maximizing <span class="math inline">\(\ell(\beta) - \lambda \mathopen{}\left|\beta\right|\mathclose{}\)</span> is the same as minimizing its negative with <span class="math inline">\(c\)</span> dropped. Expanding the sum of squares:</p>
-<p><span id="eqn-b9993323" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Maximizing <span class="math inline">\({\ell\mathopen{}\left(\beta\right)\mathclose{}} - \lambda\mathopen{}\left|\beta\right|\mathclose{}\)</span> is the same as minimizing its negative with <span class="math inline">\(c\)</span> dropped. Expanding the sum of squares:</p>
+<p><span id="eq-lasso-soft-threshold-expand"><span class="math display">\[
 \begin{aligned}
-\frac{1}{2} \sum_{i=1}^n(y_i - x_i \beta)^2 + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-&amp;= \frac{1}{2} \sum_{i=1}^n\mathopen{}\left(y_i^2 - 2 x_i y_i \beta + x_i^2 \beta^2\right)\mathclose{} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-&amp;&amp; \text{(expand the square)} \\
-&amp;= \frac{1}{2} \sum_{i=1}^ny_i^2 - \beta \sum_{i=1}^nx_i y_i + \frac{\beta^2}{2} \sum_{i=1}^nx_i^2 + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-&amp;&amp; \text{(distribute the sum over the terms)} \\
-&amp;= \frac{1}{2} \sum_{i=1}^ny_i^2 - z \beta + \frac{\beta^2}{2} + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-&amp;&amp; \text{(} z \stackrel{\text{def}}{=}\sum_{i=1}^nx_i y_i \text{; } \sum_{i=1}^nx_i^2 = 1 \text{)}
+&amp; \frac{1}{2} \sum_{i=1}^n{\mathopen{}\left(y_{i}- x_i \beta\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\\ &amp;\quad = \frac{1}{2} \sum_{i=1}^n\mathopen{}\left(y_{i}^2 - 2 x_i y_{i}\beta+ {\mathopen{}\left(x_i\right)\mathclose{}}^{2} \beta^2\right)\mathclose{} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\\ &amp;\quad \quad \text{(expand the square)}
+\\ &amp;\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - \beta\sum_{i=1}^nx_i y_{i}+ \frac{\beta^2}{2} \sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\\ &amp;\quad \quad \text{(distribute the sum over the terms)}
+\\ &amp;\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - z \beta+ \frac{\beta^2}{2} \sum_{i=1}^n{\mathopen{}\left(x_i\right)\mathclose{}}^{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\\ &amp;\quad \quad \text{(definition of } z \text{)}
+\\ &amp;\quad = \frac{1}{2} \sum_{i=1}^ny_{i}^2 - z \beta+ \frac{\beta^2}{2} + \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\\ &amp;\quad \quad \text{(scaled predictor)}
 \end{aligned}
-\]</span></span></p>
-<p>The first term does not depend on <span class="math inline">\(\beta\)</span>, so <span class="math inline">\(\hat{\beta}_\lambda\)</span> minimizes</p>
-<p><span id="eqn-890c3d22" class="equation-anchor-auto"><span class="math display">\[
-f(\beta) \stackrel{\text{def}}{=}\frac{1}{2} \beta^2 - z \beta + \lambda \mathopen{}\left|\beta\right|\mathclose{}
-\]</span></span></p>
-<p>The function <span class="math inline">\(f\)</span> is strictly convex (a strictly convex quadratic plus the convex function <span class="math inline">\(\lambda \mathopen{}\left|\beta\right|\mathclose{}\)</span>), so it has exactly one minimizer. On each side of <span class="math inline">\(0\)</span>, <span class="math inline">\(f\)</span> is a smooth quadratic:</p>
-<p><span id="eqn-ad5fce92" class="equation-anchor-auto"><span class="math display">\[
+\tag{28}\]</span></span></p>
+<p>The first term does not depend on <span class="math inline">\(\beta\)</span>, so <span class="math inline">\(\hat{\beta}_{\lambda}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizes</a> the rest of <a href="#/eq-lasso-soft-threshold-expand" class="quarto-xref">Equation&nbsp;28</a>:</p>
+<p><span id="eq-lasso-soft-threshold-objective"><span class="math display">\[
+\psi(\beta) = \frac{1}{2} \beta^2 - z \beta+ \lambda\mathopen{}\left|\beta\right|\mathclose{}
+\tag{29}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\psi\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex" class="cross-site-xref">strictly convex</a> (a strictly convex <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial" class="cross-site-xref">quadratic</a> plus the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> <span class="math inline">\(\lambda\mathopen{}\left|\beta\right|\mathclose{}\)</span>), so it has exactly one minimizer. On each side of <span class="math inline">\(0\)</span>, <span class="math inline">\(\psi\)</span> is a smooth quadratic:</p>
+<p><span id="eq-lasso-soft-threshold-derivative"><span class="math display">\[
 \begin{aligned}
-f'(\beta) &amp;= \beta - (z - \lambda)
-&amp;&amp; \text{for } \beta &gt; 0
-&amp;&amp; \text{(} \mathopen{}\left|\beta\right|\mathclose{} = \beta \text{)} \\
-f'(\beta) &amp;= \beta - (z + \lambda)
-&amp;&amp; \text{for } \beta &lt; 0
-&amp;&amp; \text{(} \mathopen{}\left|\beta\right|\mathclose{} = -\beta \text{)}
+\psi'(\beta) &amp;= \beta- (z - \lambda)
+&amp;&amp; \text{for } \beta&gt; 0
+&amp;&amp; \text{(} \mathopen{}\left|\beta\right|\mathclose{} = \beta\text{)} \\
+\psi'(\beta) &amp;= \beta- (z + \lambda)
+&amp;&amp; \text{for } \beta&lt; 0
+&amp;&amp; \text{(} \mathopen{}\left|\beta\right|\mathclose{} = -\beta\text{)}
 \end{aligned}
-\]</span></span></p>
+\tag{30}\]</span></span></p>
 <ul>
-<li>If <span class="math inline">\(z &gt; \lambda\)</span>, then <span class="math inline">\(z - \lambda &gt; 0\)</span> lies in the region <span class="math inline">\(\beta &gt; 0\)</span>, and <span class="math inline">\(f'(z - \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z - \lambda\)</span>.</li>
-<li>If <span class="math inline">\(z &lt; -\lambda\)</span>, then <span class="math inline">\(z + \lambda &lt; 0\)</span> lies in the region <span class="math inline">\(\beta &lt; 0\)</span>, and <span class="math inline">\(f'(z + \lambda) = 0\)</span> there, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = z + \lambda\)</span>.</li>
-<li>If <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le \lambda\)</span>, then <span class="math inline">\(z - \lambda \le 0\)</span> and <span class="math inline">\(z + \lambda \ge 0\)</span>. So <span class="math inline">\(f'(\beta) = \beta - (z - \lambda) &gt; 0\)</span> for every <span class="math inline">\(\beta &gt; 0\)</span>, and <span class="math inline">\(f'(\beta) = \beta - (z + \lambda) &lt; 0\)</span> for every <span class="math inline">\(\beta &lt; 0\)</span>: <span class="math inline">\(f\)</span> decreases up to <span class="math inline">\(0\)</span> and increases after it, so the unique minimizer is <span class="math inline">\(\hat{\beta}_\lambda = 0\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(z &gt; \lambda\)</span>:</strong> the value <span class="math inline">\(z - \lambda&gt; 0\)</span> lies in the region <span class="math inline">\(\beta&gt; 0\)</span>, and <span class="math inline">\(\psi'(z - \lambda) = 0\)</span> there. The unique minimizer is <span class="math inline">\(\hat{\beta}_{\lambda} = z - \lambda\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(z &lt; -\lambda\)</span>:</strong> the value <span class="math inline">\(z + \lambda&lt; 0\)</span> lies in the region <span class="math inline">\(\beta&lt; 0\)</span>, and <span class="math inline">\(\psi'(z + \lambda) = 0\)</span> there. The unique minimizer is <span class="math inline">\(\hat{\beta}_{\lambda} = z + \lambda\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le \lambda\)</span>:</strong> both <span class="math inline">\(z - \lambda\le 0\)</span> and <span class="math inline">\(z + \lambda\ge 0\)</span> hold.
+<ul>
+<li>For every <span class="math inline">\(\beta&gt; 0\)</span>, <span class="math inline">\(\psi'(\beta) = \beta- (z - \lambda)\)</span> is positive.</li>
+<li>For every <span class="math inline">\(\beta&lt; 0\)</span>, <span class="math inline">\(\psi'(\beta) = \beta- (z + \lambda)\)</span> is negative.</li>
+<li>The function <span class="math inline">\(\psi\)</span> decreases up to <span class="math inline">\(0\)</span> and increases after it. The unique minimizer is <span class="math inline">\(\hat{\beta}_{\lambda} = 0\)</span>.</li>
+</ul>
+</li>
 </ul>
 <p>Together, these three cases give <a href="#/eq-lasso-soft-threshold" class="quarto-xref">Equation&nbsp;27</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lasso-soft-threshold" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Soft-thresholding three estimates)</strong></span> Under the conditions of <a href="#/thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(\lambda = 1\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 9 (Soft-thresholding three estimates)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two others, three times -->
+<p>Under the conditions of <a href="#/thm-lasso-soft-threshold" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(\lambda= 1\)</span>:</p>
 <ul>
-<li>If <span class="math inline">\(z = 3\)</span>, then <span class="math inline">\(z &gt; \lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = 3 - 1 = 2\)</span>: the predictor stays in the model, with its coefficient shrunk toward zero by <span class="math inline">\(\lambda = 1\)</span>.</li>
+<li>If <span class="math inline">\(z = 3\)</span>, then <span class="math inline">\(z &gt; \lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = 3 - 1 = 2\)</span>: the predictor stays in the model, with its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> shrunk toward zero by <span class="math inline">\(\lambda= 1\)</span>.</li>
 <li>If <span class="math inline">\(z = -2.5\)</span>, then <span class="math inline">\(z &lt; -\lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = -2.5 + 1 = -1.5\)</span>: again shrunk toward zero by 1.</li>
 <li>If <span class="math inline">\(z = 0.5\)</span>, then <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le \lambda\)</span>, so <span class="math inline">\(\hat{\beta}_1 = 0\)</span>: the predictor is dropped from the model.</li>
 </ul>
-<p>With <span class="math inline">\(\lambda = 0\)</span>, all three estimates equal their least squares values <span class="math inline">\(z\)</span>. Raising <span class="math inline">\(\lambda\)</span> to <span class="math inline">\(3\)</span> would set all three to zero, since then <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le 3\)</span> in every case.</p>
+<p>With <span class="math inline">\(\lambda= 0\)</span>, all three estimates equal their least squares values <span class="math inline">\(z\)</span>. Raising <span class="math inline">\(\lambda\)</span> to <span class="math inline">\(3\)</span> would set all three to zero, since then <span class="math inline">\(\mathopen{}\left|z\right|\mathclose{} \le 3\)</span> in every case.</p>
 </div>
 </section><section id="example-lasso-for-ldl" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Example: LASSO for LDL</h2>
@@ -1627,15 +1640,143 @@ Table&nbsp;7: LASSO coefficients at two values of the regularization parameter. 
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="sec-penalized-leave-one-out" class="slide level2" data-number="4.3"><h2>
-<span class="header-section-number">4.3</span> Leave-one-out error of a penalized fit</h2>
+      }</style></aside></section><section id="sec-lasso-all-zero" class="slide level2" data-number="4.3"><h2>
+<span class="header-section-number">4.3</span> Penalties that remove every predictor</h2>
+<!-- No slidebreak here: the heading shares its slide with the thm-lasso-all-zero div. -->
+<div id="thm-lasso-all-zero" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (The LASSO estimate is the zero vector when the penalty is large)</strong></span> Consider a <a href="../chapters/Intro-to-GLMs.html#def-regression-model">model</a> with <span class="math inline">\(p\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> and no <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>. Suppose that its <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\({\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave" class="cross-site-xref">concave</a> and has <a href="https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-several" class="cross-site-xref">continuous</a> first <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivatives</a> <span class="math inline">\(\frac{\partial \ell}{\partial \beta_j}\)</span>. Let <span class="math inline">\(\ell'_j\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the value of <span class="math inline">\(\frac{\partial \ell}{\partial \beta_j}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{p \times 1}\)</span>. Suppose that <span class="math inline">\(\lambda\ge \mathopen{}\left|\ell'_j\right|\mathclose{}\)</span> for every <span class="math inline">\(j\)</span>.</p>
+<p>Then the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector" class="cross-site-xref">zero vector</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the penalized log-likelihood in <a href="#/eq-lasso" class="quarto-xref">Equation&nbsp;26</a>. Every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> satisfies</p>
+<p><span id="eq-lasso-all-zero"><span class="math display">\[
+{\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{} \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}}
+\tag{31}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>First, we use the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave" class="cross-site-xref">concavity</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a>. According to <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-first-order" class="cross-site-xref">Theorem&nbsp;1 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)</a> for the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a> <span class="math inline">\(-\ell\)</span>,</p>
+<p><span id="eq-lasso-all-zero-tangent"><span class="math display">\[
+{\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \ell'_j \beta_j
+\tag{32}\]</span></span></p>
+<p>Next, we find an <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound" class="cross-site-xref">upper bound</a> for each term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>:</p>
+<p><span id="eq-lasso-all-zero-term"><span class="math display">\[
+\begin{aligned}
+\ell'_j \beta_j
+&amp;\le \mathopen{}\left|\ell'_j \beta_j\right|\mathclose{}
+&amp;&amp; \text{(property of absolute values)}
+\\ &amp;= \mathopen{}\left|\ell'_j\right|\mathclose{} \mathopen{}\left|\beta_j\right|\mathclose{}
+&amp;&amp; \text{(absolute value of a product)}
+\\ &amp;\le \lambda\mathopen{}\left|\beta_j\right|\mathclose{}
+&amp;&amp; \text{(the penalty is large)}
+\end{aligned}
+\tag{33}\]</span></span></p>
+<p>Finally, we subtract the penalty from both sides of <a href="#/eq-lasso-all-zero-tangent" class="quarto-xref">Equation&nbsp;32</a> and apply <a href="#/eq-lasso-all-zero-term" class="quarto-xref">Equation&nbsp;33</a>:</p>
+<p><span id="eq-lasso-all-zero-proof"><span class="math display">\[
+\begin{aligned}
+&amp; {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+\\ &amp;\quad \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \ell'_j \beta_j - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+&amp;&amp; \text{(tangent plane)}
+\\ &amp;\quad \le {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \sum_{j=1}^{p} \lambda\mathopen{}\left|\beta_j\right|\mathclose{} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+&amp;&amp; \text{(bound on each term)}
+\\ &amp;\quad = {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}} + \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+&amp;&amp; \text{(constant factor)}
+\\ &amp;\quad = {\ell\mathopen{}\left(\mathbf{0}_{p \times 1}\right)\mathclose{}}
+&amp;&amp; \text{(equal terms)}
+\end{aligned}
+\tag{34}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-lasso-all-zero" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (The penalty that removes every predictor of LDL)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares seven numbers, which its table shows -->
+<p><code>glmnet()</code> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization" class="cross-site-xref">standardizes</a> each <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> before it fits the <a href="#/def-lasso">LASSO</a>. Let <span class="math inline">\(x_{ij}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization" class="cross-site-xref">standardized value</a> of predictor <span class="math inline">\(j\)</span> for woman <span class="math inline">\(i\)</span>. For a <a href="../chapters/Linear-models-overview.html#def-lm-general-form">Gaussian linear model</a>, <code>glmnet()</code> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the penalized average (<a href="https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf"><code>glmnet</code> vignette</a>)</p>
+<p><span id="eq-lasso-glmnet"><span class="math display">\[
+-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
+\tag{35}\]</span></span></p>
+<p>The first part of <a href="#/eq-lasso-glmnet" class="quarto-xref">Equation&nbsp;35</a> is a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave" class="cross-site-xref">concave function</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. It takes the place of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> in <a href="#/thm-lasso-all-zero" class="quarto-xref">Theorem&nbsp;7</a>. Its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivatives</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{p \times 1}\)</span> are</p>
+<p><span id="eq-lasso-glmnet-score"><span class="math display">\[
+\ell'_j = \frac{1}{n} \sum_{i=1}^nx_{ij} \mathopen{}\left(y_{i}- {\bar{y}}\right)\mathclose{}
+\tag{36}\]</span></span></p>
+<p><a href="#/tbl-lasso-all-zero" class="quarto-xref">Table&nbsp;8</a> gives them for the seven predictors in <a href="#/fig-lasso-ldl" class="quarto-xref">Figure&nbsp;4</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>n_ldl <span class="ot">&lt;-</span> <span class="fu">nrow</span>(x_ldl)</span>
+<span id="cb19-2"><a aria-label="2"></a><span class="co"># scale() divides by n - 1 inside its standard deviation, and glmnet() by n</span></span>
+<span id="cb19-3"><a aria-label="3"></a>x_scaled <span class="ot">&lt;-</span> <span class="fu">scale</span>(x_ldl) <span class="sc">*</span> <span class="fu">sqrt</span>(n_ldl <span class="sc">/</span> (n_ldl <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb19-4"><a aria-label="4"></a>y_centered <span class="ot">&lt;-</span> y_ldl <span class="sc">-</span> <span class="fu">mean</span>(y_ldl)</span>
+<span id="cb19-5"><a aria-label="5"></a>score_at_zero <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(x_scaled <span class="sc">*</span> y_centered)</span>
+<span id="cb19-6"><a aria-label="6"></a></span>
+<span id="cb19-7"><a aria-label="7"></a>zero_table <span class="ot">&lt;-</span></span>
+<span id="cb19-8"><a aria-label="8"></a>  tibble<span class="sc">::</span><span class="fu">enframe</span>(score_at_zero, <span class="at">name =</span> <span class="st">"predictor"</span>, <span class="at">value =</span> <span class="st">"derivative"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb19-9"><a aria-label="9"></a>  <span class="fu">mutate</span>(<span class="at">size =</span> <span class="fu">abs</span>(derivative)) <span class="sc">|&gt;</span></span>
+<span id="cb19-10"><a aria-label="10"></a>  <span class="fu">arrange</span>(<span class="sc">-</span>size)</span>
+<span id="cb19-11"><a aria-label="11"></a></span>
+<span id="cb19-12"><a aria-label="12"></a>largest_score <span class="ot">&lt;-</span> <span class="fu">max</span>(zero_table<span class="sc">$</span>size)</span>
+<span id="cb19-13"><a aria-label="13"></a>path_start <span class="ot">&lt;-</span> <span class="fu">max</span>(lasso_fit<span class="sc">$</span>lambda)</span>
+<span id="cb19-14"><a aria-label="14"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(largest_score <span class="sc">-</span> path_start) <span class="sc">&lt;</span> <span class="fl">1e-6</span>)</span>
+<span id="cb19-15"><a aria-label="15"></a></span>
+<span id="cb19-16"><a aria-label="16"></a>zero_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Predictor"</span>, <span class="st">"Derivative at zero"</span>, <span class="st">"Absolute value"</span>)</span>
+<span id="cb19-17"><a aria-label="17"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(zero_table, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">col.names =</span> zero_names)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-lasso-all-zero" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lasso-all-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">Partial derivatives</a> of the first part of <a href="#/eq-lasso-glmnet" class="quarto-xref">Equation&nbsp;35</a> at zero <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, for LDL in HERS.
+</figcaption><div aria-describedby="tbl-lasso-all-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: right;">Derivative at zero</th>
+<th style="text-align: right;">Absolute value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">statins</td>
+<td style="text-align: right;">-8.05</td>
+<td style="text-align: right;">8.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMI</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">2.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age</td>
+<td style="text-align: right;">-2.00</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SBP</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">1.95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">smoking</td>
+<td style="text-align: right;">1.60</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">diabetes</td>
+<td style="text-align: right;">-1.01</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HT</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">0.13</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The largest <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> is 8.05, for <code>statins</code>. According to <a href="#/thm-lasso-all-zero" class="quarto-xref">Theorem&nbsp;7</a>, all seven <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> are zero at a penalty of 8.05 or more. <code>glmnet()</code> starts at the same penalty: <code>max(lasso_fit$lambda)</code> is 8.05.</p>
+</div>
+</section><section id="sec-penalized-leave-one-out" class="slide level2" data-number="4.4"><h2>
+<span class="header-section-number">4.4</span> Leave-one-out error of a penalized fit</h2>
 <p>The <a href="#/def-lasso">LASSO</a> needs a new fit for every <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">fold</a> of a <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a>. Fits with a <a href="https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form" class="cross-site-xref">quadratic</a> penalty do not, because the <a href="#/thm-press-shortcut">PRESS shortcut</a> extends to them. Two examples are <a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression" class="cross-site-xref">ridge regression</a> and <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a>. <!-- check-forward-crossrefs: allow: links to the page on additive models --></p>
 </section><section class="slide level2"><div id="thm-penalized-leave-one-out" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be an <span class="math inline">\(n\times p\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a> <span class="math inline">\(p \times p\)</span> penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>, and let <span class="math inline">\(\lambda\)</span> be a nonnegative <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}\)</span> minimize the penalized <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a></p>
-<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{28}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 8 (The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix)</strong></span> Let <span class="math inline">\(\mathbf{X}\)</span> be an <span class="math inline">\(n\times p\)</span> <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> <span class="math inline">\(i\)</span> is <span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\)</span>, let <span class="math inline">\(\mathbf{P}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite" class="cross-site-xref">positive semidefinite</a> <span class="math inline">\(p \times p\)</span> penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>, and let <span class="math inline">\(\lambda\)</span> be a nonnegative <a href="https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter" class="cross-site-xref">tuning parameter</a>. Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\lambda}\)</span> minimize the penalized <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a></p>
+<p><span id="eq-penalized-leave-one-out-criterion"><span class="math display">\[\sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{2} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{37}\]</span></span></p>
 <p>and suppose that this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizer</a> is unique. The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat{y}_1, \ldots, \hat{y}_{n}\)</span> are then the entries of <a href="../chapters/generalized-additive-models.html#thm-penalized-least-squares">the product <span class="math inline">\(\mathbf{S}_{\lambda} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span></a> for a smoother matrix <span class="math inline">\(\mathbf{S}_{\lambda}\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> Choose an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entry</a> <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> is less than one. Suppose that the minimizer without observation <span class="math inline">\(i\)</span> is unique too.</p>
 <p>Then the left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a> <span class="math inline">\(y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\)</span> is the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> <span class="math inline">\(y_{i}- \hat{y}_i\)</span> divided by one minus that diagonal entry:</p>
-<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{29}\]</span></span></p>
+<p><span id="eq-penalized-leave-one-out"><span class="math display">\[y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{38}\]</span></span></p>
 <p><span class="citation" data-cites="wood2017generalized"><a href="#/references" role="doc-biblioref" onclick="">[8, pp. 256–257]</a></span>.</p>
 </div>
 <div class="proof">
@@ -1653,7 +1794,7 @@ Table&nbsp;7: LASSO coefficients at two values of the regularization parameter. 
 \\ &amp;= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } s_{ii} \text{)}
 \end{aligned}
-\tag{30}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>The <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> is then</p>
 <p><span id="eq-penalized-leave-one-out-residual"><span class="math display">\[
 \begin{aligned}
@@ -1665,14 +1806,14 @@ y_{i}- \hat{y}_i
 \\ &amp;= {\mathopen{}\left(1 - s_{ii}\right)\mathclose{}} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out } y_{i}- u \text{)}
 \end{aligned}
-\tag{31}\]</span></span></p>
-<p>Dividing both sides of <a href="#/eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;31</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#/eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;29</a>.</p>
+\tag{40}\]</span></span></p>
+<p>Dividing both sides of <a href="#/eq-penalized-leave-one-out-residual" class="quarto-xref">Equation&nbsp;40</a> by <span class="math inline">\(1 - s_{ii}\)</span>, which is not zero, gives <a href="#/eq-penalized-leave-one-out" class="quarto-xref">Equation&nbsp;38</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-penalized-leave-one-out" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Leaving out one of three observations)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Leaving out one of three observations)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 <p>A <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> has three <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, <span class="math inline">\((x_{i}, y_{i})\)</span>: <span class="math inline">\((-1, 1)\)</span>, <span class="math inline">\((0, 0)\)</span>, and <span class="math inline">\((1, 2)\)</span>. Fit a line with a penalty on its <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> only, and take <span class="math inline">\(\lambda= 2\)</span>. The <a href="../chapters/generalized-additive-models.html#exm-penalized-least-squares">penalized fit</a> is <span class="math inline">\(1 + x/4\)</span>, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> and the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entries</a> of its <a href="../chapters/generalized-additive-models.html#exm-edf-sensitivity">smoother matrix</a> are <span class="math inline">\(1/3 + x_{i}^2/4\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --></p>
-<p>For the third observation, <span class="math inline">\(\hat{y}_3 = 5/4\)</span> and <span class="math inline">\((\mathbf{S}_2)_{33} = 7/12\)</span>. <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;7</a> gives its left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a>:</p>
+<p>For the third observation, <span class="math inline">\(\hat{y}_3 = 5/4\)</span> and <span class="math inline">\((\mathbf{S}_2)_{33} = 7/12\)</span>. <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;8</a> gives its left-out <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">error</a>:</p>
 <p><span id="eq-penalized-leave-one-out-three"><span class="math display">\[
 \begin{aligned}
 y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_3\right)\mathclose{}}
@@ -1683,7 +1824,7 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \frac{9}{5}
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>To check this value, fit the line to the first two observations alone, with the same penalty:</p>
 <p><span id="eq-penalized-leave-one-out-refit"><span class="math display">\[
 \begin{aligned}
@@ -1695,48 +1836,48 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 \\ &amp;= \begin{bmatrix}2/5 \\ -1/5\end{bmatrix}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <p>Its <a href="../chapters/Linear-models-overview.html#def-predicted-value">prediction</a> at <span class="math inline">\(x= 1\)</span> is <span class="math inline">\(2/5 - 1/5 = 1/5\)</span>, and <span class="math inline">\(2 - 1/5 = 9/5\)</span> again.</p>
 </div>
 </section><section class="slide level2"><div id="exm-penalized-leave-one-out-bmi" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Choosing the smoothness of a curve for LDL)</strong></span> Fit a <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing spline</a> of LDL cholesterol on body mass index to the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: links to the page on additive models --> at several values of <span class="math inline">\(\lambda\)</span>. At each value, <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;7</a> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">error</a> from one fit, with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> and penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for every fit:</p>
+<p><span class="theorem-title"><strong>Example 12 (Choosing the smoothness of a curve for LDL)</strong></span> Fit a <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing spline</a> of LDL cholesterol on body mass index to the HERS <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <!-- check-forward-crossrefs: allow: links to the page on additive models --> at several values of <span class="math inline">\(\lambda\)</span>. At each value, <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;8</a> gives the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-loocv" class="cross-site-xref">leave-one-out cross-validation</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate" class="cross-site-xref">error</a> from one fit, with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> and penalty <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for every fit:</p>
 <p><span id="eq-penalized-loocv"><span class="math display">\[
 \text{CV}(\lambda) \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n{\mathopen{}\left(\frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}}\right)\mathclose{}}^{2}
-\tag{34}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv" class="cross-site-xref">Generalized cross-validation</a> replaces every <span class="math inline">\((\mathbf{S}_{\lambda})_{ii}\)</span> by their <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">mean</a>, which is the <a href="../chapters/generalized-additive-models.html#def-effective-degrees-of-freedom">effective degrees of freedom</a> divided by <span class="math inline">\(n\)</span>. <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --></p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">library</span>(mgcv)</span>
-<span id="cb19-2"><a aria-label="2"></a></span>
-<span id="cb19-3"><a aria-label="3"></a><span class="co"># from almost no smoothing to almost a straight line</span></span>
-<span id="cb19-4"><a aria-label="4"></a>penalties <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.25</span>)</span>
-<span id="cb19-5"><a aria-label="5"></a>n_penalties <span class="ot">&lt;-</span> <span class="fu">length</span>(penalties)</span>
-<span id="cb19-6"><a aria-label="6"></a></span>
-<span id="cb19-7"><a aria-label="7"></a>score_penalty <span class="ot">&lt;-</span> <span class="cf">function</span>(penalty) {</span>
-<span id="cb19-8"><a aria-label="8"></a>  smooth_fit <span class="ot">&lt;-</span> <span class="fu">gam</span>(LDL <span class="sc">~</span> <span class="fu">s</span>(BMI, <span class="at">k =</span> <span class="dv">20</span>), <span class="at">data =</span> hers_ldl_bmi, <span class="at">sp =</span> penalty)</span>
-<span id="cb19-9"><a aria-label="9"></a>  <span class="fu">stopifnot</span>(smooth_fit<span class="sc">$</span>converged)</span>
-<span id="cb19-10"><a aria-label="10"></a>  error <span class="ot">&lt;-</span> <span class="fu">resid</span>(smooth_fit)</span>
-<span id="cb19-11"><a aria-label="11"></a>  diagonal <span class="ot">&lt;-</span> smooth_fit<span class="sc">$</span>hat</span>
-<span id="cb19-12"><a aria-label="12"></a>  edf <span class="ot">&lt;-</span> <span class="fu">sum</span>(diagonal)</span>
-<span id="cb19-13"><a aria-label="13"></a>  residual_mean_square <span class="ot">&lt;-</span> <span class="fu">mean</span>(error<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb19-14"><a aria-label="14"></a>  leave_one_out <span class="ot">&lt;-</span> <span class="fu">mean</span>((error <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> diagonal))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb19-15"><a aria-label="15"></a>  generalized <span class="ot">&lt;-</span> residual_mean_square <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(diagonal))<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb19-16"><a aria-label="16"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb19-17"><a aria-label="17"></a>    edf,</span>
-<span id="cb19-18"><a aria-label="18"></a>    <span class="st">`</span><span class="at">Residual mean square</span><span class="st">`</span> <span class="ot">=</span> residual_mean_square,</span>
-<span id="cb19-19"><a aria-label="19"></a>    <span class="st">`</span><span class="at">Leave-one-out</span><span class="st">`</span> <span class="ot">=</span> leave_one_out,</span>
-<span id="cb19-20"><a aria-label="20"></a>    <span class="st">`</span><span class="at">Generalized cross-validation</span><span class="st">`</span> <span class="ot">=</span> generalized</span>
-<span id="cb19-21"><a aria-label="21"></a>  )</span>
-<span id="cb19-22"><a aria-label="22"></a>}</span>
-<span id="cb19-23"><a aria-label="23"></a></span>
-<span id="cb19-24"><a aria-label="24"></a>smooth_scores <span class="ot">&lt;-</span> penalties <span class="sc">|&gt;</span></span>
-<span id="cb19-25"><a aria-label="25"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(score_penalty) <span class="sc">|&gt;</span></span>
-<span id="cb19-26"><a aria-label="26"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>()</span>
-<span id="cb19-27"><a aria-label="27"></a>best_loo <span class="ot">&lt;-</span> smooth_scores <span class="sc">|&gt;</span></span>
-<span id="cb19-28"><a aria-label="28"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(<span class="st">`</span><span class="at">Leave-one-out</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>)</span>
-<span id="cb19-29"><a aria-label="29"></a>best_gcv <span class="ot">&lt;-</span> smooth_scores <span class="sc">|&gt;</span></span>
-<span id="cb19-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(<span class="st">`</span><span class="at">Generalized cross-validation</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>)</span>
-<span id="cb19-31"><a aria-label="31"></a></span>
-<span id="cb19-32"><a aria-label="32"></a>best_loo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">library</span>(mgcv)</span>
+<span id="cb20-2"><a aria-label="2"></a></span>
+<span id="cb20-3"><a aria-label="3"></a><span class="co"># from almost no smoothing to almost a straight line</span></span>
+<span id="cb20-4"><a aria-label="4"></a>penalties <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">6</span>, <span class="at">by =</span> <span class="fl">0.25</span>)</span>
+<span id="cb20-5"><a aria-label="5"></a>n_penalties <span class="ot">&lt;-</span> <span class="fu">length</span>(penalties)</span>
+<span id="cb20-6"><a aria-label="6"></a></span>
+<span id="cb20-7"><a aria-label="7"></a>score_penalty <span class="ot">&lt;-</span> <span class="cf">function</span>(penalty) {</span>
+<span id="cb20-8"><a aria-label="8"></a>  smooth_fit <span class="ot">&lt;-</span> <span class="fu">gam</span>(LDL <span class="sc">~</span> <span class="fu">s</span>(BMI, <span class="at">k =</span> <span class="dv">20</span>), <span class="at">data =</span> hers_ldl_bmi, <span class="at">sp =</span> penalty)</span>
+<span id="cb20-9"><a aria-label="9"></a>  <span class="fu">stopifnot</span>(smooth_fit<span class="sc">$</span>converged)</span>
+<span id="cb20-10"><a aria-label="10"></a>  error <span class="ot">&lt;-</span> <span class="fu">resid</span>(smooth_fit)</span>
+<span id="cb20-11"><a aria-label="11"></a>  diagonal <span class="ot">&lt;-</span> smooth_fit<span class="sc">$</span>hat</span>
+<span id="cb20-12"><a aria-label="12"></a>  edf <span class="ot">&lt;-</span> <span class="fu">sum</span>(diagonal)</span>
+<span id="cb20-13"><a aria-label="13"></a>  residual_mean_square <span class="ot">&lt;-</span> <span class="fu">mean</span>(error<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-14"><a aria-label="14"></a>  leave_one_out <span class="ot">&lt;-</span> <span class="fu">mean</span>((error <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> diagonal))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb20-15"><a aria-label="15"></a>  generalized <span class="ot">&lt;-</span> residual_mean_square <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">mean</span>(diagonal))<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb20-16"><a aria-label="16"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb20-17"><a aria-label="17"></a>    edf,</span>
+<span id="cb20-18"><a aria-label="18"></a>    <span class="st">`</span><span class="at">Residual mean square</span><span class="st">`</span> <span class="ot">=</span> residual_mean_square,</span>
+<span id="cb20-19"><a aria-label="19"></a>    <span class="st">`</span><span class="at">Leave-one-out</span><span class="st">`</span> <span class="ot">=</span> leave_one_out,</span>
+<span id="cb20-20"><a aria-label="20"></a>    <span class="st">`</span><span class="at">Generalized cross-validation</span><span class="st">`</span> <span class="ot">=</span> generalized</span>
+<span id="cb20-21"><a aria-label="21"></a>  )</span>
+<span id="cb20-22"><a aria-label="22"></a>}</span>
+<span id="cb20-23"><a aria-label="23"></a></span>
+<span id="cb20-24"><a aria-label="24"></a>smooth_scores <span class="ot">&lt;-</span> penalties <span class="sc">|&gt;</span></span>
+<span id="cb20-25"><a aria-label="25"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(score_penalty) <span class="sc">|&gt;</span></span>
+<span id="cb20-26"><a aria-label="26"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>()</span>
+<span id="cb20-27"><a aria-label="27"></a>best_loo <span class="ot">&lt;-</span> smooth_scores <span class="sc">|&gt;</span></span>
+<span id="cb20-28"><a aria-label="28"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(<span class="st">`</span><span class="at">Leave-one-out</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb20-29"><a aria-label="29"></a>best_gcv <span class="ot">&lt;-</span> smooth_scores <span class="sc">|&gt;</span></span>
+<span id="cb20-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(<span class="st">`</span><span class="at">Generalized cross-validation</span><span class="st">`</span>, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb20-31"><a aria-label="31"></a></span>
+<span id="cb20-32"><a aria-label="32"></a>best_loo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1745,18 +1886,18 @@ y_3 - {\hat{y}^{(-3)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hb
 </div>
 </div>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>smooth_scores <span class="sc">|&gt;</span></span>
-<span id="cb20-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>edf, <span class="at">names_to =</span> <span class="st">"score"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb20-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb20-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> edf, <span class="at">y =</span> value, <span class="at">color =</span> score, <span class="at">linetype =</span> score) <span class="sc">+</span></span>
-<span id="cb20-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb20-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb20-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb20-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Effective degrees of freedom"</span>,</span>
-<span id="cb20-9"><a aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Mean squared error (mg²/dL²)"</span>,</span>
-<span id="cb20-10"><a aria-label="10"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
-<span id="cb20-11"><a aria-label="11"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
-<span id="cb20-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>smooth_scores <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>edf, <span class="at">names_to =</span> <span class="st">"score"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb21-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> edf, <span class="at">y =</span> value, <span class="at">color =</span> score, <span class="at">linetype =</span> score) <span class="sc">+</span></span>
+<span id="cb21-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb21-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb21-8"><a aria-label="8"></a>    <span class="at">x =</span> <span class="st">"Effective degrees of freedom"</span>,</span>
+<span id="cb21-9"><a aria-label="9"></a>    <span class="at">y =</span> <span class="st">"Mean squared error (mg²/dL²)"</span>,</span>
+<span id="cb21-10"><a aria-label="10"></a>    <span class="at">color =</span> <span class="st">""</span>,</span>
+<span id="cb21-11"><a aria-label="11"></a>    <span class="at">linetype =</span> <span class="st">""</span></span>
+<span id="cb21-12"><a aria-label="12"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-penalized-leave-one-out" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-penalized-leave-one-out-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> and two <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores for <a href="../chapters/generalized-additive-models.html#def-smoothing-spline">smoothing splines</a> of LDL cholesterol on body mass index in HERS, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> with 41 values of the smoothing parameter.
@@ -1773,7 +1914,7 @@ Figure&nbsp;6: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 </figure>
 </div>
 <p>In <a href="#/fig-penalized-leave-one-out" class="quarto-xref">Figure&nbsp;6</a>, the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> mean <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> always prefers a more flexible curve, so it cannot choose <span class="math inline">\(\lambda\)</span>. Both <a href="../chapters/predictor-selection.html#def-kfold">cross-validation</a> scores can: the leave-one-out score is smallest at 3.3 effective degrees of freedom, <!-- check-forward-crossrefs: allow: the page on additive models defines it, and this link points there --> and the generalized score at 3.3.</p>
-<p>The 41 scores needed 41 fits. Without <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;7</a>, each score would need 2747 fits of its own.</p>
+<p>The 41 scores needed 41 fits. Without <a href="#/thm-penalized-leave-one-out" class="quarto-xref">Theorem&nbsp;8</a>, each score would need 2747 fits of its own.</p>
 </div>
 </section></section><section><section id="sec-auto-sel-objectives" class="title-slide slide level1 unnumbered center"><h1>Learning Objectives</h1>
 

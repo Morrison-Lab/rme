@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-31: 3:49:38 (UTC)
+Last modified: 2026-12-31: 4:37:28 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -379,7 +379,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}}(t) \stackrel{\text{def}}{=}\sum_{i:\, t_i \le t}
 > \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
 > \underbrace{{\mathbf{X}_i}^{\top}}_{(p+1) \times r_i}
-> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{r_i \times 1}
+> \; \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{r_i \times 1}
 > \tag{3.1}$$
 >
 > For the $i$-th distinct event time, $t_i$:
@@ -443,10 +443,110 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
+> **Proposition 3.1 (With no covariates, the Aalen estimator is the Nelson-Aalen estimator)** Let an [additive hazards model](#def-additive-haz) have no [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). Its only [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is $\beta_0(t)$. Let $\hat{{\mathbb{H}}}(t)$ be the [Nelson-Aalen estimate](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) from everyone in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Then the [Aalen estimate](#def-aalen-est) of $B_0(t)$ equals the Nelson-Aalen estimate:
+>
+> $$\hat{B}_0(t) = \hat{{\mathbb{H}}}(t)
+> \tag{3.2}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $d_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) at time $t_i$. With no [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}_i$ is one [column of 1s](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}$, with $r_i$ entries.
+>
+> First, we find the two products in [Equation 3.1](#eq-aalen-est):
+>
+> - The [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of this [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) with itself adds up $r_i$ ones:
+>
+>   $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = r_i
+>   \tag{3.3}$$
+>
+> - The dot product of this column with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i$ adds up the event indicators, which counts the events:
+>
+>   $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i = d_i
+>   \tag{3.4}$$
+>
+> Next, we substitute [Equation 3.3](#eq-aalen-no-covariates-ones) and [Equation 3.4](#eq-aalen-no-covariates-events) into [Equation 3.1](#eq-aalen-est):
+>
+> $$\begin{aligned}
+> \hat{B}_0(t)
+> &= \sum_{i:\, t_i \le t} {\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\right)\mathclose{}}^{-1} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i
+> \\ &\quad \text{(Aalen estimator)}
+> \\ &= \sum_{i:\, t_i \le t} \frac{1}{r_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i
+> \\ &\quad \text{(product of the 1s)}
+> \\ &= \sum_{i:\, t_i \le t} \frac{1}{r_i} d_i
+> \\ &\quad \text{(count of the events)}
+> \\ &= \sum_{i:\, t_i \le t} \frac{d_i}{r_i}
+> \\ &\quad \text{(multiply the fraction)}
+> \\ &= \hat{{\mathbb{H}}}(t)
+> \\ &\quad \text{(Nelson-Aalen estimator)}
+> \end{aligned}
+> \tag{3.5}$$
+
+> **NOTE:**
+>
+> **Example 3.2 (The leukemia data without covariates)**
+>
+> [Table 3.1](#tbl-aalen-no-covariates) fits a [regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with only an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) in each of the first four weeks with a relapse, to everyone in the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) who is still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > anderson_km <- survival::survfit(
+> >   Surv(survt, status == "relapse") ~ 1,
+> >   data = anderson
+> > )
+> >
+> > # intercept term of the regression at one event time
+> > week_intercept <- function(week) {
+> >   still_at_risk <- dplyr::filter(anderson, survt >= week)
+> >   relapse_now <- with(still_at_risk, survt == week & status == "relapse")
+> >   fit <- lm(relapse_now ~ 1)
+> >   coef(fit)[["(Intercept)"]]
+> > }
+> >
+> > aalen_none <- tibble::tibble(
+> >   week = anderson_km$time,
+> >   at_risk = anderson_km$n.risk,
+> >   relapses = anderson_km$n.event,
+> >   nelson_aalen = anderson_km$cumhaz
+> > ) |>
+> >   dplyr::filter(relapses > 0) |>
+> >   dplyr::slice(1:4) |>
+> >   dplyr::mutate(
+> >     intercept = purrr::map_dbl(week, week_intercept),
+> >     aalen = cumsum(intercept)
+> >   )
+> > largest_gap <- with(aalen_none, abs(aalen - nelson_aalen)) |> max()
+> > stopifnot(largest_gap < 1e-10)
+> >
+> > none_names <- c(
+> >   "Week", "At risk", "Relapses",
+> >   "Intercept term", "Sum so far", "Nelson-Aalen"
+> > )
+> > none_digits <- c(0, 0, 0, 3, 3, 3)
+> > aalen_none |>
+> >   dplyr::select(week, at_risk, relapses, intercept, aalen, nelson_aalen) |>
+> >   knitr::kable(col.names = none_names, digits = none_digits)
+> > ```
+> >
+> > | Week | At risk | Relapses | Intercept term | Sum so far | Nelson-Aalen |
+> > |-----:|--------:|---------:|---------------:|-----------:|-------------:|
+> > |    1 |      42 |        2 |          0.048 |      0.048 |        0.048 |
+> > |    2 |      40 |        2 |          0.050 |      0.098 |        0.098 |
+> > |    3 |      38 |        1 |          0.026 |      0.124 |        0.124 |
+> > |    4 |      37 |        2 |          0.054 |      0.178 |        0.178 |
+> >
+> > Table 3.1: [Intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) of the weekly [regressions](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) without [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), their [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), and the [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est).
+>
+> In week 1, the intercept term is 2 / 42, or 0.048. As [Proposition 3.1](#prp-aalen-no-covariates) says, the intercept terms add up to the [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) from [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html).
+
+> **NOTE:**
+>
 > **Theorem 3.1 (With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates)** Suppose that the only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $x$ for group 1 versus group 0, and that both groups have someone [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at every event time up to time $t$. Let $\hat{{\mathbb{H}}}_1(t)$ and $\hat{{\mathbb{H}}}_0(t)$ be the [Nelson-Aalen estimates](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) in the two groups. Then the [Aalen estimate](#def-aalen-est) for $x$ is their difference:
 >
 > $$\hat{B}_1(t) = \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
-> \tag{3.2}$$
+> \tag{3.6}$$
 
 > **NOTE:**
 >
@@ -455,7 +555,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > $$\underbrace{{\mathbf{X}_i}^{\top} \mathbf{X}_i}_{2 \times 2} = \begin{pmatrix} r_i & r_{1i} \\ r_{1i} & r_{1i} \end{pmatrix},
 > \qquad
 > \underbrace{{\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{2 \times 1} = \begin{pmatrix} d_i \\ d_{1i} \end{pmatrix}
-> \tag{3.3}$$
+> \tag{3.7}$$
 >
 > The [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) of ${\mathbf{X}_i}^{\top} \mathbf{X}_i$ is
 >
@@ -466,14 +566,14 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > \\ &= r_{1i} r_{0i}
 > \\ &\quad \text{(definition of } r_i \text{)}
 > \end{aligned}
-> \tag{3.4}$$
+> \tag{3.8}$$
 >
 > The determinant is not 0, because both groups have someone at risk. The [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is therefore
 >
 > $$\underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} & -r_{1i} \\ -r_{1i} & r_i \end{pmatrix}
-> \tag{3.5}$$
+> \tag{3.9}$$
 >
-> The second entry of the $i$-th term in [Equation 3.1](#eq-aalen-est) is the second [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) this inverse times ${\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i$:
+> The second entry of the $i$-th term in [Equation 3.1](#eq-aalen-est) is the second [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) this [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) times ${\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i$:
 >
 > $$\begin{aligned}
 > \frac{-r_{1i} d_i + r_i d_{1i}}{r_{1i} r_{0i}}
@@ -481,31 +581,35 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > \\ &\quad \text{(definitions of } d_i \text{ and } r_i \text{)}
 > \\ &= \frac{-r_{1i} d_{1i} - r_{1i} d_{0i} + r_{1i} d_{1i} + r_{0i} d_{1i}}{r_{1i} r_{0i}}
 > \\ &\quad \text{(distribute)}
+> \\ &= \frac{-r_{1i} d_{1i} + r_{1i} d_{1i} + r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
+> \\ &\quad \text{(reorder)}
 > \\ &= \frac{r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
-> \\ &\quad \text{(cancel } r_{1i} d_{1i} \text{)}
+> \\ &\quad \text{(the first two terms add to 0)}
 > \\ &= \frac{r_{0i} d_{1i}}{r_{1i} r_{0i}} - \frac{r_{1i} d_{0i}}{r_{1i} r_{0i}}
 > \\ &\quad \text{(split the fraction)}
+> \\ &= \frac{d_{1i}}{r_{1i}} - \frac{r_{1i} d_{0i}}{r_{1i} r_{0i}}
+> \\ &\quad \text{(divide by } r_{0i} \text{)}
 > \\ &= \frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}
-> \\ &\quad \text{(cancel } r_{0i} \text{ and } r_{1i} \text{)}
+> \\ &\quad \text{(divide by } r_{1i} \text{)}
 > \end{aligned}
-> \tag{3.6}$$
+> \tag{3.10}$$
 >
 > Adding these terms over the event times up to $t$ gives
 >
 > $$\begin{aligned}
 > \hat{B}_1(t)
-> &= \sum_{i:\, t_i \le t} \mathopen{}\left(\frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}\right)\mathclose{}
+> &= {\sum_{i:\, t_i \le t} \mathopen{}\left(\frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}\right)\mathclose{}}
 > \\ &\quad \text{(Aalen estimator)}
 > \\ &= \sum_{i:\, t_i \le t} \frac{d_{1i}}{r_{1i}} - \sum_{i:\, t_i \le t} \frac{d_{0i}}{r_{0i}}
 > \\ &\quad \text{(sum of differences)}
 > \\ &= \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
 > \\ &\quad \text{(Nelson-Aalen estimator)}
 > \end{aligned}
-> \tag{3.7}$$
+> \tag{3.11}$$
 
 > **NOTE:**
 >
-> **Example 3.2 (Sex and leukemia relapse)** In the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the [cumulative hazard curves](../chapters/building-cox-models.llms.md#fig-cuhaz-anderson) for the two sexes cross, and a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) cannot describe that pattern with one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio). The [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html) function in the `survival` package fits an [additive hazards model](#def-additive-haz):
+> **Example 3.3 (Sex and leukemia relapse)** In the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the [cumulative hazard curves](../chapters/building-cox-models.llms.md#fig-cuhaz-anderson) for the two sexes cross, and a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) cannot describe that pattern with one [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio). The [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html) function in the `survival` package fits an [additive hazards model](#def-additive-haz):
 >
 > Show R code
 >
@@ -568,7 +672,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Example 3.3 (Treatment, sex, and white blood cell count)** We now fit an [additive hazards model](#def-additive-haz) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) as the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) `anderson_cox1` in the [Building Cox Models](../chapters/building-cox-models.llms.md) chapter:
+> **Example 3.4 (Treatment, sex, and white blood cell count)** We now fit an [additive hazards model](#def-additive-haz) with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) as the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) `anderson_cox1` in the [Building Cox Models](../chapters/building-cox-models.llms.md) chapter:
 >
 > Show R code
 >
@@ -612,7 +716,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > >
 > > Figure 3.3: [Aalen estimates](#def-aalen-est) of the [cumulative coefficients](#def-cumulative-coef) for treatment, sex, and `logwbc`, the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the white blood cell measurement. The dashed curves are pointwise 95% [confidence limits](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
-> [Table 3.1](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
+> [Table 3.2](#tbl-aalen-est-leukemia) gives the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html). The signs of the [test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) agree with the signs of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) in `anderson_cox1`: the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is less with the new treatment and greater with a larger `logwbc`.
 >
 > > **NOTE:**
 > >
@@ -634,7 +738,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > > | Men vs. women    |  1.21 | 0.225 |
 > > | Log WBC          |  3.12 | 0.002 |
 > >
-> > Table 3.1: [Test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 3.2: [Test statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`aareg()`](https://rdrr.io/pkg/survival/man/aareg.html) for the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 > **NOTE:**
 >
