@@ -1,26 +1,26 @@
 :::{#sol-cascade-poisson}
 #### Rewrite a Poisson log-likelihood as a cascade
 
-Let $\mean_i$ be the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and $\lambda_i$ the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for person $i$:
+Let $\mean_\iobs$ be the [expected count](@pds:def-expectation) and $\rate_\iobs$ the [event rate](@pds:def-event-rate) for person $\iobs$:
 
 $$
 \ba
-\llik(\vb) &= \sumin \llik_i(\vb)
+\llik(\vb) &= \sumin \llik_\iobs(\vb)
 && \text{(independent outcomes)}
 \\
-\llik_i(\vb) &= \logf{\Lik_i(\vb)}
+\llik_\iobs(\vb) &= \logf{\Lik_\iobs(\vb)}
 && \text{(definition)}
 \\
-\Lik_i(\vb) &= \frac{\mean_i^{\outvar_i} \expf{-\mean_i}}{\outvar_i!}
+\Lik_\iobs(\vb) &= \frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\outvar_\iobs!}
 && \text{(Poisson outcome)}
 \\
-\mean_i &= t_i \lambda_i
+\mean_\iobs &= t_\iobs \rate_\iobs
 && \text{(count = time} \times \text{rate)}
 \\
-\lambda_i &= \expf{\lincomp_i}
+\rate_\iobs &= \expf{\lincomp_\iobs}
 && \text{(inverse link)}
 \\
-\lincomp_i &= \vx_i \cdot \vb
+\lincomp_\iobs &= \dprodf{\vx_\iobs}{\vb}
 && \text{(linear predictor)}
 \ea
 $$ {#eq-poisson-cascade}
