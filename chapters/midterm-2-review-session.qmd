@@ -98,7 +98,7 @@ instead of $4$.
 :::
 
 ::: {.solution}
-The number at risk $n_j$ is the number of subjects still under observation
+The [number at risk](#def-number-at-risk) $\nobs_j$ is the number of subjects still [under observation](@mds:def-follow-up)
 *just before* time $t_j$ --- that is, everyone who has neither had the event nor
 been censored yet.
 
@@ -141,7 +141,7 @@ $$
 $$ {#eq-midterm-2-na-cuhaz}
 
 and then converts it to a survival estimate using
-$\surv(t) = \exp{-\cumhaz(t)}$:
+$\survf{t} = \expf{-\cuhaz(t)}$:
 
 $$\esnaaf{t} = \exp{-\ecuhaz(t)}$$ {#eq-midterm-2-na-surv}
 
@@ -154,9 +154,18 @@ $$\ecuhaz(10) = \frac{1}{7} = 0.143,
 Contrast this with [Kaplan-Meier](#def-KM-estimator), which multiplies [conditional survival
 probabilities](#def-kappa):
 
-$$\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{n_j}},
-\qquad
-\eskmf{10} = 1 - \tfrac{1}{7} = 0.857$$
+$$
+\eskmf{t} = \prod_{j: t_j \le t}\paren{1 - \frac{d_j}{\nobs_j}} % <!-- check-macro-expansions: allow: one minus an estimated hazard, not a deviation -->
+$$ {#eq-midterm-2-km}
+
+At $t = 10$, the [Kaplan-Meier estimate](#def-KM-estimator) is:
+
+$$
+\ba
+\eskmf{10} &= 1 - \frac{1}{7}
+\\ &= 0.857
+\ea
+$$ {#eq-midterm-2-km-10}
 
 The two [estimators](@sds:def-estimator) are close but **not** the same.
 For every $t$, $\esnaaf{t} \ge \eskmf{t}$.
@@ -172,20 +181,21 @@ or reporting $\ecuhaz$ where $\esnaa$ was asked for, loses credit.
 
 ## Common mistake
 
-For $\hat S(17)$, looking at the row for $t = 18$ (the next event *after* 17),
+For $\esurv(17)$, looking at the [row](@lads:def-matrix-row) for $t = 18$ (the next [event](#def-outcome-event) *after* 17),
 or interpolating between rows. Some answers gave only a verbal description
 ("it's flat there") without the numeric value.
 :::
 
 ::: {.solution}
-$\hat S(t)$ is a **right-continuous step function**: it only changes at observed
-event times and stays flat in between. To evaluate it at $t = 17$, find the
+$\esurv(t)$ is a right-continuous [step function](https://en.wikipedia.org/wiki/Step_function):
+it only changes at [observed](@pds:def-realization)
+[event times](#def-time-to-event) and stays flat in between. <!-- check-term-links: allow: a flat curve here is constant, not a flat of a vector space -->
+To evaluate it at $t = 17$, find the
 **most recent event time at or before 17**, which is $t = 14$ (the subsequent
-$t = 15^+$ is a censoring, not an event, so the curve does not step there). So:
+$t = 15^+$ is a [censoring](#def-right-censor), not an [event](#def-outcome-event), so the curve does not step there).
 
-$$\eskmf{17} = \eskmf{14} = 0.714,
-\qquad
-\esnaaf{17} = \esnaaf{14} = 0.734$$
+- The [Kaplan-Meier estimate](#def-KM-estimator) at 17 months is $\eskmf{14} = 0.714$.
+- The [Nelson-Aalen estimate](#def-na-surv-est) at 17 months is $\esnaaf{14} = 0.734$.
 
 Give the actual numbers, not just "it's flat."
 :::
@@ -199,8 +209,8 @@ Give the actual numbers, not just "it's flat."
 ## Common mistake
 
 Estimating the median by fitting an [exponential](@pds:def-exponential) model
-($\hat\lambda = \text{events} / \text{total follow-up}$, then
-$\eE{T} = 1/\hat\lambda$).
+($\erate = \text{events} / \text{total follow-up}$, then
+$\eE{T} = 1/\erate$).
 That computes an exponential-model
 **mean**, not the nonparametric **median**, and answers a different question.
 A second error was reading the median off the wrong curve or the wrong row.
@@ -210,7 +220,7 @@ A second error was reading the median off the wrong curve or the wrong row.
 The median survival time is the smallest $t$ at which the estimated survival
 curve drops to (or below) $0.5$:
 
-$$\hat t_{\text{median}} = \min\{t : \hat S(t) \le 0.5\}$$
+$$\est{t}_{\text{med}} = \min\cb{t : \esurv(t) \le 0.5}$$ {#eq-midterm-2-median}
 
 Reading from @tbl-km-na:
 
@@ -244,7 +254,7 @@ from the analysis entirely.
 :::
 
 ::: {.solution}
-A censored subject contributes to the **[risk-set](#def-risk-set) denominators** ($n_j$) for
+A [censored](#def-right-censor) subject contributes to the [risk-set](#def-risk-set) [**denominators**](@mds:def-denominator) ($\nobs_j$) for
 every event time up to and including their censoring time, because we know they
 survived event-free until then. They **never** contribute to an event
 **numerator** ($d_j$), because no event was observed for them.
@@ -259,6 +269,8 @@ from censored subjects instead of discarding them.
 
 # Part 2: Cox proportional hazards models {#sec-part2}
 
+<!-- check-literal-math-letters: ignore-file: this page keeps the letters that the exam gives its covariates (L, H, A, P, B, C) -->
+
 @tbl-midterm-2-cox has the [fitted model](@sds:def-fitted-model) from the exam.
 The primary [exposure](@pds:def-exposure) is
 baseline smoking category (nonsmoker = reference, light smoker $L=1$, heavy
@@ -268,13 +280,20 @@ overweight ($B$), and high cholesterol ($C$).
 {{< include _subfiles/intro-to-survival-analysis/_tbl-midterm-2-cox.qmd >}}
 
 The exam also provided the estimated [covariance matrix](@pds:def-cov-vec-x) of the coefficient
-estimates (on the $\log(HR)$ scale). The relevant entries are:
+[estimates](@sds:def-estimate), which are [logarithms](@mds:def-natural-log) of [hazard ratios](#def-hazard-ratio).
+Let $\hazratio$ [denote](@mcs:def-denotes) a hazard ratio,
+and let $\ehazratio$ denote its estimate.
+The relevant entries are:
 
-$$\V(\hat\beta_L) = 0.024840,
-\quad
-\V(\hat\beta_H) = 0.021905,
-\quad
-\Covt(\hat\beta_L, \hat\beta_H) = 0.010504$$
+$$
+\ba
+\eVar{\ecoef{L}} &= 0.024840 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\\
+\eVar{\ecoef{H}} &= 0.021905 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\\
+\eCovt\paren{\ecoef{L}, \ecoef{H}} &= 0.010504 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\ea
+$$ {#eq-midterm-2-cov-entries}
 
 ## Writing the model: name every assumption and show where it is used {#sec-write-model}
 
@@ -300,54 +319,114 @@ Several patterns lost the most points here:
 :::
 
 ::: {.solution}
-A full-credit answer connects the likelihood to the linear predictor through a
-chain of named components and assumptions. Using
-$\tilde X = (L, H, A, P, B, C)$:
+A full-credit answer connects the [likelihood](@sds:def-lik) to the [linear predictor](#def-linear-predictor) through a
+chain of named components and assumptions. <!-- check-term-links: allow: these components are parts of the answer, not of a vector -->
+Let $\vX = (L, H, A, P, B, C)$ be the [vector](@lads:def-column-vector) of [covariates](@sds:def-covariate).
 
-**Joint likelihood of the data set:**
-$$\Lik \eqdef \p(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)$$
+**Likelihood of the [data set](@sds:def-data-set):**
 
-**Marginal likelihood contribution of observation $i$:**
-$$\Lik_i \eqdef \p(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)$$
+$$\Lik \eqdef \condp{\vY = \vy, \vD = \vd}{\mX = \mx} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+$$ {#eq-midterm-2-joint-lik}
+
+**[Likelihood factor](@sds:def-lik-factor) of [observation](@sds:def-observation) $i$:**
+
+$$\Lik_i \eqdef \condp{\Outvar_i = \outvar_i, D_i = d_i}{\vX_i = \vx_i} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+$$ {#eq-midterm-2-lik-factor}
 
 ***[Independent](@pds:def-indpt)-observations assumption*** (used to factor the likelihood):
-$$\Lik = \prod_{i=1}^n \Lik_i$$
 
-***[Non-informative censoring](#def-noninformative-censoring) assumption*** (used so each contribution reduces to
-survival and hazard terms): $T_i \indpt C_i \mid \tilde X_i$, giving
-$$\Lik_i \propto \sb{\f(y_i \mid \tilde x_i)}^{d_i}
-\sb{\surv(y_i \mid \tilde x_i)}^{1 - d_i}
-= \surv(y_i \mid \tilde x_i)\cdot\sb{\haz(y_i \mid \tilde x_i)}^{d_i}$$
+$$\Lik = \prodto{i}{\nobs} \Lik_i$$ {#eq-midterm-2-independence}
+
+***[Non-informative censoring](#def-noninformative-censoring) assumption***, $T_i \ind C_i \given \vX_i$ <!-- check-term-links: allow: the bold is emphasis, not a new term -->
+(used so each factor reduces to [survival](#def-surv-fn) and [hazard](#def-hazard) terms):
+
+$$
+\ba
+\Lik_i
+&\propto \sb{\condpdf{\outvar_i}{\vx_i}}^{d_i} \cd \sb{\condsurvf{\outvar_i}{\vx_i}}^{1 - d_i}
+\\ &\quad \text{(censored-data likelihood)}
+\\
+&= \condsurvf{\outvar_i}{\vx_i} \cd \sb{\condhaz{\outvar_i}{\vx_i}}^{d_i}
+\\ &\quad \text{(the density is the hazard times the survival function)}
+\ea
+$$ {#eq-midterm-2-censored-lik}
 
 **Distribution functions** (define each one):
 
-$$\surv(t \mid \tilde x) \eqdef \P(T > t \mid \tilde X = \tilde x) = \exp{-\cumhaz(t \mid \tilde x)}$$
+- [Survival function](#def-surv-fn):
 
-$$\f(t \mid \tilde x) \eqdef \haz(t \mid \tilde x)\,\surv(t \mid \tilde x)$$
+  $$
+  \ba
+  \condsurvf{t}{\vx} &\eqdef \condPr{T > t}{\vX = \vx} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+  \\
+  &= \expf{-\condcuhaz{t}{\vx}}
+  \ea
+  $$ {#eq-midterm-2-surv}
 
-$$\haz(t \mid \tilde x) \eqdef \p(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\f(t \mid \tilde x)}{\surv(t \mid \tilde x)}$$
+- [Density function](@pds:def-pdf):
 
-$$\cumhaz(t \mid \tilde x) \eqdef \int_0^t \haz(u \mid \tilde x)\,du = -\log\surv(t \mid \tilde x)$$
+  $$
+  \ba
+  \condpdf{t}{\vx} &\eqdef \condp{T = t}{\vX = \vx} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+  \\
+  &= \condhaz{t}{\vx} \cd \condsurvf{t}{\vx}
+  \ea
+  $$ {#eq-midterm-2-density}
 
-$$\loghaz(t \mid \tilde x) \eqdef \log\haz(t \mid \tilde x)$$
+- [Hazard function](#def-hazard):
+
+  $$
+  \ba
+  \condhaz{t}{\vx} &\eqdef \condp{T = t}{T \ge t, \vX = \vx} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+  \\
+  &= \frac{\condpdf{t}{\vx}}{\condsurvf{t}{\vx}}
+  \ea
+  $$ {#eq-midterm-2-hazard}
+
+- [Cumulative hazard function](#def-cuhaz):
+
+  $$
+  \ba
+  \condcuhaz{t}{\vx} &\eqdef \int_{u=0}^t \condhaz{u}{\vx}\,du % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+  \\
+  &= -\logf{\condsurvf{t}{\vx}}
+  \ea
+  $$ {#eq-midterm-2-cuhaz}
+
+- [Log-hazard function](#def-loghaz):
+
+  $$\condloghaz{t}{\vx} \eqdef \logf{\condhaz{t}{\vx}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+  $$ {#eq-midterm-2-loghaz}
 
 ***[Proportional-hazards](#def-pha) assumption*** (used to split the hazard into a baseline
 that depends only on time and a factor that depends only on covariates):
 
-<!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
-$$\condhaz{t}{\tilde x} = \basehazf{t}\cdot\theta(\tilde x)$$ {#eq-midterm-2-pha}
+$$\condhaz{t}{\vx} = \basehazf{t} \cd \hazfactorf{\vx}$$ {#eq-midterm-2-pha}
 
 where $\basehazf{t}$ is the **unspecified** [baseline hazard](#def-base-hazard). <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 
-***Logarithmic-[link](Intro-to-GLMs.qmd#sec-why-link) assumption*** (used to make the covariate factor a function
+***Logarithmic-[link](#def-link-function) assumption*** (used to make the covariate factor a [function](@mcs:def-function)
 of a linear predictor):
-<!-- check-literal-math-letters: allow: this page keeps the exam's symbols for the covariates and the covariate factor -->
-$$\condloghaz{t}{\tilde x} = \baseloghazf{t} + \Delta\loghaz(\tilde x), \qquad \theta(\tilde x) = \exp{\Delta\loghaz(\tilde x)}$$ {#eq-midterm-2-log-link}
+
+$$
+\ba
+\condloghaz{t}{\vx} &= \baseloghazf{t} + \diffloghaz\paren{\vx}
+\\
+\hazfactorf{\vx} &= \expf{\diffloghaz\paren{\vx}}
+\ea
+$$ {#eq-midterm-2-log-link}
 
 ***Linear functional-form assumption*** (used to write the covariate term as a
 [linear combination](@lads:def-linear-combination)):
-$$\Delta\loghaz(\tilde x) = \tilde x \cdot \tilde\beta
-= \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
+
+$$
+\ba
+\diffloghaz\paren{\vx}
+&= \dprodf{\vx}{\vb}
+\\
+&= \coef{L} l + \coef{H} h + \coef{A} a + \coef{P} p + \coef{B} b + \coef{C} c
+\ea
+$$ {#eq-midterm-2-functional-form}
 
 Notice that the baseline hazard $\basehazf{t}$ is carried along symbolically the
 whole time --- we never assume a shape for it.
@@ -379,12 +458,12 @@ For the smoking effect in @tbl-midterm-2-cox:
 
 > Adjusting for age, behavior pattern, overweight, and cholesterol, **light
 > smokers** had an estimated hazard of incident CHD about **43% higher** than
-> **nonsmokers** ($\widehat{HR} = 1.43$);
+> **nonsmokers** ($\ehazratio = 1.43$) <!-- check-term-links: allow: the bold is emphasis, not a new term -->;
 > this hazard ratio is statistically significant at
 > the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
 >
 > **Heavy smokers** had an estimated hazard about **118% higher** (roughly
-> double; $\widehat{HR} = 2.18$) than nonsmokers, also adjusting for the other
+> double; $\ehazratio = 2.18$) than nonsmokers, also adjusting for the other
 > covariates;
 > this hazard ratio is highly significant ($p < 0.001$, CI $(1.63, 2.91)$).
 
@@ -411,20 +490,33 @@ table reporting the HR per **decade**), the errors were:
 :::
 
 ::: {.solution}
-On the **log** scale, the effect is linear: a change of $c$ units multiplies the
-[log-hazard](#def-loghaz) by $c \cdot \beta$.
-So the hazard ratio for a $c$-unit change is
+The effect is linear for the [logarithm](@mds:def-natural-log) of the [hazard](#def-hazard):
+a change of $c$ units in age adds $c \coef{A}$ to the [log-hazard](#def-loghaz).
+So the [hazard ratio](#def-hazard-ratio) for a $c$-unit change is a [power](@mds:def-power) of the hazard ratio $\expf{\coef{A}}$ for one unit:
 
-$$HR(c) = \exp{c\,\beta} = \paren{\exp{\beta}}^c = HR^{\,c}$$
+$$\expf{c \coef{A}} = \paren{\expf{\coef{A}}}^c$$ {#eq-midterm-2-hr-power}
 
-A 7.5-year increase is $c = 0.75$ decades, and the per-decade
-$\widehat{HR} = 1.94$ (i.e. $\hat\beta_A = \log 1.94 = 0.66$):
+A 7.5-year increase is $c = 0.75$ decades,
+and the [estimate](@sds:def-estimate) of the hazard ratio for one decade is $\expf{\ecoef{A}} = 1.94$
+(so $\ecoef{A} = \logf{1.94} \approx 0.66$):
 
-$$\widehat{HR}(0.75) = 1.94^{\,0.75} = \exp{0.75 \times 0.66} = \exp{0.495} = 1.64$$
+$$
+\ba
+\expf{0.75 \ecoef{A}}
+&= \paren{\expf{\ecoef{A}}}^{0.75}
+&& \text{(power of an exponential)}
+\\
+&= 1.94^{0.75}
+&& \text{(substitute the estimate)}
+\\
+&\approx 1.64
+&& \text{(evaluate)}
+\ea
+$$ {#eq-midterm-2-hr-75}
 
-So a 7.5-year-older man has about **64% higher** estimated hazard of CHD, all
-else equal. The operation is **exponentiation** ($HR^{0.75}$), not
-multiplication.
+According to @eq-midterm-2-hr-75, a 7.5-year-older man has about **64% higher** [estimated hazard](@sds:def-estimate) of CHD, all
+else equal.
+The operation is **exponentiation** ($\ehazratio^{0.75}$), not multiplication. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 :::
 
 ## Comparing two coefficients: variance of a *difference* {#sec-wald}
@@ -449,19 +541,29 @@ $H_0: \beta_H = \beta_L$, the [standard error](@sds:def-SE) of $\hat\beta_H - \h
 :::
 
 ::: {.solution}
-Work on the $\log(HR)$ (coefficient) scale, where the estimates are
+Work on the scale of the [coefficients](#def-linear-predictor), $\logf{\hazratio}$, <!-- check-term-links: allow: a scale here is the units of a quantity, not a scale parameter -->
+where the [estimates](@sds:def-estimate) are
 approximately [normal](@pds:def-normal).
 The point estimate of the difference is
 
-$$\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42$$
+$$
+\ba
+\ecoef{H} - \ecoef{L}
+&= 0.78 - 0.36
+\\
+&= 0.42 % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+\ea
+$$ {#eq-midterm-2-diff}
 
-The variance of a **difference** of two estimates uses **all three** relevant
+The [variance of a **difference**](@pds:thm-var-lincom) of two estimates uses **all three** relevant
 entries of the [covariance matrix](@pds:def-cov-vec-x):
 
-$$\V(\hat\beta_H - \hat\beta_L)
-= \V(\hat\beta_H) + \V(\hat\beta_L) - 2\,\Covt(\hat\beta_H, \hat\beta_L)$$
+$$
+\eVar{\ecoef{H} - \ecoef{L}}
+= \eVar{\ecoef{H}} + \eVar{\ecoef{L}} - 2 \eCovt\paren{\ecoef{H}, \ecoef{L}}
+$$ {#eq-midterm-2-var-diff}
 
-The $-2\,\Covt$ term is essential --- its sign is **minus** for a difference.
+The covariance term $-2 \eCovt\paren{\ecoef{H}, \ecoef{L}}$ is essential --- its sign is **minus** for a difference. <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 Plugging in:
 
 ```{r}
@@ -486,8 +588,9 @@ the other covariates constant.
 
 ::: {.callout-note}
 Compare with the **naive** standard error that ignores the covariance,
-$\sqrt{\V(\hat\beta_H) + \V(\hat\beta_L)} = 0.216$. Because $\hat\beta_H$ and
-$\hat\beta_L$ are *positively* [correlated](@pds:def-correlation), subtracting $2\,\Covt$ makes the
+$\sqrt{\eVar{\ecoef{H}} + \eVar{\ecoef{L}}} = 0.216$.
+Because $\ecoef{H}$ and $\ecoef{L}$ are *positively* [correlated](@pds:def-correlation),
+subtracting $2 \eCovt\paren{\ecoef{H}, \ecoef{L}}$ makes the
 correct SE (0.160) **smaller**, which sharpens the test. Using a single
 covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
 :::
@@ -502,7 +605,7 @@ covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
 ## Common mistake
 
 - Forming the interval directly on the HR scale,
-  $\widehat{HR} \pm 1.96 \cdot \text{SE}$ (e.g. $1.52 \pm 0.31$), instead of on
+  $\ehazratio \pm 1.96 \cd \eSE$ (e.g. $1.52 \pm 0.31$), instead of on
   the log scale.
 - Building the log-scale interval correctly but **never exponentiating**, then
   reporting a log-scale interval as if it were the HR (sometimes even declaring
@@ -512,13 +615,19 @@ covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
 
 ::: {.solution}
 A hazard ratio is positive and its sampling distribution is skewed, so the
-symmetric normal approximation is applied to $\log(HR)$, and the endpoints are
+symmetric [normal](@pds:def-normal) approximation is applied to $\logf{\hazratio}$, and the [endpoints](@mcs:def-interval) are <!-- check-term-links: allow: a symmetric distribution, not a symmetric matrix -->
 **then** exponentiated. For the heavy-vs-light comparison
-($\widehat\Delta = 0.42$, $\text{SE} = 0.160$):
+($\ecoef{H} - \ecoef{L} = 0.42$, with [standard error](@sds:def-SE) $0.160$): <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
 
-$$\text{log-scale CI:}\quad 0.42 \pm 1.96\times 0.160 = (0.106,\ 0.734)$$
+- log-scale [confidence interval](@sds:def-confidence-interval):
 
-$$\text{HR CI:}\quad \paren{e^{0.106},\ e^{0.734}} = (1.11,\ 2.08)$$
+  $$
+  0.42 \pm 1.96 \cd 0.160 = \paren{0.106, 0.734} % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+  $$ {#eq-midterm-2-log-ci}
+
+- [hazard ratio](#def-hazard-ratio) confidence interval:
+
+  $$\paren{\e{0.106}, \e{0.734}} = \paren{1.11, 2.08}$$ {#eq-midterm-2-hr-ci}
 
 ```{r}
 #| label: ci-hr
@@ -527,8 +636,16 @@ se  <- sqrt(0.021905 + 0.024840 - 2 * 0.010504)
 exp(est + c(-1, 1) * 1.96 * se) |> round(2)
 ```
 
-The point estimate is $\widehat{HR} = e^{0.42} = 1.52$, and the 95% CI
-$(1.11, 2.08)$ **excludes 1**, consistent with the significant Wald test in
+The [estimate](@sds:def-estimate) of the hazard ratio is
+
+$$
+\ba
+\ehazratio &= \e{0.42} % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+\\ &= 1.52
+\ea
+$$ {#eq-midterm-2-hr-point}
+
+The 95% CI $(1.11, 2.08)$ **excludes 1**, consistent with the significant Wald test in <!-- check-term-links: allow: the bold is emphasis, not a new term -->
 @sec-wald. Always exponentiate the endpoints, and check that your CI and your
 hypothesis test agree.
 :::
@@ -543,13 +660,13 @@ hypothesis test agree.
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
 | 2 | 1.1 | [Nelson-Aalen](#def-na-cuhaz-est) (@sec-na-exp) | [Sum](@mds:def-summation) [hazards](#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
-| 3 | 1.3 | Reading $\hat S(t)$ (@sec-step-function) | Step function: use the most recent event time $\le t$; give the number. |
-| 4 | 1.4 | Median survival (@sec-median) | First $t$ with $\hat S(t) \le 0.5$ --- not a mean, not an exponential fit. |
+| 3 | 1.3 | Reading $\esurv(t)$ (@sec-step-function) | [Step function](https://en.wikipedia.org/wiki/Step_function): use the most recent [event time](#def-time-to-event) $\le t$; give the number. |
+| 4 | 1.4 | [Median survival](#def-median-survival) (@sec-median) | First $t$ with $\esurv(t) \le 0.5$ --- not a mean, not an [exponential](@pds:def-exponential) fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |
 | 6 | 2.1 | Writing the model (@sec-write-model) | Name **and** apply every assumption; baseline hazard stays unspecified. |
 | 7 | 2.2 | Interpreting an HR (@sec-interpret) | Magnitude + reference + adjustment + significance; HR $\ne$ risk/odds. |
-| 8 | 2.3 | HR for a non-unit change (@sec-hr-multiunit) | $HR^{\,c} = \exp{c\beta}$ --- exponentiate, don't multiply. |
-| 9 | 2.4 | Comparing two coefficients (@sec-wald) | $\V(\hat\beta_H - \hat\beta_L) = \V_H + \V_L - 2\,\Covt$. |
+| 8 | 2.3 | HR for a non-unit change (@sec-hr-multiunit) | $\expf{c \coef{A}} = \paren{\expf{\coef{A}}}^c$ --- [exponentiate](@mds:def-exponential-function), don't multiply. |
+| 9 | 2.4 | Comparing two [coefficients](#def-linear-predictor) (@sec-wald) | $\eVar{\ecoef{H} - \ecoef{L}} = \eVar{\ecoef{H}} + \eVar{\ecoef{L}} - 2 \eCovt\paren{\ecoef{H}, \ecoef{L}}$ |
 | 10 | 2.5 | CI for an HR (@sec-ci-hr) | Build on the log scale, then exponentiate the endpoints. |
 
 The most common mistakes on the exam, with the question each one came from.
