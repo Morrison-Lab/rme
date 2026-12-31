@@ -14,10 +14,12 @@ $$
 \frac{\frac{\RSS}{8} \paren{\frac{1}{5} + \frac{1}{5}}}{\frac{2 \RSS}{18} \paren{\frac{1}{10} + \frac{1}{10}}}
 &= \frac{\frac{\RSS}{8} \cdot \frac{2}{5}}{\frac{2 \RSS}{18} \cdot \frac{1}{5}}
 \\ &\quad \text{(add the fractions)}
-\\ &= \frac{\frac{1}{8} \cdot 2}{\frac{2}{18}}
+\\ &= \frac{\frac{2}{8}}{\frac{2}{18}}
 \\ &\quad \text{(divide by } \RSS / 5 \text{)}
+\\ &= \frac{\frac{1}{8}}{\frac{1}{18}}
+\\ &\quad \text{(divide by 2)}
 \\ &= \frac{18}{8}
-\\ &\quad \text{(simplify)}
+\\ &\quad \text{(multiply by 18)}
 \ea
 $$ {#eq-copied-t-test}
 

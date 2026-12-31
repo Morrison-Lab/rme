@@ -19,8 +19,8 @@ At each failure time $t_i$,
 the copied [data set](@sds:def-data-set) has $m d_i$ failures and the [risk-set score total](#def-ph-risk-set-score) $m S_i$.
 Each subject in the set of failures $D_i$ appears $m$ times.
 
-First, we write the [log-likelihood](@sds:def-loglik) of the copied data set
-with the formula of [Breslow's partial likelihood](#def-breslow-ties):
+First, we write the [log-likelihood](@sds:def-loglik) of the copied data set,
+which is the [logarithm](@mds:def-natural-log) of [Breslow's partial likelihood](#def-breslow-ties):
 
 $$
 \ba
