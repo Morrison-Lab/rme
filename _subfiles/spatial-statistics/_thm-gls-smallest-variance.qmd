@@ -1,0 +1,171 @@
+:::{#thm-gls-smallest-variance}
+#### No linear unbiased estimator has a smaller variance than generalized least squares
+
+Suppose that the [covariance matrix](@pds:def-cov-vec-x) $\covmat$ of the [errors](@pds:def-deviation-pop-mean) $\vNoise$ in @def-gls is known.
+Let $\vxs$ be a constant [vector](@lads:def-column-vector) with $p + 1$ entries,
+such as the [covariate pattern](@sds:def-covariate-pattern) of one person.
+Let $\vw$ be a constant vector with $\nobs$ entries.
+Suppose that the [linear combination](@lads:def-linear-combination) $\dprod{\vw}{\vOutvar}$ of the [outcomes](#def-outcome) is an [unbiased estimator](@sds:def-unbiased) of $\dprod{\vxs}{\vb}$ for every value of $\vb$.
+Then the [variance](@pds:def-variance) of that [estimator](@sds:def-estimator) is at least the variance of the [generalized least squares](#def-gls) estimator:
+
+$$
+\Var{\dprod{\vw}{\vOutvar}} \ge \Var{\dprod{\vxs}{\evb_{\text{GLS}}}}
+$$ {#eq-gls-smallest-variance}
+
+For [uncorrelated](@pds:def-uncorrelated) errors with equal variances,
+this [result](@mcs:def-theorem) is the Gauss-Markov [theorem](@mcs:def-theorem)
+[@wood2017generalized, p. 18].
+
+:::
+
+::: proof
+
+First use the [unbiasedness](@sds:def-unbiased) of $\dprod{\vw}{\vOutvar}$.
+The [mean](@pds:def-expectation) of this [estimator](@sds:def-estimator) is:
+
+$$
+\ba
+\E{\dprod{\vw}{\vOutvar}}
+&= \dprod{\vw}{\E{\vOutvar}}
+&& \text{(}\vw \text{ is constant)}
+\\ &= \dprod{\vw}{\paren{\mX \vb}}
+&& \text{(mean of the outcomes)}
+\\ &= \tprod{\vw}{\paren{\mX \vb}}
+&& \text{(write as a matrix product)}
+\\ &= \paren{\tprod{\vw}{\mX}} \vb % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(regroup)}
+\\ &= \tp{\paren{\tprod{\mX}{\vw}}} \vb
+&& \text{(transpose of a product)}
+\\ &= \dprod{\paren{\tprod{\mX}{\vw}}}{\vb}
+&& \text{(write as a dot product)}
+\ea
+$$ {#eq-prf-gls-smallest-mean}
+
+The mean equals $\dprod{\vxs}{\vb}$ for every $\vb$.
+Two [vectors](@lads:def-column-vector) that have the same [dot product](@lads:def-dot-product) with every $\vb$ are equal,
+so:
+
+$$
+\dims{\tprod{\mX}{\vw}}{(p+1) \times 1} = \dims{\vxs}{(p+1) \times 1}
+$$ {#eq-prf-gls-smallest-unbiased}
+
+Next write the [generalized least squares](#def-gls) estimator as a [linear combination](@lads:def-linear-combination) of the [outcomes](#def-outcome) too.
+Take the [matrices](@lads:def-matrix) $\matr{M}$ and $\matr{A}$ from @eq-prf-gls-cov-names,
+so that $\evb_{\text{GLS}} = \matr{A} \vOutvar$.
+Let $\va$ [denote](@mcs:def-denotes) the weights of that linear combination,
+and let $\vd$ denote the [difference between](@mds:def-signed-difference) the two vectors of weights:
+
+$$
+\ba
+\dims{\va}{\nobs \times 1} &\eqdef \tprod{\matr{A}}{\vxs}
+\\ \dims{\vd}{\nobs \times 1} &\eqdef \vw - \va
+\ea
+$$ {#eq-prf-gls-smallest-names}
+
+Then:
+
+$$
+\ba
+\dprod{\vxs}{\evb_{\text{GLS}}}
+&= \bform{\matr{A}}{\paren{\vxs}}{\vOutvar}
+&& \text{(write as a matrix product)}
+\\ &= \tp{\paren{\tprod{\matr{A}}{\vxs}}} \vOutvar
+&& \text{(transpose of a product)}
+\\ &= \tprod{\va}{\vOutvar}
+&& \text{(definition of } \va \text{)}
+\\ &= \dprod{\va}{\vOutvar}
+&& \text{(write as a dot product)}
+\ea
+$$ {#eq-prf-gls-smallest-lincom}
+
+@eq-prf-gls-cov-transpose gives the [transpose](@lads:def-transpose) of $\matr{A}$.
+Substitute it into the [definition of](@mcs:def-definition) $\va$:
+
+$$
+\va = \invn{\covmat} \mX \invn{\matr{M}} \vxs
+$$ {#eq-prf-gls-smallest-weights}
+
+The vector $\va$ satisfies the same equation as $\vw$:
+
+$$
+\ba
+\tprod{\mX}{\va}
+&= \tp{\mX} \invn{\covmat} \mX \invn{\matr{M}} \vxs % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(substitute } \va \text{)}
+\\ &= \matr{M} \invn{\matr{M}} \vxs
+&& \text{(definition of } \matr{M} \text{)}
+\\ &= \idmat_{p+1} \vxs
+&& \text{(matrix times its inverse)}
+\\ &= \vxs
+&& \text{(identity matrix)}
+\ea
+$$ {#eq-prf-gls-smallest-a}
+
+@eq-prf-gls-smallest-unbiased and @eq-prf-gls-smallest-a then give:
+
+$$
+\ba
+\tprod{\mX}{\vd}
+&= \tprod{\mX}{\paren{\vw - \va}}
+&& \text{(definition of } \vd \text{)}
+\\ &= \tprod{\mX}{\vw} - \tprod{\mX}{\va}
+&& \text{(distribute)}
+\\ &= \vxs - \vxs
+&& \text{(substitute both)}
+\\ &= \mathbf{0}_{(p+1) \times 1}
+&& \text{(subtract)}
+\ea
+$$ {#eq-prf-gls-smallest-d}
+
+The product $\bform{\covmat}{\vd}{\va}$ is therefore 0:
+
+$$
+\ba
+\bform{\covmat}{\vd}{\va}
+&= \tp{\vd} \covmat \invn{\covmat} \mX \invn{\matr{M}} \vxs % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(substitute } \va \text{)}
+\\ &= \tp{\vd} \idmat_{\nobs} \mX \invn{\matr{M}} \vxs % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(matrix times its inverse)}
+\\ &= \tp{\vd} \mX \invn{\matr{M}} \vxs % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(identity matrix)}
+\\ &= \tp{\paren{\tprod{\mX}{\vd}}} \invn{\matr{M}} \vxs % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+&& \text{(transpose of a product)}
+\\ &= \mathbf{0}_{1 \times (p+1)} \invn{\matr{M}} \vxs
+&& \text{(substitute } \tprod{\mX}{\vd} \text{)}
+\\ &= 0
+&& \text{(multiply by zeros)}
+\ea
+$$ {#eq-prf-gls-smallest-cross}
+
+In other words,
+$\dprod{\vd}{\vOutvar}$ and the generalized least squares estimator are [uncorrelated](@pds:def-uncorrelated).
+
+Finally compare the two [variances](@pds:def-variance).
+The vector $\vw$ is the [sum](@mds:def-summation) of $\va$ and $\vd$, by the definition of $\vd$.
+The outcomes have the same [covariance matrix](@pds:def-cov-vec-x) as the [errors](@pds:def-deviation-pop-mean).
+The reason "variance of a linear combination" in the next display is a [theorem on the pds site](@pds:thm-var-lincom):
+
+$$
+\ba
+\Var{\dprod{\vw}{\vOutvar}}
+&= \qform{\covmat}{\vw}
+\\ &\quad \text{(variance of a linear combination)}
+\\ &= \qform{\covmat}{\paren{\va + \vd}}
+\\ &\quad \text{(substitute } \vw \text{)}
+\\ &= \qform{\covmat}{\va} + \bform{\covmat}{\va}{\vd} + \bform{\covmat}{\vd}{\va} + \qform{\covmat}{\vd}
+\\ &\quad \text{(expand the product)}
+\\ &= \qform{\covmat}{\va} + 2 \, \bform{\covmat}{\vd}{\va} + \qform{\covmat}{\vd}
+\\ &\quad \text{(} \covmat \text{ is symmetric, so the middle terms are equal)}
+\\ &= \qform{\covmat}{\va} + \qform{\covmat}{\vd}
+\\ &\quad \text{(the middle term is 0)}
+\\ &= \Var{\dprod{\va}{\vOutvar}} + \Var{\dprod{\vd}{\vOutvar}}
+\\ &\quad \text{(variance of a linear combination)}
+\\ &= \Var{\dprod{\vxs}{\evb_{\text{GLS}}}} + \Var{\dprod{\vd}{\vOutvar}}
+\\ &\quad \text{(} \va \text{ gives generalized least squares)}
+\ea
+$$ {#eq-prf-gls-smallest-sum}
+
+The last variance is at least 0,
+which gives @eq-gls-smallest-variance.
+
+:::

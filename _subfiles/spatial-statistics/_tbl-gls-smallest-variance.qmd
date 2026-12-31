@@ -1,0 +1,36 @@
+:::{#tbl-gls-smallest-variance}
+
+```{r}
+#| label: gls-smallest-variance
+#| code-fold: true
+average_se <- function(weights) {
+  variance <- t(weights) %*% covariance_correlated %*% weights
+  sqrt(variance[1, 1])
+}
+inverse_correlated <- solve(covariance_correlated)
+gls_weights <- rowSums(inverse_correlated) / sum(inverse_correlated)
+house_weights <- counties$houses / sum(counties$houses)
+equal_weights <- rep(1 / n_counties, times = n_counties)
+gls_mean <- sum(gls_weights * counties$log_radon)
+stopifnot(abs(gls_mean - coef(mean_correlated)[["(Intercept)"]]) < 1e-6)
+smallest_se <- average_se(gls_weights)
+houses_se <- average_se(house_weights)
+equal_se <- average_se(equal_weights)
+stopifnot(smallest_se < houses_se, smallest_se < equal_se)
+excess_houses <- houses_se / smallest_se - 1
+tibble::tribble(
+  ~Method, ~Mean, ~SE,
+  "Generalized least squares", gls_mean, smallest_se,
+  "Average weighted by houses", weighted_radon, houses_se,
+  "Average without weights", unweighted_radon, equal_se
+) |>
+  # adding 0 prints a tiny negative number as 0
+  dplyr::mutate(Mean = round(Mean, 6) + 0) |>
+  knitr::kable(digits = 4)
+```
+
+Three [averages](@lads:def-weighted-average) of the county radon values,
+in [natural log](@mds:def-natural-log) units,
+with their [standard errors](@sds:def-standard-error) (SE) under the [exponential correlation function](#def-exponential-correlation).
+
+:::

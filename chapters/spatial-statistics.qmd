@@ -182,6 +182,14 @@ more strongly for nearby places than for distant ones.
 
 {{< include _subfiles/spatial-statistics/_exm-gls-cov.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_thm-gls-smallest-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/spatial-statistics/_exm-gls-smallest-variance.qmd >}}
+
 # Explaining the pattern {#sec-explaining-the-pattern}
 
 A second way is to find out why nearby places are alike,

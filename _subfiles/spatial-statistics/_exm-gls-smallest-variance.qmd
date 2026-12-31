@@ -1,0 +1,24 @@
+:::{#exm-gls-smallest-variance}
+#### Three ways to average the counties
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+{{< include _subfiles/spatial-statistics/_tbl-gls-smallest-variance.qmd >}}
+
+Suppose that the county values have the [covariance matrix](@pds:def-cov-vec-x) that `gls()` [estimated](@sds:def-estimate) with the [exponential correlation function](#def-exponential-correlation) in @exm-gls-radon.
+Each method in @tbl-gls-smallest-variance is a [weighted average](@lads:def-weighted-average) of the county values,
+and its weights add up to 1.
+All three are therefore [unbiased](@sds:def-unbiased) for the mean that the counties share.
+
+- [Generalized least squares](#def-gls) has the smallest [standard error](@sds:def-standard-error),
+  as @thm-gls-smallest-variance says.
+- Weighting by houses would be the best choice if the county values were [uncorrelated](@pds:def-uncorrelated)
+  (@thm-gls-weighted-mean).
+  With this covariance matrix,
+  its standard error is `r sprintf("%.0f", 100 * excess_houses)`% larger than the smallest one.
+- The average without weights uses neither the numbers of houses nor the [correlations](@pds:def-correlation).
+
+@thm-gls-smallest-variance takes the covariance matrix as known,
+so this table leaves out the factor for an estimated [variance](@pds:def-variance) in @exm-gls-cov.
+
+:::
