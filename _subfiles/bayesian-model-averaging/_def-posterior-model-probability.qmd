@@ -5,9 +5,9 @@
 
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
-Let $M_1, \ldots, M_K$ be candidate models, with [prior](@sds:def-prior) [probabilities](@pds:def-probability) $\pf{M_k}$ that add up to 1.
+Let $M_1, \ldots, M_K$ be candidate models, with [prior probabilities](@pds:def-prior-probability) $\pf{M_k}$ that add up to 1.
 Let $\condp{\vy}{M_k}$ be the [marginal likelihood](@sds:def-marginal-likelihood) of the [observed](@pds:def-realization) [data](@sds:def-data-set) $\vy$ under model $M_k$.
-The **posterior model probability** of $M_k$ is the probability of that model given the data
+The **posterior model probability** of $M_k$ is the [probability](@pds:def-probability) of that model given the data
 [@dobson4e, {Section 14.8, p. 339}]:
 
 $$

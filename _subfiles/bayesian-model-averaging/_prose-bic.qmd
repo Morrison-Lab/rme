@@ -2,7 +2,7 @@
 
 Most [marginal likelihoods](@sds:def-marginal-likelihood) are hard to compute.
 The [Bayesian information criterion (BIC)](@sds:def-bic) gives a way around that work.
-When the models have equal [prior](@sds:def-prior) [probabilities](@pds:def-probability),
+When the models have equal [prior probabilities](@pds:def-prior-probability),
 a large-sample approximation to the [posterior model probability](#def-posterior-model-probability) is
 [@schwarz1978estimating;
 @dobson4e, {Section 14.8, p. 340}]

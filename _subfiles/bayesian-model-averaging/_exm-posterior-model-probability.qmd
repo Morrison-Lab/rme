@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-two-marginal-likelihoods}
 
-Give each model the prior probability 0.5.
+Give each model the [prior probability](@pds:def-prior-probability) 0.5.
 
 ```{r}
 #| label: two-model-probabilities

@@ -128,7 +128,7 @@ density_parts |>
   )
 ```
 
-The averaged [posterior](@sds:def-posterior) [density](@pds:def-pdf) (thick black)
+The averaged [posterior density](@sds:def-posterior) (thick black)
 and its eight parts (blue).
 Each part is the posterior density in one model times the weight of that model.
 

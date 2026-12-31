@@ -7,4 +7,4 @@ and weights each model by its [posterior probability](#def-posterior-model-proba
 
 This page starts with the [probability](@pds:def-probability) of a model.
 It then averages over models.
-Averaging is an alternative to the methods on the [Predictor Selection](predictor-selection.qmd) page, which choose a single model.
+The methods on the [Predictor Selection](predictor-selection.qmd) page choose a single model instead.
