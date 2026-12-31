@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 13:36:28 (UTC)
+Last modified: 2026-12-31: 14:13:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 852 labeled definitions and results in the notes. They use 45 prerequisites from other sites, and there are 2176 direct dependency links in all.
+There are 852 labeled definitions and results in the notes. They use 37 prerequisites from other sites, and there are 2165 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -510,7 +510,6 @@ There are 852 labeled definitions and results in the notes. They use 45 prerequi
 > | [The Weibull survival function is the exponential of a negative power of time](../chapters/parametric-survival-models.llms.md#thm-weibull-survfn) | Theorem | rme | 2 | 4 |
 > | [Log-hazard function, log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) | Definition | rme | 2 | 4 |
 > | [Given one case per set, the case probabilities don’t depend on the set intercept term](../chapters/study-designs.llms.md#thm-matched-set-prob) | Theorem | rme | 2 | 4 |
-> | [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 3 | 4 |
 > | [blocked path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) | Definition | cie | 1 | 3 |
 > | [dag](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) | Definition | cie | 3 | 3 |
 > | [backdoor path](https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path) | Definition | cie | 1 | 3 |
@@ -556,11 +555,10 @@ There are 852 labeled definitions and results in the notes. They use 45 prerequi
 > | [The difference in log-hazards is the log of the hazard ratio](../chapters/proportional-hazards-models.llms.md#thm-diff-loghaz) | Theorem | rme | 2 | 3 |
 > | [Generalized least squares, GLS](../chapters/spatial-statistics.llms.md#def-gls) | Definition | rme | 3 | 3 |
 > | [Conditional likelihood for matched sets](../chapters/study-designs.llms.md#def-matched-conditional-lik) | Definition | rme | 2 | 3 |
-> | [ols](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | Definition | sds | 1 | 3 |
 > | [r squared](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) | Definition | sds | 1 | 3 |
-> | [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | Definition | sds | 2 | 3 |
+> | [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 2 | 3 |
+> | [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | Definition | sds | 1 | 3 |
 > | [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) | Definition | mds | 2 | 2 |
-> | [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) | Definition | mds | 2 | 2 |
 > | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | Definition | pds | 1 | 2 |
 > | [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) | Definition | pds | 2 | 2 |
 > | [Aalen estimator](../chapters/additive-hazards-models.llms.md#def-aalen-est) | Definition | rme | 2 | 2 |
@@ -644,11 +642,9 @@ There are 852 labeled definitions and results in the notes. They use 45 prerequi
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
 > | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
-> | [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) | Definition | mds | 1 | 1 |
 > | [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) | Definition | mds | 1 | 1 |
-> | [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) | Definition | pds | 1 | 1 |
+> | [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) | Definition | mds | 1 | 1 |
 > | [cov](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) | Definition | pds | 1 | 1 |
-> | [deviation pop mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) | Definition | pds | 1 | 1 |
 > | [sd](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) | Definition | pds | 1 | 1 |
 > | [LASSO estimate](../chapters/automated-predictor-selection.llms.md#def-lasso) | Definition | rme | 1 | 1 |
 > | [Prediction sum of squares (predicted residual sum of squares, PRESS)](../chapters/automated-predictor-selection.llms.md#def-press) | Definition | rme | 1 | 1 |
@@ -797,12 +793,8 @@ There are 852 labeled definitions and results in the notes. They use 45 prerequi
 > | [The conditional odds ratio for matched pairs is a ratio of discordant pairs](../chapters/study-designs.llms.md#thm-matched-pairs-or) | Theorem | rme | 1 | 1 |
 > | [The odds ratio in a sample is the population odds ratio times a sampling factor](../chapters/study-designs.llms.md#thm-or-sampled) | Theorem | rme | 1 | 1 |
 > | [Prevalence odds are the rate of new cases times the mean duration](../chapters/study-designs.llms.md#thm-prevalence-odds) | Theorem | rme | 1 | 1 |
-> | [rss](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) | Definition | sds | 1 | 1 |
-> | [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) | Definition | sds | 1 | 1 |
 > | [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) | Definition | sds | 1 | 1 |
-> | [chi square dist](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) | Definition | sds | 1 | 1 |
 > | [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) | Definition | sds | 1 | 1 |
-> | [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) | Definition | sds | 1 | 1 |
 > | [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) | Definition | sds | 1 | 1 |
 > | [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) | Definition | sds | 1 | 1 |
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 13:36:28 (UTC)
+Last modified: 2026-12-31: 14:13:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -279,7 +279,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -2173,7 +2173,7 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 
 ------------------------------------------------------------------------
 
-[Figure 1.9](#fig-pred-int-bw) shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for the `birthweight` model.
+[Figure 1.9](#fig-pred-int-bw) shows [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for the `birthweight` model.
 
 > **NOTE:**
 >
@@ -2185,7 +2185,7 @@ See [`?predict.lm`](https://rdrr.io/r/stats/predict.lm.html) for more.
 >
 > [![](linear-models-inference_files/figure-html/unnamed-chunk-13-1.png)](linear-models-inference_files/figure-html/unnamed-chunk-13-1.png "Figure 1.9: Confidence and prediction intervals for birthweight model")
 >
-> Figure 1.9: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
+> Figure 1.9: [Confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) and [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact)
 
 ------------------------------------------------------------------------
 

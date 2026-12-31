@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 13:36:28 (UTC)
+Last modified: 2026-12-31: 14:13:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -437,20 +437,21 @@ Both of these are still **linear** in the coefficients, so all of the GLM machin
 
 ## 4.2 The general estimation recipe
 
-For a continuous response $Y$ and a basis expansion $b_1(\cdot), \ldots, b_K(\cdot)$:
+For a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [response](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ and a [basis expansion](#def-basis-expansion) $b_1(\cdot), \ldots, b_K(\cdot)$:
 
-1.  **Build the design matrix.** Construct the $n \times (K+1)$ matrix
+1.  **Build the design matrix.** Construct the $n\times (K+1)$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
 
     $$\mathbf{B} = \begin{bmatrix}
     1 & b_1(x_1) & \cdots & b_K(x_1) \\
     1 & b_1(x_2) & \cdots & b_K(x_2) \\
     \vdots & \vdots & \ddots & \vdots \\
-    1 & b_1(x_n) & \cdots & b_K(x_n)
-    \end{bmatrix}.$$
+    1 & b_1(x_{n}) & \cdots & b_K(x_{n})
+    \end{bmatrix}
+    \tag{4.5}$$
 
-2.  **Fit by least squares (or MLE for a GLM).** The OLS estimator $\hat{\beta}= ({\mathbf{B}}^{\top} \mathbf{B})^{-1} {\mathbf{B}}^{\top} \mathbf{y}$ minimizes the residual sum of squares — exactly the linear regression machinery from earlier chapters, just with a different design matrix.
+2.  **Fit by least squares (or MLE for a GLM).** The [OLS estimator](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B}\right)\mathclose{}}^{-1} {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ minimizes the residual sum of squares — exactly the linear regression machinery from earlier chapters, just with a different design matrix.
 
-3.  **Plot the fitted curve.** For a dense grid of $x$ values, compute $\hat{y}(x) = \hat{\beta}_0 + \sum_{k=1}^{K} \hat{\beta}_k b_k(x)$ and plot. Standard errors and pointwise confidence bands come from the usual linear model formulas applied to $\mathbf{B}$.
+3.  **Plot the fitted curve.** For a dense grid of $x$ values, compute $\hat{y}(x) = \hat{\beta}_0 + \sum_{k=1}^{K} \hat{\beta}_k b_k(x)$ and plot. [Standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) and pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) come from the usual [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) [formulas](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) applied to $\mathbf{B}$.
 
 The remaining design decision is **which basis functions to use** — and that choice is what distinguishes regression splines from smoothing splines from local regression from GAMs.
 
@@ -1800,7 +1801,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.02 1.03  total = 4.05 
+  #> 1.00 1.01  total = 4.01 
   #> 
   #> REML score: 16231.9
   ```
@@ -2018,9 +2019,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000404069,-1.352e-05]
+#> Gradient range [-0.000358419,-2.1343e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -2095,9 +2096,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>               Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
-#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
+#>              Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
+#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -2108,9 +2109,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq    p-value
-#> s(age) 1.00156 1.00312 36.3980 0.00000000
-#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
+#>            edf  Ref.df  Chi.sq   p-value
+#> s(age) 1.00107 1.00214 36.4005 0.0000000
+#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
 ```
 
 Each column reports:
@@ -2326,10 +2327,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 5.8e-07 ***
+#> s(age)  1.00   1.00  26.55 1.1e-06 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 

@@ -292,16 +292,6 @@
    "url": "https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path"
   },
   {
-   "id": "mds/algebra-polynomials#def-slope",
-   "site": "mds",
-   "page": "algebra-polynomials",
-   "div": "def-slope",
-   "kind": "def",
-   "title": "slope",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope"
-  },
-  {
    "id": "mds/algebra-sums#def-denominator",
    "site": "mds",
    "page": "algebra-sums",
@@ -392,16 +382,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard"
   },
   {
-   "id": "pds/random-variables#def-distribution",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-distribution",
-   "kind": "def",
-   "title": "distribution",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
-  },
-  {
    "id": "pds/random-variables#def-pdf",
    "site": "pds",
    "page": "random-variables",
@@ -450,16 +430,6 @@
    "title": "cov",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
-  },
-  {
-   "id": "pds/variance-covariance#def-deviation-pop-mean",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-deviation-pop-mean",
-   "kind": "def",
-   "title": "deviation pop mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -9042,16 +9012,6 @@
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio"
   },
   {
-   "id": "sds/correlation-regression#def-ols",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-ols",
-   "kind": "def",
-   "title": "ols",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-ols"
-  },
-  {
    "id": "sds/correlation-regression#def-r-squared",
    "site": "sds",
    "page": "correlation-regression",
@@ -9060,26 +9020,6 @@
    "title": "r squared",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"
-  },
-  {
-   "id": "sds/correlation-regression#def-rss",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-rss",
-   "kind": "def",
-   "title": "rss",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-rss"
-  },
-  {
-   "id": "sds/data#def-indicator-variable",
-   "site": "sds",
-   "page": "data",
-   "div": "def-indicator-variable",
-   "kind": "def",
-   "title": "indicator variable",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-indicator-variable"
   },
   {
    "id": "sds/estimation#def-estimate",
@@ -9152,16 +9092,6 @@
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter"
   },
   {
-   "id": "sds/inference#def-chi-square-dist",
-   "site": "sds",
-   "page": "inference",
-   "div": "def-chi-square-dist",
-   "kind": "def",
-   "title": "chi square dist",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist"
-  },
-  {
    "id": "sds/inference#def-confidence-interval",
    "site": "sds",
    "page": "inference",
@@ -9170,16 +9100,6 @@
    "title": "confidence interval",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/inference.html#def-confidence-interval"
-  },
-  {
-   "id": "sds/inference#def-null-hypothesis",
-   "site": "sds",
-   "page": "inference",
-   "div": "def-null-hypothesis",
-   "kind": "def",
-   "title": "null hypothesis",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis"
   },
   {
    "id": "sds/logistic-inference#def-covariate-pattern",
@@ -9499,19 +9419,7 @@
   ],
   [
    "rme/Linear-models-overview#thm-intxn-two-readings",
-   "mds/algebra-polynomials#def-slope"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
    "rme/Linear-models-overview#def-coef-interp-procedure"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
-   "sds/data#def-indicator-variable"
   ],
   [
    "rme/Linear-models-overview#thm-linreg-beta-mle",
@@ -13147,31 +13055,11 @@
   ],
   [
    "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "rme/independence-diagnostics#def-autoregressive-errors"
   ],
   [
    "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "rme/independence-diagnostics#def-breusch-godfrey-diagnostic"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/exploratory-descriptive#def-sample"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/inference#def-chi-square-dist"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/inference#def-null-hypothesis"
   ],
   [
    "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
@@ -13180,14 +13068,6 @@
   [
    "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
    "rme/independence-diagnostics#def-resid-autocorrelation"
-  ],
-  [
-   "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
-   "sds/correlation-regression#def-rss"
-  ],
-  [
-   "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
-   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "rme/independence-diagnostics#thm-slope-variance-ar1",
@@ -14012,10 +13892,6 @@
   [
    "rme/linear-model-diagnostics#def-brown-forsythe-test",
    "rme/linear-model-diagnostics#def-levene-test"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-cooks-distance",
-   "sds/correlation-regression#def-ols"
   ],
   [
    "rme/linear-model-diagnostics#def-cooks-distance-plot",
