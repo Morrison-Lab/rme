@@ -3,8 +3,8 @@
 
 <!-- check-example-placement: allow: @exm-wcgs-outlier, after both definitions, uses them together -->
 
-The **externally studentized residual** (also called the **jackknife residual**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$
-is its [residual](#def-resid-fitted) divided by an [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
+The **externally studentized residual** (also called the **jackknife residual**) of [observation](@sds:def-observation) $i$
+is its [residual](#def-resid-fitted) divided by an [estimated](@sds:def-estimate) [standard deviation](@pds:def-sd)
 that does not use observation $i$
 [@faraway2002practical, section 7.3;
 @wikipedia_externally_studentized_residual]:
@@ -14,5 +14,5 @@ t_i \eqdef \frac{\resid_i}{\es_{(-i)} \sqrt{1 - \leverage{ii}}}
 $$ {#eq-external-stred}
 
 Here $\es_{(-i)}$ is the estimated residual standard deviation
-from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) without observation $i$.
+from the model [fitted](@sds:def-fitted-model) without observation $i$.
 :::

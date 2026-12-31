@@ -26,7 +26,7 @@ David Rocke's Epi 204 lecture
 ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture9IntroductionSurvivalAnalysis.pdf))
 covers censoring,
 survival, density, and hazard functions,
-the exponential model and its [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle),
+the exponential model and its [maximum likelihood estimate](@sds:def-mle),
 the [Kaplan-Meier estimator](nonparametric-survival-analysis.qmd#def-KM-estimator),
 and the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test)
 [@rocke2021epi204].
@@ -35,8 +35,8 @@ and the [log-rank test](nonparametric-survival-analysis.qmd#def-logrank-test)
 This chapter introduces **survival analysis** (also known as *time-to-event analysis*):
 
 - Survival outcomes and censoring mechanisms
-- Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
-- Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
+- Key distribution functions: [PDF](@pds:def-pdf), [CDF](@pds:def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
+- Parametric models for survival data ([exponential](@pds:def-exponential), [Weibull](@pds:def-weibull))
 
 The [Nonparametric Survival Analysis](nonparametric-survival-analysis.qmd) chapter covers:
 
