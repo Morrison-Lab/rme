@@ -1,16 +1,27 @@
 :::{#sol-prac-exp-mle-score .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
+<!-- restated-ok: a worked answer on the practice exam, not a result the notes cite -->
 
-Differentiating the [log-likelihood](@sds:def-loglik) from @sol-prac-exp-mle:
+We [differentiate](@mds:def-derivative) the [log-likelihood](@sds:def-loglik) from @sol-prac-exp-mle:
 
 $$
 \ba
 \score(\pmean; \vx)
-&= \deriv{\pmean}\paren{-n\logf{\pmean} - \frac{n\bar{x}}{\pmean}}
+&= \deriv{\pmean} \paren{-\nobs \logf{\pmean} - \frac{\nobs \rvarbar}{\pmean}}
+&& \text{(substitute the log-likelihood)}
 \\
-&= -\frac{n}{\pmean} + \frac{n\bar{x}}{\pmean^2}
+&= -\frac{\nobs}{\pmean} + \frac{\nobs \rvarbar}{\pmean^2}
+&& \text{(differentiate each term)}
 \\
-&= \frac{n}{\pmean^2}\paren{\bar{x} - \pmean}
+&= -\frac{\nobs \pmean}{\pmean^2} + \frac{\nobs \rvarbar}{\pmean^2}
+&& \text{(common denominator)}
+\\
+&= \frac{\nobs \rvarbar - \nobs \pmean}{\pmean^2}
+&& \text{(add the fractions)}
+\\
+&= \frac{\nobs}{\pmean^2} \devof{\rvarbar}{\pmean}
+&& \text{(factor out } \nobs / \pmean^2 \text{)}
 \ea
-$$
+$$ {#eq-prac-exp-mle-score}
 
 :::

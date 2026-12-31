@@ -1,7 +1,9 @@
 :::{#exr-prac-exp-mle-oinf-at-mle}
 #### Observed information at the MLE
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle,
-evaluate the [observed information](@sds:def-oinf) from @exr-prac-exp-mle-oinf at $\hat\pmean_{ML}$ from @exr-prac-exp-mle-mle.
+Consider the setting of @exr-prac-exp-mle.
+
+Evaluate the [observed information](@sds:def-oinf) from @exr-prac-exp-mle-oinf at $\emean_{\text{ML}}$ from @exr-prac-exp-mle-mle.
 
 :::

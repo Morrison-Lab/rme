@@ -1,18 +1,33 @@
 :::{#sol-prac-exp-mle .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
 
 $$
 \ba
 \llik(\pmean; \vx)
-&= \logf{\prod_{i=1}^n \frac{1}{\pmean} e^{-x_i/\pmean}}
+&= \logf{\prodto{i}{\nobs} \frac{1}{\pmean} \expf{-\frac{\rvar_i}{\pmean}}}
+&& \text{(independent observations)}
 \\
-&= \sum_{i=1}^n \logf{\frac{1}{\pmean} e^{-x_i/\pmean}}
+&= \sumto{i}{\nobs} \logf{\frac{1}{\pmean} \expf{-\frac{\rvar_i}{\pmean}}}
+&& \text{(the log of a product is the sum of the logs)}
 \\
-&= \sum_{i=1}^n \paren{-\logf{\pmean} - \frac{x_i}{\pmean}}
+&= \sumtof{i}{\nobs}{\logf{\frac{1}{\pmean}} + \logf{\expf{-\frac{\rvar_i}{\pmean}}}}
+&& \text{(the log of a product is the sum of the logs)}
 \\
-&= -n\logf{\pmean} - \frac{1}{\pmean}\sum_{i=1}^n x_i
+&= \sumtof{i}{\nobs}{\logf{\frac{1}{\pmean}} - \frac{\rvar_i}{\pmean}}
+&& \text{(the log inverts the exponential)}
 \\
-&= -n\logf{\pmean} - \frac{n\bar{x}}{\pmean}
+&= \sumtof{i}{\nobs}{-\logf{\pmean} - \frac{\rvar_i}{\pmean}}
+&& \text{(log of a reciprocal)}
+\\
+&= -\nobs \logf{\pmean} - \sumto{i}{\nobs} \frac{\rvar_i}{\pmean}
+&& \text{(sum the constant term } \nobs \text{ times)}
+\\
+&= -\nobs \logf{\pmean} - \frac{1}{\pmean} \sumto{i}{\nobs} \rvar_i
+&& \text{(factor out } 1/\pmean \text{)}
+\\
+&= -\nobs \logf{\pmean} - \frac{\nobs \rvarbar}{\pmean}
+&& \text{(} \sumto{i}{\nobs} \rvar_i = \nobs \rvarbar \text{)}
 \ea
-$$
+$$ {#eq-prac-exp-mle-loglik}
 
 :::
