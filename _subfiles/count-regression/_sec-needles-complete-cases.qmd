@@ -1,6 +1,6 @@
 Of these `r nrow(needles)` participants, the fit uses the `r nobs(glm1)` who are [complete cases](#def-complete-case) for these variables. <!-- check-forward-crossrefs: allow: names the group in passing, and a later page studies missing data -->
 The other `r nrow(needles) - nobs(glm1)` have a missing value,
 most often for HIV status.
-Two of the missing HIV values are coded `2` in the source [data](@sds:def-data-set).
+Two of the missing HIV values are coded `2` in the [data file](@sds:def-data-set).
 The data dictionary doesn't explain that code,
 so we treat it as missing.
