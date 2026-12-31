@@ -80,7 +80,7 @@ $$
 \\ &\quad \text{(distribute)}
 \\
 &= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-\\ &\quad \text{(cancel } r_i d_i \text{)}
+\\ &\quad \text{(} r_i d_i - d_i r_i = 0 \text{)}
 \\
 &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\ &\quad \text{(factor out } -1 \text{)}

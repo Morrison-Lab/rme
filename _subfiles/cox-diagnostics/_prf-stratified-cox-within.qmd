@@ -8,7 +8,7 @@ $$
 &= \frac{\haz_{0,z}(t)}{\haz_{0,z}(t)} \cdot \expf{\tp{\devof{\vx}{\vxs}}\vb}
 \\ &\quad \text{(hazard ratio between strata, with } z^* = z \text{)}
 \\ &= \expf{\tp{\devof{\vx}{\vxs}}\vb}
-\\ &\quad \text{(cancel the baseline hazard)}
+\\ &\quad \text{(the baseline hazard divided by itself is 1)}
 \ea
 $$ {#eq-stratified-cox-within-steps}
 :::

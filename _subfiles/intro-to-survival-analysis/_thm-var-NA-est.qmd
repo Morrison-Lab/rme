@@ -41,7 +41,7 @@ $$
 && \text{(binomial variance)}
 \\
 &= \sum_{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
-&& \text{(cancel } r_i \text{)}
+&& \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \ea
 $$ {#eq-var-NA-proof}
 

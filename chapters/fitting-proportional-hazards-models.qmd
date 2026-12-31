@@ -109,7 +109,7 @@ $$
 && \text{(share of the total)}
 \\
 &\quad = \frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(cancel the baseline)}
+&& \text{(divide by the shared factor)}
 \ea
 $$ {#eq-ph-which-subject-idea}
 

@@ -45,7 +45,7 @@ $$
 && \text{(square the numerator)}
 \\
 &= \frac{49}{17}
-&& \text{(cancel the common factor $1/36$)}
+&& \text{(multiply top and bottom by 36)}
 \\
 &\approx 2.88.
 && \text{(arithmetic)}

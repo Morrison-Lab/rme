@@ -30,7 +30,7 @@ $$
 \\ &\quad \text{(distribute the subtraction)}
 \\
 &= \dprod{\vx}{\vb} - \dprod{\vxs}{\vb}
-\\ &\quad \text{(cancel the baseline log-hazard } \baseloghazf{t}\text{)}
+\\ &\quad \text{(} \baseloghazf{t} - \baseloghazf{t} = 0 \text{)}
 \\
 &= \dprod{(\vx - \vxs)}{\vb}
 \\ &\quad \text{(factor out } \vb\text{)}

@@ -11,7 +11,7 @@ $$
 \\ &= \frac{\rate \ef{-\rate t}}{\ef{-\rate t}}
 \\ &\quad \text{(substitute the exponential density and survival function)}
 \\ &= \rate
-\\ &\quad \text{(cancel } \ef{-\rate t} \text{)}
+\\ &\quad \text{(divide top and bottom by } \ef{-\rate t} \text{)}
 \ea
 $$ {#eq-sol-exp-hazard}
 

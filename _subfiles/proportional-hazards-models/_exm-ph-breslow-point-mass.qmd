@@ -17,13 +17,13 @@ $$
 \ba
 \frac{\Likf{\vb, \tilde{\cuhaz}_0}}{\Likf{\vb, \basecuhaz}}
 &= \expf{\teal{0.05} \cd \red{1}} \cd \expf{\teal{0.05} \cd \red{2}} \cd \expf{\teal{0.05} \cd \red{3}}
-&& \text{(cancel the equal factors)}
+\\ &\quad \text{(divide out the equal factors)}
 \\
 &= \expf{0.30}
-&& \text{(add the exponents)}
+\\ &\quad \text{(add the exponents)}
 \\
 &\approx `r sprintf("%.2f", exp(0.3))`
-&& \text{(arithmetic)}
+\\ &\quad \text{(arithmetic)}
 \ea
 $$ {#eq-exm-ph-breslow-point-mass}
 

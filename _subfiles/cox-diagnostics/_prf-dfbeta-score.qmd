@@ -21,7 +21,7 @@ $$
 \\ &\quad \text{(distribute)}
 \\
 &= -\ehazfactorf{\vx_j} \vx_j + \ehazfactorf{\vx_j} \samplemean{\vx}{i}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(subtract the equal terms)}
 \\
 &= -\ehazfactorf{\vx_j} \devof{\vx_j}{\samplemean{\vx}{i}}
 \\ &\quad \text{(factor out)}
