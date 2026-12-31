@@ -72,25 +72,25 @@ $$
 \ba
 \Varf{\frac{\esurv(t)}{\surv(t)}}
 &\approx \Varf{1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
-&& \text{(approximation of the ratio)}
+\\ &\quad \text{(approximation of the ratio)}
 \\
 &= \Varf{\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
-&& \text{(adding a constant does not change a variance)}
+\\ &\quad \text{(adding a constant does not change a variance)}
 \\
 &= \sum_{t_i \le t} \Varf{\frac{\est{\cs}_i-\cs_i}{\cs_i}}
-&& \text{(independence)}
+\\ &\quad \text{(independence)}
 \\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i-\cs_i}
-&& \text{(variance of a constant times a variable)}
+\\ &\quad \text{(variance of a constant times a variable)}
 \\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i}
-&& \text{(subtracting a constant does not change a variance)}
+\\ &\quad \text{(subtracting a constant does not change a variance)}
 \\
 &= \sum_{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
-&& \text{(variance of } \est{\cs}_i \text{)}
+\\ &\quad \text{(variance of } \est{\cs}_i \text{)}
 \\
 &= \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
-&& \text{(cancel } \cs_i \text{)}
+\\ &\quad \text{(cancel } \cs_i \text{)}
 \ea
 $$ {#eq-var-km-ratio}
 
