@@ -1,0 +1,84 @@
+```{r}
+#| label: beetle-chains
+#| code-fold: true
+beetle <- dobson::beetle |>
+  dplyr::rename(
+    dose = x,
+    exposed = n,
+    died = y
+  )
+mean_dose <- mean(beetle$dose)
+model_runs <- tibble::tribble(
+  ~version, ~link, ~centre,
+  "Logit, raw dose", "logit", 0,
+  "Logit, centered dose", "logit", mean_dose,
+  "Complementary log-log, centered dose", "cloglog", mean_dose
+)
+n_iterations <- 10000
+start_slopes <- c(10, 60)
+step_sd <- c(0.2, 4)
+set.seed(1)
+iterations <- seq_len(n_iterations)
+run_draws <- list()
+# nolint start: base_subset_linter.
+for (run in seq_along(model_runs$version)) {
+  inverse_link <- stats::make.link(model_runs$link[run])$linkinv
+  centred_dose <- beetle$dose - model_runs$centre[run]
+  design <- stats::model.matrix(~centred_dose)
+  # each starting line has linear predictor 0 at the mean dose
+  start_intercepts <- start_slopes * (model_runs$centre[run] - mean_dose)
+  start_values <- c(start_intercepts, start_slopes)
+  current <- matrix(
+    data = start_values,
+    nrow = 2,
+    byrow = TRUE
+  )
+  current_log_lik <- c(-Inf, -Inf)
+  intercepts <- matrix(
+    data = NA_real_,
+    nrow = n_iterations,
+    ncol = 2
+  )
+  slopes <- intercepts
+  deviances <- intercepts
+  for (iteration in iterations) {
+    steps <- stats::rnorm(4)
+    candidate <- current + (iteration > 1) * step_sd * steps
+    linear_predictor <- design %*% candidate
+    death_probability <- inverse_link(linear_predictor)
+    log_masses <- stats::dbinom(
+      x = beetle$died,
+      size = beetle$exposed,
+      prob = death_probability,
+      log = TRUE
+    )
+    candidate_log_lik <- matrix(log_masses, ncol = 2) |>
+      colSums()
+    uniform_draws <- stats::runif(2)
+    log_uniform <- log(uniform_draws)
+    accepted <- log_uniform < candidate_log_lik - current_log_lik
+    current[, accepted] <- candidate[, accepted]
+    current_log_lik[accepted] <- candidate_log_lik[accepted]
+    intercepts[iteration, ] <- current[1, ]
+    slopes[iteration, ] <- current[2, ]
+    deviances[iteration, ] <- -2 * current_log_lik
+  }
+  run_draws[[run]] <- tidyr::expand_grid(
+    start_slope = start_slopes,
+    iteration = iterations
+  ) |>
+    dplyr::mutate(
+      version = model_runs$version[run],
+      intercept = as.vector(intercepts),
+      slope = as.vector(slopes),
+      deviance = as.vector(deviances)
+    )
+}
+# nolint end
+beetle_draws <- dplyr::bind_rows(run_draws)
+beetle_draws |>
+  dplyr::summarize(
+    acceptance_rate = mean(slope != dplyr::lag(slope), na.rm = TRUE),
+    .by = c(version, start_slope)
+  )
+```

@@ -1,0 +1,7 @@
+::: {#rem-bayes-deviance-constant}
+#### The Bayesian deviance and the deviance of a generalized linear model differ by a constant
+
+The [deviance](#def-deviance) of a [generalized linear model](#def-glm) also subtracts the [log-likelihood](@sds:def-loglik) of the [saturated model](#def-saturated-model).
+That part does not depend on the [parameters](@sds:def-population-parameter),
+so it cancels when we compare models of the same [data](@sds:def-data-set).
+:::

@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-psrf}
+#### Potential scale reduction factor
+
+Suppose that $m$ chains each give $n$ draws of a [parameter](@sds:def-population-parameter) $\param$ after [burn-in](#def-burnin).
+Let chain $j$ have [sample mean](@sds:def-sample-mean) $\samplemean{\param}{j}$ and [sample variance](@sds:def-sample-variance) $s_j^2$,
+and let $\smean{\param}$ be the mean of all the draws.
+The **potential scale reduction factor** is the number $\eR$ that this calculation gives at its end [@brooks1998general, {pp. 436--437}]:
+
+$$
+\ba
+W &\eqdef \avgto{j}{m} s_j^2
+&& \text{(within chains)}\\
+B &\eqdef \frac{n}{m - 1} \sumto{j}{m} \sqf{\samplemean{\param}{j} - \smean{\param}}
+&& \text{(between chains)}\\
+\est{V} &\eqdef \frac{n - 1}{n} W + \frac{1}{n} B
+&& \text{(pooled)}\\
+\eR &\eqdef \sqrt{\frac{\est{V}}{W}}.
+\ea
+$$ {#eq-psrf}
+
+:::

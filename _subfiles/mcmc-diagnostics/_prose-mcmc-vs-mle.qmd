@@ -1,0 +1,9 @@
+With a weak [prior](@sds:def-prior) and enough [data](@sds:def-data-set),
+the mean of the [posterior](@sds:def-posterior) is close to the [maximum likelihood estimate](@sds:def-mle),
+and its [standard deviation](@pds:def-sd) is close to the [standard error](@sds:def-SE).
+So a comparison of the two checks an [MCMC](#def-mcmc) analysis.
+A large gap has three common causes: 
+
+- a prior that does carry information,
+- a chain that has not [converged](#def-mcmc),
+- a mistake in the code.

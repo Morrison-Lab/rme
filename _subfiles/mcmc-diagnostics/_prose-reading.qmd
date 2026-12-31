@@ -1,0 +1,4 @@
+- The [Markov-chain Monte Carlo Interactive Gallery](https://chi-feng.github.io/mcmc-demo/) by Chi Feng animates samplers that draw from [distributions](@pds:def-distribution) of two [parameters](@sds:def-population-parameter).
+  One of them is a random-walk [Metropolis--Hastings](#def-mh) sampler.
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979), at Western Washington University, covers Monte Carlo methods for [Bayesian inference](@sds:def-bayesian-paradigm), including [Gibbs sampling](#def-gibbs-sampler).
+- [MATH 458, Stochastic Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165980), at the same university, covers random walks, [Markov chains](#def-markov-chain), Poisson processes, <!-- check-term-links: allow: a Poisson process is a stochastic process, not the Poisson distribution that pds defines --> and Brownian motion.

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-bayes-deviance}
+#### Bayesian deviance
+
+The **Bayesian deviance** of a value $\vparam$ of the [parameters](@sds:def-population-parameter) is $-2$ times its [log-likelihood](@sds:def-loglik) for the [data](@sds:def-data-set) $\vy$ [@spiegelhalter2002bayesian]:
+
+$$
+\dicdevf{\vparam} \eqdef -2 \logf{\p(\vy \given \vparam)}.
+$$ {#eq-bayes-deviance}
+
+:::

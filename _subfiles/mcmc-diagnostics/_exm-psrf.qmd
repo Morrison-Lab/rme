@@ -1,0 +1,87 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-psrf}
+#### Potential scale reduction factor for the beetle chains
+
+Take the two chains of @exm-beetle-chains.
+We discard the first 1,000 iterations as [burn-in](#def-burnin).
+The code computes the four quantities of @eq-psrf for the [slope](@mds:def-slope).
+
+```{r}
+#| label: psrf-beetle
+#| code-fold: show
+# Uses `beetle_draws`, made in _code-beetle-chains.qmd.
+# nolint start: object_usage_linter.
+kept_draws <- beetle_draws |>
+  dplyr::filter(iteration > 1000)
+# nolint end
+psrf_table <- kept_draws |>
+  dplyr::summarize(
+    n = dplyr::n(),
+    chain_mean = mean(slope),
+    chain_variance = stats::var(slope),
+    .by = c(version, start_slope)
+  ) |>
+  dplyr::summarize(
+    n = dplyr::first(n),
+    w = mean(chain_variance),
+    b = n * stats::var(chain_mean),
+    .by = version
+  ) |>
+  dplyr::mutate(
+    v = (n - 1) / n * w + b / n,
+    r = sqrt(v / w)
+  )
+psrf_table |>
+  dplyr::filter(version == "Logit, raw dose")
+```
+
+The [potential scale reduction factor](#def-psrf) is about `r round(psrf_table$r[1])`.
+@fig-psrf-means shows why:
+the chain [means](@lads:def-mean) are far apart,
+and each chain barely varies around its own mean.
+
+::: {#fig-psrf-means}
+
+```{r}
+#| label: psrf-means
+#| code-fold: true
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Two short horizontal bars on an axis of slopes from about 10 to 60.
+#|   The bar of the first chain runs from 11 to 14 and the bar of the
+#|   second chain from 58 to 60, so a wide gap separates them.
+chain_label <- "Starting slope"
+mean_label <- "Slope (mean and 1 standard deviation each way)"
+raw_summaries <- kept_draws |>
+  dplyr::filter(version == "Logit, raw dose") |>
+  dplyr::summarize(
+    chain_mean = mean(slope),
+    chain_sd = stats::sd(slope),
+    .by = start_slope
+  ) |>
+  dplyr::mutate(
+    start = factor(start_slope),
+    low = chain_mean - chain_sd,
+    high = chain_mean + chain_sd
+  )
+raw_summaries |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = chain_mean,
+    y = start,
+    xmin = low,
+    xmax = high
+  ) +
+  ggplot2::geom_pointrange() +
+  ggplot2::labs(
+    x = mean_label,
+    y = chain_label
+  )
+```
+
+The mean of each chain, with one [standard deviation](@pds:def-sd) on each side.
+
+:::
+
+:::

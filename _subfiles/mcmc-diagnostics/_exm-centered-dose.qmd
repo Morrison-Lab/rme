@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-centered-dose}
+#### Centering the dose repairs the beetle sampler
+
+The model of @exm-beetle-chains has another form, with the centered dose $x_i - \smean{x}$:
+
+$$
+\logitf{\prob_i} = \beta_0^* + \b_1 \paren{x_i - \smean{x}}.
+$$ {#eq-beetle-centered}
+
+The two models give the same [probabilities](@pds:def-probability) when $\beta_0^* = \b_0 + \b_1 \smean{x}$.
+The second version in the code is `Logit, centered dose`.
+Its [proposal](#def-proposal-distribution) and its starting lines are those of the first version.
+@fig-beetle-centered-trace shows its two chains.
+
+::: {#fig-beetle-centered-trace}
+
+```{r}
+#| label: beetle-centered-trace
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Trace plots of the slope for the first 500 iterations of two chains.
+#|   One starts at 10 and the other at 60. Both are between 25 and 45
+#|   after 50 iterations, and then they move over the same region.
+# Uses `beetle_draws`, made in _code-beetle-chains.qmd, and the axis labels
+# of _exm-beetle-chains.qmd.
+# nolint start: object_usage_linter.
+centred_draws <- beetle_draws |>
+  dplyr::filter(
+    version == "Logit, centered dose",
+    iteration <= 500
+  ) |>
+  dplyr::mutate(start = factor(start_slope))
+centred_trace <- centred_draws |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = iteration,
+    y = slope,
+    colour = start
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = iteration_label,
+    y = slope_label,
+    colour = start_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+# nolint end
+centred_trace
+```
+
+[Trace plots](#def-trace-plot) of the [slope](@mds:def-slope) with the centered dose: the first 500 iterations.
+
+:::
+
+Now both chains accept about 40% of the candidates,
+and they meet within 50 iterations.
+The [potential scale reduction factor](#def-psrf) of the [slope](@mds:def-slope) falls from about `r round(psrf_table$r[1])` to `r sprintf("%.3f", psrf_table$r[2])`.
+
+```{r}
+#| include: false
+later_slopes <- centred_draws |>
+  dplyr::filter(iteration > 50) |>
+  dplyr::pull(slope)
+acceptance <- beetle_draws |>
+  dplyr::summarize(
+    rate = mean(slope != dplyr::lag(slope), na.rm = TRUE),
+    .by = c(version, start_slope)
+  )
+stopifnot(
+  min(later_slopes) > 25,
+  max(later_slopes) < 45,
+  acceptance$rate[1:2] < 0.04,
+  abs(acceptance$rate[3:4] - 0.4) < 0.01
+)
+```
+
+:::
