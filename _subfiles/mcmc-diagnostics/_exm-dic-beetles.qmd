@@ -116,7 +116,7 @@ highest_gaps <- curve_gaps |>
   dplyr::pull(logit_minus_cloglog)
 stopifnot(
   nrow(dic_table) == 2,
-  grepl("Logit", dic_table$version[1]),
+  dic_table$version[1] == "Logit, centered dose",
   round(dic_table$effective_parameters) == 2,
   dic_table$dic[2] < dic_table$dic[1],
   middle_gaps > 0,
