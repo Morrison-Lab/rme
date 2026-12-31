@@ -14,8 +14,8 @@ For the **full smoothing-spline model** (intercept + smooth term), EDF ranges fr
   With repeated values, the largest possible EDF is the number of distinct $\predvari$.
 
 When reading `mgcv::summary.gam()` output later in this chapter, the column labeled `edf` reports a **per-smooth EDF that excludes the global model intercept**, so a smooth that has been penalized down to a straight line shows up as EDF $\approx 1$ --- *not* 2.
-The two conventions are consistent (the intercept is counted once, outside the per-smooth column);
-they just split the parameter count differently.
-An EDF of 1 in `summary()` output therefore means "this smooth has collapsed to a line";
-5--8 means a moderately wiggly curve; larger EDFs indicate more local features.
+The two conventions agree about the whole model.
+The summary lists the [intercept term](@mds:def-intercept-term) outside the per-smooth column.
+An EDF of 1 in `summary()` output therefore tells us that "this smooth has collapsed to a line",
+and a larger EDF tells us that the smooth is a more flexible fit.
 ::::
