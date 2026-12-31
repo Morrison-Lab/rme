@@ -280,6 +280,7 @@ overweight ($B$), and high cholesterol ($C$).
 
 The exam also provided the estimated [covariance matrix](@pds:def-cov-vec-x) of the coefficient
 [estimates](@sds:def-estimate), which are [logarithms](@mds:def-natural-log) of [hazard ratios](#def-hazard-ratio).
+Let $\hazratio$ [denote](@mcs:def-denotes) a hazard ratio, and let $\ehazratio$ denote its estimate.
 The relevant entries are:
 
 $$
