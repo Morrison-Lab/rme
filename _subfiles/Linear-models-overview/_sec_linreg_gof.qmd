@@ -65,7 +65,7 @@ i.e., when $\nobs > \e{2} \approx 7.4$.
 In practice, BIC almost always penalizes additional [parameters](@sds:def-population-parameter) more
 heavily than AIC [@vittinghoff2e, p. 398].
 With at least 8 [observations](@sds:def-observation),
-BIC never chooses a [larger model](@sds:def-nested-regression-models) than AIC does,
+BIC never chooses a model with more parameters than the model that AIC chooses,
 according to @thm-bic-aic-size. <!-- check-forward-crossrefs: allow: a later page proves this result -->
 
 ---
