@@ -33,29 +33,36 @@ $$
 \ba
 \condPr{\Outvar = 1}{\Trtvar = 1}
 &= \frac{200 \cdot 0.01 + 200 \cdot 0.10}{400}
-\\ &\quad \text{(average)} \\
+&& \text{(average)} \\
 &= \frac{2 + 20}{400}
-\\ &\quad \text{(multiply)} \\
+&& \text{(multiply)} \\
 &= \frac{22}{400}
-\\ &\quad \text{(add)} \\
+&& \text{(add)} \\
 &= 0.055
-\\ &\quad \text{(divide)} \\
+&& \text{(divide)} \\
 \condPr{\Outvar = 1}{\Trtvar = 0}
 &= \frac{500 \cdot 0.01 + 100 \cdot 0.10}{600}
-\\ &\quad \text{(average)} \\
+&& \text{(average)} \\
 &= \frac{5 + 10}{600}
-\\ &\quad \text{(multiply)} \\
+&& \text{(multiply)} \\
 &= \frac{15}{600}
-\\ &\quad \text{(add)} \\
+&& \text{(add)} \\
 &= 0.025
-\\ &\quad \text{(divide)} \\
-\condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
-&= 0.055 - 0.025
-\\ &\quad \text{(substitute)} \\
-&= 0.03
-\\ &\quad \text{(subtract)}
+&& \text{(divide)}
 \ea
 $$ {#eq-confounding-coffee-crude}
+
+So the crude risk difference is:
+
+$$
+\ba
+\condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
+&= 0.055 - 0.025
+&& \text{(substitute)} \\
+&= 0.03
+&& \text{(subtract)}
+\ea
+$$ {#eq-confounding-coffee-crude-difference}
 
 The crude risk difference of $0.03$ suggests that coffee is harmful,
 even though coffee has no effect in this cohort.
