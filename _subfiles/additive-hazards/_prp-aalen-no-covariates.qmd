@@ -15,11 +15,11 @@ $$ {#eq-aalen-no-covariates}
 Let $d_i$ [denote](@mcs:def-denotes) the [number of events](@sds:def-count) at time $t_i$.
 With no [covariates](@sds:def-covariate),
 the [design matrix](@sds:def-design-matrix) $\mX_i$ is one [column of 1s](@lads:def-matrix-column),
-$\dims{\vone}{r_i \times 1}$.
+$\vone$, with $r_i$ entries.
 
 First, we find the two products in @eq-aalen-est:
 
-- The [dot product](@lads:def-dot-product) of this column with itself adds up $r_i$ ones:
+- The [dot product](@lads:def-dot-product) of this [column](@lads:def-matrix-column) with itself adds up $r_i$ ones:
 
   $$
   \tprod{\vone}{\vone} = r_i

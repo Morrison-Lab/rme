@@ -14,7 +14,7 @@ $$
 \est{\vec{B}}(t) \eqdef \sumover{i:\, t_i \le t}
 \dims{\inv{\stprod{\mX_i}}}{(p+1) \times (p+1)}
 \dims{\tp{\mX_i}}{(p+1) \times r_i}
-\dims{\vd_i}{r_i \times 1}
+\; \dims{\vd_i}{r_i \times 1}
 $$ {#eq-aalen-est}
 
 For the $i$-th distinct event time, $t_i$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
