@@ -38,7 +38,7 @@ The [likelihood](@sds:def-lik-obs) of this patient's $(\outvar, d)$ is:
 $$
 \ba
 \Lik(3, 0)
-&= \sb{\pf{T = 3, C > 3}}^0 \cd \sb{\pf{T > 3, C = 3}}^1
+&= {\sb{\pf{T = 3, C > 3}}}^0 \cd {\sb{\pf{T > 3, C = 3}}}^1
 \\ &\quad \text{(one factor for an event, one for censoring)}
 \\
 &= \pf{T > 3, C = 3}

@@ -1,0 +1,75 @@
+<!-- check-literal-math-letters: ignore-file: Z is a standard Gaussian variable, z its values, and u the new variable of integration -->
+:::{#thm-mean-root-abs-gaussian}
+#### The mean square root of the absolute value of a standard Gaussian variable has a closed form
+
+Let $Z$ have the [standard Gaussian distribution](@pds:def-std-normal),
+and let $\gammafn$ be the [gamma function](@mds:def-gamma-function).
+Then the [expected value](@pds:def-expectation) of $\sqrt{\abs{Z}}$ is:
+
+$$
+\E{\sqrt{\abs{Z}}} = \frac{2^{1/4} \, \gammafn\paren{3/4}}{\sqrt{\circconst}}
+$$ {#eq-mean-root-abs-gaussian}
+:::
+
+::: proof
+First, we express the [expected value](@pds:def-expectation) as an [integral](@mds:def-riemann-integral) over positive values:
+
+$$
+\ba
+&\E{\sqrt{\abs{Z}}}
+\\
+&= \int_{z=-\infty}^{\infty} \sqrt{\abs{z}} \cd \frac{1}{\sqrt{2\circconst}} \expf{-\frac{z^2}{2}} dz
+\\ &\quad \text{(law of the unconscious statistician)}
+\\
+&= 2 \int_{z=0}^{\infty} \sqrt{z} \cd \frac{1}{\sqrt{2\circconst}} \expf{-\frac{z^2}{2}} dz
+\\ &\quad \text{(the integrand is an even function)}
+\\
+&= \frac{2}{\sqrt{2\circconst}} \int_{z=0}^{\infty} \sqrt{z} \, \expf{-\frac{z^2}{2}} dz
+\\ &\quad \text{(move the constant out of the integral)}
+\ea
+$$ {#eq-mean-root-abs-gaussian-half}
+
+This [derivation](@mcs:def-derivation) uses [the law of the unconscious statistician](@pds:thm-lotus)
+and the [integral of an even function](@mds:thm-integral-even-function).
+
+{{< slidebreak >}}
+
+Next, we [substitute](@mds:thm-substitution) $u = z^2 / 2$ in the remaining integral.
+For $z > 0$, this substitution gives $z = (2u)^{1/2}$ and $dz = (2u)^{-1/2} \, du$:
+
+$$
+\ba
+&\int_{z=0}^{\infty} \sqrt{z} \, \expf{-\frac{z^2}{2}} dz
+\\
+&= \int_{u=0}^{\infty} (2u)^{1/4} \, \expf{-u} \, (2u)^{-1/2} \, du
+\\ &\quad \text{(substitute)}
+\\
+&= \int_{u=0}^{\infty} (2u)^{-1/4} \, \expf{-u} \, du
+\\ &\quad \text{(add the exponents)}
+\\
+&= 2^{-1/4} \int_{u=0}^{\infty} u^{-1/4} \, \expf{-u} \, du
+\\ &\quad \text{(move the constant out of the integral)}
+\\
+&= 2^{-1/4} \, \gammafn\paren{3/4}
+\\ &\quad \text{(definition of the gamma function)}
+\ea
+$$ {#eq-mean-root-abs-gaussian-substitution}
+
+{{< slidebreak >}}
+
+Finally, we combine @eq-mean-root-abs-gaussian-half and @eq-mean-root-abs-gaussian-substitution:
+
+$$
+\ba
+\E{\sqrt{\abs{Z}}}
+&= \frac{2}{\sqrt{2\circconst}} \cd 2^{-1/4} \, \gammafn\paren{3/4}
+&& \text{(substitute the integral)}
+\\
+&= \frac{2^{1/2}}{\sqrt{\circconst}} \cd 2^{-1/4} \, \gammafn\paren{3/4}
+&& \text{(divide 2 by } \sqrt{2} \text{)}
+\\
+&= \frac{2^{1/4} \, \gammafn\paren{3/4}}{\sqrt{\circconst}}
+&& \text{(add the exponents)}
+\ea
+$$ {#eq-mean-root-abs-gaussian-combine}
+:::

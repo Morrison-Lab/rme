@@ -1,0 +1,16 @@
+::::{#exm-mean-root-abs-gaussian}
+#### Height of the line in a scale-location plot
+
+<!-- no-figure: the example computes one number, and the plots before and after it show the line -->
+
+```{r}
+#| label: mean-root-abs-gaussian
+#| code-fold: true
+line_height <- gamma(3 / 4) * 2^(1 / 4) / sqrt(pi)
+line_height
+```
+
+If the [standardized residuals](#def-stred) have the [standard Gaussian distribution](@pds:def-std-normal),
+@thm-mean-root-abs-gaussian gives the [mean](@pds:def-expectation) of the plotted values.
+So the line should be near `r round(line_height, 2)`.
+::::
