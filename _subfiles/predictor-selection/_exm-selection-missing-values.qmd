@@ -1,0 +1,63 @@
+::::{#exm-selection-missing-values}
+#### Two unneeded predictors remove a third of the patients in the PBC study
+<!-- no-figure: the example compares three fits, which its table shows -->
+
+A study of primary biliary cholangitis (PBC) followed patients until death [@dickson1989prognosis].
+We select [predictors](#def-predictors) for a [Cox model](#def-ph-model) of the time to death, <!-- check-forward-crossrefs: allow: the example needs only the coefficients and the number of patients of this model -->
+starting from nine candidates.
+The cholesterol and triglyceride values were measured only in the patients who took part in the trial:
+
+```{r}
+#| label: selection-missing-values
+#| code-fold: show
+
+pbc_patients <- survival::pbc |>
+  dplyr::mutate(died = as.integer(status == 2))
+pbc_complete <- pbc_patients |>
+  tidyr::drop_na(
+    age, sex, edema, bili, albumin, protime, chol, trig, platelet
+  )
+c(all = nrow(pbc_patients), complete = nrow(pbc_complete))
+
+candidates_fit <- survival::coxph(
+  survival::Surv(time, died) ~ age + sex + edema + log(bili) +
+    albumin + log(protime) + chol + trig + platelet,
+  data = pbc_complete
+)
+first_selection <- MASS::stepAIC(
+  candidates_fit,
+  direction = "backward",
+  trace = FALSE
+)
+first_selection$formula
+```
+
+[Backward selection](@lds:def-backward-selection) by [AIC](@sds:def-aic) drops cholesterol, triglycerides, and platelets.
+The selected model does not use the variables with most of the missing values,
+so we can refit it with many more patients,
+and then repeat the selection:
+
+```{r}
+#| label: selection-missing-values-refit
+#| code-fold: show
+
+pbc_usable <- pbc_patients |>
+  tidyr::drop_na(age, sex, edema, bili, albumin, protime)
+refit <- update(first_selection, data = pbc_usable)
+second_selection <- MASS::stepAIC(
+  refit,
+  direction = "backward",
+  trace = FALSE
+)
+second_selection$formula
+```
+
+{{< include _subfiles/predictor-selection/_tbl-selection-missing-values.qmd >}}
+
+@tbl-selection-missing-values shows what the missing values changed.
+With the extra patients,
+the [estimated coefficient](@sds:def-estimate) of female sex is about half as large,
+and the second selection drops it.
+The first selection kept sex only because it left out the patients
+with no value for a predictor that it then dropped.
+::::

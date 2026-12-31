@@ -29,29 +29,41 @@ such as $p < 0.15$ or $p < 0.10$ in [backward selection](@lds:def-backward-selec
 
 ## Alternatives to backward selection {#sec-pred-sel-alts}
 
-The main alternatives to backward selection are:
+The main alternatives to [backward selection](@lds:def-backward-selection) are [@vittinghoff2e, pp. 424-425]: <!-- check-term-links: allow: "alternatives" are other methods here, not alternative hypotheses -->
 
-- **Best subsets**: screens all possible subsets of candidate predictors
-  and selects the model minimizing a summary measure
+- **[Best subsets](@lds:def-best-subset-selection)**:
+  screens all possible [subsets](@mcs:def-subset) of [candidate predictors](#def-predictors)
+  and selects the model that [minimizes](@mds:def-minimum) or [maximizes](@mds:def-maximum) a summary measure <!-- check-term-links: allow: a "summary measure" is a number that scores a model here, not a mathematical measure -->
   (adjusted $R^2$, [AIC](@sds:def-aic), or a cross-validated PE measure).
   Computationally intensive for large sets of predictors.
 
-- **Forward selection**: starts with an empty model and adds
-  the predictor providing the greatest improvement at each step.
+- **[Forward selection](@lds:def-forward-selection)**:
+  starts with the model that has only the [intercept term](@mds:def-intercept-term),
+  and at each step adds the predictor providing the greatest improvement.
   More prone to missing [negatively confounded](#def-negative-confounding) sets of variables
   (sets where no member appears important unless all are included),
   as in @exm-negative-confounding-forward.
 
-- **[Stepwise selection](@lds:def-mixed-selection)**: augments [forward selection](@lds:def-forward-selection) by
+- **[Stepwise selection](@lds:def-mixed-selection)**:
+  augments forward selection by
   also allowing previously added variables to be removed.
   Like forward selection,
-  it finds a [negatively confounded](#def-negative-confounding) set
-  only if at least one member meets the inclusion criterion without the others [@vittinghoff2e, p. 424].
+  it finds a negatively confounded set
+  only if at least one member meets the inclusion criterion without the others.
 
-- **Bivariate screening**: evaluates each candidate predictor
-  individually before multivariable modeling.
+- **Bivariate screening**:
+  evaluates each candidate predictor in its own model.
+  Either every predictor that meets the screening criterion goes into the final model,
+  or the screening only shortens the list for one of the other methods.
   It finds a negatively confounded set
-  only if every member meets the screening criterion alone [@vittinghoff2e, p. 425].
+  only if every member meets the screening criterion alone.
+
+Backward, forward, and stepwise selection each fit one [sequence](@mcs:def-sequence) of models,
+so they can miss a good model that is not in that sequence.
+Best subsets is less vulnerable to this problem.
+After any of the three,
+examine other plausible models too,
+and check whether another method leads to the same conclusions.
 
 {{< slidebreak >}}
 
@@ -83,17 +95,36 @@ The main alternatives to backward selection are:
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-backward.qmd >}}
 
+## Missing values in automated selection {#sec-pred-sel-missing}
+
+Automated selection uses only the participants with a value for every [candidate predictor](#def-predictors) [@vittinghoff2e, p. 424].
+These [complete cases](#def-complete-case) can be far fewer than the participants the final model could use, <!-- check-forward-crossrefs: allow: the sentence before this link says what a complete case is -->
+and they can [differ](@mds:def-signed-difference) from the others.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-selection-missing-values.qmd >}}
+
 ## Model selection complicates inference {#sec-pred-sel-inference}
 
 When predictors are selected from the data,
 the [p-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) computed as if the model
 were pre-specified are no longer valid.
 
-Specific problems include:
+Specific problems include [@vittinghoff2e, pp. 425-426]:
 
 - **Inflated type-I error**: searching over many models
   greatly increases the chance of at least one spurious finding
   (the [family-wise error rate](@sds:def-fwer)).
+- **Omitted and unneeded predictors**:
+  in a small [data set](@sds:def-data-set),
+  selection often leaves out important predictors.
+  In a large one,
+  it often keeps unimportant ones.
+- **Unstable choices**:
+  a few [observations](@sds:def-observation) can change which predictors are selected,
+  especially when the predictors are highly [correlated](@pds:def-correlation),
+  as in @exm-backward-selection-instability. <!-- check-forward-crossrefs: allow: the bullet states the point, and the example on the next page only illustrates it -->
 - **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have
   overstated estimated effects,
   because we select those that appear large by chance.
@@ -119,7 +150,7 @@ Specific problems include:
 
 {{< slidebreak >}}
 
-How much these issues matter depends on the inferential goal:
+How much these issues matter depends on the inferential goal [@vittinghoff2e, p. 426]:
 
 - **Prediction** (Goal 1):
   [Cross-validation](#def-kfold) of a PE measure protects against [overfitting](#def-overfitting)
