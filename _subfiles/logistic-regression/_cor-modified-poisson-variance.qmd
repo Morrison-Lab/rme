@@ -2,8 +2,8 @@
 #### The robust variance of a log risk ratio is the log-binomial variance
 
 In the setting of @thm-poisson-rr-variance,
-let $V_{\text{R}}$ be the robust [estimate](@sds:def-estimate) of the [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR)
-from the [modified Poisson regression](#def-modified-poisson).
+let $V_{\text{R}}$ be the [robust variance](#def-sandwich-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR) <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it -->
+from [modified Poisson regression](#def-modified-poisson).
 The robust variance $V_{\text{R}}$ is the same number as the log-binomial variance $V_{\text{B}}$:
 
 $$V_{\text{R}} = V_{\text{B}}$$ {#eq-modified-poisson-variance}
@@ -12,7 +12,7 @@ $$V_{\text{R}} = V_{\text{B}}$$ {#eq-modified-poisson-variance}
 
 ::: proof
 
-Let $S_g$ [denote](@mcs:def-denotes) the [sum](@mds:def-summation) of the squared [residuals](#def-resid-fitted) in group $g$.
+Let $S_g$ [denote](@mcs:def-denotes) the [sum](@mds:def-summation) of the [squared](@mds:def-square) [residuals](#def-resid-fitted) in group $g$.
 A person with the [event](#def-outcome-event) has the residual $1 - \erisk_g$,
 and a person without it has the residual $-\erisk_g$:
 
@@ -34,7 +34,7 @@ S_g
 \ea
 $$ {#eq-prf-modified-poisson-squares}
 
-@thm-robust-two-group gives the robust variance of a [Poisson model](@sds:def-poisson-regression) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 -->
+@thm-robust-two-group gives the [robust variance](#def-sandwich-variance) of a [Poisson model](@sds:def-poisson-regression) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 -->
 The sum of the [outcomes](#def-outcome) in group $g$ is $\nevents_g$,
 so each group adds $S_g / \nevents_g^2$:
 
@@ -54,6 +54,7 @@ V_{\text{R}}
 \ea
 $$ {#eq-prf-modified-poisson-variance}
 
-The fourth line uses the first line of @eq-prf-poisson-rr-group.
+In the fourth line, $V_{\text{B}, g}$ is the log-binomial variance of the log [risk](#def-risk-epi) in group $g$,
+from the first line of @eq-prf-poisson-rr-group.
 
 :::
