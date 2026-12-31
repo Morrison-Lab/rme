@@ -1,0 +1,72 @@
+:::{#thm-copied-rows}
+#### Copying every row makes the standard errors too small by a factor of the square root of the number of copies
+
+Suppose that we fit a [Cox model](#def-ph-model) by [Breslow's partial likelihood](#def-breslow-ties).
+Let a second [data set](@sds:def-data-set) hold $m$ copies of every row, <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+and suppose that we fit the same model to it as if all its rows were [independent](@pds:def-indpt). <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+Then the [estimated coefficients](@sds:def-estimate) $\evb$ do not change.
+Let $s_j$ and $s_j^{(m)}$ be the [estimated standard errors](@sds:def-estimated-standard-error) of the [coefficient](@lads:def-linear-combination) $\eb_j$ in the two fits,
+computed from the [observed information](@sds:def-oinf).
+The second one is smaller by a factor of $\sqrt{m}$:
+
+$$
+s_j^{(m)} = \frac{s_j}{\sqrt{m}}
+$$ {#eq-copied-rows}
+:::
+
+::: proof
+At each failure time $t_i$,
+the copied [data set](@sds:def-data-set) has $m d_i$ failures and the [risk-set score total](#def-ph-risk-set-score) $m S_i$.
+Each subject in the set of failures $D_i$ appears $m$ times.
+
+First, we write the [log-likelihood](@sds:def-loglik) of the copied data set,
+which is the [logarithm](@mds:def-natural-log) of [Breslow's partial likelihood](#def-breslow-ties):
+
+$$
+\ba
+\llik^{(m)}(\vb)
+&= \logf{\prodto{i}{K} \frac{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
+\\ &\quad \text{(copied failures and totals)}
+\\ &= \sumto{i}{K} \logf{\frac{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
+\\ &\quad \text{(log of a product)}
+\\ &= \sumtof{i}{K}{\logf{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m} - \logf{{\paren{m S_i}}^{m d_i}}}
+\\ &\quad \text{(log of a fraction)}
+\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{m S_i}}
+\\ &\quad \text{(log of a power)}
+\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \paren{\logf{S_i} + \logf{m}}}
+\\ &\quad \text{(log of a product)}
+\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i} - m d_i \logf{m}}
+\\ &\quad \text{(distribute)}
+\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i}} - \sumto{i}{K} m d_i \logf{m}
+\\ &\quad \text{(split the sum)}
+\\ &= m \sumtof{i}{K}{\logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - d_i \logf{S_i}} - m \logf{m} \sumto{i}{K} d_i
+\\ &\quad \text{(factor out constants)}
+\\ &= m \, \llik^{(1)}(\vb) - m \logf{m} \sumto{i}{K} d_i
+\\ &\quad \text{(the case } m = 1 \text{)}
+\ea
+$$ {#eq-copied-rows-loglik}
+
+The last term does not contain $\vb$, and $m$ is positive.
+Both log-likelihoods are therefore largest at the same $\evb$.
+
+Next, we take minus the [second derivatives](@sds:def-hessian) of @eq-copied-rows-loglik at $\evb$.
+They give the [observed information](@sds:def-oinf) of the copied data set:
+
+$$
+\oinf^{(m)} = m \, \oinf^{(1)}
+$$ {#eq-copied-rows-info}
+
+Finally, we [invert](@lads:def-matrix-inverse) both sides:
+
+$$
+\inv{\oinf^{(m)}} = \frac{1}{m} \inv{\oinf^{(1)}}
+$$ {#eq-copied-rows-inverse}
+
+The [squared](@mds:def-square) [standard errors](@sds:def-estimated-standard-error) are the [diagonal entries](@lads:def-diagonal-matrix) of these [inverses](@lads:def-matrix-inverse):
+
+$$
+{\paren{s_j^{(m)}}}^2 = \frac{s_j^2}{m}
+$$ {#eq-copied-rows-squared}
+
+Taking [square roots](@mds:def-square-root) gives @eq-copied-rows.
+:::

@@ -1530,14 +1530,29 @@ related to cow tuberculosis.
 
 #### Different intervals for the same patient are correlated.
 
--   Is the effective sample size 47 or 112?
-    This difference might narrow [confidence
-    intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by as much as a factor of $\sqrt{112/47}=1.54$
+How much do the 112 recurrences of 47 patients tell us?
+If the later recurrences of a patient told us nothing new,
+the effective [number of events](@sds:def-count) would be 47 rather than 112.
+[Confidence intervals](@sds:def-confidence-interval) that treat all 112 as [independent](@pds:def-indpt) would then be too narrow,
+by a factor of about $\sqrt{112/47} \approx 1.54$.
 
--   What happens if I have 5 treatment and 5 control values and want to
-    do a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#sec-two-sample-t-test) and I then duplicate the 10 values as if the sample size
-    was 20? This falsely narrows confidence intervals by a factor of
-    $\sqrt{2}=1.41$.
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_thm-copied-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_exm-copied-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_exr-copied-t-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_sol-copied-t-test.qmd >}}
+
+#### Fitting the model to the bladder cancer data
 
 The code reads the copy of the bladder cancer [data](@sds:def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
