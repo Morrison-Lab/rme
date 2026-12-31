@@ -1,0 +1,30 @@
+:::{#prp-km-cuhaz-sum}
+#### The Kaplan-Meier cumulative hazard estimate is a sum over the event times
+
+Let $t$ be a time at which the [Kaplan-Meier estimate](#def-KM-estimator) $\eskmf{t}$ is positive.
+The [Kaplan-Meier estimator of the cumulative hazard](#def-km-cuhaz-est) $\ecuhaz_{KM}(t)$
+is minus a [sum](@mds:def-summation) with one term, $\logf{1 - d_i/r_i}$, for each of the [event times](#def-time-to-event) up to $t$: <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+
+$$
+\ecuhaz_{KM}(t) = -\sumoverf{t_i \le t}{\logf{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-km-cuhaz-sum}
+
+:::
+
+::: proof
+
+$$
+\ba
+\ecuhaz_{KM}(t)
+&= -\logf{\eskmf{t}}
+&& \text{(definition)}
+\\
+&= -\logf{\prod_{t_i \le t}\paren{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(definition of } \eskmf{t} \text{)}
+\\
+&= -\sumoverf{t_i \le t}{\logf{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(log of a product)}
+\ea
+$$ {#eq-km-cuhaz-sum-proof}
+
+:::

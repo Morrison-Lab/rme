@@ -1,0 +1,19 @@
+:::{#def-km-cuhaz-est}
+#### Kaplan-Meier estimator of the cumulative hazard
+
+<!-- wiktionary-link: no-entry: Kaplan-Meier estimator of the cumulative hazard -->
+<!-- no-graph: @fig-cuhaz-bmt-km graphs this estimate for three groups of patients -->
+<!-- check-example-placement: allow: the example after the next proposition uses this definition -->
+
+Let $\eskmf{t}$ be the [Kaplan-Meier estimator](#def-KM-estimator) of a [survival function](#def-surv-fn)
+with [cumulative hazard](#def-cuhaz) $\cuhaz(t)$,
+and let $t$ be a time at which $\eskmf{t}$ is positive.
+The **Kaplan-Meier estimator of the cumulative hazard** is an [estimator](@sds:def-estimator) of $\cuhaz(t)$.
+It is minus the [logarithm](@mds:def-natural-log) of $\eskmf{t}$
+[@klein2003survival, p. 93]:
+
+$$
+\ecuhaz_{KM}(t) \eqdef -\logf{\eskmf{t}}
+$$ {#eq-km-cuhaz-est}
+
+:::

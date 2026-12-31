@@ -1,0 +1,26 @@
+:::{#exm-na-above-km}
+#### The two estimates for the 6-MP patients at week 7
+
+<!-- no-figure: the example compares two numbers, which its text shows -->
+
+In @exm-na-surv-product,
+the [Nelson-Aalen estimate](#def-na-surv-est) at week 7 is $\esnaaf{7} \approx 0.817$.
+The [Kaplan-Meier estimate](#def-KM-estimator) uses the same two [event times](#def-time-to-event):
+
+$$
+\ba
+\eskmf{7}
+&= \paren{1 - \frac{3}{21}} \cd \paren{1 - \frac{1}{17}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(one factor for each event time)}
+\\
+&= \frac{18}{21} \cd \frac{16}{17}
+&& \text{(subtract)}
+\\
+&\approx 0.807
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-na-above-km-example}
+
+The Nelson-Aalen estimate is larger by 0.01, as @thm-na-above-km says.
+
+:::
