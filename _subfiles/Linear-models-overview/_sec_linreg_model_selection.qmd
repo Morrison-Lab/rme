@@ -111,7 +111,8 @@ $$
 $$ {#eq-test-prediction-error}
 
 Finally, we combine the [prediction errors](@pds:def-prediction-error) of the $\nobs_{\text{test}}$ observations in the [test set](@sds:def-test-set).
-Their [sample root mean squared error (sRMSE)](@sds:def-prediction-rmse) is:
+Let $\testidx$ [denote](@mcs:def-denotes) the [set](@mcs:def-set) of indices of these observations.
+The [sample root mean squared error (sRMSE)](@sds:def-prediction-rmse) of these [prediction errors](@pds:def-prediction-error) is:
 
 $$
 \sRMSEt = \sqrt{
@@ -119,8 +120,6 @@ $$
 \sumover{i \in \testidx} \resid_i^2
 }
 $$ {#eq-test-srmse}
-
-Here $\testidx$ is the [set](@mcs:def-set) of indices of the observations in the test set.
 
 ## Train/validation/test splits
 
@@ -239,6 +238,8 @@ It divides the [residual sum of squares](@sds:def-rss) by $\nobs$ minus the [num
 not by $\nobs$.
 
 {{< slidebreak >}}
+
+The [partial F-test](@sds:def-partial-f-test) compares the same two models on the [data](@sds:def-data-set) used to fit them:
 
 ```{r}
 anova(full_model, reduced_model)
