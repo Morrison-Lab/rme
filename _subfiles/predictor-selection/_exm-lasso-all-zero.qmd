@@ -6,7 +6,8 @@
 before it fits the [LASSO](#def-lasso).
 Let $\predvar_{ij}$ [denote](@mcs:def-denotes) the [standardized value](@sds:def-standardization) of predictor $j$ for woman $i$.
 For a [Gaussian linear model](#def-lm-general-form), `glmnet()` [maximizes](@mds:def-maximum)
-[the penalized average](https://glmnet.stanford.edu/articles/glmnet.html#linear-regression-family-gaussian-default)
+the penalized average
+([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 
 $$
 -\frac{1}{2 \nobs} \sumin \sqf{\outvari - \outbar - \sumto{j}{p} \predvar_{ij} \regcoef_j} - \regpar \sumto{j}{p} \abs{\regcoef_j}
