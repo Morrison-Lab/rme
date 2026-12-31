@@ -119,6 +119,8 @@ stopifnot(
   dic_table$version[1] == "Logit, centered dose",
   round(dic_table$effective_parameters) == 2,
   dic_table$dic[2] < dic_table$dic[1],
+  length(middle_gaps) == 41,
+  length(highest_gaps) == 50,
   middle_gaps > 0,
   highest_gaps < 0
 )
