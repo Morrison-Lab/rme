@@ -26,7 +26,7 @@ include_reference_lines <- FALSE
 
 {{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
 
-This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+This chapter checks the assumptions of a [fitted](@sds:def-fitted-model)
 [Gaussian linear regression model](Linear-models-overview.qmd).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}

@@ -221,12 +221,12 @@ $$ {#eq-expected-event-time}
 ### Wide prediction intervals
 
 The nature of time-to-event data results in very wide [prediction
-intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval):
+intervals](@sds:def-prediction-interval):
 
 -   Suppose a cancer patient is predicted to have a mean lifetime of 5
-    years after diagnosis and suppose the distribution is [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+    years after diagnosis and suppose the distribution is [exponential](@pds:def-exponential).
 -   If we want a 95% interval for survival, the lower end is at the
-    0.025 [percentage point](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of the exponential which is
+    0.025 [percentage point](@pds:def-quantile-function) of the exponential which is
     `qexp(.025, rate = 1/5)` = `r qexp(.025, rate = 1/5)` years, or 1/40
     of the mean lifetime.
 -   The upper end is at the 0.975 point which is
@@ -314,7 +314,7 @@ A trend in the curve makes us doubt the assumption.
 
 ::: notes
 We can test for such a trend
-with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
+with the [correlation](@pds:def-correlation) between Schoenfeld residuals and a function of time.
 The default in `cox.zph()` uses the [KM survival curve](nonparametric-survival-analysis.qmd#def-KM-estimator) as a transform,
 which handles censoring better than raw ranks.
 The `cox.zph()` function implements a score test proposed in @grambsch1994proportional.
@@ -359,7 +359,7 @@ print(hodg_zph)
 
 -   By `cox.zph()`, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
     of graft type with disease type show modest but [statistically
-    significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) non-proportionality.
+    significant](@sds:def-statistically-significant) non-proportionality.
 -   The sample size here is relatively small (26 events in 43 subjects).
     If the sample size is large, very small amounts of
     non-proportionality can induce a significant result.
@@ -470,8 +470,8 @@ kind of the opposite of a lottery.
 
 martingale
 
-:   In probability, a **martingale** is a sequence of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-    such that the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the next event at any time is the present observed value,
+:   In probability, a **martingale** is a sequence of [random variables](@pds:def-random-variable)
+    such that the [expected value](@pds:def-expectation) of the next event at any time is the present observed value,
     and that no better predictor can be derived even with all past values of the series available.
     At least to a close approximation, the stock market is a martingale.
     Under the assumptions of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
@@ -492,7 +492,7 @@ numeric variable.
     be discretized.
 
 Let's use this to examine the `score` and `wtime` variables in the
-`hodg2` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+`hodg2` [data](@sds:def-data-set).
 
 #### Karnofsky score {.unnumbered}
 
@@ -548,7 +548,7 @@ hodg_cox2 <-
 
 {{< include _subfiles/cox-diagnostics/_tbl-drop1-hodg-cox2.qmd >}}
 
-The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+The new model has better (lower) [AIC](@sds:def-aic).
 
 {{< slidebreak >}}
 
@@ -600,7 +600,7 @@ r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
 $$ {#eq-deviance-residual-cox-snell}
 
 ::: notes
-Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1.
+Deviance residuals are roughly centered on 0 with approximate [standard deviation](@pds:def-sd) 1.
 By symmetrizing the skewed martingale residuals,
 they make it equally easy to identify
 unexpectedly early events (large positive $r^D_i$)
@@ -767,7 +767,7 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 {{< include _subfiles/cox-diagnostics/_tbl-hodg-cox2-lp.qmd >}}
 
 For non-Hodgkin's, the allogenic graft has the smaller [estimated hazard](intro-to-survival-analysis.qmd#def-hazard),
-but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
+but this result is not [statistically significant](@sds:def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
 For Hodgkin's, the autologous graft has a much smaller estimated hazard.
 
 ## Addressing Diagnostic Issues Through Model Modification
@@ -912,7 +912,7 @@ print(hodg_cox4_zph)
 {{< include _subfiles/cox-diagnostics/_tbl-model-compare.qmd >}}
 
 ::: notes
-We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison:
+We deliberately omit [log-likelihood](@sds:def-loglik) and [AIC](@sds:def-aic) from this comparison:
 the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of a stratified model
 is computed within strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,
@@ -922,7 +922,7 @@ In @tbl-model-compare, `cox.zph()` rejects [proportional hazards](proportional-h
 The trade-off is that `hodg_cox4` gives no [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for disease type or graft type,
 because their effects are absorbed into the four [baseline hazards](proportional-hazards-models.qmd#def-base-hazard).
 It also has only 26 deaths or relapses in four strata,
-so `cox.zph()` has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
+so `cox.zph()` has little [power](@sds:def-power) to detect non-proportionality that remains.
 :::
 
 ## Stratified survival models
@@ -1007,7 +1007,7 @@ which indicates a problem in the proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
+We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](@mds:def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
 The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 {{< include _subfiles/cox-diagnostics/_fig-cuhaz-anderson.qmd >}}
@@ -1022,7 +1022,7 @@ or possibly by other model alterations.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.
 -   To check if this assumption is reasonable one can include
-    interactions with strata and see if they are [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) (this specification may
+    interactions with strata and see if they are [significant](@sds:def-statistically-significant) (this specification may
     generate a warning and NA lines, but these warnings and NA lines can be ignored).
 -   Since the `sex` variable shows possible non-proportionality, we try
     stratifying on `sex`.
@@ -1294,7 +1294,7 @@ results of adding or removing variables.
     records (lines in the data frame).
     For example, one goes from t = 0 to the
     time of platelet recovery, and one goes from that time to relapse,
-    death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+    death, or the end of [follow-up](@mds:def-follow-up).
 -   We do the same for acute GVHD and chronic GVHD.
 -   For each record, the covariates are constant.
 
@@ -1458,7 +1458,7 @@ bmt_coxph_TV <- coxph(
 summary(bmt_coxph_TV)
 ```
 
-Platelet recovery is highly [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant).
+Platelet recovery is highly [significant](@sds:def-statistically-significant).
 
 Neither acute GVHD (`agvhd`) nor chronic GVHD (`cgvhd`) has a
 statistically significant effect here, nor are they significant in
@@ -1496,8 +1496,8 @@ bmt_coxph_TV2 |> summary()
     true of many recurring-remitting diseases.
 -   In this case, we have more than one line in the data frame, but each
     line may have an event.
--   We have to use a "robust" [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) to account for
-    [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of time-to-events within a patient.
+-   We have to use a "robust" [variance](@pds:def-variance) [estimator](@sds:def-estimator) to account for
+    [correlation](@pds:def-correlation) of time-to-events within a patient.
 
 ### Bladder Cancer Data Set
 
@@ -1590,9 +1590,9 @@ summary(bladder_cox1)
 ```
 
 ::: callout-note
-The [likelihood ratio](multiple-logistic-regression.qmd#def-lrt) and score tests assume [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of observations
+The [likelihood ratio](multiple-logistic-regression.qmd#def-lrt) and score tests assume [independence](@pds:def-indpt) of observations
 within a cluster.
-The [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and robust score tests do not.
+The [Wald](@sds:def-wald-test) and robust score tests do not.
 :::
 
 #### adding `cluster = id`

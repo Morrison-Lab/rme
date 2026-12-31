@@ -1,4 +1,4 @@
-Examples of [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary-var) include:
+Examples of [binary outcomes](@sds:def-binary-var) include:
 
 * exposure (exposed vs unexposed)
 * disease (diseased vs healthy)

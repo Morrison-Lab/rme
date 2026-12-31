@@ -24,7 +24,7 @@ format:
 
 # Models and likelihoods {#sec-equation-cascade}
 
-A single long equation for a model or a [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is hard to read and hard to check.
+A single long equation for a model or a [likelihood](@sds:def-lik) is hard to read and hard to check.
 Instead, write several short equations.
 [Lee's guide](https://sites.math.washington.edu/~lee/Writing/writing-proofs.pdf) gives more advice about mathematical writing [@lee2019writing].
 
