@@ -44,7 +44,8 @@ stopifnot(
 ```
 
 The true curve is a horizontal line,
-so an EDF of 1 or less is enough.
+so an EDF of about 1 is enough,
+which is the smallest EDF that this smooth can have.
 GCV went above 4 in `r round(100 * share_wiggly[["GCV"]])`% of the data sets,
 and REML in `r round(100 * share_wiggly[["REML"]])`%.
 @fig-gcv-overfits-noise shows the data set in which GCV [overfits](#def-overfitting) most.
