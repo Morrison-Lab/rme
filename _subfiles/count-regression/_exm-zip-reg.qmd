@@ -46,7 +46,7 @@ $$ {#eq-zip-reg-moments-example}
 
 A Poisson distribution with the same mean, $1.4$,
 has variance $1.4$
-and $\Pr(\Outvar = 0) = \expf{-1.4} \approx 0.247$.
+and $\Prf{\Outvar = 0} = \expf{-1.4} \approx 0.247$.
 The zero-inflated model has both more zeros
 ($0.395$ versus $0.247$)
 and a larger variance

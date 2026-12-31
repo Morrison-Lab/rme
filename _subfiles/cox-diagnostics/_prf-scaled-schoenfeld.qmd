@@ -1,25 +1,25 @@
 ::: proof
 Given the [risk set](#def-risk-set) and one failure at $t_i$,
 [the probability that a given subject is the one who fails](#lem-ph-which-subject) is the subject's share of the [risk-set score total](#def-ph-risk-set-score).
-That share uses the subject's [risk score](#def-risk-score) at $t_i$, with the [coefficients](@lads:def-linear-combination) $\vb(t_i)$.
+That share uses the subject's [risk score](#def-risk-score) at $t_i$, with the [coefficients](@lads:def-linear-combination) $\vb\paren{t_i}$.
 That result uses only the [hazards](#def-hazard) at $t_i$,
-so it also applies when $\vb(t)$ changes over time.
+so it also applies when $\vb\paren{t}$ changes over time.
 Its approximation becomes an equality as the time step, $\Delta t$, shrinks to 0.
-So the [expected](@pds:def-expectation) [covariate vector](@sds:def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](#def-ph-risk-set-mean) at $\vb(t_i)$:
+So the [expected](@pds:def-expectation) [covariate vector](@sds:def-slr-covariate-vector) of the subject who fails is the [risk-set covariate mean](#def-ph-risk-set-mean) at $\vb\paren{t_i}$:
 
 $$
 \ba
 \condE{\vec{r}^S_i}{\risksetf{t_i}}
-&= \condE{\vx_{(i)}}{\risksetf{t_i}} - \samplemean{\vx}{i}(\evb) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+&= \condE{\vx_{(i)}}{\risksetf{t_i}} - \samplemean{\vx}{i}\paren{\evb} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 \\ &\quad \text{(definition; the mean at } \evb \text{ is fixed)}
 \\
-&= \samplemean{\vx}{i}(\vb(t_i)) - \samplemean{\vx}{i}(\evb)
+&= \samplemean{\vx}{i}\paren{\vb\paren{t_i}} - \samplemean{\vx}{i}\paren{\evb}
 \\ &\quad \text{(expected covariate vector)}
 \\
-&\approx \samplemean{\vx}{i}(\evb) + \matr{V}_i(\evb) \devof{\vb(t_i)}{\evb} - \samplemean{\vx}{i}(\evb)
+&\approx \samplemean{\vx}{i}\paren{\evb} + \matr{V}_i\paren{\evb} \devof{\vb\paren{t_i}}{\evb} - \samplemean{\vx}{i}\paren{\evb}
 \\ &\quad \text{(linear approximation at } \evb \text{)}
 \\
-&= \underbrace{\matr{V}_i(\evb)}_{p \times p} \dims{\devof{\vb(t_i)}{\evb}}{p \times 1}
+&= \underbrace{\matr{V}_i\paren{\evb}}_{p \times p} \dims{\devof{\vb\paren{t_i}}{\evb}}{p \times 1}
 \\ &\quad \text{(subtract the equal means)}
 \ea
 $$ {#eq-schoenfeld-mean-steps}
@@ -27,17 +27,17 @@ $$ {#eq-schoenfeld-mean-steps}
 The [linear approximation](@mds:def-linear-approximation) uses the [derivative](@mds:def-derivative) of the risk-set covariate mean,
 which is [the risk-set covariance matrix](fitting-proportional-hazards-models.qmd#eq-ph-deriv-mean).
 
-The [partial Hessian](#thm-ph-partial-hessian) is minus the [sum](@mds:def-summation) of the $K$ [risk-set covariance matrices](#def-ph-risk-set-cov) $\matr{V}_i(\evb)$.
+The [partial Hessian](#thm-ph-partial-hessian) is minus the [sum](@mds:def-summation) of the $K$ [risk-set covariance matrices](#def-ph-risk-set-cov) $\matr{V}_i\paren{\evb}$.
 They are nearly the same,
 so each one is close to their average:
 
 $$
 \ba
-\matr{V}_i(\evb)
-&\approx \avgto{j}{K} \matr{V}_j(\evb)
+\matr{V}_i\paren{\evb}
+&\approx \avgto{j}{K} \matr{V}_j\paren{\evb}
 && \text{(nearly equal)}
 \\
-&= \frac{1}{K} \cb{-\hess^*(\evb)}
+&= \frac{1}{K} \cb{-\hess^*\paren{\evb}}
 && \text{(partial Hessian)}
 \ea
 $$ {#eq-schoenfeld-mean-cov}
@@ -47,22 +47,22 @@ Substitute @eq-schoenfeld-mean-steps and @eq-schoenfeld-mean-cov into @eq-scaled
 $$
 \ba
 \condE{\vec{r}^{SS}_i}{\risksetf{t_i}}
-&= \evb + K \inv{-\hess^*(\evb)} \condE{\vec{r}^S_i}{\risksetf{t_i}}
+&= \evb + K \inv{-\hess^*\paren{\evb}} \condE{\vec{r}^S_i}{\risksetf{t_i}}
 \\ &\quad \text{(expectation of a linear function)}
 \\
-&\approx \evb + K \inv{-\hess^*(\evb)} \matr{V}_i(\evb) \devof{\vb(t_i)}{\evb}
+&\approx \evb + K \inv{-\hess^*\paren{\evb}} \matr{V}_i\paren{\evb} \devof{\vb\paren{t_i}}{\evb}
 \\ &\quad \text{(expected Schoenfeld residual)}
 \\
-&\approx \evb + K \inv{-\hess^*(\evb)} \frac{1}{K} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
+&\approx \evb + K \inv{-\hess^*\paren{\evb}} \frac{1}{K} \cb{-\hess^*\paren{\evb}} \devof{\vb\paren{t_i}}{\evb}
 \\ &\quad \text{(nearly equal covariance matrices)}
 \\
-&= \evb + \inv{-\hess^*(\evb)} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
+&= \evb + \inv{-\hess^*\paren{\evb}} \cb{-\hess^*\paren{\evb}} \devof{\vb\paren{t_i}}{\evb}
 \\ &\quad \text{(} K \cdot 1 / K = 1 \text{)}
 \\
-&= \evb + \devof{\vb(t_i)}{\evb}
+&= \evb + \devof{\vb\paren{t_i}}{\evb}
 \\ &\quad \text{(a matrix times its inverse)}
 \\
-&= \vb(t_i)
+&= \vb\paren{t_i}
 \\ &\quad \text{(} \evb - \evb = \vzero \text{)}
 \ea
 $$ {#eq-scaled-schoenfeld-steps}

@@ -11,7 +11,7 @@ $(\Devn_i, \Devn_j)$ is equally likely to be each of the $\nobs(\nobs-1)$ [pairs
 $$
 \ba
 \E{\Devn_i \Devn_j}
-&= \frac{1}{\nobs(\nobs-1)} \sumto{k}{\nobs} \sum_{l=1,\, l \ne k}^{\nobs} \deviation_k \deviation_l
+&= \frac{1}{\nobs(\nobs-1)} \sumto{k}{\nobs} \sumover{l \ne k} \deviation_k \deviation_l
 \\ &\quad \text{(definition of expectation)}
 \\ &= \frac{1}{\nobs(\nobs-1)} \paren{\sumto{k}{\nobs} \sumto{l}{\nobs} \deviation_k \deviation_l - \sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(all pairs, minus the pairs with } l = k \text{)}
@@ -33,13 +33,13 @@ $$
 \\ &\quad \text{(definition of Moran's I)}
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumjn w_{ij} \E{\Devn_i \Devn_j}}{\sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(linearity: shuffling changes only } \Devn_i \Devn_j \text{)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij} \E{\Devn_i \Devn_j}}{\sumto{k}{\nobs} \sqf{\deviation_k}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumover{j \ne i} w_{ij} \E{\Devn_i \Devn_j}}{\sumto{k}{\nobs} \sqf{\deviation_k}}
 \\ &\quad \text{(} w_{ii} = 0 \text{)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{1}{\sumto{k}{\nobs} \sqf{\deviation_k}} \sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij} \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{1}{\sumto{k}{\nobs} \sqf{\deviation_k}} \sumin \sumover{j \ne i} w_{ij} \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(substitute the expected product)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij}}{\sumto{k}{\nobs} \sqf{\deviation_k}} \cdot \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sumover{j \ne i} w_{ij}}{\sumto{k}{\nobs} \sqf{\deviation_k}} \cdot \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(factor out the constant)}
-\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij}}{\nobs(\nobs-1)}}
+\\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sumover{j \ne i} w_{ij}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(divide by the sum of squares)}
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sumjn w_{ij}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(} w_{ii} = 0 \text{)}

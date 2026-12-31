@@ -1,0 +1,8 @@
+:::{#rem-mallows-cp-target}
+#### $C_p^*$ is close to $p + 1$ for a model that leaves out nothing that matters
+
+If a model leaves out no predictor that affects the mean [outcome](@pds:def-outcome),
+its [residual sum of squares](@sds:def-rss) is $\nobs - p - 1$ times the [residual variance](@lds:def-residual-variance) on average,
+so $C_p^*$ is close to $\paren{\nobs - p - 1} - \nobs + 2 \paren{p + 1} = p + 1$.
+
+:::

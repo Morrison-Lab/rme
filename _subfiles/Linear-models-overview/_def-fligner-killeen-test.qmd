@@ -24,6 +24,6 @@ uses the [statistic](@sds:def-test-statistic)
 [@conover1981comparative]:
 
 $$
-\text{FK} \eqdef \frac{1}{s_u^2} \sumto{g}{G} \nobs_g \paren{\samplemean{u}{g} - \smean{u}}^2
+\text{FK} \eqdef \frac{1}{s_u^2} \sumto{g}{G} \nobs_g \devof{\samplemean{u}{g}}{\smean{u}}^2
 $$ {#eq-fligner-statistic}
 :::

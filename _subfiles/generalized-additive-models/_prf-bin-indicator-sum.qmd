@@ -11,9 +11,9 @@ Then:
 $$
 \ba
 \sumto{k}{K+1} C_k(\Predvar)
-&= C_j(\Predvar) + \sum_{k=1,\, k \ne j}^{K+1} C_k(\Predvar)
+&= C_j(\Predvar) + \sumover{k \ne j} C_k(\Predvar)
 \\ &\quad \text{(separate the term for bin } j \text{)}
-\\ &= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
+\\ &= 1 + \sumover{k \ne j} 0
 \\ &\quad \text{(substitute the value of each indicator)}
 \\ &= 1
 \\ &\quad \text{(add)}
