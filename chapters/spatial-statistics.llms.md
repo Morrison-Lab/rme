@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1057,6 +1057,194 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > The models in [Example 4.3](#exm-gls-radon) have only an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so $\mathbf{X}$ is one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) ones. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}$ in [Theorem 4.2](#thm-gls-cov) is then a single number, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of every entry of ${\Sigma^{-1}}$. For a known $\Sigma$, the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1 divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of that sum.
 >
 > [Theorem 4.2](#thm-gls-cov) takes $\Sigma$ as known, but `gls()` [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) it. When it uses [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `gls()` also multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by $n/ (n- 1)$ when the model has one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The standard errors in [Table 4.3](#tbl-gls-cov) include that factor for the 85 counties, and they equal the ones from `gls()`.
+
+> **NOTE:**
+>
+> **Theorem 4.3 (No linear unbiased estimator has a smaller variance than generalized least squares)** Suppose that the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\Sigma$ of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ in [Definition 4.3](#def-gls) is known. Let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be a constant [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) with $p + 1$ entries, such as the [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) of one person. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ be a constant vector with $n$ entries. Suppose that the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) is an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ for every value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of that [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is at least the variance of the [generalized least squares](#def-gls) estimator:
+>
+> $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}} \ge {\operatorname{Var}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}\right)\mathclose{}}
+> \tag{4.12}$$
+>
+> For [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) errors with equal variances, this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) is the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) [\[2, p. 18\]](#ref-wood2017generalized).
+
+> **NOTE:**
+>
+> *Proof*. First, we use the [unbiasedness](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$. The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of this [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right]\mathclose{}}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right]\mathclose{}}
+> && \text{(}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\text{ is constant)}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathopen{}\left(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> && \text{(mean of the outcomes)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathopen{}\left(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> && \text{(write as a matrix product)}
+> \\ &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathbf{X}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(regroup)}
+> \\ &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(transpose of a product)}
+> \\ &= \mathopen{}\left({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\right)\mathclose{} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> && \text{(write as a dot product)}
+> \end{aligned}
+> \tag{4.13}$$
+>
+> The mean equals $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) that have the same [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ are equal, so:
+>
+> $$\underbrace{{\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}_{(p+1) \times 1} = \underbrace{\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}}_{(p+1) \times 1}
+> \tag{4.14}$$
+>
+> Next, we write the [generalized least squares](#def-gls) estimator as a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) too. Take the [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{M}$ and $\mathbf{A}$ from [Equation 4.9](#eq-prf-gls-cov-names), so that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}} = \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the weights of that linear combination, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ denote the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two vectors of weights:
+>
+> $$\begin{aligned}
+> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}_{n\times 1} &\stackrel{\text{def}}{=}{\mathbf{A}}^{\top} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> \\ \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}_{n\times 1} &\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
+> \end{aligned}
+> \tag{4.15}$$
+>
+> Then:
+>
+> $$\begin{aligned}
+> \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}
+> &= {\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> && \text{(write as a matrix product)}
+> \\ &= {\mathopen{}\left({\mathbf{A}}^{\top} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> && \text{(transpose of a product)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\text{)}
+> \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}
+> && \text{(write as a dot product)}
+> \end{aligned}
+> \tag{4.16}$$
+>
+> [Equation 4.10](#eq-prf-gls-cov-transpose) gives the [transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) of $\mathbf{A}$. Substitute it into the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}= {\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> \tag{4.17}$$
+>
+> The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ satisfies the same equation as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$:
+>
+> $$\begin{aligned}
+> {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
+> &= {\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\text{)}
+> \\ &= \mathbf{M} {\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(definition of } \mathbf{M} \text{)}
+> \\ &= \mathbb{I}_{p+1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(matrix times its inverse)}
+> \\ &= \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(identity matrix)}
+> \end{aligned}
+> \tag{4.18}$$
+>
+> [Equation 4.14](#eq-prf-gls-smallest-unbiased) and [Equation 4.18](#eq-prf-gls-smallest-a) then give:
+>
+> $$\begin{aligned}
+> {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> &= {\mathbf{X}}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\right)\mathclose{}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\text{)}
+> \\ &= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} - {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
+> && \text{(distribute)}
+> \\ &= \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(substitute both)}
+> \\ &= \mathbf{0}_{(p+1) \times 1}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{4.19}$$
+>
+> The product ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ is therefore 0:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma{\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\text{)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbb{I}_{n} \mathbf{X}{\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(matrix times its inverse)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{X}{\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(identity matrix)}
+> \\ &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}}^{\top} {\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}% <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(transpose of a product)}
+> \\ &= \mathbf{0}_{1 \times (p+1)} {\mathbf{M}^{-1}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
+> && \text{(substitute } {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \text{)}
+> \\ &= 0
+> && \text{(multiply by zeros)}
+> \end{aligned}
+> \tag{4.20}$$
+>
+> In other words, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ and the generalized least squares estimator are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated).
+>
+> Finally, we compare the two [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$, by the definition of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. The outcomes have the same [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) as the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean). Two lines of the next display use [Theorem 3 in Covariance matrices (Probability for Data Science)](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom), as their reasons say:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
+> \\ &\quad \text{(variance of a linear combination)}
+> \\ &= {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}
+> \\ &\quad \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\text{)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> \\ &\quad \text{(expand the product)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> \\ &\quad \text{(} \Sigma\text{ is symmetric, so the middle terms are equal)}
+> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \Sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> \\ &\quad \text{(the middle term is 0)}
+> \\ &= {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}}
+> \\ &\quad \text{(variance of a linear combination)}
+> \\ &= {\operatorname{Var}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}}
+> \\ &\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\text{ gives generalized least squares)}
+> \end{aligned}
+> \tag{4.21}$$
+>
+> The last variance is at least 0, which gives [Equation 4.12](#eq-gls-smallest-variance).
+
+> **NOTE:**
+>
+> **Example 4.6 (Three ways to average the counties)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > average_se <- function(weights) {
+> >   variance <- t(weights) %*% covariance_correlated %*% weights
+> >   sqrt(variance[1, 1])
+> > }
+> > inverse_correlated <- solve(covariance_correlated)
+> > gls_weights <- rowSums(inverse_correlated) / sum(inverse_correlated)
+> > house_weights <- counties$houses / sum(counties$houses)
+> > equal_weights <- rep(1 / n_counties, times = n_counties)
+> > gls_mean <- sum(gls_weights * counties$log_radon)
+> > stopifnot(abs(gls_mean - coef(mean_correlated)[["(Intercept)"]]) < 1e-6)
+> > smallest_se <- average_se(gls_weights)
+> > houses_se <- average_se(house_weights)
+> > equal_se <- average_se(equal_weights)
+> > stopifnot(smallest_se < houses_se, smallest_se < equal_se)
+> > excess_houses <- houses_se / smallest_se - 1
+> > tibble::tribble(
+> >   ~Method, ~Mean, ~SE,
+> >   "Generalized least squares", gls_mean, smallest_se,
+> >   "Average weighted by houses", weighted_radon, houses_se,
+> >   "Average without weights", unweighted_radon, equal_se
+> > ) |>
+> >   # adding 0 prints a tiny negative number as 0
+> >   dplyr::mutate(Mean = round(Mean, 6) + 0) |>
+> >   knitr::kable(digits = 4)
+> > ```
+> >
+> > | Method                     |    Mean |     SE |
+> > |:---------------------------|--------:|-------:|
+> > | Generalized least squares  | -0.0800 | 0.0645 |
+> > | Average weighted by houses |  0.0000 | 0.1013 |
+> > | Average without weights    |  0.1454 | 0.1613 |
+> >
+> > Table 4.4: Three [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the county radon values, in [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) units, with their [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) under the [exponential correlation function](#def-exponential-correlation).
+>
+> Suppose that the county values have the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) that `gls()` [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with the [exponential correlation function](#def-exponential-correlation) in [Example 4.3](#exm-gls-radon). Each method in [Table 4.4](#tbl-gls-smallest-variance) is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the county values, and its weights add up to 1. All three are therefore [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for the mean that the counties share.
+>
+> - [Generalized least squares](#def-gls) has the smallest [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error), as [Theorem 4.3](#thm-gls-smallest-variance) says.
+> - According to [Theorem 4.1](#thm-gls-weighted-mean), weighting by houses is [generalized least squares](#def-gls) when the county values are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated), so it would have the smallest standard error then. With this covariance matrix, its standard error is 57% larger than the smallest one.
+> - The average without weights uses neither the numbers of houses nor the [correlations](https://morrison-lab.github.io/pds/covariance.html#def-correlation).
+>
+> [Theorem 4.3](#thm-gls-smallest-variance) takes the covariance matrix as known, so this table leaves out the factor for an estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) in [Example 4.5](#exm-gls-cov).
 
 # 5 Explaining the pattern
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1442,7 +1442,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 
@@ -1948,8 +1948,15 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 The deviance test ([Definition 2.1](#def-deviance-test)) and the Hosmer-Lemeshow test ([Definition 2.3](#def-hosmer-lemeshow)) assess the fit of a single model in absolute terms. To choose between two competing models, we can instead compare their fits against each other, using criteria that trade off fit against complexity:
 
-- AIC = $-2 * \ell(\hat\theta) + 2 * p$ \[lower is better\] [\[12\]](#ref-akaike1974new) (see [the AIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-aic))
-- BIC = $-2 * \ell(\hat\theta) + p * \text{log}(n)$ \[lower is better\] [\[13\]](#ref-schwarz1978estimating) (see [the BIC definition](https://morrison-lab.github.io/sds/model-validation.html#def-bic))
+- the [Akaike information criterion (AIC)](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[12\]](#ref-akaike1974new):
+
+  $$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{2.9}$$
+
+- the [Bayesian information criterion (BIC)](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[13\]](#ref-schwarz1978estimating):
+
+  $$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{2.10}$$
+
+Here ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ is the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), $p^{*}$ is the number of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and $n$ is the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). A smaller value of either criterion is better.
 
 The next comparison needs two models of a particular kind.
 
@@ -1965,19 +1972,19 @@ The next comparison needs two models of a particular kind.
 >
 > The model in [Equation 1.1](#eq-wcgs-model-1) has this [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for personality type $p$ and age $a$:
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{2.9}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a + \beta_{PA} pa \tag{2.11}$$
 >
 > Setting $\beta_{PA} = 0$ removes the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction):
 >
-> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{2.10}$$
+> $$\eta(p, a) = \beta_0 + \beta_P p + \beta_A a \tag{2.12}$$
 >
-> So the model in [Equation 2.10](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 2.9](#eq-nested-wcgs-full).
+> So the model in [Equation 2.12](#eq-nested-wcgs-reduced) is [nested](#def-nested-regression) in the model in [Equation 2.11](#eq-nested-wcgs-full).
 >
 > Now replace age with height $h$:
 >
-> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{2.11}$$
+> $$\eta(p, h) = \beta_0 + \beta_P p + \beta_H h \tag{2.13}$$
 >
-> The models in [Equation 2.10](#eq-nested-wcgs-reduced) and [Equation 2.11](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
+> The models in [Equation 2.12](#eq-nested-wcgs-reduced) and [Equation 2.13](#eq-nested-wcgs-height) are not nested. A constraint on the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a model never adds a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) to it. Each of these models has a predictor that the other one lacks, so no constraint on either model gives the other.
 
 A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is not, by itself, evidence that one model is better than another: adding parameters to a model can never decrease its maximized log-likelihood, so the more complex of two nested models always fits at least as well. For [nested models](#def-nested-regression), the [likelihood ratio test](#def-lrt) accounts for this complexity difference by testing whether the improvement in fit is larger than chance alone would produce:
 
@@ -1987,7 +1994,7 @@ A larger maximized [log-likelihood](https://morrison-lab.github.io/sds/intro-MLE
 >
 > Suppose a [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) with $p_{\text{red}}$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is [nested](#def-nested-regression) in a [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) with $p_{\text{full}} > p_{\text{red}}$ coefficients. Let $\hat{\theta}_{\text{full}}$ and $\hat{\theta}_{\text{red}}$ be the [maximum likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the full and reduced models, respectively. The **likelihood ratio test statistic** is twice the gap between the two maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) [\[15\]](#ref-wikipedia_likelihood_ratio_test):
 >
-> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{2.12}$$
+> $$\Lambda\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}} \tag{2.14}$$
 
 > **NOTE:**
 >
@@ -2083,7 +2090,7 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > \\ &= 0.18
 > && \text{(multiplication)}
 > \end{aligned}
-> \tag{2.13}$$
+> \tag{2.15}$$
 >
 > The [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) has $p_{\text{full}} = 4$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [reduced model](../chapters/linear-models-fit-and-selection.llms.md#def-reduced-model) has $p_{\text{red}} = 3$, so the null distribution is $\chi^2(p_{\text{full}} - p_{\text{red}}) = \chi^2(1)$, and the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(1) > 0.18) = 0.674$. The LRT finds no significant evidence that the interaction term improves the fit.
 >
@@ -3480,11 +3487,11 @@ $$D = 2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell(\hat{\mathord{\smash[b]{\und
 
 $$X^2 = \sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \ \dot{\sim} \ \chi^2(q - p) \tag{4.10}$$
 
-**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[12\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[13\]](#ref-schwarz1978estimating))
+**AIC and BIC** \[lower is better\] ([AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) [\[12\]](#ref-akaike1974new); [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) [\[13\]](#ref-schwarz1978estimating)), for a model with $p^{*}$ [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) (in [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression), $p^{*}= p$)
 
-$$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + 2p \tag{4.11}$$
+$$\text{AIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*} \tag{4.11}$$
 
-$$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\theta}\right)\mathclose{}} + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.12}$$
+$$\text{BIC} = -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{4.12}$$
 
 **Likelihood ratio test** ([def](#def-lrt); for a [nested model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) with $p_0$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and a larger one with $p_1$ — here $\ell_1$ and $\ell_0$ are the two fitted models’ [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), not the [saturated model](../chapters/linear-models-fit-and-selection.llms.md#def-saturated-model)’s)
 

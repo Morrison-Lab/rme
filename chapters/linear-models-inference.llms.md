@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -279,7 +279,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 3.31085e-07
+> #> [1] 2.65427e-08
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.

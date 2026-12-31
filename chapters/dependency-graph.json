@@ -3909,7 +3909,7 @@
    "kind": "def",
    "title": "Delta adjustment",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/incomplete-data#def-imputation",
@@ -3949,7 +3949,7 @@
    "kind": "def",
    "title": "Missing at random sensitivity analysis",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/incomplete-data#def-mcar",
@@ -4089,7 +4089,17 @@
    "kind": "thm",
    "title": "A delta adjustment moves a mean by the missing share of the added amount",
    "external": false,
-   "position": 27
+   "position": 28
+  },
+  {
+   "id": "rme/incomplete-data#thm-finite-imputations",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "thm-finite-imputations",
+   "kind": "thm",
+   "title": "Stopping at $M$ imputations adds the between-imputation variance divided by $M$",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/incomplete-data#thm-impute-with-outcome",
@@ -4099,7 +4109,7 @@
    "kind": "thm",
    "title": "Imputing a predictor from its distribution given the outcome keeps its slope",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/incomplete-data#thm-impute-without-outcome",
@@ -4109,7 +4119,7 @@
    "kind": "thm",
    "title": "Imputing a predictor without the outcome shrinks its slope",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/incomplete-data#thm-ipw-missing",
@@ -7859,7 +7869,7 @@
    "kind": "cor",
    "title": "Adjustment is more precise exactly when the residual variance shrinks by more than the variance inflation factor",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/predictor-selection#cor-balanced-accuracy-ranking",
@@ -7879,7 +7889,7 @@
    "kind": "cor",
    "title": "Collinearity between two adjustment variables is harmless to the estimate for the primary predictor",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/predictor-selection#cor-negative-confounding-signs",
@@ -7889,7 +7899,7 @@
    "kind": "cor",
    "title": "Negative confounding is a shift against the sign of the slope",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/predictor-selection#def-c-index",
@@ -7899,7 +7909,7 @@
    "kind": "def",
    "title": "C-index",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/predictor-selection#def-c-statistic",
@@ -7919,7 +7929,7 @@
    "kind": "def",
    "title": "Change in estimate",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/predictor-selection#def-change-in-estimate-rule",
@@ -7929,7 +7939,7 @@
    "kind": "def",
    "title": "Change-in-estimate rule",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/predictor-selection#def-collinearity",
@@ -7939,7 +7949,7 @@
    "kind": "def",
    "title": "Collinearity",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/predictor-selection#def-comparable-pair",
@@ -7949,7 +7959,7 @@
    "kind": "def",
    "title": "Comparable pair",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/predictor-selection#def-concordant-pair",
@@ -7959,7 +7969,7 @@
    "kind": "def",
    "title": "Concordant pair",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/predictor-selection#def-descriptive-modeling",
@@ -7989,7 +7999,7 @@
    "kind": "def",
    "title": "Instrumental variable",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/predictor-selection#def-modified-disjunctive-cause",
@@ -7999,7 +8009,7 @@
    "kind": "def",
    "title": "Modified disjunctive cause criterion",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/predictor-selection#def-negative-confounding",
@@ -8009,7 +8019,7 @@
    "kind": "def",
    "title": "Negative confounding",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/predictor-selection#def-testimation-bias",
@@ -8019,7 +8029,7 @@
    "kind": "def",
    "title": "Testimation bias",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/predictor-selection#def-vif",
@@ -8029,7 +8039,7 @@
    "kind": "def",
    "title": "Variance inflation factor, VIF",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/predictor-selection#def-youden-j",
@@ -8059,7 +8069,7 @@
    "kind": "thm",
    "title": "Adjustment multiplies the squared standard error by a ratio of residual variances and by the variance inflation factor",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/predictor-selection#thm-balanced-accuracy-youden",
@@ -8072,6 +8082,16 @@
    "position": 5
   },
   {
+   "id": "rme/predictor-selection#thm-c-statistic-auc",
+   "site": "rme",
+   "page": "predictor-selection",
+   "div": "thm-c-statistic-auc",
+   "kind": "thm",
+   "title": "The estimated C-statistic is the area under the ROC curve",
+   "external": false,
+   "position": 8
+  },
+  {
    "id": "rme/predictor-selection#thm-c-statistic-binary",
    "site": "rme",
    "page": "predictor-selection",
@@ -8079,7 +8099,7 @@
    "kind": "thm",
    "title": "The C-statistic of a yes-or-no rule is its balanced accuracy",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/predictor-selection#thm-omit-weak-covariate",
@@ -8099,7 +8119,7 @@
    "kind": "thm",
    "title": "The estimated coefficient of the primary predictor is the same after an invertible change of the adjustment variables",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/predictor-selection#thm-testimation-bias",
@@ -8109,7 +8129,7 @@
    "kind": "thm",
    "title": "Testimation bias is positive for an unbiased estimator",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/predictor-selection#thm-unadjusted-slope",
@@ -8119,7 +8139,7 @@
    "kind": "thm",
    "title": "The slope without a second predictor is the adjusted slope plus a shift",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/predictor-selection#thm-vif-variance",
@@ -8129,7 +8149,7 @@
    "kind": "thm",
    "title": "Collinearity multiplies the variance of a coefficient estimate by the variance inflation factor",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/proportional-hazards-models#cor-diffloghaz-log-HR",
@@ -8640,6 +8660,16 @@
    "title": "The covariance matrix of generalized least squares uses the inverse of the error covariance matrix",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "rme/spatial-statistics#thm-gls-smallest-variance",
+   "site": "rme",
+   "page": "spatial-statistics",
+   "div": "thm-gls-smallest-variance",
+   "kind": "thm",
+   "title": "No linear unbiased estimator has a smaller variance than generalized least squares",
+   "external": false,
+   "position": 10
   },
   {
    "id": "rme/spatial-statistics#thm-gls-weighted-mean",
@@ -12764,6 +12794,14 @@
    "rme/incomplete-data#def-imputation"
   ],
   [
+   "rme/incomplete-data#thm-finite-imputations",
+   "rme/incomplete-data#def-between-variance"
+  ],
+  [
+   "rme/incomplete-data#thm-finite-imputations",
+   "rme/incomplete-data#def-pooled-estimate"
+  ],
+  [
    "rme/incomplete-data#thm-impute-with-outcome",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -16852,6 +16890,14 @@
    "rme/predictor-selection#def-youden-j"
   ],
   [
+   "rme/predictor-selection#thm-c-statistic-auc",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/predictor-selection#thm-c-statistic-auc",
+   "rme/predictor-selection#def-c-statistic"
+  ],
+  [
    "rme/predictor-selection#thm-c-statistic-binary",
    "rme/predictor-selection#def-c-statistic"
   ],
@@ -17417,6 +17463,14 @@
   ],
   [
    "rme/spatial-statistics#thm-gls-cov",
+   "rme/spatial-statistics#def-gls"
+  ],
+  [
+   "rme/spatial-statistics#thm-gls-smallest-variance",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/spatial-statistics#thm-gls-smallest-variance",
    "rme/spatial-statistics#def-gls"
   ],
   [

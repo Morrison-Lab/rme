@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 824 labeled definitions and results in the notes. They use 64 prerequisites from other sites, and there are 2108 direct dependency links in all.
+There are 827 labeled definitions and results in the notes. They use 64 prerequisites from other sites, and there are 2114 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,10 +313,10 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 135 | 548 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 26 | 450 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 121 | 424 |
-> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 130 | 263 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 136 | 550 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 26 | 451 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 121 | 425 |
+> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 130 | 264 |
 > | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 19 | 141 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 50 | 112 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 37 | 98 |
@@ -328,7 +328,7 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 17 | 77 |
 > | [Conditional log-hazard function, conditional log-hazard](../chapters/proportional-hazards-models.llms.md#def-cond-loghaz) | Definition | rme | 5 | 77 |
 > | [difference in log-hazards](../chapters/proportional-hazards-models.llms.md#def-diffloghaz) | Definition | rme | 5 | 73 |
-> | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 33 | 70 |
+> | [Gaussian linear regression model, normal linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) | Definition | rme | 33 | 71 |
 > | [difference in log-hazard from baseline](../chapters/proportional-hazards-models.llms.md#def-difflog-hazard-from-baseline) | Definition | rme | 5 | 70 |
 > | [Cox proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) | Definition | rme | 32 | 66 |
 > | [Logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) | Definition | rme | 49 | 65 |
@@ -336,7 +336,7 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Risk set, at-risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) | Definition | rme | 13 | 61 |
 > | [Potential outcomes (counterfactual outcomes)](../chapters/causal-inference.llms.md#def-potential-outcomes) | Definition | rme | 22 | 54 |
 > | [Link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) | Definition | rme | 13 | 51 |
-> | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 10 | 49 |
+> | [Outcome event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) | Definition | rme | 11 | 50 |
 > | [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) | Definition | pds | 4 | 48 |
 > | [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) | Definition | rme | 36 | 45 |
 > | [pdf](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) | Definition | pds | 1 | 42 |
@@ -389,12 +389,12 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) | Definition | rme | 6 | 13 |
 > | [glm deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 13 |
 > | [Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) | Definition | rme | 9 | 12 |
+> | [Imputation](../chapters/incomplete-data.llms.md#def-imputation) | Definition | rme | 7 | 12 |
 > | [Observation indicator, response indicator](../chapters/incomplete-data.llms.md#def-observation-indicator) | Definition | rme | 6 | 12 |
 > | [Deviance and residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) | Definition | rme | 11 | 12 |
 > | [The probability is the odds divided by 1 plus the odds](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob) | Theorem | rme | 4 | 11 |
 > | [Individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) | Definition | rme | 5 | 11 |
 > | [Partial likelihood, Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) | Definition | rme | 3 | 11 |
-> | [Imputation](../chapters/incomplete-data.llms.md#def-imputation) | Definition | rme | 7 | 11 |
 > | [Difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) | Definition | rme | 11 | 11 |
 > | [Zero-truncated Poisson distribution](../chapters/overdispersion-excess-zeros.llms.md#def-zero-truncated-poisson) | Definition | rme | 6 | 11 |
 > | [The probability of a non-event is one over one plus the odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv) | Lemma | rme | 1 | 10 |
@@ -427,13 +427,13 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Chain rule applied to the score component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-score-comp) | Lemma | rme | 1 | 7 |
 > | [First-order interval failure probability](../chapters/fitting-proportional-hazards-models.llms.md#def-first-order-interval-fail-prob) | Definition | rme | 2 | 7 |
 > | [Knot](../chapters/generalized-additive-models.llms.md#def-knot) | Definition | rme | 3 | 7 |
+> | [Multiple imputation](../chapters/incomplete-data.llms.md#def-multiple-imputation) | Definition | rme | 3 | 7 |
 > | [Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit) | Corollary | rme | 3 | 7 |
 > | [G-computation, g-formula](../chapters/odds-ratio-alternatives.llms.md#def-g-computation) | Definition | rme | 4 | 7 |
 > | [Accelerated failure time model, AFT model](../chapters/parametric-survival-models.llms.md#def-aft) | Definition | rme | 5 | 7 |
 > | [An observation’s score component is its covariate vector times its error](../chapters/fitting-logistic-regression-models.llms.md#thm-logistic-score-comp) | Theorem | rme | 2 | 6 |
 > | [Piecewise polynomial](../chapters/generalized-additive-models.llms.md#def-piecewise-polynomial) | Definition | rme | 2 | 6 |
 > | [Missing at random, MAR](../chapters/incomplete-data.llms.md#def-mar) | Definition | rme | 5 | 6 |
-> | [Multiple imputation](../chapters/incomplete-data.llms.md#def-multiple-imputation) | Definition | rme | 3 | 6 |
 > | [Two-level nested random-effects model](../chapters/intro-multilevel-models.llms.md#def-nested-re) | Definition | rme | 6 | 6 |
 > | [Standardized residual, internally studentized residual](../chapters/linear-model-diagnostics.llms.md#def-stred) | Definition | rme | 6 | 6 |
 > | [Partial F-statistic](../chapters/linear-models-fit-and-selection.llms.md#def-partial-F-statistic) | Definition | rme | 6 | 6 |
@@ -530,6 +530,7 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Cutpoint](../chapters/generalized-additive-models.llms.md#def-cutpoint) | Definition | rme | 1 | 3 |
 > | [Penalized least squares has a closed-form solution](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) | Theorem | rme | 3 | 3 |
 > | [The estimated mean at each covariate pattern is the same after an invertible change of the covariates](../chapters/hers-linear-models.llms.md#prp-mean-invertible-change) | Proposition | rme | 1 | 3 |
+> | [Pooled estimate](../chapters/incomplete-data.llms.md#def-pooled-estimate) | Definition | rme | 3 | 3 |
 > | [Autoregressive errors](../chapters/independence-diagnostics.llms.md#def-autoregressive-errors) | Definition | rme | 2 | 3 |
 > | [Breusch-Godfrey regression](../chapters/independence-diagnostics.llms.md#def-breusch-godfrey-regression) | Definition | rme | 1 | 3 |
 > | [Mixed-effects model (mixed model)](../chapters/intro-multilevel-models.llms.md#def-mixed-model) | Definition | rme | 1 | 3 |
@@ -552,6 +553,7 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Sandwich variance estimator, robust variance estimator](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) | Definition | rme | 3 | 3 |
 > | [Baseline log-hazard](../chapters/proportional-hazards-models.llms.md#def-base-loghaz) | Definition | rme | 3 | 3 |
 > | [The difference in log-hazards is the log of the hazard ratio](../chapters/proportional-hazards-models.llms.md#thm-diff-loghaz) | Theorem | rme | 2 | 3 |
+> | [Generalized least squares, GLS](../chapters/spatial-statistics.llms.md#def-gls) | Definition | rme | 3 | 3 |
 > | [Conditional likelihood for matched sets](../chapters/study-designs.llms.md#def-matched-conditional-lik) | Definition | rme | 2 | 3 |
 > | [r squared](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) | Definition | sds | 1 | 3 |
 > | [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) | Definition | sds | 2 | 3 |
@@ -586,8 +588,8 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Tricube kernel](../chapters/generalized-additive-models.llms.md#def-tricube-kernel) | Definition | rme | 1 | 2 |
 > | [Reference grid](../chapters/hers-linear-models.llms.md#def-reference-grid) | Definition | rme | 1 | 2 |
 > | [The estimated standard error of each estimated mean is the same after an invertible change of the covariates](../chapters/hers-linear-models.llms.md#thm-se-invertible-change) | Theorem | rme | 2 | 2 |
+> | [Between-imputation variance](../chapters/incomplete-data.llms.md#def-between-variance) | Definition | rme | 2 | 2 |
 > | [Missing completely at random, MCAR](../chapters/incomplete-data.llms.md#def-mcar) | Definition | rme | 2 | 2 |
-> | [Pooled estimate](../chapters/incomplete-data.llms.md#def-pooled-estimate) | Definition | rme | 2 | 2 |
 > | [Proxy variable](../chapters/incomplete-data.llms.md#def-proxy-variable) | Definition | rme | 1 | 2 |
 > | [Breusch-Godfrey statistic](../chapters/independence-diagnostics.llms.md#def-breusch-godfrey-diagnostic) | Definition | rme | 2 | 2 |
 > | [Durbin-Watson statistic](../chapters/independence-diagnostics.llms.md#def-durbin-watson-diagnostic) | Definition | rme | 2 | 2 |
@@ -625,10 +627,10 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [The cumulative hazard in an AFT model is the baseline one at the rescaled time](../chapters/parametric-survival-models.llms.md#thm-aft-cuhaz) | Theorem | rme | 1 | 2 |
 > | [The Weibull cumulative hazard is a power of time](../chapters/parametric-survival-models.llms.md#thm-weibull-cuhaz) | Theorem | rme | 2 | 2 |
 > | [A Weibull proportional hazards model rescales the time in the baseline survival function](../chapters/parametric-survival-models.llms.md#thm-weibull-ph-aft) | Theorem | rme | 2 | 2 |
+> | [C-statistic](../chapters/predictor-selection.llms.md#def-c-statistic) | Definition | rme | 2 | 2 |
 > | [Comparable pair](../chapters/predictor-selection.llms.md#def-comparable-pair) | Definition | rme | 2 | 2 |
 > | [Youden’s J statistic](../chapters/predictor-selection.llms.md#def-youden-j) | Definition | rme | 2 | 2 |
 > | [Proportional hazards](../chapters/proportional-hazards-models.llms.md#def-pha) | Definition | rme | 2 | 2 |
-> | [Generalized least squares, GLS](../chapters/spatial-statistics.llms.md#def-gls) | Definition | rme | 2 | 2 |
 > | [Spatial autocorrelation, spatial dependence](../chapters/spatial-statistics.llms.md#def-spatial-autocorrelation) | Definition | rme | 1 | 2 |
 > | [Spatial weight](../chapters/spatial-statistics.llms.md#def-spatial-weights) | Definition | rme | 2 | 2 |
 > | [Conditional logistic regression](../chapters/study-designs.llms.md#def-conditional-logistic) | Definition | rme | 2 | 2 |
@@ -698,7 +700,6 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [Smoothing spline with an infinite penalty is the least-squares line](../chapters/generalized-additive-models.llms.md#thm-smoothing-spline-large-penalty) | Theorem | rme | 1 | 1 |
 > | [The confidence interval for each mean is the same after an invertible change of the covariates](../chapters/hers-linear-models.llms.md#cor-ci-invertible-change) | Corollary | rme | 1 | 1 |
 > | [Estimated marginal mean, least-squares mean](../chapters/hers-linear-models.llms.md#def-emmean) | Definition | rme | 1 | 1 |
-> | [Between-imputation variance](../chapters/incomplete-data.llms.md#def-between-variance) | Definition | rme | 1 | 1 |
 > | [Delta adjustment](../chapters/incomplete-data.llms.md#def-delta-adjustment) | Definition | rme | 1 | 1 |
 > | [Missingness graph, m-graph](../chapters/incomplete-data.llms.md#def-m-graph) | Definition | rme | 1 | 1 |
 > | [Within-imputation variance](../chapters/incomplete-data.llms.md#def-within-variance) | Definition | rme | 1 | 1 |
@@ -780,7 +781,6 @@ There are 824 labeled definitions and results in the notes. They use 64 prerequi
 > | [An AFT model rescales both the time and the size of the baseline hazard](../chapters/parametric-survival-models.llms.md#thm-aft-hazard) | Theorem | rme | 1 | 1 |
 > | [An exponential AFT model raises the baseline survival function to a power](../chapters/parametric-survival-models.llms.md#thm-exp-aft-surv) | Theorem | rme | 1 | 1 |
 > | [Changing the unit of time multiplies the hazard by the size of the new unit](../chapters/parametric-survival-models.llms.md#thm-time-unit-hazard) | Theorem | rme | 1 | 1 |
-> | [C-statistic](../chapters/predictor-selection.llms.md#def-c-statistic) | Definition | rme | 1 | 1 |
 > | [Change in estimate](../chapters/predictor-selection.llms.md#def-change-in-estimate) | Definition | rme | 1 | 1 |
 > | [Concordant pair](../chapters/predictor-selection.llms.md#def-concordant-pair) | Definition | rme | 1 | 1 |
 > | [Instrumental variable](../chapters/predictor-selection.llms.md#def-instrumental-variable) | Definition | rme | 1 | 1 |

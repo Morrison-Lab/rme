@@ -442,16 +442,23 @@ text-align: center;
 <p>The <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">Akaike information criterion</a> and the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">Bayesian information criterion</a> are defined in the <a href="https://morrison-lab.github.io/sds/">statistics notes</a>:</p>
 <p><span id="eq-aic-bic"><span class="math display">\[
 \begin{aligned}
-\text{AIC} &amp;= -2 \ell(\hat{\theta}) + 2 p \\
-\text{BIC} &amp;= -2 \ell(\hat{\theta}) + p \log(n),
+\text{AIC} &amp;= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}
+\\
+\text{BIC} &amp;= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 \end{aligned}
 \tag{1}\]</span></span></p>
-<p>where <span class="math inline">\(\ell(\hat{\theta})\)</span> is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> evaluated at the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum-likelihood estimates</a> <span class="math inline">\(\hat{\theta}\)</span>, <span class="math inline">\(p\)</span> is the number of estimated parameters (including <span class="math inline">\(\hat\sigma^2\)</span> for Gaussian models), and <span class="math inline">\(n\)</span> is the number of observations.</p>
-</section><section class="slide level2"><h3 id="conceptual-basis">Conceptual basis</h3>
+<ul>
+<li>
+<span class="math inline">\({\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> evaluated at the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum-likelihood estimates</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span>.</li>
+<li>
+<span class="math inline">\(p^{*}\)</span> is the number of <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a>, including <span class="math inline">\(\hat{\sigma}^2\)</span> for <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> models.</li>
+<li>
+<span class="math inline">\(n\)</span> is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">number of observations</a>.</li>
+</ul></section><section class="slide level2"><h3 id="conceptual-basis">Conceptual basis</h3>
 <p>Each criterion has two components:</p>
 <ul>
-<li><p>The fit term (<span class="math inline">\(-2\ell(\hat{\theta})\)</span>): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.</p></li>
-<li><p>The penalty term (<span class="math inline">\(2 p\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>; <span class="math inline">\(p \log(n)\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>): penalizes model complexity to guard against <a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>. <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term --></p></li>
+<li><p>The fit term (<span class="math inline">\(-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}\)</span>): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.</p></li>
+<li><p>The penalty term (<span class="math inline">\(2 p^{*}\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> and <span class="math inline">\(p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\)</span> for <a href="https://morrison-lab.github.io/sds/model-validation.html#def-bic" class="cross-site-xref">BIC</a>): penalizes model complexity to guard against <a href="../chapters/predictor-selection.html#def-overfitting">overfitting</a>. <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term --></p></li>
 </ul>
 <p>Together, they balance <strong>goodness of fit</strong> against <strong>parsimony</strong>.</p>
 <aside class="notes"><p>The AIC was introduced by <span class="citation" data-cites="akaike1974new">Akaike <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> and is grounded in information theory (specifically, the Kullback-Leibler divergence). The BIC was introduced by <span class="citation" data-cites="schwarz1978estimating">Schwarz <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> as an approximation to the Bayes factor for model comparison.</p>

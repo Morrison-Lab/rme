@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -133,35 +133,32 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) can be used to compare both nested and non-nested models.
 
-------------------------------------------------------------------------
-
 ### 1.1.1 Formulas
 
 The [Akaike information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and the [Bayesian information criterion](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
 $$\begin{aligned}
-\text{AIC} &= -2 \ell(\hat{\theta}) + 2 p \\
-\text{BIC} &= -2 \ell(\hat{\theta}) + p \log(n),
+\text{AIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}
+\\
+\text{BIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 \end{aligned}
 \tag{1.1}$$
 
-where $\ell(\hat{\theta})$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the [maximum-likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\theta}$, $p$ is the number of estimated parameters (including $\hat\sigma^2$ for Gaussian models), and $n$ is the number of observations.
-
-------------------------------------------------------------------------
+- ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ is the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) evaluated at the [maximum-likelihood estimates](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$.
+- $p^{*}$ is the number of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), including $\hat{\sigma}^2$ for [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models.
+- $n$ is the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
 ### 1.1.2 Conceptual basis
 
 Each criterion has two components:
 
-- The fit term ($-2\ell(\hat{\theta})$): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.
+- The fit term ($-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$): measures lack of fit — lower is better. A model with more parameters will always achieve a higher (or equal) log-likelihood on the observed data.
 
-- The penalty term ($2 p$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic); $p \log(n)$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](../chapters/predictor-selection.llms.md#def-overfitting).
+- The penalty term ($2 p^{*}$ for [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and $p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ for [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)): penalizes model complexity to guard against [overfitting](../chapters/predictor-selection.llms.md#def-overfitting).
 
 Together, they balance **goodness of fit** against **parsimony**.
 
 The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in information theory (specifically, the Kullback-Leibler divergence). The BIC was introduced by Schwarz [\[4\]](#ref-schwarz1978estimating) as an approximation to the Bayes factor for model comparison.
-
-------------------------------------------------------------------------
 
 ### 1.1.3 AIC vs. BIC
 
@@ -177,8 +174,6 @@ The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in 
 > Table 1.1: Penalties of [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), and the size of model that each one tends to select.
 
 The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) penalty exceeds the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) penalty whenever ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} > 2$, i.e., when $n> \text{e}^{2} \approx 7.4$. In practice, BIC almost always penalizes additional [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) more heavily than AIC [\[1, p. 398\]](#ref-vittinghoff2e). With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), BIC never chooses a model with more parameters than the model that AIC chooses, according to [Theorem: BIC never chooses a larger model than AIC](../chapters/automated-predictor-selection.llms.md#thm-bic-aic-size).
-
-------------------------------------------------------------------------
 
 #### AIC in R
 
@@ -205,8 +200,6 @@ Show R code
 BIC(bw_lm2)
 #> [1] 329.049
 ```
-
-------------------------------------------------------------------------
 
 ### 1.1.4 Interpretation
 

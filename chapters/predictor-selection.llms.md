@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 1:45:03 (UTC)
+Last modified: 2026-12-31: 3:02:25 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -743,12 +743,12 @@ For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-con
 
   Adding a predictor increases the adjusted $R^2$ only if its [partial F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is larger than 1, as [Theorem 3.1](#thm-adjusted-r2-f) says.
 
-- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties [\[1, p. 398\]](#ref-vittinghoff2e). For a model with $k$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\hat{\ell}$:
+- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties [\[1, p. 398\]](#ref-vittinghoff2e). For a model with $p^{*}$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$:
 
   $$\begin{aligned}
-  \text{AIC} &= -2 \hat{\ell} + 2 k
+  \text{AIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}
   \\
-  \text{BIC} &= -2 \hat{\ell} + k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+  \text{BIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
   \end{aligned}
   \tag{3.2}$$
 
@@ -1041,12 +1041,19 @@ Another measure compares [pairs](https://morrison-lab.github.io/mcs/chapters/car
 >   data = rmb::wcgs
 > )
 > stopifnot(wcgs_age_fit$converged)
-> age_probs <- fitted(wcgs_age_fit)
+> # Rounding keeps men of the same age tied on every computer.
+> age_probs <- fitted(wcgs_age_fit) |> round(digits = 10)
 > had_chd <- rmb::wcgs$chd69 == 1
 > pair_gaps <- outer(age_probs[had_chd], age_probs[!had_chd], "-")
 > n_pairs <- length(pair_gaps)
 > n_larger <- sum(pair_gaps > 0)
 > n_equal <- sum(pair_gaps == 0)
+> age_gaps <- outer(
+>   rmb::wcgs$age[had_chd],
+>   rmb::wcgs$age[!had_chd],
+>   "-"
+> )
+> stopifnot(n_equal == sum(age_gaps == 0))
 > c_age <- (n_larger + n_equal / 2) / n_pairs
 > pair_counts <- c(pairs = n_pairs, larger = n_larger, equal = n_equal)
 > pair_counts
@@ -1074,10 +1081,90 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 
 > **NOTE:**
 >
-> **Theorem 3.3 (The C-statistic of a yes-or-no rule is its balanced accuracy)** Suppose that a rule [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) by $\hat{Y}$, which is 1 or 0, and let its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}$ be $\hat{Y}$. Then the [C-statistic](#def-c-statistic) $C$ of the rule is the average of its [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) and its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), which is its [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\mathrm{BA}$:
+> **Theorem 3.3 (The estimated C-statistic is the area under the ROC curve)** Suppose that $n_1$ people in a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0$ people did not. Let $t_1$ to $t_K$ be the different values of their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability), from the largest to the smallest. For each value $t_k$, consider the rule that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) an event for everyone whose predicted probability is at least $t_k$. Plot the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) of the rule against one minus its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity). Start at the [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $(0, 0)$, and join the points in order with straight lines to draw the [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve). Then the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc), $\text{AUC}$, is the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [C-statistic](#def-c-statistic) $\hat{C}$ from [Equation 3.14](#eq-c-statistic-estimate):
+>
+> $$\text{AUC} = \hat{C}
+> \tag{3.15}$$
+>
+> Kleinbaum and Klein [\[14, p. 358\]](#ref-kleinbaum2010logistic) state this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) without a proof.
+
+> **NOTE:**
+>
+> *Proof*. Among the people with the [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $t_k$, let $a_k$ be the number who had the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and let $b_k$ be the number who did not. Let $A_k$ be the number of people who had the event and have a predicted probability of at least $t_k$, and let $A_0 = 0$. Then $A_k = A_{k-1} + a_k$.
+>
+> From [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) $k - 1$ to point $k$ of the curve, the horizontal coordinate rises by $b_k / n_0$, and the height rises from $A_{k-1} / n_1$ to $A_k / n_1$. The region under this piece of the curve is a trapezoid. Its area $r_k$ is its width times its average height:
+>
+> $$\begin{aligned}
+> r_k
+> &= \frac{b_k}{n_0} \cdot\frac{1}{2} \mathopen{}\left(\frac{A_{k-1}}{n_1} + \frac{A_k}{n_1}\right)\mathclose{}
+> \\ &\quad \text{(area of a trapezoid)}
+> \\ &= \frac{b_k}{n_0} \cdot\frac{1}{2} \mathopen{}\left(\frac{A_{k-1}}{n_1} + \frac{A_{k-1} + a_k}{n_1}\right)\mathclose{}
+> \\ &\quad \text{(substitute } A_k = A_{k-1} + a_k \text{)}
+> \\ &= \frac{b_k}{n_0} \cdot\frac{1}{2} \cdot\frac{2 A_{k-1} + a_k}{n_1}
+> \\ &\quad \text{(add the two fractions)}
+> \\ &= \frac{b_k}{n_0} \cdot\frac{A_{k-1} + \frac{1}{2} a_k}{n_1}
+> \\ &\quad \text{(multiply by one half)}
+> \\ &= \frac{1}{n_1 n_0} \mathopen{}\left(A_{k-1} b_k + \frac{1}{2} a_k b_k\right)\mathclose{}
+> \\ &\quad \text{(multiply by } b_k \text{)}
+> \end{aligned}
+> \tag{3.16}$$
+>
+> Both products in the last line [count](https://morrison-lab.github.io/sds/data.html#def-count) [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of a person who had the event and a person who did not, where the second person has the predicted probability $t_k$:
+>
+> - **Product** $A_{k-1} b_k$: the person with the event has a larger predicted probability.
+> - **Product** $a_k b_k$: the two people have the same predicted probability.
+>
+> The whole area is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $K$ pieces. So it is the number of pairs in which the person with the event has the larger predicted probability, plus half of the number of pairs with equal predicted probabilities, divided by $n_1 n_0$. This number is $\hat{C}$ in [Equation 3.14](#eq-c-statistic-estimate).
+
+> **NOTE:**
+>
+> **Example 3.6 (The area under the ROC curve of the model with age alone)** The model in [Example 3.5](#exm-c-statistic) gives men of the same age the same [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability). [Figure 3.1](#fig-c-statistic-auc) shows its [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve), with one [point](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) for each age.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > roc_points <- rmb::wcgs |>
+> >   dplyr::summarize(
+> >     events = sum(chd69 == 1),
+> >     others = sum(chd69 == 0),
+> >     .by = age
+> >   ) |>
+> >   dplyr::arrange(-age) |>
+> >   dplyr::mutate(
+> >     width = others / sum(others),
+> >     rise = events / sum(events),
+> >     one_minus_specificity = cumsum(width),
+> >     sensitivity = cumsum(rise),
+> >     area = width * (sensitivity - rise / 2)
+> >   )
+> > auc_age <- sum(roc_points$area)
+> > stopifnot(abs(auc_age - c_age) < 1e-8)
+> > roc_points |>
+> >   tibble::add_row(one_minus_specificity = 0, sensitivity = 0, .before = 1) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = one_minus_specificity, y = sensitivity) +
+> >   ggplot2::geom_area(fill = "#1F82C0", alpha = 0.2) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::labs(x = "One minus specificity", y = "Sensitivity")
+> > ```
+> >
+> > [![Sensitivity against one minus specificity for the model with age alone. The curve rises from the bottom left corner to the top right corner in about twenty straight pieces and lies above a dashed diagonal line. The region under the curve is shaded.](predictor-selection_files/figure-revealjs/c-statistic-auc-1.png)](predictor-selection_files/figure-revealjs/c-statistic-auc-1.png "Figure 3.1: ROC curve of a logistic regression model for coronary heart disease with age as its only predictor. The dashed line is the curve of a model that cannot tell the two groups apart.")
+> >
+> > Figure 3.1: [ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-curve) of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease with age as its only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The dashed line is the curve of a model that cannot tell the two groups apart.
+>
+> The shaded area is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the areas of the trapezoids under the pieces of the curve, 0.620. It is the same number as the [C-statistic](#def-c-statistic) in [Example 3.5](#exm-c-statistic), as [Theorem 3.3](#thm-c-statistic-auc) says.
+
+> **NOTE:**
+>
+> **Theorem 3.4 (The C-statistic of a yes-or-no rule is its balanced accuracy)** Suppose that a rule [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) by $\hat{Y}$, which is 1 or 0, and let its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}$ be $\hat{Y}$. Then the [C-statistic](#def-c-statistic) $C$ of the rule is the average of its [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) and its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), which is its [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\mathrm{BA}$:
 >
 > $$C = \mathrm{BA}
-> \tag{3.15}$$
+> \tag{3.17}$$
 
 > **NOTE:**
 >
@@ -1087,15 +1174,15 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 >
 > $${{\Pr\mathopen{}\left(\hat{Y}_i > \hat{Y}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
 > = \mathrm{sens}\cdot \mathrm{spec}
-> \tag{3.16}$$
+> \tag{3.18}$$
 >
 > The two predictions are equal if both are 1 or both are 0:
 >
 > $${{\Pr\mathopen{}\left(\hat{Y}_i = \hat{Y}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
 > = \mathrm{sens}\cdot (1 - \mathrm{spec}) + (1 - \mathrm{sens}) \cdot \mathrm{spec}
-> \tag{3.17}$$
+> \tag{3.19}$$
 >
-> Substitute [Equation 3.16](#eq-c-statistic-binary-larger) and [Equation 3.17](#eq-c-statistic-binary-equal) into [Equation 3.13](#eq-c-statistic), which defines the [C-statistic](#def-c-statistic):
+> Substitute [Equation 3.18](#eq-c-statistic-binary-larger) and [Equation 3.19](#eq-c-statistic-binary-equal) into [Equation 3.13](#eq-c-statistic), which defines the [C-statistic](#def-c-statistic):
 >
 > $$\begin{aligned}
 > C
@@ -1112,11 +1199,11 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 > \\ &= \mathrm{BA}
 > \\ &\quad \text{(definition of balanced accuracy)}
 > \end{aligned}
-> \tag{3.18}$$
+> \tag{3.20}$$
 
 > **NOTE:**
 >
-> **Example 3.6 (Replacing age by a yes-or-no rule)**
+> **Example 3.7 (Replacing age by a yes-or-no rule)**
 >
 > Show R code
 >
@@ -1133,7 +1220,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 > #>             0.581             0.581
 > ```
 >
-> The rule in [Example 3.2](#exm-youden-j) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease for men who are at least 50 years old. Counting [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of men gives the [C-statistic](#def-c-statistic) 0.581, which is also the [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of the rule, as [Theorem 3.3](#thm-c-statistic-binary) says.
+> The rule in [Example 3.2](#exm-youden-j) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease for men who are at least 50 years old. Counting [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of men gives the [C-statistic](#def-c-statistic) 0.581, which is also the [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of the rule, as [Theorem 3.4](#thm-c-statistic-binary) says.
 >
 > The model with age itself has the C-statistic 0.620 in [Example 3.5](#exm-c-statistic). The rule has the smaller C-statistic, because it treats all men on the same side of 50 as equal.
 
@@ -1143,13 +1230,13 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 >
 > **Definition 3.3 (Comparable pair)**
 >
-> A **comparable pair** is two people with different times, the earlier of which is the time of an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), not of [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [\[14, vignette “Concordance”\]](#ref-therneau2026survival).
+> A **comparable pair** is two people with different times, the earlier of which is the time of an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), not of [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [\[15, vignette “Concordance”\]](#ref-therneau2026survival).
 
 > **NOTE:**
 >
-> **Example 3.7 (Six patients with lung cancer)**
+> **Example 3.8 (Six patients with lung cancer)**
 >
-> [Table 3.4](#tbl-comparable-pair) shows the first six patients in the `lung` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the `survival` package [\[14\]](#ref-therneau2026survival).
+> [Table 3.4](#tbl-comparable-pair) shows the first six patients in the `lung` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the `survival` package [\[15\]](#ref-therneau2026survival).
 >
 > > **NOTE:**
 > >
@@ -1187,11 +1274,11 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 >
 > **Definition 3.4 (Concordant pair)**
 >
-> A **concordant pair** is a [comparable pair](#def-comparable-pair) in which the person with the earlier [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has the higher [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) [\[14, vignette “Concordance”\]](#ref-therneau2026survival), [\[15\]](#ref-wikipedia_concordant_pair).
+> A **concordant pair** is a [comparable pair](#def-comparable-pair) in which the person with the earlier [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has the higher [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) [\[15, vignette “Concordance”\]](#ref-therneau2026survival), [\[16\]](#ref-wikipedia_concordant_pair).
 
 > **NOTE:**
 >
-> **Example 3.8 (Age as the risk score)**
+> **Example 3.9 (Age as the risk score)**
 >
 > Suppose that a model gives older patients a higher [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score). In [Table 3.4](#tbl-comparable-pair):
 >
@@ -1202,16 +1289,16 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 >
 > **Definition 3.5 (C-index)**
 >
-> The **C-index**, also called the **concordance index**, of a model for a [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair), where a pair with equal [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) adds one half [\[14, vignette “Concordance”\]](#ref-therneau2026survival):
+> The **C-index**, also called the **concordance index**, of a model for a [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair), where a pair with equal [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) adds one half [\[15, vignette “Concordance”\]](#ref-therneau2026survival):
 >
 > $$\hat{C}_{\text{index}}
 > \stackrel{\text{def}}{=}\frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 > {N_{\text{comparable}}}
-> \tag{3.19}$$
+> \tag{3.21}$$
 
 > **NOTE:**
 >
-> **Example 3.9 (The C-index of age for six patients)**
+> **Example 3.10 (The C-index of age for six patients)**
 >
 > Show R code
 >
@@ -1234,12 +1321,12 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 > #>          7          6          1          0          0
 > ```
 >
-> Among the 14 [comparable pairs](#def-comparable-pair) in [Example 3.7](#exm-comparable-pair), 7 are [concordant](#def-concordant-pair) when age is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), and 1 has two patients of the same age. So the [C-index](#def-c-index) is:
+> Among the 14 [comparable pairs](#def-comparable-pair) in [Example 3.8](#exm-comparable-pair), 7 are [concordant](#def-concordant-pair) when age is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), and 1 has two patients of the same age. So the [C-index](#def-c-index) is:
 >
 > $$\frac{7 + 0.5 \cdot 1}{14} \approx 0.536
-> \tag{3.20}$$
+> \tag{3.22}$$
 >
-> Guessing by coin flips gives a C-index of about 0.5 [\[14, vignette “Concordance”\]](#ref-therneau2026survival). So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.
+> Guessing by coin flips gives a C-index of about 0.5 [\[15, vignette “Concordance”\]](#ref-therneau2026survival). So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.
 
 ## 3.4 Optimism and cross-validation
 
@@ -1327,7 +1414,7 @@ A practical approach is **backward selection with a liberal criterion**:
 
 The liberal threshold ($p > 0.2$ rather than $p > 0.05$) is important for confounding control: in small samples, even important confounders may have large p-values, and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
-Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[16, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[17, p. 125\]](#ref-MickeyGreenland1989), [\[18, p. 340\]](#ref-Greenland1989Modeling).
+Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[14, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[17, p. 125\]](#ref-MickeyGreenland1989), [\[18, p. 340\]](#ref-Greenland1989Modeling).
 
 > **NOTE:**
 >
@@ -1447,7 +1534,7 @@ A smaller threshold (such as 10%) keeps more variables. A larger threshold (such
 
 The WCGS (Western Collaborative Group Study) is an observational prospective cohort of 3,154 men followed for CHD events. Unlike HERS (a randomized trial), the WCGS exposure — Type A behavior pattern — was not randomly assigned, so [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is a genuine concern.
 
-Adapted from Kleinbaum and Klein [\[16, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
+Adapted from Kleinbaum and Klein [\[14, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
 
 In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`), and the outcome is CHD incidence (`chd69`). We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) models and apply the 10% change-in-estimate rule to assess whether age, cholesterol, SBP, and BMI are meaningful confounders of the Type A → CHD relationship, while also examining smoking as an additional covariate.
 
@@ -1490,7 +1577,7 @@ In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`
 
 In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
 
-For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[16, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21\]](#ref-me4), section “Model Selection”.
+For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[14, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21\]](#ref-me4), section “Model Selection”.
 
 ### 4.3.2 Backward elimination with the 10% rule
 
@@ -2930,15 +3017,15 @@ Wikipedia contributors, “Receiver operating characteristic — Wikipedia, the 
 
 \[14\]
 
-T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 \[15\]
 
-Wikipedia contributors, “Concordant pair — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Concordant_pair>
+T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
 
 \[16\]
 
-D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
+Wikipedia contributors, “Concordant pair — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Concordant_pair>
 
 \[17\]
 
