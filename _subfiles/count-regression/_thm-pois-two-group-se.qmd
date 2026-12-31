@@ -43,7 +43,7 @@ $$
 \ea
 $$ {#eq-pois-two-group-fitted-count}
 
-The information matrix in terms of the [event](@pds:def-event) counts is:
+The [information matrix](@sds:def-oinf) in terms of the [event](@pds:def-event) counts is:
 
 $$
 \dims{\oinff{\evb}}{2 \times 2}
