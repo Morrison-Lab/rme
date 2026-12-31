@@ -35,6 +35,7 @@ S_g
 $$ {#eq-prf-modified-poisson-squares}
 
 @thm-robust-two-group gives the [robust variance](#def-sandwich-variance) of a [Poisson model](@sds:def-poisson-regression) with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 -->
+The later chapter on overdispersion proves that theorem.
 The sum of the [outcomes](#def-outcome) in group $g$ is $\nevents_g$,
 so each group adds $S_g / \nevents_g^2$:
 
@@ -54,7 +55,7 @@ V_{\text{R}}
 \ea
 $$ {#eq-prf-modified-poisson-variance}
 
-In the fourth line, $V_{\text{B}, g}$ is the log-binomial [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk](#def-risk-epi) in group $g$,
-from the first line of @eq-prf-poisson-rr-group.
+In the fourth line, $V_{\text{B}, g}$ is the log-binomial [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk](#def-risk-epi) in group $g$.
+The first line of @eq-prf-poisson-rr-group gives it.
 
 :::
