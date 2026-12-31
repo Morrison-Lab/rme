@@ -15,6 +15,7 @@ $$X^2 = \sumto{k}{q} \sqf{X_k} \dsim \chi^2(q - p)$$ {#eq-summary-pearson-chisq}
 ([AIC](@sds:def-aic) [@akaike1974new];
 [BIC](@sds:def-bic) [@schwarz1978estimating]),
 for a model with $\nparams$ [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter)
+(in [logistic regression](#def-logistic-regression), $\nparams = p$)
 
 $$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-summary-aic}
 
