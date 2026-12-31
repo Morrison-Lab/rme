@@ -103,8 +103,9 @@ of:
   approximation to LOO-CV.
 - **[Restricted maximum likelihood (REML)](@lds:def-reml)**, which treats the penalty as arising from a normal-prior [random effect](#def-random-effect) <!-- check-forward-crossrefs: allow: a remark for readers who already know random effects, which the page does not need -->
   and selects $\l$ by [likelihood](@sds:def-lik).
-  REML is not the default in `mgcv::gam()` (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [@wood2017generalized, §6.2].
-  To use REML, pass `method = "REML"`.
+  REML is "more resistant to occasional severe over-fitting" than GCV [@wood2017generalized, p. 267].
+  It is not the default in `mgcv::gam()`, which uses `method = "GCV.Cp"`,
+  so pass `method = "REML"` to use it.
 
 The user typically specifies a maximum dimension for the basis
 (`k = ...` in `mgcv::s()`) and lets the software select the
@@ -143,10 +144,10 @@ the penalty controls the smoothness,
 so the fit is close to that of a smoothing spline.
 This chapter calls both of them smoothing splines.
 
-For routine work, **smoothing splines via `mgcv::s()` are the
-default recommendation**: REML smoothness selection just works,
-and the EDF in the model summary gives an honest answer to "how
-wiggly is my smooth".
+For routine work, we recommend smoothing splines from `mgcv::s()`,
+with the smoothness chosen by REML.
+Then we do not have to choose the number of knots,
+and the model summary reports the [effective degrees of freedom](#def-effective-degrees-of-freedom) of each smooth.
 
 ## Smoothing splines in R
 
