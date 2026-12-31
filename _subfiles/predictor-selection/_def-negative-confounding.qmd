@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#def-negative-confounding}
+#### Negative confounding
+
+<!-- wiktionary-link: no-entry: negative confounding -->
+Let $\g_{\predvar}$ be the [slope of](@sds:def-slr-slope) a [predictor](#def-predictors) $\Predvar$ in a model without a second predictor $Z$.
+Let $\regcoef_{\predvar}$ be the slope of $\Predvar$ in the model with $Z$.
+**Negative confounding** of $\Predvar$ by $Z$ means that the [slope](@sds:def-slr-slope) $\g_{\predvar}$ without $Z$ is closer to 0: <!-- check-term-links: allow: "means" is a verb here, not a plural of mean -->
+
+$$
+\abs{\g_{\predvar}} < \abs{\regcoef_{\predvar}}
+$$ {#eq-negative-confounding}
+
+[@vittinghoff2e, p. 90].
+:::
