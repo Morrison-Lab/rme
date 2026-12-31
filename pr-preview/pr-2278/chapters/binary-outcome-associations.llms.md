@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-31: 7:42:47 (UTC)
+Last modified: 2026-12-31: 8:13:41 (UTC)
 
 ------------------------------------------------------------------------
 

@@ -2997,7 +2997,7 @@
    "page": "count-regression",
    "div": "thm-pois-two-group-se",
    "kind": "thm",
-   "title": "Standard error of a two-group log rate ratio",
+   "title": "The standard error of a two-group log rate ratio depends only on the event counts",
    "external": false,
    "position": 6
   },
@@ -4849,7 +4849,7 @@
    "kind": "cor",
    "title": "The variance of the exponential distribution is the square of its mean",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-loglik-hazard-cuhaz",
@@ -4859,7 +4859,7 @@
    "kind": "cor",
    "title": "The log of the event time's factor is minus the cumulative hazard, plus the log of the hazard if the event was observed",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-mle-exp-mean",
@@ -4869,7 +4869,17 @@
    "kind": "cor",
    "title": "The estimated mean survival time is follow-up time divided by events",
    "external": false,
-   "position": 41
+   "position": 42
+  },
+  {
+   "id": "rme/intro-to-survival-analysis#cor-risk-never-decreases",
+   "site": "rme",
+   "page": "intro-to-survival-analysis",
+   "div": "cor-risk-never-decreases",
+   "kind": "cor",
+   "title": "The risk never decreases over time",
+   "external": false,
+   "position": 28
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
@@ -4879,7 +4889,7 @@
    "kind": "cor",
    "title": "Under non-informative censoring, the score function for the event time's parameters does not involve the censoring distribution",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/intro-to-survival-analysis#cor-surv-int-haz",
@@ -4969,7 +4979,7 @@
    "kind": "def",
    "title": "Conditional survival probability at an event time",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/intro-to-survival-analysis#def-left-censor",
@@ -4989,7 +4999,7 @@
    "kind": "def",
    "title": "Log-logistic distribution",
    "external": false,
-   "position": 43
+   "position": 44
   },
   {
    "id": "rme/intro-to-survival-analysis#def-lognormal",
@@ -4999,7 +5009,7 @@
    "kind": "def",
    "title": "Log-normal distribution",
    "external": false,
-   "position": 42
+   "position": 43
   },
   {
    "id": "rme/intro-to-survival-analysis#def-median-survival",
@@ -5019,7 +5029,7 @@
    "kind": "def",
    "title": "Non-informative censoring",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/intro-to-survival-analysis#def-right-censor",
@@ -5079,7 +5089,7 @@
    "kind": "lem",
    "title": "The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-exp-score",
@@ -5089,7 +5099,7 @@
    "kind": "prp",
    "title": "The score of one observed exponential time is the mean minus the time",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-inv-surv-exp",
@@ -5109,7 +5119,7 @@
    "kind": "prp",
    "title": "The event time's factor of the likelihood is its survival function, times its hazard if the event was observed",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-loglik-censored-time",
@@ -5119,7 +5129,7 @@
    "kind": "prp",
    "title": "An event time known only to be later than $\\outvar$ contributes minus the cumulative hazard at $\\outvar$",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-loglik-exact-time",
@@ -5129,7 +5139,7 @@
    "kind": "prp",
    "title": "The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/intro-to-survival-analysis#prp-median-survival-continuous",
@@ -5199,7 +5209,7 @@
    "kind": "thm",
    "title": "Conditional survival is the complement of the discrete-time hazard",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-known-status-risk",
@@ -5219,7 +5229,7 @@
    "kind": "thm",
    "title": "The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-mle-exp",
@@ -5229,7 +5239,7 @@
    "kind": "thm",
    "title": "The estimated hazard of an exponential distribution is events divided by follow-up time",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "rme/intro-to-survival-analysis#thm-risk-from-haz",
@@ -5237,7 +5247,7 @@
    "page": "intro-to-survival-analysis",
    "div": "thm-risk-from-haz",
    "kind": "thm",
-   "title": "Risk in terms of discrete-time hazards",
+   "title": "The discrete-time risk is a function of the hazards",
    "external": false,
    "position": 27
   },
@@ -11908,10 +11918,6 @@
    "rme/count-regression#thm-pois-two-group-mle"
   ],
   [
-   "rme/count-regression#thm-pois-two-group-se",
-   "sds/intro-MLEs#def-oinf"
-  ],
-  [
    "rme/count-regression#thm-poisson-rate-ratio",
    "rme/Intro-to-GLMs#def-interaction"
   ],
@@ -13764,6 +13770,18 @@
    "sds/intro-MLEs#def-mle"
   ],
   [
+   "rme/intro-to-survival-analysis#cor-risk-never-decreases",
+   "rme/intro-to-survival-analysis#def-discrete-haz-risk"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-risk-never-decreases",
+   "rme/intro-to-survival-analysis#def-discrete-risk"
+  ],
+  [
+   "rme/intro-to-survival-analysis#cor-risk-never-decreases",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
    "rme/intro-to-survival-analysis#cor-score-noninformative-censoring",
    "rme/intro-to-survival-analysis#def-noninformative-censoring"
   ],
@@ -14050,6 +14068,10 @@
   [
    "rme/intro-to-survival-analysis#thm-risk-from-haz",
    "rme/intro-to-survival-analysis#def-discrete-risk"
+  ],
+  [
+   "rme/intro-to-survival-analysis#thm-risk-from-haz",
+   "rme/intro-to-survival-analysis#def-time-to-event"
   ],
   [
    "rme/intro-to-survival-analysis#thm-surv-and-mean",

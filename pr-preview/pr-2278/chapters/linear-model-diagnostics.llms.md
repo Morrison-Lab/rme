@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:42:47 (UTC)
+Last modified: 2026-12-31: 8:13:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3685,6 +3685,10 @@ bw <-
 ## 4.4 Diagnostics for the independence assumption
 
 The [Diagnostics for Independent Errors](../chapters/independence-diagnostics.llms.md) chapter covers how to check this assumption.
+
+# Further reading
+
+- [Lecture 10](https://artowen.su.domains/courses/305a-2627/lec10_problemsandfixes.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers which failed assumptions of a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) do the most damage, and [outliers](#def-lm-outlier) that hide each other.
 
 # References
 

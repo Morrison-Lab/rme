@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:42:47 (UTC)
+Last modified: 2026-12-31: 8:13:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1397,25 +1397,25 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
 > &\approx {\operatorname{Var}\mathopen{}\left(1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(approximation of the ratio)}
+> \\ &\quad \text{(approximation of the ratio)}
 > \\
 > &= {\operatorname{Var}\mathopen{}\left(\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(adding a constant does not change a variance)}
+> \\ &\quad \text{(adding a constant does not change a variance)}
 > \\
 > &= \sum_{t_i \le t} {\operatorname{Var}\mathopen{}\left(\frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(independence)}
+> \\ &\quad \text{(independence)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}{\operatorname{Var}\mathopen{}\left(\hat{\kappa}_i-\kappa_i\right)\mathclose{}}
-> && \text{(variance of a constant times a variable)}
+> \\ &\quad \text{(variance of a constant times a variable)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}{\operatorname{Var}\mathopen{}\left(\hat{\kappa}_i\right)\mathclose{}}
-> && \text{(subtracting a constant does not change a variance)}
+> \\ &\quad \text{(subtracting a constant does not change a variance)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}\frac{\kappa_i(1-\kappa_i)}{r_i}
-> && \text{(variance of } \hat{\kappa}_i \text{)}
+> \\ &\quad \text{(variance of } \hat{\kappa}_i \text{)}
 > \\
 > &= \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
-> && \text{(cancel } \kappa_i \text{)}
+> \\ &\quad \text{(divide top and bottom by } \kappa_i \text{)}
 > \end{aligned}
 > \tag{1.39}$$
 >
