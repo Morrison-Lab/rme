@@ -39,7 +39,7 @@ F
 &= \frac{\eb_j^2}{s^2 v_j}
 && \text{(combine fractions)}
 \\
-&= \paren{\frac{\eb_j}{s \sqrt{v_j}}}^2
+&= \sqf{\frac{\eb_j}{s \sqrt{v_j}}}
 && \text{(factor out the square)}
 \\
 &= T^2
