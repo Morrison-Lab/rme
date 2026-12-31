@@ -6,9 +6,8 @@
 # a new finding means a new problem rather than a pre-existing backlog.
 #
 # Two things keep it that way. `.github/zizmor.yml` sets the `unpinned-uses`
-# policy to `ref-pin`, because this repo pins actions to tags on purpose and
-# lets dependabot keep them current -- while still flagging a branch pin such
-# as `@HEAD`, which is outside every safety net we have. And the handful of
+# policy: an action from outside the lab must name a full commit, which
+# dependabot keeps current, and the lab's own may use a tag. And the handful of
 # genuine false positives carry an inline `# zizmor: ignore[...]` or
 # `# shellcheck disable=...` with the reason written next to it, so a reader
 # can disagree with each one individually.
