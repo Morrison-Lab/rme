@@ -57,7 +57,8 @@ for (run in seq_along(model_runs$version)) {
       colSums()
     uniform_draws <- stats::runif(2)
     log_uniform <- log(uniform_draws)
-    stopifnot(is.finite(candidate_log_lik))
+    usable <- is.finite(candidate_log_lik)
+    stopifnot(usable)
     accepted <- log_uniform < candidate_log_lik - current_log_lik
     current[, accepted] <- candidate[, accepted]
     current_log_lik[accepted] <- candidate_log_lik[accepted]
