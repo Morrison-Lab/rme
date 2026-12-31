@@ -1,0 +1,35 @@
+::: {#exm-marginal-or-covariance}
+#### The marginal odds ratio for the two strata of men and women
+
+<!-- no-figure: the example computes one number from three others -->
+
+In @exm-or-noncollapsible,
+the [conditional odds ratio](#def-OR) is 6 among men and among women.
+The [covariance](@pds:def-cov) of the two [risks](#def-risk-epi) over the two equally common [strata](@sds:def-stratum) is:
+
+```{r}
+#| label: marginal-or-covariance
+#| code-fold: show
+risk_0 <- population$unexposed
+risk_1 <- population$exposed
+risk_products <- sex_strata$unexposed * sex_strata$exposed
+risk_cov <- mean(risk_products) - risk_0 * risk_1
+risk_cov
+```
+
+According to @thm-marginal-or-covariance,
+the odds ratio in the [population](@sds:def-population) is:
+
+```{r}
+#| label: marginal-or-formula
+#| code-fold: show
+marginal_or <- 6 - (6 - 1) * risk_cov / (risk_0 * (1 - risk_1))
+stopifnot(abs(marginal_or - or_table$OR[3]) < 1e-8)
+marginal_or
+```
+
+This value is the population's odds ratio in @tbl-or-noncollapsible.
+As @cor-marginal-or-closer says,
+it is greater than 1 and less than 6.
+
+:::

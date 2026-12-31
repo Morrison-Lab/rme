@@ -13,7 +13,10 @@
      if the [conditional risk ratio](#def-cond-rrr) is the same in every [stratum](@sds:def-stratum).
    - The [odds ratio](#def-OR) is not collapsible,
      even if the [conditional odds ratio](#def-OR) is the same in every stratum.
-     The marginal odds ratio is then usually closer to 1, as in @exm-or-noncollapsible
+     The marginal odds ratio is then closer to 1,
+     if the [risks](#def-risk-epi) differ between the strata.
+     @cor-marginal-or-closer proves this direction,
+     and @exm-or-noncollapsible has an example
      [@hernan2020causal, Section 4.6;
      @greenland1999confounding;
      @greenland1986identifiability].
