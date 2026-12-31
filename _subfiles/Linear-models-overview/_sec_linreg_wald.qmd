@@ -1,6 +1,6 @@
 In [Gaussian linear regression](#def-lm-general-form),
 the [ordinary least squares estimates](@sds:def-ols) $\ecoef{j}$ are exactly [Gaussian](@pds:def-normal) for any [sample size](@sds:def-sample).
-See also the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests).
+See also the [table of Gaussian vs. MLE-based tests](@sds:tbl-gaussian-vs-mle-tests).
 
 #### Wald test statistic
 

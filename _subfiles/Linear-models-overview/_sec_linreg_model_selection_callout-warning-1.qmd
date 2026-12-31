@@ -4,7 +4,7 @@
 [Stepwise regression](automated-predictor-selection.qmd#sec-pred-sel-stepwise) has several known problems: <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 - It tends to select too many variables ([overfitting](predictor-selection.qmd#def-overfitting))
-- [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are biased after selection
+- [P-values](@sds:def-p-value) and [confidence intervals](@sds:def-confidence-interval) are biased after selection
 - It ignores model uncertainty
 - Results can be unstable across different samples
 

@@ -13,10 +13,10 @@ For Gaussian linear regression:
   which requires large $\nobs$ and ignores the uncertainty in the [estimates](@sds:def-estimate) of $\sigma^2$.
   In small [samples](@sds:def-sample), it therefore rejects a true $H_0$ too often (@exm-lrt-false-positives-bw).
 
-Both tests give similar [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) for large $n$.
+Both tests give similar [p-values](@sds:def-p-value) for large $n$.
 For small to moderate $n$, the F-test is preferred because it is exact.
 
 For non-Gaussian GLMs (Poisson, Binomial),
 the F-test is not applicable;
-the LRT (or [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test)) is the standard approach.
+the LRT (or [Wald test](@sds:def-wald-test)) is the standard approach.
 :::
