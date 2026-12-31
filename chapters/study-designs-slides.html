@@ -639,7 +639,7 @@ Table&nbsp;1: CHD <a href="https://morrison-lab.github.io/pds/probability-basics
 \\ &amp;= \frac{{\Pr\mathopen{}\left(D, E, S\right)\mathclose{}} / {\Pr\mathopen{}\left(E, S\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E, S\right)\mathclose{}} / {\Pr\mathopen{}\left(E, S\right)\mathclose{}}}
 \\ &amp;\quad \text{(definition of conditional probability)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(D, E, S\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E, S\right)\mathclose{}}}
-\\ &amp;\quad \text{(cancel } {\Pr\mathopen{}\left(E, S\right)\mathclose{}} \text{)}
+\\ &amp;\quad \text{(multiply top and bottom by } {\Pr\mathopen{}\left(E, S\right)\mathclose{}} \text{)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(D, E\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(S \mid D, E\right)\mathclose{}}}}{{\Pr\mathopen{}\left(\neg D, E\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(S \mid\neg D, E\right)\mathclose{}}}}
 \\ &amp;\quad \text{(multiplication rule)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(D, E\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E\right)\mathclose{}}} \cdot\frac{{{\Pr\mathopen{}\left(S \mid D, E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(S \mid\neg D, E\right)\mathclose{}}}}
@@ -768,7 +768,7 @@ Table&nbsp;1: CHD <a href="https://morrison-lab.github.io/pds/probability-basics
 &amp;= \frac{10 \cdot\omega(D \mid E)}{10 \cdot\omega(D \mid\neg E)}
 \\ &amp;\quad \text{(odds in a sample)}
 \\ &amp;= \frac{\omega(D \mid E)}{\omega(D \mid\neg E)}
-\\ &amp;\quad \text{(cancel the common factor)}
+\\ &amp;\quad \text{(divide top and bottom by the shared factor)}
 \\ &amp;= \frac{178 / 1411}{79 / 1486}
 \\ &amp;\quad \text{(counts from the table)}
 \\ &amp;\approx 2.37
@@ -969,7 +969,7 @@ Table&nbsp;1: CHD <a href="https://morrison-lab.github.io/pds/probability-basics
 \\ &amp;= \frac{1 - u + u - \pi_j u}{1 - \pi_j}
 &amp;&amp; \text{(distribute } u \text{)}
 \\ &amp;= \frac{1 - \pi_j u}{1 - \pi_j}
-&amp;&amp; \text{(cancel } u \text{)}
+&amp;&amp; \text{(} {-u} + u = 0 \text{)}
 \end{aligned}
 \tag{25}\]</span></span></p>
 <p>For each <span class="math inline">\(u\)</span> less than 1, the left side of <a href="#/eq-prf-three-ratios-flip" class="quarto-xref">Equation&nbsp;25</a> is larger for the larger risk <span class="math inline">\(\pi_1\)</span>. The fraction inside the integral is therefore smaller for <span class="math inline">\(\pi_1\)</span>, and so is the integral:</p>
@@ -1198,12 +1198,15 @@ Table&nbsp;2: Two <a href="#/def-matched-set">matched sets</a> from the infertil
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\omega_j \stackrel{\text{def}}{=}\pi_{sj} / (1 - \pi_{sj})\)</span> be the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> that person <span class="math inline">\(j\)</span> is a case, so that <span class="math inline">\(\pi_{sj} = \omega_j (1 - \pi_{sj})\)</span>. Let <span class="math inline">\(C \stackrel{\text{def}}{=}\prod_{j=1}^{m} (1 - \pi_{sj})\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that person <span class="math inline">\(k\)</span> is the only case is:</p>
 <p><span id="eq-matched-set-only-case"><span class="math display">\[
 \begin{aligned}
-\pi_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj})
-&amp;= \omega_k (1 - \pi_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj}) &amp;&amp; \text{(use the odds)}
+\pi_{sk} {\prod_{j \ne k} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{}}
+&amp;= \omega_k \mathopen{}\left(1 - \pi_{sk}\right)\mathclose{} {\prod_{j \ne k} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(write } \pi_{sk} \text{ with the odds)}
 \\
-&amp;= \omega_k \prod_{j=1}^{m} (1 - \pi_{sj}) &amp;&amp; \text{(combine)}
+&amp;= \omega_k \prod_{j=1}^{m} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(include the factor for person } k \text{ in the product)}
 \\
-&amp;= \omega_k C &amp;&amp; \text{(definition of } C \text{)}
+&amp;= \omega_k C
+\\ &amp;\quad \text{(definition of } C \text{)}
 \end{aligned}
 \tag{29}\]</span></span></p>
 <p>Exactly one person is a case with probability <span class="math inline">\(\sum_{j=1}^{m} \omega_j C\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of these probabilities over the people in the set. So:</p>
@@ -1214,7 +1217,7 @@ Table&nbsp;2: Two <a href="#/def-matched-set">matched sets</a> from the infertil
 \\ &amp;\quad \text{(conditional probability)}
 \\
 &amp;= \frac{\omega_k}{\sum_{j=1}^{m} \omega_j}
-\\ &amp;\quad \text{(cancel } C \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } C \text{)}
 \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 \\ &amp;\quad \text{(logistic model)}
@@ -1223,10 +1226,10 @@ Table&nbsp;2: Two <a href="#/def-matched-set">matched sets</a> from the infertil
 \\ &amp;\quad \text{(split the exponentials)}
 \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-\\ &amp;\quad \text{(factor)}
+\\ &amp;\quad \text{(factor } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{ out of the sum)}
 \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-\\ &amp;\quad \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 </div>
@@ -1617,7 +1620,7 @@ Table&nbsp;3: <a href="#/def-conditional-logistic">Conditional logistic regressi
 \\ &amp;= \frac{M / N}{(N - M) / N}
 &amp;&amp; \text{(proportions of the population)}
 \\ &amp;= \frac{M}{N - M}
-&amp;&amp; \text{(cancel } N \text{)}
+&amp;&amp; \text{(multiply top and bottom by } N \text{)}
 \\ &amp;= \lambda m
 &amp;&amp; \text{(by the balance equation)}
 \end{aligned}

@@ -671,7 +671,7 @@ Figure&nbsp;3: Two arrangements of the values 2, 4, 6, and 8 in the four distric
 &amp;= \frac{-2}{6}
 \\ &amp;\quad \text{(multiply and add)}
 \\ &amp;= -\frac{1}{3}
-\\ &amp;\quad \text{(cancel the 2)}
+\\ &amp;\quad \text{(divide top and bottom by 2)}
 \end{aligned}
 \tag{3}\]</span></span></p>
 <p>The answer is negative. If one place gets a high value, the values left for the others are smaller on average.</p>
@@ -716,11 +716,13 @@ Figure&nbsp;3: Two arrangements of the values 2, 4, 6, and 8 in the four distric
 \\ &amp;= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \cdot \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
 \\ &amp;\quad \text{(factor out the constant)}
 \\ &amp;= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{n(n-1)}\right)\mathclose{}
-\\ &amp;\quad \text{(cancel the sum of squares)}
+\\ &amp;\quad \text{(divide by the sum of squares)}
 \\ &amp;= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1}^nw_{ij}}{n(n-1)}\right)\mathclose{}
 \\ &amp;\quad \text{(} w_{ii} = 0 \text{)}
+\\ &amp;= -\frac{n}{n(n-1)}
+\\ &amp;\quad \text{(divide top and bottom by the sum of the weights)}
 \\ &amp;= -\frac{1}{n-1}
-\\ &amp;\quad \text{(cancel the weights and } n\text{)}
+\\ &amp;\quad \text{(divide top and bottom by } n\text{)}
 \end{aligned}
 \tag{6}\]</span></span></p>
 </div>
@@ -865,7 +867,7 @@ Figure&nbsp;5: <a href="#/def-morans-i">Moran’s I</a> for 999 shuffles of the 
 \\ &amp;= \frac{n\sigma^2}{n^2} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
 \\ &amp;\quad \text{(factor out } n\sigma^2\text{)}
 \\ &amp;= \frac{\sigma^2}{n} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
-\\ &amp;\quad \text{(cancel } n\text{)}
+\\ &amp;\quad \text{(} n/ n^2 = 1 / n\text{)}
 \end{aligned}
 \tag{9}\]</span></span></p>
 </div>
@@ -1215,7 +1217,7 @@ Figure&nbsp;9: Average product of the <a href="../chapters/linear-model-diagnost
 \\ &amp;= \frac{\frac{1}{\sigma^2} \sum_{i=1}^nw_i Y_i}{\frac{1}{\sigma^2} \sum_{i=1}^nw_i}
 \\ &amp;\quad \text{(the inverse of a number is its reciprocal)}
 \\ &amp;= \frac{\sum_{i=1}^nw_i Y_i}{\sum_{i=1}^nw_i}
-\\ &amp;\quad \text{(cancel } 1 / \sigma^2\text{)}
+\\ &amp;\quad \text{(multiply top and bottom by } \sigma^2\text{)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 </div>

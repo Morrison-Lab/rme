@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -421,33 +421,37 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > *Proof*. Let $d$ be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). By the [fundamental problem of causal inference](#def-fundamental-problem), at most one [potential outcome](#def-potential-outcomes) of unit $i$ is [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 >
-> **Unit** $i$ was treated. Then $Y_i(1) = Y_i$, and nothing restricts $Y_i(0)$. One possible value is $Y_i(0) = Y_i - d$, which gives: $$\begin{aligned}
-> \tau_i
-> &= Y_i(1) - Y_i(0)
-> && \text{(individual causal effect)} \\
-> &= Y_i - Y_i(0)
-> && \text{(} Y_i(1) = Y_i \text{)} \\
-> &= Y_i - {\mathopen{}\left(Y_i - d\right)\mathclose{}}
-> && \text{(chosen value of } Y_i(0) \text{)} \\
-> &= Y_i - Y_i + d
-> && \text{(distribute the minus sign)} \\
-> &= d
-> && \text{(cancel } Y_i \text{)}
-> \end{aligned}
-> \tag{1.6}$$
+> - **If unit** $i$ was [treated](https://morrison-lab.github.io/pds/distributions.html#def-exposure): the [observed outcome](#def-observed-outcome) is $Y_i(1) = Y_i$, and nothing restricts $Y_i(0)$. One possible value is $Y_i(0) = Y_i - d$, which gives:
 >
-> **Unit** $i$ was not treated. Then $Y_i(0) = Y_i$, and nothing restricts $Y_i(1)$. One possible value is $Y_i(1) = Y_i + d$, which gives: $$\begin{aligned}
-> \tau_i
-> &= Y_i(1) - Y_i(0)
-> && \text{(individual causal effect)} \\
-> &= Y_i(1) - Y_i
-> && \text{(} Y_i(0) = Y_i \text{)} \\
-> &= \mathopen{}\left(Y_i + d\right)\mathclose{} - Y_i
-> && \text{(chosen value of } Y_i(1) \text{)} \\
-> &= d
-> && \text{(cancel } Y_i \text{)}
-> \end{aligned}
-> \tag{1.7}$$
+>   $$\begin{aligned}
+>   \tau_i
+>   &= Y_i(1) - Y_i(0)
+>   \\ &\quad \text{(individual causal effect)} \\
+>   &= Y_i - Y_i(0)
+>   \\ &\quad \text{(} Y_i(1) = Y_i \text{)} \\
+>   &= Y_i - \mathopen{}\left(Y_i - d\right)\mathclose{} % <!-- check-macro-expansions: allow: the chosen potential outcome is a number minus d, not a deviation -->
+>   \\ &\quad \text{(chosen value of } Y_i(0) \text{)} \\
+>   &= Y_i - Y_i + d
+>   \\ &\quad \text{(distribute the minus sign)} \\
+>   &= d
+>   \\ &\quad \text{(} Y_i - Y_i = 0 \text{)}
+>   \end{aligned}
+>   \tag{1.6}$$
+>
+> - **If unit** $i$ was not treated: the observed outcome is $Y_i(0) = Y_i$, and nothing restricts $Y_i(1)$. One possible value is $Y_i(1) = Y_i + d$, which gives:
+>
+>   $$\begin{aligned}
+>   \tau_i
+>   &= Y_i(1) - Y_i(0)
+>   \\ &\quad \text{(individual causal effect)} \\
+>   &= Y_i(1) - Y_i
+>   \\ &\quad \text{(} Y_i(0) = Y_i \text{)} \\
+>   &= \mathopen{}\left(Y_i + d\right)\mathclose{} - Y_i
+>   \\ &\quad \text{(chosen value of } Y_i(1) \text{)} \\
+>   &= d
+>   \\ &\quad \text{(} Y_i - Y_i = 0 \text{)}
+>   \end{aligned}
+>   \tag{1.7}$$
 >
 > Whether or not unit $i$ was treated, its [observed outcome](#def-observed-outcome) is compatible with $\tau_i = d$. The number $d$ was arbitrary, so more than one value of $\tau_i$ is possible, and $\tau_i$ is not [identified](#def-identified).
 
@@ -839,11 +843,14 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 >
 > $$\begin{aligned}
 > \frac{\pi(1, z)}{\pi(0, z)}
-> &= \frac{\pi(0, z) + d}{\pi(0, z)} && \text{(definition of } d \text{)}
+> &= \frac{\pi(0, z) + d}{\pi(0, z)}
+> \\ &\quad \text{(definition of } d \text{)}
 > \\
-> &= \frac{\pi(0, z)}{\pi(0, z)} + \frac{d}{\pi(0, z)} && \text{(split the fraction)}
+> &= \frac{\pi(0, z)}{\pi(0, z)} + \frac{d}{\pi(0, z)}
+> \\ &\quad \text{(split the fraction)}
 > \\
-> &= 1 + \frac{d}{\pi(0, z)} && \text{(cancel)}
+> &= 1 + \frac{d}{\pi(0, z)}
+> \\ &\quad \text{(divide } \pi(0, z) \text{ by itself)}
 > \end{aligned}
 > \tag{1.21}$$
 >
@@ -851,11 +858,17 @@ Counterpart in the lab’s other notes: [effect modifier in win](https://morriso
 >
 > $$\begin{aligned}
 > \frac{\pi(1, z)}{\pi(0, z)} - \frac{\pi(1, z')}{\pi(0, z')}
-> &= \mathopen{}\left(1 + \frac{d}{\pi(0, z)}\right)\mathclose{} - \mathopen{}\left(1 + \frac{d}{\pi(0, z')}\right)\mathclose{} && \text{(substitute)}
+> &= \mathopen{}\left(1 + \frac{d}{\pi(0, z)}\right)\mathclose{} - \mathopen{}\left(1 + \frac{d}{\pi(0, z')}\right)\mathclose{}
+> \\ &\quad \text{(substitute)}
 > \\
-> &= \frac{d}{\pi(0, z)} - \frac{d}{\pi(0, z')} && \text{(cancel the 1s)}
+> &= 1 + \frac{d}{\pi(0, z)} - 1 - \frac{d}{\pi(0, z')}
+> \\ &\quad \text{(distribute the minus sign)}
 > \\
-> &= d \cdot \mathopen{}\left(\frac{1}{\pi(0, z)} - \frac{1}{\pi(0, z')}\right)\mathclose{} && \text{(factor out } d \text{)}
+> &= \frac{d}{\pi(0, z)} - \frac{d}{\pi(0, z')}
+> \\ &\quad \text{(} 1 - 1 = 0 \text{)}
+> \\
+> &= d \cdot \mathopen{}\left(\frac{1}{\pi(0, z)} - \frac{1}{\pi(0, z')}\right)\mathclose{}
+> \\ &\quad \text{(factor out } d \text{)}
 > \end{aligned}
 > \tag{1.22}$$
 >
@@ -3563,19 +3576,19 @@ There are four main ways to use the propensity score:
 > &{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(law of total expectation)}
+> \\ &\quad \text{(law of total expectation)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
+> \\ &\quad \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{(mean of an indicator)}
+> \\ &\quad \text{(mean of an indicator)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
-> && \text{(cancel)}
+> \\ &\quad \text{(a probability divided by itself is 1)}
 > \\
 > &= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-> && \text{(mean of an indicator)}
+> \\ &\quad \text{(mean of an indicator)}
 > \end{aligned}
 > \tag{6.15}$$
 >
@@ -3611,25 +3624,25 @@ There are four main ways to use the propensity score:
 > &{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(law of total expectation)}
+> \\ &\quad \text{(law of total expectation)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{(the denominator is fixed, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+> \\ &\quad \text{(the denominator is fixed, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+> \\ &\quad \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[\frac{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-> && \text{(mean of an indicator)}
+> \\ &\quad \text{(mean of an indicator)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(cancel)}
+> \\ &\quad \text{(a probability divided by itself is 1)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}
-> && \text{(law of total expectation)}
+> \\ &\quad \text{(law of total expectation)}
 > \end{aligned}
 > \tag{6.17}$$
 >

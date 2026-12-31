@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -153,7 +153,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > && \text{(log undoes the exponential)}
 > \\
 > &= {\lambda}t
-> && \text{(cancel the signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{1.2}$$
 >
@@ -323,7 +323,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 > && \text{(distribute)}
 > \\
 > &= \text{e}^{-{\lambda}t}
-> && \text{(cancel } {\lambda}s \text{)}
+> && \text{(} {-{\lambda}s} + {\lambda}s = 0 \text{)}
 > \\
 > &= \mathbb{S}(t)
 > && \text{(exponential survival function)}
@@ -710,7 +710,7 @@ The linked definition uses one symbol for $\lambda^p$.
 > && \text{(log undoes the exponential)}
 > \\
 > &= (\lambda t)^p
-> && \text{(cancel the signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{1.23}$$
 >
@@ -1736,7 +1736,7 @@ The [acceleration factor](#def-acceleration-factor) says how fast time passes fo
 > && \text{(substitute)}
 > \\
 > &= {\mathopen{}\left(\frac{t}{10}\right)\mathclose{}}^{2}
-> && \text{(cancel 4)}
+> && \text{(divide top and bottom by 4)}
 > \end{aligned}
 > \tag{1.60}$$
 >
@@ -2732,7 +2732,7 @@ haz_week <- anderson |>
 > 0.1154 \ \frac{\text{relapses}}{\text{week}}
 > \times 52.18 \ \frac{\text{weeks}}{\text{year}}
 > &\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
-> && \text{(cancel weeks)}
+> && \text{(weeks} / \text{weeks} = 1 \text{)}
 > \end{aligned}
 > \tag{1.85}$$
 
@@ -2842,7 +2842,7 @@ haz_week <- anderson |>
 > $$\begin{aligned}
 > \frac{c \cdot 0.1154}{c \cdot 0.0251}
 > &= \frac{0.1154}{0.0251}
-> && \text{(cancel } c \text{)} \\
+> && \text{(divide top and bottom by } c \text{)} \\
 > &\approx 4.6
 > && \text{(divide)}
 > \end{aligned}
@@ -2866,7 +2866,7 @@ haz_week <- anderson |>
 > &= \frac{c \, {\mathbb{h}}_{T_1}(cu)}{c \, {\mathbb{h}}_{T_0}(cu)}
 > && \text{(new unit)} \\
 > &= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-> && \text{(cancel } c \text{)}
+> && \text{(divide top and bottom by } c \text{)}
 > \end{aligned}
 > \tag{1.92}$$
 
@@ -3027,7 +3027,7 @@ The other models on this page describe times, which may be [censored](../chapter
 > &= \sqrt{\frac{\alpha}{\lambda^2}} && \text{(gamma variance)} \\
 > &= \frac{\sqrt{\alpha}}{\lambda} && \text{(root of a quotient)} \\
 > &= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} && \text{(substitute } \lambda \text{)} \\
-> &= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} && \text{(cancel } \sqrt{\alpha} \text{)}
+> &= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} && \text{(} \sqrt{\alpha} / \alpha = 1 / \sqrt{\alpha} \text{)}
 > \end{aligned}
 > \tag{3.4}$$
 

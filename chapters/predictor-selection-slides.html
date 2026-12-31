@@ -1539,7 +1539,7 @@ C
 \\ &amp;= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}+ \mathrm{spec}}{2} - \mathrm{sens}\cdot \mathrm{spec}
 \\ &amp;\quad \text{(split the fraction)}
 \\ &amp;= \frac{\mathrm{sens}+ \mathrm{spec}}{2}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal products)}
 \\ &amp;= \mathrm{BA}
 \\ &amp;\quad \text{(definition of balanced accuracy)}
 \end{aligned}
@@ -2683,7 +2683,7 @@ Table&nbsp;9: All seven <a href="#/def-vif">variance inflation factors</a> are c
 \\
 &amp;= \frac{\sigma^2\sum_{i=1}^nu_{ij}^2}{\mathopen{}\left(\sum_{i=1}^nu_{ij}^2\right)\mathclose{}^2} &amp;&amp; \text{(constant variance)}
 \\
-&amp;= \frac{\sigma^2}{\sum_{i=1}^nu_{ij}^2} &amp;&amp; \text{(cancel)}
+&amp;= \frac{\sigma^2}{\sum_{i=1}^nu_{ij}^2} &amp;&amp; \text{(divide by } \textstyle\sum_{i=1}^nu_{ij}^2 \text{)}
 \\
 &amp;= \frac{\sigma^2}{S_j (1 - R_j^2)} &amp;&amp; \text{(definition of $R_j^2$)}
 \\
@@ -2807,7 +2807,7 @@ Figure&nbsp;9: The <a href="https://morrison-lab.github.io/sds/inference.html#de
 &amp;&amp; \text{(divide)}
 \\
 &amp;= \frac{\hat{\sigma}_a^2}{\hat{\sigma}_u^2} \cdot \text{VIF}
-&amp;&amp; \text{(cancel } S \text{)}
+&amp;&amp; \text{(} S / S = 1 \text{)}
 \end{aligned}
 \tag{52}\]</span></span></p>
 </div>
@@ -3284,7 +3284,7 @@ Table&nbsp;12: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \\ &amp;= \frac{\beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} + \frac{\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
 \\ &amp;\quad \text{(split the fraction)}
 \\ &amp;= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
-\\ &amp;\quad \text{(cancel } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
+\\ &amp;\quad \text{(divide by } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
 \end{aligned}
 \tag{67}\]</span></span></p>
 <p>The proof uses the <a href="https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie" class="cross-site-xref">law of iterated expectations</a>, <a href="https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation" class="cross-site-xref">linearity of expectation</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance" class="cross-site-xref">simplified expression for variance</a>, and the <a href="https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov" class="cross-site-xref">alternative formula for covariance</a>.</p>

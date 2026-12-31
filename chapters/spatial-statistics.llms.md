@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -380,7 +380,7 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > &= \frac{-2}{6}
 > \\ &\quad \text{(multiply and add)}
 > \\ &= -\frac{1}{3}
-> \\ &\quad \text{(cancel the 2)}
+> \\ &\quad \text{(divide top and bottom by 2)}
 > \end{aligned}
 > \tag{2.3}$$
 >
@@ -431,11 +431,13 @@ To judge [Moran’s I](#def-morans-i) for a map, we need its usual values for ma
 > \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}} \cdot \mathopen{}\left(-\frac{\sum_{k=1}^{n} {\mathopen{}\left(\mathbb{d}_k\right)\mathclose{}}^{2}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(factor out the constant)}
 > \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1,\, j \ne i}^{n} w_{ij}}{n(n-1)}\right)\mathclose{}
-> \\ &\quad \text{(cancel the sum of squares)}
+> \\ &\quad \text{(divide by the sum of squares)}
 > \\ &= \frac{n}{\sum_{i=1}^n\sum_{j=1}^nw_{ij}} \cdot \mathopen{}\left(-\frac{\sum_{i=1}^n\sum_{j=1}^nw_{ij}}{n(n-1)}\right)\mathclose{}
 > \\ &\quad \text{(} w_{ii} = 0 \text{)}
+> \\ &= -\frac{n}{n(n-1)}
+> \\ &\quad \text{(divide top and bottom by the sum of the weights)}
 > \\ &= -\frac{1}{n-1}
-> \\ &\quad \text{(cancel the weights and } n\text{)}
+> \\ &\quad \text{(divide top and bottom by } n\text{)}
 > \end{aligned}
 > \tag{2.6}$$
 
@@ -576,7 +578,7 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > \\ &= \frac{n\sigma^2}{n^2} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
 > \\ &\quad \text{(factor out } n\sigma^2\text{)}
 > \\ &= \frac{\sigma^2}{n} \mathopen{}\left(1 + (n- 1) {\bar{r}}\right)\mathclose{}
-> \\ &\quad \text{(cancel } n\text{)}
+> \\ &\quad \text{(} n/ n^2 = 1 / n\text{)}
 > \end{aligned}
 > \tag{3.3}$$
 
@@ -905,7 +907,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > \\ &= \frac{\frac{1}{\sigma^2} \sum_{i=1}^nw_i Y_i}{\frac{1}{\sigma^2} \sum_{i=1}^nw_i}
 > \\ &\quad \text{(the inverse of a number is its reciprocal)}
 > \\ &= \frac{\sum_{i=1}^nw_i Y_i}{\sum_{i=1}^nw_i}
-> \\ &\quad \text{(cancel } 1 / \sigma^2\text{)}
+> \\ &\quad \text{(multiply top and bottom by } \sigma^2\text{)}
 > \end{aligned}
 > \tag{4.7}$$
 

@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -320,7 +320,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= \frac{{\Pr\mathopen{}\left(D, E, S\right)\mathclose{}} / {\Pr\mathopen{}\left(E, S\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E, S\right)\mathclose{}} / {\Pr\mathopen{}\left(E, S\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional probability)}
 > \\ &= \frac{{\Pr\mathopen{}\left(D, E, S\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E, S\right)\mathclose{}}}
-> \\ &\quad \text{(cancel } {\Pr\mathopen{}\left(E, S\right)\mathclose{}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {\Pr\mathopen{}\left(E, S\right)\mathclose{}} \text{)}
 > \\ &= \frac{{\Pr\mathopen{}\left(D, E\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(S \mid D, E\right)\mathclose{}}}}{{\Pr\mathopen{}\left(\neg D, E\right)\mathclose{}} \cdot{{\Pr\mathopen{}\left(S \mid\neg D, E\right)\mathclose{}}}}
 > \\ &\quad \text{(multiplication rule)}
 > \\ &= \frac{{\Pr\mathopen{}\left(D, E\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg D, E\right)\mathclose{}}} \cdot\frac{{{\Pr\mathopen{}\left(S \mid D, E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(S \mid\neg D, E\right)\mathclose{}}}}
@@ -457,7 +457,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > &= \frac{10 \cdot\omega(D \mid E)}{10 \cdot\omega(D \mid\neg E)}
 > \\ &\quad \text{(odds in a sample)}
 > \\ &= \frac{\omega(D \mid E)}{\omega(D \mid\neg E)}
-> \\ &\quad \text{(cancel the common factor)}
+> \\ &\quad \text{(divide top and bottom by the shared factor)}
 > \\ &= \frac{178 / 1411}{79 / 1486}
 > \\ &\quad \text{(counts from the table)}
 > \\ &\approx 2.37
@@ -672,7 +672,7 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > \\ &= \frac{1 - u + u - \pi_j u}{1 - \pi_j}
 > && \text{(distribute } u \text{)}
 > \\ &= \frac{1 - \pi_j u}{1 - \pi_j}
-> && \text{(cancel } u \text{)}
+> && \text{(} {-u} + u = 0 \text{)}
 > \end{aligned}
 > \tag{2.25}$$
 >
@@ -850,12 +850,15 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > *Proof*. Let $\omega_j \stackrel{\text{def}}{=}\pi_{sj} / (1 - \pi_{sj})$ be the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) that person $j$ is a case, so that $\pi_{sj} = \omega_j (1 - \pi_{sj})$. Let $C \stackrel{\text{def}}{=}\prod_{j=1}^{m} (1 - \pi_{sj})$. The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $k$ is the only case is:
 >
 > $$\begin{aligned}
-> \pi_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj})
-> &= \omega_k (1 - \pi_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \pi_{sj}) && \text{(use the odds)}
+> \pi_{sk} {\prod_{j \ne k} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{}}
+> &= \omega_k \mathopen{}\left(1 - \pi_{sk}\right)\mathclose{} {\prod_{j \ne k} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(write } \pi_{sk} \text{ with the odds)}
 > \\
-> &= \omega_k \prod_{j=1}^{m} (1 - \pi_{sj}) && \text{(combine)}
+> &= \omega_k \prod_{j=1}^{m} \mathopen{}\left(1 - \pi_{sj}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(include the factor for person } k \text{ in the product)}
 > \\
-> &= \omega_k C && \text{(definition of } C \text{)}
+> &= \omega_k C
+> \\ &\quad \text{(definition of } C \text{)}
 > \end{aligned}
 > \tag{2.29}$$
 >
@@ -867,7 +870,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > \\ &\quad \text{(conditional probability)}
 > \\
 > &= \frac{\omega_k}{\sum_{j=1}^{m} \omega_j}
-> \\ &\quad \text{(cancel } C \text{)}
+> \\ &\quad \text{(divide top and bottom by } C \text{)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \\ &\quad \text{(logistic model)}
@@ -876,10 +879,10 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 > \\ &\quad \text{(split the exponentials)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \\ &\quad \text{(factor)}
+> \\ &\quad \text{(factor } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{ out of the sum)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \\ &\quad \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
+> \\ &\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.30}$$
 
@@ -1262,7 +1265,7 @@ Only [some cross-sectional samples](../chapters/binary-outcome-associations.llms
 > \\ &= \frac{M / N}{(N - M) / N}
 > && \text{(proportions of the population)}
 > \\ &= \frac{M}{N - M}
-> && \text{(cancel } N \text{)}
+> && \text{(multiply top and bottom by } N \text{)}
 > \\ &= \lambda m
 > && \text{(by the balance equation)}
 > \end{aligned}

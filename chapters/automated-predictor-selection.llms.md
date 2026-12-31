@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -305,7 +305,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &= -2 \hat{\ell}_0 + 2p + 2 \hat{\ell}_1 - 2p - 2k
 > \\ &\quad \text{(distribute the minus sign)}
 > \\ &= 2 \hat{\ell}_1 - 2 \hat{\ell}_0 - 2k
-> \\ &\quad \text{(cancel } 2p \text{)}
+> \\ &\quad \text{(} 2p - 2p = 0 \text{)}
 > \\ &= 2 {\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}} - 2k
 > \\ &\quad \text{(factor out 2)}
 > \\ &\stackrel{\text{def}}{=}\Lambda- 2k
@@ -375,7 +375,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &= -2 \hat{\ell}_0 + p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} + 2 \hat{\ell}_1 - p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 > \\ &\quad \text{(distribute the minus sign)}
 > \\ &= 2 \hat{\ell}_1 - 2 \hat{\ell}_0 - k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
-> \\ &\quad \text{(cancel } p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \text{)}
+> \\ &\quad \text{(} p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - p {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} = 0 \text{)}
 > \\ &= 2 {\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}} - k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 > \\ &\quad \text{(factor out 2)}
 > \\ &\stackrel{\text{def}}{=}\Lambda- k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
@@ -396,7 +396,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &\approx {\operatorname{exp}\mathopen{}\left\{-2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}} / 2\right\}\mathclose{}}
 > \\ &\quad \text{(exponential survival function)}
 > \\ &= {\operatorname{exp}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}\right\}\mathclose{}}
-> \\ &\quad \text{(cancel the 2s)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \\ &= \frac{1}{{\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}\right\}\mathclose{}}}
 > \\ &\quad \text{(negative exponent)}
 > \\ &= \frac{1}{100}
@@ -1169,7 +1169,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >
 > **Example 4.2 (The penalty that removes every predictor of LDL)**
 >
-> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+> [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 >
 > $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \tag{4.10}$$
@@ -1217,7 +1217,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > >
 > > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
 >
-> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
 
 ## 4.4 Leave-one-out error of a penalized fit
 
@@ -1251,7 +1251,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > - \mathopen{}\left(\sum_{j=1,\, j \ne i}^{n} s_{ij} y_j + s_{ii} u\right)\mathclose{}
 > \\ &\quad \text{(row } i \text{ of the smoother matrix, for each data set)}
 > \\ &= s_{ii} y_{i}- s_{ii} u
-> \\ &\quad \text{(cancel the terms with } j \ne i \text{)}
+> \\ &\quad \text{(subtract the equal terms with } j \ne i \text{)}
 > \\ &= s_{ii} {\mathopen{}\left(y_{i} - u\right)\mathclose{}}
 > \\ &\quad \text{(factor out } s_{ii} \text{)}
 > \end{aligned}

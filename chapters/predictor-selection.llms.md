@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1195,7 +1195,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 > \\ &= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}+ \mathrm{spec}}{2} - \mathrm{sens}\cdot \mathrm{spec}
 > \\ &\quad \text{(split the fraction)}
 > \\ &= \frac{\mathrm{sens}+ \mathrm{spec}}{2}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(subtract the equal products)}
 > \\ &= \mathrm{BA}
 > \\ &\quad \text{(definition of balanced accuracy)}
 > \end{aligned}
@@ -2104,7 +2104,7 @@ How we handle collinearity depends on the inferential goal:
 > \\
 > &= \frac{\sigma^2\sum_{i=1}^nu_{ij}^2}{\mathopen{}\left(\sum_{i=1}^nu_{ij}^2\right)\mathclose{}^2} && \text{(constant variance)}
 > \\
-> &= \frac{\sigma^2}{\sum_{i=1}^nu_{ij}^2} && \text{(cancel)}
+> &= \frac{\sigma^2}{\sum_{i=1}^nu_{ij}^2} && \text{(divide by } \textstyle\sum_{i=1}^nu_{ij}^2 \text{)}
 > \\
 > &= \frac{\sigma^2}{S_j (1 - R_j^2)} && \text{(definition of $R_j^2$)}
 > \\
@@ -2230,7 +2230,7 @@ How we handle collinearity depends on the inferential goal:
 > && \text{(divide)}
 > \\
 > &= \frac{\hat{\sigma}_a^2}{\hat{\sigma}_u^2} \cdot \text{VIF}
-> && \text{(cancel } S \text{)}
+> && \text{(} S / S = 1 \text{)}
 > \end{aligned}
 > \tag{6.12}$$
 
@@ -2660,7 +2660,7 @@ The main alternatives to backward selection are:
 > \\ &= \frac{\beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} + \frac{\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
 > \\ &\quad \text{(split the fraction)}
 > \\ &= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
-> \\ &\quad \text{(cancel } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
+> \\ &\quad \text{(divide by } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
 > \end{aligned}
 > \tag{6.27}$$
 >

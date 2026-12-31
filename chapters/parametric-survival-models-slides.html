@@ -483,7 +483,7 @@ Table&nbsp;1: Density, survival, and hazard of an <a href="https://morrison-lab.
 &amp;&amp; \text{(log undoes the exponential)}
 \\
 &amp;= {\lambda}t
-&amp;&amp; \text{(cancel the signs)}
+&amp;&amp; \text{(multiply the two minus signs)}
 \end{aligned}
 \tag{2}\]</span></span></p>
 <p>The first step solves the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival function written with the cumulative hazard</a> for the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>. Taking the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <a href="#/eq-thm-exp-cuhaz" class="quarto-xref">Equation&nbsp;1</a> recovers the <a href="../chapters/proportional-hazards-models.html#thm-exp-hazard">constant hazard</a>:</p>
@@ -653,7 +653,7 @@ Figure&nbsp;2: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 &amp;&amp; \text{(distribute)}
 \\
 &amp;= \text{e}^{-{\lambda}t}
-&amp;&amp; \text{(cancel } {\lambda}s \text{)}
+&amp;&amp; \text{(} {-{\lambda}s} + {\lambda}s = 0 \text{)}
 \\
 &amp;= \mathbb{S}(t)
 &amp;&amp; \text{(exponential survival function)}
@@ -1032,7 +1032,7 @@ Figure&nbsp;6: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 &amp;&amp; \text{(log undoes the exponential)}
 \\
 &amp;= (\lambda t)^p
-&amp;&amp; \text{(cancel the signs)}
+&amp;&amp; \text{(multiply the two minus signs)}
 \end{aligned}
 \tag{23}\]</span></span></p>
 <p>The first step solves the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival function written with the cumulative hazard</a> for the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>. The second step uses <a href="#/thm-weibull-survfn" class="quarto-xref">Theorem&nbsp;5</a>.</p>
@@ -2105,7 +2105,7 @@ Figure&nbsp;18: The area under each <a href="../chapters/intro-to-survival-analy
 &amp;&amp; \text{(substitute)}
 \\
 &amp;= {\mathopen{}\left(\frac{t}{10}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(cancel 4)}
+&amp;&amp; \text{(divide top and bottom by 4)}
 \end{aligned}
 \tag{60}\]</span></span></p>
 <p>At 10 weeks, the cumulative hazard for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is 1. The <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> takes 40 weeks to reach 1, as <a href="#/fig-aft-cuhaz" class="quarto-xref">Figure&nbsp;19</a> shows.</p>
@@ -3089,7 +3089,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 0.1154 \ \frac{\text{relapses}}{\text{week}}
 \times 52.18 \ \frac{\text{weeks}}{\text{year}}
 &amp;\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
-&amp;&amp; \text{(cancel weeks)}
+&amp;&amp; \text{(weeks} / \text{weeks} = 1 \text{)}
 \end{aligned}
 \tag{85}\]</span></span></p>
 </div>
@@ -3194,7 +3194,7 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 \begin{aligned}
 \frac{c \cdot 0.1154}{c \cdot 0.0251}
 &amp;= \frac{0.1154}{0.0251}
-&amp;&amp; \text{(cancel } c \text{)} \\
+&amp;&amp; \text{(divide top and bottom by } c \text{)} \\
 &amp;\approx 4.6
 &amp;&amp; \text{(divide)}
 \end{aligned}
@@ -3215,7 +3215,7 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 &amp;= \frac{c \, {\mathbb{h}}_{T_1}(cu)}{c \, {\mathbb{h}}_{T_0}(cu)}
 &amp;&amp; \text{(new unit)} \\
 &amp;= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-&amp;&amp; \text{(cancel } c \text{)}
+&amp;&amp; \text{(divide top and bottom by } c \text{)}
 \end{aligned}
 \tag{92}\]</span></span></p>
 </div>
@@ -3355,7 +3355,7 @@ Figure&nbsp;29: Urinary copper is positive and skewed to the right in every dise
 &amp;= \sqrt{\frac{\alpha}{\lambda^2}} &amp;&amp; \text{(gamma variance)} \\
 &amp;= \frac{\sqrt{\alpha}}{\lambda} &amp;&amp; \text{(root of a quotient)} \\
 &amp;= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} &amp;&amp; \text{(substitute } \lambda \text{)} \\
-&amp;= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} &amp;&amp; \text{(cancel } \sqrt{\alpha} \text{)}
+&amp;= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} &amp;&amp; \text{(} \sqrt{\alpha} / \alpha = 1 / \sqrt{\alpha} \text{)}
 \end{aligned}
 \tag{96}\]</span></span></p>
 </div>

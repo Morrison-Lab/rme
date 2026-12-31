@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 # Acknowledgements
 
@@ -1209,12 +1209,10 @@ irr <- exp(coef(glm1))
 >
 > **Theorem 4.2 (Poisson regression reproduces observed totals)**
 >
-> Suppose we [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the [Poisson regression model](#def-poisson-reg) with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$ to [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(y_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i)$, $i= 1, \ldots, n$, and that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ exists. Let $x_{i0} \stackrel{\text{def}}{=}1$ be the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and let $\hat{\mu}_i$ be the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which is $t_i{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then, for every $j \in \mathopen{}\left\{0, 1, \ldots, p\right\}\mathclose{}$:
+> Suppose we [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the [Poisson regression model](#def-poisson-reg) with [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p$ to [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $(y_i, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i, t_i)$, $i= 1, \ldots, n$, and that the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ exists. Let $x_{i0} \stackrel{\text{def}}{=}1$ be the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and let $\hat{\mu}_i$ be the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which is $t_i{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)\right\}\mathclose{}}$ evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) and the fitted values have equal [totals](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) after each is multiplied by any one covariate of the model. For every $j \in \mathopen{}\left\{0, 1, \ldots, p\right\}\mathclose{}$:
 >
 > $$\sum_{i=1}^nx_{ij} \, y_i= \sum_{i=1}^nx_{ij} \, \hat{\mu}_i
 > \tag{4.16}$$
->
-> In particular, taking $j = 0$, the fitted [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count) add up to the observed event count: $\sum_{i=1}^ny_i= \sum_{i=1}^n\hat{\mu}_i$. If $x_j$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for a group, then the fitted event counts in that group add up to the group’s observed event count.
 
 > **NOTE:**
 >
@@ -1226,7 +1224,7 @@ irr <- exp(coef(glm1))
 > \\ &\quad \text{(independence; Poisson PMF)} \\
 > &= \sum_{i=1}^n\mathopen{}\left(y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(log of a product and quotient)} \\
-> &= \sum_{i=1}^n\mathopen{}\left(y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^p x_{ik} \beta_k\right)\mathclose{} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
+> &= \sum_{i=1}^n\mathopen{}\left(y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^{p} x_{ik} \beta_k\right)\mathclose{} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(substitute } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{4.17}$$
@@ -1253,12 +1251,60 @@ irr <- exp(coef(glm1))
 > && \text{(add } \textstyle\sum_{i=1}^nx_{ij} \, \hat{\mu}_i\text{ to both sides)}
 > \end{aligned}
 > \tag{4.19}$$
->
-> For $j = 0$, every $x_{i0} = 1$, so [Equation 4.19](#eq-prf-fitted-totals-solve) says that the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [counts](https://morrison-lab.github.io/sds/data.html#def-count) and the observed counts have the same [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). If $x_j$ is a group [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), the terms with $x_{ij} = 0$ vanish from both sides, and the terms with $x_{ij} = 1$ are exactly the group’s observations.
 
 > **NOTE:**
 >
-> **Example 4.2 (Fitted totals for automobile insurance claims)** The `Insurance` data distributed with the `MASS` R package [\[9\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
+> **Corollary 4.2 (Poisson regression reproduces the observed totals of groups)** Under the conditions of [Theorem 4.2](#thm-pois-fitted-totals), let $d_i$ be the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of a group of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Suppose there are [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $a_0, a_1, \ldots, a_p$ for which every observation $i$ satisfies:
+>
+> $$d_i= \sum_{j=0}^{p} a_j x_{ij}
+> \tag{4.20}$$
+>
+> Then the [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count) in the group add up to the group’s [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) event count:
+>
+> $$\sum_{i:\, d_i= 1} y_i
+> = \sum_{i:\, d_i= 1} \hat{\mu}_i
+> \tag{4.21}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we show that the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the group is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the totals in [Theorem 4.2](#thm-pois-fitted-totals):
+>
+> $$\begin{aligned}
+> \sum_{i:\, d_i= 1} y_i
+> &= \sum_{i=1}^nd_iy_i
+> \\ &\quad \text{(} d_i\text{ is 1 in the group and 0 outside it)} \\
+> &= \sum_{i=1}^n\mathopen{}\left(\sum_{j=0}^{p} a_j x_{ij}\right)\mathclose{} y_i
+> \\ &\quad \text{(substitute the assumed form of } d_i\text{)} \\
+> &= \sum_{i=1}^n\sum_{j=0}^{p} a_j x_{ij} y_i
+> \\ &\quad \text{(distribute } y_i\text{ over the inner sum)} \\
+> &= \sum_{j=0}^{p} \sum_{i=1}^na_j x_{ij} y_i
+> \\ &\quad \text{(change the order of the two finite sums)} \\
+> &= \sum_{j=0}^{p} a_j \sum_{i=1}^nx_{ij} y_i
+> \\ &\quad \text{(factor } a_j \text{ out of the inner sum)}
+> \end{aligned}
+> \tag{4.22}$$
+>
+> Next, we put $\hat{\mu}_i$ in place of $y_i$ in [Equation 4.22](#eq-prf-fitted-group-observed):
+>
+> $$\sum_{i:\, d_i= 1} \hat{\mu}_i
+> = \sum_{j=0}^{p} a_j \sum_{i=1}^nx_{ij} \hat{\mu}_i
+> \tag{4.23}$$
+>
+> According to [Theorem 4.2](#thm-pois-fitted-totals), the inner [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [Equation 4.22](#eq-prf-fitted-group-observed) and [Equation 4.23](#eq-prf-fitted-group-fitted) are equal for every $j$. Therefore, the two totals of the group are equal.
+
+> **NOTE:**
+>
+> *Remark 4.1* (The groups whose totals a Poisson regression model reproduces). [Corollary 4.2](#cor-pois-fitted-group-totals) applies to these groups of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
+>
+> - **All observations:** the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) is 1 for each of them.
+> - **A non-reference [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) of a [categorical covariate](https://morrison-lab.github.io/sds/data.html#def-categorical-var):** the level’s [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) is one of the model’s covariates.
+> - **The [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level) of a categorical covariate:** its indicator variable is 1 minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the other levels’ indicator variables.
+
+> **NOTE:**
+>
+> **Example 4.2 (Fitted totals for automobile insurance claims)**
+>
+> The `Insurance` data distributed with the `MASS` R package [\[9\]](#ref-venables2002modern) count the automobile insurance claims (`Claims`) among the policyholders (`Holders`) in each combination of `District` (4 levels), car `Group`, and driver `Age` (4 levels). We fit a Poisson regression model for the claim rate per policyholder, with district and age as categorical covariates and ${\operatorname{log}\mathopen{}\left\{\text{Holders}\right\}\mathclose{}}$ as the offset:
 >
 > Show R code
 >
@@ -1293,7 +1339,7 @@ irr <- exp(coef(glm1))
 > #> >35       2065   2065
 > ```
 >
-> As [Theorem 4.2](#thm-pois-fitted-totals) guarantees, the fitted claim counts add up to the 3151 observed claims, and they also reproduce the observed total in each district and in each age group, because each non-reference group has an indicator variable in the model, and each reference group’s total is the overall total minus the other groups’ totals. The fitted counts do not match the individual rows, though:
+> As [Corollary 4.2](#cor-pois-fitted-group-totals) guarantees, the [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) claim counts add up to the 3151 [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) claims, and they also reproduce the observed [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in each district and in each age group. [Remark 4.1](#rem-pois-fitted-group-totals) explains why each of these groups qualifies. The fitted counts do not match the individual rows, though:
 >
 > Show R code
 >
@@ -1302,7 +1348,7 @@ irr <- exp(coef(glm1))
 >            fitted = round(fitted(ins_glm), 1)), 4)
 > ```
 >
-> The first four rows have 38, 35, 20, and 156 observed claims, but fitted counts of about 38.4, 44.0, 35.6, and 196.9: the model has no indicator for each row, so [Theorem 4.2](#thm-pois-fitted-totals) says nothing about individual rows.
+> The first four rows have 38, 35, 20, and 156 observed claims, but fitted counts of about 38.4, 44.0, 35.6, and 196.9: the model has no indicator for each row, so [Corollary 4.2](#cor-pois-fitted-group-totals) says nothing about individual rows.
 
 > **NOTE:**
 >
@@ -1337,7 +1383,7 @@ irr <- exp(coef(glm1))
 A [Wald 95% confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for a single [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is:
 
 $$\beta_j \in \mathopen{}\left[\hat{\beta}_j \pm z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right]\mathclose{}
-\tag{4.20}$$
+\tag{4.24}$$
 
 where $z_{1-\alpha/2} \approx 1.96$ for $\alpha = 0.05$.
 
@@ -1348,14 +1394,14 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
     {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j - z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}},\;
     {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j + z_{1 - \frac{\alpha}{2}}\cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}\right\}\mathclose{}}
   \right]\mathclose{}
-\tag{4.21}$$
+\tag{4.25}$$
 
 > **NOTE:**
 >
 > **Theorem 4.3 (The standard error of a two-group log rate ratio depends only on the event counts)** Under the conditions of [Theorem 4.1](#thm-pois-two-group-mle), let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_1$ from the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the two [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
-> \tag{4.22}$$
+> \tag{4.26}$$
 
 > **NOTE:**
 >
@@ -1366,7 +1412,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \hat{\mu}_{\cdot 0} + \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1} \\
 > \hat{\mu}_{\cdot 1} & \hat{\mu}_{\cdot 1}
 > \end{bmatrix}}_{2 \times 2}
-> \tag{4.23}$$
+> \tag{4.27}$$
 >
 > Here $\hat{\mu}_{\cdot k}$ is the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [count](https://morrison-lab.github.io/sds/data.html#def-count) of group $k$. It equals the group’s [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) count $D_k$, because the fitted [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is the crude rate $D_k / T_k$ according to [Theorem 4.1](#thm-pois-two-group-mle):
 >
@@ -1383,7 +1429,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > &= D_k
 > && \text{(simplify the fraction)}
 > \end{aligned}
-> \tag{4.24}$$
+> \tag{4.28}$$
 >
 > The [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) in terms of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) counts is:
 >
@@ -1392,7 +1438,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > D_0 + D_1 & D_1 \\
 > D_1 & D_1
 > \end{bmatrix}}_{2 \times 2}
-> \tag{4.25}$$
+> \tag{4.29}$$
 >
 > Next, we show that its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is:
 >
@@ -1402,7 +1448,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > D_1 & -D_1 \\
 > -D_1 & D_0 + D_1
 > \end{bmatrix}}_{2 \times 2}
-> \tag{4.26}$$
+> \tag{4.30}$$
 >
 > The [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix):
 >
@@ -1440,7 +1486,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{bmatrix}
 > \\ &\quad \text{(divide each entry by } D_0 D_1 > 0 \text{)}
 > \end{aligned}
-> \tag{4.27}$$
+> \tag{4.31}$$
 >
 > Finally, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}_1$ is the lower-right entry of the inverse:
 >
@@ -1455,9 +1501,9 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > &= \frac{1}{D_0} + \frac{1}{D_1}
 > \\ &\quad \text{(swap the two terms)}
 > \end{aligned}
-> \tag{4.28}$$
+> \tag{4.32}$$
 >
-> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of this variance is [Equation 4.22](#eq-pois-two-group-se).
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of this variance is [Equation 4.26](#eq-pois-two-group-se).
 
 > **NOTE:**
 >
@@ -1476,7 +1522,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > &\approx 0.387
 > && \text{(square root)}
 > \end{aligned}
-> \tag{4.29}$$
+> \tag{4.33}$$
 >
 > The Wald 95% confidence interval for $\beta_1$ is then
 >
@@ -1489,7 +1535,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > &= \mathopen{}\left[-0.066, 1.452\right]\mathclose{}
 > && \text{(add and subtract)}
 > \end{aligned}
-> \tag{4.30}$$
+> \tag{4.34}$$
 >
 > and exponentiating both endpoints gives a 95% confidence interval for the rate ratio of $\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}$. The point estimate doubles the rate, but with only 27 events in total the interval still includes 1.
 >
@@ -1508,7 +1554,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 To [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative), compute the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z$-statistic:
 
 $$z = \frac{\hat{\beta}_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
-\tag{4.31}$$
+\tag{4.35}$$
 
 and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The most common [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_j = 0$, i.e., that covariate $j$ has no association with the outcome rate.
 
@@ -1527,7 +1573,7 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 > &\approx 1.79
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4.32}$$
+> \tag{4.36}$$
 >
 > The two-sided $p$-value is $2 \cdot {\Pr\mathopen{}\left(Z > 1.79\right)\mathclose{}} \approx 0.074$, where $Z$ has a standard Gaussian distribution, so at the 5% level these data do not reject equal rates. That conclusion agrees with the 95% confidence interval for the rate ratio in [Example 4.4](#exm-pois-two-group-ci), which includes 1.
 
@@ -1536,7 +1582,7 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 To compare a smaller model $M_0$ (with $p_0$ parameters) to a larger model $M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic):
 
 $$G^2 = 2\mathopen{}\left[\hat{\ell}_1 - \hat{\ell}_0\right]\mathclose{}
-\tag{4.33}$$
+\tag{4.37}$$
 
 where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $M_1$ and $M_0$ respectively.
 
@@ -1559,7 +1605,7 @@ $$\begin{aligned}
 &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_1 + \dots + \hat{\beta}_p x_p\right\}\mathclose{}} \cdot t \\
 &\quad \text{(substituting estimated linear predictor } \hat{\eta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\text{)}
 \end{aligned}
-\tag{4.34}$$
+\tag{4.38}$$
 
 > **NOTE:**
 >
@@ -1578,7 +1624,7 @@ $$\begin{aligned}
 > &= 6
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{4.35}$$
+> \tag{4.39}$$
 >
 > Show R code
 >

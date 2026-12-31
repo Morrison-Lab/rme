@@ -822,34 +822,42 @@ Figure&nbsp;2: The two <a href="#/def-potential-outcomes">potential outcomes</a>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(d\)</span> be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. By the <a href="#/def-fundamental-problem">fundamental problem of causal inference</a>, at most one <a href="#/def-potential-outcomes">potential outcome</a> of unit <span class="math inline">\(i\)</span> is <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observed</a>.</p>
-<p><strong>Unit <span class="math inline">\(i\)</span> was treated.</strong> Then <span class="math inline">\(Y_i(1) = Y_i\)</span>, and nothing restricts <span class="math inline">\(Y_i(0)\)</span>. One possible value is <span class="math inline">\(Y_i(0) = Y_i - d\)</span>, which gives: <span id="eq-effect-any-value-treated"><span class="math display">\[
+<ul>
+<li>
+<p><strong>If unit <span class="math inline">\(i\)</span> was <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">treated</a>:</strong> the <a href="#/def-observed-outcome">observed outcome</a> is <span class="math inline">\(Y_i(1) = Y_i\)</span>, and nothing restricts <span class="math inline">\(Y_i(0)\)</span>. One possible value is <span class="math inline">\(Y_i(0) = Y_i - d\)</span>, which gives:</p>
+<p><span id="eq-effect-any-value-treated"><span class="math display">\[
 \begin{aligned}
 \tau_i
 &amp;= Y_i(1) - Y_i(0)
-&amp;&amp; \text{(individual causal effect)} \\
+\\ &amp;\quad \text{(individual causal effect)} \\
 &amp;= Y_i - Y_i(0)
-&amp;&amp; \text{(} Y_i(1) = Y_i \text{)} \\
-&amp;= Y_i - {\mathopen{}\left(Y_i - d\right)\mathclose{}}
-&amp;&amp; \text{(chosen value of } Y_i(0) \text{)} \\
+\\ &amp;\quad \text{(} Y_i(1) = Y_i \text{)} \\
+&amp;= Y_i - \mathopen{}\left(Y_i - d\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: the chosen potential outcome is a number minus d, not a deviation --&gt;
+\\ &amp;\quad \text{(chosen value of } Y_i(0) \text{)} \\
 &amp;= Y_i - Y_i + d
-&amp;&amp; \text{(distribute the minus sign)} \\
+\\ &amp;\quad \text{(distribute the minus sign)} \\
 &amp;= d
-&amp;&amp; \text{(cancel } Y_i \text{)}
+\\ &amp;\quad \text{(} Y_i - Y_i = 0 \text{)}
 \end{aligned}
 \tag{6}\]</span></span></p>
-<p><strong>Unit <span class="math inline">\(i\)</span> was not treated.</strong> Then <span class="math inline">\(Y_i(0) = Y_i\)</span>, and nothing restricts <span class="math inline">\(Y_i(1)\)</span>. One possible value is <span class="math inline">\(Y_i(1) = Y_i + d\)</span>, which gives: <span id="eq-effect-any-value-untreated"><span class="math display">\[
+</li>
+<li>
+<p><strong>If unit <span class="math inline">\(i\)</span> was not treated:</strong> the observed outcome is <span class="math inline">\(Y_i(0) = Y_i\)</span>, and nothing restricts <span class="math inline">\(Y_i(1)\)</span>. One possible value is <span class="math inline">\(Y_i(1) = Y_i + d\)</span>, which gives:</p>
+<p><span id="eq-effect-any-value-untreated"><span class="math display">\[
 \begin{aligned}
 \tau_i
 &amp;= Y_i(1) - Y_i(0)
-&amp;&amp; \text{(individual causal effect)} \\
+\\ &amp;\quad \text{(individual causal effect)} \\
 &amp;= Y_i(1) - Y_i
-&amp;&amp; \text{(} Y_i(0) = Y_i \text{)} \\
+\\ &amp;\quad \text{(} Y_i(0) = Y_i \text{)} \\
 &amp;= \mathopen{}\left(Y_i + d\right)\mathclose{} - Y_i
-&amp;&amp; \text{(chosen value of } Y_i(1) \text{)} \\
+\\ &amp;\quad \text{(chosen value of } Y_i(1) \text{)} \\
 &amp;= d
-&amp;&amp; \text{(cancel } Y_i \text{)}
+\\ &amp;\quad \text{(} Y_i - Y_i = 0 \text{)}
 \end{aligned}
 \tag{7}\]</span></span></p>
+</li>
+</ul>
 <p>Whether or not unit <span class="math inline">\(i\)</span> was treated, its <a href="#/def-observed-outcome">observed outcome</a> is compatible with <span class="math inline">\(\tau_i = d\)</span>. The number <span class="math inline">\(d\)</span> was arbitrary, so more than one value of <span class="math inline">\(\tau_i\)</span> is possible, and <span class="math inline">\(\tau_i\)</span> is not <a href="#/def-identified">identified</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-individual-effect-not-identified" class="theorem example">
@@ -1300,22 +1308,31 @@ Table&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-risk-epi
 <p><span id="eq-emm-scale-ratio"><span class="math display">\[
 \begin{aligned}
 \frac{\pi(1, z)}{\pi(0, z)}
-&amp;= \frac{\pi(0, z) + d}{\pi(0, z)} &amp;&amp; \text{(definition of } d \text{)}
+&amp;= \frac{\pi(0, z) + d}{\pi(0, z)}
+\\ &amp;\quad \text{(definition of } d \text{)}
 \\
-&amp;= \frac{\pi(0, z)}{\pi(0, z)} + \frac{d}{\pi(0, z)} &amp;&amp; \text{(split the fraction)}
+&amp;= \frac{\pi(0, z)}{\pi(0, z)} + \frac{d}{\pi(0, z)}
+\\ &amp;\quad \text{(split the fraction)}
 \\
-&amp;= 1 + \frac{d}{\pi(0, z)} &amp;&amp; \text{(cancel)}
+&amp;= 1 + \frac{d}{\pi(0, z)}
+\\ &amp;\quad \text{(divide } \pi(0, z) \text{ by itself)}
 \end{aligned}
 \tag{21}\]</span></span></p>
 <p>Subtracting one <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> from the other gives:</p>
 <p><span id="eq-emm-scale-difference"><span class="math display">\[
 \begin{aligned}
 \frac{\pi(1, z)}{\pi(0, z)} - \frac{\pi(1, z')}{\pi(0, z')}
-&amp;= \mathopen{}\left(1 + \frac{d}{\pi(0, z)}\right)\mathclose{} - \mathopen{}\left(1 + \frac{d}{\pi(0, z')}\right)\mathclose{} &amp;&amp; \text{(substitute)}
+&amp;= \mathopen{}\left(1 + \frac{d}{\pi(0, z)}\right)\mathclose{} - \mathopen{}\left(1 + \frac{d}{\pi(0, z')}\right)\mathclose{}
+\\ &amp;\quad \text{(substitute)}
 \\
-&amp;= \frac{d}{\pi(0, z)} - \frac{d}{\pi(0, z')} &amp;&amp; \text{(cancel the 1s)}
+&amp;= 1 + \frac{d}{\pi(0, z)} - 1 - \frac{d}{\pi(0, z')}
+\\ &amp;\quad \text{(distribute the minus sign)}
 \\
-&amp;= d \cdot \mathopen{}\left(\frac{1}{\pi(0, z)} - \frac{1}{\pi(0, z')}\right)\mathclose{} &amp;&amp; \text{(factor out } d \text{)}
+&amp;= \frac{d}{\pi(0, z)} - \frac{d}{\pi(0, z')}
+\\ &amp;\quad \text{(} 1 - 1 = 0 \text{)}
+\\
+&amp;= d \cdot \mathopen{}\left(\frac{1}{\pi(0, z)} - \frac{1}{\pi(0, z')}\right)\mathclose{}
+\\ &amp;\quad \text{(factor out } d \text{)}
 \end{aligned}
 \tag{22}\]</span></span></p>
 <p>The first factor is not 0 by assumption. The second factor is not 0, because the untreated <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> differ. So the product is not 0, and the risk ratios differ.</p>
@@ -5974,19 +5991,19 @@ w_i \stackrel{\text{def}}{=}
 &amp;{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-&amp;&amp; \text{(law of total expectation)}
+\\ &amp;\quad \text{(law of total expectation)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
+\\ &amp;\quad \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ is known, given itself)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}} \, {{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{(mean of an indicator)}
+\\ &amp;\quad \text{(mean of an indicator)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}\right]\mathclose{}}
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(a probability divided by itself is 1)}
 \\
 &amp;= {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
-&amp;&amp; \text{(mean of an indicator)}
+\\ &amp;\quad \text{(mean of an indicator)}
 \end{aligned}
 \tag{98}\]</span></span></p>
 <p><a href="#/def-positivity">Positivity</a> keeps every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> greater than 0.</p>
@@ -6019,25 +6036,25 @@ w_i \stackrel{\text{def}}{=}
 &amp;{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-&amp;&amp; \text{(law of total expectation)}
+\\ &amp;\quad \text{(law of total expectation)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{(the denominator is fixed, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+\\ &amp;\quad \text{(the denominator is fixed, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{(consistency)}
+\\ &amp;\quad \text{(consistency)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\mathbb{E}\mathopen{}\left[{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
+\\ &amp;\quad \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[\frac{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \, {{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
-&amp;&amp; \text{(mean of an indicator)}
+\\ &amp;\quad \text{(mean of an indicator)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(a probability divided by itself is 1)}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}
-&amp;&amp; \text{(law of total expectation)}
+\\ &amp;\quad \text{(law of total expectation)}
 \end{aligned}
 \tag{100}\]</span></span></p>
 <p><a href="#/def-consistency">Consistency</a> replaces the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> of the people who received <span class="math inline">\(a\)</span>, and the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is 0 for everyone else. <a href="#/def-positivity">Positivity</a> keeps every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> greater than 0.</p>

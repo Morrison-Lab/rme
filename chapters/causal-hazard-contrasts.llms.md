@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-31: 8:59:10 (UTC)
+Last modified: 2026-12-31: 10:12:48 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -372,18 +372,18 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > \end{aligned}
 > \tag{3.4}$$
 >
-> The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$, so it cancels:
+> The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$, so it does not affect the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
 >
 > $$\begin{aligned}
 > \text{ϙ}_{{\mathbb{h}}}^*(t)
 > &= \frac{{\mathbb{h}}_1^*(t)}{{\mathbb{h}}_0^*(t)}
-> && \text{(definition)}
+> \\ &\quad \text{(definition of the causal hazard ratio)}
 > \\
 > &= \frac{g_1(t) \, {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}}}{g_0(t) \, {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}}}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute the two mean hazards)}
 > \\
 > &= \frac{g_1(t)}{g_0(t)}
-> && \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {{\mathbb{E}\mathopen{}\left[Z \mid\mathcal{S}_t\right]\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{3.5}$$
 
@@ -429,16 +429,16 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(gamma integral)}
 > \\
 > &= \frac{r^r}{\mathopen{}\left(r + G_a(t)\right)\mathclose{}^r}
-> && \text{(cancel)}
+> && \text{(divide by } \Gamma(r) \text{)}
 > \\
 > &= \mathopen{}\left(\frac{r}{r + G_a(t)}\right)\mathclose{}^r
 > && \text{(one power)}
 > \\
 > &= \mathopen{}\left(\frac{1/\phi}{1/\phi + G_a(t)}\right)\mathclose{}^{1/\phi}
-> && (r = 1/\phi)
+> && \text{(substitute } r = 1/\phi \text{)}
 > \\
 > &= \mathopen{}\left(\frac{1}{1 + \phi \, G_a(t)}\right)\mathclose{}^{1/\phi}
-> && (\times \phi / \phi)
+> && \text{(multiply top and bottom by } \phi \text{)}
 > \\
 > &= \mathopen{}\left(1 + \phi \, G_a(t)\right)\mathclose{}^{-1/\phi}
 > && \text{(reciprocal)}
@@ -459,7 +459,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(log of a power)}
 > \\
 > &= \frac{1}{\phi} {\operatorname{log}\mathopen{}\left\{1 + \phi \, G_a(t)\right\}\mathclose{}}
-> && \text{(cancel signs)}
+> && \text{(multiply the two minus signs)}
 > \end{aligned}
 > \tag{3.8}$$
 >
@@ -467,7 +467,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > $$\begin{aligned}
 > \phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{1 + \phi \, G_a(t)\right\}\mathclose{}}
-> && (\times \phi)
+> && \text{(multiply by } \phi \text{)}
 > \\
 > {\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}} &= 1 + \phi \, G_a(t)
 > && \text{(exponentiate)}
@@ -476,7 +476,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(subtract 1)}
 > \\
 > \frac{{\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}} - 1}{\phi} &= G_a(t)
-> && (\div \phi)
+> && \text{(divide by } \phi \text{)}
 > \end{aligned}
 > \tag{3.9}$$
 >
@@ -491,7 +491,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(chain rule)}
 > \\
 > &= {{\mathbb{h}}\mathopen{}\left(t \mid a\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{\phi \, {{\mathbb{H}}\mathopen{}\left(t \mid a\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(cancel } \phi)
+> && \text{(} \phi / \phi = 1 \text{)}
 > \end{aligned}
 > \tag{3.10}$$
 >
@@ -509,7 +509,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > && \text{(subtract powers)}
 > \\
 > &= \frac{{{\mathbb{h}}\mathopen{}\left(t \mid 1\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid 0\right)\mathclose{}}} \cdot {\operatorname{exp}\mathopen{}\left\{\phi \mathopen{}\left[{{\mathbb{H}}\mathopen{}\left(t \mid 1\right)\mathclose{}} - {{\mathbb{H}}\mathopen{}\left(t \mid 0\right)\mathclose{}}\right]\mathclose{}\right\}\mathclose{}}
-> && \text{(factor out } \phi)
+> && \text{(factor out } \phi \text{)}
 > \end{aligned}
 > \tag{3.11}$$
 
@@ -642,7 +642,8 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > The first step is [the relation between survival and hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz). Then, for $a = 0$ and for $a = 1$,
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = a\right)\mathclose{}}}
+> &{{\Pr\mathopen{}\left(Z = z \mid T \ge t, A = a\right)\mathclose{}}}
+> \\
 > &= \frac{{{\Pr\mathopen{}\left(Z = z \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = z\right)\mathclose{}}}}
 > {\sum_{k=1}^{K} {{\Pr\mathopen{}\left(Z = k \mid A = a\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(T \ge t \mid A = a, Z = k\right)\mathclose{}}}}
 > \\ &\quad \text{(Bayes' theorem)}
@@ -661,11 +662,11 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, {\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
 > {{\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \, \sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
-> \\ &\quad \text{(factor out)}
+> \\ &\quad \text{(factor } {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \text{ out of the sum)}
 > \\
 > &= \frac{{\Pr\mathopen{}\left(Z = z\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, z)\right\}\mathclose{}}}
 > {\sum_{k=1}^{K} {\Pr\mathopen{}\left(Z = k\right)\mathclose{}} \, {\operatorname{exp}\mathopen{}\left\{-\Omega(t, k)\right\}\mathclose{}}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{-a \, \Psi(t)\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{4.4}$$
 >
