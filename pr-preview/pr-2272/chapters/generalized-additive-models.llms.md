@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 6:30:19 (UTC)
+Last modified: 2026-12-31: 7:09:47 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1039,22 +1039,23 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > (\mathbf{S}_\lambda)_{ij}
 > &= \begin{bmatrix}1 & x_i\end{bmatrix} \begin{bmatrix}1/3 & 0 \\ 0 & 1/(2 + \lambda)\end{bmatrix} \begin{bmatrix}1 \\ x_j\end{bmatrix}
 > && \text{(row } i \text{ of } \mathbf{B}\text{, then column } j \text{ of } {\mathbf{B}}^{\top}\text{)}
-> \\ &= \frac{1}{3} + \frac{x_i x_j}{2 + \lambda}
+> \\ &= \frac{1}{3} + \frac{x_ix_j}{2 + \lambda}
 > && \text{(multiply)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{6.5}$$
 >
 > so its trace is
 >
 > $$\begin{aligned}
 > \text{EDF}(\lambda)
-> &= \sum_{i=1}^3 \mathopen{}\left(\frac{1}{3} + \frac{x_i^2}{2 + \lambda}\right)\mathclose{}
+> &= {\sum_{i=1}^{3} \mathopen{}\left(\frac{1}{3} + \frac{x_i^2}{2 + \lambda}\right)\mathclose{}}
 > && \text{(sum the diagonal entries)}
-> \\ &= 1 + \frac{\sum_{i=1}^3 x_i^2}{2 + \lambda}
+> \\ &= 1 + \frac{\sum_{i=1}^{3} x_i^2}{2 + \lambda}
 > && \text{(sum each term separately)}
 > \\ &= 1 + \frac{2}{2 + \lambda}
-> && \text{(} \textstyle\sum_{i=1}^3 x_{i}^2 = 2\text{)}
+> && \text{(} \textstyle\sum_{i=1}^{3} x_i^2 = 2\text{)}
 > \end{aligned}
-> \tag{6.5}$$
+> \tag{6.6}$$
 >
 > - With $\lambda= 0$, $\text{EDF} = 2$: an unpenalized line has two parameters.
 > - With $\lambda= 2$, $\text{EDF} = 1.5$: the penalized slope counts as half a parameter.
@@ -1064,7 +1065,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 >
 > **Theorem 6.2 (The effective degrees of freedom add up the partial derivatives of the fitted values)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in [Theorem 6.1](#thm-penalized-least-squares), with a value of $\lambda$ that does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then the [effective degrees of freedom](#def-effective-degrees-of-freedom) are
 >
-> $$\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{6.6}$$
+> $$\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{6.7}$$
 
 > **NOTE:**
 >
@@ -1079,9 +1080,9 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= (\mathbf{S}_\lambda)_{ii}
 > && \text{(only the term } j = i \text{ depends on } y_{i}\text{)}
 > \end{aligned}
-> \tag{6.7}$$
+> \tag{6.8}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the partial derivatives in [Equation 6.7](#eq-edf-sensitivity-one) is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\lambda)$:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the partial derivatives in [Equation 6.8](#eq-edf-sensitivity-one) is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\lambda)$:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i
@@ -1092,7 +1093,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= \text{EDF}(\lambda)
 > && \text{(definition of } \text{EDF}(\lambda)\text{)}
 > \end{aligned}
-> \tag{6.8}$$
+> \tag{6.9}$$
 
 > **NOTE:**
 >
@@ -1106,7 +1107,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 >
 > If the first outcome goes up by 1, its fitted value goes up by $7/12$. By [Theorem 6.2](#thm-edf-sensitivity), the three partial derivatives add up to the [effective degrees of freedom](#def-effective-degrees-of-freedom):
 >
-> $$\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{6.9}$$
+> $$\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{6.10}$$
 >
 > So $\text{EDF}(2) = 1.5$, the value in [Example 6.3](#exm-effective-degrees-of-freedom).
 
@@ -1357,51 +1358,65 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** In [Definition 7.2](#def-local-regression), suppose the local polynomial has degree 0 (a constant $a$), and let $w_i \ge 0$ be the kernel weight of observation $i$ at the target point $x_0$, with $\sum_{i=1}^n w_i > 0$. Then the weighted least-squares fit at $x_0$ is the weighted average
+> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** Suppose that the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in [Definition 7.2](#def-local-regression) is a constant $a$, of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 0. Let $w_i$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ at the value $x_0$, and suppose that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights is positive ($\sum_{i=1}^nw_i> 0$). The [local regression estimate at](#def-local-regression) $x_0$, $\hat{f}(x_0)$, is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[12, Sec. 6.1\]](#ref-hastie2009esl2e):
 >
-> $$\hat{f}(x_0) = \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}$$
->
-> [\[12, Sec. 6.1\]](#ref-hastie2009esl2e).
+> $$\hat{f}(x_0) = \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
+> \tag{7.4}$$
 
 > **NOTE:**
 >
-> *Proof*. The weighted residual sum of squares for a constant $a$ is $Q(a) \stackrel{\text{def}}{=}\sum_{i=1}^n w_i (y_i - a)^2$. Its derivative is
+> *Proof*. Let $Q(a)$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [weighted sum](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) that [Equation 7.3](#eq-local-regression) [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) over the constant $a$:
+>
+> $$Q(a) = \sum_{i=1}^nw_i{\mathopen{}\left(y_i - a\right)\mathclose{}}^2
+> \tag{7.5}$$
+>
+> First, we take the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $Q'(a)$:
 >
 > $$\begin{aligned}
 > Q'(a)
-> &= \sum_{i=1}^n w_i \cdot 2 (y_i - a) \cdot (-1)
+> &= \sum_{i=1}^nw_i\cdot 2 {\mathopen{}\left(y_i - a\right)\mathclose{}} \cdot (-1)
 > && \text{(chain rule, term by term)}
-> \\ &= \sum_{i=1}^n \mathopen{}\left(-2 w_i y_i + 2 a w_i\right)\mathclose{}
+> \\ &= \sum_{i=1}^n(-2 w_i) {\mathopen{}\left(y_i - a\right)\mathclose{}}
+> && \text{(multiply the constants)}
+> \\ &= \sum_{i=1}^n\mathopen{}\left(-2 w_iy_i+ 2 a w_i\right)\mathclose{}
 > && \text{(distribute)}
-> \\ &= -2 \sum_{i=1}^n w_i y_i + 2 a \sum_{i=1}^n w_i
-> && \text{(distribute the sum over the terms)}
-> \end{aligned}$$
+> \\ &= -2 \sum_{i=1}^nw_iy_i+ 2 a \sum_{i=1}^nw_i
+> && \text{(sum each term separately)}
+> \end{aligned}
+> \tag{7.6}$$
 >
-> Setting $Q'(a) = 0$:
+> Next, we solve $Q'(a) = 0$:
 >
 > $$\begin{aligned}
-> 2 a \sum_{i=1}^n w_i &= 2 \sum_{i=1}^n w_i y_i
-> && \text{(add } 2 \textstyle\sum_{i=1}^nw_i y_{i}\text{ to both sides)}
-> \\ a &= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-> && \text{(divide by } 2 \textstyle\sum_{i=1}^nw_i > 0\text{)}
+> -2 \sum_{i=1}^nw_iy_i+ 2 a \sum_{i=1}^nw_i&= 0
+> && \text{(set the derivative to zero)}
+> \\ 2 a \sum_{i=1}^nw_i&= 2 \sum_{i=1}^nw_iy_i
+> && \text{(add } 2 \textstyle\sum_{i=1}^nw_iy_i\text{ to both sides)}
+> \\ a &= \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
+> && \text{(divide by } 2 \textstyle\sum_{i=1}^nw_i> 0\text{)}
 > \end{aligned}
-> \tag{7.4}$$
+> \tag{7.7}$$
 >
-> The second derivative $Q''(a) = 2\sum_{i=1}^n w_i$ is positive, so this stationary point is the minimizer.
+> Finally, the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $Q''(a)$ is positive for every $a$:
+>
+> $$Q''(a) = 2 \sum_{i=1}^nw_i> 0
+> \tag{7.8}$$
+>
+> According to the [second-derivative test for convexity](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian), $Q$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). [Every stationary point of a convex function minimizes it](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary), so the solution in [Equation 7.7](#eq-local-constant-minimizer) minimizes $Q(a)$.
 
 > **NOTE:**
 >
-> **Example 7.3 (A tricube-weighted average)** Suppose we want the [local regression estimate at](#def-local-regression) zero, from a neighborhood of five hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose farthest members are one unit away. [Table 7.1](#tbl-local-constant) lists their [tricube kernel](#def-tricube-kernel) weights $w_i = K(x_{i}- 0)$.
+> **Example 7.3 (A tricube-weighted average)** Suppose we want the [local regression estimate at](#def-local-regression) zero, from a neighborhood of five hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) whose farthest members are one unit away. [Table 7.1](#tbl-local-constant) lists their [tricube kernel](#def-tricube-kernel) weights $w_i= K(x_i- 0)$.
 >
 > > **NOTE:**
 > >
-> > | $x_{i}$ | $y_{i}$ | $w_i = (1 - \mathopen{}\left|x_{i}\right|\mathclose{}^3)^3$ |
-> > |:--:|:--:|:--:|
-> > | $-1$ | 10 | $(1 - 1)^3 = 0$ |
-> > | $-0.5$ | 2 | $(1 - 0.125)^3 \approx 0.6699$ |
-> > | $0$ | 3 | $(1 - 0)^3 = 1$ |
-> > | $0.5$ | 7 | $(1 - 0.125)^3 \approx 0.6699$ |
-> > | $1$ | 10 | $(1 - 1)^3 = 0$ |
+> > | $x_i$  | $y_i$ | $w_i= (1 - \mathopen{}\left|x_i\right|\mathclose{}^3)^3$ |
+> > |:------:|:-----:|:--------------------------------------------------------:|
+> > |  $-1$  |  10   |                     $(1 - 1)^3 = 0$                      |
+> > | $-0.5$ |   2   |              $(1 - 0.125)^3 \approx 0.6699$              |
+> > |  $0$   |   3   |                     $(1 - 0)^3 = 1$                      |
+> > | $0.5$  |   7   |              $(1 - 0.125)^3 \approx 0.6699$              |
+> > |  $1$   |  10   |                     $(1 - 1)^3 = 0$                      |
 > >
 > > Table 7.1: Five hypothetical [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and their [tricube kernel](#def-tricube-kernel) weights for an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at zero.
 >
@@ -1419,7 +1434,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > \\ &\approx 3.859
 > && \text{(divide)}
 > \end{aligned}
-> \tag{7.5}$$
+> \tag{7.9}$$
 >
 > [Figure 7.3](#fig-local-constant) shows the estimate beside the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all five [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), $32/5 = 6.4$.
 >
@@ -1681,7 +1696,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1899,9 +1914,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000358419,-2.1343e-05]
+#> Gradient range [-0.000404069,-1.352e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1976,9 +1991,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -1989,9 +2004,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
@@ -2207,10 +2222,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
