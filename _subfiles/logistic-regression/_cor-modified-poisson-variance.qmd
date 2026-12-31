@@ -4,7 +4,7 @@
 In the setting of @thm-poisson-rr-variance,
 let $V_{\text{R}}$ be the [robust variance](#def-sandwich-variance) of the [log](@mds:def-natural-log) [risk ratio](#def-RR) <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it -->
 from [modified Poisson regression](#def-modified-poisson).
-The robust variance $V_{\text{R}}$ is the same number as the log-binomial variance $V_{\text{B}}$:
+The robust variance $V_{\text{R}}$ is the same number as the log-binomial [variance](@pds:def-variance) $V_{\text{B}}$:
 
 $$V_{\text{R}} = V_{\text{B}}$$ {#eq-modified-poisson-variance}
 
@@ -54,7 +54,7 @@ V_{\text{R}}
 \ea
 $$ {#eq-prf-modified-poisson-variance}
 
-In the fourth line, $V_{\text{B}, g}$ is the log-binomial variance of the log [risk](#def-risk-epi) in group $g$,
+In the fourth line, $V_{\text{B}, g}$ is the log-binomial [variance](@pds:def-variance) of the [log](@mds:def-natural-log) [risk](#def-risk-epi) in group $g$,
 from the first line of @eq-prf-poisson-rr-group.
 
 :::
