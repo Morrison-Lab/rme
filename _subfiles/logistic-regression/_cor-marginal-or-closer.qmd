@@ -59,6 +59,8 @@ $$
 \ea
 $$ {#eq-marginal-or-cov-positive}
 
+The [denominator](@mds:def-denominator) in @eq-marginal-or-covariance is positive too,
+because each [causal marginal risk](#def-causal-marginal-risk) is greater than 0 and less than 1.
 So @thm-marginal-or-covariance subtracts a positive number from $r$.
 
 :::
