@@ -1,0 +1,8 @@
+:::{#rem-martingale-excess}
+#### Martingale residuals estimate excess events
+
+A [martingale residual](#def-martingale-residual) [estimates](@sds:def-estimate) the excess number of events in the [data](@sds:def-data-set) <!-- check-term-links: allow: the events are failures, not sets of outcomes -->
+relative to what the model [predicted](@pds:def-prediction)
+[@klein2003survival, p. 360].
+We will use martingale residuals to examine the functional forms of [continuous](@sds:def-continuous-var) [covariates](@sds:def-covariate).
+:::
