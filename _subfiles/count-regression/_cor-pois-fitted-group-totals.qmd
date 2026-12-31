@@ -42,7 +42,7 @@ $$
 \ea
 $$ {#eq-prf-fitted-group-observed}
 
-The same five steps, with $\emean_\iobs$ in place of $\outvar_\iobs$, give:
+The same five steps, with $\emean_\iobs$ in place of $\outvar_\iobs$, give: <!-- check-term-links: allow: "steps" are rows of a derivation, not stages of a random experiment -->
 
 $$
 \sumover{\iobs:\, d_\iobs = 1} \emean_\iobs
