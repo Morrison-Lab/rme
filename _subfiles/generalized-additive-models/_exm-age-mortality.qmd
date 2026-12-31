@@ -41,5 +41,5 @@ from the `survexp.us` table in the `survival` package.
 :::
 
 A model that is linear in age gives the falling part and the rising part the same [slope](@mds:def-slope),
-so it misrepresents the [risk](#def-risk-epi) at both ends.
+so it misrepresents the mortality rate at both ends.
 ::::
