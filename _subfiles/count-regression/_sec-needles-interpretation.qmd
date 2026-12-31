@@ -40,12 +40,14 @@ The other [estimated ratios](@sds:def-estimate) are:
 - **[Intercept term](@mds:def-intercept):**
   $\expf{\ecoef{0}} = `r round(irr[["(Intercept)"]], 2)`$ is the expected count for a reference participant at age 0.
   A reference participant is male, not homeless, White, and HIV-negative,
-  used one drug, has no history of sexual abuse, and has a hopelessness score of 0.
+  used one drug,
+  has no history of sexual abuse,
+  and has a hopelessness score of 0.
   The youngest participant in the fit is `r min(glm1$model[["age"]])` years old,
   so this value has no direct interpretation.
 - **Age:**
   $\expf{\ecoef{\text{age}}} = `r round(irr[["age"]], 3)`$ per year,
-  so the expected count is about `r round(100 * (1 - irr[["age"]]))`% [lower](@mds:def-non-strict-inequality) for each additional year of age.
+  so the expected count is about `r round(100 * (1 - irr[["age"]]))`% [lower](@mds:def-strict-inequality) for each additional year of age.
   Over 10 years, the ratio is $\expf{10 \, \ecoef{\text{age}}} = `r round(irr[["age"]]^10, 2)`$.
   @fig-needles-pois shows the decline.
 - **Female sex:**
