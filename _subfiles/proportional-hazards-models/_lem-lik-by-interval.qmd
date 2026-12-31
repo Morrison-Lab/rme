@@ -11,7 +11,7 @@ the product of the [per-interval likelihood factors](#def-interval-lik-factor)
 over the grid times up to $t_{\max}$:
 
 $$
-\Lik \approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
+\Lik \approx \prodover{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
 $$ {#eq-lik-by-interval}
 
 :::
@@ -37,13 +37,13 @@ Rewrite each subject's factor in @eq-obs-lik:
 $$
 \ba
 \Lik
-&= \prodto{j}{\nobs} \survf{\Outvar_j \given \vx_j}\, \condhaz{\Outvar_j}{\vx_j}^{D_j}
+&= \prodto{j}{\nobs} \condsurvf{\Outvar_j}{\vx_j}\, \condhaz{\Outvar_j}{\vx_j}^{D_j}
 && \text{(censored-data likelihood)}
 \\
-&= \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} \condhaz{\Outvar_j}{\vx_j}^{D_j}
+&= \prodto{j}{\nobs} \sb{\prodover{\set{\tau:\ \tau < \Outvar_j}} \paren{1 - q_j(\tau)}} \condhaz{\Outvar_j}{\vx_j}^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(survival over the grid)}
 \\
-&\approx \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} \paren{\frac{q_j(\Outvar_j)}{\Delta t}}^{D_j}
+&\approx \prodto{j}{\nobs} \sb{\prodover{\set{\tau:\ \tau < \Outvar_j}} \paren{1 - q_j(\tau)}} \paren{\frac{q_j(\Outvar_j)}{\Delta t}}^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(first-order approximation)}
 \ea
 $$ {#eq-lik-by-subject-steps}
@@ -51,7 +51,7 @@ $$ {#eq-lik-by-subject-steps}
 Leave out the factors of $\Delta t$:
 
 $$
-\Lik \approx \prodto{j}{\nobs} \sb{\prod_{\set{\tau:\ \tau < \Outvar_j}} \devof{1}{q_j(\tau)}} q_j(\Outvar_j)^{D_j}
+\Lik \approx \prodto{j}{\nobs} \sb{\prodover{\set{\tau:\ \tau < \Outvar_j}} \paren{1 - q_j(\tau)}} q_j(\Outvar_j)^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-lik-by-subject}
 
 Now match these factors to the [intervals](@mcs:def-interval).
@@ -74,15 +74,15 @@ Reorder the factors to put those from the same interval together:
 $$
 \ba
 \Lik
-&\approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \prod_{j \in \risksetf{\tau}}
+&\approx \prodover{\set{\tau:\ \tau \le t_{\max}}} \prodover{j \in \risksetf{\tau}}
 \begin{cases}
 q_j(\tau), & j \text{ fails in the interval}\\
 1 - q_j(\tau), & \text{otherwise}
 \end{cases}
-&& \text{(regroup)}
+\\ &\quad \text{(regroup)}
 \\
-&= \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
-&& \text{(definition of } \Lik_\tau \text{)}
+&= \prodover{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
+\\ &\quad \text{(definition of } \Lik_\tau \text{)}
 \ea
 $$ {#eq-lik-by-interval-proof}
 

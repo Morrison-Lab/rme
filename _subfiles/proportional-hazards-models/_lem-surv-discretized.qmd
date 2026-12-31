@@ -10,7 +10,7 @@ Then the [survival function](#def-surv-fn) at a start time $t$
 is the product of the [probabilities](@pds:def-probability) of surviving each earlier interval:
 
 $$
-\survf{t \given \vx_j} = \prod_{\set{\tau:\ \tau < t}} \devof{1}{q_j(\tau)}
+\condsurvf{t}{\vx_j} = \prodover{\set{\tau:\ \tau < t}} \paren{1 - q_j(\tau)} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-surv-discretized}
 
 :::
@@ -29,19 +29,19 @@ $$
 \ba
 1 - q_j(\tau_l)
 &= 1 - \condPr{T_j \in [\tau_l,\, \tau_{l+1})}{j \in \risksetf{\tau_l}}
-&& \text{(definition of } q_j \text{)}
+\\ &\quad \text{(definition of } q_j \text{)}
 \\
 &= 1 - \condPr{T_j \in [\tau_l,\, \tau_{l+1})}{T_j \ge \tau_l}
-&& \text{(non-informative censoring)}
+\\ &\quad \text{(non-informative censoring)}
 \\
 &= \condPr{T_j \ge \tau_{l+1}}{T_j \ge \tau_l}
-&& \text{(complement rule)}
+\\ &\quad \text{(complement rule)}
 \\
 &= \condPr{T_j > \tau_{l+1}}{T_j > \tau_l}
-&& \text{(} T_j \text{ is continuous)}
+\\ &\quad \text{(} T_j \text{ is continuous)}
 \\
-&= \frac{\survf{\tau_{l+1} \given \vx_j}}{\survf{\tau_l \given \vx_j}}
-&& \text{(conditional survival)}
+&= \frac{\condsurvf{\tau_{l+1}}{\vx_j}}{\condsurvf{\tau_l}{\vx_j}}
+\\ &\quad \text{(conditional survival)}
 \ea
 $$ {#eq-surv-discretized-factor}
 
@@ -50,18 +50,21 @@ Multiply these factors over all $m$ intervals:
 
 $$
 \ba
-\prod_{l=0}^{m-1} \devof{1}{q_j(\tau_l)}
-&= \prod_{l=0}^{m-1} \frac{\survf{\tau_{l+1} \given \vx_j}}{\survf{\tau_l \given \vx_j}}
-&& \text{(each factor is a ratio)}
+\prodfrom{l}{0}{m-1} \paren{1 - q_j(\tau_l)} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&= \prodfrom{l}{0}{m-1} \frac{\condsurvf{\tau_{l+1}}{\vx_j}}{\condsurvf{\tau_l}{\vx_j}}
+\\ &\quad \text{(each factor is a ratio)}
 \\
-&= \frac{\survf{\tau_m \given \vx_j}}{\survf{\tau_0 \given \vx_j}}
-&& \text{(cancel the terms in between)}
+&= \frac{\condsurvf{\tau_1}{\vx_j}}{\condsurvf{\tau_0}{\vx_j}} \cdots \frac{\condsurvf{\tau_m}{\vx_j}}{\condsurvf{\tau_{m-1}}{\vx_j}}
+\\ &\quad \text{(write out the product)}
 \\
-&= \frac{\survf{t \given \vx_j}}{\survf{0 \given \vx_j}}
-&& \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+&= \frac{\condsurvf{\tau_m}{\vx_j}}{\condsurvf{\tau_0}{\vx_j}}
+\\ &\quad \text{(divide by the terms in between)}
 \\
-&= \survf{t \given \vx_j}
-&& \text{(survival past time 0 is certain)}
+&= \frac{\condsurvf{t}{\vx_j}}{\condsurvf{0}{\vx_j}}
+\\ &\quad \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+\\
+&= \condsurvf{t}{\vx_j}
+\\ &\quad \text{(survival past time 0 is certain)}
 \ea
 $$ {#eq-surv-discretized-telescope}
 

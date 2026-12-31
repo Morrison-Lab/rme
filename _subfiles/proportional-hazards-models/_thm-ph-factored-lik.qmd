@@ -15,7 +15,7 @@ $$
 \Lik \approx \underbrace{\Lik^*(\vb)}_{\text{kept}}
 \cd
 \underbrace{\sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}}
-\sb{\prod_{\set{\tau:\ N_\tau = 0}} \prod_{m \in \risksetf{\tau}} \devof{1}{q_m(\tau)}}}_{\text{dropped}}
+\sb{\prodover{\set{\tau:\ N_\tau = 0}} \prodover{m \in \risksetf{\tau}} \paren{1 - q_m(\tau)}}}_{\text{dropped}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-ph-factored-lik}
 
 :::
