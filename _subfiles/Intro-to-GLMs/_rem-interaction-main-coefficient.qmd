@@ -7,7 +7,7 @@ In @exm-interaction-numeric-wcgs,
 the coefficient of cigarettes per day is `r round(bp_coefs[["ncigs"]], 2)`,
 which is the slope for men with a BMI of 0.
 Subtracting the [sample mean](@sds:def-sample-mean) from each covariate helps only in part:
-each coefficient then "refers only to the case where the value of other [predictor](#def-predictors) is at its sample mean"
+each coefficient is then the slope where "the value of other [predictor](#def-predictors) is at its sample mean"
 [@vittinghoff2e, p. 108].
 
 :::
