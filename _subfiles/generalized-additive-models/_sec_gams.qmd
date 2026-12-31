@@ -28,12 +28,12 @@ The point of the GAM extension is to let *some* $f_j$ be nonlinear while keeping
 
 ## What the additive structure gives you
 
-The additive structure makes GAMs strictly less flexible than fully
-nonparametric models like
+The additive structure makes [GAMs](#def-gam) less flexible
+than a fully nonparametric model, which allows arbitrary [interactions](#def-interaction) among [predictors](#def-predictors):
 
-$$g(\E{Y \mid X = x}) = f(x_1, x_2, \ldots, x_p),$$
+<!-- check-literal-math-letters: allow: f is a function of all the predictors at once -->
+$$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = f(\predvar_1, \predvar_2, \ldots, \predvar_p)$$ {#eq-fully-nonparametric-model}
 
-which allow arbitrary interactions among predictors.
 In return, GAMs gain:
 
 - **Interpretability per predictor.**
