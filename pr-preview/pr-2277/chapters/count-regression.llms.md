@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 7:36:10 (UTC)
+Last modified: 2026-12-31: 8:11:56 (UTC)
 
 # Acknowledgements
 
@@ -1352,14 +1352,14 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 
 > **NOTE:**
 >
-> **Theorem 4.3 (Standard error of a two-group log rate ratio)** Under the conditions of [Theorem 4.1](#thm-pois-two-group-mle), the standard error of $\hat{\beta}_1$ estimated from the inverse of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is
+> **Theorem 4.3 (The standard error of a two-group log rate ratio depends only on the event counts)** Under the conditions of [Theorem 4.1](#thm-pois-two-group-mle), let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_1$ from the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the two [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
 > \tag{4.22}$$
 
 > **NOTE:**
 >
-> *Proof*. The observed information matrix is the negative Hessian of $\ell$, so by [Equation 4.11](#eq-pois-two-group-hessian), evaluated at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. First, we find the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf), which is the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) in [Equation 4.11](#eq-pois-two-group-hessian) with the opposite sign. At $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, it is:
 >
 > $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
 > = \underbrace{\begin{bmatrix}
@@ -1368,20 +1368,24 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{bmatrix}}_{2 \times 2}
 > \tag{4.23}$$
 >
-> where $\hat{\mu}_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} t_i\hat{{\lambda}}(k)$ is group $k$’s total fitted count. By [Theorem 4.1](#thm-pois-two-group-mle), each group’s total fitted count equals its observed count:
+> Here $\hat{\mu}_{\cdot k}$ is the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [count](https://morrison-lab.github.io/sds/data.html#def-count) of group $k$. It equals the group’s [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) count $D_k$, because the fitted [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is the crude rate $D_k / T_k$ according to [Theorem 4.1](#thm-pois-two-group-mle):
 >
 > $$\begin{aligned}
 > \hat{\mu}_{\cdot k}
-> &= \hat{{\lambda}}(k) \sum_{i: x_i= k} t_i
+> &= \sum_{i:\, x_i= k} t_i\hat{{\lambda}}(k)
+> && \text{(add the fitted counts)} \\
+> &= \hat{{\lambda}}(k) \sum_{i:\, x_i= k} t_i
 > && \text{(factor out the common rate)} \\
+> &= \hat{{\lambda}}(k) \cdot T_k
+> && \text{(definition of } T_k \text{)} \\
 > &= \frac{D_k}{T_k} \cdot T_k
-> && \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
+> && \text{(fitted rate equals crude rate)} \\
 > &= D_k
-> && \text{(cancel } T_k \text{)}
+> && \text{(simplify the fraction)}
 > \end{aligned}
 > \tag{4.24}$$
 >
-> so
+> The [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) in terms of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) counts is:
 >
 > $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
 > = \underbrace{\begin{bmatrix}
@@ -1390,21 +1394,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{bmatrix}}_{2 \times 2}
 > \tag{4.25}$$
 >
-> Its determinant is
->
-> $$\begin{aligned}
-> \det {I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> &= (D_0 + D_1) D_1 - D_1^2
-> && \text{(} 2 \times 2 \text{ determinant formula)} \\
-> &= D_0 D_1 + D_1^2 - D_1^2
-> && \text{(distribute)} \\
-> &= D_0 D_1
-> && \text{(cancel)}
-> \end{aligned}
-> \tag{4.26}$$
->
-> and the $2 \times 2$ inverse formula ${\mathopen{}\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right)\mathclose{}}^{-1}
-> = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$ gives
+> Next, we show that its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is:
 >
 > $$\underbrace{{\mathopen{}\left({I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{-1}}_{2 \times 2}
 > = \frac{1}{D_0 D_1}
@@ -1412,22 +1402,62 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > D_1 & -D_1 \\
 > -D_1 & D_0 + D_1
 > \end{bmatrix}}_{2 \times 2}
+> \tag{4.26}$$
+>
+> The [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix):
+>
+> $$\begin{aligned}
+> &\begin{bmatrix}
+> D_0 + D_1 & D_1 \\
+> D_1 & D_1
+> \end{bmatrix}
+> \cdot \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_1 & -D_1 \\
+> -D_1 & D_0 + D_1
+> \end{bmatrix}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> (D_0 + D_1) D_1 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+> D_1^2 - D_1^2 & -D_1^2 + D_1 (D_0 + D_1)
+> \end{bmatrix}
+> \\ &\quad \text{(multiply the matrices)}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_0 D_1 + D_1^2 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+> D_1^2 - D_1^2 & -D_1^2 + D_1 D_0 + D_1^2
+> \end{bmatrix}
+> \\ &\quad \text{(distribute on the diagonal)}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_0 D_1 & 0 \\
+> 0 & D_0 D_1
+> \end{bmatrix}
+> \\ &\quad \text{(subtract equal terms)}
+> \\ &= \begin{bmatrix}
+> 1 & 0 \\
+> 0 & 1
+> \end{bmatrix}
+> \\ &\quad \text{(divide each entry by } D_0 D_1 > 0 \text{)}
+> \end{aligned}
 > \tag{4.27}$$
 >
-> The estimated variance of $\hat{\beta}_1$ is the lower-right entry:
+> Finally, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}_1$ is the lower-right entry of the inverse:
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}^2
 > &= \frac{D_0 + D_1}{D_0 D_1}
-> && \text{(lower-right entry of the inverse)} \\
+> && \text{(lower-right entry)} \\
 > &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
-> && \text{(distribute the division over the sum in the numerator)} \\
+> && \text{(split the fraction)} \\
 > &= \frac{1}{D_1} + \frac{1}{D_0}
-> && \text{(cancel)}
+> && \text{(simplify each fraction)} \\
+> &= \frac{1}{D_0} + \frac{1}{D_1}
+> && \text{(swap the two terms)}
 > \end{aligned}
 > \tag{4.28}$$
 >
-> Taking the square root gives [Equation 4.22](#eq-pois-two-group-se).
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of this variance is [Equation 4.22](#eq-pois-two-group-se).
 
 > **NOTE:**
 >

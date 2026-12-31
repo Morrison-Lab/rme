@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:36:10 (UTC)
+Last modified: 2026-12-31: 8:11:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 847 labeled definitions and results in the notes. They use 63 prerequisites from other sites, and there are 2178 direct dependency links in all.
+There are 848 labeled definitions and results in the notes. They use 63 prerequisites from other sites, and there are 2181 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -317,7 +317,7 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 27 | 460 |
 > | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 123 | 434 |
 > | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 134 | 271 |
-> | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 22 | 150 |
+> | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 24 | 152 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 50 | 113 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 41 | 112 |
 > | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 15 | 98 |
@@ -388,22 +388,22 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [Derivative of probability w.r.t. log-odds](../chapters/logistic-regression.llms.md#thm-d_prob-d_logodds) | Theorem | rme | 4 | 13 |
 > | [Baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) | Definition | rme | 6 | 13 |
 > | [glm deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance) | Definition | sds | 1 | 13 |
+> | [discrete hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard) | Definition | pds | 1 | 12 |
 > | [Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) | Definition | rme | 9 | 12 |
 > | [Partial likelihood, Cox partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-partial-lik) | Definition | rme | 4 | 12 |
 > | [Imputation](../chapters/incomplete-data.llms.md#def-imputation) | Definition | rme | 7 | 12 |
 > | [Observation indicator, response indicator](../chapters/incomplete-data.llms.md#def-observation-indicator) | Definition | rme | 6 | 12 |
 > | [Deviance and residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) | Definition | rme | 11 | 12 |
-> | [discrete hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard) | Definition | pds | 1 | 11 |
 > | [The probability of a non-event is one over one plus the odds](../chapters/binary-outcome-associations.llms.md#lem-one-minus-odds-inv) | Lemma | rme | 1 | 11 |
 > | [The probability is the odds divided by 1 plus the odds](../chapters/binary-outcome-associations.llms.md#thm-odds-to-prob) | Theorem | rme | 4 | 11 |
 > | [Individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) | Definition | rme | 5 | 11 |
 > | [Derivative of log-odds with respect to coefficients](../chapters/fitting-logistic-regression-models.llms.md#lem-d_logodds-d_vb) | Lemma | rme | 3 | 11 |
+> | [Discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) | Definition | rme | 5 | 11 |
 > | [Difference in log-odds](../chapters/logistic-regression.llms.md#def-difflogodds) | Definition | rme | 11 | 11 |
 > | [Zero-truncated Poisson distribution](../chapters/overdispersion-excess-zeros.llms.md#def-zero-truncated-poisson) | Definition | rme | 6 | 11 |
 > | [One plus odds in terms of non-event probability](../chapters/binary-outcome-associations.llms.md#cor-inverse-odds-nonevent) | Corollary | rme | 1 | 10 |
 > | [The log-odds is the logarithm of the probability divided by one minus the probability](../chapters/binary-outcome-associations.llms.md#thm-logodds-pi) | Theorem | rme | 1 | 10 |
 > | [Variance function](../chapters/canonical-links.llms.md#def-variance-function) | Definition | rme | 2 | 10 |
-> | [Discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) | Definition | rme | 4 | 10 |
 > | [Derivative of odds w.r.t. log-odds](../chapters/logistic-regression.llms.md#lem-deriv-invodds) | Lemma | rme | 1 | 10 |
 > | [Potential mean, mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) | Definition | rme | 9 | 10 |
 > | [The causal marginal risk is an expectation over the whole population](../chapters/odds-ratio-alternatives.llms.md#thm-causal-marginal-risk) | Theorem | rme | 6 | 10 |
@@ -602,6 +602,7 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [The odds ratio between a group and a typical group is the exponential of its random effect](../chapters/intro-multilevel-models.llms.md#prp-group-odds) | Proposition | rme | 2 | 2 |
 > | [The expected within-group mean square is the within-group variance](../chapters/intro-multilevel-models.llms.md#thm-ems-within) | Theorem | rme | 2 | 2 |
 > | [Interaction coefficient](../chapters/Intro-to-GLMs.llms.md#def-interaction-coefficient) | Definition | rme | 2 | 2 |
+> | [Discrete-time risk](../chapters/intro-to-survival-analysis.llms.md#def-discrete-risk) | Definition | rme | 2 | 2 |
 > | [Median survival time](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) | Definition | rme | 2 | 2 |
 > | [An interval that starts at time](../chapters/intro-to-survival-analysis.llms.md#lem-interval-joint-prob) $t$ is part of the event $T \ge t$ | Lemma | rme | 1 | 2 |
 > | [The estimated hazard of an exponential distribution is events divided by follow-up time](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp) | Theorem | rme | 2 | 2 |
@@ -643,7 +644,6 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [The odds in a sample are the population odds times a ratio of sampling probabilities](../chapters/study-designs.llms.md#prp-odds-sampled) | Proposition | rme | 1 | 2 |
 > | [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) | Definition | sds | 2 | 2 |
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
-> | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 2 | 2 |
 > | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
 > | [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) | Definition | lads | 1 | 1 |
@@ -720,7 +720,6 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [The partial-pooling estimate of a group mean is a weighted average](../chapters/intro-multilevel-models.llms.md#thm-partial-pooling) | Theorem | rme | 1 | 1 |
 > | [The covariance in the one-way model depends on whether two observations share a group](../chapters/intro-multilevel-models.llms.md#thm-re-cov) | Theorem | rme | 1 | 1 |
 > | [Inverse link, inverse link function](../chapters/Intro-to-GLMs.llms.md#def-inverse-link) | Definition | rme | 1 | 1 |
-> | [Discrete-time risk](../chapters/intro-to-survival-analysis.llms.md#def-discrete-risk) | Definition | rme | 1 | 1 |
 > | [Incidence rate](../chapters/intro-to-survival-analysis.llms.md#def-incidence-rate) | Definition | rme | 1 | 1 |
 > | [The event time’s factor of the likelihood is its survival function, times its hazard if the event was observed](../chapters/intro-to-survival-analysis.llms.md#prp-lik-hazard-survival) | Proposition | rme | 1 | 1 |
 > | [The hat matrix gives the covariance of two residuals](../chapters/linear-model-diagnostics.llms.md#cor-resid-cov) | Corollary | rme | 1 | 1 |
@@ -815,6 +814,7 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) | Definition | sds | 1 | 1 |
 > | [loglik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) | Definition | sds | 1 | 1 |
 > | [mle](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 1 | 1 |
+> | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 1 | 1 |
 > | [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) | Definition | sds | 1 | 1 |
 > | [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) | Definition | sds | 1 | 1 |
 > | [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) | Definition | sds | 1 | 1 |

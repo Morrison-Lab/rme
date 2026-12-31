@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:36:10 (UTC)
+Last modified: 2026-12-31: 8:11:56 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1962,76 +1962,101 @@ To make that comparison precise, consider an event time $T$ that takes values in
 > >
 > > Figure 4.19: [Hazard](#def-hazard) in each year and [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) by the end of each year, in the cohort of [Example 4.19](#exm-haz-vs-risk).
 
-While anyone is still event-free, the risk can be recovered from the hazards, and [Theorem 4.9](#thm-risk-from-haz) shows why it can never decrease.
+While anyone is still event-free, the risk can be recovered from the hazards, and [Corollary 4.2](#cor-risk-never-decreases) shows why it can never decrease.
 
 > **NOTE:**
 >
-> **Theorem 4.9 (Risk in terms of discrete-time hazards)** Under [Definition 4.8](#def-discrete-risk) and [Definition 4.9](#def-discrete-haz-risk), for each $k$ with $\Pr(T \ge k) > 0$,
+> **Theorem 4.9 (The discrete-time risk is a function of the hazards)**
 >
-> $$\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-> \tag{4.60}$$
+> Suppose that the [event time](#def-time-to-event) $T$ takes values in the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), and that some people are still event-free at the start of interval $k$, ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$. Then the [risk](#def-discrete-risk) $\pi(k)$ by $k$ is one minus the product of the terms $1 - {\mathbb{h}}_j$ for $j$ up to $k$, where ${\mathbb{h}}_j$ is the [discrete-time hazard](#def-discrete-haz-risk) at $j$:
 >
-> Since each factor $1 - {\mathbb{h}}_j$ lies in $[0, 1]$, the product can only shrink as $k$ grows, so $\pi(k)$ never decreases as $k$ grows.
+> $$\pi(k) = 1 - \prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} \tag{4.60}$$
 
 > **NOTE:**
 >
-> *Proof*. This proof uses [the definition of conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) and the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset). Because $T$ takes integer values, $\{T > j - 1\} = \{T \ge j\}$. For each $j \le k$, $\Pr(T \ge j) \ge \Pr(T \ge k) > 0$ by the subset property, since $\{T \ge k\} \subseteq \{T \ge j\}$; so ${\mathbb{h}}_j$ is defined and conditioning on $T > j - 1$ is allowed. For each such $j$:
+> *Proof*. First, we check that each [discrete-time hazard](#def-discrete-haz-risk) ${\mathbb{h}}_j$ with $j \le k$ is defined. Whenever $T \ge k$, also $T \ge j$. According to the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset), ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}}$ equals ${\Pr\mathopen{}\left(T \ge k,\ T \ge j\right)\mathclose{}}$. ${\Pr\mathopen{}\left(T \ge j\right)\mathclose{}}$ is at least that positive value, so conditioning on $T \ge j$ is allowed.
+>
+> Next, we express the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(T > j\right)\mathclose{}}$ in terms of ${\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}}$. $T$ takes [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) values, so $T > j - 1$ and $T \ge j$ are the same [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event). The next display uses the [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) a [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob):
 >
 > $$\begin{aligned}
-> \Pr(T > j)
-> &= \Pr(T > j,\ T > j - 1)
-> && \text{(}\{T > j\} \subseteq \{T > j - 1\}\text{)}
-> \\
-> &= \Pr(T > j \mid T > j - 1)\Pr(T > j - 1)
-> && \text{(definition of conditional probability)}
-> \\
-> &= \Pr(T > j \mid T \ge j)\Pr(T > j - 1)
-> && \text{(}T \text{ is integer-valued)}
-> \\
-> &= \mathopen{}\left[1 - \Pr(T = j \mid T \ge j)\right]\mathclose{}\Pr(T > j - 1)
-> && \text{(complement rule, given } T \ge j\text{)}
-> \\
-> &= (1 - {\mathbb{h}}_j)\Pr(T > j - 1)
-> && \text{(definition of } {\mathbb{h}}_j\text{)}
+> {\Pr\mathopen{}\left(T > j\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T > j,\ T > j - 1\right)\mathclose{}}
+> \\ &\quad \text{(} T > j \text{ implies } T > j - 1\text{)}
+> \\ &= {{\Pr\mathopen{}\left(T > j \mid T > j - 1\right)\mathclose{}}} {\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= {{\Pr\mathopen{}\left(T > j \mid T \ge j\right)\mathclose{}}} {\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}}
+> \\ &\quad \text{(the same event)}
+> \\ &= \mathopen{}\left(1 - {{\Pr\mathopen{}\left(T \le j \mid T \ge j\right)\mathclose{}}}\right)\mathclose{} {\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(complement rule)}
+> \\ &= \mathopen{}\left(1 - {{\Pr\mathopen{}\left(T = j \mid T \ge j\right)\mathclose{}}}\right)\mathclose{} {\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(of the values from } j \text{ on, only } j \text{ is at most } j\text{)}
+> \\ &= \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} {\Pr\mathopen{}\left(T > j - 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(definition of the discrete-time hazard)}
 > \end{aligned}
 > \tag{4.61}$$
 >
-> Applying [Equation 4.61](#eq-surv-recursion-haz) for $j = k, k - 1, \ldots, 1$, and using $\Pr(T > 0) = 1$:
+> Finally, we use [Equation 4.61](#eq-surv-recursion-haz) for $j = k$, then for $j = k - 1$, and so on down to $j = 1$:
 >
 > $$\begin{aligned}
 > \pi(k)
-> &= 1 - \Pr(T > k)
-> && \text{(complement of } \pi(k) = \Pr(T \le k)\text{)}
-> \\
-> &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)\Pr(T > 0)
-> && \text{(apply the identity } k \text{ times)}
-> \\
-> &= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
-> && \text{(}\Pr(T > 0) = 1\text{)}
+> &= {\Pr\mathopen{}\left(T \le k\right)\mathclose{}}
+> \\ &\quad \text{(definition of the risk)}
+> \\ &= 1 - {\Pr\mathopen{}\left(T > k\right)\mathclose{}}
+> \\ &\quad \text{(complement rule)}
+> \\ &= 1 - \mathopen{}\left[\prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{}\right]\mathclose{} {\Pr\mathopen{}\left(T > 0\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(use the recursion } k \text{ times)}
+> \\ &= 1 - \prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(} T \text{ is at least 1, so } {\Pr\mathopen{}\left(T > 0\right)\mathclose{}} = 1\text{)}
 > \end{aligned}
 > \tag{4.62}$$
 
 > **NOTE:**
 >
-> **Example 4.20 (Recovering the risk from the hazards)** Using the hazards from [Example 4.19](#exm-haz-vs-risk), [Theorem 4.9](#thm-risk-from-haz) gives the four-year risk:
+> **Corollary 4.2 (The risk never decreases over time)**
+>
+> Suppose that the [event time](#def-time-to-event) $T$ takes values in the [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), and that some people are still event-free at the start of interval $k$, ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, where $k$ is at least 2, so that $\pi(k - 1)$ is defined. Then the [risk](#def-discrete-risk) $\pi(k)$ by $k$ is at least the risk $\pi(k - 1)$ by $k - 1$:
+>
+> $$\pi(k) \ge \pi(k - 1) \tag{4.63}$$
+
+> **NOTE:**
+>
+> *Proof*. We use [Equation 4.61](#eq-surv-recursion-haz) with $j = k$:
+>
+> $$\begin{aligned}
+> 1 - \pi(k)
+> &= {\Pr\mathopen{}\left(T > k\right)\mathclose{}}
+> \\ &\quad \text{(complement rule)}
+> \\ &= \mathopen{}\left(1 - {\mathbb{h}}_k\right)\mathclose{} {\Pr\mathopen{}\left(T > k - 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(the recursion at } j = k\text{)}
+> \\ &\le {\Pr\mathopen{}\left(T > k - 1\right)\mathclose{}}
+> \\ &\quad \text{(} 1 - {\mathbb{h}}_k \text{ is at most 1)}
+> \\ &= 1 - \pi(k - 1)
+> \\ &\quad \text{(complement rule)}
+> \end{aligned}
+> \tag{4.64}$$
+>
+> The [discrete-time hazard](#def-discrete-haz-risk) ${\mathbb{h}}_k$ is [never negative](https://morrison-lab.github.io/pds/survival-hazard.html#cor-discrete-hazard-unit-interval), so $1 - {\mathbb{h}}_k$ is at most 1. [Equation 4.64](#eq-prf-risk-never-decreases) says that $1 - \pi(k)$ is at most $1 - \pi(k - 1)$, so $\pi(k)$ is at least $\pi(k - 1)$.
+
+> **NOTE:**
+>
+> **Example 4.20 (Recovering the risk from the hazards)**
+>
+> In the cohort of [Example 4.19](#exm-haz-vs-risk), the [hazards](#def-discrete-haz-risk) in years 1 to 4 are $\frac{100}{1000}$, $\frac{50}{900}$, $\frac{40}{850}$, and $\frac{60}{810}$. [Theorem 4.9](#thm-risk-from-haz) gives the four-year [risk](#def-discrete-risk):
 >
 > $$\begin{aligned}
 > \pi(4)
-> &= 1 - (1 - 0.100)\mathopen{}\left(1 - \tfrac{50}{900}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{40}{850}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{60}{810}\right)\mathclose{}
-> && \text{(substitute the hazards)}
-> \\
-> &= 1 - \tfrac{900}{1000} \cdot \tfrac{850}{900} \cdot \tfrac{810}{850} \cdot \tfrac{750}{810}
-> && \text{(subtract each hazard from 1)}
-> \\
-> &= 1 - \tfrac{750}{1000}
-> && \text{(cancel the telescoping terms)}
-> \\
-> &= 0.25
-> && \text{(arithmetic)}
+> &= 1 - \mathopen{}\left(1 - \frac{100}{1000}\right)\mathclose{} \mathopen{}\left(1 - \frac{50}{900}\right)\mathclose{} \mathopen{}\left(1 - \frac{40}{850}\right)\mathclose{} \mathopen{}\left(1 - \frac{60}{810}\right)\mathclose{}
+> \\ &\quad \text{(substitute the hazards)}
+> \\ &= 1 - \frac{900}{1000} \cdot \frac{850}{900} \cdot \frac{810}{850} \cdot \frac{750}{810}
+> \\ &\quad \text{(subtract each hazard from 1)}
+> \\ &= 1 - \frac{750}{1000}
+> \\ &\quad \text{(divide top and bottom by 900, 850, and 810)}
+> \\ &= 0.25
+> \\ &\quad \text{(do the arithmetic)}
 > \end{aligned}
-> \tag{4.63}$$
+> \tag{4.65}$$
 >
-> which matches the 250 events out of 1000 people in [Example 4.19](#exm-haz-vs-risk).
+> This risk matches the 250 [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) among 1000 people in [Table 4.2](#tbl-haz-vs-risk). The hazard goes down in years 2 and 3, and the risk still increases every year, as [Corollary 4.2](#cor-risk-never-decreases) allows.
 
 > **NOTE:**
 >
@@ -2039,13 +2064,13 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 >
 > The **conditional survival probability** $\kappa_i$ at event time $t_i$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that a person’s event time $T$ is later than $t_i$, given that it is not earlier than $t_i$:
 >
-> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.64}$$
+> $$\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.66}$$
 
 > **NOTE:**
 >
 > **Theorem 4.10 (Conditional survival is the complement of the discrete-time hazard)** Suppose that the [event time](#def-time-to-event) $T$ is a [discrete random variable](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and that some people are still event-free just before its possible value $t_i$, ${\Pr\mathopen{}\left(T \ge t_i\right)\mathclose{}} > 0$. Then the [conditional survival probability](#def-kappa) $\kappa_i$ at $t_i$ is 1 minus the [discrete-time hazard](#def-discrete-haz-risk) ${\mathbb{h}}_i$ at $t_i$:
 >
-> $$\kappa_i = 1 - {\mathbb{h}}_i \tag{4.65}$$
+> $$\kappa_i = 1 - {\mathbb{h}}_i \tag{4.67}$$
 
 > **NOTE:**
 >
@@ -2060,7 +2085,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > \\ &\stackrel{\text{def}}{=}1 - {\mathbb{h}}_i
 > \\ &\quad \text{(definition of the discrete-time hazard)}
 > \end{aligned}
-> \tag{4.66}$$
+> \tag{4.68}$$
 
 > **NOTE:**
 >
@@ -2082,7 +2107,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &\approx 0.944
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4.67}$$
+> \tag{4.69}$$
 >
 > The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator), 850, is the number of people who are still event-free at the start of year 3 in [Table 4.2](#tbl-haz-vs-risk).
 
@@ -2095,7 +2120,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > Suppose that we [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) the [event time](#def-time-to-event) $T$ exactly, as $T = t$. Suppose also that the conditions of [Corollary 4.1](#cor-surv-int-haz) hold, and that the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{f}_T(t)$ is positive. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [hazard](#def-hazard) at $t$, minus the [cumulative hazard](#def-cuhaz) at $t$:
 >
 > $$\ell(t) = {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
-> \tag{4.68}$$
+> \tag{4.70}$$
 
 > **NOTE:**
 >
@@ -2109,7 +2134,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= {\mathbb{h}}_T(t)\, \mathbb{S}_T(t)
 > && \text{(density as hazard times survival)}
 > \end{aligned}
-> \tag{4.69}$$
+> \tag{4.71}$$
 >
 > Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
 >
@@ -2124,7 +2149,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
 > && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 > \end{aligned}
-> \tag{4.70}$$
+> \tag{4.72}$$
 >
 > The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
@@ -2133,7 +2158,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > **Proposition 4.4 (An event time known only to be later than** $y$ contributes minus the cumulative hazard at $y$) Suppose that the [event time](#def-time-to-event) $T$ is [censored](#def-right-censor), so that we know only that $T > y$. Suppose also that the conditions of [Corollary 4.1](#cor-surv-int-haz) hold at time $y$. Then the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of this [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is minus the [cumulative hazard](#def-cuhaz) at $y$:
 >
 > $$\ell(y) = -{\mathbb{H}}_T(y)
-> \tag{4.71}$$
+> \tag{4.73}$$
 
 > **NOTE:**
 >
@@ -2147,7 +2172,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= \mathbb{S}_T(y)
 > && \text{(definition of the survival function)}
 > \end{aligned}
-> \tag{4.72}$$
+> \tag{4.74}$$
 >
 > Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log):
 >
@@ -2159,7 +2184,7 @@ While anyone is still event-free, the risk can be recovered from the hazards, an
 > &= -{\mathbb{H}}_T(y)
 > && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 > \end{aligned}
-> \tag{4.73}$$
+> \tag{4.75}$$
 >
 > The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
@@ -2181,15 +2206,15 @@ These [likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) 
 > Let $C$ be the time at which [censoring](#def-right-censor) would [occur](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) if the event did not occur first. Suppose that $T$ and $C$ are [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv). We [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time $Y\stackrel{\text{def}}{=}{\min\mathopen{}\left(T, C\right)\mathclose{}}$ and the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T \le C\right)\mathclose{}}$ that the event was observed. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) of $(Y, D) = (y, d)$ is:
 >
 > $$\mathcal{L}(y, d) = \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}\right]\mathclose{}^d \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}\right]\mathclose{}^{1 - d}
-> \tag{4.74}$$
+> \tag{4.76}$$
 >
 > Here ${\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $y$ among people whose [censoring](#def-right-censor) time is later than $y$ ($C > y$), and ${\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}$ is the density of $C$ at $y$ among people whose [event time](#def-time-to-event) is later than $y$ ($T > y$).
 
 > **NOTE:**
 >
-> *Proof*. **If** $d = 1$: then $T \le C$, so $T = y$ and $C \ge y$. Since $C$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), $C = y$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0, and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}$. This value is [Equation 4.74](#eq-lik-followup-and-status) with $d = 1$, because the second factor has the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) 0.
+> *Proof*. **If** $d = 1$: then $T \le C$, so $T = y$ and $C \ge y$. Since $C$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), $C = y$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0, and the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T = y, C > y\right)\mathclose{}}$. This value is [Equation 4.76](#eq-lik-followup-and-status) with $d = 1$, because the second factor has the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) 0.
 >
-> **If** $d = 0$: then $T > C$, so $C = y$ and $T > y$. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}$. This value is [Equation 4.74](#eq-lik-followup-and-status) with $d = 0$, because the first factor has the power 0.
+> **If** $d = 0$: then $T > C$, so $C = y$ and $T > y$. The [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is ${\mathbb{p}\mathopen{}\left(T > y, C = y\right)\mathclose{}}$. This value is [Equation 4.76](#eq-lik-followup-and-status) with $d = 0$, because the first factor has the power 0.
 
 > **NOTE:**
 >
@@ -2250,7 +2275,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{2}
 > \\ &\quad \text{(subtract)}
 > \end{aligned}
-> \tag{4.75}$$
+> \tag{4.77}$$
 >
 > At ${\lambda}= 0.2$ per year, the first factor is about 0.549, and the likelihood is about 0.274.
 >
@@ -2283,7 +2308,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= \frac{1}{2}
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{4.76}$$
+> \tag{4.78}$$
 >
 > After the frail patients drop out, we follow only the healthier patients. If we assumed that $T$ and $C$ were independent, we would use the patients who are still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) to stand for everyone:
 >
@@ -2296,9 +2321,9 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 > &= 1
 > \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{4.77}$$
+> \tag{4.79}$$
 >
-> This answer is twice the true value in [Equation 4.76](#eq-informative-censoring-truth).
+> This answer is twice the true value in [Equation 4.78](#eq-informative-censoring-truth).
 
 Analyses of [event times](#def-time-to-event) typically assume that [censoring is non-informative](#def-noninformative-censoring).
 
@@ -2309,7 +2334,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > $$\mathcal{L}(y, d)
 > = \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{}
 > \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
-> \tag{4.78}$$
+> \tag{4.80}$$
 
 > **NOTE:**
 >
@@ -2335,7 +2360,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(group the factors by variable)}
 > \end{aligned}
-> \tag{4.79}$$
+> \tag{4.81}$$
 
 > **NOTE:**
 >
@@ -2350,15 +2375,15 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 
 > **NOTE:**
 >
-> **Corollary 4.2 (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)** Suppose that the conditions of [Theorem 4.11](#thm-lik-noninformative-censoring) hold, and that $\mathcal{L}(y, d)$ is positive. Let $\theta_T$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta_T$ is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring):
+> **Corollary 4.3 (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)** Suppose that the conditions of [Theorem 4.11](#thm-lik-noninformative-censoring) hold, and that $\mathcal{L}(y, d)$ is positive. Let $\theta_T$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $T$. Then the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta_T$ is the [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring):
 >
 > $$\frac{\partial}{\partial \theta_T} \ell(y, d)
 > = \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
-> \tag{4.80}$$
+> \tag{4.82}$$
 
 > **NOTE:**
 >
-> *Proof*. Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 4.78](#eq-lik-noninformative-censoring):
+> *Proof*. Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Equation 4.80](#eq-lik-noninformative-censoring):
 >
 > $$\begin{aligned}
 > \ell(y, d)
@@ -2370,7 +2395,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(log of a product)}
 > \end{aligned}
-> \tag{4.81}$$
+> \tag{4.83}$$
 >
 > Let $\theta_C$ be the [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $C$, and let $\theta\stackrel{\text{def}}{=}(\theta_T, \theta_C)$ hold all the parameters. The [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for $\theta$ is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
@@ -2384,7 +2409,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(derivative of a sum)}
 > \end{aligned}
-> \tag{4.82}$$
+> \tag{4.84}$$
 >
 > Now [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $\theta_T$ alone. By the second condition in [Definition 4.11](#def-noninformative-censoring), the last term does not involve $\theta_T$, so its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is 0:
 >
@@ -2402,13 +2427,13 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > \\
 > &\quad \text{(add 0)}
 > \end{aligned}
-> \tag{4.83}$$
+> \tag{4.85}$$
 
 > **NOTE:**
 >
 > **Example 4.26 (The score function of a constant hazard after an event at 3 years)**
 >
-> In [Example 4.25](#exm-lik-constant-hazards), the first factor of $\mathcal{L}(3, 1)$ is ${\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}$. According to [Corollary 4.2](#cor-score-noninformative-censoring), its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is all we need for the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for ${\lambda}$:
+> In [Example 4.25](#exm-lik-constant-hazards), the first factor of $\mathcal{L}(3, 1)$ is ${\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}$. According to [Corollary 4.3](#cor-score-noninformative-censoring), its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is all we need for the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) for ${\lambda}$:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial {\lambda}} \ell(3, 1)
@@ -2421,7 +2446,7 @@ Analyses of [event times](#def-time-to-event) typically assume that [censoring i
 > &= \frac{1}{{\lambda}} - 3
 > && \text{(take each derivative)}
 > \end{aligned}
-> \tag{4.84}$$
+> \tag{4.86}$$
 >
 > The [hazard](#def-hazard) of $C$, 0.1 per year, does not appear.
 
@@ -2434,7 +2459,7 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > Let $\mathcal{L}_T(y, d) \stackrel{\text{def}}{=}\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the first factor in [Theorem 4.11](#thm-lik-noninformative-censoring), and suppose that $\mathbb{S}_T(y)$ is positive. Then this factor is the [survival function](#def-surv-fn) at $y$, times the [hazard](#def-hazard) at $y$ to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $d$:
 >
 > $$\mathcal{L}_T(y, d) = \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
-> \tag{4.85}$$
+> \tag{4.87}$$
 
 > **NOTE:**
 >
@@ -2457,14 +2482,14 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > &= \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
 > && \text{(reorder the factors)}
 > \end{aligned}
-> \tag{4.86}$$
+> \tag{4.88}$$
 
 > **NOTE:**
 >
-> **Corollary 4.3 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)** Suppose that the conditions of [Proposition 4.5](#prp-lik-hazard-survival) and [Corollary 4.1](#cor-surv-int-haz) hold at time $y$, and that ${\mathbb{h}}_T(y)$ is positive. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the factor $\mathcal{L}_T(y, d)$ in [Proposition 4.5](#prp-lik-hazard-survival) is minus the [cumulative hazard](#def-cuhaz) at $y$, plus $d$ times the logarithm of the [hazard](#def-hazard) at $y$:
+> **Corollary 4.4 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)** Suppose that the conditions of [Proposition 4.5](#prp-lik-hazard-survival) and [Corollary 4.1](#cor-surv-int-haz) hold at time $y$, and that ${\mathbb{h}}_T(y)$ is positive. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the factor $\mathcal{L}_T(y, d)$ in [Proposition 4.5](#prp-lik-hazard-survival) is minus the [cumulative hazard](#def-cuhaz) at $y$, plus $d$ times the logarithm of the [hazard](#def-hazard) at $y$:
 >
 > $$\ell_T(y, d) = -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
-> \tag{4.87}$$
+> \tag{4.89}$$
 
 > **NOTE:**
 >
@@ -2482,13 +2507,13 @@ The second factor in [Theorem 4.11](#thm-lik-noninformative-censoring) multipli
 > &= -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
 > && \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 > \end{aligned}
-> \tag{4.88}$$
+> \tag{4.90}$$
 >
 > The last step uses [Corollary 4.1](#cor-surv-int-haz).
 
 > **NOTE:**
 >
-> **Example 4.27 (Log-likelihoods of a constant hazard after 3 years of follow-up)** Suppose that $T$ has a constant [hazard](#def-hazard) ${\lambda}$ per year, so that ${\mathbb{H}}_T(y) = {\lambda}y$. After 3 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), [Corollary 4.3](#cor-loglik-hazard-cuhaz) gives:
+> **Example 4.27 (Log-likelihoods of a constant hazard after 3 years of follow-up)** Suppose that $T$ has a constant [hazard](#def-hazard) ${\lambda}$ per year, so that ${\mathbb{H}}_T(y) = {\lambda}y$. After 3 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), [Corollary 4.4](#cor-loglik-hazard-cuhaz) gives:
 >
 > - **If the event was observed:** $d = 1$ and $\ell_T(3, 1) = -3{\lambda}+ {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$.
 > - **If the event was not observed:** $d = 0$ and $\ell_T(3, 0) = -3{\lambda}$.

@@ -341,6 +341,16 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -351,15 +361,15 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -381,6 +391,16 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -390,56 +410,6 @@ div.callout-cnj.callout-style-default .callout-header {
 div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -451,15 +421,45 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1348,7 +1348,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31: 7:36:10 (UTC)</p>
+      <p class="date">Last modified: 2026-12-31: 8:11:56 (UTC)</p>
     </div>
   </div>
   
@@ -4707,25 +4707,24 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 </div>
 </div>
-<p>While anyone is still event-free, the risk can be recovered from the hazards, and <a href="#thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;4.9</a> shows why it can never decrease.</p>
+<p>While anyone is still event-free, the risk can be recovered from the hazards, and <a href="#cor-risk-never-decreases" class="quarto-xref">Corollary&nbsp;4.2</a> shows why it can never decrease.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-76-contents" aria-controls="callout-76" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;4.9</a> (Risk in terms of discrete-time hazards)
+<span class="screen-reader-only">Lem</span><a href="#thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;4.9</a> (The discrete-time risk is a function of the hazards)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-76" class="callout-76-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-risk-from-haz" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4.9 (Risk in terms of discrete-time hazards)</strong></span> Under <a href="#def-discrete-risk" class="quarto-xref">Definition&nbsp;4.8</a> and <a href="#def-discrete-haz-risk" class="quarto-xref">Definition&nbsp;4.9</a>, for each <span class="math inline">\(k\)</span> with <span class="math inline">\(\Pr(T \ge k) &gt; 0\)</span>,</p>
-<p><span id="eq-risk-from-haz"><span class="math display">\[
-\pi(k) = 1 - \prod_{j=1}^{k} (1 - {\mathbb{h}}_j).
-\tag{4.60}\]</span></span></p>
-<p>Since each factor <span class="math inline">\(1 - {\mathbb{h}}_j\)</span> lies in <span class="math inline">\([0, 1]\)</span>, the product can only shrink as <span class="math inline">\(k\)</span> grows, so <span class="math inline">\(\pi(k)\)</span> never decreases as <span class="math inline">\(k\)</span> grows.</p>
+<p><span class="theorem-title"><strong>Theorem 4.9 (The discrete-time risk is a function of the hazards)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+<p>Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> takes values in the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">positive integers</a>, and that some people are still event-free at the start of interval <span class="math inline">\(k\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} &gt; 0\)</span>. <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term --> Then the <a href="#def-discrete-risk">risk</a> <span class="math inline">\(\pi(k)\)</span> by <span class="math inline">\(k\)</span> is one minus the product of the terms <span class="math inline">\(1 - {\mathbb{h}}_j\)</span> for <span class="math inline">\(j\)</span> up to <span class="math inline">\(k\)</span>, where <span class="math inline">\({\mathbb{h}}_j\)</span> is the <a href="#def-discrete-haz-risk">discrete-time hazard</a> at <span class="math inline">\(j\)</span>:</p>
+<p><span id="eq-risk-from-haz"><span class="math display">\[\pi(k) = 1 - \prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} \tag{4.60}\]</span></span> <!-- check-macro-expansions: allow: one minus a probability, not a deviation --></p>
 </div>
 </div>
 </div>
@@ -4743,121 +4742,66 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <div id="callout-77" class="callout-77-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This proof uses <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">the definition of conditional probability</a> and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset">subset property</a>. Because <span class="math inline">\(T\)</span> takes integer values, <span class="math inline">\(\{T &gt; j - 1\} = \{T \ge j\}\)</span>. For each <span class="math inline">\(j \le k\)</span>, <span class="math inline">\(\Pr(T \ge j) \ge \Pr(T \ge k) &gt; 0\)</span> by the subset property, since <span class="math inline">\(\{T \ge k\} \subseteq \{T \ge j\}\)</span>; so <span class="math inline">\({\mathbb{h}}_j\)</span> is defined and conditioning on <span class="math inline">\(T &gt; j - 1\)</span> is allowed. For each such <span class="math inline">\(j\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>First, we check that each <a href="#def-discrete-haz-risk">discrete-time hazard</a> <span class="math inline">\({\mathbb{h}}_j\)</span> with <span class="math inline">\(j \le k\)</span> is defined. Whenever <span class="math inline">\(T \ge k\)</span>, also <span class="math inline">\(T \ge j\)</span>. According to the <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset" class="cross-site-xref">subset property</a>, <span class="math inline">\({\Pr\mathopen{}\left(T \ge k\right)\mathclose{}}\)</span> equals <span class="math inline">\({\Pr\mathopen{}\left(T \ge k,\ T \ge j\right)\mathclose{}}\)</span>. <span class="math inline">\({\Pr\mathopen{}\left(T \ge j\right)\mathclose{}}\)</span> is at least that positive value, so conditioning on <span class="math inline">\(T \ge j\)</span> is allowed.</p>
+<p>Next, we express the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(T &gt; j\right)\mathclose{}}\)</span> in terms of <span class="math inline">\({\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}}\)</span>. <span class="math inline">\(T\)</span> takes <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> values, so <span class="math inline">\(T &gt; j - 1\)</span> and <span class="math inline">\(T \ge j\)</span> are the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>. The next display uses the <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition" class="cross-site-xref">definition of</a> a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a>:</p>
 <p><span id="eq-surv-recursion-haz"><span class="math display">\[
 \begin{aligned}
-\Pr(T &gt; j)
-&amp;= \Pr(T &gt; j,\ T &gt; j - 1)
-&amp;&amp; \text{(}\{T &gt; j\} \subseteq \{T &gt; j - 1\}\text{)}
-\\
-&amp;= \Pr(T &gt; j \mid T &gt; j - 1)\Pr(T &gt; j - 1)
-&amp;&amp; \text{(definition of conditional probability)}
-\\
-&amp;= \Pr(T &gt; j \mid T \ge j)\Pr(T &gt; j - 1)
-&amp;&amp; \text{(}T \text{ is integer-valued)}
-\\
-&amp;= \mathopen{}\left[1 - \Pr(T = j \mid T \ge j)\right]\mathclose{}\Pr(T &gt; j - 1)
-&amp;&amp; \text{(complement rule, given } T \ge j\text{)}
-\\
-&amp;= (1 - {\mathbb{h}}_j)\Pr(T &gt; j - 1)
-&amp;&amp; \text{(definition of } {\mathbb{h}}_j\text{)}
+{\Pr\mathopen{}\left(T &gt; j\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(T &gt; j,\ T &gt; j - 1\right)\mathclose{}}
+\\ &amp;\quad \text{(} T &gt; j \text{ implies } T &gt; j - 1\text{)}
+\\ &amp;= {{\Pr\mathopen{}\left(T &gt; j \mid T &gt; j - 1\right)\mathclose{}}} {\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of conditional probability)}
+\\ &amp;= {{\Pr\mathopen{}\left(T &gt; j \mid T \ge j\right)\mathclose{}}} {\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}}
+\\ &amp;\quad \text{(the same event)}
+\\ &amp;= \mathopen{}\left(1 - {{\Pr\mathopen{}\left(T \le j \mid T \ge j\right)\mathclose{}}}\right)\mathclose{} {\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(complement rule)}
+\\ &amp;= \mathopen{}\left(1 - {{\Pr\mathopen{}\left(T = j \mid T \ge j\right)\mathclose{}}}\right)\mathclose{} {\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(of the values from } j \text{ on, only } j \text{ is at most } j\text{)}
+\\ &amp;= \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} {\Pr\mathopen{}\left(T &gt; j - 1\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(definition of the discrete-time hazard)}
 \end{aligned}
 \tag{4.61}\]</span></span></p>
-<p>Applying <a href="#eq-surv-recursion-haz" class="quarto-xref">Equation&nbsp;4.61</a> for <span class="math inline">\(j = k, k - 1, \ldots, 1\)</span>, and using <span class="math inline">\(\Pr(T &gt; 0) = 1\)</span>:</p>
+<p>Finally, we use <a href="#eq-surv-recursion-haz" class="quarto-xref">Equation&nbsp;4.61</a> for <span class="math inline">\(j = k\)</span>, then for <span class="math inline">\(j = k - 1\)</span>, and so on down to <span class="math inline">\(j = 1\)</span>:</p>
 <p><span id="eq-risk-from-haz-proof"><span class="math display">\[
 \begin{aligned}
 \pi(k)
-&amp;= 1 - \Pr(T &gt; k)
-&amp;&amp; \text{(complement of } \pi(k) = \Pr(T \le k)\text{)}
-\\
-&amp;= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)\Pr(T &gt; 0)
-&amp;&amp; \text{(apply the identity } k \text{ times)}
-\\
-&amp;= 1 - \prod_{j=1}^{k}(1 - {\mathbb{h}}_j)
-&amp;&amp; \text{(}\Pr(T &gt; 0) = 1\text{)}
+&amp;= {\Pr\mathopen{}\left(T \le k\right)\mathclose{}}
+\\ &amp;\quad \text{(definition of the risk)}
+\\ &amp;= 1 - {\Pr\mathopen{}\left(T &gt; k\right)\mathclose{}}
+\\ &amp;\quad \text{(complement rule)}
+\\ &amp;= 1 - \mathopen{}\left[\prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{}\right]\mathclose{} {\Pr\mathopen{}\left(T &gt; 0\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(use the recursion } k \text{ times)}
+\\ &amp;= 1 - \prod_{j=1}^{k} \mathopen{}\left(1 - {\mathbb{h}}_j\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(} T \text{ is at least 1, so } {\Pr\mathopen{}\left(T &gt; 0\right)\mathclose{}} = 1\text{)}
 \end{aligned}
 \tag{4.62}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
-<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-78-contents" aria-controls="callout-78" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
+<i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Exm</span><a href="#exm-risk-from-haz" class="quarto-xref">Example&nbsp;4.20</a> (Recovering the risk from the hazards)
+<span class="screen-reader-only">Cor</span><a href="#cor-risk-never-decreases" class="quarto-xref">Corollary&nbsp;4.2</a> (The risk never decreases over time)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-78" class="callout-78-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<div id="exm-risk-from-haz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.20 (Recovering the risk from the hazards)</strong></span> Using the hazards from <a href="#exm-haz-vs-risk" class="quarto-xref">Example&nbsp;4.19</a>, <a href="#thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;4.9</a> gives the four-year risk:</p>
-<p><span id="eq-risk-from-haz-example"><span class="math display">\[
-\begin{aligned}
-\pi(4)
-&amp;= 1 - (1 - 0.100)\mathopen{}\left(1 - \tfrac{50}{900}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{40}{850}\right)\mathclose{}\mathopen{}\left(1 - \tfrac{60}{810}\right)\mathclose{}
-&amp;&amp; \text{(substitute the hazards)}
-\\
-&amp;= 1 - \tfrac{900}{1000} \cdot \tfrac{850}{900} \cdot \tfrac{810}{850} \cdot \tfrac{750}{810}
-&amp;&amp; \text{(subtract each hazard from 1)}
-\\
-&amp;= 1 - \tfrac{750}{1000}
-&amp;&amp; \text{(cancel the telescoping terms)}
-\\
-&amp;= 0.25
-&amp;&amp; \text{(arithmetic)}
-\end{aligned}
-\tag{4.63}\]</span></span></p>
-<p>which matches the 250 events out of 1000 people in <a href="#exm-haz-vs-risk" class="quarto-xref">Example&nbsp;4.19</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Def</span><a href="#def-kappa" class="quarto-xref">Definition&nbsp;4.10</a> (Conditional survival probability at an event time)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-79" class="callout-79-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="def-kappa" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.10 (Conditional survival probability at an event time)</strong></span> <span class="callouty-title-only"></span></p>
-<!-- wiktionary-link: no-entry: conditional survival probability -->
-<p>The <strong>conditional survival probability</strong> <span class="math inline">\(\kappa_i\)</span> at event time <span class="math inline">\(t_i\)</span> is <!-- check-term-links: allow: a happening such as a death, not a probability event --> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> that a person’s event time <span class="math inline">\(T\)</span> is later than <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: a happening such as a death, not a probability event --> given that it is not earlier than <span class="math inline">\(t_i\)</span>:</p>
-<p><span id="eq-conditional-survival-probability"><span class="math display">\[\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T &gt; t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.64}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Lem</span><a href="#thm-kappa-complement" class="quarto-xref">Theorem&nbsp;4.10</a> (Conditional survival is the complement of the discrete-time hazard)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-80" class="callout-80-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="thm-kappa-complement" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4.10 (Conditional survival is the complement of the discrete-time hazard)</strong></span> Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete random variable</a>, and that some people are still event-free just before its possible value <span class="math inline">\(t_i\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(T \ge t_i\right)\mathclose{}} &gt; 0\)</span>. Then the <a href="#def-kappa">conditional survival probability</a> <span class="math inline">\(\kappa_i\)</span> at <span class="math inline">\(t_i\)</span> is 1 minus the <a href="#def-discrete-haz-risk">discrete-time hazard</a> <span class="math inline">\({\mathbb{h}}_i\)</span> at <span class="math inline">\(t_i\)</span>:</p>
-<p><span id="eq-kappa-complement"><span class="math display">\[\kappa_i = 1 - {\mathbb{h}}_i \tag{4.65}\]</span></span></p>
+<div id="cor-risk-never-decreases" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 4.2 (The risk never decreases over time)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- check-example-placement: allow: the example after this corollary uses it -->
+<p>Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> takes values in the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">positive integers</a>, and that some people are still event-free at the start of interval <span class="math inline">\(k\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} &gt; 0\)</span>, <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term --> where <span class="math inline">\(k\)</span> is at least 2, so that <span class="math inline">\(\pi(k - 1)\)</span> is defined. Then the <a href="#def-discrete-risk">risk</a> <span class="math inline">\(\pi(k)\)</span> by <span class="math inline">\(k\)</span> is at least the risk <span class="math inline">\(\pi(k - 1)\)</span> by <span class="math inline">\(k - 1\)</span>:</p>
+<p><span id="eq-risk-never-decreases"><span class="math display">\[\pi(k) \ge \pi(k - 1) \tag{4.63}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-79-contents" aria-controls="callout-79" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4866,7 +4810,113 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-81" class="callout-81-contents callout-collapse collapse">
+<div id="callout-79" class="callout-79-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We use <a href="#eq-surv-recursion-haz" class="quarto-xref">Equation&nbsp;4.61</a> with <span class="math inline">\(j = k\)</span>:</p>
+<p><span id="eq-prf-risk-never-decreases"><span class="math display">\[
+\begin{aligned}
+1 - \pi(k)
+&amp;= {\Pr\mathopen{}\left(T &gt; k\right)\mathclose{}}
+\\ &amp;\quad \text{(complement rule)}
+\\ &amp;= \mathopen{}\left(1 - {\mathbb{h}}_k\right)\mathclose{} {\Pr\mathopen{}\left(T &gt; k - 1\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(the recursion at } j = k\text{)}
+\\ &amp;\le {\Pr\mathopen{}\left(T &gt; k - 1\right)\mathclose{}}
+\\ &amp;\quad \text{(} 1 - {\mathbb{h}}_k \text{ is at most 1)}
+\\ &amp;= 1 - \pi(k - 1)
+\\ &amp;\quad \text{(complement rule)}
+\end{aligned}
+\tag{4.64}\]</span></span></p>
+<p>The <a href="#def-discrete-haz-risk">discrete-time hazard</a> <span class="math inline">\({\mathbb{h}}_k\)</span> is <a href="https://morrison-lab.github.io/pds/survival-hazard.html#cor-discrete-hazard-unit-interval" class="cross-site-xref">never negative</a>, so <span class="math inline">\(1 - {\mathbb{h}}_k\)</span> is at most 1. <a href="#eq-prf-risk-never-decreases" class="quarto-xref">Equation&nbsp;4.64</a> says that <span class="math inline">\(1 - \pi(k)\)</span> is at most <span class="math inline">\(1 - \pi(k - 1)\)</span>, so <span class="math inline">\(\pi(k)\)</span> is at least <span class="math inline">\(\pi(k - 1)\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-risk-from-haz" class="quarto-xref">Example&nbsp;4.20</a> (Recovering the risk from the hazards)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-80" class="callout-80-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-risk-from-haz" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.20 (Recovering the risk from the hazards)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- no-figure: the example computes one number from three others -->
+<p>In the cohort of <a href="#exm-haz-vs-risk" class="quarto-xref">Example&nbsp;4.19</a>, the <a href="#def-discrete-haz-risk">hazards</a> in years 1 to 4 are <span class="math inline">\(\frac{100}{1000}\)</span>, <span class="math inline">\(\frac{50}{900}\)</span>, <span class="math inline">\(\frac{40}{850}\)</span>, and <span class="math inline">\(\frac{60}{810}\)</span>. <a href="#thm-risk-from-haz" class="quarto-xref">Theorem&nbsp;4.9</a> gives the four-year <a href="#def-discrete-risk">risk</a>:</p>
+<p><span id="eq-risk-from-haz-example"><span class="math display">\[
+\begin{aligned}
+\pi(4)
+&amp;= 1 - \mathopen{}\left(1 - \frac{100}{1000}\right)\mathclose{} \mathopen{}\left(1 - \frac{50}{900}\right)\mathclose{} \mathopen{}\left(1 - \frac{40}{850}\right)\mathclose{} \mathopen{}\left(1 - \frac{60}{810}\right)\mathclose{}
+\\ &amp;\quad \text{(substitute the hazards)}
+\\ &amp;= 1 - \frac{900}{1000} \cdot \frac{850}{900} \cdot \frac{810}{850} \cdot \frac{750}{810}
+\\ &amp;\quad \text{(subtract each hazard from 1)}
+\\ &amp;= 1 - \frac{750}{1000}
+\\ &amp;\quad \text{(divide top and bottom by 900, 850, and 810)}
+\\ &amp;= 0.25
+\\ &amp;\quad \text{(do the arithmetic)}
+\end{aligned}
+\tag{4.65}\]</span></span></p>
+<p>This risk matches the 250 <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">events</a> among 1000 people in <a href="#tbl-haz-vs-risk" class="quarto-xref">Table&nbsp;4.2</a>. The hazard goes down in years 2 and 3, and the risk still increases every year, as <a href="#cor-risk-never-decreases" class="quarto-xref">Corollary&nbsp;4.2</a> allows.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-def callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Def</span><a href="#def-kappa" class="quarto-xref">Definition&nbsp;4.10</a> (Conditional survival probability at an event time)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-81" class="callout-81-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="def-kappa" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4.10 (Conditional survival probability at an event time)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- wiktionary-link: no-entry: conditional survival probability -->
+<p>The <strong>conditional survival probability</strong> <span class="math inline">\(\kappa_i\)</span> at event time <span class="math inline">\(t_i\)</span> is <!-- check-term-links: allow: a happening such as a death, not a probability event --> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> that a person’s event time <span class="math inline">\(T\)</span> is later than <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: a happening such as a death, not a probability event --> given that it is not earlier than <span class="math inline">\(t_i\)</span>:</p>
+<p><span id="eq-conditional-survival-probability"><span class="math display">\[\kappa_i \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T &gt; t_i \mid T \ge t_i\right)\mathclose{}}} \tag{4.66}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-kappa-complement" class="quarto-xref">Theorem&nbsp;4.10</a> (Conditional survival is the complement of the discrete-time hazard)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-82" class="callout-82-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-kappa-complement" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4.10 (Conditional survival is the complement of the discrete-time hazard)</strong></span> Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv" class="cross-site-xref">discrete random variable</a>, and that some people are still event-free just before its possible value <span class="math inline">\(t_i\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(T \ge t_i\right)\mathclose{}} &gt; 0\)</span>. Then the <a href="#def-kappa">conditional survival probability</a> <span class="math inline">\(\kappa_i\)</span> at <span class="math inline">\(t_i\)</span> is 1 minus the <a href="#def-discrete-haz-risk">discrete-time hazard</a> <span class="math inline">\({\mathbb{h}}_i\)</span> at <span class="math inline">\(t_i\)</span>:</p>
+<p><span id="eq-kappa-complement"><span class="math display">\[\kappa_i = 1 - {\mathbb{h}}_i \tag{4.67}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-83" class="callout-83-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-kappa-complement"><span class="math display">\[
@@ -4881,13 +4931,13 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \\ &amp;\stackrel{\text{def}}{=}1 - {\mathbb{h}}_i
 \\ &amp;\quad \text{(definition of the discrete-time hazard)}
 \end{aligned}
-\tag{4.66}\]</span></span></p>
+\tag{4.68}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4896,7 +4946,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-82" class="callout-82-contents callout-collapse collapse show">
+<div id="callout-84" class="callout-84-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-kappa-complement" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.21 (Surviving year 2 in the cohort of 1000 people)</strong></span> <span class="callouty-title-only"></span></p>
@@ -4917,7 +4967,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;\approx 0.944
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{4.67}\]</span></span></p>
+\tag{4.69}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a>, 850, is the number of people who are still event-free at the start of year 3 in <a href="#tbl-haz-vs-risk" class="quarto-xref">Table&nbsp;4.2</a>.</p>
 </div>
 </div>
@@ -4926,7 +4976,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </section><section id="sec-likelihood-with-censoring" class="level2" data-number="4.9"><h2 data-number="4.9" class="anchored" data-anchor-id="sec-likelihood-with-censoring">
 <span class="header-section-number">4.9</span> Likelihood with censoring</h2>
 <div class="callouty-titled callout callout-style-default callout-prp callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-85-contents" aria-controls="callout-85" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -4935,7 +4985,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-83" class="callout-83-contents callout-collapse collapse show">
+<div id="callout-85" class="callout-85-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="prp-loglik-exact-time" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 4.3 (The log-likelihood of an exactly observed event time is the log of its hazard minus its cumulative hazard)</strong></span> <span class="callouty-title-only"></span></p>
@@ -4943,71 +4993,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <p>Suppose that we <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observe</a> the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> exactly, as <span class="math inline">\(T = t\)</span>. Suppose also that the conditions of <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a> hold, and that the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(\mathbb{f}_T(t)\)</span> is positive. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the <a href="#def-hazard">hazard</a> at <span class="math inline">\(t\)</span>, minus the <a href="#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-loglik-exact-time"><span class="math display">\[
 \ell(t) = {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
-\tag{4.68}\]</span></span></p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-84-contents" aria-controls="callout-84" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-84" class="callout-84-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood of one observation</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> is its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>, and <a href="#thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;4.6</a> gives the density as the <a href="#def-hazard">hazard</a> times the <a href="#def-surv-fn">survival function</a>:</p>
-<p><span id="eq-lik-exact-time"><span class="math display">\[
-\begin{aligned}
-\mathcal{L}(t)
-&amp;= \mathbb{f}_T(t)
-&amp;&amp; \text{(likelihood of an exact time)}
-\\
-&amp;= {\mathbb{h}}_T(t)\, \mathbb{S}_T(t)
-&amp;&amp; \text{(density as hazard times survival)}
-\end{aligned}
-\tag{4.69}\]</span></span></p>
-<p>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>:</p>
-<p><span id="eq-loglik-exact-time-steps"><span class="math display">\[
-\begin{aligned}
-\ell(t)
-&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\, \mathbb{S}_T(t)\right\}\mathclose{}}
-&amp;&amp; \text{(log of the likelihood)}
-\\
-&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}
-&amp;&amp; \text{(log of a product)}
-\\
-&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
-&amp;&amp; \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
-\end{aligned}
 \tag{4.70}\]</span></span></p>
-<p>The last step uses <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a>.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="callouty-titled callout callout-style-default callout-prp callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-85-contents" aria-controls="callout-85" aria-expanded="true" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Prp</span><a href="#prp-loglik-censored-time" class="quarto-xref">Proposition&nbsp;4.4</a> (An event time known only to be later than <span class="math inline">\(y\)</span> contributes minus the cumulative hazard at <span class="math inline">\(y\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-85" class="callout-85-contents callout-collapse collapse show">
-<div class="callout-body-container callout-body">
-<div id="prp-loglik-censored-time" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 4.4 (An event time known only to be later than <span class="math inline">\(y\)</span> contributes minus the cumulative hazard at <span class="math inline">\(y\)</span>)</strong></span> Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> is <a href="#def-right-censor">censored</a>, so that we know only that <span class="math inline">\(T &gt; y\)</span>. Suppose also that the conditions of <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a> hold at time <span class="math inline">\(y\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> is minus the <a href="#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>:</p>
-<p><span id="eq-loglik-censored-time"><span class="math display">\[
-\ell(y) = -{\mathbb{H}}_T(y)
-\tag{4.71}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5025,6 +5011,70 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <div id="callout-86" class="callout-86-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood of one observation</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> is its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a>, and <a href="#thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;4.6</a> gives the density as the <a href="#def-hazard">hazard</a> times the <a href="#def-surv-fn">survival function</a>:</p>
+<p><span id="eq-lik-exact-time"><span class="math display">\[
+\begin{aligned}
+\mathcal{L}(t)
+&amp;= \mathbb{f}_T(t)
+&amp;&amp; \text{(likelihood of an exact time)}
+\\
+&amp;= {\mathbb{h}}_T(t)\, \mathbb{S}_T(t)
+&amp;&amp; \text{(density as hazard times survival)}
+\end{aligned}
+\tag{4.71}\]</span></span></p>
+<p>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>:</p>
+<p><span id="eq-loglik-exact-time-steps"><span class="math display">\[
+\begin{aligned}
+\ell(t)
+&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\, \mathbb{S}_T(t)\right\}\mathclose{}}
+&amp;&amp; \text{(log of the likelihood)}
+\\
+&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\mathbb{S}_T(t)\right\}\mathclose{}}
+&amp;&amp; \text{(log of a product)}
+\\
+&amp;= {\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(t)\right\}\mathclose{}} - {\mathbb{H}}_T(t)
+&amp;&amp; \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
+\end{aligned}
+\tag{4.72}\]</span></span></p>
+<p>The last step uses <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-prp callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Prp</span><a href="#prp-loglik-censored-time" class="quarto-xref">Proposition&nbsp;4.4</a> (An event time known only to be later than <span class="math inline">\(y\)</span> contributes minus the cumulative hazard at <span class="math inline">\(y\)</span>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-87" class="callout-87-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="prp-loglik-censored-time" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 4.4 (An event time known only to be later than <span class="math inline">\(y\)</span> contributes minus the cumulative hazard at <span class="math inline">\(y\)</span>)</strong></span> Suppose that the <a href="#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> is <a href="#def-right-censor">censored</a>, so that we know only that <span class="math inline">\(T &gt; y\)</span>. Suppose also that the conditions of <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a> hold at time <span class="math inline">\(y\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of this <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> is minus the <a href="#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>:</p>
+<p><span id="eq-loglik-censored-time"><span class="math display">\[
+\ell(y) = -{\mathbb{H}}_T(y)
+\tag{4.73}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-88" class="callout-88-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of what we <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed</a>:</p>
 <p><span id="eq-lik-censored-time"><span class="math display">\[
 \begin{aligned}
@@ -5035,7 +5085,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= \mathbb{S}_T(y)
 &amp;&amp; \text{(definition of the survival function)}
 \end{aligned}
-\tag{4.72}\]</span></span></p>
+\tag{4.74}\]</span></span></p>
 <p>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>:</p>
 <p><span id="eq-loglik-censored-time-steps"><span class="math display">\[
 \begin{aligned}
@@ -5046,14 +5096,14 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= -{\mathbb{H}}_T(y)
 &amp;&amp; \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 \end{aligned}
-\tag{4.73}\]</span></span></p>
+\tag{4.75}\]</span></span></p>
 <p>The last step uses <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-87-contents" aria-controls="callout-87" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-89-contents" aria-controls="callout-89" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5062,7 +5112,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-87" class="callout-87-contents callout-collapse collapse show">
+<div id="callout-89" class="callout-89-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-loglik-exact-and-censored" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.22 (An event at 3 years, and 3 years without the event)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5080,7 +5130,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <p>These <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihoods</a> leave out how the <a href="#def-right-censor">censoring</a> happens. We also <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observe</a> whether each time was censored.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-88-contents" aria-controls="callout-88" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-90-contents" aria-controls="callout-90" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5089,7 +5139,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-88" class="callout-88-contents callout-collapse collapse show">
+<div id="callout-90" class="callout-90-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="lem-lik-followup-and-status" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 4.3 (The likelihood of a follow-up time and its event indicator has one factor for an event and one for censoring)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5097,14 +5147,14 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <p>Let <span class="math inline">\(C\)</span> be the time at which <a href="#def-right-censor">censoring</a> would <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-occurs" class="cross-site-xref">occur</a> if the event did not occur first. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Suppose that <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> are <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variables</a>. We <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observe</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time <span class="math inline">\(Y\stackrel{\text{def}}{=}{\min\mathopen{}\left(T, C\right)\mathclose{}}\)</span> <!-- check-informal-definitions: allow: notation for this section --> and the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(D \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T \le C\right)\mathclose{}}\)</span> that the event was observed. <!-- check-informal-definitions: allow: notation for this section --> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <span class="math inline">\((Y, D) = (y, d)\)</span> is:</p>
 <p><span id="eq-lik-followup-and-status"><span class="math display">\[
 \mathcal{L}(y, d) = \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = y, C &gt; y\right)\mathclose{}}\right]\mathclose{}^d \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T &gt; y, C = y\right)\mathclose{}}\right]\mathclose{}^{1 - d}
-\tag{4.74}\]</span></span></p>
+\tag{4.76}\]</span></span></p>
 <p>Here <span class="math inline">\({\mathbb{p}\mathopen{}\left(T = y, C &gt; y\right)\mathclose{}}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denotes</a> the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of <span class="math inline">\(T\)</span> at <span class="math inline">\(y\)</span> among people whose <a href="#def-right-censor">censoring</a> time is later than <span class="math inline">\(y\)</span> (<span class="math inline">\(C &gt; y\)</span>), and <span class="math inline">\({\mathbb{p}\mathopen{}\left(T &gt; y, C = y\right)\mathclose{}}\)</span> is the density of <span class="math inline">\(C\)</span> at <span class="math inline">\(y\)</span> among people whose <a href="#def-time-to-event">event time</a> is later than <span class="math inline">\(y\)</span> (<span class="math inline">\(T &gt; y\)</span>).</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-89-contents" aria-controls="callout-89" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-91-contents" aria-controls="callout-91" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5113,17 +5163,17 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-89" class="callout-89-contents callout-collapse collapse">
+<div id="callout-91" class="callout-91-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><strong>If <span class="math inline">\(d = 1\)</span>:</strong> then <span class="math inline">\(T \le C\)</span>, so <span class="math inline">\(T = y\)</span> and <span class="math inline">\(C \ge y\)</span>. Since <span class="math inline">\(C\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a>, <span class="math inline">\(C = y\)</span> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is <span class="math inline">\({\mathbb{p}\mathopen{}\left(T = y, C &gt; y\right)\mathclose{}}\)</span>. This value is <a href="#eq-lik-followup-and-status" class="quarto-xref">Equation&nbsp;4.74</a> with <span class="math inline">\(d = 1\)</span>, because the second factor has the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> 0.</p>
-<p><strong>If <span class="math inline">\(d = 0\)</span>:</strong> then <span class="math inline">\(T &gt; C\)</span>, so <span class="math inline">\(C = y\)</span> and <span class="math inline">\(T &gt; y\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is <span class="math inline">\({\mathbb{p}\mathopen{}\left(T &gt; y, C = y\right)\mathclose{}}\)</span>. This value is <a href="#eq-lik-followup-and-status" class="quarto-xref">Equation&nbsp;4.74</a> with <span class="math inline">\(d = 0\)</span>, because the first factor has the power 0.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><strong>If <span class="math inline">\(d = 1\)</span>:</strong> then <span class="math inline">\(T \le C\)</span>, so <span class="math inline">\(T = y\)</span> and <span class="math inline">\(C \ge y\)</span>. Since <span class="math inline">\(C\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a>, <span class="math inline">\(C = y\)</span> has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> 0, and the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is <span class="math inline">\({\mathbb{p}\mathopen{}\left(T = y, C &gt; y\right)\mathclose{}}\)</span>. This value is <a href="#eq-lik-followup-and-status" class="quarto-xref">Equation&nbsp;4.76</a> with <span class="math inline">\(d = 1\)</span>, because the second factor has the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> 0.</p>
+<p><strong>If <span class="math inline">\(d = 0\)</span>:</strong> then <span class="math inline">\(T &gt; C\)</span>, so <span class="math inline">\(C = y\)</span> and <span class="math inline">\(T &gt; y\)</span>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is <span class="math inline">\({\mathbb{p}\mathopen{}\left(T &gt; y, C = y\right)\mathclose{}}\)</span>. This value is <a href="#eq-lik-followup-and-status" class="quarto-xref">Equation&nbsp;4.76</a> with <span class="math inline">\(d = 0\)</span>, because the first factor has the power 0.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-90-contents" aria-controls="callout-90" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-92-contents" aria-controls="callout-92" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5132,7 +5182,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-90" class="callout-90-contents callout-collapse collapse show">
+<div id="callout-92" class="callout-92-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-noninformative-censoring" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.11 (Non-informative censoring)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5153,7 +5203,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <p>Terminology varies across textbooks: some authors call condition 1 <em>independent censoring</em> and reserve <em>non-informative censoring</em> for condition 2 <span class="citation" data-cites="kleinbaum2012survival"><a href="#ref-kleinbaum2012survival" role="doc-biblioref">[15, <span class="nocase">Ch. 1</span>]</a></span>. In this chapter, “non-informative censoring” means both conditions together, since the likelihood factorization in this section uses both.</p>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-91-contents" aria-controls="callout-91" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-93-contents" aria-controls="callout-93" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5162,7 +5212,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-91" class="callout-91-contents callout-collapse collapse show">
+<div id="callout-93" class="callout-93-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-noninformative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.23 (Administrative censoring)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5208,7 +5258,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= {\operatorname{exp}\mathopen{}\left\{-3 {\lambda}\right\}\mathclose{}} \cdot\frac{1}{2}
 \\ &amp;\quad \text{(subtract)}
 \end{aligned}
-\tag{4.75}\]</span></span></p>
+\tag{4.77}\]</span></span></p>
 <p>At <span class="math inline">\({\lambda}= 0.2\)</span> per year, the first factor is about 0.549, and the likelihood is about 0.274.</p>
 <p>The second factor, <span class="math inline">\(\mathbb{f}_C(3) = 1/2\)</span>, does not involve <span class="math inline">\({\lambda}\)</span>. So it does not affect which value of <span class="math inline">\({\lambda}\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximizes</a> the likelihood.</p>
 </div>
@@ -5216,7 +5266,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-92-contents" aria-controls="callout-92" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-94-contents" aria-controls="callout-94" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5225,7 +5275,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-92" class="callout-92-contents callout-collapse collapse show">
+<div id="callout-94" class="callout-94-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-informative-censoring" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.24 (Informative censoring (counterexample))</strong></span> <span class="callouty-title-only"></span></p>
@@ -5252,7 +5302,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= \frac{1}{2}
 \\ &amp;\quad \text{(multiply)}
 \end{aligned}
-\tag{4.76}\]</span></span></p>
+\tag{4.78}\]</span></span></p>
 <p>After the frail patients drop out, we follow only the healthier patients. If we assumed that <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span> were independent, we would use the patients who are still <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">under observation</a> to stand for everyone:</p>
 <p><span id="eq-informative-censoring-bias"><span class="math display">\[
 \begin{aligned}
@@ -5264,15 +5314,15 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= 1
 \\ &amp;\quad \text{(multiply)}
 \end{aligned}
-\tag{4.77}\]</span></span></p>
-<p>This answer is twice the true value in <a href="#eq-informative-censoring-truth" class="quarto-xref">Equation&nbsp;4.76</a>.</p>
+\tag{4.79}\]</span></span></p>
+<p>This answer is twice the true value in <a href="#eq-informative-censoring-truth" class="quarto-xref">Equation&nbsp;4.78</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <p>Analyses of <a href="#def-time-to-event">event times</a> typically assume that <a href="#def-noninformative-censoring">censoring is non-informative</a>.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-93-contents" aria-controls="callout-93" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-95-contents" aria-controls="callout-95" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5281,7 +5331,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-93" class="callout-93-contents callout-collapse collapse show">
+<div id="callout-95" class="callout-95-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-lik-noninformative-censoring" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4.11 (The likelihood is an event-time factor times a censoring-time factor if censoring is non-informative)</strong></span> Suppose that the conditions of <a href="#lem-lik-followup-and-status" class="quarto-xref">Lemma&nbsp;4.3</a> hold, and that <a href="#def-noninformative-censoring">censoring is non-informative</a>. Let <span class="math inline">\(\mathbb{f}_T\)</span> and <span class="math inline">\(\mathbb{f}_C\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">densities</a> of <span class="math inline">\(T\)</span> and <span class="math inline">\(C\)</span>, and let <span class="math inline">\(\mathbb{S}_T\)</span> and <span class="math inline">\(\mathbb{S}_C\)</span> be their <a href="#def-surv-fn">survival functions</a>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> of <span class="math inline">\((Y, D) = (y, d)\)</span> has one factor for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span> and one for that of <span class="math inline">\(C\)</span>:</p>
@@ -5289,13 +5339,13 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \mathcal{L}(y, d)
 = \mathopen{}\left[\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right]\mathclose{}
 \cdot\mathopen{}\left[\mathbb{f}_C(y)^{1-d} \cdot\mathbb{S}_C(y)^{d}\right]\mathclose{}
-\tag{4.78}\]</span></span></p>
+\tag{4.80}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-94-contents" aria-controls="callout-94" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-96-contents" aria-controls="callout-96" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5304,7 +5354,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-94" class="callout-94-contents callout-collapse collapse">
+<div id="callout-96" class="callout-96-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-likelihood-noninformative-factorization"><span class="math display">\[
@@ -5330,13 +5380,13 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \\
 &amp;\quad \text{(group the factors by variable)}
 \end{aligned}
-\tag{4.79}\]</span></span></p>
+\tag{4.81}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-95-contents" aria-controls="callout-95" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-97-contents" aria-controls="callout-97" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5345,7 +5395,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-95" class="callout-95-contents callout-collapse collapse show">
+<div id="callout-97" class="callout-97-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-lik-constant-hazards" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.25 (The likelihood of 3 years of follow-up when both hazards are constant)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5363,29 +5413,29 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-96-contents" aria-controls="callout-96" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-98-contents" aria-controls="callout-98" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Cor</span><a href="#cor-score-noninformative-censoring" class="quarto-xref">Corollary&nbsp;4.2</a> (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)
+<span class="screen-reader-only">Cor</span><a href="#cor-score-noninformative-censoring" class="quarto-xref">Corollary&nbsp;4.3</a> (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-96" class="callout-96-contents callout-collapse collapse show">
+<div id="callout-98" class="callout-98-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-score-noninformative-censoring" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4.2 (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)</strong></span> Suppose that the conditions of <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a> hold, and that <span class="math inline">\(\mathcal{L}(y, d)\)</span> is positive. Let <span class="math inline">\(\theta_T\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\theta_T\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the first factor in <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a>:</p>
+<p><span class="theorem-title"><strong>Corollary 4.3 (Under non-informative censoring, the score function for the event time’s parameters does not involve the censoring distribution)</strong></span> Suppose that the conditions of <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a> hold, and that <span class="math inline">\(\mathcal{L}(y, d)\)</span> is positive. Let <span class="math inline">\(\theta_T\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(T\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\theta_T\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the first factor in <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a>:</p>
 <p><span id="eq-score-noninformative-censoring"><span class="math display">\[
 \frac{\partial}{\partial \theta_T} \ell(y, d)
 = \frac{\partial}{\partial \theta_T} {\operatorname{log}\mathopen{}\left\{\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\right\}\mathclose{}}
-\tag{4.80}\]</span></span></p>
+\tag{4.82}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-97-contents" aria-controls="callout-97" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-99-contents" aria-controls="callout-99" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5394,10 +5444,10 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-97" class="callout-97-contents callout-collapse collapse">
+<div id="callout-99" class="callout-99-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <a href="#eq-lik-noninformative-censoring" class="quarto-xref">Equation&nbsp;4.78</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Take the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of <a href="#eq-lik-noninformative-censoring" class="quarto-xref">Equation&nbsp;4.80</a>:</p>
 <p><span id="eq-loglik-noninformative-censoring"><span class="math display">\[
 \begin{aligned}
 \ell(y, d)
@@ -5409,7 +5459,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \\
 &amp;\quad \text{(log of a product)}
 \end{aligned}
-\tag{4.81}\]</span></span></p>
+\tag{4.83}\]</span></span></p>
 <p>Let <span class="math inline">\(\theta_C\)</span> be the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(C\)</span>, and let <span class="math inline">\(\theta\stackrel{\text{def}}{=}(\theta_T, \theta_C)\)</span> hold all the parameters. <!-- check-informal-definitions: allow: local notation for this proof --> The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\(\theta\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of two <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a>:</p>
 <p><span id="eq-score-all-parameters"><span class="math display">\[
 \begin{aligned}
@@ -5422,7 +5472,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \\
 &amp;\quad \text{(derivative of a sum)}
 \end{aligned}
-\tag{4.82}\]</span></span></p>
+\tag{4.84}\]</span></span></p>
 <p>Now <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> in <span class="math inline">\(\theta_T\)</span> alone. By the second condition in <a href="#def-noninformative-censoring" class="quarto-xref">Definition&nbsp;4.11</a>, the last term does not involve <span class="math inline">\(\theta_T\)</span>, so its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is 0:</p>
 <p><span id="eq-score-noninformative-censoring-steps"><span class="math display">\[
 \begin{aligned}
@@ -5439,13 +5489,13 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 \\
 &amp;\quad \text{(add 0)}
 \end{aligned}
-\tag{4.83}\]</span></span></p>
+\tag{4.85}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-98-contents" aria-controls="callout-98" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-100-contents" aria-controls="callout-100" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5454,12 +5504,12 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-98" class="callout-98-contents callout-collapse collapse show">
+<div id="callout-100" class="callout-100-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-score-constant-hazard" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4.26 (The score function of a constant hazard after an event at 3 years)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- no-figure: the example computes one derivative, so there is no data to plot -->
-<p>In <a href="#exm-lik-constant-hazards" class="quarto-xref">Example&nbsp;4.25</a>, the first factor of <span class="math inline">\(\mathcal{L}(3, 1)\)</span> is <span class="math inline">\({\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}\)</span>. According to <a href="#cor-score-noninformative-censoring" class="quarto-xref">Corollary&nbsp;4.2</a>, its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> is all we need for the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\({\lambda}\)</span>:</p>
+<p>In <a href="#exm-lik-constant-hazards" class="quarto-xref">Example&nbsp;4.25</a>, the first factor of <span class="math inline">\(\mathcal{L}(3, 1)\)</span> is <span class="math inline">\({\lambda}\, {\operatorname{exp}\mathopen{}\left\{-3{\lambda}\right\}\mathclose{}}\)</span>. According to <a href="#cor-score-noninformative-censoring" class="quarto-xref">Corollary&nbsp;4.3</a>, its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> is all we need for the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> for <span class="math inline">\({\lambda}\)</span>:</p>
 <p><span id="eq-score-constant-hazard"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial {\lambda}} \ell(3, 1)
@@ -5472,7 +5522,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= \frac{1}{{\lambda}} - 3
 &amp;&amp; \text{(take each derivative)}
 \end{aligned}
-\tag{4.84}\]</span></span></p>
+\tag{4.86}\]</span></span></p>
 <p>The <a href="#def-hazard">hazard</a> of <span class="math inline">\(C\)</span>, 0.1 per year, does not appear.</p>
 </div>
 </div>
@@ -5480,7 +5530,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <p>The second factor in <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a> multiplies the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> by the same number for every <span class="math inline">\(\theta_T\)</span>. So the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\(\theta_T\)</span> does not depend on the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> <span class="math inline">\(\theta_C\)</span> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(C\)</span>, and we can ignore that distribution when we <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\theta_T\)</span>.</p>
 <div class="callouty-titled callout callout-style-default callout-prp callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-99-contents" aria-controls="callout-99" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-101-contents" aria-controls="callout-101" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5489,7 +5539,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-99" class="callout-99-contents callout-collapse collapse show">
+<div id="callout-101" class="callout-101-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="prp-lik-hazard-survival" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 4.5 (The event time’s factor of the likelihood is its survival function, times its hazard if the event was observed)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5497,13 +5547,13 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 <p>Let <span class="math inline">\(\mathcal{L}_T(y, d) \stackrel{\text{def}}{=}\mathbb{f}_T(y)^d \cdot\mathbb{S}_T(y)^{1-d}\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the first factor in <a href="#thm-lik-noninformative-censoring" class="quarto-xref">Theorem&nbsp;4.11</a>, <!-- check-informal-definitions: allow: notation for this section --> and suppose that <span class="math inline">\(\mathbb{S}_T(y)\)</span> is positive. Then this factor is the <a href="#def-surv-fn">survival function</a> at <span class="math inline">\(y\)</span>, times the <a href="#def-hazard">hazard</a> at <span class="math inline">\(y\)</span> to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\(d\)</span>:</p>
 <p><span id="eq-lik-hazard-survival"><span class="math display">\[
 \mathcal{L}_T(y, d) = \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
-\tag{4.85}\]</span></span></p>
+\tag{4.87}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-100-contents" aria-controls="callout-100" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-102-contents" aria-controls="callout-102" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5512,7 +5562,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-100" class="callout-100-contents callout-collapse collapse">
+<div id="callout-102" class="callout-102-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><a href="#thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;4.6</a> gives the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> as <span class="math inline">\(\mathbb{f}_T(y) = {\mathbb{h}}_T(y)\, \mathbb{S}_T(y)\)</span>:</p>
@@ -5534,34 +5584,34 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= \mathbb{S}_T(y) \cdot{\mathbb{h}}_T(y)^d
 &amp;&amp; \text{(reorder the factors)}
 \end{aligned}
-\tag{4.86}\]</span></span></p>
+\tag{4.88}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-101-contents" aria-controls="callout-101" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-103-contents" aria-controls="callout-103" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Cor</span><a href="#cor-loglik-hazard-cuhaz" class="quarto-xref">Corollary&nbsp;4.3</a> (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)
+<span class="screen-reader-only">Cor</span><a href="#cor-loglik-hazard-cuhaz" class="quarto-xref">Corollary&nbsp;4.4</a> (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-101" class="callout-101-contents callout-collapse collapse show">
+<div id="callout-103" class="callout-103-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-loglik-hazard-cuhaz" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 4.3 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)</strong></span> Suppose that the conditions of <a href="#prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;4.5</a> and <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a> hold at time <span class="math inline">\(y\)</span>, and that <span class="math inline">\({\mathbb{h}}_T(y)\)</span> is positive. Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the factor <span class="math inline">\(\mathcal{L}_T(y, d)\)</span> in <a href="#prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;4.5</a> is minus the <a href="#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>, plus <span class="math inline">\(d\)</span> times the logarithm of the <a href="#def-hazard">hazard</a> at <span class="math inline">\(y\)</span>:</p>
+<p><span class="theorem-title"><strong>Corollary 4.4 (The log of the event time’s factor is minus the cumulative hazard, plus the log of the hazard if the event was observed)</strong></span> Suppose that the conditions of <a href="#prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;4.5</a> and <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a> hold at time <span class="math inline">\(y\)</span>, and that <span class="math inline">\({\mathbb{h}}_T(y)\)</span> is positive. Then the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the factor <span class="math inline">\(\mathcal{L}_T(y, d)\)</span> in <a href="#prp-lik-hazard-survival" class="quarto-xref">Proposition&nbsp;4.5</a> is minus the <a href="#def-cuhaz">cumulative hazard</a> at <span class="math inline">\(y\)</span>, plus <span class="math inline">\(d\)</span> times the logarithm of the <a href="#def-hazard">hazard</a> at <span class="math inline">\(y\)</span>:</p>
 <p><span id="eq-loglik-hazard-cuhaz"><span class="math display">\[
 \ell_T(y, d) = -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
-\tag{4.87}\]</span></span></p>
+\tag{4.89}\]</span></span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-102-contents" aria-controls="callout-102" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-104-contents" aria-controls="callout-104" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5570,7 +5620,7 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-102" class="callout-102-contents callout-collapse collapse">
+<div id="callout-104" class="callout-104-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-loglik-hazard-cuhaz-steps"><span class="math display">\[
@@ -5588,14 +5638,14 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 &amp;= -{\mathbb{H}}_T(y) + d \cdot{\operatorname{log}\mathopen{}\left\{{\mathbb{h}}_T(y)\right\}\mathclose{}}
 &amp;&amp; \text{(log-survival is minus } {\mathbb{H}}_T \text{)}
 \end{aligned}
-\tag{4.88}\]</span></span></p>
+\tag{4.90}\]</span></span></p>
 <p>The last step uses <a href="#cor-surv-int-haz" class="quarto-xref">Corollary&nbsp;4.1</a>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-103-contents" aria-controls="callout-103" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-105-contents" aria-controls="callout-105" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5604,10 +5654,10 @@ Figure&nbsp;4.19: <a href="#def-hazard">Hazard</a> in each year and <a href="../
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-103" class="callout-103-contents callout-collapse collapse show">
+<div id="callout-105" class="callout-105-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-loglik-hazard-cuhaz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.27 (Log-likelihoods of a constant hazard after 3 years of follow-up)</strong></span> Suppose that <span class="math inline">\(T\)</span> has a constant <a href="#def-hazard">hazard</a> <span class="math inline">\({\lambda}\)</span> per year, so that <span class="math inline">\({\mathbb{H}}_T(y) = {\lambda}y\)</span>. After 3 years of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, <a href="#cor-loglik-hazard-cuhaz" class="quarto-xref">Corollary&nbsp;4.3</a> gives:</p>
+<p><span class="theorem-title"><strong>Example 4.27 (Log-likelihoods of a constant hazard after 3 years of follow-up)</strong></span> Suppose that <span class="math inline">\(T\)</span> has a constant <a href="#def-hazard">hazard</a> <span class="math inline">\({\lambda}\)</span> per year, so that <span class="math inline">\({\mathbb{H}}_T(y) = {\lambda}y\)</span>. After 3 years of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, <a href="#cor-loglik-hazard-cuhaz" class="quarto-xref">Corollary&nbsp;4.4</a> gives:</p>
 <ul>
 <li>
 <strong>If the event was observed:</strong> <span class="math inline">\(d = 1\)</span> and <span class="math inline">\(\ell_T(3, 1) = -3{\lambda}+ {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
@@ -5694,7 +5744,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </ul>
 <p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = {{\lambda}^{-1}}\)</span>, which is the <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-mean" class="cross-site-xref">gamma distribution’s mean</a> with <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential" class="cross-site-xref">shape 1</a>.</p>
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-104-contents" aria-controls="callout-104" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-106-contents" aria-controls="callout-106" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5703,7 +5753,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-104" class="callout-104-contents callout-collapse collapse show">
+<div id="callout-106" class="callout-106-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-exp-variance" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 5.1 (The variance of the exponential distribution is the square of its mean)</strong></span> Suppose that <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">gamma distribution’s variance</a> with shape 1. It is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = {{\lambda}^{-1}}\)</span>:</p>
@@ -5715,7 +5765,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-105-contents" aria-controls="callout-105" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-107-contents" aria-controls="callout-107" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5724,7 +5774,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-105" class="callout-105-contents callout-collapse collapse">
+<div id="callout-107" class="callout-107-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>An <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-exponential" class="cross-site-xref">is a gamma distribution with shape 1</a> and the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>. Let <span class="math inline">\(\alpha\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the shape of the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a>. Then:</p>
@@ -5749,7 +5799,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-106-contents" aria-controls="callout-106" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-108-contents" aria-controls="callout-108" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5758,7 +5808,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-106" class="callout-106-contents callout-collapse collapse show">
+<div id="callout-108" class="callout-108-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-exp-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.1 (Survival times with a mean of 10 years)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5783,7 +5833,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-prp callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-107-contents" aria-controls="callout-107" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-109-contents" aria-controls="callout-109" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5792,7 +5842,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-107" class="callout-107-contents callout-collapse collapse show">
+<div id="callout-109" class="callout-109-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="prp-exp-score" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 5.1 (The score of one observed exponential time is the mean minus the time)</strong></span> Suppose that <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>, and that we <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observe</a> <span class="math inline">\(T = t\)</span> without <a href="#def-right-censor">censoring</a>. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a> <span class="math inline">\({\ell'\mathopen{}\left({\lambda}\right)\mathclose{}}\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> <span class="math inline">\({\ell\mathopen{}\left({\lambda}\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mathbb{f}(t)\right\}\mathclose{}}\)</span> with respect to <span class="math inline">\({\lambda}\)</span>. The score function is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> minus the observed time <span class="math inline">\(t\)</span>:</p>
@@ -5804,7 +5854,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-108-contents" aria-controls="callout-108" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-110-contents" aria-controls="callout-110" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5813,7 +5863,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-108" class="callout-108-contents callout-collapse collapse">
+<div id="callout-110" class="callout-110-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Start from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score" class="cross-site-xref">score function</a>:</p>
@@ -5842,7 +5892,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-109-contents" aria-controls="callout-109" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-111-contents" aria-controls="callout-111" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5851,7 +5901,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-109" class="callout-109-contents callout-collapse collapse show">
+<div id="callout-111" class="callout-111-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-exp-score" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.2 (Scores of a short and a long survival time)</strong></span> <span class="callouty-title-only"></span></p>
@@ -5869,7 +5919,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </section><section id="prediction-intervals-for-time-to-event-outcomes" class="level4"><h4 class="anchored" data-anchor-id="prediction-intervals-for-time-to-event-outcomes">Prediction intervals for time-to-event outcomes</h4>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-110-contents" aria-controls="callout-110" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-112-contents" aria-controls="callout-112" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5878,7 +5928,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-110" class="callout-110-contents callout-collapse collapse show">
+<div id="callout-112" class="callout-112-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-compute-surv-pred" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5.1 (Construct a prediction interval)</strong></span> Suppose a cancer patient is predicted to have an <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected (mean)</a> lifetime of 7 years after diagnosis, and suppose the distribution is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>.</p>
@@ -5889,7 +5939,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-111-contents" aria-controls="callout-111" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-113-contents" aria-controls="callout-113" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5898,7 +5948,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-111" class="callout-111-contents callout-collapse collapse">
+<div id="callout-113" class="callout-113-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-compute-surv-pred" class="proof solution">
 <p><span class="proof-title"><em>Solution 5.1</em>. </span>If the mean is 7 years until death, then the <a href="#def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}= 1/7\)</span> deaths per year. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">endpoints</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction interval</a> are two <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantiles</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with that hazard:</p>
@@ -5913,7 +5963,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-112-contents" aria-controls="callout-112" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-114-contents" aria-controls="callout-114" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5922,7 +5972,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-112" class="callout-112-contents callout-collapse collapse show">
+<div id="callout-114" class="callout-114-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-graph-prediction-intervals" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5.2 (Plot the prediction interval against the mean)</strong></span> Plot the 95% <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction interval</a> against the mean, for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> (<span class="math inline">\(\sigma = 1\)</span>), <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial">binomial</a> (20 trials), <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a>, and <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distributions</a>.</p>
@@ -5931,7 +5981,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-113-contents" aria-controls="callout-113" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-115-contents" aria-controls="callout-115" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5940,7 +5990,7 @@ Figure&nbsp;4.20: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#de
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-113" class="callout-113-contents callout-collapse collapse">
+<div id="callout-115" class="callout-115-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-graph-prediction-intervals" class="proof solution">
 <p><span class="proof-title"><em>Solution 5.2</em>. </span>At each mean, the 0.025 and 0.975 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantiles</a> are the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval">endpoints</a> of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction interval</a>. <!-- check-hardcoded-values: allow: the quantile level of a 95% interval, not a result --></p>
@@ -5999,7 +6049,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exr callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-114-contents" aria-controls="callout-114" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-116-contents" aria-controls="callout-116" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6008,7 +6058,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-114" class="callout-114-contents callout-collapse collapse show">
+<div id="callout-116" class="callout-116-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-explain-surv-pred" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5.3 (Explain the wide prediction intervals)</strong></span> <em>(Hint: compare how the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> depends on the mean in the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson distribution</a>, and the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli distribution</a>.)</em></p>
@@ -6018,7 +6068,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-115-contents" aria-controls="callout-115" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-117-contents" aria-controls="callout-117" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6027,7 +6077,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-115" class="callout-115-contents callout-collapse collapse">
+<div id="callout-117" class="callout-117-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-explain-surv-pred" class="proof solution">
 <p><span class="proof-title"><em>Solution 5.3</em>. </span>Let <span class="math inline">\(\mu\)</span> be the mean. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> (SD) depends on <span class="math inline">\(\mu\)</span> in a different way for each of these <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>:</p>
@@ -6053,7 +6103,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </ul>
 <p>For example, <span class="math inline">\((y_i, d_i) = (10, 1)\)</span> says that person <span class="math inline">\(i\)</span> had the event at time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and <span class="math inline">\((y_i, d_i) = (10, 0)\)</span> says that person <span class="math inline">\(i\)</span> had not had the event by time 10, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and was not followed any longer.</p>
 <div class="callouty-titled callout callout-style-default callout-lem callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-116-contents" aria-controls="callout-116" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-118-contents" aria-controls="callout-118" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6062,7 +6112,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-116" class="callout-116-contents callout-collapse collapse show">
+<div id="callout-118" class="callout-118-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-mle-exp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5.1 (The estimated hazard of an exponential distribution is events divided by follow-up time)</strong></span> Suppose <span class="math inline">\(n\)</span> people have independent event times, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> all with the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}\)</span>, so that their <a href="#def-hazard">hazard</a> is <span class="math inline">\({\mathbb{h}}(t) = {\lambda}\)</span> at every time <span class="math inline">\(t\)</span>, that censoring is <a href="#def-noninformative-censoring">non-informative</a>, and that at least one event is observed. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimate</a> of <span class="math inline">\({\lambda}\)</span> is the number of observed events divided by the follow-up time of all <span class="math inline">\(n\)</span> people together: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
@@ -6074,7 +6124,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-117-contents" aria-controls="callout-117" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-119-contents" aria-controls="callout-119" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6083,7 +6133,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-117" class="callout-117-contents callout-collapse collapse">
+<div id="callout-119" class="callout-119-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>With <a href="#def-noninformative-censoring">non-informative censoring</a>, the factors of the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> that involve <span class="math inline">\({\lambda}\)</span> are the ones derived in <a href="#sec-likelihood-with-censoring" class="quarto-xref">Section&nbsp;4.9</a>. For person <span class="math inline">\(i\)</span>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of <span class="math inline">\({\lambda}\)</span> is, up to a constant:</p>
@@ -6145,7 +6195,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-118-contents" aria-controls="callout-118" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-120-contents" aria-controls="callout-120" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6154,7 +6204,7 @@ Figure&nbsp;5.1: The <a href="https://morrison-lab.github.io/pds/random-variable
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-118" class="callout-118-contents callout-collapse collapse show">
+<div id="callout-120" class="callout-120-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-mle-exp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.3 (Three events in 35 years of follow-up)</strong></span> <span class="callouty-title-only"></span></p>
@@ -6213,7 +6263,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-cor callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-119-contents" aria-controls="callout-119" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-121-contents" aria-controls="callout-121" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6222,7 +6272,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-119" class="callout-119-contents callout-collapse collapse show">
+<div id="callout-121" class="callout-121-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="cor-mle-exp-mean" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 5.2 (The estimated mean survival time is follow-up time divided by events)</strong></span> Under the conditions of <a href="#thm-mle-exp" class="quarto-xref">Theorem&nbsp;5.1</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the mean <a href="#def-surv-fn">survival</a> time <span class="math inline">\(\mu\)</span> is the follow-up time of all <span class="math inline">\(n\)</span> people together divided by the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
@@ -6234,7 +6284,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-proof callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-120-contents" aria-controls="callout-120" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-122-contents" aria-controls="callout-122" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6243,7 +6293,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-120" class="callout-120-contents callout-collapse collapse">
+<div id="callout-122" class="callout-122-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The mean of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is <span class="math inline">\(\mu= 1/{\lambda}\)</span>. Each <span class="math inline">\({\lambda}&gt; 0\)</span> has its own <span class="math inline">\(\mu\)</span>, so the value of <span class="math inline">\(\mu\)</span> that maximizes the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the one that belongs to <span class="math inline">\(\hat{{\lambda}}\)</span> in <a href="#eq-mle-exp" class="quarto-xref">Equation&nbsp;5.6</a>:</p>
@@ -6259,7 +6309,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-121-contents" aria-controls="callout-121" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-123-contents" aria-controls="callout-123" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6268,7 +6318,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-121" class="callout-121-contents callout-collapse collapse show">
+<div id="callout-123" class="callout-123-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-mle-exp-mean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.4 (The estimated mean can be longer than the study)</strong></span> <span class="callouty-title-only"></span></p>
@@ -6334,7 +6384,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </details>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-122-contents" aria-controls="callout-122" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-124-contents" aria-controls="callout-124" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6343,7 +6393,7 @@ Figure&nbsp;5.2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-122" class="callout-122-contents callout-collapse collapse show">
+<div id="callout-124" class="callout-124-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surv-dist-weibull" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.5 (A Weibull distribution has a hazard that rises steadily)</strong></span> Suppose the time to an event, <span class="math inline">\(T\)</span> years, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a> with shape 2 and <a href="#def-median-survival">median</a> 5. Its <a href="#def-surv-fn">survival function</a> is <span class="math inline">\(\mathbb{S}(t) = \text{e}^{-c t^2}\)</span> for some <span class="math inline">\(c &gt; 0\)</span>. The definition’s <span class="math inline">\(\lambda\)</span> is <span class="math inline">\(c\)</span> here, and its shape <span class="math inline">\(\alpha\)</span> is 2. The median gives <span class="math inline">\(c\)</span>:</p>
@@ -6411,7 +6461,7 @@ Figure&nbsp;5.3: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-123-contents" aria-controls="callout-123" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-125-contents" aria-controls="callout-125" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6420,7 +6470,7 @@ Figure&nbsp;5.3: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-123" class="callout-123-contents callout-collapse collapse show">
+<div id="callout-125" class="callout-125-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-lognormal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.1 (Log-normal distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-normal distribution</strong> if its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">logarithm</a> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian (normal) distribution</a> <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">Sec. 2.5</span>]</a></span>:</p>
@@ -6430,7 +6480,7 @@ Figure&nbsp;5.3: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-124-contents" aria-controls="callout-124" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-126-contents" aria-controls="callout-126" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6439,7 +6489,7 @@ Figure&nbsp;5.3: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-124" class="callout-124-contents callout-collapse collapse show">
+<div id="callout-126" class="callout-126-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surv-dist-lognormal" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.6 (A log-normal distribution has a hazard that rises and then falls)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#def-lognormal">log-normal distribution</a> with <span class="math inline">\(\mu = {\operatorname{log}\mathopen{}\left\{5\right\}\mathclose{}}\)</span> and <span class="math inline">\(\sigma = 1\)</span>. Let <span class="math inline">\(\Phi\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>. The <a href="#def-surv-fn">survival function</a> is:</p>
@@ -6495,7 +6545,7 @@ Figure&nbsp;5.4: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-125-contents" aria-controls="callout-125" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-127-contents" aria-controls="callout-127" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -6504,7 +6554,7 @@ Figure&nbsp;5.4: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-125" class="callout-125-contents callout-collapse collapse show">
+<div id="callout-127" class="callout-127-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-loglogistic" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.2 (Log-logistic distribution)</strong></span> A positive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(T\)</span> has a <strong>log-logistic distribution</strong> with <a href="#def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span> and shape <span class="math inline">\(\alpha &gt; 0\)</span> if its <a href="#def-surv-fn">survival function</a> is <span class="citation" data-cites="klein2003survival"><a href="#ref-klein2003survival" role="doc-biblioref">[4, <span class="nocase">Sec. 2.5</span>]</a></span>:</p>
@@ -6514,7 +6564,7 @@ Figure&nbsp;5.4: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-126-contents" aria-controls="callout-126" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-128-contents" aria-controls="callout-128" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6523,7 +6573,7 @@ Figure&nbsp;5.4: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-126" class="callout-126-contents callout-collapse collapse show">
+<div id="callout-128" class="callout-128-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surv-dist-loglogistic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.7 (A log-logistic distribution can have its highest hazard at the median)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="#def-loglogistic">log-logistic distribution</a> with <a href="#def-median-survival">median</a> <span class="math inline">\(m = 5\)</span> and shape <span class="math inline">\(\alpha = 2\)</span>. Its <a href="#def-surv-fn">survival function</a> is:</p>
@@ -6593,7 +6643,7 @@ Figure&nbsp;5.5: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-127-contents" aria-controls="callout-127" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-129-contents" aria-controls="callout-129" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6602,7 +6652,7 @@ Figure&nbsp;5.5: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-127" class="callout-127-contents callout-collapse collapse show">
+<div id="callout-129" class="callout-129-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surv-dist-gamma" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.8 (A gamma distribution has a hazard that levels off)</strong></span> Suppose the time <span class="math inline">\(T\)</span>, in years, has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma">gamma distribution</a> with shape 2 and rate <span class="math inline">\(c &gt; 0\)</span>, <!-- check-term-links: allow: the rate is this distribution's second parameter --> so its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> is <span class="math inline">\(\mathbb{f}(t) = c^2 t \text{e}^{-ct}\)</span> for <span class="math inline">\(t &gt; 0\)</span>. Its <a href="#def-surv-fn">survival function</a> is:</p>
@@ -6663,7 +6713,7 @@ Figure&nbsp;5.6: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-128-contents" aria-controls="callout-128" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-130-contents" aria-controls="callout-130" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -6672,7 +6722,7 @@ Figure&nbsp;5.6: <a href="#def-surv-fn">Survival</a> and <a href="#def-hazard">h
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-128" class="callout-128-contents callout-collapse collapse show">
+<div id="callout-130" class="callout-130-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-surv-dist-compare" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5.9 (Distributions with the same median can differ in their tails)</strong></span> <a href="#fig-surv-dist-compare" class="quarto-xref">Figure&nbsp;5.7</a> and <a href="#tbl-surv-dist-compare" class="quarto-xref">Table&nbsp;5.1</a> put the five <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a> together. All of them have a <a href="#def-median-survival">median</a> of 5 years, but the chance of getting past 10 years runs from 6% for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull</a> to 25% for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>. All five chances are 50% at 5 years, so the order at 10 years depends on the area under each <a href="#def-hazard">hazard</a> between 5 and 10 years. That area is largest for the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull">Weibull distribution</a>, whose hazard keeps rising, and smallest for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a>, whose hazard stays at 0.139.</p>
