@@ -38,6 +38,13 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diagnostics.qmd >}}
 
+# Further reading {#sec-lm-diagnostics-reading .unnumbered}
+
+- [Lecture 10](https://artowen.su.domains/courses/305a-2627/lec10_problemsandfixes.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers which failed assumptions of a [linear model](#def-lm-general-form) do the most damage,
+  and [outliers](#def-lm-outlier) that hide each other.
+
 # References {.unnumbered}
 
 ::: {#refs}
