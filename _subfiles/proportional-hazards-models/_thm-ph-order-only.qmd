@@ -4,6 +4,7 @@
 Suppose that a [proportional hazards model](#def-ph-model) with [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) $\vb$ holds,
 with [covariates](#def-predictors) that do not change over time.
 Suppose also that $K$ subjects have the [event](@pds:def-event), all at different times.
+Any two of the other subjects may have the same follow-up time.
 Let $\Lik^*(\vb)$ be the [partial likelihood](#def-ph-partial-lik).
 
 Let $g$ be a [function](@mcs:def-function) that keeps every two times in their order,
@@ -25,13 +26,13 @@ They are also in increasing order,
 and the subject who has the event at $g(t_i)$ is still subject $(i)$.
 
 Next, we compare the [risk sets](#def-risk-set).
-Let $\mathcal{R}_g(s)$ be the risk set of the new [data](@sds:def-data-set) at time $s$.
+Let $\riskset_g\paren{s}$ be the risk set of the new [data](@sds:def-data-set) at time $s$.
 Since $g$ keeps the order of the times,
 $g(\tilde{T}_k) \ge g(t_i)$ [if and only if](@mcs:def-biconditional) $\tilde{T}_k \ge t_i$:
 
 $$
 \ba
-\mathcal{R}_g(g(t_i))
+\riskset_g\paren{g(t_i)}
 &= \cb{k: g(\tilde{T}_k) \ge g(t_i)}
 && \text{(definition of the risk set)}
 \\
@@ -49,7 +50,7 @@ so each new [contribution](#def-ph-partial-lik-contribution) equals the old one:
 
 $$
 \ba
-\frac{\hazfactorf{\vx_{(i)}}}{\sumover{k \in \mathcal{R}_g(g(t_i))} \hazfactorf{\vx_k}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+\frac{\hazfactorf{\vx_{(i)}}}{\sumover{k \in \riskset_g\paren{g(t_i)}} \hazfactorf{\vx_k}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 &= \frac{\hazfactorf{\vx_{(i)}}}{\sumover{k \in \risksetf{t_i}} \hazfactorf{\vx_k}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 && \text{(the risk sets are equal)}
 \\

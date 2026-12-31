@@ -34,6 +34,6 @@ the ranks keep the women in the order of their follow-up times. <!-- check-term-
 Kleinbaum and Klein make the same comparison with two small data sets [@kleinbaum2012survival, p. 130].
 
 A [parametric survival model](parametric-survival-models.qmd) uses the lengths of the times too,
-so it gives two different [estimates](@sds:def-estimate).
+so in general it gives two different [estimates](@sds:def-estimate).
 
 :::
