@@ -94,7 +94,7 @@ Set `select = TRUE`
 if you also want the GAM to be able to drop a [predictor](#def-predictors).
 Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero,
 because the penalty of every straight line is already 0 [@wood2017generalized, p. 214].
-`select = TRUE` adds an extra null-space penalty to each smooth,
+`select = TRUE` adds an extra [null-space](@lads:def-null-space) penalty to each smooth,
 which penalizes only the lines that the wiggliness penalty leaves alone.
 It can shrink an *entire* smooth term to zero,
 so the choice of the [smoothing parameters](@sds:def-tuning-parameter) also selects the predictors [@wood2017generalized, p. 315].
