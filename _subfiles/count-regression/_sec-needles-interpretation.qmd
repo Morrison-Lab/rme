@@ -1,0 +1,72 @@
+For a [Poisson regression model](#def-poisson-reg),
+@thm-poisson-rate-ratio turns each [coefficient](#def-linear-predictor) into a [ratio](@mds:def-ratio) of [expected counts](@pds:def-expectation).
+@vittinghoff2e calls this ratio an [incidence rate ratio](@sds:def-rate-ratio) (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined -->
+$\expf{\b_j}$ is the ratio for two participants who [differ by](@mds:def-signed-difference) one unit in $\predvar_j$
+and have the same values of the other [covariates](@sds:def-covariate).
+
+The [estimate](@sds:def-estimate) that matters most here is the ratio for homelessness.
+The other coefficients adjust for [confounding](#def-confounding-obs), <!-- check-forward-crossrefs: allow: says why the covariates are in the model, and a later page studies confounding -->
+and their ratios are not effects of separate interest.
+The model leaves out the [mediator](#def-mediator) `nivdu`, <!-- check-forward-crossrefs: allow: the diagram earlier on this page shows the role of this variable -->
+so the ratio for homelessness describes the whole effect of homelessness,
+including the part that acts through how often a person injects.
+
+```{r}
+#| label: needles-pois-ratios
+#| code-fold: true
+irr <- exp(coef(glm1))
+round(irr, 3)
+glm1_crude <- update(glm1, . ~ homeless, data = glm1$model)
+irr_crude <- exp(coef(glm1_crude))
+round(irr_crude, 3)
+```
+
+{{< slidebreak >}}
+
+**Homelessness.**
+$\expf{\ecoef{\text{homeless}}} = `r round(irr[["homelesshomeless"]], 2)`$:
+the [expected number](@pds:def-expectation) of shared syringes is about `r round(irr[["homelesshomeless"]], 1)` times as high for homeless participants
+as for participants who are not homeless.
+Without the other covariates,
+@vittinghoff2e [Table 8.2, p. 318] reports a ratio of about 3.3 from 121 participants.
+For the `r nobs(glm1)` participants in our fit,
+the ratio without the other covariates is `r round(irr_crude[["homelesshomeless"]], 1)`.
+So the adjustment, not the smaller [sample](@sds:def-sample), accounts for the larger ratio.
+
+{{< slidebreak >}}
+
+The other [estimated ratios](@sds:def-estimate) are:
+
+- **[Intercept term](@mds:def-intercept):**
+  $\expf{\ecoef{0}} = `r round(irr[["(Intercept)"]], 2)`$ is the expected count for a reference participant at age 0.
+  A reference participant is male, not homeless, White, and HIV-negative,
+  used one drug, has no history of sexual abuse, and has a hopelessness score of 0.
+  The youngest participant in the fit is `r min(glm1$model[["age"]])` years old,
+  so this value has no direct interpretation.
+- **Age:**
+  $\expf{\ecoef{\text{age}}} = `r round(irr[["age"]], 3)`$ per year,
+  so the expected count is about `r round(100 * (1 - irr[["age"]]))`% [lower](@mds:def-non-strict-inequality) for each additional year of age.
+  Over 10 years, the ratio is $\expf{10 \, \ecoef{\text{age}}} = `r round(irr[["age"]]^10, 2)`$.
+  @fig-needles-pois shows the decline.
+- **Female sex:**
+  $\expf{\ecoef{\text{sexF}}} = `r round(irr[["sexF"]], 2)`$,
+  so women's expected count is about `r round(irr[["sexF"]], 1)` times men's.
+- **Multiple-drug use:**
+  $\expf{\ecoef{\text{polydrug}}} = `r round(irr[["polydrugmultiple drugs used"]], 2)`$,
+  so the expected count is lower for multiple-drug users than for single-drug users.
+  Only `r sum(glm1$model[["polydrug"]] == "multiple drugs used")` participants used multiple drugs,
+  so this estimate is imprecise.
+- **HIV status:**
+  $\expf{\ecoef{\text{hivstatHIV+}}} = `r round(irr[["hivstatHIV+"]], 2)`$,
+  so the expected count is lower for HIV-positive participants than for HIV-negative participants.
+  Only `r sum(glm1$model[["hivstat"]] == "HIV+")` participants are HIV-positive,
+  so this estimate is imprecise.
+- **Ethnicity:**
+  each ethnicity coefficient compares one group with White participants.
+  Groups with fewer than 5 participants are combined as "Other".
+- **History of sexual abuse:**
+  $\expf{\ecoef{\text{sexabuse}}} = `r round(irr[["sexabuseyes"]], 2)`$,
+  so the expected count is lower for participants with this history than for participants without it.
+- **Hopelessness:**
+  $\expf{\ecoef{\text{hplsns}}} = `r round(irr[["hplsns"]], 2)`$ per unit,
+  so the expected count is about `r round(100 * (1 - irr[["hplsns"]]))`% lower for each additional unit of the hopelessness score.
