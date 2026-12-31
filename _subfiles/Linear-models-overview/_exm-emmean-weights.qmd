@@ -23,7 +23,7 @@ hers_placebo_mean <- with(
 
 An [estimated marginal mean](#def-emmean) gives equal weight to women with and without statins, <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 but only `r sprintf("%.0f%%", 100 * hers_statin_share)` of the women in the model were taking statins.
-We can average the two patterns using those [sample proportions](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-proportion) instead:
+We can average the two patterns using those [sample proportions](@sds:def-sample-proportion) instead:
 
 ```{r}
 #| label: hers-emmeans-proportional
@@ -56,14 +56,14 @@ hers_emm_weights |>
 
 [Estimated](@sds:def-estimate) mean LDL after one year by hormone therapy group in HERS,
 with equal weights <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
-and with weights [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+and with weights [proportional](@mds:def-proportional) to the [sample](@sds:def-sample) <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 
 :::
 
 Women who took statins had less LDL after one year on average,
 so giving them more weight reduces the mean. <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
-With [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) weights, the placebo mean <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
+With [proportional](@mds:def-proportional) weights, the placebo mean <!-- check-term-links: allow: "weights" here are the shares in a weighted average, not the kernel weights of local regression -->
 (`r sprintf("%.1f", hers_emm_weights$emmean[3])` mg/dL)
-is close to the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the placebo group
+is close to the [sample mean](@sds:def-sample-mean) of the placebo group
 (`r sprintf("%.1f", hers_placebo_mean)` mg/dL).
 :::

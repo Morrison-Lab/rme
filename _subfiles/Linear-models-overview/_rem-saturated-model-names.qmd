@@ -10,8 +10,8 @@ which @tbl-saturated-model-names compares with ours.
 
 | Mean parameters | These notes | Kleinbaum and Klein |
 |-----------------|-------------|---------------------|
-| One for each [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) | [Saturated model](#def-saturated-model) | Fully parameterized model |
-| One for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | [Subject-specific saturated model](#def-subject-specific-saturated-model) | Saturated model |
+| One for each [covariate pattern](@sds:def-covariate-pattern) | [Saturated model](#def-saturated-model) | Fully parameterized model |
+| One for each [observation](@sds:def-observation) | [Subject-specific saturated model](#def-subject-specific-saturated-model) | Saturated model |
 
 Kleinbaum and Klein use the name "saturated model" for the model with one mean per observation.
 

@@ -50,6 +50,6 @@ Typical QQ-plot patterns for six types of residual distribution.
 Adapted from @dunn2018generalized [Fig. 3.6], with thanks to the authors;
 reproduced here using simulated data ($n = 150$).
 Each column shows one distribution scenario:
-a QQ plot (top) paired with a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of the simulated data (bottom).
+a QQ plot (top) paired with a [histogram](@sds:def-histogram) of the simulated data (bottom).
 
 :::

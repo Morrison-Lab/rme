@@ -1,13 +1,13 @@
-A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile),
+A [QQ plot](@sds:def-qq-plot) compares [quantiles](@sds:def-sample-quantile),
 which can be hard to picture.
 Two other plots make the same comparison with more familiar axes:
 
-- the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of the [standardized residuals](#def-stred),
-  drawn over a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)
-- a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the standardized residuals,
-  drawn over a [normal density](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+- the [empirical CDF](@sds:def-empirical-cdf) of the [standardized residuals](#def-stred),
+  drawn over a [normal](@pds:def-normal) [CDF](@pds:def-cdf)
+- a [density plot](@sds:def-density-plot) of the standardized residuals,
+  drawn over a [normal density](@pds:def-normal)
 
-In both plots, the normal curve has the same mean and the same [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) as the standardized residuals.
+In both plots, the normal curve has the same mean and the same [standard deviation](@sds:def-sample-sd) as the standardized residuals.
 With mean $\smean{\stdresid}$ and standard deviation $\sd{\stdresid}$,
 the normal CDF is:
 

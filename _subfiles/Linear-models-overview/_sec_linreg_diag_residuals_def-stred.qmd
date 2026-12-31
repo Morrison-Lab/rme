@@ -1,5 +1,5 @@
 For an ordinary linear model,
-the estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $i$th residual is
+the estimated [standard deviation](@pds:def-sd) of the $i$th residual is
 
 $$
 \eSD{\resid_i} = \es\sqrt{1-\leverage{ii}}

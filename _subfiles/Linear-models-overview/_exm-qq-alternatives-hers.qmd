@@ -25,19 +25,19 @@ In the [HERS data](hers-linear-models.qmd#sec-multiple-lm-hers), <!-- check-forw
 we regress LDL cholesterol on BMI and age.
 The fit uses `r format(n_hers, big.mark = ",")` women,
 so sampling variation is small,
-and any departure from the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) curve is easier to trust.
+and any departure from the [Gaussian](@pds:def-normal) curve is easier to trust.
 
 @fig-qq-alternatives-hers shows the [standardized residuals](#def-stred) in three ways:
 
-- The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) shows the shape directly:
+- The [kernel density](@sds:def-density-plot) shows the shape directly:
   the peak is left of the Gaussian peak,
   and the right tail is longer than the left tail.
-- The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is close to the Gaussian [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) everywhere.
+- The [empirical CDF](@sds:def-empirical-cdf) is close to the Gaussian [CDF](@pds:def-cdf) everywhere.
   The largest vertical gap is `r round(max_gap, 3)`,
   and the long tail is almost invisible.
-- The [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) shows the tail most clearly.
-  In this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), `r n_tail` [standardized residuals](#def-stred) are larger than 3,
-  and a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) would give about `r round(expected_tail)`.
+- The [QQ plot](@sds:def-qq-plot) shows the tail most clearly.
+  In this [sample](@sds:def-sample), `r n_tail` [standardized residuals](#def-stred) are larger than 3,
+  and a [Gaussian distribution](@pds:def-normal) would give about `r round(expected_tail)`.
 
 ::::{#fig-qq-alternatives-hers}
 
@@ -82,7 +82,7 @@ ggplot(mapping = aes(x = r, y = height)) +
   theme(legend.position = "bottom")
 ```
 
-[Standardized residuals](#def-stred) from a regression of LDL cholesterol on BMI and age in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), compared with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
+[Standardized residuals](#def-stred) from a regression of LDL cholesterol on BMI and age in the HERS [data](@sds:def-data-set), compared with a [Gaussian distribution](@pds:def-normal).
 
 ::::
 :::

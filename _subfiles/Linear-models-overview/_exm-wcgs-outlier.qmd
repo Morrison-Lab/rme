@@ -31,11 +31,11 @@ slope_without <- coef(chol_refit)[["bmi"]]
 @fig-wcgs-outlier plots cholesterol against body mass index
 for `r format(n_men, big.mark = ",")` men in the Western Collaborative Group Study.
 One man's cholesterol was `r wcgs_chol$chol[outlier]` mg/dL.
-The [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) line [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) `r round(fitted(chol_fit)[[outlier]])` mg/dL for his body mass index,
+The [fitted](@sds:def-fitted-model) line [predicts](@pds:def-prediction) `r round(fitted(chol_fit)[[outlier]])` mg/dL for his body mass index,
 and his [externally studentized residual](#def-external-stred) is `r round(chol_t[[outlier]], 1)`.
 
-After a [Bonferroni correction](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni) for testing every man,
-the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for his [residual](#def-resid-fitted) is less than 0.001.
+After a [Bonferroni correction](@sds:def-bonferroni) for testing every man,
+the [p-value](@sds:def-p-value) for his [residual](#def-resid-fitted) is less than 0.001.
 The next largest residual has a corrected p-value of `r round(second_p_adjusted, 3)`.
 
 :::{#fig-wcgs-outlier}
@@ -73,14 +73,14 @@ wcgs_chol |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Cholesterol rises slowly with body mass index among the men in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+Cholesterol rises slowly with body mass index among the men in the WCGS [data](@sds:def-data-set).
 The large red dot is the man with the highest cholesterol.
 :::
 
 This man is an [outlier](#def-lm-outlier),
 but he has little influence on the fit.
-His [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is `r round(h_ratio, 1)` times the mean leverage,
+His [leverage](@sds:def-leverage) is `r round(h_ratio, 1)` times the mean leverage,
 but it is still only `r format(round(outlier_h, 4), scientific = FALSE)`.
 His [Cook's distance](#def-cooks-distance) is `r round(outlier_d, 2)`.
-Leaving him out changes the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) from `r sprintf("%.2f", slope_all)` to `r sprintf("%.2f", slope_without)` mg/dL per kg/m².
+Leaving him out changes the [slope](@sds:def-slr-slope) from `r sprintf("%.2f", slope_all)` to `r sprintf("%.2f", slope_without)` mg/dL per kg/m².
 :::

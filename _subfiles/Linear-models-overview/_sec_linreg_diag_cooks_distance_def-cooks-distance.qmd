@@ -1,7 +1,7 @@
 :::{#def-cooks-distance}
 #### Cook's distance
 
-For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters,
+For [ordinary least squares](@sds:def-ols) with $p$ parameters,
 the **Cook's distance** for observation $i$ is
 
 $$
