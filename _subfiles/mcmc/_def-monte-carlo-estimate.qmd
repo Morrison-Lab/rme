@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces M and m where it uses them -->
+
+::: {#def-monte-carlo-estimate}
+#### Monte Carlo estimate
+
+Let $\iterpoint{\vparam}{1}, \ldots, \iterpoint{\vparam}{M}$ be $M$ [independent](@pds:def-indpt) draws from a [posterior](@sds:def-posterior) $\condp{\vparam}{\vy}$,
+and let $\genfn$ be a function of $\vparam$.
+The **Monte Carlo estimate** of the posterior [expectation](@pds:def-expectation) of $\genfnf{\vparam}$ is the average of $\genfn$ over the draws: <!-- check-term-links: allow: the display gives the average -->
+
+$$
+\Est{\condE{\genfnf{\vparam}}{\vy}} \eqdef \avgto{m}{M} \genfnf{\iterpoint{\vparam}{m}}.
+$$ {#eq-monte-carlo-estimate}
+
+Source: @wikipedia_monte_carlo_method.
+:::

@@ -1,0 +1,65 @@
+::: {#exm-two-state-chain}
+#### A two-state weather chain
+
+Each day is dry or wet.
+A dry day is followed by a dry day with [probability](@pds:def-probability) 0.9.
+A wet day is followed by a dry day with probability 0.5.
+The weather on earlier days changes neither probability,
+so the daily weather is a [Markov chain](#def-markov-chain).
+@fig-two-state-chain shows a [simulation](@sds:def-simulation-study) of the chain.
+
+::: {#fig-two-state-chain}
+
+```{r}
+#| label: two-state-chain
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >-
+#|   Sixty points in two rows, one row for dry days and one for wet days,
+#|   joined in order of the day. Most points are in the dry row, in long
+#|   runs, and the wet runs are short.
+set.seed(7)
+n_days <- 10000
+dry <- logical(n_days)
+for (day in seq(2, n_days)) {
+  was_dry <- dry[day - 1]
+  dry_chance <- if (was_dry) 0.9 else 0.5
+  dry[day] <- stats::runif(1) < dry_chance
+}
+day_numbers <- seq_len(n_days)
+day_label <- "Day"
+weather_label <- "Weather"
+weather_days <- tibble::tibble(
+  day = day_numbers,
+  is_dry = dry
+) |>
+  dplyr::mutate(
+    weather = dplyr::if_else(
+      condition = is_dry,
+      true = "Dry",
+      false = "Wet"
+    )
+  )
+weather_days |>
+  dplyr::filter(day <= 60) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = day,
+    y = weather
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(group = 1),
+    colour = "grey70"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::labs(
+    x = day_label,
+    y = weather_label
+  )
+```
+
+The first 60 days of a simulated weather chain that starts on a wet day.
+
+:::
+
+:::

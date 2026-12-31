@@ -1,0 +1,98 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces M where it uses it -->
+
+::: {#exm-mc-bernoulli}
+#### Monte Carlo posterior summaries for a Bernoulli model
+
+```{r}
+#| include: false
+beta_shapes <- c(56, 37)
+```
+
+The [posterior](@sds:def-posterior) in [the Beta-Bernoulli example](@sds:exm-beta-bernoulli) is $\dBetaf{`r beta_shapes[1]`, `r beta_shapes[2]`}$.
+We take $M = 5{,}000$ [independent](@pds:def-indpt) draws from it.
+@fig-mc-bernoulli compares the draws with the exact [density](@pds:def-pdf).
+Its [histogram](@sds:def-histogram) has 40 bars, rather than the default 30,
+so that each bar is narrow compared with the peak.
+
+::: {#fig-mc-bernoulli}
+
+```{r}
+#| label: mc-bernoulli-draws
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   A histogram of the 5,000 draws, with one peak near 0.6 and almost all
+#|   of its bars between 0.45 and 0.75. The exact Beta density curve follows
+#|   the tops of the bars.
+set.seed(42)
+beta_draws <- stats::rbeta(
+  n = 5000,
+  shape1 = 56,
+  shape2 = 37
+)
+curve_settings <- list(
+  shape1 = 56,
+  shape2 = 37
+)
+probability_label <- "Probability of success"
+density_label <- "Density"
+tibble::tibble(draw = beta_draws) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = draw) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    bins = 40,
+    fill = "grey80",
+    colour = "white"
+  ) +
+  ggplot2::stat_function(
+    fun = stats::dbeta,
+    args = curve_settings,
+    colour = "#0072B2"
+  ) +
+  ggplot2::labs(
+    x = probability_label,
+    y = density_label
+  )
+```
+
+A [histogram](@sds:def-histogram) of 5,000 [independent](@pds:def-indpt) draws from the [posterior](@sds:def-posterior).
+The curve is the exact posterior [density](@pds:def-pdf).
+
+:::
+
+The [Monte Carlo estimates](#def-monte-carlo-estimate) come from the draws alone:
+
+```{r}
+#| label: mc-bernoulli
+#| code-fold: show
+tail_levels <- c(0.025, 0.975)
+exact_limits <- stats::qbeta(
+  p = tail_levels,
+  shape1 = 56,
+  shape2 = 37
+)
+draw_limits <- stats::quantile(
+  x = beta_draws,
+  probs = tail_levels
+)
+exact_mean <- 56 / (56 + 37)
+draw_mean <- mean(beta_draws)
+summary_names <- c("mean", "2.5% quantile", "97.5% quantile")
+exact_values <- c(exact_mean, exact_limits)
+draw_values <- c(draw_mean, draw_limits)
+tibble::tibble(
+  summary = summary_names,
+  exact = exact_values,
+  monte_carlo = draw_values
+)
+```
+
+```{r}
+#| include: false
+gap_sizes <- abs(draw_values - exact_values)
+stopifnot(gap_sizes < 0.005)
+```
+
+Each estimate is within 0.005 of the exact value.
+:::

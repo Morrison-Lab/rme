@@ -1,0 +1,21 @@
+Let $\vparam$ be a [parameter](@sds:def-population-parameter) [vector](@lads:def-column-vector) with [parameter space](@sds:def-parameter-space) $\Paramspace$.
+The normalizing constant of its [posterior](@sds:def-posterior) is the [marginal likelihood](@sds:def-marginal-likelihood):
+
+$$
+\pf{\vy} = \int_{\Paramspace} \condp{\vy}{\vparam} \, \pf{\vparam} \, \diffl \vparam.
+$$ {#eq-posterior-normalizer}
+
+This [integral](@mds:def-riemann-integral) runs over every element of $\vparam$ and typically has no closed form.
+Computing it numerically becomes infeasible as $\vparam$ gets longer
+[@dobson4e, Chapter 13, p. 287].
+
+[MCMC](#def-mcmc) methods avoid the integral.
+They use the posterior only through [ratios](@mds:def-ratio) of its [density](@pds:def-pdf) at two parameter values $\vparam^*$ and $\vparam$.
+The normalizing constant divides both densities,
+so the ratio does not contain it:
+
+$$
+\frac{\condp{\vparam^*}{\vy}}{\condp{\vparam}{\vy}}
+=
+\frac{\condp{\vy}{\vparam^*} \, \pf{\vparam^*}}{\condp{\vy}{\vparam} \, \pf{\vparam}}.
+$$ {#eq-posterior-ratio}

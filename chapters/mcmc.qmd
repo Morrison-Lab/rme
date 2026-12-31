@@ -1,0 +1,96 @@
+---
+title: "Markov Chain Monte Carlo"
+format:
+  html: default
+  revealjs:
+    output-file: mcmc-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: mcmc-handout.pdf
+  docx:
+    output-file: mcmc-handout.docx
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/mcmc/_prose-mcmc-overview.qmd >}}
+
+# Foundations of MCMC {#sec-foundations}
+
+{{< include _subfiles/mcmc/_prose-mcmc-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-mcmc.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-mcmc.qmd >}}
+
+{{< slidebreak >}}
+
+# The normalizing constant {#why-the-normalizing-constant-is-hard-to-compute}
+
+{{< include _subfiles/mcmc/_prose-normalizing-constant.qmd >}}
+
+{{< slidebreak >}}
+
+# Monte Carlo integration {#monte-carlo-integration}
+
+{{< include _subfiles/mcmc/_def-monte-carlo-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-mc-bernoulli.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_prose-monte-carlo.qmd >}}
+
+{{< slidebreak >}}
+
+# Markov chains {#markov-chains}
+
+{{< include _subfiles/mcmc/_def-markov-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-two-state-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-stationary-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-two-state-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-ar1-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-ar1-chain.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exr-ar1-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_sol-ar1-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_thm-ar1-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-ar1-stationary.qmd >}}
+
+{{< slidebreak >}}
+
+# Drawing from the posterior with a Markov chain {#sec-mcmc-target}
+
+{{< include _subfiles/mcmc/_prose-mcmc-target.qmd >}}

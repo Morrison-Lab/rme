@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t and A where it uses them -->
+
+::: {#def-mcmc}
+#### Markov chain Monte Carlo
+
+A **Markov chain Monte Carlo (MCMC)** method for a target [distribution](@pds:def-distribution) $\stationary$ <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable -->
+is a method that generates a [sequence](@mcs:def-sequence) of draws $\iterpoint{\vparam}{1}, \iterpoint{\vparam}{2}, \ldots$
+with two properties:
+
+- The distribution of each draw depends on the draw before it.
+- For every [event](@pds:def-event) $A$, the [probability](@pds:def-probability) that draw $t$ is in $A$ [converges](@mds:def-convergent-sequence) to the probability of $A$ under $\stationary$ as $t$ grows:
+
+$$
+\Prf{\iterpoint{\vparam}{t} \in A} \to \stationary\paren{A}.
+$$ {#eq-mcmc-convergence}
+
+Source: @wikipedia_markov_chain_monte_carlo.
+:::

@@ -1,0 +1,79 @@
+::: {#exm-two-state-stationary}
+#### The long-run share of dry days
+
+Take the weather chain of @exm-two-state-chain.
+Let $\prob_{\text{dry}}$ be the [probability](@pds:def-probability) that today is dry.
+Tomorrow is dry after a dry day or after a wet day,
+so its probability of being dry is
+
+$$
+\ba
+0.9 \, \prob_{\text{dry}} + 0.5 \, (1 - \prob_{\text{dry}})
+&= 0.9 \, \prob_{\text{dry}} + 0.5 - 0.5 \, \prob_{\text{dry}}
+&& \text{(multiply out)}
+\\
+&= 0.5 + 0.4 \, \prob_{\text{dry}}.
+&& \text{(collect terms)}
+\ea
+$$ {#eq-two-state-next}
+
+For a [stationary distribution](#def-stationary-distribution), this probability equals $\prob_{\text{dry}}$ again:
+
+$$
+\prob_{\text{dry}} = 0.5 + 0.4 \, \prob_{\text{dry}}.
+$$ {#eq-two-state-balance}
+
+The only solution is $\prob_{\text{dry}} = 5/6$.
+The stationary distribution gives probability $5/6$ to dry and $1/6$ to wet.
+In @fig-two-state-share, the share of dry days in the simulated chain settles near $5/6$.
+
+::: {#fig-two-state-share}
+
+```{r}
+#| label: two-state-share
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A curve of the share of dry days up to each day, for 10,000 days, on a
+#|   logarithmic day axis. It starts at 0, rises, and swings less and less
+#|   around a dashed horizontal line at five sixths, which it ends on.
+# Uses `weather_days`, made in _exm-two-state-chain.qmd.
+share_label <- "Share of dry days so far"
+day_label <- "Day (log scale)"
+# nolint start: object_usage_linter.
+dry_shares <- weather_days |>
+  dplyr::mutate(
+    dry_so_far = cumsum(is_dry),
+    share = dry_so_far / day
+  )
+# nolint end
+dry_shares |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = day,
+    y = share
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(
+    yintercept = 5 / 6,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(
+    x = day_label,
+    y = share_label
+  )
+```
+
+```{r}
+#| include: false
+last_share <- dplyr::last(dry_shares$share)
+stopifnot(abs(last_share - 5 / 6) < 0.01)
+```
+
+The share of dry days up to each day of the simulated weather chain.
+The dashed line is at $5/6$, the [probability](@pds:def-probability) of a dry day in the [stationary distribution](#def-stationary-distribution).
+
+:::
+
+:::

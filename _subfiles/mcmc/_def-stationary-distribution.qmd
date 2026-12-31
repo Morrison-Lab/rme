@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t where it uses it -->
+
+::: {#def-stationary-distribution}
+#### Stationary distribution
+
+A **stationary distribution** of a [Markov chain](#def-markov-chain) is a [distribution](@pds:def-distribution) $\stationary$ that one step of the chain leaves unchanged.
+For every $t$, it satisfies
+
+$$
+\paren{\iterpoint{\vparam}{t} \sim \stationary} \implies \paren{\iterpoint{\vparam}{t+1} \sim \stationary}.
+$$ {#eq-stationary-distribution}
+
+Sources: @wiktionary_stationary_distribution and @wikipedia_stationary_distribution.
+:::

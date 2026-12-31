@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the chain's definition introduces its noise standard deviation -->
+
+::: {#thm-ar1-stationary}
+#### An autoregressive chain with coefficient between $-1$ and $1$ has a Gaussian stationary distribution
+
+For a [first-order autoregressive chain](#def-ar1-chain) whose [coefficient](@lads:def-lincom-coefficient) is between $-1$ and $1$, that is, $\abs{\arcoef} < 1$,
+the [Gaussian distribution](@pds:def-normal) with mean 0 and this [variance](@pds:def-variance) is a [stationary distribution](#def-stationary-distribution):
+
+$$
+\frac{\sigma^2}{1 - \arcoef^2}.
+$$ {#eq-ar1-stationary}
+
+:::
+
+::: {.proof}
+
+This [result](@mcs:def-result) is the solution to @exr-ar1-stationary.
+
+:::

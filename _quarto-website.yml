@@ -51,6 +51,7 @@ project:
     - chapters/additive-hazards-models.qmd
     - chapters/causal-hazard-contrasts.qmd
     - chapters/parametric-survival-models.qmd
+    - chapters/mcmc.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
     - chapters/appendices-are-prereqs.qmd
@@ -197,6 +198,10 @@ website:
           - text: "Parametric Survival Models"
             href: chapters/parametric-survival-models.qmd
           - text: "---"
+          - text: "Bayesian Computation"
+          - text: "Markov Chain Monte Carlo"
+            href: chapters/mcmc.qmd
+          - text: "---"
           - text: "Review"
           - text: "Midterm 2 Review Session"
             href: chapters/midterm-2-review-session.qmd
@@ -291,6 +296,8 @@ website:
           - chapters/additive-hazards-models.qmd
           - chapters/causal-hazard-contrasts.qmd
           - chapters/parametric-survival-models.qmd
+      - text: "Markov Chain Monte Carlo"
+        href: chapters/mcmc.qmd
       - section: "Review"
         contents:
           - chapters/midterm-2-review-session.qmd

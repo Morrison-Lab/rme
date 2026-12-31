@@ -1,0 +1,63 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t and s where it uses them -->
+
+::: {#exm-ar1-chain}
+#### An autoregressive chain is a Markov chain
+
+@fig-ar1-chain shows a [first-order autoregressive chain](#def-ar1-chain) with $\arcoef = 0.9$ and $\sigma = 1$ that starts at $\iterpoint{\param}{1} = 10$.
+
+::: {#fig-ar1-chain}
+
+```{r}
+#| label: ar1-chain
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A jagged curve of the first 200 draws. It starts at 10, falls toward 0
+#|   within about 20 draws, and then wanders above and below 0, mostly
+#|   between -5 and 5.
+set.seed(11)
+n_draws <- 100000
+carry_over <- 0.9
+chain_values <- numeric(n_draws)
+chain_values[1] <- 10
+for (draw in seq(2, n_draws)) {
+  new_noise <- stats::rnorm(1)
+  chain_values[draw] <- carry_over * chain_values[draw - 1] + new_noise
+}
+draw_numbers <- seq_len(n_draws)
+draw_label <- "Draw number"
+value_label <- "Value"
+chain_draws <- tibble::tibble(
+  draw = draw_numbers,
+  value = chain_values
+)
+chain_draws |>
+  dplyr::filter(draw <= 200) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = draw,
+    y = value
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = draw_label,
+    y = value_label
+  )
+```
+
+The first 200 draws of a [first-order autoregressive chain](#def-ar1-chain) that starts at 10.
+
+:::
+
+Suppose that draw $t$ has the value $s$.
+Then draw $t + 1$ is $0.9 \, s$ plus a [noise](@sds:def-noise) term that is [independent](@pds:def-indpt) of draws 1 to $t$.
+Its [conditional distribution](@pds:def-cond-distribution) given all of those draws is
+
+$$
+\ndist{0.9 \, s, 1}.
+$$ {#eq-ar1-next-draw}
+
+It depends on the current value $s$ alone,
+so the chain is a [Markov chain](#def-markov-chain).
+Unlike the weather in @exm-two-state-chain, its value can be any [real number](@mcs:def-real-numbers).
+:::
