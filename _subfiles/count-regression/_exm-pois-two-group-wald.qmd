@@ -3,10 +3,10 @@
 
 <!-- no-figure: the example is a short calculation from two fitted coefficients -->
 
-To test $H_0: \b_1 = 0$
-(equal event rates in the two cohorts of @exm-pois-two-group-mle),
-use $\eb_1 \approx 0.693$ and $\ese{\eb_1} \approx 0.387$
-from @exm-pois-two-group-ci:
+Let us use a [Wald test](@sds:def-wald-test) of the [null hypothesis](@sds:def-null-hypothesis) that the two cohorts of @exm-pois-two-group-mle have equal [event rates](@pds:def-event-rate),
+which says that $\b_1 = 0$.
+@exm-pois-two-group-ci gives $\eb_1 \approx 0.693$ and $\ese{\eb_1} \approx 0.387$,
+so the [Wald statistic](@sds:def-wald-test) is:
 
 $$
 \ba
@@ -20,11 +20,25 @@ z
 \ea
 $$ {#eq-pois-two-group-wald}
 
-The two-sided $p$-value is
-$2 \cdot \Prf{Z > 1.79} \approx 0.074$,
-where $Z$ has a standard Gaussian distribution,
-so at the 5% level these data do not reject equal rates.
-That conclusion agrees with the 95% confidence interval for the rate ratio in @exm-pois-two-group-ci,
-which includes 1.
+Let $Z$ have a [standard Gaussian distribution](@pds:def-std-normal).
+The two-sided [p-value](@sds:def-p-value) is:
+
+$$
+2 \cdot \Prf{Z > 1.79} \approx 0.073
+$$ {#eq-pois-two-group-wald-p}
+
+At the 5% [level](@sds:def-significance-level), these [data](@sds:def-data-set) do not reject equal [event rates](@pds:def-event-rate).
+The 95% [confidence interval](@sds:def-confidence-interval) for the [rate ratio](@sds:def-rate-ratio) in @exm-pois-two-group-ci agrees,
+because it includes 1.
+
+R reports the same [statistic](@sds:def-wald-test) and p-value:
+
+```{r}
+#| label: two-cohort-wald
+#| code-fold: show
+fit_two_cohorts |>
+  broom::tidy() |>
+  dplyr::filter(term == "exposed")
+```
 
 :::

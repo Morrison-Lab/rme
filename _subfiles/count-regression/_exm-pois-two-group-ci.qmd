@@ -4,8 +4,8 @@
 <!-- no-figure: the example is a hand calculation of one interval, which R then repeats -->
 
 In @exm-pois-two-group-mle,
-$D_0 = 12$, $D_1 = 15$, and $\eb_1 = \logf{2} \approx 0.693$.
-By @thm-pois-two-group-se:
+the cohorts have $D_0 = 12$ and $D_1 = 15$ [events](@pds:def-event), and $\eb_1 = \logf{2} \approx 0.693$.
+According to @thm-pois-two-group-se, the [estimated standard error](@sds:def-estimated-standard-error) of $\eb_1$ is:
 
 $$
 \ba
@@ -21,7 +21,7 @@ $$
 \ea
 $$ {#eq-exm-pois-two-group-se}
 
-The Wald 95% confidence interval for $\b_1$ is then
+The 95% [Wald confidence interval](@sds:def-wald-ci) for $\b_1$ is:
 
 $$
 \ba
@@ -35,15 +35,19 @@ $$
 \ea
 $$ {#eq-exm-pois-two-group-ci}
 
-and exponentiating both endpoints gives a 95% confidence interval
-for the rate ratio of
-$\sb{\expf{-0.066}, \expf{1.452}} \approx \sb{0.94, 4.27}$.
-The point estimate doubles the rate,
-but with only 27 events in total the interval still includes 1.
+[Exponentiating](@mds:def-exponential-function) both [endpoints](@mcs:def-interval) gives a 95% [confidence interval](@sds:def-confidence-interval)
+for the [rate ratio](@sds:def-rate-ratio):
 
-R's `confint.default()`,
-which computes Wald intervals from the observed information,
-reproduces this interval:
+$$
+\sb{\expf{-0.066}, \expf{1.452}} \approx \sb{0.94, 4.27}
+$$ {#eq-exm-pois-two-group-rr-ci}
+
+The [estimated](@sds:def-estimate) [event rate](@pds:def-event-rate) in the exposed cohort is twice the [event rate](@pds:def-event-rate) in the unexposed cohort.
+The two cohorts have only 27 events,
+and the [interval](@mcs:def-interval) includes 1.
+
+R's `confint.default()` computes [Wald intervals](@sds:def-wald-ci) from the [observed information](@sds:def-oinf),
+and gives the same interval:
 
 ```{r}
 #| code-fold: show
