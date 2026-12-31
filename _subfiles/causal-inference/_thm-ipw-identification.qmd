@@ -28,25 +28,25 @@ $$
 &\E{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}
 \\
 &= \E{\condE{\frac{\indicp{\Trtvar = a} \, \Outvar}{\condPr{\Trtvar = a}{\vec{L}}}}{\vec{L}}}
-&& \text{(law of total expectation)}
+\\ &\quad \text{(law of total expectation)}
 \\
 &= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(the denominator is fixed, given $\vec{L}$)}
+\\ &\quad \text{(the denominator is fixed, given $\vec{L}$)}
 \\
 &= \E{\frac{\condE{\indicp{\Trtvar = a} \, \Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(consistency)}
+\\ &\quad \text{(consistency)}
 \\
 &= \E{\frac{\condE{\indicp{\Trtvar = a}}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(exchangeability given $\vec{L}$)}
+\\ &\quad \text{(exchangeability given $\vec{L}$)}
 \\
 &= \E{\frac{\condPr{\Trtvar = a}{\vec{L}} \, \condE{\Outvar(a)}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(mean of an indicator)}
+\\ &\quad \text{(mean of an indicator)}
 \\
 &= \E{\condE{\Outvar(a)}{\vec{L}}}
-&& \text{(a probability divided by itself is 1)}
+\\ &\quad \text{(a probability divided by itself is 1)}
 \\
 &= \E{\Outvar(a)}
-&& \text{(law of total expectation)}
+\\ &\quad \text{(law of total expectation)}
 \ea
 $$ {#eq-ipw-identification-steps}
 

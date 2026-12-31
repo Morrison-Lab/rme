@@ -24,19 +24,19 @@ $$
 &\E{\frac{\indicp{\Trtvar = a} \, \indicp{\vec{L} = \vec{l}}}{\condPr{\Trtvar = a}{\vec{L}}}}
 \\
 &= \E{\condE{\frac{\indicp{\Trtvar = a} \, \indicp{\vec{L} = \vec{l}}}{\condPr{\Trtvar = a}{\vec{L}}}}{\vec{L}}}
-&& \text{(law of total expectation)}
+\\ &\quad \text{(law of total expectation)}
 \\
 &= \E{\frac{\indicp{\vec{L} = \vec{l}} \, \condE{\indicp{\Trtvar = a}}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{($\vec{L}$ is known, given itself)}
+\\ &\quad \text{($\vec{L}$ is known, given itself)}
 \\
 &= \E{\frac{\indicp{\vec{L} = \vec{l}} \, \condPr{\Trtvar = a}{\vec{L}}}{\condPr{\Trtvar = a}{\vec{L}}}}
-&& \text{(mean of an indicator)}
+\\ &\quad \text{(mean of an indicator)}
 \\
 &= \E{\indicp{\vec{L} = \vec{l}}}
-&& \text{(a probability divided by itself is 1)}
+\\ &\quad \text{(a probability divided by itself is 1)}
 \\
 &= \Prf{\vec{L} = \vec{l}}
-&& \text{(mean of an indicator)}
+\\ &\quad \text{(mean of an indicator)}
 \ea
 $$ {#eq-prf-pseudo-population-balance}
 

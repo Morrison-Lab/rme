@@ -25,7 +25,8 @@ Then, for $a = 0$ and for $a = 1$,
 
 $$
 \ba
-\condPr{Z = z}{T \ge t, A = a}
+&\condPr{Z = z}{T \ge t, A = a}
+\\
 &= \frac{\condPr{Z = z}{A = a} \, \condPr{T \ge t}{A = a, Z = z}}
 {\sumto{k}{K} \condPr{Z = k}{A = a} \, \condPr{T \ge t}{A = a, Z = k}}
 \\ &\quad \text{(Bayes' theorem)}
