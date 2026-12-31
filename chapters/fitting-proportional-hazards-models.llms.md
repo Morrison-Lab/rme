@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -178,7 +178,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 > - ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$ is the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at $t_i$;
 > - ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}$ is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) of subject $k$.
 >
-> The **partial likelihood contribution** of time $t_i$ is the risk score of the subject who has the event then, divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[2, p. 257\]](#ref-klein2003survival):
+> The **partial likelihood contribution** of time $t_i$ is the risk score of the subject who has the event then, divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[2, p. 257\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
 > \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
@@ -210,7 +210,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 >
 > **Definition 1.2 (Partial likelihood, Cox partial likelihood)**
 >
-> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
+> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > \tag{1.5}$$
@@ -353,7 +353,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 > >
 > > Table 1.2: [Estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of age, its [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error), and the largest [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik), for two ways to record the time
 >
-> Both ways to record the time give the same numbers in [Table 1.2](#tbl-ph-order-only), as [Theorem 1.1](#thm-ph-order-only) says: the ranks keep the women in the order of their follow-up times. Kleinbaum and Klein make the same comparison with two small data sets [\[3, p. 130\]](#ref-kleinbaum2012survival).
+> Both ways to record the time give the same numbers in [Table 1.2](#tbl-ph-order-only), as [Theorem 1.1](#thm-ph-order-only) says: the ranks keep the women in the order of their follow-up times. Kleinbaum and Klein make the same comparison with two small data sets [\[3, p. 130\]](#ref-kleinbaum2012survival).
 >
 > A [parametric survival model](../chapters/parametric-survival-models.llms.md) uses the lengths of the times too, so in general it gives two different [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 
@@ -363,7 +363,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > **Definition 1.3 (First-order interval failure probability)**
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of subject $j$. The **first-order interval failure probability** of subject $j$ at time $\tau$ is the subject’s [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) at $\tau$ times the width $\Delta t$ of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) [\[2, p. 27\]](#ref-klein2003survival):
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of subject $j$. The **first-order interval failure probability** of subject $j$ at time $\tau$ is the subject’s [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) at $\tau$ times the width $\Delta t$ of the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) [\[2, p. 27\]](#ref-klein2003survival):
 >
 > $$q^*_j(\tau) \stackrel{\text{def}}{=}{{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\,\Delta t
 > \tag{1.10}$$
@@ -396,7 +396,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> *Proof*. The [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) per unit of time [\[2, p. 27\]](#ref-klein2003survival):
+> *Proof*. The [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) per unit of time [\[2, p. 27\]](#ref-klein2003survival):
 >
 > $$\begin{aligned}
 > {{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
@@ -473,7 +473,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > **Lemma 1.2 (The survival function at a grid time is a product over the grid intervals)** Suppose that $T_j$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring). Divide time into [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of width $\Delta t$, starting at time 0. Let $q_j(\tau)$ be the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject $j$ for the interval that starts at $\tau$. Then the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at a start time $t$ is the product of the [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of surviving each earlier interval:
 >
-> $${\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} = \prod_{{\mathopen{}\left\{\tau:\ \tau < t\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}
+> $${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}} = \prod_{{\mathopen{}\left\{\tau:\ \tau < t\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.16}$$
 
 > **NOTE:**
@@ -483,37 +483,40 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > $$\begin{aligned}
 > 1 - q_j(\tau_l)
 > &= 1 - {{\Pr\mathopen{}\left(T_j \in [\tau_l,\, \tau_{l+1}) \mid j \in {\mathcal{R}\mathopen{}\left(\tau_l\right)\mathclose{}}\right)\mathclose{}}}
-> && \text{(definition of } q_j \text{)}
+> \\ &\quad \text{(definition of } q_j \text{)}
 > \\
 > &= 1 - {{\Pr\mathopen{}\left(T_j \in [\tau_l,\, \tau_{l+1}) \mid T_j \ge \tau_l\right)\mathclose{}}}
-> && \text{(non-informative censoring)}
+> \\ &\quad \text{(non-informative censoring)}
 > \\
 > &= {{\Pr\mathopen{}\left(T_j \ge \tau_{l+1} \mid T_j \ge \tau_l\right)\mathclose{}}}
-> && \text{(complement rule)}
+> \\ &\quad \text{(complement rule)}
 > \\
 > &= {{\Pr\mathopen{}\left(T_j > \tau_{l+1} \mid T_j > \tau_l\right)\mathclose{}}}
-> && \text{(} T_j \text{ is continuous)}
+> \\ &\quad \text{(} T_j \text{ is continuous)}
 > \\
-> &= \frac{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-> && \text{(conditional survival)}
+> &= \frac{{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+> \\ &\quad \text{(conditional survival)}
 > \end{aligned}
 > \tag{1.17}$$
 >
 > The last step uses the [ratio formula for conditional survival](../chapters/nonparametric-survival-analysis.llms.md#lem-cond-surv-ratio). Multiply these factors over all $m$ intervals:
 >
 > $$\begin{aligned}
-> \prod_{l=0}^{m-1} {\mathopen{}\left(1 - q_j(\tau_l)\right)\mathclose{}}
-> &= \prod_{l=0}^{m-1} \frac{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-> && \text{(each factor is a ratio)}
+> \prod_{l=0}^{m-1} \mathopen{}\left(1 - q_j(\tau_l)\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> &= \prod_{l=0}^{m-1} \frac{{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+> \\ &\quad \text{(each factor is a ratio)}
 > \\
-> &= \frac{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-> && \text{(cancel the terms in between)}
+> &= \frac{{{\mathbb{S}\mathopen{}\left(\tau_1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}} \cdots \frac{{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_{m-1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+> \\ &\quad \text{(write out the product)}
 > \\
-> &= \frac{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-> && \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+> &= \frac{{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+> \\ &\quad \text{(divide by the terms in between)}
 > \\
-> &= {\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
-> && \text{(survival past time 0 is certain)}
+> &= \frac{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+> \\ &\quad \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+> \\
+> &= {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
+> \\ &\quad \text{(survival past time 0 is certain)}
 > \end{aligned}
 > \tag{1.18}$$
 
@@ -589,7 +592,7 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 
 > **NOTE:**
 >
-> **Lemma 1.3 (The likelihood of censored data is a product of survival and hazard values)** For each of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) subjects, let $Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}$ be the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}$ be the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of an observed failure. Suppose that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring), given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$. Leave out the factors that depend only on the times $C_j$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is a product with one value of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each subject and one value of the [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) for each observed failure [\[2, p. 77\]](#ref-klein2003survival):
+> **Lemma 1.3 (The likelihood of censored data is a product of survival and hazard values)** For each of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) subjects, let $Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}$ be the [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}$ be the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of an observed failure. Suppose that [censoring is non-informative](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring), given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$. Leave out the factors that depend only on the times $C_j$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is a product with one value of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for each subject and one value of the [conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) for each observed failure [\[2, p. 77\]](#ref-klein2003survival):
 >
 > $$\mathcal{L}= \prod_{j=1}^{n} {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
 > \tag{1.21}$$
@@ -689,20 +692,20 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 >
 > $$\begin{aligned}
 > \mathcal{L}
-> &= \prod_{j=1}^{n} {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
+> &= \prod_{j=1}^{n} {{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
 > && \text{(censored-data likelihood)}
 > \\
-> &= \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
+> &= \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > && \text{(survival over the grid)}
 > \\
-> &\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} \mathopen{}\left(\frac{q_j(Y_j)}{\Delta t}\right)\mathclose{}^{D_j}
+> &\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} \mathopen{}\left(\frac{q_j(Y_j)}{\Delta t}\right)\mathclose{}^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > && \text{(first-order approximation)}
 > \end{aligned}
 > \tag{1.30}$$
 >
 > Leave out the factors of $\Delta t$:
 >
-> $$\mathcal{L}\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} q_j(Y_j)^{D_j}
+> $$\mathcal{L}\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau < Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} q_j(Y_j)^{D_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.31}$$
 >
 > Now match these factors to the [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval).
@@ -720,10 +723,10 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > q_j(\tau), & j \text{ fails in the interval}\\
 > 1 - q_j(\tau), & \text{otherwise}
 > \end{cases}
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
 > \\
 > &= \prod_{{\mathopen{}\left\{\tau:\ \tau \le t_{\max}\right\}\mathclose{}}} \mathcal{L}_\tau
-> && \text{(definition of } \mathcal{L}_\tau \text{)}
+> \\ &\quad \text{(definition of } \mathcal{L}_\tau \text{)}
 > \end{aligned}
 > \tag{1.32}$$
 
@@ -900,12 +903,12 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > *Proof*. Exactly one subject fails when some member $k$ of the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) fails and no other member does. The [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) for different $k$ are [disjoint](https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive), so their [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) add:
 >
 > $${{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
-> = \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}}
+> = \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.44}$$
 >
 > The products use the [conditional independence](https://morrison-lab.github.io/pds/independence.html#def-cind). In [Equation 1.38](#eq-ph-single-subj), each $q_m(t_i)$ is approximately a multiple of $\Delta t$. The probability that no other member fails is therefore close to 1:
 >
-> $$\prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} = 1 - {O\mathopen{}\left(\Delta t\right)\mathclose{}}
+> $$\prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} = 1 - {O\mathopen{}\left(\Delta t\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.45}$$
 >
 > Replace each of these products by 1:
@@ -913,16 +916,16 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 > &\approx \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i)
-> && \text{(products close to 1)}
+> \\ &\quad \text{(products close to 1)}
 > \\
 > &\approx \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}
-> && \text{(single-subject failure probability)}
+> \\ &\quad \text{(single-subject failure probability)}
 > \\
 > &= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}} \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}
-> && \text{(factor out the shared factor)}
+> \\ &\quad \text{(factor out the shared factor)}
 > \\
 > &= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}
-> && \text{(definition of } S_i \text{)}
+> \\ &\quad \text{(definition of } S_i \text{)}
 > \end{aligned}
 > \tag{1.46}$$
 >
@@ -1020,13 +1023,13 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A_i \mid N_4 = 1,\, {\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}
 > &= \frac{{{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_4 = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(N_4 = 1 \mid{\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}}
-> && \text{(divide by the "whether" factor)}
+> \\ &\quad \text{(divide by the "whether" factor)}
 > \\
 > &\approx \frac{0.10}{0.30}
-> && \text{(substitute the values)}
+> \\ &\quad \text{(substitute the values)}
 > \\
 > &= \frac{1}{3}
-> && \text{(simplify)}
+> \\ &\quad \text{(simplify)}
 > \end{aligned}
 > \tag{1.50}$$
 
@@ -1043,14 +1046,14 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
-> &= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(independence)}
+> &= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --> <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(independence)}
 > \\
 > &\approx q_{(i)}(t_i) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(close to 1)}
+> \\ &\quad \text{(close to 1)}
 > \\
 > &\approx {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(single-subject failure probability)}
+> \\ &\quad \text{(single-subject failure probability)}
 > \end{aligned}
 > \tag{1.52}$$
 >
@@ -1061,16 +1064,16 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A_i \mid N_{t_i} = 1,\, {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 > &= \frac{{{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}}
-> && \text{(divide by "whether")}
+> \\ &\quad \text{(divide by "whether")}
 > \\
 > &\approx \frac{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(substitute both factors)}
+> \\ &\quad \text{(substitute both factors)}
 > \\
 > &= \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(cancel the shared factor)}
+> \\ &\quad \text{(divide by the shared factor)}
 > \\
 > &= \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> && \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> \\ &\quad \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 > \end{aligned}
 > \tag{1.53}$$
 >
@@ -1110,7 +1113,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > $$\mathcal{L}\approx \underbrace{\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{\text{kept}}
 > \cdot
 > \underbrace{\mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{}
-> \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} {\mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}}\right]\mathclose{}}_{\text{dropped}}
+> \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} \mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}\right]\mathclose{}}_{\text{dropped}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.55}$$
 
 > **NOTE:**
@@ -1119,7 +1122,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > $$\begin{aligned}
 > \mathcal{L}_{t_i}
-> &= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+> &= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --> <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > && \text{(one failure)}
 > \\
 > &= {{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
@@ -1133,11 +1136,11 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > \end{aligned}
 > \tag{1.56}$$
 >
-> The third step uses [Lemma 1.7](#lem-ph-event-chain-rule). The fourth step uses [Lemma 1.8](#lem-ph-which-subject) and [Lemma 1.6](#lem-ph-whether-failure). Klein and Moeschberger form the same [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of probabilities [\[2, p. 257\]](#ref-klein2003survival).
+> The third step uses [Lemma 1.7](#lem-ph-event-chain-rule). The fourth step uses [Lemma 1.8](#lem-ph-which-subject) and [Lemma 1.6](#lem-ph-whether-failure). Klein and Moeschberger form the same [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of probabilities [\[2, p. 257\]](#ref-klein2003survival).
 >
 > An interval with no failure has one factor for each survivor:
 >
-> $$\mathcal{L}_\tau = \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} {\mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}}
+> $$\mathcal{L}_\tau = \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} \mathopen{}\left(1 - q_m(\tau)\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{1.57}$$
 >
 > Now separate the $K$ intervals with a failure from the others:
@@ -1145,19 +1148,19 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > $$\begin{aligned}
 > \mathcal{L}
 > &\approx \prod_{{\mathopen{}\left\{\tau:\ \tau \le t_{\max}\right\}\mathclose{}}} \mathcal{L}_\tau
-> && \text{(product over intervals)}
+> \\ &\quad \text{(product over intervals)}
 > \\
 > &= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}_{t_i}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-> && \text{(separate the intervals)}
+> \\ &\quad \text{(separate the intervals)}
 > \\
 > &\approx \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-> && \text{(substitute } \mathcal{L}_{t_i} \text{)}
+> \\ &\quad \text{(substitute } \mathcal{L}_{t_i} \text{)}
 > \\
 > &= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right]\mathclose{} \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-> && \text{(split the product)}
+> \\ &\quad \text{(split the product)}
 > \\
 > &= \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-> && \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> \\ &\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 > \end{aligned}
 > \tag{1.58}$$
 >
@@ -1180,7 +1183,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 
 > **NOTE:**
 >
-> *Remark 1.6* (The partial likelihood is not an ordinary likelihood). The [partial likelihood](#def-ph-partial-lik) is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at one failure time depends on who failed or was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) earlier. Inference still treats the partial likelihood “as a usual [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)” [\[2, p. 253\]](#ref-klein2003survival). With many subjects, the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) it have an approximate [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[2, p. 254\]](#ref-klein2003survival).
+> *Remark 1.6* (The partial likelihood is not an ordinary likelihood). The [partial likelihood](#def-ph-partial-lik) is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at one failure time depends on who failed or was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) earlier. Inference still treats the partial likelihood “as a usual [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)” [\[2, p. 253\]](#ref-klein2003survival). With many subjects, the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) it have an approximate [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[2, p. 254\]](#ref-klein2003survival).
 
 We maximize this partial likelihood numerically with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (which determines $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and $\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$). When there are tied event times some adjustments are needed, but the likelihood is similar. The [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) never enters, so we obtain $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ without [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${{\mathbb{h}}_0}$.
 
@@ -1196,7 +1199,7 @@ We maximize this partial likelihood numerically with respect to $\mathord{\smash
 > - ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$ is the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at $t_i$, the subjects still [under observation](../chapters/nonparametric-survival-analysis.llms.md#def-delayed-entry-risk-set) just before $t_i$;
 > - ${\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}$ is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) of subject $k$ at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$.
 >
-> The **Breslow estimator**, also called **Breslow’s estimator**, is the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ that adds up, over the event times up to and including $t$, the number of events divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[2, p. 283\]](#ref-klein2003survival):
+> The **Breslow estimator**, also called **Breslow’s estimator**, is the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) ${{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}$ that adds up, over the event times up to and including $t$, the number of events divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[2, p. 283\]](#ref-klein2003survival):
 >
 > $${{\color{teal}{{{\hat{{\mathbb{H}}}_0}\mathopen{}\left(t\right)\mathclose{}}}}} \stackrel{\text{def}}{=}
 > \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
@@ -1603,7 +1606,7 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > \end{aligned}
 > \tag{1.83}$$
 >
-> Klein and Moeschberger give this [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) and cite Johansen for it [\[2, p. 258\]](#ref-klein2003survival), [\[5\]](#ref-johansen1983extension).
+> Klein and Moeschberger give this [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation) and cite Johansen for it [\[2, p. 258\]](#ref-klein2003survival), [\[5\]](#ref-johansen1983extension).
 
 > **NOTE:**
 >
@@ -1625,7 +1628,7 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 
 > **NOTE:**
 >
-> *Remark 1.8* (Connection to the definition). At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, [Equation 1.82](#eq-breslow-maximizes) is the [Breslow estimator](#def-breslow-baseline-cuhaz-est) with one [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at each time, $d_i = 1$. With tied event times, the definition has the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) $d_i$ in the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) instead of 1 [\[2, p. 283\]](#ref-klein2003survival).
+> *Remark 1.8* (Connection to the definition). At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, [Equation 1.82](#eq-breslow-maximizes) is the [Breslow estimator](#def-breslow-baseline-cuhaz-est) with one [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at each time, $d_i = 1$. With tied event times, the definition has the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) $d_i$ in the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) instead of 1 [\[2, p. 283\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
@@ -2556,9 +2559,15 @@ The [Cox partial likelihood](#def-ph-partial-lik) assumes that no two subjects f
 >
 > *Remark 4.2* (Breslow’s partial likelihood merges tied subjects into one). The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) in [Equation 4.1](#eq-breslow-ties) is also the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) of one artificial subject, whose [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) are the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i = \sum_{j \in D_i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j$ over the tied subjects:
 >
-> $$\prod_{j \in D_i} {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> = {\operatorname{exp}\mathopen{}\left\{\sum_{j \in D_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> = {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> $$\begin{aligned}
+> \prod_{j \in D_i} {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> &= {\operatorname{exp}\mathopen{}\left\{\sum_{j \in D_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \\ &\quad \text{(multiply the exponentials)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{{\mathopen{}\left(\sum_{j \in D_i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \\ &\quad \text{(factor out the coefficients)}
+> \\ &= {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+> \\ &\quad \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i \text{)}
+> \end{aligned}
 > \tag{4.3}$$
 
 > **NOTE:**

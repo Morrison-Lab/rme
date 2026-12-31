@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -146,7 +146,7 @@ This section finds the [distribution](https://morrison-lab.github.io/pds/random-
 > $${\mathcal{I}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} = \frac{1}{\sigma^2} \underbrace{{\mathbf{X}}^{\top} \mathbf{X}}_{p \times p}
 > \tag{1.1}$$
 >
-> [\[1, p. 85\]](#ref-dobson4e)
+> [\[1, p. 85\]](#ref-dobson4e)
 
 > **NOTE:**
 >
@@ -210,7 +210,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} = \sigma^2\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{p \times p}
 > \tag{1.6}$$
 >
-> These results are exact for every [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), not large-sample approximations [\[1, pp. 85–86\]](#ref-dobson4e).
+> These results are exact for every [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), not large-sample approximations [\[1, pp. 85–86\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -221,19 +221,19 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}}
 > &= \underbrace{\mathbf{A}}_{p \times n} \underbrace{{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}}}_{n\times 1}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\
 > &= \mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{{\mathbf{X}}^{\top}}\right)\mathclose{} \mathopen{}\left(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> && \text{(substitute } \mathbf{A} \text{ and } {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}} \text{)}
+> \\ &\quad \text{(substitute } \mathbf{A} \text{ and } {{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}} \mid\mathbf{X}\right]\mathclose{}}} \text{)}
 > \\
 > &= {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(regroup the factors)}
+> \\ &\quad \text{(regroup the factors)}
 > \\
 > &= \underbrace{\mathbb{I}_{p}}_{p \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{p \times 1}
-> && \text{(a matrix inverse times the matrix is the identity)}
+> \\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(identity matrix)}
+> \\ &\quad \text{(identity matrix)}
 > \end{aligned}
 > \tag{1.7}$$
 >
@@ -244,28 +244,28 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > &= \underbrace{\mathbf{A}}_{p \times n}
 > \underbrace{{\operatorname{Cov}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid\mathbf{X}\right)\mathclose{}}}_{n\times n}
 > \underbrace{{\mathbf{A}}^{\top}}_{n\times p}
-> && \text{(covariance of a linear transformation)}
+> \\ &\quad \text{(covariance of a linear transformation)}
 > \\
 > &= \mathbf{A} \mathopen{}\left(\sigma^2\mathbb{I}_{n}\right)\mathclose{} {\mathbf{A}}^{\top}
-> && \text{(substitute } {\operatorname{Cov}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid\mathbf{X}\right)\mathclose{}} \text{)}
+> \\ &\quad \text{(substitute } {\operatorname{Cov}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\mid\mathbf{X}\right)\mathclose{}} \text{)}
 > \\
 > &= \sigma^2\mathbf{A} \mathbb{I}_{n} {\mathbf{A}}^{\top}
-> && \text{(move the scalar } \sigma^2\text{ to the front)}
+> \\ &\quad \text{(move the scalar } \sigma^2\text{ to the front)}
 > \\
 > &= \sigma^2\mathbf{A} {\mathbf{A}}^{\top}
-> && \text{(multiplying by } \mathbb{I}_{n} \text{ changes nothing)}
+> \\ &\quad \text{(multiplying by } \mathbb{I}_{n} \text{ changes nothing)}
 > \\
 > &= \sigma^2\mathopen{}\left({\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}{{\mathbf{X}}^{\top}}\right)\mathclose{} \mathopen{}\left(\mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}
-> && \text{(substitute } \mathbf{A} \text{ and } {\mathbf{A}}^{\top} \text{)}
+> \\ &\quad \text{(substitute } \mathbf{A} \text{ and } {\mathbf{A}}^{\top} \text{)}
 > \\
 > &= \sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}
-> && \text{(regroup the factors)}
+> \\ &\quad \text{(regroup the factors)}
 > \\
 > &= \sigma^2\mathbb{I}_{p} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}
-> && \text{(a matrix inverse times the matrix is the identity)}
+> \\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 > \\
 > &= \sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}
-> && \text{(identity matrix)}
+> \\ &\quad \text{(identity matrix)}
 > \end{aligned}
 > \tag{1.8}$$
 
@@ -279,7 +279,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > bw_x <- model.matrix(bw_lm2)
 > bw_vcov_by_hand <- sigma(bw_lm2)^2 * solve(crossprod(bw_x))
 > max(abs(bw_vcov_by_hand - vcov(bw_lm2)))
-> #> [1] 2.65427e-08
+> #> [1] 3.31085e-07
 > ```
 >
 > The largest difference between the two matrices is zero, up to floating-point rounding error.
@@ -318,7 +318,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > $${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} = {\mathopen{}\left({\mathcal{I}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}\right)\mathclose{}}^{-1}
 > \tag{1.9}$$
 >
-> [\[1, p. 86\]](#ref-dobson4e)
+> [\[1, p. 86\]](#ref-dobson4e)
 
 > **NOTE:**
 >
@@ -362,7 +362,7 @@ For [Gaussian linear regression](../chapters/Linear-models-overview.llms.md#def-
 > $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\sim \operatorname{N}_p\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{}
 > \tag{1.12}$$
 >
-> [\[1, p. 86\]](#ref-dobson4e)
+> [\[1, p. 86\]](#ref-dobson4e)
 
 > **NOTE:**
 >
@@ -863,7 +863,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 >
 > *Solution 1.1*. According to [Theorem 1.2](#thm-ols-mean-cov), $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so $\hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is centered at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} = \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. It is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [estimated coefficients](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), which are jointly [Gaussian](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn), so it is also [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
 >
-> Dividing its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) by its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) gives a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with a $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist) [\[2, p. 56\]](#ref-dunn2018generalized):
+> Dividing its [error](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) by its [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) gives a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with a $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist) [\[2, p. 56\]](#ref-dunn2018generalized):
 >
 > $$\frac{{\mathopen{}\left(\hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}} \sim t_{n- p}
 > \tag{1.21}$$
@@ -1201,36 +1201,36 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 > \begin{pmatrix}1 & a\end{pmatrix}
 > \begin{pmatrix}\sum_{i=1}^na_i^2 & -n{\bar{a}} \\ -n{\bar{a}} & n\end{pmatrix}
 > \begin{pmatrix}1 \\ a\end{pmatrix}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \frac{1}{n\, S_{AA}}
 > \begin{pmatrix}1 & a\end{pmatrix}
 > \begin{pmatrix}\sum_{i=1}^na_i^2 - n{\bar{a}}a \\ -n{\bar{a}} + na\end{pmatrix}
-> && \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\ &\quad \text{(multiply the matrix by } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \\
 > &= \frac{\sum_{i=1}^na_i^2 - n{\bar{a}}a + a\mathopen{}\left(-n{\bar{a}} + na\right)\mathclose{}}{n\, S_{AA}}
-> && \text{(multiply by } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \text{)}
+> \\ &\quad \text{(multiply by } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \text{)}
 > \\
 > &= \frac{\sum_{i=1}^na_i^2 - n{\bar{a}}a - n{\bar{a}}a + na^2}{n\, S_{AA}}
-> && \text{(distribute } a \text{)}
+> \\ &\quad \text{(distribute } a \text{)}
 > \\
 > &= \frac{\sum_{i=1}^na_i^2 - 2n{\bar{a}}a + na^2}{n\, S_{AA}}
-> && \text{(combine like terms)}
+> \\ &\quad \text{(combine like terms)}
 > \\
 > &= \frac{S_{AA} + n{\bar{a}}^2 - 2n{\bar{a}}a + na^2}{n\, S_{AA}}
-> && \text{(substitute } \textstyle\sum_{i=1}^na_i^2 \text{)}
+> \\ &\quad \text{(substitute } \textstyle\sum_{i=1}^na_i^2 \text{)}
 > \\
 > &= \frac{S_{AA} + n\mathopen{}\left(a^2 - 2{\bar{a}}a + {\bar{a}}^2\right)\mathclose{}}{n\, S_{AA}}
-> && \text{(factor out } n\text{)}
+> \\ &\quad \text{(factor out } n\text{)}
 > \\
 > &= \frac{S_{AA} + n{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{n\, S_{AA}}
-> && \text{(square of a difference)}
+> \\ &\quad \text{(square of a difference)}
 > \\
 > &= \frac{S_{AA}}{n\, S_{AA}} + \frac{n{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{n\, S_{AA}}
-> && \text{(split the fraction)}
+> \\ &\quad \text{(split the fraction)}
 > \\
 > &= \frac{1}{n} + \frac{{\mathopen{}\left(a - {\bar{a}}\right)\mathclose{}}^{2}}{S_{AA}}
-> && \text{(cancel)}
+> \\ &\quad \text{(simplify each fraction)}
 > \end{aligned}
 > \tag{1.37}$$
 >
@@ -1899,34 +1899,34 @@ See Hogg et al. [\[4\]](#ref-hoggtanis2015) §7.6 (p. 340).
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(Y^* - \hat{Y}^* \mid\mathbf{X}\right)\mathclose{}}}
 > &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(split the prediction error)}
+> \\ &\quad \text{(split the prediction error)}
 > \\
 > &= {{\operatorname{Var}\mathopen{}\left(\varepsilon^* \mid\mathbf{X}\right)\mathclose{}}} + {{\operatorname{Var}\mathopen{}\left(-{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(variance of a sum of independent terms)}
+> \\ &\quad \text{(variance of a sum of independent terms)}
 > \\
 > &= \sigma^2+ {{\operatorname{Var}\mathopen{}\left(-{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(variance of } \varepsilon^* \text{)}
+> \\ &\quad \text{(variance of } \varepsilon^* \text{)}
 > \\
 > &= \sigma^2+ (-1)^2\,{{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(variance of a constant multiple)}
+> \\ &\quad \text{(variance of a constant multiple)}
 > \\
 > &= \sigma^2+ {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(} (-1)^2 = 1 \text{)}
+> \\ &\quad \text{(} (-1)^2 = 1 \text{)}
 > \\
 > &= \sigma^2+ {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(distribute } {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \text{)}
+> \\ &\quad \text{(distribute } {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \text{)}
 > \\
 > &= \sigma^2+ {{\operatorname{Var}\mathopen{}\left({(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(shifting by a constant keeps the variance)}
+> \\ &\quad \text{(shifting by a constant keeps the variance)}
 > \\
 > &= \sigma^2+ {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-> && \text{(variance of a linear combination)}
+> \\ &\quad \text{(variance of a linear combination)}
 > \\
 > &= \sigma^2+ {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathopen{}\left(\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-> && \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \\ &\quad \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
 > \\
 > &= \sigma^2+ \sigma^2\,{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1} \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}
-> && \text{(move the scalar } \sigma^2\text{ to the front)}
+> \\ &\quad \text{(move the scalar } \sigma^2\text{ to the front)}
 > \end{aligned}
 > \tag{1.62}$$
 
@@ -1988,7 +1988,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 
 > **NOTE:**
 >
-> **Theorem 1.11 (Prediction interval: with probability** $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error) Suppose that the conditions of [Theorem 1.9](#thm-prediction-error-mean) hold, and that the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is larger than the number $p$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Choose a miss [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$. Let $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{n- p}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, where $\operatorname{RSS}$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Let ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in [Equation 1.64](#eq-prediction-se). Let $t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}$ be the $1 - \frac{\alpha}{2}$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist). Then the following [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a $100(1-\alpha)\%$ [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) $Y^*$ [\[5, Sec. 6.7\]](#ref-kutner2005applied), p. 230:
+> **Theorem 1.11 (Prediction interval: with probability** $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error) Suppose that the conditions of [Theorem 1.9](#thm-prediction-error-mean) hold, and that the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) is larger than the number $p$ of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Choose a miss [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\alpha \in (0, 1)$. Let $\hat{\sigma}^2 \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{n- p}$ be the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) $\sigma^2$, where $\operatorname{RSS}$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Let ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}$ be the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in [Equation 1.64](#eq-prediction-se). Let $t_{n-p}\mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}$ be the $1 - \frac{\alpha}{2}$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-t-dist). Then the following [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a $100(1-\alpha)\%$ [prediction interval](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval) for the [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) $Y^*$ [\[5, Sec. 6.7, p. 230\]](#ref-kutner2005applied):
 >
 > $$\mathopen{}\left(
 > \hat{Y}^*
@@ -2008,7 +2008,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 > $$Z \stackrel{\text{def}}{=}\frac{Y^* - \hat{Y}^*}{\sigma\sqrt{1 + h^*}} \sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}
 > \tag{1.66}$$
 >
-> *The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).* In a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Multiplied by $(n- p)/\sigma^2$, it has a [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [\[6, Sec. 3.2\]](#ref-hastie2009esl2e), p. 47:
+> *The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator).* In a [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\sigma}^2$ of the [residual variance](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Multiplied by $(n- p)/\sigma^2$, it has a [chi-square distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [\[6, Sec. 3.2, p. 47\]](#ref-hastie2009esl2e):
 >
 > $$V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{n-p}
 > \tag{1.67}$$

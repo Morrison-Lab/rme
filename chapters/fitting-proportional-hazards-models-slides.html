@@ -520,7 +520,7 @@ text-align: center;
 <li>
 <span class="math inline">\({\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of subject <span class="math inline">\(k\)</span>.</li>
 </ul>
-<p>The <strong>partial likelihood contribution</strong> of time <span class="math inline">\(t_i\)</span> is the risk score of the subject who has the event then, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 257]</a></span>:</p>
+<p>The <strong>partial likelihood contribution</strong> of time <span class="math inline">\(t_i\)</span> is the risk score of the subject who has the event then, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;257</span>]</a></span>:</p>
 <p><span id="eq-ph-partial-lik-contribution"><span class="math display">\[
 \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
 \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
@@ -581,7 +581,7 @@ Table&nbsp;1: Follow-up of four subjects
 <p><span class="theorem-title"><strong>Definition 2 (Partial likelihood, Cox partial likelihood)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: partial likelihood -->
 <!-- check-example-placement: allow: exm-ph-partial-lik follows it in the chapter; the exam formula sheet lists formulas only -->
-<p>Suppose that a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> holds, and that <span class="math inline">\(K\)</span> subjects have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, all at different times. The <strong>partial likelihood</strong>, also called the <strong>Cox partial likelihood</strong>, is the product of the <a href="#/def-ph-partial-lik-contribution">partial likelihood contributions</a> <span class="math inline">\(\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of the <span class="math inline">\(K\)</span> times <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 253]</a></span>:</p>
+<p>Suppose that a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> holds, and that <span class="math inline">\(K\)</span> subjects have the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a>, all at different times. The <strong>partial likelihood</strong>, also called the <strong>Cox partial likelihood</strong>, is the product of the <a href="#/def-ph-partial-lik-contribution">partial likelihood contributions</a> <span class="math inline">\(\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\)</span> of the <span class="math inline">\(K\)</span> times <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;253</span>]</a></span>:</p>
 <p><span id="eq-ph-partial-lik"><span class="math display">\[
 \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 \tag{5}\]</span></span></p>
@@ -737,7 +737,7 @@ Table&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 </div>
 </figure>
 </div>
-<p>Both ways to record the time give the same numbers in <a href="#/tbl-ph-order-only" class="quarto-xref">Table&nbsp;2</a>, as <a href="#/thm-ph-order-only" class="quarto-xref">Theorem&nbsp;1</a> says: the ranks keep the women in the order of their follow-up times. <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix --> Kleinbaum and Klein make the same comparison with two small data sets <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[3, p. 130]</a></span>.</p>
+<p>Both ways to record the time give the same numbers in <a href="#/tbl-ph-order-only" class="quarto-xref">Table&nbsp;2</a>, as <a href="#/thm-ph-order-only" class="quarto-xref">Theorem&nbsp;1</a> says: the ranks keep the women in the order of their follow-up times. <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix --> Kleinbaum and Klein make the same comparison with two small data sets <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;130</span>]</a></span>.</p>
 <p>A <a href="../chapters/parametric-survival-models.html">parametric survival model</a> uses the lengths of the times too, so in general it gives two different <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 </div>
 <aside class="notes"><p>To prove that this partial likelihood is free of the baseline hazard, we first assemble a chain of general discretized-likelihood building blocks — used only by this proof, so we develop them here rather than in the <a href="../chapters/intro-to-survival-analysis.html">Intro to Survival Analysis</a> chapter. One piece carries over from the <a href="../chapters/nonparametric-survival-analysis.html">Nonparametric Survival Analysis</a> chapter: the <a href="../chapters/nonparametric-survival-analysis.html#def-interval-fail-prob">interval failure probability</a> <span class="math inline">\(q_j(\tau)\)</span>. From it we build its <a href="#/def-first-order-interval-fail-prob">first-order approximation</a>, the <a href="#/lem-censored-lik">censored-data likelihood</a>, the <a href="#/lem-surv-discretized">exact discretized survival factor</a>, the <a href="#/def-interval-lik-factor">per-interval likelihood factor</a>, and the <a href="#/lem-lik-by-interval">likelihood regrouped by interval</a>:</p>
@@ -754,7 +754,7 @@ Table&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
       }</style></aside><div id="def-first-order-interval-fail-prob" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (First-order interval failure probability)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: first-order interval failure probability -->
-<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> of subject <span class="math inline">\(j\)</span>. The <strong>first-order interval failure probability</strong> of subject <span class="math inline">\(j\)</span> at time <span class="math inline">\(\tau\)</span> is the subject’s <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> at <span class="math inline">\(\tau\)</span> times the width <span class="math inline">\(\Delta t\)</span> of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 27]</a></span>:</p>
+<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> be the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> of subject <span class="math inline">\(j\)</span>. The <strong>first-order interval failure probability</strong> of subject <span class="math inline">\(j\)</span> at time <span class="math inline">\(\tau\)</span> is the subject’s <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> at <span class="math inline">\(\tau\)</span> times the width <span class="math inline">\(\Delta t\)</span> of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;27</span>]</a></span>:</p>
 <p><span id="eq-first-order-interval-fail-prob"><span class="math display">\[
 q^*_j(\tau) \stackrel{\text{def}}{=}{{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\,\Delta t
 \tag{10}\]</span></span></p>
@@ -784,7 +784,7 @@ q_j(\tau) \approx q^*_j(\tau)
 \tag{12}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of the <a href="../chapters/nonparametric-survival-analysis.html#def-interval-fail-prob">interval failure probability</a> per unit of time <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 27]</a></span>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit" class="cross-site-xref">limit</a> of the <a href="../chapters/nonparametric-survival-analysis.html#def-interval-fail-prob">interval failure probability</a> per unit of time <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;27</span>]</a></span>:</p>
 <p><span id="eq-hazard-limit-interval-fail"><span class="math display">\[
 \begin{aligned}
 {{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
@@ -859,7 +859,7 @@ Figure&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-int
 </section><section class="slide level2"><div id="lem-surv-discretized" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (The survival function at a grid time is a product over the grid intervals)</strong></span> Suppose that <span class="math inline">\(T_j\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a>, and that <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">censoring is non-informative</a>. Divide time into <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a> of width <span class="math inline">\(\Delta t\)</span>, starting at time 0. Let <span class="math inline">\(q_j(\tau)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-interval-fail-prob">interval failure probability</a> of subject <span class="math inline">\(j\)</span> for the interval that starts at <span class="math inline">\(\tau\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at a start time <span class="math inline">\(t\)</span> is the product of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> of surviving each earlier interval:</p>
 <p><span id="eq-surv-discretized"><span class="math display">\[
-{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} = \prod_{{\mathopen{}\left\{\tau:\ \tau &lt; t\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}
+{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}} = \prod_{{\mathopen{}\left\{\tau:\ \tau &lt; t\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{16}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -868,36 +868,39 @@ Figure&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-int
 \begin{aligned}
 1 - q_j(\tau_l)
 &amp;= 1 - {{\Pr\mathopen{}\left(T_j \in [\tau_l,\, \tau_{l+1}) \mid j \in {\mathcal{R}\mathopen{}\left(\tau_l\right)\mathclose{}}\right)\mathclose{}}}
-&amp;&amp; \text{(definition of } q_j \text{)}
+\\ &amp;\quad \text{(definition of } q_j \text{)}
 \\
 &amp;= 1 - {{\Pr\mathopen{}\left(T_j \in [\tau_l,\, \tau_{l+1}) \mid T_j \ge \tau_l\right)\mathclose{}}}
-&amp;&amp; \text{(non-informative censoring)}
+\\ &amp;\quad \text{(non-informative censoring)}
 \\
 &amp;= {{\Pr\mathopen{}\left(T_j \ge \tau_{l+1} \mid T_j \ge \tau_l\right)\mathclose{}}}
-&amp;&amp; \text{(complement rule)}
+\\ &amp;\quad \text{(complement rule)}
 \\
 &amp;= {{\Pr\mathopen{}\left(T_j &gt; \tau_{l+1} \mid T_j &gt; \tau_l\right)\mathclose{}}}
-&amp;&amp; \text{(} T_j \text{ is continuous)}
+\\ &amp;\quad \text{(} T_j \text{ is continuous)}
 \\
-&amp;= \frac{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-&amp;&amp; \text{(conditional survival)}
+&amp;= \frac{{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+\\ &amp;\quad \text{(conditional survival)}
 \end{aligned}
 \tag{17}\]</span></span></p>
 <p>The last step uses the <a href="../chapters/nonparametric-survival-analysis.html#lem-cond-surv-ratio">ratio formula for conditional survival</a>. Multiply these factors over all <span class="math inline">\(m\)</span> intervals:</p>
 <p><span id="eq-surv-discretized-telescope"><span class="math display">\[
 \begin{aligned}
-\prod_{l=0}^{m-1} {\mathopen{}\left(1 - q_j(\tau_l)\right)\mathclose{}}
-&amp;= \prod_{l=0}^{m-1} \frac{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-&amp;&amp; \text{(each factor is a ratio)}
+\prod_{l=0}^{m-1} \mathopen{}\left(1 - q_j(\tau_l)\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+&amp;= \prod_{l=0}^{m-1} \frac{{{\mathbb{S}\mathopen{}\left(\tau_{l+1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_l \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+\\ &amp;\quad \text{(each factor is a ratio)}
 \\
-&amp;= \frac{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-&amp;&amp; \text{(cancel the terms in between)}
+&amp;= \frac{{{\mathbb{S}\mathopen{}\left(\tau_1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}} \cdots \frac{{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_{m-1} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+\\ &amp;\quad \text{(write out the product)}
 \\
-&amp;= \frac{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-&amp;&amp; \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+&amp;= \frac{{{\mathbb{S}\mathopen{}\left(\tau_m \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(\tau_0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+\\ &amp;\quad \text{(divide by the terms in between)}
 \\
-&amp;= {\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
-&amp;&amp; \text{(survival past time 0 is certain)}
+&amp;= \frac{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}{{{\mathbb{S}\mathopen{}\left(0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}
+\\ &amp;\quad \text{(} \tau_m = t \text{ and } \tau_0 = 0 \text{)}
+\\
+&amp;= {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
+\\ &amp;\quad \text{(survival past time 0 is certain)}
 \end{aligned}
 \tag{18}\]</span></span></p>
 </div>
@@ -971,7 +974,7 @@ Figure&nbsp;3: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 <p><span class="proof-title"><em>Remark 1</em> (Times between grid times). </span>If a time <span class="math inline">\(t\)</span> falls inside an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a>, the product in <a href="#/lem-surv-discretized" class="quarto-xref">Lemma&nbsp;2</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> at a nearby grid time. As the width <span class="math inline">\(\Delta t\)</span> goes to 0, that grid time approaches <span class="math inline">\(t\)</span>. The survival function has no jumps, because <span class="math inline">\(T_j\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a>, so the product <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to <span class="math inline">\({\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="lem-censored-lik" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 3 (The likelihood of censored data is a product of survival and hazard values)</strong></span> For each of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> subjects, let <span class="math inline">\(Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time, and let <span class="math inline">\(D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of an observed failure. Suppose that <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">censoring is non-informative</a>, given the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span>. Leave out the factors that depend only on the times <span class="math inline">\(C_j\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is a product <!-- check-prose-symbols: allow: the display equation shows it --> with one value of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for each subject and one value of the <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> for each observed failure <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 77]</a></span>:</p>
+<p><span class="theorem-title"><strong>Lemma 3 (The likelihood of censored data is a product of survival and hazard values)</strong></span> For each of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> subjects, let <span class="math inline">\(Y_j \stackrel{\text{def}}{=}{\min\mathopen{}\left(T_j, C_j\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time, and let <span class="math inline">\(D_j \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(T_j \le C_j\right)\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of an observed failure. Suppose that <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">censoring is non-informative</a>, given the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span>. Leave out the factors that depend only on the times <span class="math inline">\(C_j\)</span>. Then the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is a product <!-- check-prose-symbols: allow: the display equation shows it --> with one value of the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for each subject and one value of the <a href="../chapters/proportional-hazards-models.html#def-cond-hazard">conditional hazard</a> for each observed failure <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;77</span>]</a></span>:</p>
 <p><span id="eq-obs-lik"><span class="math display">\[
 \mathcal{L}= \prod_{j=1}^{n} {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
 \tag{21}\]</span></span></p>
@@ -1059,19 +1062,19 @@ q_j(Y_j) \approx {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\under
 <p><span id="eq-lik-by-subject-steps"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}
-&amp;= \prod_{j=1}^{n} {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
+&amp;= \prod_{j=1}^{n} {{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}\, {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
 &amp;&amp; \text{(censored-data likelihood)}
 \\
-&amp;= \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}
+&amp;= \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 &amp;&amp; \text{(survival over the grid)}
 \\
-&amp;\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} \mathopen{}\left(\frac{q_j(Y_j)}{\Delta t}\right)\mathclose{}^{D_j}
+&amp;\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} \mathopen{}\left(\frac{q_j(Y_j)}{\Delta t}\right)\mathclose{}^{D_j} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 &amp;&amp; \text{(first-order approximation)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 <p>Leave out the factors of <span class="math inline">\(\Delta t\)</span>:</p>
 <p><span id="eq-lik-by-subject"><span class="math display">\[
-\mathcal{L}\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} {\mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}}\right]\mathclose{} q_j(Y_j)^{D_j}
+\mathcal{L}\approx \prod_{j=1}^{n} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ \tau &lt; Y_j\right\}\mathclose{}}} \mathopen{}\left(1 - q_j(\tau)\right)\mathclose{}\right]\mathclose{} q_j(Y_j)^{D_j} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{31}\]</span></span></p>
 <p>Now match these factors to the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a>.</p>
 <ul>
@@ -1091,10 +1094,10 @@ q_j(Y_j) \approx {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\under
 q_j(\tau), &amp; j \text{ fails in the interval}\\
 1 - q_j(\tau), &amp; \text{otherwise}
 \end{cases}
-&amp;&amp; \text{(regroup)}
+\\ &amp;\quad \text{(regroup)}
 \\
 &amp;= \prod_{{\mathopen{}\left\{\tau:\ \tau \le t_{\max}\right\}\mathclose{}}} \mathcal{L}_\tau
-&amp;&amp; \text{(definition of } \mathcal{L}_\tau \text{)}
+\\ &amp;\quad \text{(definition of } \mathcal{L}_\tau \text{)}
 \end{aligned}
 \tag{32}\]</span></span></p>
 </div>
@@ -1299,27 +1302,27 @@ S_i \stackrel{\text{def}}{=}\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\
 <p><span class="proof-title"><em>Proof</em>. </span>Exactly one subject fails when some member <span class="math inline">\(k\)</span> of the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> fails and no other member does. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> for different <span class="math inline">\(k\)</span> are <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-mutually-exclusive" class="cross-site-xref">disjoint</a>, so their <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> add:</p>
 <p><span id="eq-ph-one-failure-sum"><span class="math display">\[
 {{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
-= \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}}
+= \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{44}\]</span></span></p>
 <p>The products use the <a href="https://morrison-lab.github.io/pds/independence.html#def-cind" class="cross-site-xref">conditional independence</a>. In <a href="#/eq-ph-single-subj" class="quarto-xref">Equation&nbsp;38</a>, each <span class="math inline">\(q_m(t_i)\)</span> is approximately a multiple of <span class="math inline">\(\Delta t\)</span>. The probability that no other member fails is therefore close to 1:</p>
 <p><span id="eq-ph-survivors-product"><span class="math display">\[
-\prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} = 1 - {O\mathopen{}\left(\Delta t\right)\mathclose{}}
+\prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne k}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} = 1 - {O\mathopen{}\left(\Delta t\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{45}\]</span></span></p>
 <p>Replace each of these products by 1:</p>
 <p><span id="eq-ph-one-failure-proof"><span class="math display">\[
 \begin{aligned}
 {{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 &amp;\approx \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} q_k(t_i)
-&amp;&amp; \text{(products close to 1)}
+\\ &amp;\quad \text{(products close to 1)}
 \\
 &amp;\approx \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}
-&amp;&amp; \text{(single-subject failure probability)}
+\\ &amp;\quad \text{(single-subject failure probability)}
 \\
 &amp;= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}} \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}
-&amp;&amp; \text{(factor out the shared factor)}
+\\ &amp;\quad \text{(factor out the shared factor)}
 \\
 &amp;= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}
-&amp;&amp; \text{(definition of } S_i \text{)}
+\\ &amp;\quad \text{(definition of } S_i \text{)}
 \end{aligned}
 \tag{46}\]</span></span></p>
 <p>The first step leaves out terms of size <span class="math inline">\({O\mathopen{}\left((\Delta t)^2\right)\mathclose{}}\)</span>.</p>
@@ -1413,13 +1416,13 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 \begin{aligned}
 {{\Pr\mathopen{}\left(A_i \mid N_4 = 1,\, {\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}
 &amp;= \frac{{{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_4 = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(N_4 = 1 \mid{\mathcal{R}\mathopen{}\left(4\right)\mathclose{}}\right)\mathclose{}}}}
-&amp;&amp; \text{(divide by the "whether" factor)}
+\\ &amp;\quad \text{(divide by the "whether" factor)}
 \\
 &amp;\approx \frac{0.10}{0.30}
-&amp;&amp; \text{(substitute the values)}
+\\ &amp;\quad \text{(substitute the values)}
 \\
 &amp;= \frac{1}{3}
-&amp;&amp; \text{(simplify)}
+\\ &amp;\quad \text{(simplify)}
 \end{aligned}
 \tag{50}\]</span></span></p>
 </div>
@@ -1434,14 +1437,14 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p><span id="eq-ph-only-failure"><span class="math display">\[
 \begin{aligned}
 {{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
-&amp;= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(independence)}
+&amp;= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt; &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
+\\ &amp;\quad \text{(independence)}
 \\
 &amp;\approx q_{(i)}(t_i) % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(close to 1)}
+\\ &amp;\quad \text{(close to 1)}
 \\
 &amp;\approx {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(single-subject failure probability)}
+\\ &amp;\quad \text{(single-subject failure probability)}
 \end{aligned}
 \tag{52}\]</span></span></p>
 <p>The second step uses <a href="#/eq-ph-survivors-product" class="quarto-xref">Equation&nbsp;45</a>, and the third uses <a href="#/lem-ph-single-subj-fail" class="quarto-xref">Lemma&nbsp;5</a>.</p>
@@ -1450,16 +1453,16 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 \begin{aligned}
 {{\Pr\mathopen{}\left(A_i \mid N_{t_i} = 1,\, {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 &amp;= \frac{{{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}}
-&amp;&amp; \text{(divide by "whether")}
+\\ &amp;\quad \text{(divide by "whether")}
 \\
 &amp;\approx \frac{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(substitute both factors)}
+\\ &amp;\quad \text{(substitute both factors)}
 \\
 &amp;= \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(cancel the shared factor)}
+\\ &amp;\quad \text{(divide by the shared factor)}
 \\
 &amp;= \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+\\ &amp;\quad \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 \end{aligned}
 \tag{53}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> comes from <a href="#/eq-ph-only-failure" class="quarto-xref">Equation&nbsp;52</a>, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> comes from <a href="#/lem-ph-whether-failure" class="quarto-xref">Lemma&nbsp;6</a>.</p>
@@ -1503,7 +1506,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 \mathcal{L}\approx \underbrace{\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{\text{kept}}
 \cdot
 \underbrace{\mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{}
-\mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} {\mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}}\right]\mathclose{}}_{\text{dropped}}
+\mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} \mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}\right]\mathclose{}}_{\text{dropped}} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{55}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -1511,7 +1514,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p><span id="eq-ph-event-interval-factor"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}_{t_i}
-&amp;= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} {\mathopen{}\left(1 - q_m(t_i)\right)\mathclose{}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
+&amp;= q_{(i)}(t_i) \prod_{\substack{m \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\\ m \ne (i)}} \mathopen{}\left(1 - q_m(t_i)\right)\mathclose{} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt; &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 &amp;&amp; \text{(one failure)}
 \\
 &amp;= {{\Pr\mathopen{}\left(A_i \cap {\mathopen{}\left\{N_{t_i} = 1\right\}\mathclose{}} \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
@@ -1524,29 +1527,29 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 &amp;&amp; \text{(both factors)}
 \end{aligned}
 \tag{56}\]</span></span></p>
-<p>The third step uses <a href="#/lem-ph-event-chain-rule" class="quarto-xref">Lemma&nbsp;7</a>. The fourth step uses <a href="#/lem-ph-which-subject" class="quarto-xref">Lemma&nbsp;8</a> and <a href="#/lem-ph-whether-failure" class="quarto-xref">Lemma&nbsp;6</a>. Klein and Moeschberger form the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of probabilities <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 257]</a></span>.</p>
+<p>The third step uses <a href="#/lem-ph-event-chain-rule" class="quarto-xref">Lemma&nbsp;7</a>. The fourth step uses <a href="#/lem-ph-which-subject" class="quarto-xref">Lemma&nbsp;8</a> and <a href="#/lem-ph-whether-failure" class="quarto-xref">Lemma&nbsp;6</a>. Klein and Moeschberger form the same <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of probabilities <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;257</span>]</a></span>.</p>
 <p>An interval with no failure has one factor for each survivor:</p>
 <p><span id="eq-ph-no-failure-interval-factor"><span class="math display">\[
-\mathcal{L}_\tau = \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} {\mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}}
+\mathcal{L}_\tau = \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} \mathopen{}\left(1 - q_m(\tau)\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 \tag{57}\]</span></span></p>
 <p>Now separate the <span class="math inline">\(K\)</span> intervals with a failure from the others:</p>
 <p><span id="eq-ph-factored-lik-proof"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}
 &amp;\approx \prod_{{\mathopen{}\left\{\tau:\ \tau \le t_{\max}\right\}\mathclose{}}} \mathcal{L}_\tau
-&amp;&amp; \text{(product over intervals)}
+\\ &amp;\quad \text{(product over intervals)}
 \\
 &amp;= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}_{t_i}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-&amp;&amp; \text{(separate the intervals)}
+\\ &amp;\quad \text{(separate the intervals)}
 \\
 &amp;\approx \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-&amp;&amp; \text{(substitute } \mathcal{L}_{t_i} \text{)}
+\\ &amp;\quad \text{(substitute } \mathcal{L}_{t_i} \text{)}
 \\
 &amp;= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right]\mathclose{} \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-&amp;&amp; \text{(split the product)}
+\\ &amp;\quad \text{(split the product)}
 \\
 &amp;= \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-&amp;&amp; \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+\\ &amp;\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 \end{aligned}
 \tag{58}\]</span></span></p>
 <p>The first step uses <a href="#/lem-lik-by-interval" class="quarto-xref">Lemma&nbsp;4</a>. Substitute <a href="#/eq-ph-no-failure-interval-factor" class="quarto-xref">Equation&nbsp;57</a> in the last product to get <a href="#/eq-ph-factored-lik" class="quarto-xref">Equation&nbsp;55</a>.</p>
@@ -1565,7 +1568,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <p><span class="proof-title"><em>Remark 5</em> (The dropped factor also depends on the coefficients). </span>The dropped factor in <a href="#/eq-ph-factored-lik" class="quarto-xref">Equation&nbsp;55</a> contains every appearance of the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>. It also depends on the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, through the <a href="#/def-ph-risk-set-score">risk-set score totals</a> and the survivors’ factors. Dropping it loses the information about <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> in <em>when</em> the subjects fail. The <a href="#/def-ph-partial-lik">partial likelihood</a> keeps the information in <em>which</em> subject fails each time.</p>
 </div>
 </section><section class="slide level2"><div id="rem-ph-partial-lik-as-lik" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (The partial likelihood is not an ordinary likelihood). </span>The <a href="#/def-ph-partial-lik">partial likelihood</a> is not the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of the whole <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>. The <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at one failure time depends on who failed or was <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> earlier. Inference still treats the partial likelihood “as a usual <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>” <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 253]</a></span>. With many subjects, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximize</a> it have an approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 254]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 6</em> (The partial likelihood is not an ordinary likelihood). </span>The <a href="#/def-ph-partial-lik">partial likelihood</a> is not the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of the whole <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a>. The <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at one failure time depends on who failed or was <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a> earlier. Inference still treats the partial likelihood “as a usual <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>” <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;253</span>]</a></span>. With many subjects, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximize</a> it have an approximate <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;254</span>]</a></span>.</p>
 </div>
 <aside class="notes"><p>We maximize this partial likelihood numerically with respect to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> (which determines <span class="math inline">\(\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and <span class="math inline">\(\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}\)</span>). When there are tied event times some adjustments are needed, but the likelihood is similar. The <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> never enters, so we obtain <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> without <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimating</a> <span class="math inline">\({{\mathbb{h}}_0}\)</span>.</p>
 <style type="text/css">
@@ -1603,7 +1606,7 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/probability-basics.ht
 <li>
 <span class="math inline">\({\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of subject <span class="math inline">\(k\)</span> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>.</li>
 </ul>
-<p>The <strong>Breslow estimator</strong>, also called <strong>Breslow’s estimator</strong>, is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> <span class="math inline">\({{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\)</span> that adds up, over the event times up to and including <span class="math inline">\(t\)</span>, the number of events divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 283]</a></span>:</p>
+<p>The <strong>Breslow estimator</strong>, also called <strong>Breslow’s estimator</strong>, is the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> of the <a href="../chapters/proportional-hazards-models.html#def-base-cuhaz">baseline cumulative hazard</a> <span class="math inline">\({{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\)</span> that adds up, over the event times up to and including <span class="math inline">\(t\)</span>, the number of events divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> risk score of the risk set <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;283</span>]</a></span>:</p>
 <p><span id="eq-breslow-baseline-cuhaz-est"><span class="math display">\[
 {{\color{teal}{{{\hat{{\mathbb{H}}}_0}\mathopen{}\left(t\right)\mathclose{}}}}} \stackrel{\text{def}}{=}
 \sum_{t_i \le t} \frac{d_i}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}}
@@ -1999,7 +2002,7 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 &amp;&amp; \text{(substitute the best jumps)}
 \end{aligned}
 \tag{83}\]</span></span></p>
-<p>Klein and Moeschberger give this <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation" class="cross-site-xref">derivation</a> and cite Johansen for it <span class="citation" data-cites="klein2003survival johansen1983extension"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 258]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p>Klein and Moeschberger give this <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation" class="cross-site-xref">derivation</a> and cite Johansen for it <span class="citation" data-cites="klein2003survival johansen1983extension"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;258</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-breslow-maximizes" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (The estimate at year 4)</strong></span> &nbsp;</p>
@@ -2018,7 +2021,7 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <p>This number is the value of the <a href="#/def-breslow-baseline-cuhaz-est">Breslow estimate</a> in <a href="#/exm-breslow-baseline-cuhaz-est" class="quarto-xref">Example&nbsp;17</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-breslow-maximizes-ties" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Connection to the definition). </span>At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, <a href="#/eq-breslow-maximizes" class="quarto-xref">Equation&nbsp;82</a> is the <a href="#/def-breslow-baseline-cuhaz-est">Breslow estimator</a> with one <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> at each time, <span class="math inline">\(d_i = 1\)</span>. With tied event times, the definition has the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> <span class="math inline">\(d_i\)</span> in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> instead of 1 <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, p. 283]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 8</em> (Connection to the definition). </span>At <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, <a href="#/eq-breslow-maximizes" class="quarto-xref">Equation&nbsp;82</a> is the <a href="#/def-breslow-baseline-cuhaz-est">Breslow estimator</a> with one <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> at each time, <span class="math inline">\(d_i = 1\)</span>. With tied event times, the definition has the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> <span class="math inline">\(d_i\)</span> in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> instead of 1 <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">p.&nbsp;283</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="lem-ph-breslow-closes-loop" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 13 (The likelihood at the best jumps is a constant times the partial likelihood)</strong></span> Suppose that the conditions of <a href="#/lem-ph-breslow-profile-lik" class="quarto-xref">Lemma&nbsp;11</a> hold. Substitute the best jumps from <a href="#/lem-ph-breslow-mle" class="quarto-xref">Lemma&nbsp;12</a> in the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>. <!-- check-prose-symbols: allow: the display equation shows it --> The result is a constant times the <a href="#/def-ph-partial-lik">partial likelihood</a>:</p>
@@ -2959,9 +2962,15 @@ Figure&nbsp;10: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 </section><section class="slide level2"><div id="rem-breslow-ties-sum" class="proof remark">
 <p><span class="proof-title"><em>Remark 11</em> (Breslow’s partial likelihood merges tied subjects into one). </span>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> in <a href="#/eq-breslow-ties" class="quarto-xref">Equation&nbsp;118</a> is also the <a href="../chapters/proportional-hazards-models.html#def-risk-score">risk score</a> of one artificial subject, whose <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> are the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i = \sum_{j \in D_i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\)</span> over the tied subjects:</p>
 <p><span id="eq-breslow-ties-sum"><span class="math display">\[
+\begin{aligned}
 \prod_{j \in D_i} {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-= {\operatorname{exp}\mathopen{}\left\{\sum_{j \in D_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-= {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{\sum_{j \in D_i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(multiply the exponentials)}
+\\ &amp;= {\operatorname{exp}\mathopen{}\left\{{\mathopen{}\left(\sum_{j \in D_i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(factor out the coefficients)}
+\\ &amp;= {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}_i \text{)}
+\end{aligned}
 \tag{120}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-breslow-ties" class="theorem example">

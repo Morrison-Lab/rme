@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -299,7 +299,7 @@ The examples use the Western Collaborative Group Study (WCGS) [\[6\]](#ref-rosen
 >
 > This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is an [exposure odds ratio](../chapters/binary-outcome-associations.llms.md#def-exposure-OR). Because [odds ratios are reversible](../chapters/binary-outcome-associations.llms.md#thm-or-swap), it equals the [disease odds ratio](../chapters/binary-outcome-associations.llms.md#def-disease-OR).
 
-The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the case-noncase [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) matches the one in the whole cohort, although the sample has far fewer men without the disease. This property of odds ratios explains why investigators often choose [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) [\[8, p. 170\]](#ref-vittinghoff2e). To see where it comes from, let $S$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person is in the sample.
+The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the case-noncase [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) matches the one in the whole cohort, although the sample has far fewer men without the disease. This property of odds ratios explains why investigators often choose [case-control studies](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) [\[8, p. 170\]](#ref-vittinghoff2e). To see where it comes from, let $S$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a person is in the sample.
 
 > **NOTE:**
 >
@@ -863,17 +863,23 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(Y_{sk} = 1 \mid\sum_{j=1}^{m} Y_{sj} = 1\right)\mathclose{}}
-> &= \frac{\omega_k C}{\sum_{j=1}^{m} \omega_j C} && \text{(conditional probability)}
+> &= \frac{\omega_k C}{\sum_{j=1}^{m} \omega_j C}
+> \\ &\quad \text{(conditional probability)}
 > \\
-> &= \frac{\omega_k}{\sum_{j=1}^{m} \omega_j} && \text{(cancel } C \text{)}
+> &= \frac{\omega_k}{\sum_{j=1}^{m} \omega_j}
+> \\ &\quad \text{(cancel } C \text{)}
 > \\
-> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}} && \text{(logistic model)}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> \\ &\quad \text{(logistic model)}
 > \\
-> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}} && \text{(split the exponentials)}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> \\ &\quad \text{(split the exponentials)}
 > \\
-> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}} && \text{(factor)}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> \\ &\quad \text{(factor)}
 > \\
-> &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}} && \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
+> &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sk} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{\sum_{j=1}^{m} {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{sj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
+> \\ &\quad \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_s\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.30}$$
 
@@ -1135,7 +1141,7 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 
 > **NOTE:**
 >
-> **Example 2.12 (Set indicators for the infertility pairs)** Kleinbaum and Klein [\[17, p. 398\]](#ref-kleinbaum2010logistic) state [Theorem 2.7](#thm-set-indicator-or) without a proof. We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each pair in [Example 2.11](#exm-matched-pairs-or), and compare it with [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html):
+> **Example 2.12 (Set indicators for the infertility pairs)** Kleinbaum and Klein [\[17, p. 398\]](#ref-kleinbaum2010logistic) state [Theorem 2.7](#thm-set-indicator-or) without a proof. We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) with an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each pair in [Example 2.11](#exm-matched-pairs-or), and compare it with [`clogit()`](https://rdrr.io/pkg/survival/man/clogit.html):
 >
 > > **NOTE:**
 > >

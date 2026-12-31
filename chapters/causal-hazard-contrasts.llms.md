@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -707,13 +707,14 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 > The last [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the same for $a = 1$ and $a = 0$, so it cancels when we subtract:
 >
 > $$\begin{aligned}
-> {{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}}
+> &{{\mathbb{h}}\mathopen{}\left(t \mid A = 1\right)\mathclose{}} - {{\mathbb{h}}\mathopen{}\left(t \mid A = 0\right)\mathclose{}}
+> \\
 > &= \mathopen{}\left\{\psi(t) \cdot 1 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
 > - \mathopen{}\left\{\psi(t) \cdot 0 + \sum_{z=1}^{K} q_t(z) \, \omega(t, z)\right\}\mathclose{}
 > \\ &\quad \text{(substitute)}
 > \\
 > &= \psi(t) \cdot 1 - \psi(t) \cdot 0
-> \\ &\quad \text{(cancel the sums)}
+> \\ &\quad \text{(subtract the shared sum)}
 > \\
 > &= \psi(t)
 > \\ &\quad \text{(simplify)}

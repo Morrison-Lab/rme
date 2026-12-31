@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -286,7 +286,7 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > **Definition 1.3 (Fundamental problem of causal inference)**
 >
-> The **fundamental problem of causal inference** is that at most one of a unit’s two [potential outcomes](#def-potential-outcomes) can be [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): the one for the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that the unit received [\[2, p. 4\]](#ref-hernan2020causal), [\[3\]](#ref-holland1986statistics), [\[7\]](#ref-wikipedia_rubin_causal_model).
+> The **fundamental problem of causal inference** is that at most one of a unit’s two [potential outcomes](#def-potential-outcomes) can be [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): the one for the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that the unit received [\[2, p. 4\]](#ref-hernan2020causal), [\[3\]](#ref-holland1986statistics), [\[7\]](#ref-wikipedia_rubin_causal_model).
 
 > **NOTE:**
 >
@@ -400,7 +400,7 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > **Definition 1.5 (Identified)**
 >
-> A causal quantity is **identified** under a set of assumptions if only one value of that quantity is compatible with both the assumptions and the [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[2, p. 29\]](#ref-hernan2020causal), [\[9\]](#ref-wikipedia_identifiability).
+> A causal quantity is **identified** under a set of assumptions if only one value of that quantity is compatible with both the assumptions and the [observed](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[2, p. 29\]](#ref-hernan2020causal), [\[9\]](#ref-wikipedia_identifiability).
 
 > **NOTE:**
 >
@@ -415,7 +415,7 @@ Causal inference is about estimating the effect of interventions — what would 
 >
 > **Theorem 1.1 (A unit’s observed outcome is compatible with every individual causal effect)** Suppose that the only assumption about unit $i$ is that its [observed outcome](#def-observed-outcome) equals its [potential outcome](#def-potential-outcomes) under the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that it received. Suppose also that potential outcomes can be any [real numbers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). Then for every real number $d$, the observed outcome of unit $i$ is compatible with an [individual causal effect](#def-individual-causal-effect) equal to $d$: $$\tau_i = d \tag{1.5}$$
 >
-> In particular, $\tau_i$ is not [identified](#def-identified) [\[2, p. 4\]](#ref-hernan2020causal).
+> In particular, $\tau_i$ is not [identified](#def-identified) [\[2, p. 4\]](#ref-hernan2020causal).
 
 > **NOTE:**
 >
@@ -571,11 +571,11 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > *Proof*. $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid B\right]\mathclose{}}}
 > &= {{\mathbb{E}\mathopen{}\left[Y(1) + (-1) \cdot Y(0) \mid B\right]\mathclose{}}}
-> && \text{(rewriting the subtraction)}
+> \\ &\quad \text{(rewriting the subtraction)}
 > \\ &= {{\mathbb{E}\mathopen{}\left[Y(1) \mid B\right]\mathclose{}}} + (-1) \cdot {{\mathbb{E}\mathopen{}\left[Y(0) \mid B\right]\mathclose{}}}
-> && \text{(linearity of conditional expectation)}
+> \\ &\quad \text{(linearity of conditional expectation)}
 > \\ &= {{\mathbb{E}\mathopen{}\left[Y(1) \mid B\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y(0) \mid B\right]\mathclose{}}}
-> && \text{(multiplication by } -1 \text{)}
+> \\ &\quad \text{(multiplication by } -1 \text{)}
 > \end{aligned}
 > \tag{1.13}$$
 >
@@ -1875,7 +1875,7 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> *Remark 4.4* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[25, Ch. 14\]](#ref-me4), “Berksonian Bias”. The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
+> *Remark 4.4* (Selecting on a collider). A study can also condition on a [collider](#def-collider) through its design, by enrolling only people with one value of it. Restricting a study to hospitalized patients conditions on hospital admission, so two diseases can be associated among the patients when they are not associated in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[25, Ch. 14, “Berksonian Bias”\]](#ref-me4). The result of such a selection is also [collider bias](#def-collider-bias). When the exposure and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) themselves affect who is enrolled, as the two diseases do here, no choice of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) removes the collider bias. Removing it takes knowledge of how people were selected. The lab’s causal inference notes give [more examples and ways to prevent it](https://morrison-lab.github.io/cie/collider-bias.html).
 
 > **NOTE:**
 >
@@ -1922,7 +1922,7 @@ DAGs are used in causal inference to:
 
 > **NOTE:**
 >
-> **Proposition 4.1 (Treatment is exchangeable given a set that satisfies the backdoor criterion)** Suppose that a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) correctly describes the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and that the set of variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ satisfies the [backdoor criterion](#def-backdoor-criterion) for the effect of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$. Then for each treatment level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the [potential outcome](#def-potential-outcomes) $Y(a)$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ [\[2, p. 94\]](#ref-hernan2020causal):
+> **Proposition 4.1 (Treatment is exchangeable given a set that satisfies the backdoor criterion)** Suppose that a [causal DAG](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) correctly describes the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), and that the set of variables $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ satisfies the [backdoor criterion](#def-backdoor-criterion) for the effect of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) $A$ on the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$. Then for each treatment level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the treatment is [conditionally independent](https://morrison-lab.github.io/pds/independence.html#def-cind) of the [potential outcome](#def-potential-outcomes) $Y(a)$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ [\[2, p. 94\]](#ref-hernan2020causal):
 >
 > $$A\perp\!\!\!\perp Y(a) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}
 > \tag{4.4}$$
@@ -1980,7 +1980,7 @@ DAGs are used in causal inference to:
 > - Without treatment, the treated patients would have had a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) outcome of 15.
 > - The untreated patients have a mean outcome of 10.
 
-We cite [Proposition 4.1](#prp-backdoor-exchangeability) without a proof. A proof needs diagrams that include the [potential outcomes](#def-potential-outcomes), which Hernán and Robins [\[2, p. 101\]](#ref-hernan2020causal) introduces.
+We cite [Proposition 4.1](#prp-backdoor-exchangeability) without a proof. A proof needs diagrams that include the [potential outcomes](#def-potential-outcomes), which Hernán and Robins [\[2, p. 101\]](#ref-hernan2020causal) introduces.
 
 ## 4.4 HERS study DAG
 
@@ -2316,7 +2316,7 @@ Under the causal assumptions ([consistency](#def-consistency), conditional [exch
 
 > **NOTE:**
 >
-> **Theorem 5.1 (Averaging the stratum means over the population gives the mean potential outcome)** Suppose that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $a$, with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) as the weights [\[2, p. 20\]](#ref-hernan2020causal):
+> **Theorem 5.1 (Averaging the stratum means over the population gives the mean potential outcome)** Suppose that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), and that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [conditional means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [observed outcome](#def-observed-outcome) among the people who received $a$, with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) as the weights [\[2, p. 20\]](#ref-hernan2020causal):
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = \sum_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}} {{\mathbb{E}\mathopen{}\left[Y \mid A= a, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right]\mathclose{}}} \cdot{\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 > \tag{5.1}$$
@@ -2590,23 +2590,23 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > *Proof*. $$\begin{aligned}
 > \operatorname{ATE}
 > &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}}
-> && \text{(definition of ATE)}
+> \\ &\quad \text{(definition of ATE)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(1) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(0) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)}
+> \\ &\quad \text{(law of iterated expectations)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(1) \mid A= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(conditional exchangeability)}
+> \\ &\quad \text{(conditional exchangeability)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid A= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid A= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \\&= {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A \cdot 1 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A \cdot 0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
-> && \text{(linear outcome model)}
+> \\ &\quad \text{(linear outcome model)}
 > \\&= {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\beta_0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
-> && \text{(multiply by 1 and by 0)}
+> \\ &\quad \text{(multiply by 1 and by 0)}
 > \\&= \mathopen{}\left(\beta_0 + \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right)\mathclose{} - \mathopen{}\left(\beta_0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right)\mathclose{}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\&= \beta_A
-> && \text{(subtract the shared terms)}
+> \\ &\quad \text{(subtract the shared terms)}
 > \end{aligned}
 > \tag{5.13}$$
 >
@@ -2673,24 +2673,24 @@ When the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is [continuous
 > $$\begin{aligned}
 > \operatorname{ATE}
 > &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}}
-> && \text{(definition of ATE)}
+> \\ &\quad \text{(definition of ATE)}
 > \\&= {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(1) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(0) \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(law of iterated expectations)}
+> \\ &\quad \text{(law of iterated expectations)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(1) \mid A= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(conditional exchangeability)}
+> \\ &\quad \text{(conditional exchangeability)}
 > \\&= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid A= 1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid A= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}}\right]\mathclose{}}
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \\&= {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A \cdot 1 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} + 1 \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
 > \\&\quad - {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A \cdot 0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} + 0 \cdot {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
-> && \text{(outcome model with interactions)}
+> \\ &\quad \text{(outcome model with interactions)}
 > \\&= {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\beta_0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
-> && \text{(multiply by 1 and by 0)}
+> \\ &\quad \text{(multiply by 1 and by 0)}
 > \\&= \mathopen{}\left(\beta_0 + \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right)\mathclose{} - \mathopen{}\left(\beta_0 + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_L}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}\right)\mathclose{}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\&= \beta_A + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{AL}}^{\top} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right]\mathclose{}}
-> && \text{(subtract the shared terms)}
+> \\ &\quad \text{(subtract the shared terms)}
 > \end{aligned}
 > \tag{5.17}$$
 >
@@ -3254,7 +3254,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), given the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 103\]](#ref-hernan2020causal), [\[40\]](#ref-wikipedia_propensity_score):
+> **Definition 6.1 (Propensity score)** The **propensity score** is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ of [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure), given the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 103\]](#ref-hernan2020causal), [\[40\]](#ref-wikipedia_propensity_score):
 >
 > $$e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \tag{6.1}$$
 
@@ -3406,13 +3406,13 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
 > &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
-> && \text{(law of iterated expectations; $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
+> \\ &\quad \text{(law of iterated expectations; $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
 > &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
-> && \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
+> \\ &\quad \text{(exchangeability given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
 > &= {{\mathbb{E}\mathopen{}\left[e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
-> && \text{(definition of the propensity score)} \\
+> \\ &\quad \text{(definition of the propensity score)} \\
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
-> && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
+> \\ &\quad \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
 > \tag{6.8}$$
 >
@@ -3502,7 +3502,7 @@ There are four main ways to use the propensity score:
 >
 > **Definition 6.4 (Inverse probability weight)**
 >
-> The **inverse probability weight** of individual $i$ is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\widehat{\Pr}\mathopen{}\left(A= A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i\right)\mathclose{}$ of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that the individual received, given the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 23\]](#ref-hernan2020causal):
+> The **inverse probability weight** of individual $i$ is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\widehat{\Pr}\mathopen{}\left(A= A_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i\right)\mathclose{}$ of the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that the individual received, given the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[2, p. 23\]](#ref-hernan2020causal):
 >
 > $$w_i \stackrel{\text{def}}{=}
 > \frac{A_i}{\hat{e}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}_i)} +
@@ -3546,11 +3546,11 @@ There are four main ways to use the propensity score:
 >
 > **Definition 6.7 (Pseudo-population)**
 >
-> A **pseudo-population** is a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) in which each individual of the original one appears $w_i$ times, where $w_i$ is that individual’s [inverse probability weight](#def-ipw) [\[2, p. 22\]](#ref-hernan2020causal).
+> A **pseudo-population** is a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) in which each individual of the original one appears $w_i$ times, where $w_i$ is that individual’s [inverse probability weight](#def-ipw) [\[2, p. 22\]](#ref-hernan2020causal).
 
 > **NOTE:**
 >
-> **Proposition 6.1 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)** Suppose that [positivity](#def-positivity) holds, that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score). Then in the [pseudo-population](#def-pseudo-population), each covariate value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ has the same share of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) with $a = 1$ as of the one with $a = 0$. That share is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the original [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, p. 22\]](#ref-hernan2020causal):
+> **Proposition 6.1 (Weighting by the true propensity score gives both treatment groups the covariate distribution of the population)** Suppose that [positivity](#def-positivity) holds, that the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$ are [discrete](https://morrison-lab.github.io/sds/data.html#def-discrete-var), and that the [weights](#def-ipw) use the true [propensity score](#def-propensity-score). Then in the [pseudo-population](#def-pseudo-population), each covariate value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ has the same share of the [treatment group](../chapters/binary-outcome-associations.llms.md#def-treatment-group) with $a = 1$ as of the one with $a = 0$. That share is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}$ in the original [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, p. 22\]](#ref-hernan2020causal):
 >
 > $${\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, {\mathbb{1}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}} = {\Pr\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{l}}\vphantom{l}}\right)\mathclose{}}
 > \tag{6.14}$$
@@ -3596,7 +3596,7 @@ There are four main ways to use the propensity score:
 
 > **NOTE:**
 >
-> **Theorem 6.3 (Weighting by the inverse probability of treatment gives the mean potential outcome)** Suppose that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$, with each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) weighted by the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of receiving $a$ [\[2, p. 23\]](#ref-hernan2020causal):
+> **Theorem 6.3 (Weighting by the inverse probability of treatment gives the mean potential outcome)** Suppose that [consistency](#def-consistency), [exchangeability](#def-exchangeability) given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$, and [positivity](#def-positivity) hold. Then for each [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) level $a \in \mathopen{}\left\{0, 1\right\}\mathclose{}$, the [mean potential outcome](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) ${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}}$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [observed outcomes](#def-observed-outcome) of the people who received $a$, with each [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) weighted by the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of receiving $a$ [\[2, p. 23\]](#ref-hernan2020causal):
 >
 > $${\mathbb{E}\mathopen{}\left[Y(a)\right]\mathclose{}} = {\mathbb{E}\mathopen{}\left[\frac{{\mathbb{1}\mathopen{}\left(A= a\right)\mathclose{}} \, Y}{{{\Pr\mathopen{}\left(A= a \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}}}\right]\mathclose{}}
 > \tag{6.16}$$

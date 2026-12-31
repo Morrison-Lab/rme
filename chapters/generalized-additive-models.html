@@ -102,9 +102,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-bd4546de38a953b10c3333bd66d223e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-1bf240dfe9bfa91af3ea4a36985580fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-67347e916c86cdff010dfcfbe94219b1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-a7e00376c0d86140fd0c8252ed684586.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="../site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
@@ -234,85 +234,15 @@ cookieconsent.run({
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -324,25 +254,85 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-exr.callout {
+  border-left-color: #FFA500;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -353,6 +343,16 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1343,7 +1343,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31: 7:55:54 (UTC)</p>
+      <p class="date">Last modified: 2026-12-31: 8:59:10 (UTC)</p>
     </div>
   </div>
   
@@ -1444,7 +1444,7 @@ text-align: center;
 <!-- check-page-length: allow: the count includes the 2,020 lines of the shared macro file, which print nothing --></section><section id="sec-gam-motivation" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Motivation: beyond the linear predictor</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 1]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7</span>]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;1</span>]</a></span>.</p>
 </div>
 <p>So far the regression models in this book have assumed that each continuous predictor enters the linear predictor through a single coefficient:</p>
 <p><span id="eqn-2083d723" class="equation-anchor-auto"><span class="math display">\[g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_p x_p\]</span></span></p>
@@ -1526,7 +1526,7 @@ text-align: center;
 </section><section id="sec-polynomial-regression" class="level1" data-number="2"><h1 data-number="2">
 <span class="header-section-number">2</span> Polynomial regression</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.1]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.1</span>]</a></span>.</p>
 </div>
 <p>The simplest way to allow a nonlinear effect of <span class="math inline">\(X\)</span> is to extend the linear regression model by including powers of <span class="math inline">\(X\)</span> as additional predictors:</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
@@ -1638,7 +1638,7 @@ text-align: center;
 </section></section><section id="sec-step-functions" class="level1" data-number="3"><h1 data-number="3">
 <span class="header-section-number">3</span> Step functions</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.2]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.2</span>]</a></span>.</p>
 </div>
 <p><strong>Step functions</strong> are the opposite extreme from polynomials: instead of letting the response depend smoothly on <span class="math inline">\(X\)</span>, they cut the range of <span class="math inline">\(X\)</span> into bins and fit a separate constant within each bin. The fit is piecewise-constant — a staircase rather than a curve.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
@@ -1694,7 +1694,7 @@ text-align: center;
 <div id="def-bin-indicator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.2 (Bin indicator)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: Bin indicator -->
-<p>Take <span class="math inline">\(K\)</span> <a href="#def-cutpoint">cutpoints</a> <span class="math inline">\(c_1, c_2, \ldots, c_K\)</span> in increasing order in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span>. They produce <span class="math inline">\(K+1\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a>: <span class="math inline">\((-\infty, c_1]\)</span>, <span class="math inline">\((c_1, c_2]\)</span>, …, <span class="math inline">\((c_K, \infty)\)</span>. Let <span class="math inline">\(c_0 = -\infty\)</span> and <span class="math inline">\(c_{K+1} = \infty\)</span>. For each <span class="math inline">\(k\)</span> from 1 to <span class="math inline">\(K+1\)</span>, the <strong>bin indicator</strong> of bin <span class="math inline">\(k\)</span> is the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator variable</a> that equals 1 when <span class="math inline">\(X\)</span> is in that bin, and 0 otherwise <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, pp. 292–293]</a></span>:</p>
+<p>Take <span class="math inline">\(K\)</span> <a href="#def-cutpoint">cutpoints</a> <span class="math inline">\(c_1, c_2, \ldots, c_K\)</span> in increasing order in the <a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-support" class="cross-site-xref">support</a> of a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span>. They produce <span class="math inline">\(K+1\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a>: <span class="math inline">\((-\infty, c_1]\)</span>, <span class="math inline">\((c_1, c_2]\)</span>, …, <span class="math inline">\((c_K, \infty)\)</span>. Let <span class="math inline">\(c_0 = -\infty\)</span> and <span class="math inline">\(c_{K+1} = \infty\)</span>. For each <span class="math inline">\(k\)</span> from 1 to <span class="math inline">\(K+1\)</span>, the <strong>bin indicator</strong> of bin <span class="math inline">\(k\)</span> is the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator variable</a> that equals 1 when <span class="math inline">\(X\)</span> is in that bin, and 0 otherwise <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">pp.&nbsp;292–293</span>]</a></span>:</p>
 <p><span id="eq-def-bin-indicator"><span class="math display">\[C_k(X) \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(X\in (c_{k-1}, c_k]\right)\mathclose{}} \tag{3.1}\]</span></span></p>
 </div>
 </div>
@@ -1841,7 +1841,7 @@ Figure&nbsp;3.1: The three <a href="#def-bin-indicator">bin indicators</a> for t
 <div id="def-step-function-regression" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3.3 (Step-function regression)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: Step-function regression -->
-<p>A <strong>step-function regression</strong> model is a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are the <a href="#def-bin-indicator">bin indicators</a> of one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, except the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a>, which is the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference category</a> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, p. 293]</a></span>. With bin 1 as the reference category, the model is:</p>
+<p>A <strong>step-function regression</strong> model is a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> whose <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> are the <a href="#def-bin-indicator">bin indicators</a> of one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, except the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> of one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bin</a>, which is the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference category</a> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">p.&nbsp;293</span>]</a></span>. With bin 1 as the reference category, the model is:</p>
 <p><span id="eq-def-step-function-regression"><span class="math display">\[y_{i}= \beta_0 + \beta_2 C_2(x_{i}) + \beta_3 C_3(x_{i}) + \cdots + \beta_{K+1} C_{K+1}(x_{i}) + \varepsilon_i \tag{3.4}\]</span></span></p>
 </div>
 </div>
@@ -1927,7 +1927,7 @@ Figure&nbsp;3.1: The three <a href="#def-bin-indicator">bin indicators</a> for t
 </section></section><section id="sec-basis-functions" class="level1" data-number="4"><h1 data-number="4">
 <span class="header-section-number">4</span> Basis functions</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.3]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 4]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.3</span>]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;4</span>]</a></span>.</p>
 </div>
 <p>Polynomial regression and step-function regression look very different, but they share a common structure: both replace <span class="math inline">\(X\)</span> with a fixed set of <strong>transformations</strong> of <span class="math inline">\(X\)</span>, then fit a linear regression in those transformations. This shared structure is the <strong>basis function</strong> framework, and it’s the foundation for splines.</p>
 <div class="callouty-titled callout callout-style-default callout-def callout-titled">
@@ -1945,7 +1945,7 @@ Figure&nbsp;3.1: The three <a href="#def-bin-indicator">bin indicators</a> for t
 <div id="def-basis-expansion" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.1 (Basis expansion)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: basis expansion -->
-<p>A <strong>basis expansion</strong> of a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> is a list of <span class="math inline">\(K\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> of <span class="math inline">\(X\)</span> that are chosen ahead of time <span class="citation" data-cites="james2021islr2e wood2017generalized"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.3]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 4.2.1]</a></span>:</p>
+<p>A <strong>basis expansion</strong> of a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> is a list of <span class="math inline">\(K\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> of <span class="math inline">\(X\)</span> that are chosen ahead of time <span class="citation" data-cites="james2021islr2e wood2017generalized"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec. 7.3</span>]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec. 4.2.1</span>]</a></span>:</p>
 <!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
 <p><span id="eq-basis-expansion"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}(X) \stackrel{\text{def}}{=}\mathopen{}\left(b_1(X), \ldots, b_K(X)\right)\mathclose{} \tag{4.1}\]</span></span></p>
 <p>Each <span class="math inline">\(b_k\)</span> is a <a href="https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function" class="cross-site-xref">basis function</a>.</p>
@@ -1987,7 +1987,7 @@ Figure&nbsp;3.1: The three <a href="#def-bin-indicator">bin indicators</a> for t
 <div id="def-basis-expansion-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4.2 (Basis-expansion regression model)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- wiktionary-link: no-entry: basis-expansion regression model -->
-<p>A <strong>basis-expansion regression model</strong> is a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> that replaces a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> with the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> in a <a href="#def-basis-expansion">basis expansion</a> of <span class="math inline">\(X\)</span> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.3]</a></span>:</p>
+<p>A <strong>basis-expansion regression model</strong> is a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">linear regression model</a> that replaces a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a> <span class="math inline">\(X\)</span> with the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> in a <a href="#def-basis-expansion">basis expansion</a> of <span class="math inline">\(X\)</span> <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec. 7.3</span>]</a></span>:</p>
 <!-- def-lhs-ok: a model for the outcome, not an equality that defines a symbol -->
 <!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
 <p><span id="eq-basis-expansion-model"><span class="math display">\[y_{i}= \beta_0 + \beta_1 b_1(x_{i}) + \beta_2 b_2(x_{i}) + \cdots + \beta_K b_K(x_{i}) + \varepsilon_i \tag{4.2}\]</span></span></p>
@@ -2087,7 +2087,7 @@ Figure&nbsp;3.1: The three <a href="#def-bin-indicator">bin indicators</a> for t
 </section></section><section id="sec-regression-splines" class="level1" data-number="5"><h1 data-number="5">
 <span class="header-section-number">5</span> Regression splines</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.4]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 5]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.4</span>]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;5</span>]</a></span>.</p>
 </div>
 <p>A <a href="https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline" class="cross-site-xref">regression spline</a> is a <a href="https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-piecewise-polynomial" class="cross-site-xref">piecewise polynomial</a> that’s constrained to be smooth at the <a href="https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot" class="cross-site-xref">knots</a>, where the pieces meet. The result is much more flexible than a single global polynomial but much smoother than a step function.</p>
 <section id="piecewise-polynomials-and-knots" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="piecewise-polynomials-and-knots">
@@ -2237,7 +2237,7 @@ title-only slide. -->
 <p><span class="theorem-title"><strong>Theorem 5.1 (Truncated power functions are splines)</strong></span> Let <span class="math inline">\(d \ge 1\)</span> be an integer and <span class="math inline">\(\xi\)</span> a knot. The truncated power function <span class="math inline">\(h(x) \stackrel{\text{def}}{=}(x - \xi)_+^d\)</span> is a spline of degree <span class="math inline">\(d\)</span> with knot <span class="math inline">\(\xi\)</span> (<a href="#def-spline" class="quarto-xref">Definition&nbsp;5.3</a>): its derivatives of orders <span class="math inline">\(0, 1, \ldots, d-1\)</span> are continuous at <span class="math inline">\(\xi\)</span>. Its <span class="math inline">\(d\)</span>-th derivative jumps from <span class="math inline">\(0\)</span> to <span class="math inline">\(d!\)</span> at <span class="math inline">\(\xi\)</span>.</p>
 <p>Consequently, every function of the form</p>
 <p><span id="eqn-272bd553" class="equation-anchor-auto"><span class="math display">\[\beta_0 + \beta_1 x + \cdots + \beta_d x^d + \sum_{k=1}^K \beta_{d+k} (x - \xi_k)_+^d\]</span></span></p>
-<p>is a spline of degree <span class="math inline">\(d\)</span> with knots <span class="math inline">\(\xi_1, \ldots, \xi_K\)</span> <span class="citation" data-cites="wood2017generalized james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.4]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 4.2]</a></span>.</p>
+<p>is a spline of degree <span class="math inline">\(d\)</span> with knots <span class="math inline">\(\xi_1, \ldots, \xi_K\)</span> <span class="citation" data-cites="wood2017generalized james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.4</span>]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;4.2</span>]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -2614,7 +2614,7 @@ Figure&nbsp;5.3: The seven <a href="https://morrison-lab.github.io/lds/chapters/
 <div id="def-natural-cubic-spline" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.5 (Natural cubic spline)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: restates the lds natural spline for the cubic case, in this chapter's notation for knots -->
-<p>A <strong><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline" class="cross-site-xref">natural cubic spline</a></strong> with <a href="https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot" class="cross-site-xref">knots</a> <span class="math inline">\(\xi_1, \ldots, \xi_K\)</span> is a <a href="#def-spline">cubic spline</a> that is a straight line below <span class="math inline">\(\xi_1\)</span> and a straight line above <span class="math inline">\(\xi_K\)</span>, so its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(f''\)</span> is 0 there <span class="citation" data-cites="james2021islr2e wikipedia_natural_cubic_spline"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.4]</a>, <a href="#ref-wikipedia_natural_cubic_spline" role="doc-biblioref">[10]</a></span>:</p>
+<p>A <strong><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline" class="cross-site-xref">natural cubic spline</a></strong> with <a href="https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot" class="cross-site-xref">knots</a> <span class="math inline">\(\xi_1, \ldots, \xi_K\)</span> is a <a href="#def-spline">cubic spline</a> that is a straight line below <span class="math inline">\(\xi_1\)</span> and a straight line above <span class="math inline">\(\xi_K\)</span>, so its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(f''\)</span> is 0 there <span class="citation" data-cites="james2021islr2e wikipedia_natural_cubic_spline"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.4</span>]</a>, <a href="#ref-wikipedia_natural_cubic_spline" role="doc-biblioref">[10]</a></span>:</p>
 <p><span id="eq-natural-cubic-spline"><span class="math display">\[f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{5.6}\]</span></span></p>
 </div>
 </div>
@@ -2736,7 +2736,7 @@ Figure&nbsp;5.4: A <a href="#def-spline">cubic spline</a> swings away beyond the
 </section></section><section id="sec-smoothing-splines" class="level1" data-number="6"><h1 data-number="6">
 <span class="header-section-number">6</span> Smoothing splines</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.5]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Secs. 5–6]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.5</span>]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Secs.&nbsp;5–6</span>]</a></span>.</p>
 </div>
 <p>Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. <a href="#def-smoothing-spline">Smoothing splines</a> sidestep that decision tree by taking a different route: <!-- check-forward-crossrefs: allow: this paragraph introduces the section's topic --> they place a <a href="#def-knot">knot</a> at every distinct value <span class="math inline">\(x_{i}\)</span> of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, and then <em>penalize wiggliness</em> to prevent <a href="https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting" class="cross-site-xref">overfitting</a>.</p>
 <section id="the-penalized-fit" class="level2" data-number="6.1"><h2 data-number="6.1" class="anchored" data-anchor-id="the-penalized-fit">
@@ -2760,7 +2760,7 @@ title-only slide. -->
 <div id="def-smoothing-spline" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6.1 (Smoothing spline)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: the fit statement and its penalty are what this chapter's theorems and exercises use -->
-<p>A <strong>smoothing spline</strong> with smoothing parameter <span class="math inline">\(\lambda\in [0, \infty)\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span>, among those that have a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a>, that minimizes a penalized <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="citation" data-cites="james2021islr2e wikipedia_smoothing_spline"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.5.1]</a>, <a href="#ref-wikipedia_smoothing_spline" role="doc-biblioref">[11]</a></span>:</p>
+<p>A <strong>smoothing spline</strong> with smoothing parameter <span class="math inline">\(\lambda\in [0, \infty)\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(g\)</span>, among those that have a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a>, that minimizes a penalized <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> <span class="citation" data-cites="james2021islr2e wikipedia_smoothing_spline"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec. 7.5.1</span>]</a>, <a href="#ref-wikipedia_smoothing_spline" role="doc-biblioref">[11]</a></span>:</p>
 <!-- check-literal-math-letters: allow: g is this chapter's letter for a candidate curve -->
 <p><span id="eq-smoothing-spline"><span class="math display">\[\hat{g}_\lambda\stackrel{\text{def}}{=}\arg \min_g \mathopen{}\left\{
 \underbrace{\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2}_{\text{fit to data}}
@@ -2836,7 +2836,7 @@ title-only slide. -->
 <div id="callout-39" class="callout-39-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-smoothing-spline-natural-cubic" class="proof remark">
-<p><span class="proof-title"><em>Remark 6.2</em> (The smoothing spline is a natural cubic spline). </span>A foundational result is that the minimizer is always a <strong>natural cubic spline with knots at every unique <span class="math inline">\(x_i\)</span></strong> <span class="citation" data-cites="wood2017generalized james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.5]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 5.1]</a></span>. So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.</p>
+<p><span class="proof-title"><em>Remark 6.2</em> (The smoothing spline is a natural cubic spline). </span>A foundational result is that the minimizer is always a <strong>natural cubic spline with knots at every unique <span class="math inline">\(x_i\)</span></strong> <span class="citation" data-cites="wood2017generalized james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.5</span>]</a>, <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;5.1</span>]</a></span>. So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.</p>
 </div>
 </div>
 </div>
@@ -2875,7 +2875,7 @@ title-only slide. -->
 \underbrace{\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}^{-1}}_{q \times q}
 \underbrace{{\mathbf{B}}^{\top}}_{q \times n}
 \]</span></span></p>
-<p><span class="citation" data-cites="wood2017generalized hastie2009esl2e"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 4.2]</a>, <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 5.4]</a></span>.</p>
+<p><span class="citation" data-cites="wood2017generalized hastie2009esl2e"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;4.2</span>]</a>, <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;5.4</span>]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -3036,7 +3036,7 @@ title-only slide. -->
 <div id="def-effective-degrees-of-freedom" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6.2 (Effective degrees of freedom)</strong></span> <span class="callouty-title-only"></span></p>
 <!-- local-definition-ok: this chapter's EDF example, theorem, and remarks use this notation -->
-<p>The <strong>effective degrees of freedom</strong> of a <a href="#def-smoothing-spline">smoothing spline</a> with smoothing parameter <span class="math inline">\(\lambda\)</span> are the <a href="https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace" class="cross-site-xref">trace</a> of the smoother <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{S}_\lambda\)</span> that <a href="#thm-penalized-least-squares" class="quarto-xref">Theorem&nbsp;6.1</a> gives for the fit <span class="citation" data-cites="james2021islr2e wikipedia_degrees_of_freedom"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.5.2]</a>, <a href="#ref-wikipedia_degrees_of_freedom" role="doc-biblioref">[13]</a></span>:</p>
+<p>The <strong>effective degrees of freedom</strong> of a <a href="#def-smoothing-spline">smoothing spline</a> with smoothing parameter <span class="math inline">\(\lambda\)</span> are the <a href="https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace" class="cross-site-xref">trace</a> of the smoother <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{S}_\lambda\)</span> that <a href="#thm-penalized-least-squares" class="quarto-xref">Theorem&nbsp;6.1</a> gives for the fit <span class="citation" data-cites="james2021islr2e wikipedia_degrees_of_freedom"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec. 7.5.2</span>]</a>, <a href="#ref-wikipedia_degrees_of_freedom" role="doc-biblioref">[13]</a></span>:</p>
 <p><span id="eq-effective-degrees-of-freedom"><span class="math display">\[\text{EDF}(\lambda) \stackrel{\text{def}}{=}{\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}} \tag{6.4}\]</span></span></p>
 </div>
 </div>
@@ -3215,7 +3215,7 @@ title-only slide. -->
 <li>
 <strong>Generalized cross-validation</strong> (GCV), a fast computational approximation to LOO-CV.</li>
 <li>
-<strong><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml" class="cross-site-xref">Restricted maximum likelihood (REML)</a></strong>, which treats the penalty as arising from a normal-prior <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a> <!-- check-forward-crossrefs: allow: a remark for readers who already know random effects, which the page does not need --> and selects <span class="math inline">\(\lambda\)</span> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>. REML is not the default in <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam()</a></code> (which uses <code>method = "GCV.Cp"</code>), but it is generally preferred for its better statistical properties <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 6.2]</a></span>. To use REML, pass <code>method = "REML"</code>.</li>
+<strong><a href="https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml" class="cross-site-xref">Restricted maximum likelihood (REML)</a></strong>, which treats the penalty as arising from a normal-prior <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a> <!-- check-forward-crossrefs: allow: a remark for readers who already know random effects, which the page does not need --> and selects <span class="math inline">\(\lambda\)</span> by <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>. REML is not the default in <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam()</a></code> (which uses <code>method = "GCV.Cp"</code>), but it is generally preferred for its better statistical properties <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;6.2</span>]</a></span>. To use REML, pass <code>method = "REML"</code>.</li>
 </ul>
 <p>The user typically specifies a maximum dimension for the basis (<code>k = ...</code> in <code><a href="https://rdrr.io/pkg/mgcv/man/s.html">mgcv::s()</a></code>) and lets the software select the effective smoothness automatically.</p>
 </section><section id="smoothing-splines-vs-regression-splines" class="level2" data-number="6.5"><h2 data-number="6.5" class="anchored" data-anchor-id="smoothing-splines-vs-regression-splines">
@@ -3366,7 +3366,7 @@ Figure&nbsp;6.1: <a href="https://morrison-lab.github.io/sds/estimation.html#def
 </section></section><section id="sec-local-regression" class="level1" data-number="7"><h1 data-number="7">
 <span class="header-section-number">7</span> Local regression</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.6]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.6</span>]</a></span>.</p>
 </div>
 <p><strong>Local regression</strong>, also called <strong>LOESS</strong> (LOcally Estimated Scatterplot Smoothing) or <strong>LOWESS</strong>, takes yet another approach to nonlinear regression: instead of fitting a single global model with flexible basis functions, it fits <strong>many local models</strong>, one for each point on the <span class="math inline">\(x\)</span>-axis where we want a prediction.</p>
 <section id="the-local-fit" class="level2" data-number="7.1"><h2 data-number="7.1" class="anchored" data-anchor-id="the-local-fit">
@@ -3605,7 +3605,7 @@ Figure&nbsp;7.2: LOESS <a href="../chapters/Linear-models-overview.html#def-pred
 <div id="callout-54" class="callout-54-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-local-constant" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.1 (A local constant fit is a kernel-weighted average)</strong></span> Suppose that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> in <a href="#def-local-regression" class="quarto-xref">Definition&nbsp;7.2</a> is a constant <span class="math inline">\(a\)</span>, of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> 0. Let <span class="math inline">\(w_i\)</span> be the <a href="#def-tricube-kernel">tricube kernel</a> weight of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> at the value <span class="math inline">\(x_0\)</span>, and suppose that the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the weights is positive (<span class="math inline">\(\sum_{i=1}^nw_i&gt; 0\)</span>). The <a href="#def-local-regression">local regression estimate at</a> <span class="math inline">\(x_0\)</span>, <span class="math inline">\(\hat{f}(x_0)\)</span>, is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 6.1]</a></span>:</p>
+<p><span class="theorem-title"><strong>Theorem 7.1 (A local constant fit is a kernel-weighted average)</strong></span> Suppose that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> in <a href="#def-local-regression" class="quarto-xref">Definition&nbsp;7.2</a> is a constant <span class="math inline">\(a\)</span>, of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> 0. Let <span class="math inline">\(w_i\)</span> be the <a href="#def-tricube-kernel">tricube kernel</a> weight of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> at the value <span class="math inline">\(x_0\)</span>, and suppose that the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the weights is positive (<span class="math inline">\(\sum_{i=1}^nw_i&gt; 0\)</span>). The <a href="#def-local-regression">local regression estimate at</a> <span class="math inline">\(x_0\)</span>, <span class="math inline">\(\hat{f}(x_0)\)</span>, is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;6.1</span>]</a></span>:</p>
 <p><span id="eq-local-constant"><span class="math display">\[
 \hat{f}(x_0) = \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
 \tag{7.4}\]</span></span></p>
@@ -4023,7 +4023,7 @@ Table&nbsp;8.1: The <a href="#def-smoothing-spline">smoothing spline</a> has the
 <li>
 <strong>Too few <a href="#def-effective-degrees-of-freedom">degrees of freedom</a> leave bias, in <a href="#def-spline">splines</a> too.</strong> The natural <a href="#def-spline">cubic spline</a> with 6 degrees of freedom is too stiff for this curve. It misses the bends near both ends, and its RMSE (0.20) is larger than that of the degree-12 <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> (0.14).</li>
 <li>
-<strong>High-degree polynomials are least certain at the ends.</strong> At the smallest <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(x\)</span>, the band of the degree-12 polynomial is 4.3 times as wide as it is at <span class="math inline">\(x= \pi\)</span>. For the <a href="#def-smoothing-spline">smoothing spline</a>, that <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is 2.2. This polynomial does well here because 200 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> cover the whole <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a>. Polynomials beyond <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> 3 or 4 can take strange shapes near the ends <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.1]</a></span>, and sparser <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> would make those shapes worse.</li>
+<strong>High-degree polynomials are least certain at the ends.</strong> At the smallest <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(x\)</span>, the band of the degree-12 polynomial is 4.3 times as wide as it is at <span class="math inline">\(x= \pi\)</span>. For the <a href="#def-smoothing-spline">smoothing spline</a>, that <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is 2.2. This polynomial does well here because 200 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> cover the whole <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a>. Polynomials beyond <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> 3 or 4 can take strange shapes near the ends <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.1</span>]</a></span>, and sparser <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> would make those shapes worse.</li>
 <li>
 <strong>A REML-selected <a href="#def-smoothing-spline">smoothing spline</a> doesn’t require a degrees-of-freedom choice.</strong> The <code>df = 6</code> for the natural cubic spline was a modeler choice. The REML smoothing spline picked its own smoothness from the data. It uses 9.2 <a href="#def-effective-degrees-of-freedom">effective degrees of freedom</a> without the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>, and it has the smallest RMSE here.</li>
 <li>
@@ -4033,7 +4033,7 @@ Table&nbsp;8.1: The <a href="#def-smoothing-spline">smoothing spline</a> has the
 </ul></section></section><section id="sec-gams" class="level1" data-number="9"><h1 data-number="9">
 <span class="header-section-number">9</span> Generalized additive models</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.7]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Secs. 4–7]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.7</span>]</a></span> and <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Secs.&nbsp;4–7</span>]</a></span>.</p>
 </div>
 <p>We’re now ready to assemble the <strong>generalized additive model</strong>. The idea is to take any of the nonlinear smoothers we’ve built up — regression splines, smoothing splines, local regression — and let <strong>each predictor have its own smoother</strong>, with the smoother contributions added together on the link scale.</p>
 <section id="the-gam-formulation" class="level2" data-number="9.1"><h2 data-number="9.1" class="anchored" data-anchor-id="the-gam-formulation">
@@ -4143,7 +4143,7 @@ title-only slide. -->
 <span><span class="co">#&gt; chol ~ dibpat + s(age, by = dibpat)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Estimated degrees of freedom:</span></span>
-<span><span class="co">#&gt; 1.00 1.01  total = 4.01 </span></span>
+<span><span class="co">#&gt; 1.02 1.03  total = 4.05 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; REML score: 16231.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -4200,7 +4200,7 @@ title-only slide. -->
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14373","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.38984","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.14363","2":"25858.4","_rn_":"sbp_constant"},{"1":"7.39352","2":"25774.4","_rn_":"sbp_spread"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -4342,7 +4342,7 @@ Figure&nbsp;9.1: Mean and <a href="https://morrison-lab.github.io/pds/variance-c
 </section></section><section id="sec-gam-fitting" class="level1" data-number="10"><h1 data-number="10">
 <span class="header-section-number">10</span> Fitting GAMs in R</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 6]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;6</span>]</a></span>.</p>
 </div>
 <p>The standard tool for fitting GAMs in R is the <code>mgcv</code> package <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2]</a></span>. We’ll use <code><a href="https://rdrr.io/pkg/mgcv/man/gam.html">mgcv::gam()</a></code>, which fits GAMs by <strong>penalized likelihood</strong> with automatic smoothness selection via REML or GCV.</p>
 <section id="the-gam-call" class="level2" data-number="10.1"><h2 data-number="10.1" class="anchored" data-anchor-id="the-gam-call">
@@ -4444,7 +4444,7 @@ Table&nbsp;10.1: Arguments of the function <code><a href="https://rdrr.io/pkg/mg
 <li>
 <strong>GCV</strong> (generalized cross-validation). The default. Computes faster than REML but can occasionally select a much wigglier smooth than is justified by the data, especially when <span class="math inline">\(n\)</span> is small or signal is weak.</li>
 </ul>
-<p><strong>Recommendation: use <code>method = "REML"</code></strong> for routine work. To compare a GAM with a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a>, use <code><a href="https://rdrr.io/r/stats/AIC.html">AIC()</a></code> on the two fits, with no refit. Set <code>select = TRUE</code> if you also want the GAM to be able to drop a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. <code>select = TRUE</code> adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an <em>entire</em> smooth term to zero — effectively functioning as variable selection <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 5.4]</a></span>. Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. <code>select = TRUE</code> extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.</p>
+<p><strong>Recommendation: use <code>method = "REML"</code></strong> for routine work. To compare a GAM with a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a>, use <code><a href="https://rdrr.io/r/stats/AIC.html">AIC()</a></code> on the two fits, with no refit. Set <code>select = TRUE</code> if you also want the GAM to be able to drop a <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>. <code>select = TRUE</code> adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an <em>entire</em> smooth term to zero — effectively functioning as variable selection <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;5.4</span>]</a></span>. Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. <code>select = TRUE</code> extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.</p>
 </section><section id="checking-the-fit" class="level2" data-number="10.4"><h2 data-number="10.4" class="anchored" data-anchor-id="checking-the-fit">
 <span class="header-section-number">10.4</span> Checking the fit</h2>
 <p>After fitting, run <code><a href="https://rdrr.io/pkg/mgcv/man/gam.check.html">gam.check()</a></code> to verify:</p>
@@ -4453,9 +4453,9 @@ Table&nbsp;10.1: Arguments of the function <code><a href="https://rdrr.io/pkg/mg
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Method: REML   Optimizer: outer newton</span></span>
 <span><span class="co">#&gt; full convergence after 7 iterations.</span></span>
-<span><span class="co">#&gt; Gradient range [-0.000358419,-2.1343e-05]</span></span>
+<span><span class="co">#&gt; Gradient range [-0.000404069,-1.352e-05]</span></span>
 <span><span class="co">#&gt; (score 821.975 &amp; scale 1).</span></span>
-<span><span class="co">#&gt; Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].</span></span>
+<span><span class="co">#&gt; Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].</span></span>
 <span><span class="co">#&gt; Model rank =  29 / 29 </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Basis dimension (k) checking results. Low p-value (k-index&lt;1) may</span></span>
@@ -4534,7 +4534,7 @@ Figure&nbsp;10.2: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 </section></section><section id="sec-gam-inference" class="level1" data-number="11"><h1 data-number="11">
 <span class="header-section-number">11</span> Inference and model selection</h1>
 <div class="notes">
-<p>Adapted from <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, Secs. 6.10–6.12]</a></span>.</p>
+<p>Adapted from <span class="citation" data-cites="wood2017generalized">Wood <a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Secs.&nbsp;6.10–6.12</span>]</a></span>.</p>
 </div>
 <p>GAM output from <code><a href="https://rdrr.io/r/base/summary.html">summary()</a></code> looks similar to GLM output but has a few quirks driven by the penalized fit. Here’s what to read off it.</p>
 <section id="reading-summarygam_fit" class="level2" data-number="11.1"><h2 data-number="11.1" class="anchored" data-anchor-id="reading-summarygam_fit">
@@ -4551,9 +4551,9 @@ Figure&nbsp;10.2: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 <span>             family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/family.html">binomial</a></span><span class="op">(</span><span class="op">)</span>, data <span class="op">=</span> <span class="va">wcgs</span>, method <span class="op">=</span> <span class="st">"REML"</span><span class="op">)</span></span>
 <span><span class="va">sm_inf</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">m_inf</span><span class="op">)</span></span>
 <span><span class="va">sm_inf</span><span class="op">$</span><span class="va">p.table</span>  <span class="co"># parametric coefficients</span></span>
-<span><span class="co">#&gt;              Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
-<span><span class="co">#&gt; (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141</span></span>
-<span><span class="co">#&gt; dibpatType A  0.78173   0.141714   5.51627  3.46277e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;               Estimate Std. Error   z value     Pr(&gt;|z|)</span></span>
+<span><span class="co">#&gt; (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141</span></span>
+<span><span class="co">#&gt; dibpatType A  0.781729   0.141714   5.51626  3.46292e-08</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Read these exactly as you would GLM coefficients.</p>
@@ -4561,9 +4561,9 @@ Figure&nbsp;10.2: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 <span class="header-section-number">11.1.2</span> Smooth terms</h3>
 <div class="cell">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">sm_inf</span><span class="op">$</span><span class="va">s.table</span>  <span class="co"># smooth terms</span></span>
-<span><span class="co">#&gt;            edf  Ref.df  Chi.sq   p-value</span></span>
-<span><span class="co">#&gt; s(age) 1.00107 1.00214 36.4005 0.0000000</span></span>
-<span><span class="co">#&gt; s(bmi) 1.29959 1.54968 10.8386 0.0064354</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;            edf  Ref.df  Chi.sq    p-value</span></span>
+<span><span class="co">#&gt; s(age) 1.00156 1.00312 36.3980 0.00000000</span></span>
+<span><span class="co">#&gt; s(bmi) 1.29791 1.54685 10.8353 0.00641275</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Each column reports:</p>
@@ -4633,10 +4633,10 @@ Figure&nbsp;10.2: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 <p>The summary reports both an <a href="https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared" class="cross-site-xref">adjusted <span class="math inline">\(R^2\)</span></a> and the <a href="#def-deviance-explained">deviance explained</a> (the <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> analog of <span class="math inline">\(R^2\)</span>). For <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> that aren’t <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, use the deviance explained.</p>
 </section></section><section id="confidence-bands-for-smooth-terms" class="level2" data-number="11.2"><h2 data-number="11.2" class="anchored" data-anchor-id="confidence-bands-for-smooth-terms">
 <span class="header-section-number">11.2</span> Confidence bands for smooth terms</h2>
-<p>The pointwise CIs that <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code> draws come from the Bayesian posterior distribution of the spline coefficients <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 6.10]</a></span>. They have the property:</p>
+<p>The pointwise CIs that <code><a href="https://rdrr.io/pkg/mgcv/man/plot.gam.html">plot.gam()</a></code> draws come from the Bayesian posterior distribution of the spline coefficients <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;6.10</span>]</a></span>. They have the property:</p>
 <ul>
 <li>They are <strong>roughly the right Bayesian credible intervals</strong> for the smooth at each point.</li>
-<li>They are <strong>roughly the right frequentist confidence bands</strong> “across the function” — i.e.&nbsp;averaged over <span class="math inline">\(x\)</span>, the band has approximately 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-coverage-probability" class="cross-site-xref">coverage</a> of the true <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, p. 294]</a></span>.</li>
+<li>They are <strong>roughly the right frequentist confidence bands</strong> “across the function” — i.e.&nbsp;averaged over <span class="math inline">\(x\)</span>, the band has approximately 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-coverage-probability" class="cross-site-xref">coverage</a> of the true <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">p.&nbsp;294</span>]</a></span>.</li>
 <li>They are not pointwise frequentist CIs in the strict sense. At any single <span class="math inline">\(x\)</span>, coverage can be greater or less than 95%. <a href="#exm-gam-band-coverage" class="quarto-xref">Example&nbsp;11.2</a> shows both.</li>
 </ul>
 <div class="callouty-titled callout callout-style-default callout-exm no-icon callout-titled">
@@ -4721,7 +4721,7 @@ Figure&nbsp;11.1: True <a href="https://morrison-lab.github.io/pds/expectation.h
 </div>
 </div>
 </div>
-<p>For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g.&nbsp;simultaneous bands valid across the entire <span class="math inline">\(x\)</span>-range), posterior simulation from the spline coefficients gives the right answer: <code><a href="https://gavinsimpson.github.io/gratia/reference/smooth_samples.html">gratia::smooth_samples()</a></code> (gratia &gt;= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via <code><a href="https://rdrr.io/pkg/mgcv/man/rmvn.html">mgcv::rmvn()</a></code> with the fitted <code>Vp</code>). See <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, Sec. 6.10]</a></span> for the underlying theory. Note that <code>simulate(m_gam)</code> is a <em>different</em> tool — it returns simulated <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a>, with the coefficients held at their <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>, not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.</p>
+<p>For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g.&nbsp;simultaneous bands valid across the entire <span class="math inline">\(x\)</span>-range), posterior simulation from the spline coefficients gives the right answer: <code><a href="https://gavinsimpson.github.io/gratia/reference/smooth_samples.html">gratia::smooth_samples()</a></code> (gratia &gt;= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via <code><a href="https://rdrr.io/pkg/mgcv/man/rmvn.html">mgcv::rmvn()</a></code> with the fitted <code>Vp</code>). See <span class="citation" data-cites="wood2017generalized"><a href="#ref-wood2017generalized" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;6.10</span>]</a></span> for the underlying theory. Note that <code>simulate(m_gam)</code> is a <em>different</em> tool — it returns simulated <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a>, with the coefficients held at their <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>, not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.</p>
 </section><section id="comparing-models" class="level2" data-number="11.3"><h2 data-number="11.3" class="anchored" data-anchor-id="comparing-models">
 <span class="header-section-number">11.3</span> Comparing models</h2>
 <p>Two GAMs can be compared in the usual ways:</p>
@@ -4824,10 +4824,10 @@ Figure&nbsp;11.1: True <a href="https://morrison-lab.github.io/pds/expectation.h
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Approximate significance of smooth terms:</span></span>
 <span><span class="co">#&gt;          edf Ref.df Chi.sq p-value    </span></span>
-<span><span class="co">#&gt; s(age)  1.00   1.00  26.55 1.1e-06 ***</span></span>
+<span><span class="co">#&gt; s(age)  1.00   1.00  26.55 5.8e-07 ***</span></span>
 <span><span class="co">#&gt; s(bmi)  1.00   1.00   2.18    0.14    </span></span>
 <span><span class="co">#&gt; s(chol) 1.61   2.02  56.48 &lt; 2e-16 ***</span></span>
-<span><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.4e-06 ***</span></span>
+<span><span class="co">#&gt; s(sbp)  1.00   1.00  22.83 1.7e-06 ***</span></span>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -4967,7 +4967,7 @@ Figure&nbsp;12.3: <a href="https://morrison-lab.github.io/sds/classification.htm
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
-{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02941","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["df"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["AIC"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"5.00000","2":"1645.45","_rn_":"m_lin"},{"1":"6.02788","2":"1646.01","_rn_":"m_gam"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
@@ -4985,7 +4985,7 @@ Figure&nbsp;12.3: <a href="https://morrison-lab.github.io/sds/classification.htm
 <span class="header-section-number">13</span> Lab: Non-linear modeling</h1>
 <section id="setup-1" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="setup-1">Setup</h2>
 <div class="notes">
-<p>Lab adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.8]</a></span> and <span class="citation" data-cites="james2023islp">James et al. <a href="#ref-james2023islp" role="doc-biblioref">[22, Sec. 7.8]</a></span>.</p>
+<p>Lab adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.8</span>]</a></span> and <span class="citation" data-cites="james2023islp">James et al. <a href="#ref-james2023islp" role="doc-biblioref">[22, <span class="nocase">Sec.&nbsp;7.8</span>]</a></span>.</p>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
@@ -5031,7 +5031,7 @@ Figure&nbsp;12.3: <a href="https://morrison-lab.github.io/sds/classification.htm
 </div>
 </div>
 </section><section id="polynomial-regression-1" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="polynomial-regression-1">Polynomial regression</h2>
-<p>Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.1]</a></span>.</p>
+<p>Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.1</span>]</a></span>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li>
@@ -5136,7 +5136,7 @@ Figure&nbsp;13.1: Degree-4 <a href="#def-polynomial-regression">polynomial regre
 </div>
 </div>
 </section><section id="step-functions" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="step-functions">Step functions</h2>
-<p>Cut <code>age</code> into four intervals and fit a piecewise-constant model <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.2]</a></span>.</p>
+<p>Cut <code>age</code> into four intervals and fit a piecewise-constant model <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.2</span>]</a></span>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li>
@@ -5170,7 +5170,7 @@ Figure&nbsp;13.1: Degree-4 <a href="#def-polynomial-regression">polynomial regre
 </div>
 </div>
 </section><section id="regression-splines" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="regression-splines">Regression splines</h2>
-<p>Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spline with the same knots <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.4]</a></span>.</p>
+<p>Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spline with the same knots <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.4</span>]</a></span>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li>
@@ -5271,7 +5271,7 @@ Figure&nbsp;13.2: <a href="#def-spline">Cubic B-spline</a> and <a href="#def-nat
 </div>
 </div>
 </section><section id="smoothing-splines-and-local-regression" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="smoothing-splines-and-local-regression">Smoothing splines and local regression</h2>
-<p>A smoothing spline selects the penalty parameter <span class="math inline">\(\lambda\)</span> by generalized cross-validation (GCV); LOESS uses a local polynomial fit <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Secs. 7.5–7.6]</a></span>.</p>
+<p>A smoothing spline selects the penalty parameter <span class="math inline">\(\lambda\)</span> by generalized cross-validation (GCV); LOESS uses a local polynomial fit <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Secs.&nbsp;7.5–7.6</span>]</a></span>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">R</a></li>
@@ -5397,7 +5397,7 @@ Figure&nbsp;13.3: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 </div>
 </div>
 </section><section id="gams-continuous-outcome" class="level2 unnumbered"><h2 class="unnumbered anchored" data-anchor-id="gams-continuous-outcome">GAMs: continuous outcome</h2>
-<p>Fit three GAMs for <code>wage</code> on the <code>Wage</code> data and compare them with <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>. The book’s lab <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.8.3]</a></span> uses the <code>gam</code> package, with <a href="#def-smoothing-spline">smoothing splines</a> <code>s(year, 4)</code> and <code>s(age, 5)</code> of 4 and 5 degrees of freedom. It compares, using <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code>, a model without <code>year</code>, a model with <code>year</code> entering as a straight line, and a model with <code>year</code> smooth. This lab uses <code>mgcv</code> instead, so the smooths <code>s(year, k = 4)</code> and <code>s(age, k = 5)</code> have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and <code>mgcv</code> chooses the amount of smoothing itself. It uses the <code>mgcv</code> default <code>method = "GCV.Cp"</code> for smoothness selection; for new analyses prefer <code>method = "REML"</code> (see <a href="#sec-smoothing-splines" class="quarto-xref">Chapter&nbsp;6</a> and <a href="#sec-gam-fitting" class="quarto-xref">Chapter&nbsp;10</a>). In the Python tab, <code>pygam</code>’s <code>n_splines = 4</code> and <code>n_splines = 5</code> are likewise basis sizes, not degrees of freedom, and <code>gridsearch()</code> chooses the smoothing penalties.</p>
+<p>Fit three GAMs for <code>wage</code> on the <code>Wage</code> data and compare them with <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>. The book’s lab <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.8.3</span>]</a></span> uses the <code>gam</code> package, with <a href="#def-smoothing-spline">smoothing splines</a> <code>s(year, 4)</code> and <code>s(age, 5)</code> of 4 and 5 degrees of freedom. It compares, using <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code>, a model without <code>year</code>, a model with <code>year</code> entering as a straight line, and a model with <code>year</code> smooth. This lab uses <code>mgcv</code> instead, so the smooths <code>s(year, k = 4)</code> and <code>s(age, k = 5)</code> have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and <code>mgcv</code> chooses the amount of smoothing itself. It uses the <code>mgcv</code> default <code>method = "GCV.Cp"</code> for smoothness selection; for new analyses prefer <code>method = "REML"</code> (see <a href="#sec-smoothing-splines" class="quarto-xref">Chapter&nbsp;6</a> and <a href="#sec-gam-fitting" class="quarto-xref">Chapter&nbsp;10</a>). In the Python tab, <code>pygam</code>’s <code>n_splines = 4</code> and <code>n_splines = 5</code> are likewise basis sizes, not degrees of freedom, and <code>gridsearch()</code> chooses the smoothing penalties.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">R</a></li>
@@ -5644,7 +5644,7 @@ Figure&nbsp;13.5: <a href="https://morrison-lab.github.io/sds/estimation.html#de
 <section id="conceptual-exercises" class="level2" data-number="14.1"><h2 data-number="14.1" class="anchored" data-anchor-id="conceptual-exercises">
 <span class="header-section-number">14.1</span> Conceptual exercises</h2>
 <div class="notes">
-<p>Exercises adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.9]</a></span> and <span class="citation" data-cites="hastie2009esl2e">Hastie et al. <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 9.1]</a></span>.</p>
+<p>Exercises adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.9</span>]</a></span> and <span class="citation" data-cites="hastie2009esl2e">Hastie et al. <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;9.1</span>]</a></span>.</p>
 </div>
 <section id="sec-exr-continuity" class="level3" data-number="14.1.1"><h3 data-number="14.1.1" class="anchored" data-anchor-id="sec-exr-continuity">
 <span class="header-section-number">14.1.1</span> Piecewise polynomial continuity (ISLRv2 Conceptual 1)</h3>
@@ -5910,15 +5910,15 @@ f_2^{\prime\prime}(\xi) - f_1^{\prime\prime}(\xi)
 \begin{aligned}
 f_1^{\prime\prime\prime}(X)
 &amp;= 6 \beta_3
-&amp;&amp; \text{(the third derivative of } \beta_3 X^3 \text{; lower powers vanish)} \\
+\\ &amp;\quad \text{(the third derivative of } \beta_3 X^3 \text{; lower powers vanish)} \\
 f_2^{\prime\prime\prime}(X)
 &amp;= f_1^{\prime\prime\prime}(X) + 6 \beta_4
-&amp;&amp; \text{(derivative of } 6 \beta_4 (X-\xi) \text{)} \\
+\\ &amp;\quad \text{(derivative of } 6 \beta_4 (X-\xi) \text{)} \\
 &amp;= 6 \beta_3 + 6 \beta_4
-&amp;&amp; \text{(substitute } f_1^{\prime\prime\prime} = 6 \beta_3 \text{)} \\
+\\ &amp;\quad \text{(substitute } f_1^{\prime\prime\prime} = 6 \beta_3 \text{)} \\
 f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
 &amp;= 6 \beta_4
-&amp;&amp; \text{(subtract } 6 \beta_3 \text{)}
+\\ &amp;\quad \text{(subtract } 6 \beta_3 \text{)}
 \end{aligned}
 \tag{14.7}\]</span></span></p>
 <p>The difference in <a href="#eq-spline-continuity-third-derivative-diff" class="quarto-xref">Equation&nbsp;14.7</a> is nonzero whenever <span class="math inline">\(\beta_4 \ne 0\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> So the third <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> jumps at the knot. The function and its first and <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -6212,7 +6212,7 @@ title-only slide. -->
 </section></section><section id="applied-exercises" class="level2" data-number="14.2"><h2 data-number="14.2" class="anchored" data-anchor-id="applied-exercises">
 <span class="header-section-number">14.2</span> Applied exercises</h2>
 <div class="notes">
-<p>Applied exercises adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.9]</a></span> and <span class="citation" data-cites="hastie2009esl2e">Hastie et al. <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 9.1]</a></span>.</p>
+<p>Applied exercises adapted from <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.9</span>]</a></span> and <span class="citation" data-cites="hastie2009esl2e">Hastie et al. <a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;9.1</span>]</a></span>.</p>
 </div>
 <section id="sec-exr-wage-poly" class="level3" data-number="14.2.1"><h3 data-number="14.2.1" class="anchored" data-anchor-id="sec-exr-wage-poly">
 <span class="header-section-number">14.2.1</span> Polynomial regression and step functions (ISLRv2 Applied 6)</h3>
@@ -6537,7 +6537,7 @@ Figure&nbsp;14.3: Step-function fit of wage on age, with the number of cut-point
 </div>
 </div>
 <div id="tabset-10-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-10-2-tab">
-<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a> are <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a> of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality --> over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range" class="cross-site-xref">range of</a> <code>age</code>, which is what <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> makes in R and what <code>pd.cut()</code> makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, Sec. 7.8.1]</a></span>. <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile" class="cross-site-xref">Quantile</a> bins (<code>pd.qcut()</code>) or cut-points chosen by hand are the alternatives; neither is needed here, because <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">cross-validation</a> chooses only how many bins to use, from <span class="math inline">\(K = 1\)</span> to <span class="math inline">\(9\)</span> cut-points.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a> are <span class="math inline">\(K + 1\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">intervals</a> of equal width <!-- check-term-links: allow: "equal" here is plain English, not matrix equality --> over the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range" class="cross-site-xref">range of</a> <code>age</code>, which is what <code><a href="https://rdrr.io/r/base/cut.html">cut()</a></code> makes in R and what <code>pd.cut()</code> makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[1, <span class="nocase">Sec.&nbsp;7.8.1</span>]</a></span>. <a href="https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile" class="cross-site-xref">Quantile</a> bins (<code>pd.qcut()</code>) or cut-points chosen by hand are the alternatives; neither is needed here, because <a href="https://morrison-lab.github.io/sds/model-validation.html#def-kfold" class="cross-site-xref">cross-validation</a> chooses only how many bins to use, from <span class="math inline">\(K = 1\)</span> to <span class="math inline">\(9\)</span> cut-points.</p>
 <div class="cell" data-python.reticulate="false">
 <details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Not run: the rme render has no Python environment.</span></span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Step function: K cut-points make K + 1 intervals</span></span>
@@ -6587,7 +6587,7 @@ title-only slide. -->
 <div id="callout-94" class="callout-94-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-backfitting" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 14.12</strong></span> The <strong>backfitting algorithm</strong> <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 9.1.1]</a></span> fits an additive model by iteratively smoothing partial residuals: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
+<p><span class="theorem-title"><strong>Exercise 14.12</strong></span> The <strong>backfitting algorithm</strong> <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;9.1.1</span>]</a></span> fits an additive model by iteratively smoothing partial residuals: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 <!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j, and p the number of predictors -->
 <p><span id="eq-backfitting-additive-model"><span class="math display">\[Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{14.13}\]</span></span></p>
 <p>Consider <span class="math inline">\(p=2\)</span> <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> with linear component smoothers <span class="math inline">\(\hat{f_j}(X_j) = \hat{\beta}_j X_j\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> The backfitting algorithm starts from <span class="math inline">\(\hat{\alpha} = {\bar{y}}\)</span> and <span class="math inline">\(\hat{f_1} = \hat{f_2} = 0\)</span>.</p>
@@ -6745,7 +6745,7 @@ r_2 &amp;\gets y- \hat{\alpha} - \hat{f_1}(x_1), \\
 </div>
 </div>
 </div>
-<p>The coefficients agree, <!-- check-term-links: allow: ordinary English in an exercise statement --> confirming backfitting converges to OLS <!-- check-term-links: allow: ordinary English in an exercise statement --> when all component smoothers are linear <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, Sec. 9.1.1]</a></span>.</p>
+<p>The coefficients agree, <!-- check-term-links: allow: ordinary English in an exercise statement --> confirming backfitting converges to OLS <!-- check-term-links: allow: ordinary English in an exercise statement --> when all component smoothers are linear <span class="citation" data-cites="hastie2009esl2e"><a href="#ref-hastie2009esl2e" role="doc-biblioref">[12, <span class="nocase">Sec.&nbsp;9.1.1</span>]</a></span>.</p>
 </div>
 </div>
 </div>

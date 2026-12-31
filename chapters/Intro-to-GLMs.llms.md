@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 # 1 Introduction
 
@@ -248,7 +248,7 @@ Regression models are the family of models we use for these steps.
 
 ## 6.1 Uses of regression models
 
-Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) identifies three broad motivations for using multipredictor regression models:
+Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) identifies three broad motivations for using multipredictor regression models:
 
 > Multipredictor regression can be a powerful tool for addressing three important practical questions. … \[These\] include prediction, isolating the effect of a single predictor, and understanding multiple predictors.
 >
@@ -258,7 +258,7 @@ Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) identifies three broad 
 >
 > 3.  **Understanding Multiple Predictors**: “Multipredictor regression can also be used when our aim is to identify multiple independent predictors of a study outcome — independent in the sense that they appear to have an effect over and above other measured variables.” (including mediation and interaction)
 
-Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied) provides a more granular list of eight overlapping applications of regression analysis:
+Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied) provides a more granular list of eight overlapping applications of regression analysis:
 
 > In practice, a regression analysis is appropriate for several possibly overlapping situations, including the following:
 >
@@ -290,7 +290,7 @@ The two lists use different levels of granularity to describe the same landscape
 > | Isolating the Effect of a Single Predictor | Application 8 (adjusted coefficient estimation) |
 > | Understanding Multiple Predictors | Application 1 (characterize association), Application 3 (controlled description), Application 4 (variable selection), Application 5 (model selection), Application 6 (comparing regression relationships), Application 7 (interaction) |
 >
-> Table 6.1: Comparing the categorizations of regression model uses in Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied)
+> Table 6.1: Comparing the categorizations of regression model uses in Vittinghoff et al. [\[3, Sec. 1.3\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[4, Sec. 4.1\]](#ref-kleinbaum2014applied)
 
 Applications 6 and 7 are related but distinct: Application 6 asks whether a derived regression relationship (e.g., a coefficient or the overall model) differs across pre-defined groups, typically by comparing models fit separately for each group. Application 7 asks whether two predictors interact within a single model — that is, whether the effect of one predictor on the outcome depends on the value of another predictor. In that sense, Application 6 can be viewed as a special case of Application 7 where the grouping variable is the effect modifier.
 
@@ -310,7 +310,7 @@ A [regression analysis](https://morrison-lab.github.io/sds/correlation-regressio
 >
 > Table 6.2: Three goals of a [regression analysis](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression), and the question that each goal answers about an [outcome](#def-outcome)
 
-The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)** is to forecast an [outcome](#def-outcome) $Y$ for [new observations](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation), given their [predictors](#def-predictors) $X_1, \ldots, X_p$. We often treat the model as a “black box”: we care whether its predictions are accurate, not what form the model has [\[5, p. 17\]](#ref-james2021islr2e).
+The goal of **[prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction)** is to forecast an [outcome](#def-outcome) $Y$ for [new observations](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation), given their [predictors](#def-predictors) $X_1, \ldots, X_p$. We often treat the model as a “black box”: we care whether its predictions are accurate, not what form the model has [\[5, p. 17\]](#ref-james2021islr2e).
 
 We want the [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) to be as small as possible. To make them smaller, we can include more predictors that help and combine them flexibly.
 
@@ -320,7 +320,7 @@ We want the [prediction errors](https://morrison-lab.github.io/pds/loss-risk.htm
 >
 > A clinical [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) model might identify the patients with the highest [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of returning to the hospital. It can use demographics, diagnoses, and laboratory values. None of these [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) has to be a cause of the return.
 
-**[Statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference)** also studies how $Y$ depends on $X_1, \ldots, X_p$, but its goal is to understand the association, not to forecast [outcomes](#def-outcome). It asks these questions [\[5, p. 19\]](#ref-james2021islr2e):
+**[Statistical inference](https://morrison-lab.github.io/sds/inference.html#def-inference)** also studies how $Y$ depends on $X_1, \ldots, X_p$, but its goal is to understand the association, not to forecast [outcomes](#def-outcome). It asks these questions [\[5, p. 19\]](#ref-james2021islr2e):
 
 - Which [predictors](#def-predictors) are associated with the outcome?
 - Is each association positive or negative?
@@ -350,7 +350,7 @@ The third goal, [causal inference](#def-causal-inference), asks about a change t
 
 An association between $X$ and $Y$ does not imply that changing $X$ would change $Y$.
 
-Causal inference is also a kind of [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), about **[counterfactual](../chapters/causal-inference.llms.md#def-potential-outcomes)** worlds: it [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the [outcomes](#def-outcome) that would have happened under [treatments](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that people did not receive. The [potential outcomes](../chapters/causal-inference.llms.md#def-potential-outcomes) framework makes this idea precise [\[3, p. 332\]](#ref-vittinghoff2e), [\[7\]](#ref-neyman1923application), [\[8, pp. 688–701\]](#ref-rubin1974estimating):
+Causal inference is also a kind of [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction), about **[counterfactual](../chapters/causal-inference.llms.md#def-potential-outcomes)** worlds: it [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the [outcomes](#def-outcome) that would have happened under [treatments](https://morrison-lab.github.io/pds/distributions.html#def-exposure) that people did not receive. The [potential outcomes](../chapters/causal-inference.llms.md#def-potential-outcomes) framework makes this idea precise [\[3, p. 332\]](#ref-vittinghoff2e), [\[7\]](#ref-neyman1923application), [\[8, pp. 688–701\]](#ref-rubin1974estimating):
 
 - Each person has one potential outcome for each treatment, and it is not [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable). So their [individual causal effect](../chapters/causal-inference.llms.md#def-individual-causal-effect) is not random either.
 - We are uncertain about that effect because we can [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) only one potential outcome per person, and because the effect can vary from person to person.
@@ -827,7 +827,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 
 > **NOTE:**
 >
-> **Definition 7.5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[19\]](#ref-wikipedia_linear_predictor_function), [\[20, p. 36\]](#ref-dobson4e):
+> **Definition 7.5 (Linear predictor (linear component))** Consider a [regression model](#def-regression-model) with [covariates](#def-predictors) $x_1, \ldots, x_p$ and coefficients $\beta_0, \beta_1, \ldots, \beta_p$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\stackrel{\text{def}}{=}{(1, x_1, \ldots, x_p)}^{\top}$ be the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector), with a leading 1 for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **linear predictor** (also called the **linear component**) is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the numbers in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[19\]](#ref-wikipedia_linear_predictor_function), [\[20, p. 36\]](#ref-dobson4e):
 >
 > $$\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p
 > \tag{7.3}$$
@@ -934,7 +934,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 >
 > **Definition 7.6 (Link function)**
 >
-> Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ be the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome). A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) that takes this conditional mean to the linear predictor [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[21\]](#ref-wikipedia_link_function). It is denoted $g$:
+> Consider a [regression model](#def-regression-model) with [linear predictor](#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. Let $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ be the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the [outcome](#def-outcome). A **[link function](https://morrison-lab.github.io/sds/exponential-families.html#def-link-function)** is a monotone, [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) that takes this conditional mean to the linear predictor [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[21\]](#ref-wikipedia_link_function). It is denoted $g$:
 >
 > $${g\mathopen{}\left(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} = \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > \tag{7.8}$$
@@ -1074,7 +1074,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 >
 > **Definition 7.8 (Complementary log-log link, cloglog link)**
 >
-> The **complementary log-log link** (also called the **cloglog link**) is a [link function](#def-link-function) for a [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ between 0 and 1. It takes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $1 - \mu$, changes the sign, and takes the logarithm again [\[18, p. 336\]](#ref-dunn2018generalized), [\[20, p. 153\]](#ref-dobson4e):
+> The **complementary log-log link** (also called the **cloglog link**) is a [link function](#def-link-function) for a [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu$ between 0 and 1. It takes the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $1 - \mu$, changes the sign, and takes the logarithm again [\[18, p. 336\]](#ref-dunn2018generalized), [\[20, p. 153\]](#ref-dobson4e):
 >
 > $${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{-{\operatorname{log}\mathopen{}\left\{1 - \mu\right\}\mathclose{}}\right\}\mathclose{}}
 > \tag{7.15}$$
@@ -1156,7 +1156,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 >
 > **Definition 7.9 (Outcome distribution, random component)**
 >
-> In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[24\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
+> In a [regression model](#def-regression-model), the **outcome distribution** (also called the **random component**) is the family of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that the model allows for the [outcome](#def-outcome) $Y$ given the [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[24\]](#ref-wikipedia_generalized_linear_model). Examples are the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), and [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) families. Each distribution has a [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$. [Observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates.
 
 > **NOTE:**
 >
@@ -1191,7 +1191,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 >
 > **Definition 7.10 (Generalized linear model, GLM)**
 >
-> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[24\]](#ref-wikipedia_generalized_linear_model), [\[25\]](#ref-wiktionary_glm):
+> A **[generalized linear model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm)** (**GLM**) is a [regression model](#def-regression-model) for an [outcome](#def-outcome) $Y$ given [covariates](#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with three components [\[18, Ch. 5\]](#ref-dunn2018generalized), [\[20, p. 57\]](#ref-dobson4e), [\[24\]](#ref-wikipedia_generalized_linear_model), [\[25\]](#ref-wiktionary_glm):
 >
 > 1.  an [outcome distribution](#def-outcome-distribution) with [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, where [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their covariates;
 >
@@ -1665,7 +1665,7 @@ Each [outcome distribution](#def-outcome-distribution) also singles out one [lin
 
 The rest of this chapter is adapted from Dobson and Barnett [\[20, Ch. 2\]](#ref-dobson4e).
 
-Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
+Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
 
 > The model fitting process described in this book involves four steps:
 >
@@ -1677,11 +1677,11 @@ Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fitting
 >
 > 4.  Inference—for classical or frequentist inference this involves calculating confidence intervals, testing hypotheses about the parameters in the model and interpreting the results.
 
-Note that Dobson and Barnett [\[20\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
+Note that Dobson and Barnett [\[20\]](#ref-dobson4e) omits exploratory data analysis (EDA) from this initial list, but describes it later as an important preliminary step (Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e)). We will treat EDA as a “step 0” that precedes these four steps.
 
 ## 9.1 Step 0: Exploratory data analysis
 
-Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
+Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 
 > Any analysis of data should begin with a consideration of each variable separately, both to check on data quality (for example, are the values plausible?) and to help with model formulation.
 >
@@ -1715,7 +1715,7 @@ Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 > chronic$residence <- chronic$place
 > ```
 >
-> Following the three questions of Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
+> Following the three questions of Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 >
 > 1.  The [outcome](#def-outcome) $Y$ is a [count](https://morrison-lab.github.io/sds/data.html#def-count), so it is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) and non-negative. The [predictor](#def-predictors) $x$ is an [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable), which is a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) and [nominal variable](https://morrison-lab.github.io/sds/data.html#def-nominal-var).
 >
@@ -1769,7 +1769,7 @@ Dobson and Barnett [\[20, Sec. 2.3.1\]](#ref-dobson4e):
 
 ## 9.2 Step 1: Model specification
 
-Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 7.3](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
+Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specification as choosing two parts: an equation linking the expected outcome to the explanatory variables, and a probability distribution for the outcome. For a [generalized linear model](#def-glm), those two parts are the three components in the solution to [Exercise 7.3](#exr-glm-structure): an outcome distribution, a [linear predictor](#def-linear-predictor) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and a [link function](#def-link-function) $g$ with ${g\mathopen{}\left(\mu\right)\mathclose{}} = \eta$. We state a model as an [equation cascade](../chapters/common-mistakes.llms.md#def-equation-cascade) (defined on the Common Mistakes page), with one line for each part.
 
 > **NOTE:**
 >
@@ -1806,7 +1806,7 @@ Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specifica
 
 ## 9.3 Step 2: Parameter estimation
 
-Dobson and Barnett [\[20, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
+Dobson and Barnett [\[20, Sec. 2.3.3\]](#ref-dobson4e) describes the next step as estimating the model’s parameters, for example by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs) or by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols). The model structure from Step 1 does not dictate the estimation method; in this chapter we use maximum likelihood, which chooses the parameter values that make the observed data most probable.
 
 > **NOTE:**
 >
@@ -2034,7 +2034,7 @@ Dobson and Barnett [\[20, Sec. 2.3.3\]](#ref-dobson4e) describes the next step a
 
 ## 9.4 Step 3: Checking model adequacy
 
-Dobson and Barnett [\[20, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
+Dobson and Barnett [\[20, Sec. 2.3.4\]](#ref-dobson4e) describes checking a fitted model’s adequacy by examining [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted): summaries of how far each observation falls from its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value). In a [generalized linear model](#def-glm) the outcome variance usually changes with the mean, so raw differences $y_i - \hat{\mu}_i$ are not on a common scale; dividing by an estimated [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) puts them on one.
 
 For many of these models, the outcome [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is a function of the mean, its [variance function](../chapters/canonical-links.llms.md#def-variance-function) $V(\mu)$:
 
@@ -2050,11 +2050,11 @@ For many of these models, the outcome [variance](https://morrison-lab.github.io/
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{V(\hat{\mu}_i)}}.
 > \tag{9.13}$$
 >
-> [\[18, Ch. 7\]](#ref-dunn2018generalized) and 8
+> [\[18, Ch. 7 and 8\]](#ref-dunn2018generalized)
 
 > **NOTE:**
 >
-> **Definition 9.2 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 9.1](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[18, Ch. 7\]](#ref-dunn2018generalized) and 8.
+> **Definition 9.2 (Pearson chi-squared statistic)** The **Pearson chi-squared statistic** of a generalized linear model ([Definition 9.1](#def-pearson-residual-glm)) is $X^2 \stackrel{\text{def}}{=}\sum_{i=1}^n r_i^2$ [\[18, Ch. 7 and 8\]](#ref-dunn2018generalized).
 
 If the model is adequate and the fitted means are not too small, $X^2$ is approximately [chi-squared distributed](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) with $n - p$ degrees of freedom, where $p$ is the number of regression coefficients, so $X^2 / (n - p)$ should be close to 1. A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) well above 1 suggests [overdispersion](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) [\[18, Ch. 7\]](#ref-dunn2018generalized). The [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md) page returns to overdispersion.
 
@@ -2107,7 +2107,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 
 ## 9.5 Step 4: Inference
 
-The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
+The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobson4e) lists [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), [hypothesis tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) about the parameters, and interpretation of the results. By [the central limit theorem for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#thm-dist-mle), in large samples $\hat{\beta}$ is approximately Gaussian, with covariance matrix approximated by the inverse of the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}$. A 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_j$ is then $\hat{\beta}_j \pm 1.96 \cdot {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$, and the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z_j \stackrel{\text{def}}{=}\hat{\beta}_j / {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ tests $H_0: \beta_j = 0$.
 
 > **NOTE:**
 >

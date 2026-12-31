@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -122,7 +122,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 >
 > **Definition 1.1 (Log-binomial model)**
 >
-> A **log-binomial model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[1, Sec. 7.9\]](#ref-dobson4e), p. 172:
+> A **log-binomial model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) ${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[1, Sec. 7.9, p. 172\]](#ref-dobson4e):
 >
 > $${\operatorname{log}\mathopen{}\left\{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \tag{1.1}$$
@@ -156,7 +156,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 > **NOTE:**
 >
-> **Example 1.1 (Storage condition and embryogenic anthers)** The `anthers` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic under two storage conditions: an untreated [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) condition, and 48 hours at 3°C [\[1, Sec. 7.4.1\]](#ref-dobson4e), p. 159. As in Dobson and Barnett [\[1, Sec. 7.9\]](#ref-dobson4e), p. 173, we ignore the centrifuging force.
+> **Example 1.1 (Storage condition and embryogenic anthers)** The `anthers` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold the number of *Datura innoxia* anthers that became embryogenic under two storage conditions: an untreated [control](https://morrison-lab.github.io/sds/categorical-tests.html#def-control) condition, and 48 hours at 3°C [\[1, Sec. 7.4.1, p. 159\]](#ref-dobson4e). As in Dobson and Barnett [\[1, Sec. 7.9, p. 173\]](#ref-dobson4e), we ignore the centrifuging force.
 >
 > Show R code
 >
@@ -270,7 +270,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 > **NOTE:**
 >
-> *Remark 1.1* (Log-binomial models often fail to converge). A [log-binomial model](#def-log-binomial-model) needs $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \leq 0$ at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), because a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) cannot be positive. A [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) can take any sign, so a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) needs no such condition. So software often fails to [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) on a log-binomial model [\[1, Sec. 7.9\]](#ref-dobson4e), p. 172.
+> *Remark 1.1* (Log-binomial models often fail to converge). A [log-binomial model](#def-log-binomial-model) needs $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \leq 0$ at every [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), because a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) cannot be positive. A [logit](../chapters/binary-outcome-associations.llms.md#def-logit-fn) can take any sign, so a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression) needs no such condition. So software often fails to [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) on a log-binomial model [\[1, Sec. 7.9, p. 172\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -648,7 +648,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 >
 > **Definition 3.1 (Additive risk model)**
 >
-> An **additive risk model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with an [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[4, Sec. 5.5.3\]](#ref-vittinghoff2e), p. 186:
+> An **additive risk model** is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) with an [identity link](../chapters/Intro-to-GLMs.llms.md#def-link-function). Its [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[4, Sec. 5.5.3, p. 186\]](#ref-vittinghoff2e):
 >
 > $$\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \tag{3.1}$$
@@ -839,7 +839,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 >
 > **Definition 4.1 (Quasibinomial regression)**
 >
-> **Quasibinomial regression** has the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), and multiplies the [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ by a dispersion factor $\theta> 0$. At a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with ${n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the number $Y$ of observations with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1 has this variance [\[1, p. 167\]](#ref-dobson4e):
+> **Quasibinomial regression** has the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), and multiplies the [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ by a dispersion factor $\theta> 0$. At a [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with ${n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), the number $Y$ of observations with [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) 1 has this variance [\[1, p. 167\]](#ref-dobson4e):
 >
 > $${{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \theta\cdot {n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} \cdot \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot {\mathopen{}\left(1 - \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
 > \tag{4.1}$$
@@ -944,7 +944,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 
 > **NOTE:**
 >
-> **Example 4.2 (A better link function removes the extra variation (counterexample))** A large dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can also come from a wrong [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) or a missing [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[1, p. 167\]](#ref-dobson4e). For the flour beetles, we replace the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) with the [complementary log-log link](../chapters/Intro-to-GLMs.llms.md#def-cloglog-link):
+> **Example 4.2 (A better link function removes the extra variation (counterexample))** A large dispersion [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can also come from a wrong [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) or a missing [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) [\[1, p. 167\]](#ref-dobson4e). For the flour beetles, we replace the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) with the [complementary log-log link](../chapters/Intro-to-GLMs.llms.md#def-cloglog-link):
 >
 > Show R code
 >

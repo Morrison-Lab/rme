@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -172,7 +172,7 @@ include_reference_lines <- FALSE
 >
 > **Definition 2.1 (Gaussian linear regression model, normal linear model)**
 >
-> A **Gaussian linear regression model** (also called a **normal linear model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, and each outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_i$ is the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$ and whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ is the same for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[1, p. 58\]](#ref-dobson4e):
+> A **Gaussian linear regression model** (also called a **normal linear model**) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [covariate vectors](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}$, and each outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) $\mu_i$ is the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)$ and whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ is the same for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[1, p. 58\]](#ref-dobson4e):
 >
 > $$\begin{aligned}
 > Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{N}(\mu_i, \sigma^2)
@@ -204,13 +204,13 @@ Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\
 
 Terminology varies across texts:
 
-- Dobson and Barnett [\[1, p. 36\]](#ref-dobson4e) describes a model as a [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) and an equation for the mean, and calls the right-hand side of that equation the “[linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)”.
-- Vittinghoff et al. [\[3, pp. 72–73\]](#ref-vittinghoff2e) use the names “systematic part” and “random part”.
-- Dunn and Smyth [\[2, p. 11\]](#ref-dunn2018generalized) use the names “[random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)” and “systematic component”.
+- Dobson and Barnett [\[1, p. 36\]](#ref-dobson4e) describes a model as a [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) and an equation for the mean, and calls the right-hand side of that equation the “[linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor)”.
+- Vittinghoff et al. [\[3, pp. 72–73\]](#ref-vittinghoff2e) use the names “systematic part” and “random part”.
+- Dunn and Smyth [\[2, p. 11\]](#ref-dunn2018generalized) use the names “[random component](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution)” and “systematic component”.
 
 > **NOTE:**
 >
-> **Example 2.1 (Birthweights of girls)** The Dobson `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1\]](#ref-dobson4e), Example 2.2.2 hold the birthweights $y_i$ (in grams) and gestational ages $x_i$ (in weeks) of 12 girls.
+> **Example 2.1 (Birthweights of girls)** The Dobson `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[1, Example 2.2.2\]](#ref-dobson4e) hold the birthweights $y_i$ (in grams) and gestational ages $x_i$ (in weeks) of 12 girls.
 >
 > Show R code
 >
@@ -2200,7 +2200,7 @@ In [Figure 2.10](#fig-hers-dm-no-intcpt), the red line connects the three [esti
 >
 > **Definition 2.3 (Corner-point parametrization)**
 >
-> The **corner-point parametrization**, also called **treatment coding**, of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level except the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). With level 1 as the reference level [\[1, p. 43\]](#ref-dobson4e), [\[2, p. 11\]](#ref-dunn2018generalized):
+> The **corner-point parametrization**, also called **treatment coding**, of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level except the [reference level](https://morrison-lab.github.io/sds/data.html#def-reference-level). With level 1 as the reference level [\[1, p. 43\]](#ref-dobson4e), [\[2, p. 11\]](#ref-dunn2018generalized):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \beta_{0} + \sum_{j=2}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}
@@ -2297,7 +2297,7 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >
 > **Definition 2.4 (Cell means parametrization)**
 >
-> The **cell means parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level [\[1, p. 42\]](#ref-dobson4e), [\[15\]](#ref-wikipedia_design_matrix):
+> The **cell means parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ has no [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), and one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level [\[1, p. 42\]](#ref-dobson4e), [\[15\]](#ref-wikipedia_design_matrix):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
 > = \sum_{j=1}^{K} \beta_{j} {\mathbb{1}\mathopen{}\left(k = j\right)\mathclose{}}

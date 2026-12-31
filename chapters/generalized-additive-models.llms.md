@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -109,7 +109,7 @@ run_graphs <- TRUE
 
 # 1 Motivation: beyond the linear predictor
 
-Adapted from James et al. [\[1, Sec. 7\]](#ref-james2021islr2e) and Wood [\[2, Sec. 1\]](#ref-wood2017generalized).
+Adapted from James et al. [\[1, Sec. 7\]](#ref-james2021islr2e) and Wood [\[2, Sec. 1\]](#ref-wood2017generalized).
 
 So far the regression models in this book have assumed that each continuous predictor enters the linear predictor through a single coefficient:
 
@@ -153,7 +153,7 @@ We’ll fit GAMs in R using the `mgcv` package [\[2\]](#ref-wood2017generalized)
 
 # 2 Polynomial regression
 
-Adapted from James et al. [\[1, Sec. 7.1\]](#ref-james2021islr2e).
+Adapted from James et al. [\[1, Sec. 7.1\]](#ref-james2021islr2e).
 
 The simplest way to allow a nonlinear effect of $X$ is to extend the linear regression model by including powers of $X$ as additional predictors:
 
@@ -226,7 +226,7 @@ For prediction (the fitted curve), both parameterizations are equivalent — but
 
 # 3 Step functions
 
-Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
+Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 
 **Step functions** are the opposite extreme from polynomials: instead of letting the response depend smoothly on $X$, they cut the range of $X$ into bins and fit a separate constant within each bin. The fit is piecewise-constant — a staircase rather than a curve.
 
@@ -244,7 +244,7 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > **Definition 3.2 (Bin indicator)**
 >
-> Take $K$ [cutpoints](#def-cutpoint) $c_1, c_2, \ldots, c_K$ in increasing order in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. They produce $K+1$ [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin): $(-\infty, c_1]$, $(c_1, c_2]$, …, $(c_K, \infty)$. Let $c_0 = -\infty$ and $c_{K+1} = \infty$. For each $k$ from 1 to $K+1$, the **bin indicator** of bin $k$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) that equals 1 when $X$ is in that bin, and 0 otherwise [\[1, pp. 292–293\]](#ref-james2021islr2e):
+> Take $K$ [cutpoints](#def-cutpoint) $c_1, c_2, \ldots, c_K$ in increasing order in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. They produce $K+1$ [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin): $(-\infty, c_1]$, $(c_1, c_2]$, …, $(c_K, \infty)$. Let $c_0 = -\infty$ and $c_{K+1} = \infty$. For each $k$ from 1 to $K+1$, the **bin indicator** of bin $k$ is the [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) that equals 1 when $X$ is in that bin, and 0 otherwise [\[1, pp. 292–293\]](#ref-james2021islr2e):
 >
 > $$C_k(X) \stackrel{\text{def}}{=}{\mathbb{1}\mathopen{}\left(X\in (c_{k-1}, c_k]\right)\mathclose{}} \tag{3.1}$$
 
@@ -310,7 +310,7 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > **Definition 3.3 (Step-function regression)**
 >
-> A **step-function regression** model is a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the [bin indicators](#def-bin-indicator) of one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), except the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin), which is the [reference category](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[1, p. 293\]](#ref-james2021islr2e). With bin 1 as the reference category, the model is:
+> A **step-function regression** model is a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) whose [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the [bin indicators](#def-bin-indicator) of one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), except the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) of one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin), which is the [reference category](https://morrison-lab.github.io/sds/data.html#def-reference-level) [\[1, p. 293\]](#ref-james2021islr2e). With bin 1 as the reference category, the model is:
 >
 > $$y_{i}= \beta_0 + \beta_2 C_2(x_{i}) + \beta_3 C_3(x_{i}) + \cdots + \beta_{K+1} C_{K+1}(x_{i}) + \varepsilon_i \tag{3.4}$$
 
@@ -374,7 +374,7 @@ The factor is automatically expanded into $K$ contrast indicators by `model.matr
 
 # 4 Basis functions
 
-Adapted from James et al. [\[1, Sec. 7.3\]](#ref-james2021islr2e) and Wood [\[2, Sec. 4\]](#ref-wood2017generalized).
+Adapted from James et al. [\[1, Sec. 7.3\]](#ref-james2021islr2e) and Wood [\[2, Sec. 4\]](#ref-wood2017generalized).
 
 Polynomial regression and step-function regression look very different, but they share a common structure: both replace $X$ with a fixed set of **transformations** of $X$, then fit a linear regression in those transformations. This shared structure is the **basis function** framework, and it’s the foundation for splines.
 
@@ -456,7 +456,7 @@ The remaining design decision is **which basis functions to use** — and that c
 
 # 5 Regression splines
 
-Adapted from James et al. [\[1, Sec. 7.4\]](#ref-james2021islr2e) and Wood [\[2, Sec. 5\]](#ref-wood2017generalized).
+Adapted from James et al. [\[1, Sec. 7.4\]](#ref-james2021islr2e) and Wood [\[2, Sec. 5\]](#ref-wood2017generalized).
 
 A [regression spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline) is a [piecewise polynomial](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-piecewise-polynomial) that’s constrained to be smooth at the [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot), where the pieces meet. The result is much more flexible than a single global polynomial but much smoother than a step function.
 
@@ -515,7 +515,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 >
 > $$\beta_0 + \beta_1 x + \cdots + \beta_d x^d + \sum_{k=1}^K \beta_{d+k} (x - \xi_k)_+^d$$
 >
-> is a spline of degree $d$ with knots $\xi_1, \ldots, \xi_K$ [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[2, Sec. 4.2\]](#ref-wood2017generalized).
+> is a spline of degree $d$ with knots $\xi_1, \ldots, \xi_K$ [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[2, Sec. 4.2\]](#ref-wood2017generalized).
 
 > **NOTE:**
 >
@@ -747,7 +747,7 @@ Cubic splines often **misbehave at the boundary**: with no data beyond the outer
 >
 > **Definition 5.5 (Natural cubic spline)**
 >
-> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[10\]](#ref-wikipedia_natural_cubic_spline):
+> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[10\]](#ref-wikipedia_natural_cubic_spline):
 >
 > $$f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{5.6}$$
 
@@ -845,7 +845,7 @@ grid$upper <- pred$fit + 1.96 * pred$se.fit
 
 # 6 Smoothing splines
 
-Adapted from James et al. [\[1, Sec. 7.5\]](#ref-james2021islr2e) and Wood [\[2, Secs. 5–6\]](#ref-wood2017generalized).
+Adapted from James et al. [\[1, Sec. 7.5\]](#ref-james2021islr2e) and Wood [\[2, Secs. 5–6\]](#ref-wood2017generalized).
 
 Regression splines force the modeler to make several choices — basis type, number of knots, knot locations — that affect the result. [Smoothing splines](#def-smoothing-spline) sidestep that decision tree by taking a different route: they place a [knot](#def-knot) at every distinct value $x_{i}$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), and then *penalize wiggliness* to prevent [overfitting](https://morrison-lab.github.io/lds/chapters/bias-variance.html#def-overfitting).
 
@@ -885,7 +885,7 @@ Regression splines force the modeler to make several choices — basis type, num
 
 > **NOTE:**
 >
-> *Remark 6.2* (The smoothing spline is a natural cubic spline). A foundational result is that the minimizer is always a **natural cubic spline with knots at every unique** $x_i$ [\[1, Sec. 7.5\]](#ref-james2021islr2e), [\[2, Sec. 5.1\]](#ref-wood2017generalized). So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.
+> *Remark 6.2* (The smoothing spline is a natural cubic spline). A foundational result is that the minimizer is always a **natural cubic spline with knots at every unique** $x_i$ [\[1, Sec. 7.5\]](#ref-james2021islr2e), [\[2, Sec. 5.1\]](#ref-wood2017generalized). So even though the problem is defined over all twice-differentiable functions, the answer lives in a finite-dimensional space we can compute with.
 
 ## 6.2 The penalized least-squares solution
 
@@ -909,7 +909,7 @@ Regression splines force the modeler to make several choices — basis type, num
 > \underbrace{\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}^{-1}}_{q \times q}
 > \underbrace{{\mathbf{B}}^{\top}}_{q \times n}$$
 >
-> [\[2, Sec. 4.2\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e).
+> [\[2, Sec. 4.2\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e).
 
 > **NOTE:**
 >
@@ -1128,7 +1128,7 @@ We don’t pick $\lambda$ by hand — we pick it from the data using one of:
 
 - **Cross-validation** (typically leave-one-out for smoothing splines, which [needs only one fit per value of](../chapters/automated-predictor-selection.llms.md#thm-penalized-leave-one-out) $\lambda$).
 - **Generalized cross-validation** (GCV), a fast computational approximation to LOO-CV.
-- **[Restricted maximum likelihood (REML)](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml)**, which treats the penalty as arising from a normal-prior [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) and selects $\lambda$ by [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). REML is not the default in [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [\[2, Sec. 6.2\]](#ref-wood2017generalized). To use REML, pass `method = "REML"`.
+- **[Restricted maximum likelihood (REML)](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml)**, which treats the penalty as arising from a normal-prior [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) and selects $\lambda$ by [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). REML is not the default in [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [\[2, Sec. 6.2\]](#ref-wood2017generalized). To use REML, pass `method = "REML"`.
 
 The user typically specifies a maximum dimension for the basis (`k = ...` in [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html)) and lets the software select the effective smoothness automatically.
 
@@ -1225,7 +1225,7 @@ We’ll return to [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html) in [Chapter
 
 # 7 Local regression
 
-Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
+Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 **Local regression**, also called **LOESS** (LOcally Estimated Scatterplot Smoothing) or **LOWESS**, takes yet another approach to nonlinear regression: instead of fitting a single global model with flexible basis functions, it fits **many local models**, one for each point on the $x$-axis where we want a prediction.
 
@@ -1358,7 +1358,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** Suppose that the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in [Definition 7.2](#def-local-regression) is a constant $a$, of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 0. Let $w_i$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ at the value $x_0$, and suppose that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights is positive ($\sum_{i=1}^nw_i> 0$). The [local regression estimate at](#def-local-regression) $x_0$, $\hat{f}(x_0)$, is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[12, Sec. 6.1\]](#ref-hastie2009esl2e):
+> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** Suppose that the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in [Definition 7.2](#def-local-regression) is a constant $a$, of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 0. Let $w_i$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ at the value $x_0$, and suppose that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights is positive ($\sum_{i=1}^nw_i> 0$). The [local regression estimate at](#def-local-regression) $x_0$, $\hat{f}(x_0)$, is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[12, Sec. 6.1\]](#ref-hastie2009esl2e):
 >
 > $$\hat{f}(x_0) = \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
 > \tag{7.4}$$
@@ -1625,14 +1625,14 @@ Here the RMSE compares each fit with the true curve, which we know because we si
 
 - **A band is only as good as the shape of its curve.** The band around the straight line is narrow, yet it contains the truth at only 12% of the values. A pointwise [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) describes the variability of the [fitted curve](../chapters/Linear-models-overview.llms.md#def-fitted-value). It says nothing about the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) from choosing too stiff a shape.
 - **Too few [degrees of freedom](#def-effective-degrees-of-freedom) leave bias, in [splines](#def-spline) too.** The natural [cubic spline](#def-spline) with 6 degrees of freedom is too stiff for this curve. It misses the bends near both ends, and its RMSE (0.20) is larger than that of the degree-12 [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) (0.14).
-- **High-degree polynomials are least certain at the ends.** At the smallest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$, the band of the degree-12 polynomial is 4.3 times as wide as it is at $x= \pi$. For the [smoothing spline](#def-smoothing-spline), that [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 2.2. This polynomial does well here because 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) cover the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). Polynomials beyond [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 3 or 4 can take strange shapes near the ends [\[1, Sec. 7.1\]](#ref-james2021islr2e), and sparser [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) would make those shapes worse.
+- **High-degree polynomials are least certain at the ends.** At the smallest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$, the band of the degree-12 polynomial is 4.3 times as wide as it is at $x= \pi$. For the [smoothing spline](#def-smoothing-spline), that [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 2.2. This polynomial does well here because 200 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) cover the whole [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval). Polynomials beyond [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 3 or 4 can take strange shapes near the ends [\[1, Sec. 7.1\]](#ref-james2021islr2e), and sparser [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) would make those shapes worse.
 - **A REML-selected [smoothing spline](#def-smoothing-spline) doesn’t require a degrees-of-freedom choice.** The `df = 6` for the natural cubic spline was a modeler choice. The REML smoothing spline picked its own smoothness from the data. It uses 9.2 [effective degrees of freedom](#def-effective-degrees-of-freedom) without the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), and it has the smallest RMSE here.
 - **LOESS follows the same broad shape as the smoothing spline.** With this [span](https://morrison-lab.github.io/lds/chapters/non-parametric-models.html#def-span) it flattens the humps, so its RMSE is larger (0.15). In practice, the two methods differ most in how a model can grow. [`loess()`](https://rdrr.io/r/stats/loess.html) accepts at most four [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) ([R manual, `loess`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/loess.html)) and has no way to add other terms. A spline is one more set of [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) in a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model).
 - **Step functions are for categorization, not smoothing.** The 5-bin step function follows the broad shape but jumps at each cutpoint. In epidemiologic data where [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) have substantive meaning (clinical BMI categories, age groups), the interpretability benefit can outweigh what is lost within each bin.
 
 # 9 Generalized additive models
 
-Adapted from James et al. [\[1, Sec. 7.7\]](#ref-james2021islr2e) and Wood [\[2, Secs. 4–7\]](#ref-wood2017generalized).
+Adapted from James et al. [\[1, Sec. 7.7\]](#ref-james2021islr2e) and Wood [\[2, Secs. 4–7\]](#ref-wood2017generalized).
 
 We’re now ready to assemble the **generalized additive model**. The idea is to take any of the nonlinear smoothers we’ve built up — regression splines, smoothing splines, local regression — and let **each predictor have its own smoother**, with the smoother contributions added together on the link scale.
 
@@ -1696,7 +1696,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1848,7 +1848,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 
 # 10 Fitting GAMs in R
 
-Adapted from Wood [\[2, Sec. 6\]](#ref-wood2017generalized).
+Adapted from Wood [\[2, Sec. 6\]](#ref-wood2017generalized).
 
 The standard tool for fitting GAMs in R is the `mgcv` package [\[2\]](#ref-wood2017generalized). We’ll use [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html), which fits GAMs by **penalized likelihood** with automatic smoothness selection via REML or GCV.
 
@@ -1901,7 +1901,7 @@ You can mix smooth and parametric terms freely. Parametric terms contribute conv
 - **ML** (marginal likelihood). Similar to REML but with a slightly different effective sample size adjustment.
 - **GCV** (generalized cross-validation). The default. Computes faster than REML but can occasionally select a much wigglier smooth than is justified by the data, especially when $n$ is small or signal is weak.
 
-**Recommendation: use `method = "REML"`** for routine work. To compare a GAM with a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), use [`AIC()`](https://rdrr.io/r/stats/AIC.html) on the two fits, with no refit. Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero — effectively functioning as variable selection [\[2, Sec. 5.4\]](#ref-wood2017generalized). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. `select = TRUE` extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.
+**Recommendation: use `method = "REML"`** for routine work. To compare a GAM with a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), use [`AIC()`](https://rdrr.io/r/stats/AIC.html) on the two fits, with no refit. Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero — effectively functioning as variable selection [\[2, Sec. 5.4\]](#ref-wood2017generalized). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. `select = TRUE` extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.
 
 ## 10.4 Checking the fit
 
@@ -1914,9 +1914,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000358419,-2.1343e-05]
+#> Gradient range [-0.000404069,-1.352e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -1970,7 +1970,7 @@ For a publication-quality plot on the response scale, use `predict(m, type = "re
 
 # 11 Inference and model selection
 
-Adapted from Wood [\[2, Secs. 6.10–6.12\]](#ref-wood2017generalized).
+Adapted from Wood [\[2, Secs. 6.10–6.12\]](#ref-wood2017generalized).
 
 GAM output from [`summary()`](https://rdrr.io/r/base/summary.html) looks similar to GLM output but has a few quirks driven by the penalized fit. Here’s what to read off it.
 
@@ -1991,9 +1991,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -2004,9 +2004,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
@@ -2047,10 +2047,10 @@ The summary reports both an [adjusted](https://morrison-lab.github.io/sds/model-
 
 ## 11.2 Confidence bands for smooth terms
 
-The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html) draws come from the Bayesian posterior distribution of the spline coefficients [\[2, Sec. 6.10\]](#ref-wood2017generalized). They have the property:
+The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html) draws come from the Bayesian posterior distribution of the spline coefficients [\[2, Sec. 6.10\]](#ref-wood2017generalized). They have the property:
 
 - They are **roughly the right Bayesian credible intervals** for the smooth at each point.
-- They are **roughly the right frequentist confidence bands** “across the function” — i.e. averaged over $x$, the band has approximately 95% [coverage](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) of the true [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [\[2, p. 294\]](#ref-wood2017generalized).
+- They are **roughly the right frequentist confidence bands** “across the function” — i.e. averaged over $x$, the band has approximately 95% [coverage](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) of the true [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) [\[2, p. 294\]](#ref-wood2017generalized).
 - They are not pointwise frequentist CIs in the strict sense. At any single $x$, coverage can be greater or less than 95%. [Example 11.2](#exm-gam-band-coverage) shows both.
 
 > **NOTE:**
@@ -2109,7 +2109,7 @@ The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html
 >
 > Averaged over $x$, the [coverage probability](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) is 0.96, close to 0.95. At a single $x$, it goes from 0.89 to 0.99. It is least near the top of the hill, at $x= 0.49$.
 
-For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns simulated [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), with the coefficients held at their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
+For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns simulated [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), with the coefficients held at their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
 
 ## 11.3 Comparing models
 
@@ -2222,10 +2222,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -2356,7 +2356,7 @@ Pair this with a table giving each smooth’s EDF and approximate p-value, plus 
 
 ## Setup
 
-Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[22, Sec. 7.8\]](#ref-james2023islp).
+Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[22, Sec. 7.8\]](#ref-james2023islp).
 
 ## R
 
@@ -2394,7 +2394,7 @@ print(Wage[["age","wage","education","year"]].head())
 
 ## Polynomial regression
 
-Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree [\[1, Sec. 7.1\]](#ref-james2021islr2e).
+Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree [\[1, Sec. 7.1\]](#ref-james2021islr2e).
 
 ## R
 
@@ -2482,7 +2482,7 @@ plt.tight_layout(); plt.show()
 
 ## Step functions
 
-Cut `age` into four intervals and fit a piecewise-constant model [\[1, Sec. 7.2\]](#ref-james2021islr2e).
+Cut `age` into four intervals and fit a piecewise-constant model [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 
 ## R
 
@@ -2514,7 +2514,7 @@ print(fit_step.summary().tables[1])
 
 ## Regression splines
 
-Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spline with the same knots [\[1, Sec. 7.4\]](#ref-james2021islr2e).
+Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spline with the same knots [\[1, Sec. 7.4\]](#ref-james2021islr2e).
 
 ## R
 
@@ -2599,7 +2599,7 @@ plt.tight_layout(); plt.show()
 
 ## Smoothing splines and local regression
 
-A smoothing spline selects the penalty parameter $\lambda$ by generalized cross-validation (GCV); LOESS uses a local polynomial fit [\[1, Secs. 7.5–7.6\]](#ref-james2021islr2e).
+A smoothing spline selects the penalty parameter $\lambda$ by generalized cross-validation (GCV); LOESS uses a local polynomial fit [\[1, Secs. 7.5–7.6\]](#ref-james2021islr2e).
 
 ## R
 
@@ -2714,7 +2714,7 @@ plt.tight_layout(); plt.show()
 
 ## GAMs: continuous outcome
 
-Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). The book’s lab [\[1, Sec. 7.8.3\]](#ref-james2021islr2e) uses the `gam` package, with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom. It compares, using [`anova()`](https://rdrr.io/r/stats/anova.html), a model without `year`, a model with `year` entering as a straight line, and a model with `year` smooth. This lab uses `mgcv` instead, so the smooths `s(year, k = 4)` and `s(age, k = 5)` have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and `mgcv` chooses the amount of smoothing itself. It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection; for new analyses prefer `method = "REML"` (see [Chapter 6](#sec-smoothing-splines) and [Chapter 10](#sec-gam-fitting)). In the Python tab, `pygam`’s `n_splines = 4` and `n_splines = 5` are likewise basis sizes, not degrees of freedom, and `gridsearch()` chooses the smoothing penalties.
+Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). The book’s lab [\[1, Sec. 7.8.3\]](#ref-james2021islr2e) uses the `gam` package, with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom. It compares, using [`anova()`](https://rdrr.io/r/stats/anova.html), a model without `year`, a model with `year` entering as a straight line, and a model with `year` smooth. This lab uses `mgcv` instead, so the smooths `s(year, k = 4)` and `s(age, k = 5)` have basis dimension 4 and 5, which is not the same as 4 and 5 degrees of freedom, and `mgcv` chooses the amount of smoothing itself. It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection; for new analyses prefer `method = "REML"` (see [Chapter 6](#sec-smoothing-splines) and [Chapter 10](#sec-gam-fitting)). In the Python tab, `pygam`’s `n_splines = 4` and `n_splines = 5` are likewise basis sizes, not degrees of freedom, and `gridsearch()` chooses the smoothing penalties.
 
 ## R
 
@@ -2923,7 +2923,7 @@ plt.tight_layout(); plt.show()
 
 ## 14.1 Conceptual exercises
 
-Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
+Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.1.1 Piecewise polynomial continuity (ISLRv2 Conceptual 1)
 
@@ -3059,15 +3059,15 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 > $$\begin{aligned}
 > f_1^{\prime\prime\prime}(X)
 > &= 6 \beta_3
-> && \text{(the third derivative of } \beta_3 X^3 \text{; lower powers vanish)} \\
+> \\ &\quad \text{(the third derivative of } \beta_3 X^3 \text{; lower powers vanish)} \\
 > f_2^{\prime\prime\prime}(X)
 > &= f_1^{\prime\prime\prime}(X) + 6 \beta_4
-> && \text{(derivative of } 6 \beta_4 (X-\xi) \text{)} \\
+> \\ &\quad \text{(derivative of } 6 \beta_4 (X-\xi) \text{)} \\
 > &= 6 \beta_3 + 6 \beta_4
-> && \text{(substitute } f_1^{\prime\prime\prime} = 6 \beta_3 \text{)} \\
+> \\ &\quad \text{(substitute } f_1^{\prime\prime\prime} = 6 \beta_3 \text{)} \\
 > f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
 > &= 6 \beta_4
-> && \text{(subtract } 6 \beta_3 \text{)}
+> \\ &\quad \text{(subtract } 6 \beta_3 \text{)}
 > \end{aligned}
 > \tag{14.7}$$
 >
@@ -3203,7 +3203,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and 
 
 ## 14.2 Applied exercises
 
-Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
+Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.2.1 Polynomial regression and step functions (ISLRv2 Applied 6)
 
@@ -3398,7 +3398,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 >
 > ## Python
 >
-> The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of equal width over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`, which is what [`cut()`](https://rdrr.io/r/base/cut.html) makes in R and what `pd.cut()` makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in James et al. [\[1, Sec. 7.8.1\]](#ref-james2021islr2e). [Quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives; neither is needed here, because [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
+> The [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) are $K + 1$ [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) of equal width over the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) `age`, which is what [`cut()`](https://rdrr.io/r/base/cut.html) makes in R and what `pd.cut()` makes in Python, so both tabs try the same cut-points. Equal-width bins follow the step-function lab in James et al. [\[1, Sec. 7.8.1\]](#ref-james2021islr2e). [Quantile](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile) bins (`pd.qcut()`) or cut-points chosen by hand are the alternatives; neither is needed here, because [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chooses only how many bins to use, from $K = 1$ to $9$ cut-points.
 >
 > Show R code
 >
@@ -3429,7 +3429,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 
 > **NOTE:**
 >
-> **Exercise 14.12** The **backfitting algorithm** [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
+> **Exercise 14.12** The **backfitting algorithm** [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
 >
 > $$Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{14.13}$$
 >
@@ -3545,7 +3545,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr
 > print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
 > ```
 >
-> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e).
+> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e).
 
 Back to top
 

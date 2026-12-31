@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -507,16 +507,16 @@ Note that these [risk differences](../chapters/binary-outcome-associations.llms.
 > $$\begin{aligned}
 > {\pi\mathopen{}\left(a\right)\mathclose{}}
 > &= {{\Pr\mathopen{}\left(Y= 1 \mid A= a\right)\mathclose{}}}
-> && \text{(definition of observed marginal risk)}
+> \\ &\quad \text{(definition of observed marginal risk)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
-> && \text{(law of total probability)}
+> \\ &\quad \text{(law of total probability)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{{\pi\mathopen{}\left(a, z\right)\mathclose{}}}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
-> && \text{(definition of conditional risk)}
+> \\ &\quad \text{(definition of conditional risk)}
 > \\
 > &= {{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid{{\color{red}{A= a}}}\right]\mathclose{}}}
-> && \text{(expectation of a function of } Z \text{)}
+> \\ &\quad \text{(expectation of a function of } Z \text{)}
 > \end{aligned}
 > \tag{1.15}$$
 
@@ -702,22 +702,22 @@ Under three assumptions ([consistency](../chapters/causal-inference.llms.md#def-
 > $$\begin{aligned}
 > \pi_{a}
 > &= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
-> && \text{(definition of causal marginal risk)}
+> \\ &\quad \text{(definition of causal marginal risk)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y^{a} = 1 \mid Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
-> && \text{(law of total probability)}
+> \\ &\quad \text{(law of total probability)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y^{a} = 1 \mid A= a, Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
-> && \text{(conditional exchangeability)}
+> \\ &\quad \text{(conditional exchangeability)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{{\pi\mathopen{}\left(a, z\right)\mathclose{}}}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
-> && \text{(definition of conditional risk)}
+> \\ &\quad \text{(definition of conditional risk)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}}\right]\mathclose{}}
-> && \text{(expectation of a function of } Z \text{)}
+> \\ &\quad \text{(expectation of a function of } Z \text{)}
 > \end{aligned}
 > \tag{1.26}$$
 >
@@ -1591,7 +1591,7 @@ The **bootstrap** is generally the most straightforward approach and does not re
 
 ### 1.1.2 Bootstrap inference
 
-Adapted from [\[9, Sec. 3.6\]](#ref-vittinghoff2e), p. 62, [\[10, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[11, Ch. 5\]](#ref-james2021islr2e), Section 5.2.
+Adapted from [\[9, Sec. 3.6, p. 62\]](#ref-vittinghoff2e), [\[10, Sec. 7.11\]](#ref-hastie2009esl2e), and [\[11, Ch. 5, Section 5.2\]](#ref-james2021islr2e).
 
 The bootstrap is a resampling method that allows us to estimate the sampling distribution of a statistic without making strong parametric assumptions. The method was introduced by Efron [\[12\]](#ref-efron1979bootstrap); Efron and Tibshirani [\[13\]](#ref-efron1993introduction) give a book-length treatment. For an introduction to the bootstrap, see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
 

@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -572,7 +572,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Definition 1.5 (Sandwich variance estimator, robust variance estimator)**
 >
-> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be the $(p + 1) \times 1$ [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), with first element 1 for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\hat{\mu}_i$ be its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), and let $\mathbf{A}$ be the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $\sum_{i=1}^{n} \hat{\mu}_i\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. The **sandwich variance estimator**, or **robust variance estimator**, of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [\[7, Sec. 4\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ be the $(p + 1) \times 1$ [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](../chapters/count-regression.llms.md#def-poisson-reg), with first element 1 for the [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). Let $\hat{\mu}_i$ be its [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value), and let $\mathbf{A}$ be the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) $\sum_{i=1}^{n} \hat{\mu}_i\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$ at the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. The **sandwich variance estimator**, or **robust variance estimator**, of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is [\[7, Sec. 4\]](#ref-zeileis2006sandwich), [\[8, for linear regression\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors):
 >
 > $$\underbrace{\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}_{(p + 1) \times (p + 1)}
 > \stackrel{\text{def}}{=}
@@ -585,14 +585,14 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > **Definition 1.6 (Robust standard error)**
 >
-> The **robust standard error** of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}$ [\[7, Sec. 5.1\]](#ref-zeileis2006sandwich), [\[8\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors), for linear regression:
+> The **robust standard error** of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of its diagonal element in the [sandwich variance estimate](#def-sandwich-variance) $\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}$ [\[7, Sec. 5.1\]](#ref-zeileis2006sandwich), [\[8, for linear regression\]](#ref-wikipedia_heteroskedasticity-consistent_standard_errors):
 >
 > $$\mathop{\widehat{\operatorname{SE}}}\nolimits_R\mathopen{}\left(\hat{\beta}_j\right)\mathclose{} \stackrel{\text{def}}{=}\sqrt{\mathopen{}\left[\mathop{\widehat{\operatorname{Var}}}\nolimits_R\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}\right]\mathclose{}_{jj}}
 > \tag{1.15}$$
 
 > **NOTE:**
 >
-> *Remark 1.2* (Robust to a wrong variance, not to a wrong mean). A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted), but it does not require the model’s [variance function](../chapters/canonical-links.llms.md#def-variance-function) to be correct. It accumulates the squared residuals across [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) instead of scaling the variance formula the model supplied. Its validity therefore does not depend on that variance function being the right one, only on the mean model being approximately correct, and on the observations being [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) for linear regression, [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) for the generalized linear model case. The [quasipoisson](#def-quasipoisson) scaling has no such guarantee: its single $\hat{\theta}$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) under the assumption of proportionality.
+> *Remark 1.2* (Robust to a wrong variance, not to a wrong mean). A [sandwich (robust) variance estimator](#def-sandwich-variance) uses the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted), but it does not require the model’s [variance function](../chapters/canonical-links.llms.md#def-variance-function) to be correct. It accumulates the squared residuals across [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) instead of scaling the variance formula the model supplied. Its validity therefore does not depend on that variance function being the right one, only on the mean model being approximately correct, and on the observations being [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [\[2, Sec. 4.7.3.6 for linear regression\]](#ref-vittinghoff2e), [\[2, Sec. 8.3.1 for the generalized linear model case\]](#ref-vittinghoff2e). The [quasipoisson](#def-quasipoisson) scaling has no such guarantee: its single $\hat{\theta}$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) under the assumption of proportionality.
 
 > **NOTE:**
 >
@@ -807,7 +807,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 >
 > *Remark 1.4* (Robust standard errors can be too small in small samples).
 >
-> [Robust standard errors](#def-robust-se) are not a free improvement, though. For linear regression, Vittinghoff et al. [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) reports simulations in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
+> [Robust standard errors](#def-robust-se) are not a free improvement, though. For linear regression, Vittinghoff et al. [\[2, Sec. 4.7.3.6\]](#ref-vittinghoff2e) reports simulations in which robust standard errors can be too small in samples as large as 250 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and recommends the more conservative HC3 [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) at those sizes, which makes the squared [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of observations with high [leverage](../chapters/linear-model-diagnostics.llms.md#def-leverage) larger. The specific remedy is a linear-model construction, but the caution about small samples is worth carrying over to the sample sizes many epidemiological studies actually have.
 >
 > The `sandwich` package also computes a version of that estimator for [generalized linear models](../chapters/Intro-to-GLMs.llms.md#def-glm). In the needle-sharing model, which has 109 participants, it raises the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) for homelessness from 0.92 to 1.19.
 
@@ -929,7 +929,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> **Example 1.7 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
+> **Example 1.7 (A trial to reduce syringe sharing)** Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) plan a trial of a program that aims to halve syringe sharing. They expect a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it, with a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) that is 30 times the mean. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) has [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) 5% and should have 90% [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power). We use [Theorem 1.4](#thm-count-sample-size):
 >
 > Show R code
 >
@@ -1018,7 +1018,7 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 
 > **NOTE:**
 >
-> *Remark 1.5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 1.25](#eq-thm-count-sample-size).
+> *Remark 1.5* (A shorter formula uses the overall mean count). Vittinghoff et al. [\[2, Sec. 8.4\]](#ref-vittinghoff2e) put the overall [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [count](https://morrison-lab.github.io/sds/data.html#def-count), $(\mu_0 + \mu_1) / 2$, in place of both $\mu_0$ and $\mu_1$ in [Equation 1.25](#eq-thm-count-sample-size).
 >
 > Show R code
 >
@@ -1783,15 +1783,15 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_+ + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y \mid Y= 0\right]\mathclose{}}}
-> && \text{(total expectation)} \\
+> \\ &\quad \text{(total expectation)} \\
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_+ + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \cdot 0
-> && \text{(} Y= 0 \text{)} \\
+> \\ &\quad \text{(} Y= 0 \text{)} \\
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_+
-> && \text{(drop the zero)} \\
+> \\ &\quad \text{(drop the zero)} \\
 > &= \pi_+ \, \mu_+
-> && \text{(first part)} \\
+> \\ &\quad \text{(first part)} \\
 > &= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> && \text{(second part, } \mu_+ \text{ is the truncated Poisson mean)}
+> \\ &\quad \text{(second part, } \mu_+ \text{ is the truncated Poisson mean)}
 > \end{aligned}
 > \tag{3.14}$$
 >
@@ -2037,11 +2037,11 @@ A [zero-inflated Poisson regression model](#def-zip-reg) and a [hurdle Poisson r
 > Set $\pi_+$ to this value and keep the same $\mu_0$. Then the hurdle model gives each $y\geq 1$ the same probability as the zero-inflated model:
 >
 > $$\begin{aligned}
-> \pi_+ \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> &= (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{} \cdot \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> && \text{(substitute)} \\
+> &\pi_+ \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> \\ &= (1 - \pi) \cdot \mathopen{}\left[1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}\right]\mathclose{} \cdot \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}} \cdot \frac{1}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
+> \\ &\quad \text{(substitute)} \\
 > &= (1 - \pi) \frac{\mu_0^{y} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{y}!}}
-> && \text{(cancel)}
+> \\ &\quad \text{(divide by the shared factor)}
 > \end{aligned}
 > \tag{3.24}$$
 >
@@ -2172,7 +2172,7 @@ Choosing between a [zero-inflated Poisson regression model](#def-zip-reg) and a 
 - Use a [zero-inflated Poisson regression model](#def-zip-reg) when some people could not have had a positive [count](https://morrison-lab.github.io/sds/data.html#def-count), and others could have but did not. For example, a person who never injects drugs cannot share syringes, while a person who injects may have shared none this month. The [logistic](../chapters/logistic-regression.llms.md#def-logistic-regression) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) then describe who could not have had a positive count, and the [Poisson](../chapters/count-regression.llms.md#def-poisson-reg) coefficients describe the counts of everyone else. We do not observe which group a person with a zero belongs to.
 - Use a [hurdle Poisson regression model](#def-hurdle-reg) when the question is about two steps that we do observe: whether a person had a positive count, and how large the positive counts are.
 
-Zeileis et al. [\[12, Sec. 2.2\]](#ref-pscl08) and 2.3 make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
+Zeileis et al. [\[12, Secs. 2.2 and 2.3\]](#ref-pscl08) make the same distinction: a zero-inflated model has “two sources of zeros”, while the first part of a hurdle model compares “zero vs. larger counts”.
 
 ## 3.4 Fitting the two parts of a hurdle model
 

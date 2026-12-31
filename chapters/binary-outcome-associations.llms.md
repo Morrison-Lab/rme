@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -414,7 +414,7 @@ See the note about working with percentages in the [algebra page of the lab’s 
 > - “The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of MI among OC users was about 3.71 *times as high as* the estimated probability among OC non-users.”
 > - “The estimated probability of MI among OC users was about 2.71 *times higher than* the estimated probability among OC non-users.”
 >
-> Vittinghoff et al. [\[2, p. 313\]](#ref-vittinghoff2e) interpret a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of 1.65 in both ways: one [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is “1.65 that of” the other, and it is “65% higher”.
+> Vittinghoff et al. [\[2, p. 313\]](#ref-vittinghoff2e) interpret a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of 1.65 in both ways: one [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is “1.65 that of” the other, and it is “65% higher”.
 
 ### 1.2.3 Relative risk differences
 
@@ -925,7 +925,7 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 >
 > $$\hat{\pi}= \frac{s}{n} \tag{1.36}$$
 >
-> A function of a maximum likelihood estimate is the maximum likelihood estimate of that function of the parameter, by the invariance property [\[1, p. 14\]](#ref-dobson4e). Therefore:
+> A function of a maximum likelihood estimate is the maximum likelihood estimate of that function of the parameter, by the invariance property [\[1, p. 14\]](#ref-dobson4e). Therefore:
 >
 > $$\begin{aligned}
 > \hat{\omega}
@@ -2925,16 +2925,16 @@ The chapter on study designs shows why [sampling](../chapters/study-designs.llms
 > $$\begin{aligned}
 > {\operatorname{logit}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
 > &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{{\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of logit)}
+> \\ &\quad \text{(definition of logit)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of expit)}
+> \\ &\quad \text{(definition of expit)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(odds inverts inverse-odds)}
+> \\ &\quad \text{(odds inverts inverse-odds)}
 > \\
 > &= \eta
-> && \text{(logarithm inverts exponential)}
+> \\ &\quad \text{(logarithm inverts exponential)}
 > \end{aligned}
 > \tag{1.128}$$
 >
@@ -2943,16 +2943,16 @@ The chapter on study designs shows why [sampling](../chapters/study-designs.llms
 > $$\begin{aligned}
 > {\operatorname{expit}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
 > &\stackrel{\text{def}}{=}{\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{{\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of expit)}
+> \\ &\quad \text{(definition of expit)}
 > \\
 > &= {\operatorname{invodds}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of logit)}
+> \\ &\quad \text{(definition of logit)}
 > \\
 > &= {\operatorname{invodds}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(exponential inverts logarithm)}
+> \\ &\quad \text{(exponential inverts logarithm)}
 > \\
 > &= \pi
-> && \text{(inverse-odds inverts odds)}
+> \\ &\quad \text{(inverse-odds inverts odds)}
 > \end{aligned}
 > \tag{1.129}$$
 >

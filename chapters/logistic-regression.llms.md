@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1596,10 +1596,10 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 >
 > *Proof*. $$\begin{aligned}
 > {\operatorname{log}\mathopen{}\left\{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}} &= {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\Delta\eta\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(odds ratio from the difference in log-odds)}
+> \\ &\quad \text{(odds ratio from the difference in log-odds)}
 > \\
 > &= \Delta\eta
-> && \text{(natural logarithm and exponential are inverse functions)}
+> \\ &\quad \text{(natural logarithm and exponential are inverse functions)}
 > \end{aligned}
 > \tag{4.22}$$
 
@@ -1722,7 +1722,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 ## 4.2 Logistic regression in case-control studies
 
-A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
+A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) enrolls people because of their [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome). So the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) among the enrolled people are not the risks in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Even so, we can fit a [logistic regression model](#def-logistic-regression) to them and interpret its [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) in the usual way [\[2, p. 170\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -1890,7 +1890,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > >
 > > Figure 4.3: [Fitted log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) of coronary heart disease (CHD) by age, in the whole WCGS cohort and in a case-control [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from it. The sampling moves the line up and leaves its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) almost the same.
 >
-> In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
+> In practice, the investigators of a [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html#def-case-control-study) often do not know $s_1$ and $s_0$. Then they cannot correct the intercept term, so they cannot [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of CHD [\[2, p. 170\]](#ref-vittinghoff2e). They can still estimate the [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR), which depend only on the slopes.
 
 # 5 Further reading
 
@@ -2118,13 +2118,17 @@ $$\begin{array}{r|ccccc}
 
 Column labels indicate the numerators of the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative); row labels indicate the denominators (dimensions and details in [tbl](../chapters/logistic-regression.llms.md#tbl-logistic-deriv-matrix)).
 
-[Derivative of expit](#cor-deriv-expit) $${\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}} = {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot \mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} \tag{5.30}$$
+[Derivative of expit](#cor-deriv-expit) $$\begin{aligned}
+&{\operatorname{expit}'\mathopen{}\left\{\eta\right\}\mathclose{}}
+\\ &= {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}} \cdot\mathopen{}\left(1 - {\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\end{aligned}
+\tag{5.30}$$
 
 ## Logistic regression model
 
 **[Logistic regression](#def-logistic-regression)** $$\begin{aligned}
-Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i &\ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}}) \\
-{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+&Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i \ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}({\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i\right)\mathclose{}})
+\\ &{\operatorname{logit}\mathopen{}\left\{{\pi\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \end{aligned}
 \tag{5.31}$$
 

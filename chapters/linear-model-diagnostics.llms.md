@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -123,7 +123,7 @@ This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io
 
 > **TIP:**
 >
-> Diagnostics for [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are adapted from Dobson and Barnett [\[1, Secs. 6.2–6.3\]](#ref-dobson4e) and Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
+> Diagnostics for [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) are adapted from Dobson and Barnett [\[1, Secs. 6.2–6.3\]](#ref-dobson4e) and Dunn and Smyth [\[2\]](#ref-dunn2018generalized) [Chapter 3](https://link.springer.com/chapter/10.1007/978-1-4419-0118-7_3).
 
 # 1 Assumptions and direct visualization
 
@@ -509,9 +509,9 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > crossprod(bw_design, bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     1.13687e-13
-> #> age         1.81899e-11
-> #> sexmale:age 6.36646e-12
+> #> sexmale     8.52651e-14
+> #> age         1.45519e-11
+> #> sexmale:age 3.63798e-12
 > ```
 >
 > All four entries are zero, apart from rounding, as [Theorem 2.2](#thm-ols-resid-orthogonal) says. One [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for male babies, so its entry is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [residuals](#def-resid-fitted) of the male babies.
@@ -600,7 +600,7 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > ``` downlit
 > bw_fitted2 <- fitted(bw_lm2)
 > sum(bw_fitted2 * bw_resid)
-> #> [1] -5.09317e-10
+> #> [1] -5.02041e-10
 > ```
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, apart from rounding, as [Corollary 2.2](#cor-ols-resid-fitted-orthogonal) says.
@@ -2045,7 +2045,7 @@ For linear regression [residuals](#def-resid-fitted), five common tests are:
 >
 > *Remark 3.4* (The Brown–Forsythe test as a two-sample t-test).
 >
-> For [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr), Kutner et al. [\[14, pp. 116–117\]](#ref-kutner2005applied) split the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) into two groups, one with low values of the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and one with high values, and apply the [pooled two-sample t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-pooled-t-test) to the absolute [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $z_{gi}$ from the group [medians](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median):
+> For [simple linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr), Kutner et al. [\[14, pp. 116–117\]](#ref-kutner2005applied) split the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) into two groups, one with low values of the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and one with high values, and apply the [pooled two-sample t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-pooled-t-test) to the absolute [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) $z_{gi}$ from the group [medians](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median):
 >
 > $$t_{\text{BF}} \stackrel{\text{def}}{=}
 > \frac{{{\bar{z}}_{1}} - {{\bar{z}}_{2}}}
@@ -2827,11 +2827,11 @@ How much pattern in a [residual](#def-resid-fitted) plot is too much? Even when 
 
 > **NOTE:**
 >
-> **Definition 3.10 (Lineup)** A **lineup** of a [standardized residual](#def-stred) plot is a set of panels in [random](https://morrison-lab.github.io/pds/notation.html#def-random) order. One panel shows the standardized residuals ${\hat{\varepsilon}'{}}_i$ of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and each other panel shows the standardized residuals of a new set of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), simulated from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\operatorname{N}({\hat{\mu}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}, \hat{\sigma}^2)$ at the same [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values. The model is refitted to each new set of outcomes. The viewer is asked which panel looks most different from the others [\[21, p. 4369\]](#ref-buja2009statistical).
+> **Definition 3.10 (Lineup)** A **lineup** of a [standardized residual](#def-stred) plot is a set of panels in [random](https://morrison-lab.github.io/pds/notation.html#def-random) order. One panel shows the standardized residuals ${\hat{\varepsilon}'{}}_i$ of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and each other panel shows the standardized residuals of a new set of [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), simulated from the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) $\operatorname{N}({\hat{\mu}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}, \hat{\sigma}^2)$ at the same [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) values. The model is refitted to each new set of outcomes. The viewer is asked which panel looks most different from the others [\[21, p. 4369\]](#ref-buja2009statistical).
 
 > **NOTE:**
 >
-> *Remark 3.8* (A pick by chance). Suppose that the viewer has not yet seen a plot of these [residuals](#def-resid-fitted). If the model is right, the panel of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is one more draw from the same process, so a viewer of the [lineup](#def-residual-lineup) picks it by chance with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 1 divided by the number of panels. With 20 panels, that probability is $1/20 = 0.05$. If the viewer does pick the data, the pick is evidence against the model, with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.05 [\[21, p. 4369\]](#ref-buja2009statistical).
+> *Remark 3.8* (A pick by chance). Suppose that the viewer has not yet seen a plot of these [residuals](#def-resid-fitted). If the model is right, the panel of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) is one more draw from the same process, so a viewer of the [lineup](#def-residual-lineup) picks it by chance with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 1 divided by the number of panels. With 20 panels, that probability is $1/20 = 0.05$. If the viewer does pick the data, the pick is evidence against the model, with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.05 [\[21, p. 4369\]](#ref-buja2009statistical).
 
 > **NOTE:**
 >
@@ -3054,7 +3054,7 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > >
 > > Table 3.5: [Residuals](#def-resid-fitted) and [standardized residuals](#def-stred) of two simulated [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that share the same [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) values $z$.
 
-A [lineup](#def-residual-lineup) gives a [valid p-value](https://morrison-lab.github.io/sds/multiple-testing.html#def-valid-p-value) only to a viewer who has not yet seen the plot of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[21, p. 4370\]](#ref-buja2009statistical). Make the lineup before the ordinary [residual](#def-resid-fitted) plot, or show it to a colleague.
+A [lineup](#def-residual-lineup) gives a [valid p-value](https://morrison-lab.github.io/sds/multiple-testing.html#def-valid-p-value) only to a viewer who has not yet seen the plot of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[21, p. 4370\]](#ref-buja2009statistical). Make the lineup before the ordinary [residual](#def-resid-fitted) plot, or show it to a colleague.
 
 The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lineups for [`lm()`](https://rdrr.io/r/stats/lm.html) and [`glm()`](https://rdrr.io/r/stats/glm.html) fits with its function `model_lineup()`, and keeps the position of the data secret until you ask for it.
 
@@ -3064,7 +3064,7 @@ The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lin
 
 > **TIP:**
 >
-> Our discussion of [Cook’s distance](#def-cooks-distance) is adapted from Dobson and Barnett [\[1, Sec. 6.2.7\]](#ref-dobson4e).
+> Our discussion of [Cook’s distance](#def-cooks-distance) is adapted from Dobson and Barnett [\[1, Sec. 6.2.7\]](#ref-dobson4e).
 
 [Residuals](#def-resid-fitted) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) each capture one aspect of an observation’s influence on the model fit. [Cook’s distance](#def-cooks-distance) [\[22\]](#ref-cook1977detection) combines them into a single diagnostic.
 
@@ -3202,7 +3202,7 @@ Refitting the model once for each [observation](https://morrison-lab.github.io/s
 
 > **NOTE:**
 >
-> **Theorem 4.1 (Cook’s distance combines the standardized residual and the leverage)** For a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), suppose [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ has [standardized residual](#def-stred) ${\hat{\varepsilon}'{}}_i$ and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii} < 1$. Its [Cook’s distance](#def-cooks-distance) is [\[1, p. 102\]](#ref-dobson4e):
+> **Theorem 4.1 (Cook’s distance combines the standardized residual and the leverage)** For a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with $p$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with a [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ of [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank), suppose [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ has [standardized residual](#def-stred) ${\hat{\varepsilon}'{}}_i$ and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii} < 1$. Its [Cook’s distance](#def-cooks-distance) is [\[1, p. 102\]](#ref-dobson4e):
 >
 > $$D_i = \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1-h_{ii}}
 > \tag{4.7}$$
@@ -3362,7 +3362,7 @@ The two parts multiply, so an [observation](https://morrison-lab.github.io/sds/e
 
 We can visualize Cook’s distances for all observations using `autoplot` with `which = 4` ([Figure 4.2](#fig-bw-cooks-distance)).
 
-A commonly cited guideline [\[1, p. 103\]](#ref-dobson4e) flags observation $i$ as influential if
+A commonly cited guideline [\[1, p. 103\]](#ref-dobson4e) flags observation $i$ as influential if
 
 $$D_i > 1$$
 

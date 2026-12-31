@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 # Acknowledgements
 
@@ -460,9 +460,9 @@ needles <-
 
 ## 3.1 Introduction
 
-This example, from Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), models *risky drug-use behavior* — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.
+This example, from Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), models *risky drug-use behavior* — needle sharing — among injection drug users (IDUs), a behavior of public-health interest because shared syringes can transmit blood-borne infections. We examine how needle-sharing frequency relates to participants’ age, sex, ethnicity, housing status (homelessness), drug-use patterns, HIV serostatus, sexual-abuse history, and hopelessness score; injection frequency reflects how often each participant has the opportunity to share a syringe.
 
-These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[8\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
+These data are a sample of injection drug users distributed with Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) via the [UCSF companion website](https://regression.ucsf.edu/second-edition/data-examples-and-problems); the original study is not documented in the textbook or the companion materials. One possible (though unconfirmed) source is Tsui et al. [\[8\]](#ref-tsui2009hcv), a study of injection-drug-using participants in San Francisco co-authored by one of the textbook’s authors (E. Vittinghoff). There are $n = 128$ participants and 17 variables. Our outcome is `shared_syr`, the number of times a participant shared a syringe in the past 30 days.
 
 > **NOTE:**
 >
@@ -643,7 +643,7 @@ Before modeling, we sketch a hypothesized causal structure for these variables.
 >
 > Figure 3.1: Hypothesized causal structure for the needle-sharing example, drawn for a **cross-sectional** study. The exposure of interest is homelessness (`homeless`, red) and the outcome is the count of shared syringes (`shared_syr`, blue). Injection frequency (`nivdu`, green) is the one genuine mediator: sharing a syringe requires injecting. Demographic variables (`age`, `sex`, `ethn`, darker gray) are fixed at (or determined by) birth, so they sit upstream of every other variable, with arrows into the [time-varying covariates](../chapters/building-cox-models.llms.md#def-time-dependent-covariate), injection frequency, and the outcome. Because every other covariate is measured at the same single interview, we cannot order the time-varying covariates (lighter gray) causally among themselves. Their mutual associations — from shared, unobserved earlier circumstances — are drawn as dashed, non-directional edges. Each time-varying covariate may still affect injection frequency and the 30-day outcome, shown as solid arrows into `nivdu` and `shared_syr`. The study-inclusion [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) (`selected`, square) is conditioned on by design. Because several covariates influence who is sampled, conditioning on it can induce associations among them (selection bias).
 
-We treat **homelessness as the exposure of interest** and ask how it affects the number of shared syringes — following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), who model this outcome on `homeless`.
+We treat **homelessness as the exposure of interest** and ask how it affects the number of shared syringes — following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), who model this outcome on `homeless`.
 
 Injection frequency `nivdu` is a **[mediator](../chapters/causal-inference.llms.md#def-mediator)**: a shared syringe is necessarily one of the injections, so homelessness can raise sharing partly by raising how often a person injects. Because `nivdu` lies *on* the causal path from `homeless` to `shared_syr`, we do **not** adjust for it (neither as a covariate nor as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset)); doing so would block that path and estimate only a partial effect. We want the **total** effect of homelessness on needle-sharing.
 
@@ -794,7 +794,7 @@ needles <- needles |> filter(sex != "Trans")
 
 ## 3.3 Model
 
-Following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), we take **homelessness as the exposure of interest** and ask how it affects the **count** of shared syringes, using a Poisson regression (log link) rather than modeling a rate. The remaining covariates enter as adjustments for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) ([Figure 3.1](#fig-needles-dag)): because the study is cross-sectional, they are mutually associated with homelessness through shared, unobserved earlier circumstances, which we cannot resolve into a causal order.
+Following Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e), we take **homelessness as the exposure of interest** and ask how it affects the **count** of shared syringes, using a Poisson regression (log link) rather than modeling a rate. The remaining covariates enter as adjustments for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) ([Figure 3.1](#fig-needles-dag)): because the study is cross-sectional, they are mutually associated with homelessness through shared, unobserved earlier circumstances, which we cannot resolve into a causal order.
 
 > **NOTE:**
 >
@@ -959,7 +959,7 @@ irr <- exp(coef(glm1))
 
 **Sex.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexF}}\right\}\mathclose{}} = 2.42$: women’s expected count of shared syringes is about 2.42 times men’s, adjusting for the other covariates.
 
-**Homelessness (the focal exposure).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{homeless}}\right\}\mathclose{}} = 6.04$: homeless participants share syringes about 6.04 times as often as the non-homeless, adjusting for the other covariates. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) reports an *unadjusted* IRR of about 3.3 for homelessness in a single-predictor model; adjusting for the confounder-proxies here moves the estimate to about 6.
+**Homelessness (the focal exposure).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{homeless}}\right\}\mathclose{}} = 6.04$: homeless participants share syringes about 6.04 times as often as the non-homeless, adjusting for the other covariates. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) reports an *unadjusted* IRR of about 3.3 for homelessness in a single-predictor model; adjusting for the confounder-proxies here moves the estimate to about 6.
 
 **Multiple-drug use.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{polydrug}}\right\}\mathclose{}} = 0.19$: multiple-drug users have a *lower* expected count than single-drug users, though only 19 participants used multiple drugs, so this estimate is imprecise.
 
@@ -973,7 +973,7 @@ irr <- exp(coef(glm1))
 
 > **WARNING:**
 >
-> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
+> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
 
 # 4 Inference for count regression models
 
@@ -1002,8 +1002,8 @@ irr <- exp(coef(glm1))
 > *Proof*. First, we find the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation). Let $\mu_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$, which is $t_i{\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}$. Each $y_i$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\mu_i$, so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\ell$ is:
 >
 > $$\begin{aligned}
-> \ell(\beta_0, \beta_1)
-> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
+> &\ell(\beta_0, \beta_1)
+> \\ &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
 > \\ &\quad \text{(independence; Poisson PMF)} \\
 > &= \sum_{i=1}^n\mathopen{}\left(y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(log of a product and quotient)} \\
@@ -1223,11 +1223,11 @@ irr <- exp(coef(glm1))
 > $$\begin{aligned}
 > \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{{{y_i}!}}\right\}\mathclose{}}
-> && \text{(independence; Poisson PMF)} \\
+> \\ &\quad \text{(independence; Poisson PMF)} \\
 > &= \sum_{i=1}^n\mathopen{}\left(y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
-> && \text{(log of a product and quotient)} \\
+> \\ &\quad \text{(log of a product and quotient)} \\
 > &= \sum_{i=1}^n\mathopen{}\left(y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \sum_{k=0}^p x_{ik} \beta_k\right)\mathclose{} - \mu_i- {\operatorname{log}\mathopen{}\left\{{{y_i}!}\right\}\mathclose{}}\right)\mathclose{}
-> && \text{(substitute } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{)}
+> \\ &\quad \text{(substitute } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{4.17}$$
 >
@@ -1447,13 +1447,13 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}^2
 > &= \frac{D_0 + D_1}{D_0 D_1}
-> && \text{(lower-right entry)} \\
+> \\ &\quad \text{(lower-right entry)} \\
 > &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
-> && \text{(split the fraction)} \\
+> \\ &\quad \text{(split the fraction)} \\
 > &= \frac{1}{D_1} + \frac{1}{D_0}
-> && \text{(simplify each fraction)} \\
+> \\ &\quad \text{(simplify each fraction)} \\
 > &= \frac{1}{D_0} + \frac{1}{D_1}
-> && \text{(swap the two terms)}
+> \\ &\quad \text{(swap the two terms)}
 > \end{aligned}
 > \tag{4.28}$$
 >
@@ -1542,7 +1542,7 @@ where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](http
 
 Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero, $G^2 \ \dot{\sim} \ \chi^2_{p_1 - p_0}$.
 
-See Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Sec. 8.1\]](#ref-vittinghoff2e) for details.
+See Dobson and Barnett [\[1, Ch. 9\]](#ref-dobson4e) and Vittinghoff et al. [\[2, Sec. 8.1\]](#ref-vittinghoff2e) for details.
 
 ## 4.4 Prediction
 
@@ -1597,7 +1597,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Example 5.1 (Coronary deaths in the British doctors study)** In 1951, a study of British doctors asked each man about his smoking, and then recorded deaths from coronary heart disease for ten years [\[1, Sec. 9.2.1\]](#ref-dobson4e). The `doctors` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `dobson` package has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of ten groups. Each group is one ten-year age band of smokers or of non-smokers. Each row gives the number of deaths and the [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
+> **Example 5.1 (Coronary deaths in the British doctors study)** In 1951, a study of British doctors asked each man about his smoking, and then recorded deaths from coronary heart disease for ten years [\[1, Sec. 9.2.1\]](#ref-dobson4e). The `doctors` [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `dobson` package has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each of ten groups. Each group is one ten-year age band of smokers or of non-smokers. Each row gives the number of deaths and the [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up):
 >
 > Show R code
 >
@@ -2163,7 +2163,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, Sec. 5.5.4\]](#ref-vittinghoff2e) recommends this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
+> *Remark 5.5* (Exact methods extend to regression models). The same step, fixing the [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that carry the unknown baseline [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), such as an [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), gives [Fisher’s exact test](https://morrison-lab.github.io/sds/categorical-tests.html#def-fishers-exact) for a $2 \times 2$ table. The step also works for [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression). Vittinghoff et al. [\[2, Sec. 5.5.4\]](#ref-vittinghoff2e) recommends this kind of logistic regression for small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), typically under 100 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), especially if the usual methods give [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) near the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). With several [continuous covariates](https://morrison-lab.github.io/sds/data.html#def-continuous-var), its computations are often not feasible, even for a small sample.
 
 # 6 Diagnostics
 
@@ -2187,7 +2187,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$r_i \stackrel{\text{def}}{=}\frac{y_i - \hat{\mu}_i}{\sqrt{\hat{\mu}_i}}
 > \tag{6.2}$$
 >
-> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[11, Sec. 8.3.2\]](#ref-dunn2018generalized).
+> where $\hat{\mu}_i$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) of observation $i$, which this page also calls $\hat{y}_i$ [\[11, Sec. 8.3.2\]](#ref-dunn2018generalized).
 
 > **NOTE:**
 >
@@ -2199,7 +2199,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 >
 > **Definition 6.2 (Standardized Pearson residual in Poisson regression)**
 >
-> The **standardized Pearson residual** $r_{p,i}$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](#def-poisson-reg) is its [Pearson residual](#def-pois-pearson-residual) $r_i$, corrected for its [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) $h_{i}$ [\[1, p. 199\]](#ref-dobson4e):
+> The **standardized Pearson residual** $r_{p,i}$ of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in a [Poisson regression model](#def-poisson-reg) is its [Pearson residual](#def-pois-pearson-residual) $r_i$, corrected for its [leverage](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) $h_{i}$ [\[1, p. 199\]](#ref-dobson4e):
 >
 > $$r_{p,i} \stackrel{\text{def}}{=}\frac{r_i}{\sqrt{1 - h_{i}}}
 > \tag{6.3}$$
@@ -2622,7 +2622,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > needles_small <- sum(fitted(glm1) < 1)
 > ```
 >
-> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, Sec. 7.5\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group [\[11, Sec. 7.5\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
+> The [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) of the two [statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) in [Table 6.1](#tbl-doctors-gof) is an approximation, so their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are approximate too. The approximation is likely to be poor if [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) [counts](https://morrison-lab.github.io/sds/data.html#def-count) are less than 1 [\[1, Sec. 7.5\]](#ref-dobson4e). In the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the smallest fitted count is 6.8 deaths in the model with one [rate ratio](#def-rate-ratio-patterns), and 3.4 in the other. Both are well over 1. A stricter guideline asks for observed counts of at least 3 in every group [\[11, Sec. 7.5\]](#ref-dunn2018generalized), and one group has only 2 deaths, so we read these p-values as rough ones. In the needle-sharing model, 46 of the 109 participants have a fitted count under 1, because each [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) there is one person and not a group. So we do not read a p-value from the [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of that model. Its [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) in [Example 6.4](#exm-needle-sharing-dx) still show that it fits badly.
 
 # 7 More on count regression
 
@@ -2668,17 +2668,17 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$\begin{aligned}
 > \mu_0
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^0
-> && \text{(set } x_i = 0 \text{)}
+> \\ &\quad \text{(set } x_i = 0 \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
-> && \text{(any number to the power 0 is 1)}
+> \\ &\quad \text{(any number to the power 0 is 1)}
 > \\
 > \mu_1
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \cdot ({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}})^1
-> && \text{(set } x_i = 1 \text{)}
+> \\ &\quad \text{(set } x_i = 1 \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1\right\}\mathclose{}}
-> && \text{(the product of exponentials is the exponential of a sum)}
+> \\ &\quad \text{(the product of exponentials is the exponential of a sum)}
 > \end{aligned}
 > \tag{7.3}$$
 
@@ -2774,13 +2774,13 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$\begin{aligned}
 > \ell(\beta_0, \beta_1; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {\sum_{i=1}^{n} \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}}
-> && \text{(sum of Poisson log pmfs)}
+> \\ &\quad \text{(sum of Poisson log pmfs)}
 > \\
 > &= {\sum_{i=1}^{n} \mathopen{}\left(y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i\right)\mathclose{}} - {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}}
-> && \text{(split the sum)}
+> \\ &\quad \text{(split the sum)}
 > \\
 > &= {\sum_{i=1}^{n} \mathopen{}\left(y_i (\beta_0 + \beta_1 x_i) - {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 x_i\right\}\mathclose{}}\right)\mathclose{}} - {\sum_{i=1}^{n} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right)\mathclose{}}
-> && \text{(substitute the model for } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{ and } \mu_i \text{)}
+> \\ &\quad \text{(substitute the model for } {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} \text{ and } \mu_i \text{)}
 > \end{aligned}
 > \tag{7.6}$$
 >

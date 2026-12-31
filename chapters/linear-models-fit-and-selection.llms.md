@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -125,7 +125,7 @@ This chapter measures how well a [fitted](https://morrison-lab.github.io/sds/mod
 
 ## 1.1 AIC and BIC
 
-Our discussion of [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) is adapted from Vittinghoff et al. [\[1, p. 398\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[2, p. 861\]](#ref-kleinbaum2014applied).
+Our discussion of [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) is adapted from Vittinghoff et al. [\[1, p. 398\]](#ref-vittinghoff2e) and Kleinbaum et al. [\[2, p. 861\]](#ref-kleinbaum2014applied).
 
 When we use [likelihood ratio tests](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles), we are comparing how well different models fit the data.
 
@@ -173,7 +173,7 @@ The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in 
 >
 > Table 1.1: Penalties of [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), and the size of model that each one tends to select.
 
-The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) penalty exceeds the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) penalty whenever ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} > 2$, i.e., when $n> \text{e}^{2} \approx 7.4$. In practice, BIC almost always penalizes additional [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) more heavily than AIC [\[1, p. 398\]](#ref-vittinghoff2e). With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), BIC never chooses a model with more parameters than the model that AIC chooses, according to [Theorem: BIC never chooses a larger model than AIC](../chapters/automated-predictor-selection.llms.md#thm-bic-aic-size).
+The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) penalty exceeds the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) penalty whenever ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} > 2$, i.e., when $n> \text{e}^{2} \approx 7.4$. In practice, BIC almost always penalizes additional [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) more heavily than AIC [\[1, p. 398\]](#ref-vittinghoff2e). With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), BIC never chooses a model with more parameters than the model that AIC chooses, according to [Theorem: BIC never chooses a larger model than AIC](../chapters/automated-predictor-selection.llms.md#thm-bic-aic-size).
 
 #### AIC in R
 
@@ -325,7 +325,7 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 >
 > **Definition 1.2 (Saturated model (full model, maximal model))**
 >
-> Consider a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family, also called the **full model** or **maximal model**, gives each distinct covariate pattern its own free [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [\[7, p. 86\]](#ref-dobson4e):
+> Consider a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family, also called the **full model** or **maximal model**, gives each distinct covariate pattern its own free [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [\[7, p. 86\]](#ref-dobson4e):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k,
 > \quad k = 1, \ldots, q
@@ -591,7 +591,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > **Definition 1.4 (Null model)**
 >
-> The **null model** is the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_0$, the model’s [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) [\[7, p. 126\]](#ref-dobson4e):
+> The **null model** is the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_0$, the model’s [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) [\[7, p. 126\]](#ref-dobson4e):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \beta_0 \tag{1.11}$$
 
@@ -934,28 +934,28 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > $$\begin{aligned}
 > D
 > &= 2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}
-> && \text{(definition of deviance)}
+> \\ &\quad \text{(definition of deviance)}
 > \\
 > &= 2\mathopen{}\left(
 > \mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right]\mathclose{}
 > - \mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}}{2\hat{\sigma}^2}\right]\mathclose{}
 > \right)\mathclose{}
-> && \text{(substitute both log-likelihoods)}
+> \\ &\quad \text{(substitute both log-likelihoods)}
 > \\
 > &= 2\mathopen{}\left(
 > -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}
 > + \frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\hat{\sigma}^2\right\}\mathclose{}} + \frac{\operatorname{RSS}}{2\hat{\sigma}^2}
 > \right)\mathclose{}
-> && \text{(distribute the minus sign)}
+> \\ &\quad \text{(distribute the minus sign)}
 > \\
 > &= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right)\mathclose{}
-> && \text{(cancel the logarithms)}
+> \\ &\quad \text{(cancel the logarithms)}
 > \\
 > &= \frac{\operatorname{RSS}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-> && \text{(distribute the 2)}
+> \\ &\quad \text{(distribute the 2)}
 > \\
 > &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-> && \text{(combine the fractions)}
+> \\ &\quad \text{(combine the fractions)}
 > \end{aligned}
 > \tag{1.24}$$
 
@@ -1239,7 +1239,7 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 >
 > **Definition 1.6 (Subject-specific saturated model)**
 >
-> Consider a dataset with $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and an [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) family. The **subject-specific saturated model** for that dataset and family gives each observation its own free mean parameter [\[10, Ch. 9\]](#ref-kleinbaum2010logistic), p. 311, [\[11\]](#ref-wikipedia_saturated_model):
+> Consider a dataset with $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and an [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) family. The **subject-specific saturated model** for that dataset and family gives each observation its own free mean parameter [\[10, Ch. 9, p. 311\]](#ref-kleinbaum2010logistic), [\[11\]](#ref-wikipedia_saturated_model):
 >
 > $${\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_i,
 > \quad i = 1, \ldots, n
@@ -1293,7 +1293,7 @@ Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), 
 
 > **NOTE:**
 >
-> *Remark 1.3* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[7, Sec. 5.5\]](#ref-dobson4e), p. 86. Kleinbaum and Klein [\[10, Ch. 9\]](#ref-kleinbaum2010logistic), pp. 306–311 use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
+> *Remark 1.3* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[7, Sec. 5.5, p. 86\]](#ref-dobson4e). Kleinbaum and Klein [\[10, Ch. 9, pp. 306–311\]](#ref-kleinbaum2010logistic) use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
 >
 > > **NOTE:**
 > >
@@ -1502,13 +1502,13 @@ For explanatory models, variable inclusion should not rely on automated algorith
 
 In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.
 
-In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
 > **Example 2.1 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
 >
-> A plausible DAG ([Figure 2.1](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> A plausible DAG ([Figure 2.1](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1559,7 +1559,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 
 > **NOTE:**
 >
-> **Example 2.2 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 2.2](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> **Example 2.2 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 2.2](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1603,11 +1603,11 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 > >
 > > Figure 2.2: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 >
-> The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[7, Sec. 6.3.3\]](#ref-dobson4e).
 
 ## 2.2 Mean squared error
 
@@ -1669,7 +1669,7 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > $$R^2_2 \ge R^2_1
 > \tag{2.4}$$
 >
-> [\[15, p. 235\]](#ref-james2021islr2e)
+> [\[15, p. 235\]](#ref-james2021islr2e)
 
 > **NOTE:**
 >
@@ -1760,7 +1760,7 @@ $$\operatorname{sRMSE}= \sqrt{
 
 ## 2.3 Train/validation/test splits
 
-In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[15, pp. 198–201\]](#ref-james2021islr2e).
+In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[15, pp. 198–201\]](#ref-james2021islr2e).
 
 - Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
 - Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models, choose transformations, or tune hyperparameters.
@@ -2204,7 +2204,7 @@ lmtest::lrtest(bw_lm2, bw_lm1)
 
 ### 2.6.2 Partial F-test for nested linear models
 
-See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[7, Sec. 6.3\]](#ref-dobson4e) for further discussion.
+See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[7, Sec. 6.3\]](#ref-dobson4e) for further discussion.
 
 #### Setup
 
@@ -2396,28 +2396,28 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > $$\begin{aligned}
 > \mathbb{p}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})
 > &= \mathbb{p}_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}(\sigma\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}) \cdot \sigma^{n}
-> && \text{(change of variables)}
+> \\ &\quad \text{(change of variables)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\sigma\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2\sigma^2}\right\}\mathclose{}} \cdot \sigma^{n}
-> && \text{(density of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)}
+> \\ &\quad \text{(density of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{\sigma^2{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2\sigma^2}\right\}\mathclose{}} \cdot \sigma^{n}
-> && \text{(move } \sigma\text{ out of the squared length)}
+> \\ &\quad \text{(move } \sigma\text{ out of the squared length)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
-> && \text{(cancel } \sigma^2\text{)}
+> \\ &\quad \text{(cancel } \sigma^2\text{)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
-> && \text{(orthogonal matrices preserve length)}
+> \\ &\quad \text{(orthogonal matrices preserve length)}
 > \\
 > &= (2\pi)^{-n/2}\, \sigma^{-n} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
-> && \text{(split the power)}
+> \\ &\quad \text{(split the power)}
 > \\
 > &= (2\pi)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}}
-> && \text{(cancel } \sigma^{n} \text{)}
+> \\ &\quad \text{(cancel } \sigma^{n} \text{)}
 > \\
 > &= \prod_{j=1}^{n} (2\pi)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{z_j^2}{2}\right\}\mathclose{}}
-> && \text{(split the sum of squares into factors)}
+> \\ &\quad \text{(split the sum of squares into factors)}
 > \end{aligned}
 > \tag{2.17}$$
 >
@@ -2633,7 +2633,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[20, Sec. 3.2\]](#ref-hastie2009esl2e), p. 49:
+> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[20, Sec. 3.2, p. 49\]](#ref-hastie2009esl2e):
 >
 > $$F \ \sim \ F_{q,\; n- p_2}
 > \tag{2.24}$$

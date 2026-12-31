@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -361,7 +361,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Definition 1.4 (Variance function)** Let a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) have [natural parameter](#def-natural-parameter) $\theta$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$. The **variance function** of the family is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$, written as a function of the mean $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized), [\[4\]](#ref-wikipedia_variance_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $V$:
+> **Definition 1.4 (Variance function)** Let a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in the [exponential dispersion family](#def-exponential-dispersion-family) have [natural parameter](#def-natural-parameter) $\theta$ and [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= b'(\theta)$. The **variance function** of the family is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $b$, written as a function of the mean $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized), [\[4\]](#ref-wikipedia_variance_function). It is [denoted](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $V$:
 >
 > $$V(\mu) \stackrel{\text{def}}{=}b''(\theta)
 > \tag{1.16}$$
@@ -425,7 +425,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 
 > **NOTE:**
 >
-> **Proposition 1.1 (The variance is the dispersion parameter times the variance function)** If the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), then its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the [dispersion parameter](#def-dispersion-parameter) $\phi$ times the [variance function](#def-variance-function) $V$ at the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized):
+> **Proposition 1.1 (The variance is the dispersion parameter times the variance function)** If the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Y$ satisfies the conditions of [Theorem 1.1](#thm-edf-mean-variance), then its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}$ is the [dispersion parameter](#def-dispersion-parameter) $\phi$ times the [variance function](#def-variance-function) $V$ at the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ [\[2, p. 216\]](#ref-dunn2018generalized):
 >
 > $${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \phi \, V(\mu)
 > \tag{1.17}$$
@@ -448,7 +448,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > **Example 1.5 (Variance of a gamma outcome with mean 3)**
 >
-> Let $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= 3$ and shape 2. Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$. The [variance function](#def-variance-function) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family is $V(\mu) = \mu^2$ [\[2, p. 221\]](#ref-dunn2018generalized). According to [Proposition 1.1](#prp-edf-variance-function), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
+> Let $Y$ have a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu= 3$ and shape 2. Its [dispersion parameter](#def-dispersion-parameter) is one divided by its shape, $\phi = 1/2$. The [variance function](#def-variance-function) of the [gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma) family is $V(\mu) = \mu^2$ [\[2, p. 221\]](#ref-dunn2018generalized). According to [Proposition 1.1](#prp-edf-variance-function), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}

@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -501,7 +501,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > The size of the factor in [Theorem 3.1](#thm-slope-variance-ar1) depends on the signs of $\rho_1$ and of the [autocorrelations](#def-covariate-autocorrelation) $a_k$ of the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) at short lags:
 >
-> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
+> - **Both positive:** the factor is usually greater than 1, and the usual [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) is too small. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are then too narrow, and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) are too small [\[6, p. 94\]](#ref-james2021islr2e). This case is common in [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) ordered by time, where the covariate often has a trend.
 > - **No autocorrelation of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean):** $\rho_1$ is 0, so the factor is 1.
 > - **Opposite signs:** the factor can be less than 1.
 

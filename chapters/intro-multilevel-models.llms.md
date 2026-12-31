@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ The [Marginal Models and Generalized Estimating Equations](../chapters/marginal-
 
 # 1 Correlated data
 
-The models in earlier chapters assumed that the outcomes $Y_1, \ldots, Y_n$ were mutually independent given the covariates. Many epidemiologic studies collect data in **clusters**: repeated measurements on the same person, patients treated at the same hospital, or houses in the same county [\[2, Ch. 11\]](#ref-dobson4e). Observations in the same cluster tend to resemble one another more than observations in different clusters, so the independence assumption fails. Ignoring that [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) makes some [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) too small [\[2, p. 245\]](#ref-dobson4e), and it makes others too large. The direction depends on what we compare.
+The models in earlier chapters assumed that the outcomes $Y_1, \ldots, Y_n$ were mutually independent given the covariates. Many epidemiologic studies collect data in **clusters**: repeated measurements on the same person, patients treated at the same hospital, or houses in the same county [\[2, Ch. 11\]](#ref-dobson4e). Observations in the same cluster tend to resemble one another more than observations in different clusters, so the independence assumption fails. Ignoring that [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) makes some [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) too small [\[2, p. 245\]](#ref-dobson4e), and it makes others too large. The direction depends on what we compare.
 
 > **NOTE:**
 >
@@ -416,7 +416,7 @@ If the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive
 - **A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) that is the same for a whole cluster**, such as the hospital’s size: the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) of its [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is too small if we ignore the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation), because the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) carry less information than the same number of independent observations would.
 - **A covariate that varies within clusters and has the same average in each one**, such as the drug in [Example 1.1](#exm-cluster-pair-variance): its standard error is too large if we ignore the correlation, because each cluster is compared with itself.
 
-Vittinghoff et al. [\[4, pp. 301–304\]](#ref-vittinghoff2e) uses the same two factors to choose the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a study.
+Vittinghoff et al. [\[4, pp. 301–304\]](#ref-vittinghoff2e) uses the same two factors to choose the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a study.
 
 > **NOTE:**
 >
@@ -1596,16 +1596,16 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 > *Solution 2.1* (Two solutions on the same plate). $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(Y_{11}, Y_{12}\right)\mathclose{}}
 > &= {\operatorname{Cov}\mathopen{}\left(\mu+ P_1 + S_1 + \epsilon_{11},\ \mu+ P_1 + S_2 + \epsilon_{12}\right)\mathclose{}}
-> && \text{(model)}
+> \\ &\quad \text{(model)}
 > \\
 > &= {\operatorname{Cov}\mathopen{}\left(P_1 + S_1 + \epsilon_{11},\ P_1 + S_2 + \epsilon_{12}\right)\mathclose{}}
-> && \text{(drop } \mu\text{)}
+> \\ &\quad \text{(drop } \mu\text{)}
 > \\
 > &= {\operatorname{Cov}\mathopen{}\left(P_1, P_1\right)\mathclose{}}
-> && \text{(other pairs independent)}
+> \\ &\quad \text{(other pairs independent)}
 > \\
 > &= \sigma_P^2
-> && \text{(variance of } P_1 \text{)}
+> \\ &\quad \text{(variance of } P_1 \text{)}
 > \end{aligned}
 > \tag{2.40}$$
 >

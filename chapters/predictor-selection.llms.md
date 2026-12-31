@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -531,7 +531,7 @@ For example, length of stay in the hospital may be strongly associated with read
 >
 > The right side is positive exactly when the squared slope is less than $\sigma^2/ S$, which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}$ by [Equation 2.8](#eq-omit-slope-variance).
 
-Shmueli [\[3\]](#ref-shmueli2010explain), Appendix compares models with and without a second [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the same way, and cites a version for several omitted covariates.
+Shmueli [\[3, Appendix\]](#ref-shmueli2010explain) compares models with and without a second [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) in the same way, and cites a version for several omitted covariates.
 
 > **NOTE:**
 >
@@ -743,7 +743,7 @@ For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-con
 
   Adding a predictor increases the adjusted $R^2$ only if its [partial F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is larger than 1, as [Theorem 3.1](#thm-adjusted-r2-f) says.
 
-- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties [\[1, p. 398\]](#ref-vittinghoff2e). For a model with $p^{*}$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$:
+- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties [\[1, p. 398\]](#ref-vittinghoff2e). For a model with $p^{*}$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$:
 
   $$\begin{aligned}
   \text{AIC} &= -2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}
@@ -1026,7 +1026,7 @@ Another measure compares [pairs](https://morrison-lab.github.io/mcs/chapters/car
 > \end{aligned}
 > \tag{3.13}$$
 >
-> [\[1, p. 397\]](#ref-vittinghoff2e), [\[13\]](#ref-wikipedia_receiver_operating_characteristic).
+> [\[1, p. 397\]](#ref-vittinghoff2e), [\[13\]](#ref-wikipedia_receiver_operating_characteristic).
 
 > **NOTE:**
 >
@@ -1077,7 +1077,7 @@ Another measure compares [pairs](https://morrison-lab.github.io/mcs/chapters/car
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) C-statistic is 0.620.
 
-The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) (AUC) [\[1, p. 397\]](#ref-vittinghoff2e). The C-statistic measures discrimination: the model’s ability to rank [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) above non-events.
+The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) (AUC) [\[1, p. 397\]](#ref-vittinghoff2e). The C-statistic measures discrimination: the model’s ability to rank [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) above non-events.
 
 > **NOTE:**
 >
@@ -1086,7 +1086,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 > $$\text{AUC} = \hat{C}
 > \tag{3.15}$$
 >
-> Kleinbaum and Klein [\[14, p. 358\]](#ref-kleinbaum2010logistic) state this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) without a proof.
+> Kleinbaum and Klein [\[14, p. 358\]](#ref-kleinbaum2010logistic) state this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) without a proof.
 
 > **NOTE:**
 >
@@ -1224,7 +1224,7 @@ The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](h
 >
 > The model with age itself has the C-statistic 0.620 in [Example 3.5](#exm-c-statistic). The rule has the smaller C-statistic, because it treats all men on the same side of 50 as equal.
 
-For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), the analogous measure compares two people at a time [\[1, p. 397\]](#ref-vittinghoff2e).
+For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), the analogous measure compares two people at a time [\[1, p. 397\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -1414,13 +1414,13 @@ A practical approach is **backward selection with a liberal criterion**:
 
 The liberal threshold ($p > 0.2$ rather than $p > 0.05$) is important for confounding control: in small samples, even important confounders may have large p-values, and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
-Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[14, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[17, p. 125\]](#ref-MickeyGreenland1989), [\[18, p. 340\]](#ref-Greenland1989Modeling).
+Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[14, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[17, p. 125\]](#ref-MickeyGreenland1989), [\[18, p. 340\]](#ref-Greenland1989Modeling).
 
 > **NOTE:**
 >
 > **Definition 4.1 (Change in estimate)**
 >
-> The **change in estimate** from dropping one or more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the size of the change in the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure)’s [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}$, relative to its value in the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) [\[1, p. 409\]](#ref-vittinghoff2e):
+> The **change in estimate** from dropping one or more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) is the size of the change in the [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure)’s [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}$, relative to its value in the [full model](../chapters/linear-models-fit-and-selection.llms.md#def-full-model) [\[1, p. 409\]](#ref-vittinghoff2e):
 >
 > $$\text{change in estimate}
 > \stackrel{\text{def}}{=}\mathopen{}\left|\frac{\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}}{\hat{\beta}_{\text{full}}}\right|\mathclose{}
@@ -1472,7 +1472,7 @@ Another criterion looks at how much the [estimated coefficient](https://morrison
 >
 > **Definition 4.2 (Change-in-estimate rule)**
 >
-> The **change-in-estimate rule** keeps a candidate [confounder](../chapters/causal-inference.llms.md#def-confounder) in the model when the [change in estimate](#def-change-in-estimate) $\mathopen{}\left|\mathopen{}\left(\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}\right)\mathclose{} / \hat{\beta}_{\text{full}}\right|\mathclose{}$ from dropping it is larger than a chosen threshold, usually 10% or 15% [\[1, p. 409\]](#ref-vittinghoff2e). With a threshold of 10%, it is called the **10% rule**.
+> The **change-in-estimate rule** keeps a candidate [confounder](../chapters/causal-inference.llms.md#def-confounder) in the model when the [change in estimate](#def-change-in-estimate) $\mathopen{}\left|\mathopen{}\left(\hat{\beta}_{\text{full}} - \hat{\beta}_{\text{reduced}}\right)\mathclose{} / \hat{\beta}_{\text{full}}\right|\mathclose{}$ from dropping it is larger than a chosen threshold, usually 10% or 15% [\[1, p. 409\]](#ref-vittinghoff2e). With a threshold of 10%, it is called the **10% rule**.
 
 > **NOTE:**
 >
@@ -1528,7 +1528,7 @@ A smaller threshold (such as 10%) keeps more variables. A larger threshold (such
 
 > **NOTE:**
 >
-> The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**. A variable can be a meaningful confounder even if it is not statistically significant (because of small sample size or measurement error), and conversely, a statistically significant variable may cause negligible confounding. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) criterion and the change-in-estimate rule can disagree. Vittinghoff et al. [\[1, p. 409\]](#ref-vittinghoff2e) calls the rule “a comparably effective alternative” to removing only variables with p-values above 0.2.
+> The 10% change-in-estimate rule focuses on **bias** rather than **statistical significance**. A variable can be a meaningful confounder even if it is not statistically significant (because of small sample size or measurement error), and conversely, a statistically significant variable may cause negligible confounding. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) criterion and the change-in-estimate rule can disagree. Vittinghoff et al. [\[1, p. 409\]](#ref-vittinghoff2e) calls the rule “a comparably effective alternative” to removing only variables with p-values above 0.2.
 
 ### 4.3.1 Numerical example: 10% rule in WCGS
 
@@ -1577,7 +1577,7 @@ In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`
 
 In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
 
-For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[14, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21\]](#ref-me4), section “Model Selection”.
+For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10, pp. 395–429\]](#ref-vittinghoff2e), Kleinbaum and Klein [\[14, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21, section “Model Selection”\]](#ref-me4).
 
 ### 4.3.2 Backward elimination with the 10% rule
 
@@ -1700,7 +1700,7 @@ retained_covars <- current_covars
 
 > **NOTE:**
 >
-> Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the primary predictor or its [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[1, p. 408\]](#ref-vittinghoff2e). Later on this page, [Corollary 6.2](#cor-collinear-adjustment) proves this claim for two adjustment variables. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
+> Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the primary predictor or its [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[1, p. 408\]](#ref-vittinghoff2e). Later on this page, [Corollary 6.2](#cor-collinear-adjustment) proves this claim for two adjustment variables. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
 
 ## 4.4 Example: backward selection for CHD confounders
 
@@ -2022,7 +2022,7 @@ How we handle collinearity depends on the inferential goal:
 
 > **NOTE:**
 >
-> *Remark 6.1* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[30, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[31, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
+> *Remark 6.1* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[30, Sec. 6.3.4, p. 119\]](#ref-dobson4e). Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[31, Sec. 3.3.3, p. 102\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -2050,7 +2050,7 @@ How we handle collinearity depends on the inferential goal:
 > $${{\operatorname{Var}\mathopen{}\left(\hat{\beta}_j \mid\mathbf{X}\right)\mathclose{}}} = \frac{\sigma^2}{S_j} \cdot \text{VIF}_j
 > \tag{6.3}$$
 >
-> [\[1, Sec. 4.2.2\]](#ref-vittinghoff2e), p. 74
+> [\[1, Sec. 4.2.2, p. 74\]](#ref-vittinghoff2e)
 
 > **NOTE:**
 >
@@ -2409,7 +2409,7 @@ How we handle collinearity depends on the inferential goal:
 >
 > **Example 6.6 (Difference in HDL cholesterol by diabetes, adjusting for a quadratic function of BMI)**
 >
-> Vittinghoff et al. [\[1, p. 422\]](#ref-vittinghoff2e) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean HDL cholesterol between women with and without diabetes in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). They adjust for body mass index (BMI) and [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) BMI. We fit their model with three choices for the two adjustment variables:
+> Vittinghoff et al. [\[1, p. 422\]](#ref-vittinghoff2e) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean HDL cholesterol between women with and without diabetes in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). They adjust for body mass index (BMI) and [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) BMI. We fit their model with three choices for the two adjustment variables:
 >
 > - BMI and squared BMI
 > - centered BMI (BMI minus its [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean)) and squared centered BMI
@@ -2530,7 +2530,7 @@ The main alternatives to backward selection are:
 > $$\mathopen{}\left|\gamma_{x}\right|\mathclose{} < \mathopen{}\left|\beta_{x}\right|\mathclose{}
 > \tag{6.21}$$
 >
-> [\[1, p. 90\]](#ref-vittinghoff2e).
+> [\[1, p. 90\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -2573,7 +2573,7 @@ The main alternatives to backward selection are:
 
 > **NOTE:**
 >
-> *Remark 6.2* (Negative confounding has a second meaning in causal inference). Hernán and Robins [\[32, p. 96\]](#ref-hernan2020causal) name [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by the direction of the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) instead. In their terms, [negative confounding](#def-negative-confounding) pulls the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect downwards, whatever the sign of the true effect. In [Definition 6.3](#def-negative-confounding), it pulls the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) toward 0.
+> *Remark 6.2* (Negative confounding has a second meaning in causal inference). Hernán and Robins [\[32, p. 96\]](#ref-hernan2020causal) name [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by the direction of the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) instead. In their terms, [negative confounding](#def-negative-confounding) pulls the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect downwards, whatever the sign of the true effect. In [Definition 6.3](#def-negative-confounding), it pulls the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) toward 0.
 
 > **NOTE:**
 >
@@ -2769,7 +2769,7 @@ The main alternatives to backward selection are:
 
 > **NOTE:**
 >
-> Backward selection begins with the full set of candidates, so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own [\[1, p. 424\]](#ref-vittinghoff2e).
+> Backward selection begins with the full set of candidates, so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own [\[1, p. 424\]](#ref-vittinghoff2e).
 
 ## 6.6 Model selection complicates inference
 
@@ -2790,7 +2790,7 @@ Specific problems include:
 > $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} - \theta
 > \tag{6.31}$$
 >
-> [\[1, p. 426\]](#ref-vittinghoff2e).
+> [\[1, p. 426\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -2894,7 +2894,7 @@ Specific problems include:
 >
 > The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is greater than the true value in every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as [Theorem 6.5](#thm-testimation-bias) says.
 >
-> The [testimation bias](#def-testimation-bias) is largest for the weakest [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). This predictor rarely passes the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests). Only an unusually large estimate gets it into the model [\[1, p. 426\]](#ref-vittinghoff2e).
+> The [testimation bias](#def-testimation-bias) is largest for the weakest [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). This predictor rarely passes the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests). Only an unusually large estimate gets it into the model [\[1, p. 426\]](#ref-vittinghoff2e).
 >
 > A strong predictor nearly always passes, so the test changes the mean of its reported estimates very little.
 

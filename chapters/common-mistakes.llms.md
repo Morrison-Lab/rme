@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -375,7 +375,7 @@ A single long equation for a model or a [likelihood](https://morrison-lab.github
 >
 > *Remark 3.1* (Choosing which quantities to name).
 >
-> Lee [\[1, p. 3\]](#ref-lee2019writing) suggests two questions to ask about every mathematical [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition): “What does it mean?” and “Why is it true?” In an [equation cascade](#def-equation-cascade), the next lines answer the first question, and the note beside each line answers the second.
+> Lee [\[1, p. 3\]](#ref-lee2019writing) suggests two questions to ask about every mathematical [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition): “What does it mean?” and “Why is it true?” In an [equation cascade](#def-equation-cascade), the next lines answer the first question, and the note beside each line answers the second.
 >
 > Lee also asks for the meaning of each symbol to be clear before its first use, “or at the very latest, within the same sentence in which it first appears.” We read a whole cascade as one sentence, which is why a line may use a symbol from the line after it.
 >

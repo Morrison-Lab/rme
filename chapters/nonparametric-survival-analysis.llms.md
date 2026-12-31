@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -311,12 +311,18 @@ When the [data](https://morrison-lab.github.io/sds/model-validation.html#def-dat
 >
 > *Proof*. $$\begin{aligned}
 > \mathop{\hat{\mathbb{S}}}\nolimits(t)
-> &\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i > t\right)\mathclose{}}
-> \\ &= \frac{1}{n}\sum_{i=1}^n\mathopen{}\left[1 - {\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}\right]\mathclose{}
-> \\ &= \frac{1}{n}\sum_{i=1}^n1 - \frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
-> \\ &= 1 - \frac{1}{n}\sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
+> &= \frac{1}{n} \sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i > t\right)\mathclose{}}
+> \\ &\quad \text{(definition of } \mathop{\hat{\mathbb{S}}}\nolimits(t) \text{)}
+> \\ &= \frac{1}{n} \sum_{i=1}^n\mathopen{}\left(1 - {\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(each time is either later than } t \text{ or not)}
+> \\ &= \frac{1}{n} \mathopen{}\left(n- \sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(add up the terms)}
+> \\ &= 1 - \frac{1}{n} \sum_{i=1}^n{\mathbb{1}\mathopen{}\left(Y_i \le t\right)\mathclose{}}
+> \\ &\quad \text{(multiply by } 1 / n\text{)}
 > \\ &= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
-> \end{aligned}$$
+> \\ &\quad \text{(definition of the empirical CDF)}
+> \end{aligned}
+> \tag{1.4}$$
 
 $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that starts at $\mathop{\hat{\mathbb{S}}}\nolimits(0) = 1$ and drops by $d_j/n$ at each distinct event time $t_j$, where $d_j$ is the number of events at $t_j$. Without censoring, [Equation 1.3](#eq-emp-surv-no-cens) matches the [Kaplan-Meier estimator](#def-KM-estimator), as we prove later in [Theorem 1.4](#thm-KM-est-no-cens).
 
@@ -491,10 +497,10 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >
 > Suppose that a study follows $n$ subjects. Let $T_i$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time of subject $i$, and let $C_i$ be the subject’s [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) time. [Follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends at the earlier of the two, $\tilde{T}_i= {\min\mathopen{}\left(T_i, C_i\right)\mathclose{}}$.
 >
-> The **risk set**, also called the **at-risk set**, at time $t$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of subjects whose follow-up has not ended before $t$ [\[3, p. 253\]](#ref-klein2003survival):
+> The **risk set**, also called the **at-risk set**, at time $t$ is the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of subjects whose follow-up has not ended before $t$ [\[3, p. 253\]](#ref-klein2003survival):
 >
 > $${\mathcal{R}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : \tilde{T}_i\ge t\right\}\mathclose{}}}
-> \tag{1.4}$$
+> \tag{1.5}$$
 
 > **NOTE:**
 >
@@ -511,16 +517,16 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > By time 4, persons 1 and 2 have left the study. Person 3 has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) at time 4, so person 3 was still in the study just before then. The [risk set](#def-risk-set) at time 4 is:
 >
 > $${\mathcal{R}\mathopen{}\left(4\right)\mathclose{}} = {\mathopen{}\left\{3, 4, 5, 6, 7, 8\right\}\mathclose{}}
-> \tag{1.5}$$
+> \tag{1.6}$$
 
 > **NOTE:**
 >
 > **Definition 1.3 (Interval failure probability)**
 >
-> Choose a positive [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$ and a grid of times $\tau$. Let $T_j$ be the time of subject $j$’s [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event). The **interval failure probability** of subject $j$ at $\tau$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that the event happens during the interval that starts at $\tau$, given that the subject is in the [risk set](#def-risk-set) ${\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}$ [\[3, p. 153\]](#ref-klein2003survival):
+> Choose a positive [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) width $\Delta t$ and a grid of times $\tau$. Let $T_j$ be the time of subject $j$’s [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event). The **interval failure probability** of subject $j$ at $\tau$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that the event happens during the interval that starts at $\tau$, given that the subject is in the [risk set](#def-risk-set) ${\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}$ [\[3, p. 153\]](#ref-klein2003survival):
 >
 > $$q_j(\tau) \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T_j \in [\tau,\, \tau + \Delta t) \mid j \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}\right)\mathclose{}}}
-> \tag{1.6}$$
+> \tag{1.7}$$
 
 > **NOTE:**
 >
@@ -561,7 +567,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > &\approx 0.0488
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.7}$$
+> \tag{1.8}$$
 >
 > The fourth step uses [Lemma 1.1](#lem-cond-surv-ratio), and the fifth uses the [relationship between survival and cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz).
 
@@ -569,10 +575,10 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 >
 > **Definition 1.4 (Number at risk)**
 >
-> The **number at risk** at time $t$ is the number of subjects in the [risk set](#def-risk-set) ${\mathcal{R}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, pp. 91–92\]](#ref-klein2003survival):
+> The **number at risk** at time $t$ is the number of subjects in the [risk set](#def-risk-set) ${\mathcal{R}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, pp. 91–92\]](#ref-klein2003survival):
 >
 > $$r(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathcal{R}\mathopen{}\left(t\right)\mathclose{}}\right|\mathclose{}}
-> \tag{1.8}$$
+> \tag{1.9}$$
 >
 > At the $i$th [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $t_i$, the number at risk is denoted $r_i$, as a short form of $r(t_i)$.
 
@@ -588,7 +594,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > &= 6
 > && \text{(count the people)}
 > \end{aligned}
-> \tag{1.9}$$
+> \tag{1.10}$$
 >
 > [Figure 1.2](#fig-risk-set-dropout-cartoon) prints this number above time 4.
 
@@ -603,10 +609,10 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > - $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$ is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of those $r_i$ people who have the event at $t_i$;
 > - $\hat{\kappa}_i \stackrel{\text{def}}{=}1 - \hat{{\mathbb{h}}}_i$ is the fraction of them who do not.
 >
-> The **Kaplan-Meier estimator** of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), also called the **product-limit estimator**, is the product of the fractions $\hat{\kappa}_i$ over the event times up to $t$ [\[3, p. 92\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_kaplan_meier):
+> The **Kaplan-Meier estimator** of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), also called the **product-limit estimator**, is the product of the fractions $\hat{\kappa}_i$ over the event times up to $t$ [\[3, p. 92\]](#ref-klein2003survival), [\[4\]](#ref-wikipedia_kaplan_meier):
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i
-> \tag{1.10}$$
+> \tag{1.11}$$
 
 > **NOTE:**
 >
@@ -626,7 +632,7 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > &\approx 0.807
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.11}$$
+> \tag{1.12}$$
 >
 > So the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of staying in remission for more than 7 weeks is about 81%. [Figure 1.3](#fig-KM-mp6) shows the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at every time.
 >
@@ -671,23 +677,23 @@ $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous step function that
 > >
 > > Figure 1.3: [Kaplan-Meier estimate](#def-KM-estimator) of the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for the 21 patients who received 6-MP. Crosses mark the [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) times.
 
-The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) event time is a product too [\[3, pp. 101–102\]](#ref-klein2003survival).
+The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of a [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) event time is a product too [\[3, pp. 101–102\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
 > **Theorem 1.2 (Reaching a possible event time is equivalent to surviving past the previous one)** Suppose that the event time $T$ is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). Let $t_1, t_2, \dots$ be its possible values in increasing order, all of them positive. Let $t_0 \stackrel{\text{def}}{=}0$. Then reaching a possible event time $t_i$ is equivalent to surviving past the previous one, $t_{i-1}$, and the two have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\Pr\mathopen{}\left(T \ge t_i\right)\mathclose{}} = {\Pr\mathopen{}\left(T > t_{i-1}\right)\mathclose{}}
-> \tag{1.12}$$
+> \tag{1.13}$$
 
 > **NOTE:**
 >
 > *Proof*. No possible value of $T$ is between $t_{i-1}$ and $t_i$. So whenever $T$ is greater than $t_{i-1}$, it is at least $t_i$. Conversely, $t_i$ is greater than $t_{i-1}$, so whenever $T$ is at least $t_i$, it is greater than $t_{i-1}$. The two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) are therefore the same:
 >
 > $${\mathopen{}\left\{T \ge t_i\right\}\mathclose{}} = {\mathopen{}\left\{T > t_{i-1}\right\}\mathclose{}}
-> \tag{1.13}$$
+> \tag{1.14}$$
 >
-> One event has one [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and [Equation 1.12](#eq-km-gaps) follows.
+> One event has one [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), and [Equation 1.13](#eq-km-gaps) follows.
 
 > **NOTE:**
 >
@@ -703,14 +709,14 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > &= \frac{12}{21}
 > && \text{(patients who relapsed after week 5)}
 > \end{aligned}
-> \tag{1.14}$$
+> \tag{1.15}$$
 
 > **NOTE:**
 >
 > **Theorem 1.3 (The survival function is a product of conditional survival probabilities)** Suppose that the event time $T$ is [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv). Let $t_1, t_2, \dots$ be its possible values in increasing order, all of them positive. Let $\kappa_k$ be the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at $t_k$. Then the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) at each $t_i$ is:
 >
 > $${\mathbb{S}\mathopen{}\left(t_i\right)\mathclose{}} = \prod_{k=1}^{i} \kappa_k
-> \tag{1.15}$$
+> \tag{1.16}$$
 
 > **NOTE:**
 >
@@ -727,19 +733,19 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > &= \frac{{\mathbb{S}\mathopen{}\left(t_k\right)\mathclose{}}}{{\mathbb{S}\mathopen{}\left(t_{k-1}\right)\mathclose{}}}
 > && \text{(conditional survival as a ratio)}
 > \end{aligned}
-> \tag{1.16}$$
+> \tag{1.17}$$
 >
 > The second step uses [Theorem 1.2](#thm-km-gaps), and the third step uses [Lemma 1.1](#lem-cond-surv-ratio). Multiply both sides by ${\mathbb{S}\mathopen{}\left(t_{k-1}\right)\mathclose{}}$:
 >
 > $${\mathbb{S}\mathopen{}\left(t_k\right)\mathclose{}} = \kappa_k {\mathbb{S}\mathopen{}\left(t_{k-1}\right)\mathclose{}}
-> \tag{1.17}$$
+> \tag{1.18}$$
 >
 > Every possible value of $T$ is positive, so the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) starts at 1:
 >
 > $${\mathbb{S}\mathopen{}\left(t_0\right)\mathclose{}} = 1
-> \tag{1.18}$$
+> \tag{1.19}$$
 >
-> Apply [Equation 1.17](#eq-surv-product-recursion) for $k = i$, then for $k = i - 1$, and so on down to $k = 1$:
+> Apply [Equation 1.18](#eq-surv-product-recursion) for $k = i$, then for $k = i - 1$, and so on down to $k = 1$:
 >
 > $$\begin{aligned}
 > {\mathbb{S}\mathopen{}\left(t_i\right)\mathclose{}}
@@ -760,7 +766,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > &= \prod_{k=1}^{i} \kappa_k
 > && \text{(product notation)}
 > \end{aligned}
-> \tag{1.19}$$
+> \tag{1.20}$$
 
 > **NOTE:**
 >
@@ -814,7 +820,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > &= \frac{16}{21}
 > && \text{(cancel)}
 > \end{aligned}
-> \tag{1.20}$$
+> \tag{1.21}$$
 >
 > This number is the share of the 21 patients who relapsed after week 3. [Figure 1.4](#fig-surv-product) shows the three factors as steps down the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
 >
@@ -862,13 +868,13 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > &= \prod_{{\mathopen{}\left\{k:\ t_k \le t\right\}\mathclose{}}} \frac{r_k - d_k}{r_k} % <!-- check-macro-expansions: allow: d_k counts events here -->
 > && \text{(} d_k \text{ of the } r_k \text{ people have the event)}
 > \end{aligned}
-> \tag{1.21}$$
+> \tag{1.22}$$
 >
 > People who are [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) at $t_k$ stay in the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator). A censored person’s event time is later than the censoring time, so that person did survive past $t_k$.
 
 > **NOTE:**
 >
-> *Remark 1.2* (The Kaplan-Meier curve is constant between event times). Between two consecutive event times, the product in [Equation 1.21](#eq-km-from-product) gains no new factor, so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant. At a time when people are [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) and nobody has the event, the factor would be 1. Censoring affects the later factors, because it reduces the [number at risk](#def-number-at-risk).
+> *Remark 1.2* (The Kaplan-Meier curve is constant between event times). Between two consecutive event times, the product in [Equation 1.22](#eq-km-from-product) gains no new factor, so the [Kaplan-Meier estimate](#def-KM-estimator) stays constant. At a time when people are [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) and nobody has the event, the factor would be 1. Censoring affects the later factors, because it reduces the [number at risk](#def-number-at-risk).
 
 > **NOTE:**
 >
@@ -1051,7 +1057,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 >
 > **Step 3: divide** ${{\color{red}{d(y)}}}$ by ${{\color{teal}{r(y)}}}$. The [Kaplan-Meier hazard estimate](#def-KM-estimator) at $y$ is the share of the ${{\color{teal}{r(y)}}}$ subjects who are counted in ${{\color{red}{d(y)}}}$:
 >
-> $$\hat{{\mathbb{h}}}(y) \stackrel{\text{def}}{=}{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(T = y \mid T \ge y\right)\mathclose{}} = \frac{{{\color{red}{d(y)}}}}{{{\color{teal}{r(y)}}}} \tag{1.22}$$
+> $$\hat{{\mathbb{h}}}(y) \stackrel{\text{def}}{=}{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(T = y \mid T \ge y\right)\mathclose{}} = \frac{{{\color{red}{d(y)}}}}{{{\color{teal}{r(y)}}}} \tag{1.23}$$
 >
 > [Table 1.7](#tbl-km-hazard) adds this quantity. From here on, the tables leave out the quantities that are no longer needed.
 >
@@ -1077,7 +1083,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 >
 > **Step 4: divide** ${{\color{magenta}{d^*(y)}}}$ by ${{\color{teal}{r(y)}}}$. Let ${{\color{magenta}{d^*(y)}}} \stackrel{\text{def}}{=}{{\color{teal}{r(y)}}} - {{\color{red}{d(y)}}}$ be the number who are counted in ${{\color{teal}{r(y)}}}$ but not in ${{\color{red}{d(y)}}}$. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at $y$ is the share of the ${{\color{teal}{r(y)}}}$ subjects who are counted in ${{\color{magenta}{d^*(y)}}}$:
 >
-> $$\hat{\kappa}(y) \stackrel{\text{def}}{=}\frac{{{\color{magenta}{d^*(y)}}}}{{{\color{teal}{r(y)}}}} = 1 - \hat{{\mathbb{h}}}(y) \tag{1.23}$$
+> $$\hat{\kappa}(y) \stackrel{\text{def}}{=}\frac{{{\color{magenta}{d^*(y)}}}}{{{\color{teal}{r(y)}}}} = 1 - \hat{{\mathbb{h}}}(y) \tag{1.24}$$
 >
 > [Table 1.8](#tbl-km-factor) adds these two quantities.
 >
@@ -1103,11 +1109,11 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 >
 > **Step 5: multiply the factors.** The [Kaplan-Meier estimate](#def-KM-estimator) starts at 1: let $y_0 \stackrel{\text{def}}{=}0$ and ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_0\right)\mathclose{}} \stackrel{\text{def}}{=}1$. At each exit time $y_k$, multiply the previous value by the new factor:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k) \tag{1.24}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_k\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y_{k-1}\right)\mathclose{}} \cdot \hat{\kappa}(y_k) \tag{1.25}$$
 >
 > Repeating that step from $y_0$ gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) as one product, over all the exit times up to $y$:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{k:\ y_k \le y\right\}\mathclose{}}} \hat{\kappa}(y_k) \tag{1.25}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{k:\ y_k \le y\right\}\mathclose{}}} \hat{\kappa}(y_k) \tag{1.26}$$
 >
 > [Table 1.9](#tbl-km-curve) adds the result.
 >
@@ -1232,36 +1238,32 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 
 > **NOTE:**
 >
-> **Theorem 1.4 (Kaplan-Meier Estimate with No Censored Observations)** If there are no censored data, and there are $n$ data points, then just after (say) the third event time
+> **Theorem 1.4 (Without censoring, the Kaplan-Meier estimate is one minus the empirical CDF)** Suppose that $n$ people all have the event, with no [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). Then at every time $t$, the [Kaplan-Meier estimate](#def-KM-estimator) equals one minus the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) $\mathop{\hat{\mathbb{F}}}\nolimits(t)$ of the event times:
 >
-> $$\begin{aligned}
-> \mathop{\hat{\mathbb{S}}}\nolimits(t)
-> &= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
-> \\ &= \mathopen{}\left[\frac{n-d_1}{n}\right]\mathclose{} \mathopen{}\left[\frac{n-d_1-d_2}{n-d_1}\right]\mathclose{} \mathopen{}\left[\frac{n-d_1-d_2-d_3}{n-d_1-d_2}\right]\mathclose{}
-> \\ &= \frac{n-d_1-d_2-d_3}{n}
-> \\ &=1-\frac{d_1+d_2+d_3}{n}
-> \\ &=1-\mathop{\hat{\mathbb{F}}}\nolimits(t)
-> \end{aligned}$$
->
-> where $\mathop{\hat{\mathbb{F}}}\nolimits(t)$ is the usual empirical CDF estimate.
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
+> \tag{1.27}$$
 
 > **NOTE:**
 >
-> *Proof*. Let $t$ be any time, not only a time just after the third event. As in [Definition 1.5](#def-KM-estimator), let $t_1, \ldots, t_k$ be the distinct event times in increasing order, let $d_i$ be the [number of events](#def-KM-estimator) at time $t_i$, and let $r_i$ be the [number at risk at time](#def-number-at-risk) $t_i$. Let $m$ be the number of these times that are at most $t$.
+> *Proof*. As in [Definition 1.5](#def-KM-estimator), let $t_1, \ldots, t_k$ be the distinct event times in increasing order, let $d_i$ be the [number of events](#def-KM-estimator) at time $t_i$, and let $r_i$ be the [number at risk at time](#def-number-at-risk) $t_i$. Let $m$ be the number of these times that are at most $t$.
+>
+> First, suppose that $t$ is before $t_1$. The product in [Equation 1.11](#eq-km-estimator) has no factors, so ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is 1. Nobody has had the event by time $t$, so $\mathop{\hat{\mathbb{F}}}\nolimits(t)$ is 0. Both sides of [Equation 1.27](#eq-km-no-cens) are 1.
+>
+> Now suppose that $t$ is at least $t_1$, so that $m$ is at least 1.
 >
 > At the first of the $k$ times, everyone is [at risk](#def-risk-set):
 >
-> $$r_1 = n \tag{1.26}$$
+> $$r_1 = n \tag{1.28}$$
 >
 > Without censoring, people leave the [risk set](#def-risk-set) only by having the event, so from each of these times to the next, the [number at risk](#def-number-at-risk) falls by $d_i$:
 >
-> $$r_{i+1} = r_i - d_i \tag{1.27}$$
+> $$r_{i+1} = r_i - d_i \tag{1.29}$$
 >
 > At the last of these times, $t_k$, everyone still at risk leaves, so $d_k = r_k$. We also define $r_{k+1}$, which comes after all $k$ times:
 >
-> $$r_{k+1} \stackrel{\text{def}}{=}0 \tag{1.28}$$
+> $$r_{k+1} \stackrel{\text{def}}{=}0 \tag{1.30}$$
 >
-> With [Equation 1.28](#eq-km-no-cens-last), [Equation 1.27](#eq-km-no-cens-risk) holds for every $i$ from 1 to $k$. Applying it $m$ times, starting from [Equation 1.26](#eq-km-no-cens-start), gives:
+> With [Equation 1.30](#eq-km-no-cens-last), [Equation 1.29](#eq-km-no-cens-risk) holds for every $i$ from 1 to $k$. Applying it $m$ times, starting from [Equation 1.28](#eq-km-no-cens-start), gives:
 >
 > $$\begin{aligned}
 > r_2 &= n- d_1
@@ -1270,13 +1272,13 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > \\ &\;\;\vdots
 > \\ r_{m+1} &= n- \sum_{i=1}^{m} d_i
 > \end{aligned}
-> \tag{1.29}$$
+> \tag{1.31}$$
 >
-> At least one person has the event at each $t_i$, so none of $r_1, \ldots, r_k$ is 0, and we can divide by them. In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) then equals the next [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), so all but the last numerator cancel:
+> At least one person has the event at each $t_i$, so none of $r_1, \ldots, r_k$ is 0, and we can divide by them. In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) then equals the next [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), so the product keeps only its first denominator and its last numerator:
 >
 > $$\begin{aligned}
-> \mathop{\hat{\mathbb{S}}}\nolimits(t)
-> &= \prod_{t_i \le t} \hat{\kappa}_i
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}
+> &= \prod_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}} \hat{\kappa}_i
 > \\ &\quad \text{(definition of the Kaplan-Meier estimate)}
 > \\ &= \prod_{i=1}^{m} \hat{\kappa}_i
 > \\ &\quad \text{(definition of } m \text{)}
@@ -1287,7 +1289,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > \\ &= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
 > \\ &\quad \text{(write out the product)}
 > \\ &= \frac{r_{m+1}}{r_1}
-> \\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
+> \\ &\quad \text{(divide by the shared factors } r_2, \ldots, r_m \text{)}
 > \\ &= \frac{r_{m+1}}{n}
 > \\ &\quad \text{(everyone is at risk at } t_1 \text{)}
 > \\ &= \frac{1}{n} \mathopen{}\left[n- \sum_{i=1}^{m} d_i\right]\mathclose{}
@@ -1297,22 +1299,48 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > \\ &= 1 - \frac{1}{n} \sum_{i=1}^{m} d_i
 > \\ &\quad \text{(} n/ n= 1 \text{)}
 > \end{aligned}
-> \tag{1.30}$$
+> \tag{1.32}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 1.30](#eq-prf-km-no-cens) [counts](https://morrison-lab.github.io/sds/data.html#def-count) the people who have had the event by time $t$. Dividing it by $n$ gives the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf):
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 1.32](#eq-prf-km-no-cens) [counts](https://morrison-lab.github.io/sds/data.html#def-count) the people who have had the event by time $t$. Dividing it by $n$ gives the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf):
 >
 > $$\begin{aligned}
-> \mathop{\hat{\mathbb{S}}}\nolimits(t)
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}
 > &= 1 - \frac{1}{n} \sum_{i=1}^{m} d_i
 > \\ &\quad \text{(previous result)}
 > \\ &= 1 - \mathop{\hat{\mathbb{F}}}\nolimits(t)
 > \\ &\quad \text{(definition of the empirical CDF)}
 > \end{aligned}
-> \tag{1.31}$$
+> \tag{1.33}$$
+
+> **NOTE:**
 >
-> Before the first of the $k$ times, $m$ is 0 and the product is empty, so both sides of [Equation 1.30](#eq-prf-km-no-cens) equal 1.
+> **Example 1.10 (Kaplan-Meier estimate for the placebo patients at week 3)**
 >
-> Just after the third event time, $m$ is 3, and these steps give the [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Theorem 1.4](#thm-KM-est-no-cens).
+> All 21 placebo patients in [Example 1.2](#exm-surv-6mp-placebo) relapsed, and no relapse time was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor). Two patients relapsed in week 1, two in week 2, and one in week 3. The [Kaplan-Meier estimate](#def-KM-estimator) at week 3 has three factors:
+>
+> $$\begin{aligned}
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(3\right)\mathclose{}}
+> &= \hat{\kappa}_1 \cdot\hat{\kappa}_2 \cdot\hat{\kappa}_3
+> \\ &\quad \text{(three event times up to week 3)}
+> \\ &= \frac{19}{21} \cdot\frac{17}{19} \cdot\frac{16}{17}
+> \\ &\quad \text{(fraction who do not relapse each week)}
+> \\ &= \frac{16}{21}
+> \\ &\quad \text{(divide by the shared factors 19 and 17)}
+> \end{aligned}
+> \tag{1.34}$$
+>
+> Five of the 21 patients relapsed by week 3. One minus the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is the same number:
+>
+> $$\begin{aligned}
+> 1 - \mathop{\hat{\mathbb{F}}}\nolimits(3)
+> &= 1 - \frac{5}{21}
+> && \text{(five relapses by week 3)}
+> \\ &= \frac{16}{21}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{1.35}$$
+>
+> Both ways [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of about 76% of staying in remission for more than 3 weeks.
 
 ## 1.3 Variance of the Kaplan-Meier estimator
 
@@ -1323,9 +1351,9 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > **Theorem 1.5 (Greenwood’s estimator for variance of Kaplan-Meier survival estimator)** Suppose that [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) can happen only at particular times. Call those times $t_1, t_2, \ldots$ in increasing order, and let $\kappa_i$ be the [conditional survival probability](../chapters/intro-to-survival-analysis.llms.md#def-kappa) at $t_i$. As a working simplification, treat the [numbers at risk](#def-number-at-risk) $r_i$ as constants, and treat the numbers of people who survive past each time, $r_i - d_i$, as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial) variables ${\operatorname{Bin}\mathopen{}\left(r_i, \kappa_i\right)\mathclose{}}$. Suppose also that some of the people [at risk](#def-number-at-risk) survive past each $t_i$ up to $t$, so that $d_i < r_i$. Then in large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by the squared [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) times a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the event times up to $t$:
 >
 > $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}} = \mathop{\hat{\mathbb{S}}}\nolimits(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> \tag{1.32}$$
+> \tag{1.36}$$
 >
-> [\[3, Sec. 4.2\]](#ref-klein2003survival), eq. (4.2.2)
+> [\[3, Sec. 4.2, eq. (4.2.2)\]](#ref-klein2003survival)
 
 > **NOTE:**
 >
@@ -1347,7 +1375,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > &= \frac{\kappa_i (1-\kappa_i)}{r_i}
 > && \text{(cancel } r_i \text{)}
 > \end{aligned}
-> \tag{1.33}$$
+> \tag{1.37}$$
 >
 > Both the [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) and the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) are products over the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times: $\mathop{\hat{\mathbb{S}}}\nolimits(t) = \prod_{t_i \le t} \hat{\kappa}_i$ and $\mathbb{S}(t) = \prod_{t_i \le t} \kappa_i$, so their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is:
 >
@@ -1362,34 +1390,34 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > &\approx 1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}
 > && \text{(drop products of two or more deviations)}
 > \end{aligned}
-> \tag{1.34}$$
+> \tag{1.38}$$
 >
 > In large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) each [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\hat{\kappa}_i-\kappa_i$ is small, so a product of two or more of them is much smaller than the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the ratio, ${\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)/\mathbb{S}(t)\right)\mathclose{}}$, is then:
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
 > &\approx {\operatorname{Var}\mathopen{}\left(1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(approximation of the ratio)}
+> \\ &\quad \text{(approximation of the ratio)}
 > \\
 > &= {\operatorname{Var}\mathopen{}\left(\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(adding a constant does not change a variance)}
+> \\ &\quad \text{(adding a constant does not change a variance)}
 > \\
 > &= \sum_{t_i \le t} {\operatorname{Var}\mathopen{}\left(\frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}}
-> && \text{(independence)}
+> \\ &\quad \text{(independence)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}{\operatorname{Var}\mathopen{}\left(\hat{\kappa}_i-\kappa_i\right)\mathclose{}}
-> && \text{(variance of a constant times a variable)}
+> \\ &\quad \text{(variance of a constant times a variable)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}{\operatorname{Var}\mathopen{}\left(\hat{\kappa}_i\right)\mathclose{}}
-> && \text{(subtracting a constant does not change a variance)}
+> \\ &\quad \text{(subtracting a constant does not change a variance)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{\kappa_i^2}\frac{\kappa_i(1-\kappa_i)}{r_i}
-> && \text{(variance of } \hat{\kappa}_i \text{)}
+> \\ &\quad \text{(variance of } \hat{\kappa}_i \text{)}
 > \\
 > &= \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
-> && \text{(cancel } \kappa_i \text{)}
+> \\ &\quad \text{(divide top and bottom by } \kappa_i \text{)}
 > \end{aligned}
-> \tag{1.35}$$
+> \tag{1.39}$$
 >
 > The estimator is the constant $\mathbb{S}(t)$ times that ratio, so its variance is $\mathbb{S}(t)^2$ times the variance of the ratio:
 >
@@ -1404,7 +1432,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > &\approx \mathbb{S}(t)^2 \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
 > && \text{(variance of the ratio)}
 > \end{aligned}
-> \tag{1.36}$$
+> \tag{1.40}$$
 >
 > To [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) this variance, replace $\mathbb{S}(t)$ with $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ and each $\kappa_i$ with $\hat{\kappa}_i$. Each term of the sum becomes:
 >
@@ -1419,11 +1447,11 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > &= \frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > && \text{(simplify the fraction)}
 > \end{aligned}
-> \tag{1.37}$$
+> \tag{1.41}$$
 
 > **NOTE:**
 >
-> **Example 1.10 (Greenwood standard errors for the 6-MP patients)** [Figure 1.8](#fig-greenwood-drug6mp) shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP, with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
+> **Example 1.11 (Greenwood standard errors for the 6-MP patients)** [Figure 1.8](#fig-greenwood-drug6mp) shows the [Kaplan-Meier estimate](#def-KM-estimator) for the patients who received 6-MP, with a band of 1.96 [Greenwood](#thm-greenwood) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) on each side.
 >
 > > **NOTE:**
 > >
@@ -1478,7 +1506,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > stopifnot(all.equal(first_two$surv[2] * sqrt(greenwood_sum), first_two$se[2]))
 > ```
 >
-> At week 7, two [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times have passed. At week 6, 3 of the 21 patients [at risk](#def-number-at-risk) relapsed, and at week 7, 1 of 17 did. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 1.32](#eq-var-est-surv) is:
+> At week 7, two [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) times have passed. At week 6, 3 of the 21 patients [at risk](#def-number-at-risk) relapsed, and at week 7, 1 of 17 did. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 1.36](#eq-var-est-surv) is:
 >
 > $$\begin{aligned}
 > \sum_{t_i \le 7}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
@@ -1489,11 +1517,11 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > &\approx 0.01161
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{1.38}$$
+> \tag{1.42}$$
 >
 > The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at that week is $\mathop{\hat{\mathbb{S}}}\nolimits(7) \approx 0.807$, so its standard error is about $0.807 \cdot \sqrt{0.01161} \approx 0.087$. The [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) function reports the same standard error.
 
-We can use [Equation 1.32](#eq-var-est-surv) for [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for a survival function or a difference of [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
+We can use [Equation 1.36](#eq-var-est-surv) for [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for a survival function or a difference of [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn).
 
 ## 1.4 Kaplan-Meier calculations
 
@@ -1868,7 +1896,7 @@ The [CRAN Survival Analysis Task View](https://cran.r-project.org/web/views/Surv
 >
 > *Solution 3.1*. One option is the **log-rank test**, which compares the [Kaplan-Meier estimates](#def-KM-estimator) of the [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of those groups.
 
-Adapted from [\[5, Sec. IV\]](#ref-kleinbaum2012survival), pp. 67–68:
+Adapted from [\[5, Sec. IV, pp. 67–68\]](#ref-kleinbaum2012survival):
 
 - The log-rank test is a large-sample [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) test.
 
@@ -1899,7 +1927,7 @@ Suppose we are comparing $G \ge 2$ groups, indexed by $g = 1, \ldots, G$. Pool t
 
 The notation of [Table 3.1](#tbl-logrank-notation) matches the $(d_i, r_i)$ notation used for the [Kaplan-Meier estimator](#def-KM-estimator) elsewhere in this chapter. Here we additionally split each count by group.
 
-Kleinbaum [\[5, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here to stay consistent with the $(d_i, r_i)$ already used throughout this chapter.
+Kleinbaum [\[5, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_{if}$ in place of $d_{gi}$ and $r_{gi}$; we changed letters here to stay consistent with the $(d_i, r_i)$ already used throughout this chapter.
 
 ## 3.2 Expected counts under the null
 
@@ -1907,7 +1935,7 @@ Kleinbaum [\[5, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_
 >
 > **Definition 3.1 (Expected number of failures under the null hypothesis)**
 >
-> Let $H_0$ be the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that all $G$ groups have the same [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). The **expected number of failures** in group $g$ at failure time $t_i$ is the product of the group’s [number at risk](#def-number-at-risk) $r_{gi}$ and the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{{\mathbb{h}}}_i= d_i/ r_i$ of the pooled groups [\[5, p. 68\]](#ref-kleinbaum2012survival):
+> Let $H_0$ be the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that all $G$ groups have the same [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). The **expected number of failures** in group $g$ at failure time $t_i$ is the product of the group’s [number at risk](#def-number-at-risk) $r_{gi}$ and the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{{\mathbb{h}}}_i= d_i/ r_i$ of the pooled groups [\[5, p. 68\]](#ref-kleinbaum2012survival):
 >
 > $$e_{gi} \stackrel{\text{def}}{=}r_{gi} \cdot\hat{{\mathbb{h}}}_i
 > \tag{3.1}$$
@@ -1921,7 +1949,7 @@ $$e_{gi} = \underbrace{\frac{r_{gi}}{r_i}}_{\text{proportion at risk}} \cdot\und
 >
 > **Definition 3.2 (Observed minus expected score)**
 >
-> Let $O_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} d_{gi}$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [number of failures](https://morrison-lab.github.io/sds/data.html#def-count) in group $g$, and let $E_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} e_{gi}$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the group’s [expected numbers of failures](#def-logrank-expected). The **observed minus expected score** of group $g$ is the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) them [\[5, p. 69\]](#ref-kleinbaum2012survival):
+> Let $O_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} d_{gi}$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [number of failures](https://morrison-lab.github.io/sds/data.html#def-count) in group $g$, and let $E_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} e_{gi}$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the group’s [expected numbers of failures](#def-logrank-expected). The **observed minus expected score** of group $g$ is the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) them [\[5, p. 69\]](#ref-kleinbaum2012survival):
 >
 > $$O_g - E_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
 > \tag{3.3}$$
@@ -2055,7 +2083,7 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 >
 > For two groups, the variance is the same whether computed for group 1 or group 2. The [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is an approximation for large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) when the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0$ is true.
 >
-> [\[5, pp. 69–70\]](#ref-kleinbaum2012survival), two-group variance formula
+> [\[5, pp. 69–70, two-group variance formula\]](#ref-kleinbaum2012survival)
 
 > **NOTE:**
 >
@@ -2076,25 +2104,25 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(F_j, F_l\right)\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[F_j F_l\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[F_j\right]\mathclose{}}{\mathbb{E}\mathopen{}\left[F_l\right]\mathclose{}}
-> && \text{(covariance identity)}
+> \\ &\quad \text{(covariance identity)}
 > \\
 > &= \frac{d_i(d_i-1)}{r_i(r_i-1)} - \frac{d_i^2}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(probabilities that both fail, and that each fails)}
+> \\ &\quad \text{(probabilities that both fail, and that each fails)}
 > \\
 > &= \frac{r_i d_i(d_i-1) - d_i^2(r_i-1)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(common denominator)}
+> \\ &\quad \text{(common denominator)}
 > \\
 > &= \frac{d_i\mathopen{}\left[r_i(d_i-1) - d_i(r_i-1)\right]\mathclose{}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(factor out } d_i \text{)}
+> \\ &\quad \text{(factor out } d_i \text{)}
 > \\
 > &= \frac{d_i\mathopen{}\left[r_i d_i - r_i - d_i r_i + d_i\right]\mathclose{}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(distribute)}
+> \\ &\quad \text{(distribute)}
 > \\
 > &= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(cancel } r_i d_i \text{)}
+> \\ &\quad \text{(cancel } r_i d_i \text{)}
 > \\
 > &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(factor out } -1 \text{)}
+> \\ &\quad \text{(factor out } -1 \text{)}
 > \end{aligned}
 > \tag{3.12}$$
 >
@@ -2103,19 +2131,19 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > &= {\operatorname{Var}\mathopen{}\left(d_{gi}\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(} r_{gi}\hat{{\mathbb{h}}}_i \text{ is a constant, given the counts)}
+> \\ &\quad \text{(} r_{gi}\hat{{\mathbb{h}}}_i \text{ is a constant, given the counts)}
 > \\
 > &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} - r_{gi}(r_{gi}-1)\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(variance of a sum)}
+> \\ &\quad \text{(variance of a sum)}
 > \\
 > &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \mathopen{}\left(1 - \frac{r_{gi}-1}{r_i-1}\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(factor)}
+> \\ &\quad \text{(factor)}
 > \\
 > &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \cdot \frac{r_i-r_{gi}}{r_i-1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(common denominator)}
+> \\ &\quad \text{(common denominator)}
 > \\
 > &= \frac{r_{1i}\, r_{2i}\, d_i (r_i-d_i)}{r_i^2 (r_i-1)}
-> && \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
+> \\ &\quad \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
 > \end{aligned}
 > \tag{3.13}$$
 >
@@ -2123,7 +2151,7 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 >
 > **All failure times.** Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ has mean 0 under $H_0$. It is therefore [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with the same quantity at every earlier failure time, so the variance of $O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variances at the separate times. Each of those variances is the mean of [Equation 3.13](#eq-logrank-var-one-time) over the possible counts, because the mean given the counts is always 0. So the sum of [Equation 3.13](#eq-logrank-var-one-time) at the observed counts, which is [Equation 3.10](#eq-logrank-var-2grp), [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the variance of $O_g - E_g$.
 >
-> **Large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).** $O_g - E_g$ is a sum of uncorrelated terms with mean 0. Dividing it by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives approximately a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable in large samples, by the martingale version of the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) [\[3, Sec. 3.6\]](#ref-klein2003survival), p. 85. Its proof is beyond these notes. In large samples the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) variance is close to the true one, so dividing by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the estimate gives the same approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
+> **Large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).** $O_g - E_g$ is a sum of uncorrelated terms with mean 0. Dividing it by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives approximately a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable in large samples, by the martingale version of the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) [\[3, Sec. 3.6, p. 85\]](#ref-klein2003survival). Its proof is beyond these notes. In large samples the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) variance is close to the true one, so dividing by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the estimate gives the same approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
 
 [Equation 3.10](#eq-logrank-var-2grp) is the hypergeometric variance for the count of failures from group 1 at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$, summed over failure times. Each summand has the form $r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
 
@@ -2195,14 +2223,14 @@ For two or more groups, the [log-rank statistic](#def-logrank-test) uses the [ve
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= {\mathopen{}\left(O_1 - E_1, \ldots, O_G - E_G\right)\mathclose{}}^{\top} % <!-- check-macro-expansions: allow: a gap between two counts -->
 \tag{3.17}$$
 
-According to [Proposition 3.1](#prp-logrank-scores-sum), the scores add up to zero, so they are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). Let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance–covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}$, and let $\hat{\Sigma}^{-}$ be a [generalized inverse](https://morrison-lab.github.io/lads/linear-algebra-generalized-inverses.html#def-generalized-inverse) of $\hat{\Sigma}$, for which any $G - 1$ of its rows and columns are enough. The [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form), and approximately has a [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) under $H_0$ [\[5, pp. 71–72\]](#ref-kleinbaum2012survival):
+According to [Proposition 3.1](#prp-logrank-scores-sum), the scores add up to zero, so they are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). Let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance–covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}$, and let $\hat{\Sigma}^{-}$ be a [generalized inverse](https://morrison-lab.github.io/lads/linear-algebra-generalized-inverses.html#def-generalized-inverse) of $\hat{\Sigma}$, for which any $G - 1$ of its rows and columns are enough. The [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form), and approximately has a [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) under $H_0$ [\[5, pp. 71–72\]](#ref-kleinbaum2012survival):
 
 $$\chi^2_{\text{LR}}
 = \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}}^{\top}}_{1 \times G} \; \underbrace{\hat{\Sigma}^{-}}_{G \times G} \; \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}}_{G \times 1}
 \stackrel{H_0}{\ \dot{\sim} \ } \chi^2_{G - 1}
 \tag{3.18}$$
 
-In practice we don’t compute this by hand — every standard survival package ([`survival::survdiff`](https://rdrr.io/pkg/survival/man/survdiff.html) in R, `sts test` in Stata, `LIFETEST` in SAS) returns the exact log-rank statistic. Kleinbaum and Klein give the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [formula](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in the appendix to their Chapter 2 [\[5, p. 71\]](#ref-kleinbaum2012survival).
+In practice we don’t compute this by hand — every standard survival package ([`survival::survdiff`](https://rdrr.io/pkg/survival/man/survdiff.html) in R, `sts test` in Stata, `LIFETEST` in SAS) returns the exact log-rank statistic. Kleinbaum and Klein give the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [formula](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in the appendix to their Chapter 2 [\[5, p. 71\]](#ref-kleinbaum2012survival).
 
 ## 3.5 Approximate (Pearson-style) statistic
 
@@ -2212,7 +2240,7 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 >
 > **Definition 3.4 (Approximate log-rank statistic)**
 >
-> Let $O_g$ and $E_g$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [numbers of failures](https://morrison-lab.github.io/sds/data.html#def-count) in each of $G$ groups, as in [Section 3.1](#sec-logrank-notation). The **approximate log-rank statistic** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the groups of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) gap between $O_g$ and $E_g$, divided by $E_g$ [\[5, p. 71\]](#ref-kleinbaum2012survival):
+> Let $O_g$ and $E_g$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [numbers of failures](https://morrison-lab.github.io/sds/data.html#def-count) in each of $G$ groups, as in [Section 3.1](#sec-logrank-notation). The **approximate log-rank statistic** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the groups of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) gap between $O_g$ and $E_g$, divided by $E_g$ [\[5, p. 71\]](#ref-kleinbaum2012survival):
 >
 > $$\chi^2_{\text{approx}} \stackrel{\text{def}}{=}\sum_{g=1}^{G} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g} % <!-- check-macro-expansions: allow: a gap between two counts -->
 > \tag{3.19}$$
@@ -2709,7 +2737,7 @@ Show R code
 > - $r_i$ is the [number at risk](#def-number-at-risk) at $t_i$;
 > - $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$ is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) at $t_i$.
 >
-> The **Nelson-Aalen estimator** of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the estimates $\hat{{\mathbb{h}}}_i$ over the event times up to $t$ [\[3, p. 94\]](#ref-klein2003survival), [\[11\]](#ref-wikipedia_nelson_aalen):
+> The **Nelson-Aalen estimator** of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the estimates $\hat{{\mathbb{h}}}_i$ over the event times up to $t$ [\[3, p. 94\]](#ref-klein2003survival), [\[11\]](#ref-wikipedia_nelson_aalen):
 >
 > $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{4.1}$$
 
@@ -2873,7 +2901,7 @@ Show R code
 >
 > **Definition 4.2 (Nelson-Aalen estimator of the survival function)**
 >
-> Let ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ be a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), and let $\hat{{\mathbb{H}}}_{NA}(t)$ be the [Nelson-Aalen estimator](#def-na-cuhaz-est) of its [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$. The **Nelson-Aalen estimator of the survival function** ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ replaces the cumulative hazard with $\hat{{\mathbb{H}}}_{NA}(t)$ in the [identity](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$ [\[3, p. 94\]](#ref-klein2003survival):
+> Let ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ be a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), and let $\hat{{\mathbb{H}}}_{NA}(t)$ be the [Nelson-Aalen estimator](#def-na-cuhaz-est) of its [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$. The **Nelson-Aalen estimator of the survival function** ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}}$ replaces the cumulative hazard with $\hat{{\mathbb{H}}}_{NA}(t)$ in the [identity](../chapters/intro-to-survival-analysis.llms.md#cor-surv-int-haz) ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$ [\[3, p. 94\]](#ref-klein2003survival):
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(t)\right\}\mathclose{}}
 > \tag{4.6}$$
@@ -2988,7 +3016,7 @@ Show R code
 > $$\prod_{t_i \le t}{\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} \ge \prod_{t_i \le t}\mathopen{}\left(1 - \hat{{\mathbb{h}}}_i\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \tag{4.13}$$
 >
-> The left side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Theorem 4.2](#thm-na-surv-product). The right side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Equation 1.10](#eq-km-estimator).
+> The left side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Theorem 4.2](#thm-na-surv-product). The right side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Equation 1.11](#eq-km-estimator).
 
 > **NOTE:**
 >
@@ -3015,7 +3043,7 @@ Show R code
 >
 > **Definition 4.3 (Kaplan-Meier estimator of the cumulative hazard)**
 >
-> Let ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ be the [Kaplan-Meier estimator](#def-KM-estimator) of a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$, and let $t$ be a time at which ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The **Kaplan-Meier estimator of the cumulative hazard** is an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of ${\mathbb{H}}(t)$. It is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, p. 93\]](#ref-klein2003survival):
+> Let ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ be the [Kaplan-Meier estimator](#def-KM-estimator) of a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$, and let $t$ be a time at which ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The **Kaplan-Meier estimator of the cumulative hazard** is an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of ${\mathbb{H}}(t)$. It is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, p. 93\]](#ref-klein2003survival):
 >
 > $$\hat{{\mathbb{H}}}_{KM}(t) \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
 > \tag{4.15}$$
@@ -3063,7 +3091,7 @@ Show R code
 >
 > The [Nelson-Aalen estimate](#def-na-cuhaz-est) in [Example 4.1](#exm-na-cuhaz-est) is smaller, at $\hat{{\mathbb{H}}}_{NA}(7) \approx 0.202$. The order is the reverse of the order of the [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), because minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a larger number is smaller.
 
-The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) much. For the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [\[3, pp. 93–94\]](#ref-klein2003survival). It also directly [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted.
+The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) much. For the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [\[3, pp. 93–94\]](#ref-klein2003survival). It also directly [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted.
 
 ## 4.2 Application to `bmt` dataset
 
@@ -3533,7 +3561,7 @@ However, the timing of many events is not observed with this level of precision.
 >
 > **Definition 6.1 (Interval censoring)**
 >
-> **Interval censoring** happens when the exact time $T$ of an event is not known, but we know that $T$ is after one time $t_1$ of the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and no later than another time $t_2$ [\[3, p. 71\]](#ref-klein2003survival), [\[13\]](#ref-wikipedia_censoring_statistics):
+> **Interval censoring** happens when the exact time $T$ of an event is not known, but we know that $T$ is after one time $t_1$ of the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and no later than another time $t_2$ [\[3, p. 71\]](#ref-klein2003survival), [\[13\]](#ref-wikipedia_censoring_statistics):
 >
 > $$T \in (t_1, t_2] \tag{6.1}$$
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -603,7 +603,7 @@ chd_fit_layers <- list(
 >
 > $\beta_0$ is the log-odds of CHD for a 0-year-old person with a type B personality.
 >
-> WCGS participants were 39 to 59 years old at enrollment [\[1, p. 872\]](#ref-rosenman1975coronary). Age 0 is far outside the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is therefore an extrapolation. Centering age at a representative value (replacing $A$ with $A - \bar{A}$) is the standard remedy. The intercept term is then the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the mean age. There are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) near that age.
+> WCGS participants were 39 to 59 years old at enrollment [\[1, p. 872\]](#ref-rosenman1975coronary). Age 0 is far outside the observed [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). This [intercept term](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is therefore an extrapolation. Centering age at a representative value (replacing $A$ with $A - \bar{A}$) is the standard remedy. The intercept term is then the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logodds) at the mean age. There are [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) near that age.
 >
 > On the [odds scale](../chapters/binary-outcome-associations.llms.md#def-odds),
 >
@@ -1442,7 +1442,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 > ex_max_gap <- max(abs(ex_converted - ex_direct))
 > ```
 >
-> The largest difference between the converted coefficients and the directly fitted ones is 6.2e-15, which is zero up to numerical error.
+> The largest difference between the converted coefficients and the directly fitted ones is 8.9e-15, which is zero up to numerical error.
 
 # 2 Model comparisons for logistic models
 
@@ -1476,7 +1476,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 
 > **CAUTION:**
 >
-> The deviance statistic needs to have a large amount of data **for each covariate pattern** for the $\chi^2$ approximation to hold. A guideline from Dobson and Barnett [\[6, Sec. 7.5\]](#ref-dobson4e), p. 163 is that if there are $q$ distinct covariate patterns $x_1...,x_q$, with $n_1,...,n_q$ observations per pattern, then the expected frequencies $n_k \cdot \pi(x_k)$ should be at least 1 for every pattern $k\in 1:q$.
+> The deviance statistic needs to have a large amount of data **for each covariate pattern** for the $\chi^2$ approximation to hold. A guideline from Dobson and Barnett [\[6, Sec. 7.5, p. 163\]](#ref-dobson4e) is that if there are $q$ distinct covariate patterns $x_1...,x_q$, with $n_1,...,n_q$ observations per pattern, then the expected frequencies $n_k \cdot \pi(x_k)$ should be at least 1 for every pattern $k\in 1:q$.
 
 If you have covariates measured on a continuous scale, you may not be able to use the [deviance tests](#def-deviance-test) to assess goodness of fit.
 
@@ -1546,7 +1546,7 @@ If you have covariates measured on a continuous scale, you may not be able to us
 >
 > [Figure 2.1](#fig-deviance-test-wcgs) compares the grouped data with the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). The [deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) $D$ is large when the dots are far from the curves, and the larger dots matter more.
 >
-> The smallest expected event frequency across the covariate patterns is $\min_k {\mathopen{}\left\{ n_k \cdot \hat{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \right\}\mathclose{}} = 1.74$, which is at least 1, so these grouped data meet the minimum-expected-frequency guideline from Dobson and Barnett [\[6, Sec. 7.5\]](#ref-dobson4e), p. 163 for using the $\chi^2$ approximation.
+> The smallest expected event frequency across the covariate patterns is $\min_k {\mathopen{}\left\{ n_k \cdot \hat{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k) \right\}\mathclose{}} = 1.74$, which is at least 1, so these grouped data meet the minimum-expected-frequency guideline from Dobson and Barnett [\[6, Sec. 7.5, p. 163\]](#ref-dobson4e) for using the $\chi^2$ approximation.
 >
 > The grouped data have $q = 42$ distinct covariate patterns, and the model has $p = 4$ parameters, so the deviance statistic $D = 45$ has $q - p = 38$ degrees of freedom. The corresponding [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is $p(\chi^2(38) > 45) = 0.202$, so the deviance test finds no significant evidence of lack of fit for this model.
 
@@ -1682,7 +1682,7 @@ The [deviance test](#def-deviance-test) needs grouped [data](https://morrison-la
 >
 > The two printed numbers come from the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) alone. They equal the ungrouped [deviances](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) in [Table 2.1](#tbl-ungrouped-deviance-fitted), as [Theorem 2.1](#thm-ungrouped-deviance-fitted) says.
 >
-> The grouped deviance shows that the intercept-only model fits badly. Its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is less than 0.001. The ungrouped deviance of the same model is smaller than its [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the $\chi^2$ tail [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is close to 1 for both models. An ungrouped deviance therefore cannot show that a model fits badly. Dunn and Smyth [\[7, p. 354\]](#ref-dunn2018generalized) give the same reason: for binary data, the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) is “determined entirely by the fitted values”.
+> The grouped deviance shows that the intercept-only model fits badly. Its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is less than 0.001. The ungrouped deviance of the same model is smaller than its [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), and the $\chi^2$ tail [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is close to 1 for both models. An ungrouped deviance therefore cannot show that a model fits badly. Dunn and Smyth [\[7, p. 354\]](#ref-dunn2018generalized) give the same reason: for binary data, the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) is “determined entirely by the fitted values”.
 
 ## 2.2 Hosmer-Lemeshow test
 
@@ -1692,7 +1692,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > **Definition 2.2 (Hosmer-Lemeshow statistic)**
 >
-> Hosmer and Lemeshow [\[8\]](#ref-hosmer1980goodness) proposed that we group the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) according to the model of interest. Typically, we make about $g = 10$ groups of approximately equal size [\[6, Sec. 7.5\]](#ref-dobson4e), pp. 163–164. For each group $c$, let:
+> Hosmer and Lemeshow [\[8\]](#ref-hosmer1980goodness) proposed that we group the [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) by their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) according to the model of interest. Typically, we make about $g = 10$ groups of approximately equal size [\[6, Sec. 7.5, pp. 163–164\]](#ref-dobson4e). For each group $c$, let:
 >
 > - $n_c$ be the number of observations
 > - $s_c$ be the observed [number of events](https://morrison-lab.github.io/sds/data.html#def-count), so that $n_c - s_c$ is the observed number of non-events
@@ -1702,11 +1702,11 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.5}$$
 >
-> In Dobson and Barnett [\[6, Sec. 7.8\]](#ref-dobson4e), p. 169, the observed frequencies are $o$ and the expected frequencies are $e$.
+> In Dobson and Barnett [\[6, Sec. 7.8, p. 169\]](#ref-dobson4e), the observed frequencies are $o$ and the expected frequencies are $e$.
 
 > **NOTE:**
 >
-> **Definition 2.3 (Hosmer-Lemeshow test)** If each group has enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in it, the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat) approximately follows a $\chi^2$ distribution. Simulations found that it has approximately $g-2$ degrees of freedom [\[6, Sec. 7.5\]](#ref-dobson4e), p. 164. The **Hosmer-Lemeshow test** compares the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to that distribution, using a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $V$ that has it [\[10\]](#ref-wikipedia_hosmer-lemeshow_test). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
+> **Definition 2.3 (Hosmer-Lemeshow test)** If each group has enough [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in it, the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat) approximately follows a $\chi^2$ distribution. Simulations found that it has approximately $g-2$ degrees of freedom [\[6, Sec. 7.5, p. 164\]](#ref-dobson4e). The **Hosmer-Lemeshow test** compares the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) to that distribution, using a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $V$ that has it [\[10\]](#ref-wikipedia_hosmer-lemeshow_test). The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
 >
 > $$\text{p-value} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V\ge X^2\right)\mathclose{}} \tag{2.6}$$
 >
@@ -1891,7 +1891,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 
 > **NOTE:**
 >
-> *Remark 2.3* (Limitations of the Hosmer-Lemeshow test). Vittinghoff et al. [\[2, Sec. 5.4.3.2\]](#ref-vittinghoff2e), p. 178 list several limitations of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
+> *Remark 2.3* (Limitations of the Hosmer-Lemeshow test). Vittinghoff et al. [\[2, Sec. 5.4.3.2, p. 178\]](#ref-vittinghoff2e) list several limitations of the [Hosmer-Lemeshow test](#def-hosmer-lemeshow):
 >
 > - **Low [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power)**: it often misses a misspecified model, so a large [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) does not show that the model fits well.
 > - **Dependence on the grouping**: changing the number of groups $g$, or the values that separate them, can change the [statistic](#def-hosmer-lemeshow-stat) and its p-value for the same [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model). An analyst could pick the grouping that gives the most favorable p-value, so ten groups are generally recommended.
@@ -2346,7 +2346,7 @@ However, we might want to divide by the [standard error](https://morrison-lab.gi
 >
 > **Definition 3.2 (Pearson residual, chi-squared residual)**
 >
-> The **Pearson residual** $X_k$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, also called the **chi-squared residual**, is the pattern’s [response residual](#def-response-residual-logistic) ${\bar{y}}_k - \hat{\pi}_k$, divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}$ of the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) ${\bar{y}}_k$ [\[6, p. 166\]](#ref-dobson4e):
+> The **Pearson residual** $X_k$ for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$, also called the **chi-squared residual**, is the pattern’s [response residual](#def-response-residual-logistic) ${\bar{y}}_k - \hat{\pi}_k$, divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}$ of the [observed proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) ${\bar{y}}_k$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$X_k \stackrel{\text{def}}{=}\frac{{\bar{y}}_k - \hat{\pi}_k}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left({\bar{y}}_k\right)\mathclose{}}},
 > \qquad
@@ -2603,7 +2603,7 @@ wcgs_resid_plot1 <-
 >
 > **Definition 3.3 (Pearson chi-squared statistic for covariate patterns)**
 >
-> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **Pearson chi-squared statistic** $X^2$ is a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) for goodness of fit. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the patterns’ [Pearson residuals](#def-pearson-residual) $X_k$ [\[6, p. 166\]](#ref-dobson4e):
+> Suppose the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern). The **Pearson chi-squared statistic** $X^2$ is a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) for goodness of fit. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the patterns’ [Pearson residuals](#def-pearson-residual) $X_k$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$X^2 \stackrel{\text{def}}{=}\sum_{k=1}^{q} {\mathopen{}\left(X_k\right)\mathclose{}}^{2} \tag{3.8}$$
 
@@ -2641,7 +2641,7 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 > #>         43.012965         38.000000          0.265236          1.740525
 > ```
 >
-> The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.27, so the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) finds no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit at the 0.05 level. The $\chi^2$ approximation is likely to be poor if some [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) are less than 1 [\[6, p. 163\]](#ref-dobson4e). The smallest expected count of CHD [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in a pattern is 1.7, so our CHD model meets that condition.
+> The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is 0.27, so the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) finds no [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) lack of fit at the 0.05 level. The $\chi^2$ approximation is likely to be poor if some [expected counts](https://morrison-lab.github.io/sds/categorical-tests.html#def-expected-count) are less than 1 [\[6, p. 163\]](#ref-dobson4e). The smallest expected count of CHD [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) in a pattern is 1.7, so our CHD model meets that condition.
 
 > **NOTE:**
 >
@@ -2722,7 +2722,7 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 > >
 > > Table 3.3: [Pearson statistics](#def-pearson-chisq-logistic) of an intercept-only model for coronary heart disease in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) come from the $\chi^2$ distribution with the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) (df).
 >
-> In [Table 3.3](#tbl-ungrouped-pearson-null), the grouped [statistic](#def-pearson-chisq-logistic) shows that the model fits badly. The ungrouped statistic is the number of men, as [Corollary 3.1](#cor-ungrouped-pearson-null) says, so it cannot show any lack of fit. Dunn and Smyth [\[7, p. 354\]](#ref-dunn2018generalized) warn that goodness-of-fit [tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) “are not meaningful” for binary data.
+> In [Table 3.3](#tbl-ungrouped-pearson-null), the grouped [statistic](#def-pearson-chisq-logistic) shows that the model fits badly. The ungrouped statistic is the number of men, as [Corollary 3.1](#cor-ungrouped-pearson-null) says, so it cannot show any lack of fit. Dunn and Smyth [\[7, p. 354\]](#ref-dunn2018generalized) warn that goodness-of-fit [tests](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) “are not meaningful” for binary data.
 
 > **NOTE:**
 >
@@ -2764,7 +2764,7 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 >
 > **Definition 3.6 (Standardized Pearson residual)**
 >
-> The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [Pearson residual](#def-pearson-residual) $X_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
+> The **standardized Pearson residual** $r_{P_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [Pearson residual](#def-pearson-residual) $X_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$r_{P_k} \stackrel{\text{def}}{=}\frac{X_k}{\sqrt{1 - h_{k}}} \tag{3.15}$$
 
@@ -2967,7 +2967,7 @@ We can adjust the [deviance residual](#def-deviance-residual-logistic) for [leve
 >
 > **Definition 3.8 (Standardized deviance residual)**
 >
-> The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [deviance residual](#def-deviance-residual-logistic) $d_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
+> The **standardized deviance residual** $r_{D_k}$ of [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ is its [deviance residual](#def-deviance-residual-logistic) $d_k$, corrected for its [leverage](#def-leverage-glm) $h_{k}$ [\[6, p. 166\]](#ref-dobson4e):
 >
 > $$r_{D_k} \stackrel{\text{def}}{=}\frac{d_k}{\sqrt{1 - h_{k}}} \tag{3.26}$$
 
@@ -3371,7 +3371,7 @@ stopifnot(chd_individual$converged)
 >
 > **Definition 4.3 (dfbeta)**
 >
-> The **dfbeta** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the change in its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ when the model is refitted without observation $i$ [\[20\]](#ref-rms2e), Equation 20.29, [\[3\]](#ref-rocke2021epi204):
+> The **dfbeta** of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the change in its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\beta}_j$ when the model is refitted without observation $i$ [\[3\]](#ref-rocke2021epi204), [\[20, Equation 20.29\]](#ref-rms2e):
 >
 > $$\text{dfbeta}_{ij} \stackrel{\text{def}}{=}{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}
 > \tag{4.6}$$
@@ -3382,7 +3382,7 @@ stopifnot(chd_individual$converged)
 >
 > **Definition 4.4 (Standardized dfbeta, dfbetas)**
 >
-> The **standardized dfbeta** (**dfbetas**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the [dfbeta](#def-dfbeta) divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ from the fit to all observations [\[20\]](#ref-rms2e), Equation 20.29:
+> The **standardized dfbeta** (**dfbetas**) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ for [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_j$ is the [dfbeta](#def-dfbeta) divided by the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}$ from the fit to all observations [\[20, Equation 20.29\]](#ref-rms2e):
 >
 > $$\text{dfbetas}_{ij} \stackrel{\text{def}}{=}\frac{{\mathopen{}\left(\hat{\beta}_j - \hat{\beta}_{j(-i)}\right)\mathclose{}}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
 > \tag{4.7}$$

@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -632,7 +632,7 @@ The simplest way to handle missing values is to leave out the people who have th
 
 > **NOTE:**
 >
-> **Theorem 4.1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2\]](#ref-mohan2021graphical), Corollary 1:
+> **Theorem 4.1 (Complete cases have the right conditional distribution when completeness doesn’t depend on the outcome)** Let $C$ indicate a [complete case](#def-complete-case), and suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Consider a predictor value $x$ for which a complete case has a positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), ${{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} > 0$. Given that value, the outcome has the same [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) among the complete cases as in the whole [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) [\[2, Corollary 1\]](#ref-mohan2021graphical):
 >
 > $${{\mathbb{p}\mathopen{}\left(Y= y \mid X= x, C = 1\right)\mathclose{}}} = {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
 > \tag{4.2}$$
@@ -1742,7 +1742,7 @@ Repeating the [imputation](#def-imputation) shows how much the [estimates](https
 
 > **NOTE:**
 >
-> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, p. 447\]](#ref-vittinghoff2e). [Theorem 6.5](#thm-impute-without-outcome) gives the size of that bias for one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with values [missing completely at random](#def-mcar).
+> *Remark 6.1* (Use the outcome to impute a predictor). When a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) has missing values, include the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) in the model that [imputes](#def-imputation) it. Leaving the outcome out [biases](https://morrison-lab.github.io/sds/estimation.html#def-bias) the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the predictor’s association with the outcome [\[1, p. 447\]](#ref-vittinghoff2e). [Theorem 6.5](#thm-impute-without-outcome) gives the size of that bias for one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with values [missing completely at random](#def-mcar).
 
 When several variables have missing values, each one can have its own [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) that [imputes](#def-imputation) it from the others. The models take turns until the imputed values settle down [\[1, Sec. 11.5.2.1\]](#ref-vittinghoff2e). The R package [`mice`](https://cran.r-project.org/package=mice) does this [multiple imputation](#def-multiple-imputation) by chained equations, and computes the [pooled estimate](#def-pooled-estimate).
 

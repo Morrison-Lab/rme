@@ -460,7 +460,7 @@ Table&nbsp;1: Hypothetical follow-up data for six patients
 </div>
 <p><strong>Naive approach 1: treat censored patients as event-free.</strong> Counting patients B and D as relapse-free gives <span class="math inline">\(2/6 \approx 0.333\)</span>. This approach can only <em>under</em>estimate the risk, because any relapses that B or D experienced after withdrawal are counted as non-relapses.</p>
 <p><strong>Naive approach 2: drop patients with unknown status.</strong> Discarding patients B and D gives <span class="math inline">\(2/4 = 0.5\)</span>. This approach throws away the information that B stayed relapse-free for 5 months and D for 9 months, so in this example it <em>over</em>estimates the risk.</p>
-<p><strong>Using the censored observations.</strong> The <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a> keeps each censored patient in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> until their censoring time <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 2]</a></span>. Relapses occur at 3 months (6 patients at risk) and at 7 months (4 patients at risk: C, D, E, F), so</p>
+<p><strong>Using the censored observations.</strong> The <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimator</a> keeps each censored patient in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> until their censoring time <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Ch. 2</span>]</a></span>. Relapses occur at 3 months (6 patients at risk) and at 7 months (4 patients at risk: C, D, E, F), so</p>
 <p><span id="eqn-fd3d15b4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(12\right)\mathclose{}}
@@ -477,7 +477,7 @@ Table&nbsp;1: Hypothetical follow-up data for six patients
 &amp;&amp; \text{(divide)}
 \end{aligned}
 \]</span></span></p>
-<p>and the estimated 12-month risk is <span class="math inline">\(1 - 0.625 = 0.375\)</span>. That estimate lies between the two naive estimates, and it is valid under <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">non-informative censoring</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 1]</a></span>.</p>
+<p>and the estimated 12-month risk is <span class="math inline">\(1 - 0.625 = 0.375\)</span>. That estimate lies between the two naive estimates, and it is valid under <a href="../chapters/intro-to-survival-analysis.html#def-noninformative-censoring">non-informative censoring</a> <span class="citation" data-cites="kleinbaum2012survival"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Ch. 1</span>]</a></span>.</p>
 </div>
 </section></section><section><section id="module-roadmap" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Module roadmap</h1>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -631,7 +631,7 @@ The nature of time-to-event data results in very wide [prediction intervals](htt
 >
 > **Definition 1.2 (Schoenfeld residual)**
 >
-> Let $t_i$ be the time when subject $i$ has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and let $x_{jk}$ be the value of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $k$ for subject $j$. The **Schoenfeld residual** of subject $i$ for predictor $k$ is the subject’s own value, $x_{ik}$, minus the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the predictor over the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$. The weights are the [estimated risk scores](#def-estimated-risk-score) [\[3\]](#ref-grambsch1994proportional), [\[4, p. 385\]](#ref-klein2003survival):
+> Let $t_i$ be the time when subject $i$ has the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and let $x_{jk}$ be the value of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $k$ for subject $j$. The **Schoenfeld residual** of subject $i$ for predictor $k$ is the subject’s own value, $x_{ik}$, minus the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the predictor over the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$. The weights are the [estimated risk scores](#def-estimated-risk-score) [\[3\]](#ref-grambsch1994proportional), [\[4, p. 385\]](#ref-klein2003survival):
 >
 > $$r^S_{ik} \stackrel{\text{def}}{=}
 > x_{ik}
@@ -1197,11 +1197,11 @@ print(hodg_zph)
 > $$r^{CS}_i \stackrel{\text{def}}{=}\hat{{\mathbb{H}}}(t_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i)
 > \tag{1.25}$$
 >
-> [\[4, p. 355\]](#ref-klein2003survival).
+> [\[4, p. 355\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
-> *Remark 1.1* (Cox-Snell residuals of an accurate model look like a censored exponential sample). If the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathop{\hat{\mathbb{S}}}\nolimits_i$ is accurate, then $r^{CS}_i$ is close to the true [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at $t_i$. According to [Theorem 1.3](#thm-cuhaz-exponential), the [Cox-Snell residuals](#def-CS-resid) should then look like a [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}(t) = 1$ [\[4, p. 355\]](#ref-klein2003survival).
+> *Remark 1.1* (Cox-Snell residuals of an accurate model look like a censored exponential sample). If the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathop{\hat{\mathbb{S}}}\nolimits_i$ is accurate, then $r^{CS}_i$ is close to the true [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) at $t_i$. According to [Theorem 1.3](#thm-cuhaz-exponential), the [Cox-Snell residuals](#def-CS-resid) should then look like a [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}(t) = 1$ [\[4, p. 355\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
@@ -1272,11 +1272,11 @@ In [Figure 1.14](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://mor
 > $$r^M_i \stackrel{\text{def}}{=}\delta_i - r^{CS}_i
 > \tag{1.27}$$
 >
-> [\[4, p. 360\]](#ref-klein2003survival).
+> [\[4, p. 360\]](#ref-klein2003survival).
 
 > **NOTE:**
 >
-> *Remark 1.2* (Martingale residuals estimate excess events). A [martingale residual](#def-martingale-residual) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the excess number of events in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) relative to what the model [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [\[4, p. 360\]](#ref-klein2003survival). We will use martingale residuals to examine the functional forms of [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+> *Remark 1.2* (Martingale residuals estimate excess events). A [martingale residual](#def-martingale-residual) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the excess number of events in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) relative to what the model [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [\[4, p. 360\]](#ref-klein2003survival). We will use martingale residuals to examine the functional forms of [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 
 > **NOTE:**
 >
@@ -1368,7 +1368,7 @@ In [Figure 1.14](#fig-cox-snell-cuhaz-hodg2), the line with [slope](https://mor
 
 > **NOTE:**
 >
-> *Remark 1.3* (Martingale residuals are skewed). [Martingale residuals](#def-martingale-residual) have an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) but no [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) [\[4, p. 381\]](#ref-klein2003survival). Unexpectedly early failures are therefore harder to see than unexpectedly long [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) times:
+> *Remark 1.3* (Martingale residuals are skewed). [Martingale residuals](#def-martingale-residual) have an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) but no [lower bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-lower-bound) [\[4, p. 381\]](#ref-klein2003survival). Unexpectedly early failures are therefore harder to see than unexpectedly long [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) times:
 >
 > - **If subject** $i$ failed very early: the [Cox-Snell residual](#def-CS-resid) $r^{CS}_i$ is near 0, and $r^M_i$ is near $1 - 0 = 1$.
 > - **If subject** $i$ is in a high-risk group and was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) after a long follow-up: $r^{CS}_i$ is large, and $r^M_i = 0 - r^{CS}_i$ is far below 0.
@@ -1685,7 +1685,7 @@ We will check for outliers using the [deviance residuals](#def-deviance-residual
 >
 > **Definition 1.6 (Deviance Residual)**
 >
-> The **deviance residual** for subject $i$ is defined as [\[4, Sec. 11.5\]](#ref-klein2003survival), [\[6\]](#ref-wiktionary_deviance), [\[7\]](#ref-wiktionary_residual):
+> The **deviance residual** for subject $i$ is defined as [\[4, Sec. 11.5\]](#ref-klein2003survival), [\[6\]](#ref-wiktionary_deviance), [\[7\]](#ref-wiktionary_residual):
 >
 > $$\begin{aligned}
 > r_i^D &\stackrel{\text{def}}{=}{\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(\delta_i-r_i^M\right)\mathclose{}}\right]\mathclose{}}
@@ -1795,7 +1795,7 @@ The two largest [deviance residuals](#def-deviance-residual) in [Figure 1.19](#
 
 ### 1.7.3 dfbeta
 
-The [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for subject $i$ is the change in the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ if subject $i$ were removed from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [`residuals()`](https://rdrr.io/r/stats/residuals.html) approximates that change with one [Newton](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) step instead of a new fit [\[4, Sec. 11.6\]](#ref-klein2003survival):
+The [dfbeta](../chapters/multiple-logistic-regression.llms.md#def-dfbeta) for subject $i$ is the change in the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ if subject $i$ were removed from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [`residuals()`](https://rdrr.io/r/stats/residuals.html) approximates that change with one [Newton](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson) step instead of a new fit [\[4, Sec. 11.6\]](#ref-klein2003survival):
 
 $$\text{dfbeta}_i \approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)}$$
 
@@ -2315,7 +2315,7 @@ The diagnostics suggest that the [hazard-ratio](../chapters/intro-to-survival-an
 >
 > **Definition 1.8 (Stratified Cox model)**
 >
-> A **stratified Cox model** (also called a **stratified proportional hazards model**) is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ has its own [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), ${\mathbb{h}}_{0,z}(t)$, and all strata share the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ [\[4, p. 308\]](#ref-klein2003survival):
+> A **stratified Cox model** (also called a **stratified proportional hazards model**) is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) in which each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) $z$ has its own [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), ${\mathbb{h}}_{0,z}(t)$, and all strata share the same [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ [\[4, p. 308\]](#ref-klein2003survival):
 >
 > $${\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z) \stackrel{\text{def}}{=}{\mathbb{h}}_{0,z}(t) \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{1.47}$$
@@ -3268,7 +3268,7 @@ One or the other, both in either order, or neither may occur.
 >
 > **Definition 1.10 (Time-dependent covariate, time-varying covariate)**
 >
-> A **time-dependent covariate** (also called a **time-varying covariate**, or **TDC**) is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) whose value can change during a person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[4, p. 296\]](#ref-klein2003survival), [\[10\]](#ref-wikipedia_time-varying_covariate). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its value at time $t$ by $x(t)$.
+> A **time-dependent covariate** (also called a **time-varying covariate**, or **TDC**) is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) whose value can change during a person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) [\[4, p. 296\]](#ref-klein2003survival), [\[10\]](#ref-wikipedia_time-varying_covariate). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its value at time $t$ by $x(t)$.
 
 > **NOTE:**
 >
@@ -3695,7 +3695,7 @@ bmt2 |>
 >
 > **Definition 1.11 (Cox model with time-dependent covariates)**
 >
-> A [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with one or more [time-dependent covariates](#def-time-dependent-covariate) is called a **Cox model with time-dependent covariates**. Its [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ depends on the values of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at that time, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ [\[4, p. 296\]](#ref-klein2003survival):
+> A [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with one or more [time-dependent covariates](#def-time-dependent-covariate) is called a **Cox model with time-dependent covariates**. Its [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) at time $t$ depends on the values of the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) at that time, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ [\[4, p. 296\]](#ref-klein2003survival):
 >
 > $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right)\mathclose{}} \stackrel{\text{def}}{=}{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > \tag{1.59}$$
@@ -4324,7 +4324,7 @@ This section is adapted from [\[12, Ch. 6\]](#ref-vittinghoff2e).
 >
 > **Definition 2.1 (Competing Risks Data)**
 >
-> **Competing risks data** are [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) on the times of two or more types of event, in which the first event keeps us from observing at least one of the other types in the same person [\[4, p. 50\]](#ref-klein2003survival).
+> **Competing risks data** are [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) on the times of two or more types of event, in which the first event keeps us from observing at least one of the other types in the same person [\[4, p. 50\]](#ref-klein2003survival).
 
 Competing risks are common in medical research. For example, in a study of bone fracture risk in elderly men, participants may:
 
@@ -4363,7 +4363,7 @@ We record two variables for each participant: the time when [follow-up](https://
 >
 > **Definition 2.2 (Event type indicator)**
 >
-> Let $Y$ be the time at which a participant’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends, in a study with $K$ types of event. The **event type indicator** $\delta$ is the code for what happened at time $Y$ [\[12, p. 240\]](#ref-vittinghoff2e):
+> Let $Y$ be the time at which a participant’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) ends, in a study with $K$ types of event. The **event type indicator** $\delta$ is the code for what happened at time $Y$ [\[12, p. 240\]](#ref-vittinghoff2e):
 >
 > $$\delta\stackrel{\text{def}}{=}
 > \begin{cases}
@@ -4438,7 +4438,7 @@ We record two variables for each participant: the time when [follow-up](https://
 >
 > **Example 2.2 (Rates of fracture and death in the MrOS study)**
 >
-> The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of the Osteoporotic Fractures in Men (MrOS) study record how long each man was followed, and whether a fracture or death without a fracture ended that time [\[12, p. 240\]](#ref-vittinghoff2e). The men were followed for 30,483 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in all. In that time, 531 men had a fracture, and 657 men died without a fracture. If each [cause-specific hazard](#def-cause-specific-hazard) is constant, then its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) divided by the person-years:
+> The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of the Osteoporotic Fractures in Men (MrOS) study record how long each man was followed, and whether a fracture or death without a fracture ended that time [\[12, p. 240\]](#ref-vittinghoff2e). The men were followed for 30,483 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in all. In that time, 531 men had a fracture, and 657 men died without a fracture. If each [cause-specific hazard](#def-cause-specific-hazard) is constant, then its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) divided by the person-years:
 >
 > - $\hat{{\mathbb{h}}}_1 = 17.4$ fractures per 1,000 person-years;
 > - $\hat{{\mathbb{h}}}_2 = 21.6$ deaths per 1,000 person-years.
@@ -4506,7 +4506,7 @@ You can then examine [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictor
 >
 > **Definition 2.4 (Cumulative Incidence Function)**
 >
-> Let $T$ be the time of a participant’s first event of any type. The **cumulative incidence function** (CIF) for event type $k$, denoted ${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the first event happens by time $t$ and has type $k$ [\[4, p. 52\]](#ref-klein2003survival):
+> Let $T$ be the time of a participant’s first event of any type. The **cumulative incidence function** (CIF) for event type $k$, denoted ${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the first event happens by time $t$ and has type $k$ [\[4, p. 52\]](#ref-klein2003survival):
 >
 > $${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{2.8}$$
 
@@ -4548,7 +4548,7 @@ The estimation proceeds in steps:
 
 ### 2.4.1 Numerical Example: MrOS Study
 
-The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fractures in Men (MrOS) study [\[13\]](#ref-orwoll2005design), a prospective cohort study of older men. The [outcome variable](../chapters/Intro-to-GLMs.llms.md#def-outcome) is coded as follows [\[12, p. 240\]](#ref-vittinghoff2e):
+The `mros` dataset from the `rmb` package contains data from the Osteoporotic Fractures in Men (MrOS) study [\[13\]](#ref-orwoll2005design), a prospective cohort study of older men. The [outcome variable](../chapters/Intro-to-GLMs.llms.md#def-outcome) is coded as follows [\[12, p. 240\]](#ref-vittinghoff2e):
 
 - 0: censored (no fracture or death during follow-up)
 - 1: fracture ([event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) of interest)
@@ -4599,16 +4599,16 @@ In [Figure 2.1](#fig-mros-cif), the [estimates](https://morrison-lab.github.io/
 > $$\begin{aligned}
 > \sum_{k=1}^{K} {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}
 > &= \sum_{k=1}^{K} {\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}}
-> && \text{(definition of cumulative incidence)}
+> \\ &\quad \text{(definition of cumulative incidence)}
 > \\
 > &= {\Pr\mathopen{}\left(T \le t\right)\mathclose{}}
-> && \text{(the types are disjoint and cover every event)}
+> \\ &\quad \text{(the types are disjoint and cover every event)}
 > \\
 > &= 1 - {\Pr\mathopen{}\left(T > t\right)\mathclose{}}
-> && \text{(complement rule)}
+> \\ &\quad \text{(complement rule)}
 > \\
 > &= 1 - \mathbb{S}(t)
-> && \text{(definition of } \mathbb{S}\text{)}
+> \\ &\quad \text{(definition of } \mathbb{S}\text{)}
 > \end{aligned}
 > \tag{2.11}$$
 
@@ -5010,7 +5010,7 @@ The Fine-Gray model:
 > stopifnot(vapply(fine_gray_fits, \(fit) fit$converged, logical(1)))
 > ```
 >
-> Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. Men in that third had less than 0.895 g/cm² at enrollment [\[12, p. 245\]](#ref-vittinghoff2e). The [`crr()`](https://rdrr.io/pkg/cmprsk/man/crr.html) function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray). The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for fracture are:
+> Compare the men in the lowest third of bone mineral density (`bmd3 == 1`) with the other men. Men in that third had less than 0.895 g/cm² at enrollment [\[12, p. 245\]](#ref-vittinghoff2e). The [`crr()`](https://rdrr.io/pkg/cmprsk/man/crr.html) function in the `cmprsk` package fits the [Fine-Gray model](#def-fine-gray). The [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for fracture are:
 >
 > - 2.58 (95% CI: 2.18, 3.06) for the [cause-specific hazard](#def-cause-specific-hazard);
 > - 2.53 (95% CI: 2.14, 3.00) for the [subdistribution hazard](#def-subdist-hazard).

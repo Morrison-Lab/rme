@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -530,8 +530,8 @@ Methods for [independent](https://morrison-lab.github.io/pds/independence.html#d
 > *Solution 3.1* (The mean of three correlated measurements). Let $Y_1$, $Y_2$, and $Y_3$ be the measurements.
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(\frac{Y_1 + Y_2 + Y_3}{3}\right)\mathclose{}}
-> &= \frac{1}{9} {\operatorname{Var}\mathopen{}\left(Y_1 + Y_2 + Y_3\right)\mathclose{}}
+> &{\operatorname{Var}\mathopen{}\left(\frac{Y_1 + Y_2 + Y_3}{3}\right)\mathclose{}}
+> \\ &= \frac{1}{9} {\operatorname{Var}\mathopen{}\left(Y_1 + Y_2 + Y_3\right)\mathclose{}}
 > \\ &\quad \text{(factor out the constant)}
 > \\ &= \frac{1}{9} \mathopen{}\left(\sum_{i=1}^{3} {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}} + 2 {\operatorname{Cov}\mathopen{}\left(Y_1, Y_2\right)\mathclose{}} + 2 {\operatorname{Cov}\mathopen{}\left(Y_2, Y_3\right)\mathclose{}} + 2 {\operatorname{Cov}\mathopen{}\left(Y_1, Y_3\right)\mathclose{}}\right)\mathclose{}
 > \\ &\quad \text{(variance of a sum)}
@@ -1065,7 +1065,7 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > $${\operatorname{Var}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\right)\mathclose{}} \ge {\operatorname{Var}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}\right)\mathclose{}}
 > \tag{4.12}$$
 >
-> For [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) errors with equal variances, this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) is the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) [\[2, p. 18\]](#ref-wood2017generalized).
+> For [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) errors with equal variances, this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) is the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) [\[2, p. 18\]](#ref-wood2017generalized).
 
 > **NOTE:**
 >
@@ -1353,7 +1353,7 @@ A second way is to find out why nearby places are alike, and to put the reason i
 
 > **NOTE:**
 >
-> *Remark 5.1* (Look for the predictor first). [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with a spatial pattern. Rothman et al. [\[3, Ch. 30\]](#ref-me4) name unmeasured [risk factors](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the reason why nearby regions tend to have similar disease [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A plot of residuals against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) doesn’t show the problem, because it leaves out the locations [\[2, Sec. 7.6\]](#ref-wood2017generalized), p. 364. Map the residuals, or compute [Moran’s I](#def-morans-i) from them.
+> *Remark 5.1* (Look for the predictor first). [Residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) with [spatial autocorrelation](#def-spatial-autocorrelation) often mean that the model lacks a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) with a spatial pattern. Rothman et al. [\[3, Ch. 30\]](#ref-me4) name unmeasured [risk factors](../chapters/Intro-to-GLMs.llms.md#def-predictors) as the reason why nearby regions tend to have similar disease [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate). A plot of residuals against [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) doesn’t show the problem, because it leaves out the locations [\[2, Sec. 7.6, p. 364\]](#ref-wood2017generalized). Map the residuals, or compute [Moran’s I](#def-morans-i) from them.
 
 # 6 Smooth terms for location
 

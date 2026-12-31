@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2026-12-31: 7:55:54 (UTC)
+Last modified: 2026-12-31: 8:59:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -533,7 +533,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > \underbrace{\mathbf{S}_i}_{{n_{i}} \times {n_{i}}}
 > \tag{2.2}$$
 >
-> [\[5, p. 258\]](#ref-dobson4e).
+> [\[5, p. 258\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -573,7 +573,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{3.1}$$
 >
-> [\[1\]](#ref-gallis2020xtgeebcv), [\[5, p. 258\]](#ref-dobson4e), [\[6\]](#ref-wiktionary_generalized_estimating_equations).
+> [\[1\]](#ref-gallis2020xtgeebcv), [\[5, p. 258\]](#ref-dobson4e), [\[6\]](#ref-wiktionary_generalized_estimating_equations).
 
 > **NOTE:**
 >
@@ -668,7 +668,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{3.3}$$
 >
-> [\[8\]](#ref-liang1986longitudinal), [\[9, p. 281\]](#ref-vittinghoff2e).
+> [\[8\]](#ref-liang1986longitudinal), [\[9, p. 281\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
