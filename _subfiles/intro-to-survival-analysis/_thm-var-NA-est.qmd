@@ -11,12 +11,12 @@ and treat the numbers of [events](@pds:def-event) $d_i$ as [independent](@pds:de
 Then the [variance](@pds:def-variance) of the [Nelson-Aalen estimator](#def-na-cuhaz-est), $\Varf{\ecuhaz_{NA}(t)}$, is [estimated](@sds:def-estimate) by:
 
 $$
-\begin{aligned}
+\ba
 \varhf{\ecuhaz_{NA}(t)}
-&= \sum_{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&\approx \sum_{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-\end{aligned}
-$${#eq-var-NA-cuhaz-est}
+&= \sumover{t_i \le t}\frac{(d_i/r_i)(1-d_i/r_i)}{r_i}\\ % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&\approx \sumover{t_i \le t}\frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\ea
+$$ {#eq-var-NA-cuhaz-est}
 
 The second line is close to the first when few of the people [at risk](#def-number-at-risk) have the event at any one time.
 
@@ -28,19 +28,19 @@ The [Nelson-Aalen estimator](#def-na-cuhaz-est) is the [sum](@mds:def-summation)
 $$
 \ba
 \Varf{\ecuhaz_{NA}(t)}
-&= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= \Varf{\sumover{t_i \le t} \frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\ &\quad \text{(definition of the estimator)}
 \\
-&= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= \sumover{t_i \le t} \Varf{\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\ &\quad \text{(independence)}
 \\
-&= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+&= \sumover{t_i \le t} \frac{1}{r_i^2} \Varf{d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\ &\quad \text{(variance of a constant times a variable)}
 \\
-&= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
+&= \sumover{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
 \\ &\quad \text{(binomial variance)}
 \\
-&= \sum_{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
+&= \sumover{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
 \\ &\quad \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \ea
 $$ {#eq-var-NA-proof}
@@ -57,7 +57,7 @@ $$
 && \text{(} 1-d_i/r_i \approx 1 \text{)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 \\
 &= \frac{d_i}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(simplify the fraction)}
+&& \text{(dividing by } r_i \text{ twice divides by } r_i^2 \text{)}
 \ea
 $$ {#eq-var-NA-approx}
 :::

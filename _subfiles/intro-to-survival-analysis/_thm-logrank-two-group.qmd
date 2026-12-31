@@ -21,7 +21,7 @@ The [variance](@pds:def-variance) [estimate](@sds:def-estimate) $\varhf{O_g - E_
 
 $$
 \varhf{O_g - E_g}
-\;=\; \sum_{i=1}^{k}
+\;=\; \sumto{i}{k}
    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}. % <!-- check-macro-expansions: allow: d_i counts failures here -->
 $$ {#eq-logrank-var-2grp}
 

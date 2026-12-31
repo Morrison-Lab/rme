@@ -17,7 +17,7 @@ $$
 &= \expf{-\ecuhaz_{NA}(t)}
 && \text{(definition of the estimator)}
 \\
-&= \expf{-\sum_{t_i \le t}\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts events here -->
+&= \expf{-\sumover{t_i \le t}\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts events here -->
 && \text{(definition of } \ecuhaz_{NA}(t) \text{)}
 \\
 &= \prodover{t_i \le t}\expf{-\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts events here -->
