@@ -75,7 +75,7 @@ jobs:
       # Checkout code - Copilot will do this automatically if we don't,
       # but we need it to install dependencies from renv.lock
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           # Nothing here pushes or uploads an artifact, so the checkout
           # credential has nothing to do and nothing to leak into.
@@ -126,14 +126,14 @@ jobs:
       # Set up pandoc for documentation
       - name: Set up Pandoc
         if: steps.check_label.outputs.skip != 'true'
-        uses: r-lib/actions/setup-pandoc@v2
+        uses: r-lib/actions/setup-pandoc@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
       
       # Set up R using the standard GitHub Actions setup
       # R version >= 3.5 required (see DESCRIPTION and .github/copilot-instructions.md)
       # Using 'release' to get the latest R version
       - name: Set up R
         if: steps.check_label.outputs.skip != 'true'
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           r-version: 'release'
           use-public-rspm: true
@@ -142,7 +142,7 @@ jobs:
       # See .github/copilot-instructions.md "Quarto Rendering" section
       - name: Set up Quarto
         if: steps.check_label.outputs.skip != 'true'
-        uses: quarto-dev/quarto-actions/setup@v2
+        uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b  # v2.2.0
         with:
           tinytex: true
         env:
@@ -153,7 +153,7 @@ jobs:
       # See .github/copilot-instructions.md "R Package Management" section
       - name: Install R dependencies via renv
         if: steps.check_label.outputs.skip != 'true'
-        uses: r-lib/actions/setup-renv@v2
+        uses: r-lib/actions/setup-renv@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           cache-version: 1
       

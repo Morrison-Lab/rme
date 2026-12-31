@@ -55,7 +55,7 @@ jobs:
       # step below does need git write access, and a 50-minute publish run is
       # the wrong place to discover that dropping it broke the deploy.
       - name: Check out repository  # zizmor: ignore[artipacked]
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           submodules: recursive
 
@@ -69,13 +69,13 @@ jobs:
         # us with no review and no dependabot PR, and dependabot's
         # github-actions updater deliberately skips unversioned pins, so @HEAD
         # was outside every safety net we have. claude.yml already used @v2.
-        uses: quarto-dev/quarto-actions/setup@v2
+        uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b  # v2.2.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tinytex: true
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           r-version: '4.6.0'
           use-public-rspm: true
@@ -86,9 +86,9 @@ jobs:
           sudo apt-get install -y jags libcurl4-openssl-dev libpng-dev libfontconfig1-dev libjpeg-dev libglpk-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libtiff-dev libwebp-dev libnode-dev
 
       - name: Setup Chrome
-        uses: browser-actions/setup-chrome@v2
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4  # v2.2.0
 
-      - uses: r-lib/actions/setup-renv@v2
+      - uses: r-lib/actions/setup-renv@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -169,7 +169,7 @@ jobs:
       # commit to it, so it discarded the whole restored freeze (#605, #1461).
       - name: Save Quarto freeze
         if: github.ref_name == 'main'
-        uses: actions/cache/save@v6
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: _freeze
           key: quarto-freezer-${{ runner.os }}-${{ hashFiles('renv.lock') }}-main-${{ github.sha }}-${{ github.run_attempt }}
@@ -183,7 +183,7 @@ jobs:
           site-dir: _site
 
       - name: Deploy to gh-pages (preserving PR previews)
-        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445  # v4.9.0
         with:
           folder: _site
           clean-exclude: pr-preview/
