@@ -3,8 +3,8 @@
 
 In the setting of @thm-marginal-or-covariance,
 suppose that the [conditional odds ratio](#def-OR) $r$ is greater than 1,
-and that the [conditional risk](#def-cond-predicted-risk) $\probf{0, Z}$ is not the same in every [stratum](@sds:def-stratum).
-Then the odds ratio $r_{\text{M}}$ of the [causal marginal risks](#def-causal-marginal-risk) is greater than 1,
+and that the [conditional risk](#def-cond-predicted-risk) $\probf{0, Z}$ has a positive [variance](@pds:def-variance) $\Varf{\probf{0, Z}}$.
+Then the [odds ratio](#def-OR) $r_{\text{M}}$ of the [causal marginal risks](#def-causal-marginal-risk) is greater than 1,
 and it is less than $r$:
 
 $$
@@ -15,8 +15,8 @@ $$ {#eq-marginal-or-closer}
 
 ::: proof
 
-In each stratum, the [odds](#def-odds) at exposure level 1 are $r$ times the odds at level 0.
-Odds rise with the risk, which has two consequences:
+In each [stratum](@sds:def-stratum), the [odds](#def-odds) at [exposure](@pds:def-exposure) [level](@sds:def-categorical-var) 1 are $r$ times the odds at level 0.
+Odds rise with the [risk](#def-risk-epi), which has two consequences:
 
 - **At one value of $Z$:**
   $\probf{1, Z}$ is greater than $\probf{0, Z}$,
@@ -34,10 +34,11 @@ let $u$ be the risk whose odds are $r$ times the odds of $\potprob{0}$.
 According to the second consequence,
 $\probf{1, Z}$ is greater than $u$ where $\probf{0, Z}$ is greater than $\potprob{0}$,
 and it is less than $u$ where $\probf{0, Z}$ is less than $\potprob{0}$.
-So the product of $\probf{0, Z} - \potprob{0}$ and $\probf{1, Z} - u$ is positive where $\probf{0, Z}$ differs from $\potprob{0}$,
+So the product of $\probf{0, Z} - \potprob{0}$ and $\probf{1, Z} - u$ is positive where $\probf{0, Z}$ [differs from](@mds:def-signed-difference) $\potprob{0}$,
 and it is 0 elsewhere.
 Its expectation is positive,
-because $\probf{0, Z}$ is not the same in every stratum.
+because a positive [variance](@pds:def-variance) means that $\probf{0, Z}$ <!-- check-term-links: allow: "means" is a verb here -->
+differs from its expectation $\potprob{0}$ with positive [probability](@pds:def-probability).
 That expectation is the [covariance](@pds:def-cov):
 
 $$

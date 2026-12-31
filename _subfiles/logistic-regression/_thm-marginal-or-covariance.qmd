@@ -1,14 +1,14 @@
 ::: {#thm-marginal-or-covariance}
-#### The gap between a constant conditional odds ratio and the marginal one is proportional to a covariance
+#### A covariance is what separates the marginal odds ratio from a constant conditional one
 
 <!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
 
 Make the assumptions of @thm-causal-marginal-risk.
 Suppose that each [conditional risk](#def-cond-predicted-risk) is greater than 0 and less than 1,
 and that the [conditional odds ratio](#def-OR) has the same value $r$ in every [stratum](@sds:def-stratum).
-Let $r_{\text{M}}$ be the odds ratio that compares the two [causal marginal risks](#def-causal-marginal-risk) $\potprob{1}$ and $\potprob{0}$.
+Let $r_{\text{M}}$ be the [odds ratio](#def-OR) that compares the two [causal marginal risks](#def-causal-marginal-risk) $\potprob{1}$ and $\potprob{0}$.
 The odds ratio $r_{\text{M}}$ is $r$
-minus a multiple of the [covariance](@pds:def-cov) between the two conditional risks:
+minus a multiple of the [covariance](@pds:def-cov) $\Covs{\probf{0, Z}}{\probf{1, Z}}$ of the two conditional risks:
 
 $$
 r_{\text{M}} = r - \frac{\paren{r - 1} \Covs{\probf{0, Z}}{\probf{1, Z}}}{\potprob{0} \paren{1 - \potprob{1}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
@@ -18,16 +18,16 @@ $$ {#eq-marginal-or-covariance}
 
 ::: proof
 
-An odds ratio compares the [odds](#def-odds) at the two exposure levels.
-Multiply both sides of its definition by the denominators,
+An [odds ratio](#def-OR) compares the [odds](#def-odds) at the two [exposure](@pds:def-exposure) [levels](@sds:def-categorical-var).
+Multiply both sides of its definition by the [denominators](@mds:def-denominator),
 at any value $z$ of $Z$:
 
 $$
 \probf{1, z} \paren{1 - \probf{0, z}} = r \probf{0, z} \paren{1 - \probf{1, z}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 $$ {#eq-marginal-or-cross}
 
-Take the [expectation](@pds:def-expectation) of each side over $Z$.
-Write $C$ for the covariance.
+Take the [expectation of](@pds:def-expectation) each side over $Z$.
+Let $C$ [denote](@mcs:def-denotes) the [covariance](@pds:def-cov).
 The left side is:
 
 $$
@@ -49,7 +49,7 @@ $$
 $$ {#eq-marginal-or-left}
 
 The fourth line uses the [other formula for a covariance](@pds:thm-alt-cov).
-The same steps with the two exposure levels exchanged give the expectation on the right side:
+The same steps with the two exposure levels exchanged give the [expectation](@pds:def-expectation) on the right side:
 
 $$
 \E{\probf{0, Z} \paren{1 - \probf{1, Z}}} = \potprob{0} \paren{1 - \potprob{1}} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->

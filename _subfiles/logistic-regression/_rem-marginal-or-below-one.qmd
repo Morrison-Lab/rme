@@ -2,10 +2,10 @@
 #### The marginal odds ratio is also closer to 1 for a protective exposure
 
 If the [conditional odds ratio](#def-OR) is less than 1,
-exchange the two [exposure](@pds:def-exposure) levels.
-Each odds ratio then becomes its reciprocal,
+exchange the two [exposure](@pds:def-exposure) [levels](@sds:def-categorical-var).
+Each [odds ratio](#def-OR) then becomes its [reciprocal](@mcs:def-reciprocal),
 and @cor-marginal-or-closer applies to the reciprocals.
 So the odds ratio of the [causal marginal risks](#def-causal-marginal-risk) is less than 1,
-and it is greater than the conditional one.
+and it is greater than the [conditional odds ratio](#def-OR).
 
 :::

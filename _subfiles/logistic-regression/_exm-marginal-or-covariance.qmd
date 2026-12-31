@@ -18,7 +18,7 @@ risk_cov
 ```
 
 According to @thm-marginal-or-covariance,
-the odds ratio in the [population](@sds:def-population) is:
+the [odds ratio](#def-OR) in the [population](@sds:def-population) is:
 
 ```{r}
 #| label: marginal-or-formula
