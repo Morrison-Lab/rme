@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 0:07:02 (UTC)
+Last modified: 2026-12-31: 0:45:32 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -580,7 +580,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \end{aligned}
 > \tag{2.14}$$
 >
-> [Theorem: The robust variance of a two-group log rate ratio is a sum of one term per group](../chapters/overdispersion-excess-zeros.llms.md#thm-robust-two-group) gives the [robust variance](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) of a [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) with two groups. The sum of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $g$ is $s_g$, so each group adds $S_g / s_g^2$:
+> [Theorem: The robust variance of a two-group log rate ratio is a sum of one term per group](../chapters/overdispersion-excess-zeros.llms.md#thm-robust-two-group) gives the [robust variance](../chapters/overdispersion-excess-zeros.llms.md#def-sandwich-variance) of a [Poisson model](https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression) with two groups. Its proof is in the later chapter [Overdispersion and Excess Zeros](../chapters/overdispersion-excess-zeros.llms.md). The sum of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in group $g$ is $s_g$, so each group adds $S_g / s_g^2$:
 >
 > $$\begin{aligned}
 > V_{\text{R}}
@@ -597,7 +597,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \end{aligned}
 > \tag{2.15}$$
 >
-> In the fourth line, $V_{\text{B}, g}$ is the log-binomial [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in group $g$, from the first line of [Equation 2.10](#eq-prf-poisson-rr-group).
+> In the fourth line, $V_{\text{B}, g}$ is the log-binomial [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) in group $g$. The first line of [Equation 2.10](#eq-prf-poisson-rr-group) gives it.
 
 > **NOTE:**
 >
