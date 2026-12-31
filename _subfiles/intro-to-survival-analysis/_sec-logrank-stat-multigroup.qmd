@@ -8,7 +8,7 @@ $$ {#eq-logrank-score-vector}
 According to @prp-logrank-scores-sum, the scores add up to zero,
 so they are not [linearly independent](@lads:def-linearly-independent).
 Let $\eSigma$ be the [estimated](@sds:def-estimate) [variance--covariance matrix](@pds:def-cov-vec-x) of $\vD$,
-and let $\eSigma^{-}$ be a generalized [inverse](@lads:def-matrix-inverse) of $\eSigma$,
+and let $\eSigma^{-}$ be a [generalized inverse](@lads:def-generalized-inverse) of $\eSigma$,
 for which any $G - 1$ of its rows and columns are enough. <!-- check-term-links: allow: rows and columns of the matrix, already linked -->
 The [statistic](@sds:def-statistic) is a [quadratic form](@lads:def-quadratic-form),
 and approximately has a [chi-squared distribution](@sds:def-chi-square-dist) under $H_0$
