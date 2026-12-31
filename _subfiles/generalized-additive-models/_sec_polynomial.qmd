@@ -35,7 +35,8 @@ by including [powers](@mds:def-power) of $\Predvar$ as additional predictors.
   [AIC](@sds:def-aic) can choose very different degrees in similar [samples](@sds:def-sample),
   as @exm-polynomial-degree-bootstrap shows.
 - **Unreliable [predictions](@pds:def-prediction) outside the data:**
-  far from the data, the term of highest degree is much larger than the others.
+  as $\abs{\predvar}$ grows,
+  the term of highest degree grows faster than every other term.
   In a model of degree 4, the prediction grows or falls like $\predvar^4$.
   @exm-polynomial-extrapolation shows the effect on two predictions.
 

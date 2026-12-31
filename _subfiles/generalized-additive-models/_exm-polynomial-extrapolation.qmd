@@ -54,7 +54,7 @@ stopifnot(
   and the predictions of degrees 6 and 10 are larger than the cholesterol of every man in the data.
 
 The [AICs](@sds:def-aic) of the six models [differ by](@mds:def-signed-difference) less than 5,
-so the fit inside the data does not warn us about the predictions outside them.
+so in this example the fit inside the data does not warn us about the predictions outside them.
 
 {{< include _subfiles/generalized-additive-models/_fig-polynomial-extrapolation.qmd >}}
 

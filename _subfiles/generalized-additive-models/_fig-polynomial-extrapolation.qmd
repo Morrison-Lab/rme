@@ -8,7 +8,7 @@
 #| fig-height: 4
 #| fig-alt: >
 #|   Six curves of mean cholesterol against age, with the range of the data, 39 to 59 years, shaded.
-#|   Inside the shaded range the curves stay close, rising from about 220 to about 232 mg/dL, and degree 10 has the most bends.
+#|   Inside the shaded range all six curves stay between about 215 and 237 mg/dL, and degree 10 has the most bends.
 #|   After age 59 they separate: degree 1 keeps rising, degree 2 stays level, degrees 3 and 4 fall,
 #|   and degrees 6 and 10 leave the top of the plot before age 62.
 age_values <- seq(39, 65, length.out = 261)
