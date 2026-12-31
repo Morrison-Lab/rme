@@ -20,26 +20,42 @@ by including [powers](@mds:def-power) of $\Predvar$ as additional predictors.
 
 ## Limitations of polynomial regression
 
-Polynomials are convenient but have well-known problems:
+[Polynomials](@mds:def-polynomial) are convenient but have four limitations:
 
-- **Global behavior.**
-  A single $\b_k$ controls the function's behavior everywhere on the $x$-axis.
-  A polynomial that fits the middle of the data well often **swings wildly** at the extremes.
-  The classical name for this in the *interpolation* setting is **Runge's phenomenon**;
-  for high-degree least-squares regression polynomials the analogous oscillation comes from boundary instability and ill-conditioning of the design matrix, but the qualitative warning is the same.
-- **No local control.**
-  If the true relationship is bumpy in one region and flat in another, no single polynomial fits both well.
-- **Degree selection is unstable.**
-  Adding one more degree changes every fitted value, not just the local fit.
-  Standard model selection criteria (AIC, cross-validation) can recommend very different degrees from one dataset to the next.
-- **Extrapolation explodes.**
-  Outside the observed range of $x$, the highest-degree term dominates: a degree-4 fit predicts that log-odds grows like $x^4$ at extreme exposures, which is essentially never the right scientific model.
+- **Global behavior:**
+  each [coefficient](#def-linear-predictor) $\b_k$ changes the [fitted values](#def-fitted-value) at every value of $\Predvar$.
+  A polynomial of high [degree](@mds:def-polynomial-degree) "can become overly flexible and can take on some very strange shapes",
+  especially near the two ends of the [data](@sds:def-data-set) [@james2021islr2e, p. 290].
+- **One degree for every value of $\Predvar$:**
+  a relationship can change direction often in one region and seldom in another.
+  A polynomial of low degree misses some of the changes in the first region,
+  and a polynomial of high degree can add false ones in the second.
+- **Unstable choice of degree:**
+  one more degree changes every fitted value.
+  [AIC](@sds:def-aic) can choose very different degrees in similar [samples](@sds:def-sample),
+  as @exm-polynomial-degree-bootstrap shows.
+- **Unreliable [predictions](@pds:def-prediction) outside the data:**
+  far from the data, the term of highest degree is much larger than the others.
+  In a model of degree 4, the prediction grows or falls like $\predvar^4$.
+  @exm-polynomial-extrapolation shows the effect on two predictions.
 
-A common rule of thumb is to use polynomials of degree at most 3 or 4,
-and only when the underlying mechanism plausibly produces that shape.
-For genuinely flexible nonlinear effects, the **basis-function** and
-**spline** approaches developed later in this chapter are usually
-better choices.
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-polynomial-extrapolation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-polynomial-degree-bootstrap.qmd >}}
+
+{{< slidebreak >}}
+
+Polynomials that pass through every [point](@mcs:def-ordered-pair) also oscillate near the ends of the [interval](@mcs:def-interval),
+when the degree is high and the points are equally spaced.
+This behavior is called Runge's phenomenon [@wikipedia_runge_phenomenon].
+
+"Generally speaking, it is unusual to use $d$ greater than 3 or 4" for the degree $d$ [@james2021islr2e, p. 290].
+[Regression splines](@lds:def-regression-spline) often work better than [polynomial regression](#def-polynomial-regression),
+because they become more flexible through more [knots](#def-knot) instead of a higher degree [@james2021islr2e, p. 300].
 
 ## Polynomial regression in R
 
@@ -62,7 +78,9 @@ differ in the interpretation of individual $\eb_k$ coefficients:
 - `x + I(x^2) + I(x^3)` uses **raw powers**.
   Coefficients are tightly correlated (the columns of the design matrix are not orthogonal), so the individual $t$-statistic on $\eb_2$, say, is hard to interpret on its own.
 - `poly(x, 3)` uses an **orthogonal basis** that decorrelates the columns.
-  Individual $t$-statistics now test the marginal contribution of each degree given the lower-degree terms, which is usually what we want for "does this degree improve the fit".
+  In a [linear model](#def-lm-general-form) with no other [predictors](#def-predictors),
+  the $t$-statistic of each coefficient now tests whether that [degree](@mds:def-polynomial-degree) improves the fit,
+  given the terms of [lower](@mds:def-strict-inequality) degree.
 
 For prediction (the fitted curve), both parameterizations are
 equivalent --- but the orthogonal form has better numerical

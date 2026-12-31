@@ -1,0 +1,60 @@
+::::{#exm-polynomial-extrapolation}
+#### Polynomials that agree inside the data can disagree outside them
+
+We fit [polynomial regression models](#def-polynomial-regression) of six [degrees](@mds:def-polynomial-degree) to serum cholesterol against age in the WCGS [data](@sds:def-data-set),
+where every man is between 39 and 59 years old.
+We then [predict](@pds:def-prediction) the mean cholesterol at age 50 and at age 65:
+
+```{r}
+#| label: polynomial-extrapolation
+#| code-fold: show
+fit_age_polynomial <- function(degree) {
+  lm(chol ~ poly(age, degree), data = wcgs)
+}
+polynomial_degrees <- c(1, 2, 3, 4, 6, 10)
+polynomial_fits <- purrr::map(polynomial_degrees, fit_age_polynomial)
+
+two_ages <- data.frame(age = c(50, 65))
+predict_two_ages <- function(fit) {
+  two_predictions <- predict(fit, two_ages)
+  names(two_predictions) <- c("Age 50", "Age 65")
+  two_predictions
+}
+polynomial_predictions <- polynomial_fits |>
+  purrr::map(predict_two_ages) |>
+  purrr::reduce(rbind)
+rownames(polynomial_predictions) <- paste("Degree", polynomial_degrees)
+round(polynomial_predictions)
+```
+
+```{r}
+#| include: false
+range_inside <- polynomial_predictions[, "Age 50"] |> range()
+outside_low_degrees <- polynomial_predictions[1:4, "Age 65"]
+polynomial_aics <- purrr::map_dbl(polynomial_fits, AIC)
+aic_range <- range(polynomial_aics)
+outside_high_degrees <- polynomial_predictions[5:6, "Age 65"]
+largest_chol <- max(wcgs$chol)
+stopifnot(
+  "the text says that every man is between 39 and 59" =
+    range(wcgs$age) == c(39, 59),
+  "the text says that the predictions at age 50 are within 5 mg/dL" =
+    diff(range_inside) < 5,
+  "the text says that the AICs differ by less than 5" =
+    diff(aic_range) < 5,
+  "the text says that degrees 6 and 10 predict more than every man's level" =
+    outside_high_degrees > largest_chol
+)
+```
+
+- **Inside the data, at age 50:** the six [predictions](@pds:def-prediction) are within 5 mg/dL of each other.
+- **Outside the data, at age 65:** the first four predictions run
+  from `r round(min(outside_low_degrees))` to `r round(max(outside_low_degrees))` mg/dL,
+  and the predictions of degrees 6 and 10 are larger than the cholesterol of every man in the data.
+
+The [AICs](@sds:def-aic) of the six models [differ by](@mds:def-signed-difference) less than 5,
+so the fit inside the data does not warn us about the predictions outside them.
+
+{{< include _subfiles/generalized-additive-models/_fig-polynomial-extrapolation.qmd >}}
+
+::::
