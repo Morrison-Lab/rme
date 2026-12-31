@@ -3,7 +3,7 @@
 ::: {#def-stationary-distribution}
 #### Stationary distribution
 
-A **stationary distribution** of a [Markov chain](#def-markov-chain) is a [distribution](@pds:def-distribution) $\stationary$ that one step of the chain leaves unchanged.
+A **stationary distribution** of a [Markov chain](#def-markov-chain) is a [distribution](@pds:def-distribution) $\stationary$ that does not change from one draw of the chain to the next.
 For every $t$, it satisfies
 
 $$

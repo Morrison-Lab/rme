@@ -8,7 +8,7 @@ Different [functions](@mcs:def-function) $\genfn$ give different summaries of th
 
 - **Posterior mean:** take $\genfnf{\param} = \param$,
   so that the average of the draws is the estimate.
-- **Posterior [probability](@pds:def-probability) of a value at most $c$:** take the [indicator](@mds:def-indicator-function) $\genfnf{\param} = \indicf{\param \le c}$,
+- **[Posterior probability](@sds:def-posterior) of a value at most $c$:** take the [indicator](@mds:def-indicator-function) $\genfnf{\param} = \indicf{\param \le c}$,
   so that the share of the draws that are at most $c$ is the estimate.
 
 A posterior [quantile](@pds:def-quantile-function) is not an expectation.

@@ -1,11 +1,11 @@
 Let $\vparam$ be a [parameter](@sds:def-population-parameter) [vector](@lads:def-column-vector) with [parameter space](@sds:def-parameter-space) $\Paramspace$.
-The normalizing constant of its [posterior](@sds:def-posterior) is the [marginal likelihood](@sds:def-marginal-likelihood):
+The [normalizing constant](@pds:def-normalizing-constant) of its [posterior](@sds:def-posterior) is the [marginal likelihood](@sds:def-marginal-likelihood):
 
 $$
 \pf{\vy} = \int_{\Paramspace} \condp{\vy}{\vparam} \, \pf{\vparam} \, \diffl \vparam.
 $$ {#eq-posterior-normalizer}
 
-This [integral](@mds:def-riemann-integral) runs over every element of $\vparam$ and typically has no closed form.
+This [integral](@mds:def-riemann-integral) runs over the whole parameter space and typically has no closed form.
 Computing it numerically becomes infeasible as $\vparam$ gets longer
 [@dobson4e, Chapter 13, p. 287].
 

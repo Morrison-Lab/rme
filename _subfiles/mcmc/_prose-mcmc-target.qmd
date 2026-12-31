@@ -3,9 +3,10 @@
 A [Markov chain](#def-markov-chain) has a unique [stationary distribution](#def-stationary-distribution)
 when its transition [probabilities](@pds:def-probability) meet three requirements:
 irreducibility, aperiodicity, and positive recurrence.
-For a [parameter](@sds:def-population-parameter) that can take any real value, the third one is Harris positive recurrence.
+For a [parameter](@sds:def-population-parameter) that can take any [real](@mcs:def-real-numbers) value, the third one is Harris positive recurrence.
 Under these requirements, the [distribution](@pds:def-distribution) of draw $t$ [converges](@mds:def-convergent-sequence) to the stationary distribution as $t$ grows
-[@gelman2013bda, Section 11.2, p. 279; @robert2004mcsm, Section 6.6.1, Theorem 6.51, p. 234].
+[@gelman2013bda, Section 11.2, p. 279;
+@robert2004mcsm, Section 6.6.1, Theorem 6.51, p. 234].
 
 The [sample mean](@sds:def-sample-mean) of a function along the chain also converges to its [expectation](@pds:def-expectation) under that distribution,
 even though the draws depend on one another

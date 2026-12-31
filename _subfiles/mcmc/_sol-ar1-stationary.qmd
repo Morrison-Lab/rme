@@ -69,7 +69,7 @@ v &= \frac{\sigma^2}{1 - \arcoef^2}.
 \ea
 $$ {#eq-ar1-stationary-exr-3}
 
-The last step divides by a positive number,
+The number $1 - \arcoef^2$ is positive,
 because $\abs{\arcoef} < 1$.
 
 :::
