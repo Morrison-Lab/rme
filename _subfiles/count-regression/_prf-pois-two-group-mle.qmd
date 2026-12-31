@@ -55,7 +55,7 @@ $$
 D_1 - T_1 \expf{\b_0 + \b_1} &= 0
 && \text{(sum each term separately)} \\
 D_1 &= T_1 \expf{\b_0 + \b_1}
-&& \text{(add } T_1 \expf{\b_0 + \b_1} \text{ to both sides)} \\
+&& \text{(add to both sides)} \\
 \frac{D_1}{T_1} &= \expf{\b_0 + \b_1}
 && \text{(divide by } T_1 > 0 \text{)}
 \ea
@@ -72,7 +72,7 @@ $$
 D_0 - T_0 \expf{\b_0} &= 0
 && \text{(sum each term separately)} \\
 D_0 &= T_0 \expf{\b_0}
-&& \text{(add } T_0 \expf{\b_0} \text{ to both sides)} \\
+&& \text{(add to both sides)} \\
 \frac{D_0}{T_0} &= \expf{\b_0}
 && \text{(divide by } T_0 > 0 \text{)}
 \ea
@@ -87,7 +87,7 @@ $$
 \eb_1 = \logf{\frac{D_1}{T_1}} - \logf{\frac{D_0}{T_0}}
 $$ {#eq-prf-two-group-solution}
 
-Finally, we show that this stationary point is the [maximum](@mds:def-maximum).
+Finally, we show that this stationary point is the [maximum](@mds:def-maximum) of $\llik$.
 Let $\predvar_{\iobs 0} = 1$ and $\predvar_{\iobs 1} = \predvar_\iobs$,
 so that $\deriv{\b_j} \mean_\iobs = \mean_\iobs \predvar_{\iobs j}$
 and $\deriv{\b_j} \llik = \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}$ for $j \in \cb{0, 1}$.
@@ -151,10 +151,13 @@ $$
 $$ {#eq-prf-two-group-quadratic-form}
 
 Both terms are at least zero, because $\mean_{\cdot 0}$ and $\mean_{\cdot 1}$ are positive.
-Both terms are zero only when $v_0 = 0$ and $v_1 = 0$,
+The first term is zero only when $v_0 = 0$,
+and then the second term is $\mean_{\cdot 1} v_1^2$,
+which is zero only when $v_1 = 0$.
+The quadratic form is positive for every other vector,
 so $-\hessian$ [is positive definite](@lads:def-positive-definite) at every $(\b_0, \b_1)$.
 Then $\llik$ is [strictly concave](@mds:def-strictly-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian),
 which makes $-\llik$ a [convex function](@mds:def-convex-function).
 [Every stationary point of a convex function minimizes it](@vcods:cor-convex-stationary),
-so $(\eb_0, \eb_1)$ minimizes $-\llik$ and maximizes $\llik$.
+so $(\eb_0, \eb_1)$ minimizes $-\llik$ and [maximizes](@mds:def-maximum) $\llik$.
 :::

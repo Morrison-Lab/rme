@@ -17,9 +17,8 @@ T_k = \sumover{\iobs:\, \predvar_\iobs = k} t_\iobs
 $$ {#eq-pois-two-group-totals}
 
 Suppose that the event counts $D_0$ and $D_1$ and the exposures $T_0$ and $T_1$ are all positive.
-The [maximum likelihood estimates](@sds:def-mle)
-of the two [event rates](@pds:def-event-rate), $\erate(0) = \expf{\eb_0}$ and $\erate(1) = \expf{\eb_0 + \eb_1}$,
-are the groups' crude event rates:
+Let $\erate(0) = \expf{\eb_0}$ and $\erate(1) = \expf{\eb_0 + \eb_1}$ denote the [maximum likelihood estimates](@sds:def-mle) of the two [event rates](@pds:def-event-rate).
+Each [estimate](@sds:def-estimate) $\erate(k)$ is its group's crude event rate:
 
 $$
 \erate(0) = \frac{D_0}{T_0}
