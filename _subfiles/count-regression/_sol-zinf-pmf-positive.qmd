@@ -5,7 +5,8 @@ The reasoning of @sol-zinf-pmf-one applies to every positive [count](@sds:def-co
 
 $$
 \ba
-\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
+&\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
+\\
 &= \probs \, \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t} \\
 &\phantom{={}} + (1-\probs) \, \condPr{\Outvar=\outvar}{Z=0, \vX=\vx, T=t} \\
 &\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\

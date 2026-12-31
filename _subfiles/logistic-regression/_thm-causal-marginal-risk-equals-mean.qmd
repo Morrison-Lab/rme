@@ -20,16 +20,16 @@ $$
 \ba
 \potmean{\trtvar}
 &= \E{\Outvar^{\trtvar}}
-&& \text{(definition of the potential mean)}
+\\ &\quad \text{(definition of the potential mean)}
 \\
 &= 1 \cdot \Pr(\Outvar^{\trtvar} = 1) + 0 \cdot \Pr(\Outvar^{\trtvar} = 0)
-&& \text{(expectation of a binary variable)}
+\\ &\quad \text{(expectation of a binary variable)}
 \\
 &= \Pr(\Outvar^{\trtvar} = 1)
-&& \text{(simplify)}
+\\ &\quad \text{(simplify)}
 \\
 &= \potprob{\trtvar}
-&& \text{(definition of the causal marginal risk)}
+\\ &\quad \text{(definition of the causal marginal risk)}
 \ea
 $$ {#eq-causal-marginal-risk-equals-mean-proof}
 

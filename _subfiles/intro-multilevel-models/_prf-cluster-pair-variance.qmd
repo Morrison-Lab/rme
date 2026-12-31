@@ -14,19 +14,19 @@ $$
 &\Var{\frac{\Outvar_1 + \Outvar_2}{2}}
 \\
 &= \sqf{\frac{1}{2}} \Var{\Outvar_1} + \sqf{\frac{1}{2}} \Var{\Outvar_2} + 2 \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot \Covs{\Outvar_1}{\Outvar_2}
-&& \text{(variance rule)}
+\\ &\quad \text{(variance rule)}
 \\
 &= \frac{1}{4} \Var{\Outvar_1} + \frac{1}{4} \Var{\Outvar_2} + \frac{1}{2} \Covs{\Outvar_1}{\Outvar_2}
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\
 &= \frac{1}{4} \varpar + \frac{1}{4} \varpar + \frac{1}{2} \cdot \rho \cdot \varpar
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= \frac{\varpar}{2} + \frac{\varpar}{2} \cdot \rho
-&& \text{(add)}
+\\ &\quad \text{(add)}
 \\
 &= \frac{\varpar}{2} \cdot \paren{1 + \rho}
-&& \text{(factor)}
+\\ &\quad \text{(factor)}
 \ea
 $$ {#eq-cluster-pair-mean-steps}
 

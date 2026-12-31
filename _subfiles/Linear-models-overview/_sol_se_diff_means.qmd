@@ -16,13 +16,13 @@ $$
 \ba
 \red{\Var{\Est{\diff \mean}}}
 &= \Var{\dprodf{\diffvx}{\evb}}
-&& \text{(difference in means as a linear combination)}
+\\ &\quad \text{(difference in means as a linear combination)}
 \\
 &= \bform{\Cov{\evb}}{\paren{\diffvx}}{\paren{\diffvx}}
-&& \text{(variance of a linear combination)}
+\\ &\quad \text{(variance of a linear combination)}
 \\
 &= \red{\qform{\covmat}{\paren{\diffvx}}}
-&& \text{(notation } \covmat = \Cov{\evb}\text{)}
+\\ &\quad \text{(notation } \covmat = \Cov{\evb}\text{)}
 \ea
 $$ {#eq-var-diff-means}
 

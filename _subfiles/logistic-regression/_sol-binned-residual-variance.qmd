@@ -5,7 +5,8 @@ The [variance](@pds:def-variance) is
 
 $$
 \ba
-\Var{\frac{\devof{\Outvar_1}{0.1} + \devof{\Outvar_2}{0.3}}{2}}
+&\Var{\frac{\devof{\Outvar_1}{0.1} + \devof{\Outvar_2}{0.3}}{2}}
+\\
 &= \frac{1}{4} \Var{\devof{\Outvar_1}{0.1} + \devof{\Outvar_2}{0.3}}
 \\ &\quad \text{(factor out the square of 1/2)}
 \\ &= \frac{1}{4} \Var{\Outvar_1 + \Outvar_2}

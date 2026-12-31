@@ -22,15 +22,15 @@ $$
 \ba
 \condE{\Outvar_{3j}}{\predvar_{3j} = 1, \alpha_3 = 7}
 &= \b_0 + \b_1 \cdot 1 + 7 + \E{\epsilon_{3j}}
-&& \text{(substitute } \predvar_{3j} \text{ and } \alpha_3 \text{)}
+\\ &\quad \text{(substitute } \predvar_{3j} \text{ and } \alpha_3 \text{)}
 \\ &= \b_0 + \b_1 \cdot 1 + 7
-&& \text{(the errors have mean zero)}
+\\ &\quad \text{(the errors have mean zero)}
 \\ &= 120 + (-8) \cdot 1 + 7
-&& \text{(substitute numbers)}
+\\ &\quad \text{(substitute numbers)}
 \\ &= 120 - 8 + 7
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\ &= 119
-&& \text{(add)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-exm-mixed-model-mean}
 :::

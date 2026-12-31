@@ -68,13 +68,13 @@ $$
 \ba
 \scorev\paren{\tp{(0, 1)}}
 &= \sumto{i}{3} \begin{pmatrix} 1 \\ \predvari \end{pmatrix} (\outvari - \mean_i)
-&& \text{(canonical-link score)}
+\\ &\quad \text{(canonical-link score)}
 \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 \cdot (-0.5000) + 1 \cdot 0.2689 + 2 \cdot 0.1192 \end{pmatrix}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 + 0.2689 + 0.2384 \end{pmatrix}
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\ &= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
-&& \text{(add)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-canonical-score-logistic}
 

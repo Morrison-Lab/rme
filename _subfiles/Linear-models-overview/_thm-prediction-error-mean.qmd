@@ -41,22 +41,22 @@ $$
 \ba
 \condE{\Outvar^* - \hat{\Outvar}^*}{\mX}
 &= \condE{\noise^* - \tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(split the prediction error)}
+\\ &\quad \text{(split the prediction error)}
 \\
 &= \condE{\noise^*}{\mX} - \tp{(\vxs)}\condE{\evb - \vb}{\mX}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\
 &= \condE{\noise^*}{\mX} - \tp{(\vxs)}\devof{\condE{\evb}{\mX}}{\vb}
-&& \text{(} \vb \text{ is a constant)}
+\\ &\quad \text{(} \vb \text{ is a constant)}
 \\
 &= 0 - \tp{(\vxs)}\devof{\condE{\evb}{\mX}}{\vb}
-&& \text{(} \noise^* \text{ has mean 0)}
+\\ &\quad \text{(} \noise^* \text{ has mean 0)}
 \\
 &= 0 - \tp{(\vxs)}\devof{\vb}{\vb}
-&& \text{(} \evb \text{ is unbiased)}
+\\ &\quad \text{(} \evb \text{ is unbiased)}
 \\
 &= 0
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-prediction-error-mean-steps}
 :::

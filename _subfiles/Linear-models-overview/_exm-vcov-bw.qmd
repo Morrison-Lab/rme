@@ -8,10 +8,9 @@ so the [covariance matrix](@pds:def-cov-vec-x) of its [estimates](@sds:def-estim
 
 $$
 \ba
-&\Covt(\evb)
+&\Covt(\evb) =
 \\
-&=
-\begin{array}{c|cccc}
+&\begin{array}{c|cccc}
  & \eb_0 & \eb_M & \eb_A & \eb_{AM}
 \\
 \hline

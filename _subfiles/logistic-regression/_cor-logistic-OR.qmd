@@ -18,10 +18,10 @@ $$
 \ba
 \ror(\vx,\vxs)
 &= \expf{\red{\logodds(\vx) - \logodds(\vxs)}}
-&& \text{(odds ratio from log-odds)}
+\\ &\quad \text{(odds ratio from log-odds)}
 \\
 &\eqdef \expf{\red{\difflogodds}}
-&& \text{(definition of the difference in log-odds)}
+\\ &\quad \text{(definition of the difference in log-odds)}
 \ea
 $$ {#eq-logistic-ror-diff-proof}
 

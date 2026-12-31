@@ -28,13 +28,13 @@ $$
 \ba
 \RSS_2
 &\le \RSS\paren{\evb_1, \vec{0}}
-&& \text{(a minimum is no greater than any other value)}
+\\ &\quad \text{(a minimum is no greater than any other value)}
 \\
 &= \sumin \sqf{\outvari - \tprod{\vx_i}{\evb_1}}
-&& \text{(substitute } \vec{\g} = \vec{0} \text{)}
+\\ &\quad \text{(substitute } \vec{\g} = \vec{0} \text{)}
 \\
 &= \RSS_1
-&& \text{(definition of the RSS)}
+\\ &\quad \text{(definition of the RSS)}
 \ea
 $$ {#eq-prf-rss-added-predictors}
 :::

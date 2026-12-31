@@ -6,25 +6,25 @@ Starting from @def-odds-fn:
 $$
 \ba
 \oddsf{\prob} &\eqdef \frac{\prob}{1-\prob}
-&& \text{(definition of the odds function)}
+\\ &\quad \text{(definition of the odds function)}
 \\
 &= \frac{\prob}{1-\prob}\cdot\frac{\invn{\prob}}{\invn{\prob}}
-&& \text{(multiply numerator and denominator by } \invn{\prob} \text{)}
+\\ &\quad \text{(multiply numerator and denominator by } \invn{\prob} \text{)}
 \\
 &= \frac{\prob \invn{\prob}}{(1-\prob)\invn{\prob}}
-&& \text{(multiply the fractions)}
+\\ &\quad \text{(multiply the fractions)}
 \\
 &= \frac{1}{(1-\prob)\invn{\prob}}
-&& \text{(simplify numerator: } \prob \invn{\prob}=1 \text{)}
+\\ &\quad \text{(simplify numerator: } \prob \invn{\prob}=1 \text{)}
 \\
 &= \frac{1}{\invn{\prob}-\prob \invn{\prob}}
-&& \text{(distribute } \invn{\prob} \text{ in denominator)}
+\\ &\quad \text{(distribute } \invn{\prob} \text{ in denominator)}
 \\
 &= \frac{1}{\invn{\prob}-1}
-&& \text{(simplify } \prob \invn{\prob}=1 \text{ in denominator)}
+\\ &\quad \text{(simplify } \prob \invn{\prob}=1 \text{ in denominator)}
 \\
 &= \invf{\invn{\prob}-1}
-&& \text{(express the reciprocal as a power)}
+\\ &\quad \text{(express the reciprocal as a power)}
 \ea
 $$ {#eq-odds-simplified-proof}
 
