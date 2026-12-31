@@ -1,0 +1,6 @@
+::: {#def-trace-plot}
+#### Trace plot
+
+<!-- def-prose-ok: the term names a kind of plot -->
+A **trace plot** is a plot of the values of a [parameter](@sds:def-population-parameter) in the draws of an [MCMC](#def-mcmc) method against the iteration number.
+:::

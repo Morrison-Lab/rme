@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+The first factor of the [acceptance ratio](#def-acceptance-ratio) is the [ratio](@mds:def-ratio) of the [posterior](@sds:def-posterior) at the candidate to the posterior at the current value.
+The [normalizing constant](@pds:def-normalizing-constant) drops out of that ratio, as @eq-posterior-ratio shows,
+so the [Metropolis--Hastings algorithm](#def-mh) needs only the [likelihood](@sds:def-lik) and the [prior](@sds:def-prior).
+With a [symmetric proposal](#def-symmetric-proposal), the second factor is 1.
+
+Suppose that the proposal can reach every region where the posterior is positive.
+The draws then form a [Markov chain](#def-markov-chain) whose [stationary distribution](#def-stationary-distribution) is the posterior
+[@gelman2013bda, Section 11.2, pp. 279-280;
+@robert2004mcsm, Section 7.3.1, Theorem 7.2, p. 272].

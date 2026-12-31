@@ -1,0 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-acceptance-ratio}
+#### Acceptance ratio for a Bernoulli posterior
+
+Take the [data](@sds:def-data-set) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli), with 55 successes in 91 trials and a uniform [prior](@sds:def-prior).
+Use the random walk of @exm-proposal-distribution.
+Suppose that the current value is 0.5 and the candidate is 0.6.
+The proposal is a [symmetric proposal](#def-symmetric-proposal),
+so its [ratio](@mds:def-ratio) is 1.
+The prior ratio is 1
+because the prior is uniform.
+The [acceptance ratio](#def-acceptance-ratio) is the ratio of the two [likelihoods](@sds:def-lik):
+
+$$
+\ba
+\accept
+&= \frac{0.6^{55} \cd 0.4^{36}}{0.5^{55} \cd 0.5^{36}}
+&& \text{(Bernoulli likelihoods)}
+\\
+&= 1.2^{55} \cd 0.8^{36}
+&& \text{(combine the powers)}
+\\
+&\approx 7.35.
+&& \text{(compute)}
+\ea
+$$ {#eq-acceptance-ratio-bernoulli}
+
+In @fig-acceptance-ratio, the acceptance ratio is the height of the curve at 0.6 divided by its height at 0.5.
+
+::: {#fig-acceptance-ratio}
+
+```{r}
+#| label: acceptance-ratio
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   A curve with one peak near 0.6. Its height is 1 at the dashed line at
+#|   0.5 and about 7.35 at the dashed line at 0.6.
+success_label <- "Success probability"
+height_label <- "Likelihood relative to 0.5"
+both_values <- c(0.5, 0.6)
+probability_grid <- seq(0.35, 0.85, by = 0.002)
+relative_likelihood <- tibble::tibble(probability = probability_grid) |>
+  dplyr::mutate(
+    height = (probability / 0.5)^55 * ((1 - probability) / 0.5)^36
+  )
+compared_values <- tibble::tibble(probability = both_values) |>
+  dplyr::mutate(
+    height = (probability / 0.5)^55 * ((1 - probability) / 0.5)^36
+  )
+relative_likelihood |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = probability,
+    y = height
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_segment(
+    data = compared_values,
+    ggplot2::aes(
+      xend = probability,
+      yend = 0
+    ),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(data = compared_values) +
+  ggplot2::labs(
+    x = success_label,
+    y = height_label
+  )
+```
+
+```{r}
+#| include: false
+shown_heights <- round(compared_values$height, 2)
+back_ratio <- 1 / compared_values$height[2]
+stopifnot(shown_heights == c(1, 7.35))
+```
+
+The [likelihood](@sds:def-lik) of each success [probability](@pds:def-probability), divided by the likelihood of 0.5.
+The dashed lines mark the current value 0.5 and the candidate 0.6.
+
+:::
+
+The move back, from 0.6 to 0.5, divides the same two likelihoods in the other order.
+Its acceptance ratio is about `r round(back_ratio, 3)`.
+:::

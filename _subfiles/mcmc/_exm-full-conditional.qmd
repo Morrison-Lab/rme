@@ -1,0 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-full-conditional}
+#### Full conditionals of a bivariate Gaussian target
+
+Let $(\param_1, \param_2)$ have the [bivariate Gaussian distribution](@pds:def-mvn) with [means](@pds:def-expectation) 0, [variances](@pds:def-variance) 1, and [correlation](@pds:def-correlation) $\corpar$.
+Its [density](@pds:def-pdf) is [proportional](@mds:def-proportional) to
+[@CaseBerg01, {Definition 4.5.10}]
+
+$$
+\expf{-\frac{\param_1^2 - 2 \corpar \param_1 \param_2 + \param_2^2}{2 \paren{1 - \corpar^2}}}.
+$$ {#eq-bivariate-gaussian-kernel}
+
+Take one value of $\param_2$.
+Factors that do not contain $\param_1$ are then [constants](@mcs:def-constant),
+and dropping them leaves a proportional function of $\param_1$:
+
+$$
+\ba
+\condp{\param_1}{\param_2}
+&\propto \expf{-\frac{\param_1^2 - 2 \corpar \param_1 \param_2}{2 \paren{1 - \corpar^2}}}
+&& \text{(drop $\param_2^2$)}
+\\
+&\propto \expf{-\frac{\sqf{\param_1 - \corpar \param_2}}{2 \paren{1 - \corpar^2}}}.
+&& \text{(complete the square)}
+\ea
+$$ {#eq-full-conditional-gaussian}
+
+The last line is a [Gaussian density](@pds:def-normal) up to a constant.
+The [full conditional distribution](#def-full-conditional) of $\param_1$ is therefore
+
+$$
+\ndist{\corpar \param_2, 1 - \corpar^2}.
+$$ {#eq-full-conditional-first}
+
+The two entries play the same role,
+so the full conditional distribution of $\param_2$ is $\ndist{\corpar \param_1, 1 - \corpar^2}$.
+@fig-full-conditional shows three of these densities.
+
+::: {#fig-full-conditional}
+
+```{r}
+#| label: full-conditional
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Three bell-shaped curves of equal width and height, centered at -1.6,
+#|   0, and 1.6.
+first_label <- "First entry"
+second_label <- "Second entry"
+density_label <- "Conditional density"
+second_values <- c(-2, 0, 2)
+first_grid <- seq(-4, 4, by = 0.02)
+conditional_densities <- tidyr::expand_grid(
+  second = second_values,
+  first = first_grid
+) |>
+  dplyr::mutate(
+    center = 0.8 * second,
+    spread = sqrt(1 - 0.8^2),
+    density = stats::dnorm(
+      x = first,
+      mean = center,
+      sd = spread
+    ),
+    second = factor(second)
+  )
+conditional_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = density,
+    colour = second
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = first_label,
+    y = density_label,
+    colour = second_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [full conditional](#def-full-conditional) [density](@pds:def-pdf) of the first entry for three values of the second entry, with $\corpar = 0.8$.
+
+:::
+
+:::

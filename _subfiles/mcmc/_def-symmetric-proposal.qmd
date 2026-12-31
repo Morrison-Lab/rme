@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-symmetric-proposal}
+#### Symmetric proposal
+
+A **symmetric proposal** is a [proposal distribution](#def-proposal-distribution) whose [density](@pds:def-pdf) stays the same
+when the current value and the candidate change places.
+For every $\vparam$ and $\vparam^*$,
+
+$$
+q\paren{\vparam^* \given \vparam} = q\paren{\vparam \given \vparam^*}.
+$$ {#eq-symmetric-proposal}
+
+:::

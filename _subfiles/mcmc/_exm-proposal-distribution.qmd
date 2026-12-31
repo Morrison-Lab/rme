@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-proposal-distribution}
+#### A Gaussian random-walk proposal
+
+Let the current value of a success [probability](@pds:def-probability) be $\prob$.
+One kind of random walk draws the candidate $\prob^*$ from the [Gaussian distribution](@pds:def-normal) centered at the current value.
+With [standard deviation](@pds:def-sd) 0.05, the [proposal distribution](#def-proposal-distribution) is
+
+$$
+\ndist{\prob, 0.05^2}.
+$$ {#eq-random-walk-proposal}
+
+@fig-random-walk-proposal shows it for $\prob = 0.5$.
+Most candidates are within 0.1 of the current value.
+
+::: {#fig-random-walk-proposal}
+
+```{r}
+#| label: random-walk-proposal
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A bell-shaped density curve centered at a dashed vertical line at 0.5.
+#|   Almost all of the area under the curve is between 0.35 and 0.65.
+candidate_label <- "Candidate value"
+density_label <- "Proposal density"
+candidate_grid <- seq(0.25, 0.75, by = 0.002)
+proposal_curve <- tibble::tibble(candidate = candidate_grid) |>
+  dplyr::mutate(
+    density = stats::dnorm(
+      x = candidate,
+      mean = 0.5,
+      sd = 0.05
+    )
+  )
+proposal_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = candidate,
+    y = density
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    xintercept = 0.5,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = candidate_label,
+    y = density_label
+  )
+```
+
+The [density](@pds:def-pdf) of the candidate when the current value is 0.5, marked by the dashed line.
+
+:::
+
+:::

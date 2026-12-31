@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-burnin}
+#### Burn-in
+<!-- wiktionary-link: allow: no Wiktionary sense of the word is about sampling (read 2026-12-31) -->
+
+The **burn-in** is the set of the first $B$ draws of an [MCMC](#def-mcmc) method,
+which are discarded before any summary is computed
+[@dobson4e, {in Chapter 13, p. 301}]. <!-- def-prose-ok: the term names a set of draws --> <!-- def-category-ok: the category is a set of draws -->
+Of $M$ draws,
+the summaries use only $\iterpoint{\vparam}{B+1}, \ldots, \iterpoint{\vparam}{M}$.
+
+:::

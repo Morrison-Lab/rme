@@ -1,0 +1,57 @@
+::: {#exm-trace-plot}
+#### Trace plot of the Bernoulli sampler
+
+@fig-trace-plot is a [trace plot](#def-trace-plot) of the first chain in @exm-mh-bernoulli.
+Flat stretches are runs of rejected candidates.
+
+::: {#fig-trace-plot}
+
+```{r}
+#| label: trace-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A jagged curve of the first 200 values of the chain against the
+#|   iteration number. It starts at 0.5 and then moves up and down between
+#|   about 0.45 and 0.73, with short flat stretches.
+# Uses `mh_draws` and `start_values`, made in _exm-mh-bernoulli.qmd.
+iteration_label <- "Iteration"
+success_label <- "Success probability"
+# nolint start: object_usage_linter.
+draw_count <- nrow(mh_draws)
+iteration_numbers <- seq_len(draw_count)
+mh_traces <- tidyr::expand_grid(
+  start = start_values,
+  iteration = iteration_numbers
+) |>
+  dplyr::mutate(probability = as.vector(mh_draws))
+# nolint end
+mh_traces |>
+  dplyr::filter(iteration <= 200, start == 0.5) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = iteration,
+    y = probability
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = iteration_label,
+    y = success_label
+  )
+```
+
+```{r}
+#| include: false
+shown_range <- mh_traces |>
+  dplyr::filter(iteration <= 200, start == 0.5) |>
+  dplyr::pull(probability) |>
+  range() |>
+  round(2)
+stopifnot(shown_range == c(0.45, 0.73))
+```
+
+The first 200 iterations of the chain that starts at 0.5.
+
+:::
+
+:::

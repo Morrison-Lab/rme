@@ -1,0 +1,10 @@
+The [Gibbs sampler](#def-gibbs-sampler) is a special case of the [Metropolis--Hastings algorithm](#def-mh), applied to one entry at a time.
+Its [proposal distribution](#def-proposal-distribution) is the [full conditional distribution](#def-full-conditional).
+With that proposal, the [acceptance ratio](#def-acceptance-ratio) is always 1,
+so every candidate is accepted
+[@dobson4e, {in Chapter 13, p. 293}].
+
+The sampler needs a way to draw from each full conditional distribution.
+JAGS ("Just Another Gibbs Sampler") <!-- check-avoided-words: allow: the word is part of the name of the software --> builds a Gibbs sampler from the description of a model.
+It chooses a sampling method for each full conditional distribution
+[@dobson4e, Chapter 13].
