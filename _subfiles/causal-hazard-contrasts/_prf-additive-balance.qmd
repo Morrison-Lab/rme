@@ -25,7 +25,8 @@ Then, for $a = 0$ and for $a = 1$,
 
 $$
 \ba
-\condPr{Z = z}{T \ge t, A = a}
+&\condPr{Z = z}{T \ge t, A = a}
+\\
 &= \frac{\condPr{Z = z}{A = a} \, \condPr{T \ge t}{A = a, Z = z}}
 {\sumto{k}{K} \condPr{Z = k}{A = a} \, \condPr{T \ge t}{A = a, Z = k}}
 \\ &\quad \text{(Bayes' theorem)}
@@ -44,11 +45,11 @@ $$
 \\
 &= \frac{\expf{-a \, \Psi(t)} \, \Prf{Z = z} \, \expf{-\Omega(t, z)}}
 {\expf{-a \, \Psi(t)} \, \sumto{k}{K} \Prf{Z = k} \, \expf{-\Omega(t, k)}}
-\\ &\quad \text{(factor out)}
+\\ &\quad \text{(factor } \expf{-a \, \Psi(t)} \text{ out of the sum)}
 \\
 &= \frac{\Prf{Z = z} \, \expf{-\Omega(t, z)}}
 {\sumto{k}{K} \Prf{Z = k} \, \expf{-\Omega(t, k)}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(divide top and bottom by } \expf{-a \, \Psi(t)} \text{)}
 \ea
 $$ {#eq-additive-balance-steps}
 

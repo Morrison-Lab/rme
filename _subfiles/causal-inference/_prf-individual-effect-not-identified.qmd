@@ -3,45 +3,47 @@ Let $d$ be any [real number](@mcs:def-real-numbers).
 By the [fundamental problem of causal inference](#def-fundamental-problem),
 at most one [potential outcome](#def-potential-outcomes) of unit $i$ is [observed](@sds:def-observation).
 
-**Unit $i$ was treated.**
-Then $\Outvar_i(1) = \Outvar_i$,
-and nothing restricts $\Outvar_i(0)$.
-One possible value is $\Outvar_i(0) = \Outvar_i - d$,
-which gives:
-$$
-\ba
-\tau_i
-&= \Outvar_i(1) - \Outvar_i(0)
-&& \text{(individual causal effect)} \\
-&= \Outvar_i - \Outvar_i(0)
-&& \text{(} \Outvar_i(1) = \Outvar_i \text{)} \\
-&= \Outvar_i - \devof{\Outvar_i}{d}
-&& \text{(chosen value of } \Outvar_i(0) \text{)} \\
-&= \Outvar_i - \Outvar_i + d
-&& \text{(distribute the minus sign)} \\
-&= d
-&& \text{(cancel } \Outvar_i \text{)}
-\ea
-$$ {#eq-effect-any-value-treated}
+- **If unit $i$ was [treated](@pds:def-exposure):**
+  the [observed outcome](#def-observed-outcome) is $\Outvar_i(1) = \Outvar_i$,
+  and nothing restricts $\Outvar_i(0)$.
+  One possible value is $\Outvar_i(0) = \Outvar_i - d$,
+  which gives:
 
-**Unit $i$ was not treated.**
-Then $\Outvar_i(0) = \Outvar_i$,
-and nothing restricts $\Outvar_i(1)$.
-One possible value is $\Outvar_i(1) = \Outvar_i + d$,
-which gives:
-$$
-\ba
-\tau_i
-&= \Outvar_i(1) - \Outvar_i(0)
-&& \text{(individual causal effect)} \\
-&= \Outvar_i(1) - \Outvar_i
-&& \text{(} \Outvar_i(0) = \Outvar_i \text{)} \\
-&= \paren{\Outvar_i + d} - \Outvar_i
-&& \text{(chosen value of } \Outvar_i(1) \text{)} \\
-&= d
-&& \text{(cancel } \Outvar_i \text{)}
-\ea
-$$ {#eq-effect-any-value-untreated}
+  $$
+  \ba
+  \tau_i
+  &= \Outvar_i(1) - \Outvar_i(0)
+  \\ &\quad \text{(individual causal effect)} \\
+  &= \Outvar_i - \Outvar_i(0)
+  \\ &\quad \text{(} \Outvar_i(1) = \Outvar_i \text{)} \\
+  &= \Outvar_i - \paren{\Outvar_i - d} % <!-- check-macro-expansions: allow: the chosen potential outcome is a number minus d, not a deviation -->
+  \\ &\quad \text{(chosen value of } \Outvar_i(0) \text{)} \\
+  &= \Outvar_i - \Outvar_i + d
+  \\ &\quad \text{(distribute the minus sign)} \\
+  &= d
+  \\ &\quad \text{(} \Outvar_i - \Outvar_i = 0 \text{)}
+  \ea
+  $$ {#eq-effect-any-value-treated}
+
+- **If unit $i$ was not treated:**
+  the observed outcome is $\Outvar_i(0) = \Outvar_i$,
+  and nothing restricts $\Outvar_i(1)$.
+  One possible value is $\Outvar_i(1) = \Outvar_i + d$,
+  which gives:
+
+  $$
+  \ba
+  \tau_i
+  &= \Outvar_i(1) - \Outvar_i(0)
+  \\ &\quad \text{(individual causal effect)} \\
+  &= \Outvar_i(1) - \Outvar_i
+  \\ &\quad \text{(} \Outvar_i(0) = \Outvar_i \text{)} \\
+  &= \paren{\Outvar_i + d} - \Outvar_i
+  \\ &\quad \text{(chosen value of } \Outvar_i(1) \text{)} \\
+  &= d
+  \\ &\quad \text{(} \Outvar_i - \Outvar_i = 0 \text{)}
+  \ea
+  $$ {#eq-effect-any-value-untreated}
 
 Whether or not unit $i$ was treated,
 its [observed outcome](#def-observed-outcome) is compatible with $\tau_i = d$.
