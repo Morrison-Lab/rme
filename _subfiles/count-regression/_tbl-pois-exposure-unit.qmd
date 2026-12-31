@@ -1,0 +1,21 @@
+:::{#tbl-pois-exposure-unit}
+
+```{r}
+#| code-fold: true
+list(
+  "Person-years" = doctors_adjusted,
+  "100,000 person-years" = doctors_per_100k
+) |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "unit") |>
+  dplyr::mutate(
+    value = sprintf("%.3f (%.3f)", estimate, std.error)
+  ) |>
+  tidyr::pivot_wider(id_cols = term, names_from = unit, values_from = value) |>
+  dplyr::rename(Term = term) |>
+  knitr::kable(align = "lrr")
+```
+
+[Estimated coefficients](@sds:def-estimate) (and [standard errors](@sds:def-estimated-standard-error)) of the age-adjusted model of coronary deaths, for two units of [exposure](@pds:def-exposure)
+
+:::

@@ -1,0 +1,51 @@
+:::{#thm-pois-exposure-unit}
+#### Changing the unit of exposure is a change to the intercept term only
+
+Suppose that we [fit](@sds:def-fitted-model) the [Poisson regression model](#def-poisson-reg) with an [intercept term](@mds:def-intercept-term)
+to [independent](@pds:def-indpt) [observations](@sds:def-observation) $(\outvar_\iobs, \vx_\iobs, t_\iobs)$, $\iobs = 1, \lds, \nobs$,
+with every [exposure](@pds:def-exposure) $t_\iobs$ positive,
+and with the [offset](@pds:def-offset) $\logf{t_\iobs}$.
+Let $\eb_0, \lds, \eb_p$ be [maximum likelihood estimates](@sds:def-mle) of the [coefficients](#def-linear-predictor) $\b_0, \lds, \b_p$.
+
+Now suppose that we record each exposure in a unit that is $c$ times as large, for a positive number $c$,
+so that $t_\iobs$ becomes $t_\iobs / c$.
+Maximum likelihood estimates $\est{\g}_0, \lds, \est{\g}_p$ for the new exposures are:
+
+$$
+\est{\g}_0 = \eb_0 + \logf{c}
+\quad \text{and} \quad
+\est{\g}_j = \eb_j \text{ for } j = 1, \lds, p
+$$ {#eq-pois-exposure-unit}
+:::
+
+::: proof
+First, we compare the two models.
+Give the old model any [coefficients](#def-linear-predictor) $\b_0, \lds, \b_p$,
+and give the new model the coefficients $\g_0 = \b_0 + \logf{c}$ and $\g_j = \b_j$ for $j = 1, \lds, p$.
+Then the two models have the same [mean](@pds:def-expectation) for every [observation](@sds:def-observation):
+
+$$
+\ba
+&\frac{t_\iobs}{c} \cd \expf{\g_0 + \sumto{j}{p} \g_j \predvar_{\iobs j}}
+\\ &= \frac{t_\iobs}{c} \cd \expf{\b_0 + \logf{c} + \sumto{j}{p} \b_j \predvar_{\iobs j}}
+\\ &\quad \text{(substitute the new coefficients)}
+\\ &= \frac{t_\iobs}{c} \cd \expf{\logf{c}} \cd \expf{\b_0 + \sumto{j}{p} \b_j \predvar_{\iobs j}}
+\\ &\quad \text{(exponential of a sum)}
+\\ &= \frac{t_\iobs}{c} \cd c \cd \expf{\b_0 + \sumto{j}{p} \b_j \predvar_{\iobs j}}
+\\ &\quad \text{(the exponential undoes the logarithm)}
+\\ &= t_\iobs \cd \expf{\b_0 + \sumto{j}{p} \b_j \predvar_{\iobs j}}
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-prf-pois-exposure-unit}
+
+Next, we compare the [likelihoods](@sds:def-lik).
+A [Poisson distribution](@pds:def-poisson) is determined by its mean,
+so the two models have the same likelihood.
+Every set of new coefficients $\g_0, \lds, \g_p$ comes from exactly one set of old ones,
+with $\b_0 = \g_0 - \logf{c}$.
+
+Finally, we compare the [maxima](@mds:def-maximum).
+The old coefficients $\eb_0, \lds, \eb_p$ give the old model its largest likelihood,
+so the matching new coefficients give the new model its largest likelihood.
+Those matching coefficients are the $\est{\g}_0, \lds, \est{\g}_p$ in @eq-pois-exposure-unit.
+:::
