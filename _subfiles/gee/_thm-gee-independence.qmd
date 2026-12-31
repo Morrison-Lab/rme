@@ -70,7 +70,7 @@ Finally, we multiply the three factors for cluster $i$:
 $$
 \ba
 &\bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vy_i}{\vm_i}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
-\\ &= \sumto{j}{\groupsize{i}} \paren{\deriv{\vb} \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\[1.5ex] &= \sumto{j}{\groupsize{i}} \paren{\deriv{\vb} \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(product with a diagonal matrix)}
 \\ &= \sumto{j}{\groupsize{i}} \vx_{ij} \mean_{ij} \paren{1 - \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(derivative of one mean)}
