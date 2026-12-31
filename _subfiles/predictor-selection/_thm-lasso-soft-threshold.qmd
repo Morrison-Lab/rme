@@ -1,22 +1,23 @@
 :::{#thm-lasso-soft-threshold}
 #### The LASSO with one predictor soft-thresholds
 
-Consider a Gaussian linear model with no intercept,
-one predictor $x$ scaled so that $\sumin x_i^2 = 1$,
-and error variance $\sigma^2 = 1$,
-so that the log-likelihood is
-$\llik(\beta) = c - \frac{1}{2} \sumin (y_i - x_i \beta)^2$
-for a constant $c$ that does not depend on $\beta$.
-Let $z \eqdef \sumin x_i y_i$,
-the [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) estimate of $\beta$ in this model.
-Then the LASSO estimate (@def-lasso) is
+Consider a [Gaussian linear model](#def-lm-general-form) with no [intercept term](@mds:def-intercept-term)
+and one [predictor](#def-predictors) $\predvar$.
+Suppose that $\predvar$ is scaled, with $\sumin \sqf{\predvar_i} = 1$,
+and that the [error variance](@lds:def-residual-variance) is $\varpar = 1$.
+The [log-likelihood](@sds:def-loglik) is then
+$\llikf{\regcoef} = c - \frac{1}{2} \sumin \sqf{\outvari - \predvar_i \regcoef}$
+for a constant $c$ that does not depend on $\regcoef$.
+Let $z \eqdef \sumin \predvar_i \outvari$,
+the [ordinary least squares estimate](@sds:def-ols) of $\regcoef$ in this model.
+Then the [LASSO estimate](#def-lasso) $\eb_{\regpar}$ is
 
 $$
-\eb_\lambda =
+\eb_{\regpar} =
 \begin{cases}
-z - \lambda & \text{if } z > \lambda \\
-0 & \text{if } \abs{z} \le \lambda \\
-z + \lambda & \text{if } z < -\lambda
+z - \regpar & \text{if } z > \regpar \\
+0 & \text{if } \abs{z} \le \regpar \\
+z + \regpar & \text{if } z < -\regpar
 \end{cases}
 $$ {#eq-lasso-soft-threshold}
 

@@ -1,57 +1,59 @@
 ::: proof
-Maximizing $\llik(\beta) - \lambda \abs{\beta}$
+Maximizing $\llikf{\regcoef} - \regpar \abs{\regcoef}$
 is the same as minimizing its negative with $c$ dropped.
 Expanding the sum of squares:
 
 $$
 \ba
-\frac{1}{2} \sumin (y_i - x_i \beta)^2 + \lambda \abs{\beta}
-&= \frac{1}{2} \sumin \paren{y_i^2 - 2 x_i y_i \beta + x_i^2 \beta^2} + \lambda \abs{\beta}
-&& \text{(expand the square)} \\
-&= \frac{1}{2} \sumin y_i^2 - \beta \sumin x_i y_i + \frac{\beta^2}{2} \sumin x_i^2 + \lambda \abs{\beta}
-&& \text{(distribute the sum over the terms)} \\
-&= \frac{1}{2} \sumin y_i^2 - z \beta + \frac{\beta^2}{2} + \lambda \abs{\beta}
-&& \text{(} z \eqdef \sumin x_i y_i \text{; } \sumin x_i^2 = 1 \text{)}
+& \frac{1}{2} \sumin \sqf{\outvari - \predvar_i \regcoef} + \regpar \abs{\regcoef}
+\\ &\quad = \frac{1}{2} \sumin \paren{\outvari^2 - 2 \predvar_i \outvari \regcoef + \sqf{\predvar_i} \regcoef^2} + \regpar \abs{\regcoef}
+\\ &\quad \quad \text{(expand the square)}
+\\ &\quad = \frac{1}{2} \sumin \outvari^2 - \regcoef \sumin \predvar_i \outvari + \frac{\regcoef^2}{2} \sumin \sqf{\predvar_i} + \regpar \abs{\regcoef}
+\\ &\quad \quad \text{(distribute the sum over the terms)}
+\\ &\quad = \frac{1}{2} \sumin \outvari^2 - z \regcoef + \frac{\regcoef^2}{2} \sumin \sqf{\predvar_i} + \regpar \abs{\regcoef}
+\\ &\quad \quad \text{(definition of } z \text{)}
+\\ &\quad = \frac{1}{2} \sumin \outvari^2 - z \regcoef + \frac{\regcoef^2}{2} + \regpar \abs{\regcoef}
+\\ &\quad \quad \text{(scaled predictor)}
 \ea
-$$
+$$ {#eq-lasso-soft-threshold-expand}
 
-The first term does not depend on $\beta$,
-so $\eb_\lambda$ minimizes
+The first term does not depend on $\regcoef$,
+so $\eb_{\regpar}$ [minimizes](@mds:def-minimum) the rest of @eq-lasso-soft-threshold-expand:
 
 $$
-f(\beta) \eqdef \frac{1}{2} \beta^2 - z \beta + \lambda \abs{\beta}
-$$
+\psi(\regcoef) = \frac{1}{2} \regcoef^2 - z \regcoef + \regpar \abs{\regcoef}
+$$ {#eq-lasso-soft-threshold-objective}
 
-The function $f$ is strictly convex
-(a strictly convex quadratic plus the convex function $\lambda \abs{\beta}$),
+The [function](@mcs:def-function) $\psi$ is [strictly convex](@mds:def-strictly-convex)
+(a strictly convex [quadratic](@mds:def-quadratic-polynomial) plus the [convex function](@mds:def-convex-function) $\regpar \abs{\regcoef}$),
 so it has exactly one minimizer.
-On each side of $0$, $f$ is a smooth quadratic:
+On each side of $0$, $\psi$ is a smooth quadratic:
 
 $$
 \ba
-f'(\beta) &= \beta - (z - \lambda)
-&& \text{for } \beta > 0
-&& \text{(} \abs{\beta} = \beta \text{)} \\
-f'(\beta) &= \beta - (z + \lambda)
-&& \text{for } \beta < 0
-&& \text{(} \abs{\beta} = -\beta \text{)}
+\psi'(\regcoef) &= \regcoef - (z - \regpar)
+&& \text{for } \regcoef > 0
+&& \text{(} \abs{\regcoef} = \regcoef \text{)} \\
+\psi'(\regcoef) &= \regcoef - (z + \regpar)
+&& \text{for } \regcoef < 0
+&& \text{(} \abs{\regcoef} = -\regcoef \text{)}
 \ea
-$$
+$$ {#eq-lasso-soft-threshold-derivative}
 
-- If $z > \lambda$,
-  then $z - \lambda > 0$ lies in the region $\beta > 0$,
-  and $f'(z - \lambda) = 0$ there,
-  so the unique minimizer is $\eb_\lambda = z - \lambda$.
-- If $z < -\lambda$,
-  then $z + \lambda < 0$ lies in the region $\beta < 0$,
-  and $f'(z + \lambda) = 0$ there,
-  so the unique minimizer is $\eb_\lambda = z + \lambda$.
-- If $\abs{z} \le \lambda$,
-  then $z - \lambda \le 0$ and $z + \lambda \ge 0$.
-  So $f'(\beta) = \beta - (z - \lambda) > 0$ for every $\beta > 0$,
-  and $f'(\beta) = \beta - (z + \lambda) < 0$ for every $\beta < 0$:
-  $f$ decreases up to $0$ and increases after it,
-  so the unique minimizer is $\eb_\lambda = 0$.
+- **If $z > \regpar$:**
+  the value $z - \regpar > 0$ lies in the region $\regcoef > 0$,
+  and $\psi'(z - \regpar) = 0$ there.
+  The unique minimizer is $\eb_{\regpar} = z - \regpar$.
+- **If $z < -\regpar$:**
+  the value $z + \regpar < 0$ lies in the region $\regcoef < 0$,
+  and $\psi'(z + \regpar) = 0$ there.
+  The unique minimizer is $\eb_{\regpar} = z + \regpar$.
+- **If $\abs{z} \le \regpar$:**
+  both $z - \regpar \le 0$ and $z + \regpar \ge 0$ hold.
+  - For every $\regcoef > 0$, $\psi'(\regcoef) = \regcoef - (z - \regpar)$ is positive.
+  - For every $\regcoef < 0$, $\psi'(\regcoef) = \regcoef - (z + \regpar)$ is negative.
+  - The function $\psi$ decreases up to $0$ and increases after it.
+    The unique minimizer is $\eb_{\regpar} = 0$.
 
 Together, these three cases give @eq-lasso-soft-threshold.
 :::
