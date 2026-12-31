@@ -106,13 +106,15 @@ $$
 $$ {#eq-prf-two-group-second-derivative}
 
 Let $\mean_{\cdot k}$ denote the [total](@mds:def-summation) mean of group $k$,
-which is positive because every $\mean_\iobs$ is positive:
+which is positive
+because every $\mean_\iobs$ is positive:
 
 $$
 \mean_{\cdot k} = \sumover{\iobs:\, \predvar_\iobs = k} \mean_\iobs
 $$ {#eq-prf-two-group-mean-totals}
 
-Because $\predvar_\iobs$ is 0 or 1, $\predvar_\iobs^2 = \predvar_\iobs$.
+Because $\predvar_\iobs$ is 0 or 1,
+$\predvar_\iobs^2 = \predvar_\iobs$.
 The [sums](@mds:def-summation) $\sumin \predvar_\iobs^2 \mean_\iobs$ and $\sumin \predvar_\iobs \mean_\iobs$ are both $\mean_{\cdot 1}$,
 and the sum $\sumin \mean_\iobs$ is $\mean_{\cdot 0} + \mean_{\cdot 1}$.
 The [Hessian](@vcods:def-hessian) of $\llik$ is:
@@ -150,11 +152,13 @@ $$
 \ea
 $$ {#eq-prf-two-group-quadratic-form}
 
-Both terms are at least zero, because $\mean_{\cdot 0}$ and $\mean_{\cdot 1}$ are positive.
+Both terms are at least zero,
+because $\mean_{\cdot 0}$ and $\mean_{\cdot 1}$ are positive.
 At least one term is positive when $\vec{v}$ is not the [zero vector](@lads:def-zero-vector):
 
 - **If $v_0 \ne 0$:** the first term is positive.
-- **If $v_0 = 0$ and $v_1 \ne 0$:** the second term is $\mean_{\cdot 1} v_1^2$, which is positive.
+- **If $v_0 = 0$ and $v_1 \ne 0$:** the second term is $\mean_{\cdot 1} v_1^2$,
+  which is positive.
 
 The quadratic form is positive in both cases, <!-- check-term-links: allow: the cases are the two bullets, not people with an outcome -->
 so $-\hessian$ [is positive definite](@lads:def-positive-definite) at every $(\b_0, \b_1)$.
