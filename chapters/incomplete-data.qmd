@@ -229,6 +229,14 @@ so their overall mean can be wrong when every group mean is right
 
 {{< include _subfiles/incomplete-data/_exm-cc-mean-bias.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_cor-cc-mean-bias-mar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-cc-mean-bias-mar.qmd >}}
+
 # Checking the mechanism {#sec-checking-the-mechanism}
 
 The recorded [data](@sds:def-data-set) can rule out some [mechanisms](#def-missing-data-mechanism).

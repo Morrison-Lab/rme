@@ -1,0 +1,27 @@
+:::{#exm-cc-mean-bias-mar}
+#### The bias from the two baseline groups
+
+<!-- no-figure: the example computes one number from three others -->
+
+Under the [mechanism](#def-missing-data-mechanism) of @exm-mar,
+the chance of a [complete case](#def-complete-case) depends only on the baseline group. <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+The next chunk replaces each woman's year 1 LDL by the mean of her group.
+
+```{r}
+#| label: cc-mean-bias-mar
+#| code-fold: show
+group_mean <- ave(hers_ldl$LDL1, hers_ldl$high_ldl)
+cov_group <- mean(group_mean * pr_mar) - mean(group_mean) * mean(pr_mar)
+bias_from_groups <- cov_group / mean(pr_mar)
+stopifnot(abs(bias_from_groups - bias_from_covariance) < 1e-8)
+bias_from_groups
+```
+
+This [bias](@sds:def-bias) is the same number as in @exm-cc-mean-bias,
+as @cor-cc-mean-bias-mar says.
+It is negative
+because the group with the larger mean has the smaller chance of a complete case.
+If the two groups had the same mean,
+or the same chance of a complete case,
+the [covariance](@pds:def-cov) and the bias would be 0.
+:::

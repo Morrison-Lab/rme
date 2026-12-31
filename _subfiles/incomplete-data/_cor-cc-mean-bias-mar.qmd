@@ -1,0 +1,36 @@
+:::{#cor-cc-mean-bias-mar}
+#### When completeness depends only on the predictors, the bias is a covariance of two conditional means
+
+In the setting of @thm-cc-mean-bias,
+suppose that $C$ and the [outcome](#def-outcome) $\Outvar$ are [conditionally independent given](@pds:def-cind) the [predictors](#def-predictors) $\Predvar$.
+Then the [bias](@sds:def-bias) of the complete-case mean depends on the [covariance](@pds:def-cov)
+between the conditional mean of the outcome, $\condE{\Outvar}{\Predvar}$,
+and the [conditional probability](@pds:def-conditional-prob) of a [complete case](#def-complete-case), $\condPr{C = 1}{\Predvar}$:
+
+$$
+\condE{\Outvar}{C = 1} - \E{\Outvar} = \frac{\Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}}{\Prf{C = 1}}
+$$ {#eq-cc-mean-bias-mar}
+
+:::
+
+::: proof
+
+The [law of total covariance](@pds:thm-total-cov) splits the covariance in @eq-cc-mean-bias:
+
+$$
+\ba
+\Covs{\Outvar}{C}
+&= \E{\condCov{\Outvar}{C}{\Predvar}} + \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(law of total covariance)}
+\\ &= \E{0} + \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(conditional independence)}
+\\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(add 0)}
+\\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}
+\\ &\quad \text{(mean of an indicator)}
+\ea
+$$ {#eq-cc-mean-bias-mar-steps}
+
+Substitute the last line into @eq-cc-mean-bias.
+
+:::
