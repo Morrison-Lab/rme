@@ -15,13 +15,13 @@ $$
 \ba
 \condPr{A_i}{N_4 = 1,\, \risksetf{4}}
 &= \frac{\condPr{A_i \cap \set{N_4 = 1}}{\risksetf{4}}}{\condPr{N_4 = 1}{\risksetf{4}}}
-&& \text{(divide by the "whether" factor)}
+\\ &\quad \text{(divide by the "whether" factor)}
 \\
 &\approx \frac{0.10}{0.30}
-&& \text{(substitute the values)}
+\\ &\quad \text{(substitute the values)}
 \\
 &= \frac{1}{3}
-&& \text{(simplify)}
+\\ &\quad \text{(simplify)}
 \ea
 $$ {#eq-exm-ph-chain-rule}
 

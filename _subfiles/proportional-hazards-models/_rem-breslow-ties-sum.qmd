@@ -2,12 +2,18 @@
 #### Breslow's partial likelihood merges tied subjects into one
 
 The [numerator](@mds:def-numerator) in @eq-breslow-ties is also the [risk score](#def-risk-score) of one artificial subject,
-whose [covariates](@sds:def-covariate) are the [sums](@mds:def-summation) $\vec{s}_i = \sum_{j \in D_i} \vx_j$ over the tied subjects:
+whose [covariates](@sds:def-covariate) are the [sums](@mds:def-summation) $\vec{s}_i = \sumover{j \in D_i} \vx_j$ over the tied subjects:
 
 $$
-\prod_{j \in D_i} \expf{\tprod{\vx_j}{\vb}}
-= \expf{\sum_{j \in D_i} \tprod{\vx_j}{\vb}}
-= \expf{\tprod{\vec{s}_i}{\vb}}
+\ba
+\prodover{j \in D_i} \expf{\tprod{\vx_j}{\vb}}
+&= \expf{\sumover{j \in D_i} \tprod{\vx_j}{\vb}}
+\\ &\quad \text{(multiply the exponentials)}
+\\ &= \expf{\tprod{\paren{\sumover{j \in D_i} \vx_j}}{\vb}}
+\\ &\quad \text{(factor out the coefficients)}
+\\ &= \expf{\tprod{\vec{s}_i}{\vb}}
+\\ &\quad \text{(definition of } \vec{s}_i \text{)}
+\ea
 $$ {#eq-breslow-ties-sum}
 
 :::
