@@ -1,0 +1,56 @@
+:::{#exm-c-statistic-auc}
+#### The area under the ROC curve of the model with age alone
+
+The model in @exm-c-statistic gives men of the same age the same [predicted probability](@sds:def-predicted-probability).
+@fig-c-statistic-auc shows its [ROC curve](@lds:def-roc-curve),
+with one point for each age.
+
+::::{#fig-c-statistic-auc}
+
+```{r}
+#| label: c-statistic-auc
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Sensitivity against one minus specificity for the model with age alone.
+#|   The curve rises from the bottom left corner to the top right corner in
+#|   about twenty straight pieces and lies above a dashed diagonal line. The
+#|   region under the curve is shaded.
+roc_points <- rmb::wcgs |>
+  dplyr::summarize(
+    events = sum(chd69 == 1),
+    others = sum(chd69 == 0),
+    .by = age
+  ) |>
+  dplyr::arrange(-age) |>
+  dplyr::mutate(
+    width = others / sum(others),
+    rise = events / sum(events),
+    one_minus_specificity = cumsum(width),
+    sensitivity = cumsum(rise),
+    area = width * (sensitivity - rise / 2)
+  )
+auc_age <- sum(roc_points$area)
+stopifnot(abs(auc_age - c_age) < 1e-8)
+roc_points |>
+  tibble::add_row(one_minus_specificity = 0, sensitivity = 0, .before = 1) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = one_minus_specificity, y = sensitivity) +
+  ggplot2::geom_area(fill = "#1F82C0", alpha = 0.2) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "One minus specificity", y = "Sensitivity")
+```
+
+ROC curve of a [logistic regression model](#def-logistic-regression) for coronary heart disease with age as its only [predictor](#def-predictors).
+The dashed line is the curve of a model that cannot tell the two groups apart.
+
+::::
+
+The shaded area is the [sum](@mds:def-summation) of the areas of the trapezoids under the pieces of the curve,
+`r sprintf("%.3f", auc_age)`.
+It is the same number as the [C-statistic](#def-c-statistic) in @exm-c-statistic,
+as @thm-c-statistic-auc says.
+:::
