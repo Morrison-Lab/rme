@@ -9,7 +9,7 @@ and let $S_i$ be the [risk-set score total](#def-ph-risk-set-score).
 $$
 \Lik^*_{\text{Breslow}}(\vb) \eqdef
 \prodto{i}{K}
-\frac{\prod_{j \in D_i} \red{\hazfactor(\vx_j)}}{\paren{\red{S_i}}^{d_i}}
+\frac{\prodover{j \in D_i} \red{\hazfactor(\vx_j)}}{\paren{\red{S_i}}^{d_i}}
 $$ {#eq-breslow-ties}
 
 :::

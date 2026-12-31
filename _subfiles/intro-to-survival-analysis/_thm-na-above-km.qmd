@@ -28,7 +28,7 @@ No factor is negative, because $\ehaz_i \le 1$,
 so the product keeps the direction of the inequality:
 
 $$
-\prod_{t_i \le t}\expf{-\ehaz_i} \ge \prod_{t_i \le t}\paren{1 - \ehaz_i} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\prodover{t_i \le t}\expf{-\ehaz_i} \ge \prodover{t_i \le t}\paren{1 - \ehaz_i} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-na-km-product-order}
 
 The left side is $\esnaaf{t}$, according to @thm-na-surv-product.

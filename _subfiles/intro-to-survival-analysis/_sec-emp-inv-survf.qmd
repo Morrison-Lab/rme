@@ -27,7 +27,7 @@ at which the estimated survival probability has dropped to or below $p$.
 
 $$
 \eskm^{-1}(p)
-= \inf\cb{t \ge 0 : \prod_{t_i \le t}\paren{1 - \frac{d_i}{r_i}} \le p} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+= \inf\cb{t \ge 0 : \prodover{t_i \le t}\paren{1 - \frac{d_i}{r_i}} \le p} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
 $$ {#eq-km-inv-surv-fn}
 
 - **If $\esurv(t)$ is the [Nelson-Aalen estimate](#def-na-surv-est):** we substitute $\esnaaf{t} = \expf{-\ecuhaz_{NA}(t)}$:

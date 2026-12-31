@@ -10,10 +10,10 @@ with the [fraction](@mds:def-fraction) of the $r_k$ people [at risk](#def-number
 $$
 \ba
 \eskmf{t}
-&= \prod_{\set{k:\ t_k \le t}} \est{\cs}_k
+&= \prodover{\set{k:\ t_k \le t}} \est{\cs}_k
 && \text{(estimate each factor)}
 \\
-&= \prod_{\set{k:\ t_k \le t}} \frac{r_k - d_k}{r_k} % <!-- check-macro-expansions: allow: d_k counts events here -->
+&= \prodover{\set{k:\ t_k \le t}} \frac{r_k - d_k}{r_k} % <!-- check-macro-expansions: allow: d_k counts events here -->
 && \text{(} d_k \text{ of the } r_k \text{ people have the event)}
 \ea
 $$ {#eq-km-from-product}
