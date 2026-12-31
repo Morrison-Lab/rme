@@ -20,11 +20,11 @@ $$
 \ba
 \xi(\prob_2,\prob_1)
 &= \rho(\prob_2,\prob_1) - 1
-&& \text{(risk ratio minus 1)}
+\\ &\quad \text{(risk ratio minus 1)}
 \\ &= \inv{\rho(\prob_1,\prob_2)} - 1
-&& \text{(risk ratio with the reference switched)}
+\\ &\quad \text{(risk ratio with the reference switched)}
 \\ &= \invp{\xi(\prob_1,\prob_2) + 1} - 1
-&& \text{(substitute for the risk ratio)}
+\\ &\quad \text{(substitute for the risk ratio)}
 \ea
 $$ {#eq-rrd-switch-ref-steps}
 

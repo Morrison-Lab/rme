@@ -22,15 +22,15 @@ $$
 \ba
 \invoddsf{\oddsf{\prob}}
 &= \invoddsf{\odds}
-&& \text{(substitute } \odds = \oddsf{\prob} \text{)}
+\\ &\quad \text{(substitute } \odds = \oddsf{\prob} \text{)}
 \\
 &= \frac
 {\odds}
 {1 + \odds}
-&& \text{(definition of the inverse-odds function)}
+\\ &\quad \text{(definition of the inverse-odds function)}
 \\
 &= \prob
-&& \text{(probability as a function of odds)}
+\\ &\quad \text{(probability as a function of odds)}
 \ea
 $$ {#eq-invodds-of-odds}
 
@@ -40,28 +40,28 @@ $$
 \ba
 \oddsf{\invoddsf{\odds}}
 &= \frac{\invoddsf{\odds}}{1 - \invoddsf{\odds}}
-&& \text{(definition of the odds function)}
+\\ &\quad \text{(definition of the odds function)}
 \\
 &= \frac{\frac{\odds}{1 + \odds}}{1 - \frac{\odds}{1 + \odds}}
-&& \text{(definition of the inverse-odds function)}
+\\ &\quad \text{(definition of the inverse-odds function)}
 \\
 &= \frac{\frac{\odds}{1 + \odds}}{\frac{1 + \odds}{1 + \odds} - \frac{\odds}{1 + \odds}}
-&& \text{(write 1 over the common denominator)}
+\\ &\quad \text{(write 1 over the common denominator)}
 \\
 &= \frac{\frac{\odds}{1 + \odds}}{\frac{(1 + \odds) - \odds}{1 + \odds}}
-&& \text{(subtract the fractions)}
+\\ &\quad \text{(subtract the fractions)}
 \\
 &= \frac{\frac{\odds}{1 + \odds}}{\frac{1}{1 + \odds}}
-&& \text{(} \odds - \odds = 0 \text{)}
+\\ &\quad \text{(} \odds - \odds = 0 \text{)}
 \\
 &= \frac{\odds}{1 + \odds} \cdot (1 + \odds)
-&& \text{(divide by a fraction)}
+\\ &\quad \text{(divide by a fraction)}
 \\
 &= \frac{\odds \cdot (1 + \odds)}{1 + \odds}
-&& \text{(multiply the numerators)}
+\\ &\quad \text{(multiply the numerators)}
 \\
 &= \odds
-&& \text{(divide top and bottom by } 1 + \odds \text{)}
+\\ &\quad \text{(divide top and bottom by } 1 + \odds \text{)}
 \ea
 $$ {#eq-odds-of-invodds}
 
