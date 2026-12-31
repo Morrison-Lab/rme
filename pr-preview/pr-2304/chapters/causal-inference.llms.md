@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-31: 14:37:37 (UTC)
+Last modified: 2026-12-31: 15:13:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2585,7 +2585,7 @@ G-computation is model-based: it relies on the regression model being correctly 
 G-computation is easily generalized to:
 
 - Binary outcomes (using [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression))
-- Survival outcomes (using [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) or [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) models)
+- [Survival outcomes](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) (using [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) or [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) models)
 - Multiple treatments or treatment levels
 
 ## 5.2 Regression adjustment in linear models
@@ -3025,7 +3025,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > bmi_reliability <- bmi_var / bmi_noisy_var
 > ```
 >
-> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 5.9](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 5.8](#fig-reliability-ratio) shows [Equation 5.24](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI.
+> The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of true BMI is 26.43 and the variance of measured BMI in [Example 5.9](#exm-classical-error) is 48.86, so the [reliability ratio](#def-reliability-ratio) is $26.43 / 48.86 = 0.541$. [Figure 5.8](#fig-reliability-ratio) shows [Equation 5.24](#eq-reliability-ratio-error) for other sizes of error. Its value at a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of 5 is 0.514, because the simulated errors have a variance slightly different from 25 and are not exactly [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with BMI.
 >
 > > **NOTE:**
 > >
@@ -3058,7 +3058,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> *Proof*. Adding $U$ to $X$ does not change the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) with $Y$:
+> *Proof*. Adding $U$ to $X$ does not change the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) with $Y$:
 >
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(W, Y\right)\mathclose{}}
@@ -3085,7 +3085,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 >
 > **Example 5.12 (Predicting and correcting the flatter slope)** By [Lemma 5.1](#lem-reliability-ratio), the [reliability ratio](#def-reliability-ratio) is at most 1, so classical error moves the [slope](#def-population-slope) toward 0.
 >
-> The reliability ratio of measured BMI is 0.541 ([Example 5.11](#exm-reliability-ratio)), so [Theorem 5.5](#thm-regression-dilution) gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI. The simulated [slope](#def-population-slope) is 0.260, which differs slightly because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
+> The reliability ratio of measured BMI is 0.541 ([Example 5.11](#exm-reliability-ratio)), so [Theorem 5.5](#thm-regression-dilution) gives a [slope of](#def-population-slope) $0.541 \times 0.488 = 0.264$ for measured BMI. The simulated [slope](#def-population-slope) is 0.260, which differs slightly because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with BMI and glucose.
 >
 > A study that knew only the measured values and the reliability ratio could correct its slope by dividing: $0.260 / 0.541 = 0.481$, close to the slope of 0.488 for true BMI. [Figure 5.9](#fig-regression-dilution-factor) repeats the comparison with new simulated errors of different sizes.
 >
@@ -3198,7 +3198,7 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 
 > **NOTE:**
 >
-> **Theorem 5.7 (The correlation between repeated measurements equals the reliability ratio)** Let $W_1 = X+ U_1$ and $W_2 = X+ U_2$ be two measurements of the same variable $X$ with [classical measurement error](#def-classical-error). If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), then the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one:
+> **Theorem 5.7 (The correlation between repeated measurements equals the reliability ratio)** Let $W_1 = X+ U_1$ and $W_2 = X+ U_2$ be two measurements of the same variable $X$ with [classical measurement error](#def-classical-error). If $U_1$ and $U_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other and have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), then the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between the two measurements is equal to the [reliability ratio](#def-reliability-ratio) of each one:
 >
 > $${\operatorname{Cor}\mathopen{}\left(W_1, W_2\right)\mathclose{}} = \lambda \tag{5.31}$$
 

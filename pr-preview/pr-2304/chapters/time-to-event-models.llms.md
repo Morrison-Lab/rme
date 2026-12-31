@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:37:37 (UTC)
+Last modified: 2026-12-31: 15:13:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -107,7 +107,7 @@ legend_text_size <- 9
 run_graphs <- TRUE
 ```
 
-In many health sciences applications, [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are *incompletely observed*. For example, if we are studying whether cancer patients experience a relapse after an initial remission, we may not be able to follow patients to the end of their lives; instead, we may only know whether each patient has relapsed before the end of the study. If a patient has not relapsed by that point, we might not know if they will relapse at some other date or if they will stay cancer-free for the rest of their lives. [^1] Their recurrence status at end-of-life is *missing data*. If some study participants withdraw from a study before the scheduled end date, additional missing data arise. Standard [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) cannot handle such [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) data directly without introducing [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
+In many health sciences applications, [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are *incompletely observed*. For example, if we are studying whether cancer patients experience a relapse after an initial remission, we may not be able to follow patients to the end of their lives. Instead, we may only know whether each patient has relapsed before the end of the study. If a patient has not relapsed by that point, we might not know if they will relapse at some other date or if they will stay cancer-free for the rest of their lives. [^1] Their recurrence status at end-of-life is *missing data*. If some study participants withdraw from a study before the scheduled end date, additional missing data arise. Standard [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) cannot handle such [right-censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) data directly without introducing [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
 However, these outcome observations are not *entirely* missing. We know that those patients stayed relapse-free *at least* until the time point when they were last observed. If we also know the *time-to-event* for participants who experienced events while under study, we can analyze the *time-to-event-or-study-exit* alongside an event indicator using *survival analysis*. The survival analysis framework provides the foundation for the topics covered in this module.
 

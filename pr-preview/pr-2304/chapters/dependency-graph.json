@@ -292,86 +292,6 @@
    "url": "https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path"
   },
   {
-   "id": "mds/algebra-sums#def-denominator",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-denominator",
-   "kind": "def",
-   "title": "denominator",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
-  },
-  {
-   "id": "mds/algebra-sums#def-numerator",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-numerator",
-   "kind": "def",
-   "title": "numerator",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
-  },
-  {
-   "id": "mds/algebra-sums#def-ratio",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-ratio",
-   "kind": "def",
-   "title": "ratio",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
-  },
-  {
-   "id": "mds/calculus-integration#def-riemann-integral",
-   "site": "mds",
-   "page": "calculus-integration",
-   "div": "def-riemann-integral",
-   "kind": "def",
-   "title": "riemann integral",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-linear-combination",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-linear-combination",
-   "kind": "def",
-   "title": "linear combination",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
-   "id": "pds/expectation#def-expectation",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-expectation",
-   "kind": "def",
-   "title": "expectation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
-  },
-  {
-   "id": "pds/independence#def-indpt",
-   "site": "pds",
-   "page": "independence",
-   "div": "def-indpt",
-   "kind": "def",
-   "title": "indpt",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
-  },
-  {
-   "id": "pds/random-variables#def-discrete-hazard",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-discrete-hazard",
-   "kind": "def",
-   "title": "discrete hazard",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard"
-  },
-  {
    "id": "pds/random-variables#def-random-variable",
    "site": "pds",
    "page": "random-variables",
@@ -390,36 +310,6 @@
    "title": "correlation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation"
-  },
-  {
-   "id": "pds/variance-covariance#def-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-cov",
-   "kind": "def",
-   "title": "cov",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
-  },
-  {
-   "id": "pds/variance-covariance#def-sd",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-sd",
-   "kind": "def",
-   "title": "sd",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-sd"
-  },
-  {
-   "id": "pds/variance-covariance#def-variance",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-variance",
-   "kind": "def",
-   "title": "variance",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
   },
   {
    "id": "rme/Intro-to-GLMs#def-causal-inference",
@@ -8972,56 +8862,6 @@
    "position": 9
   },
   {
-   "id": "sds/correlation-regression#def-r-squared",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-r-squared",
-   "kind": "def",
-   "title": "r squared",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"
-  },
-  {
-   "id": "sds/estimation#def-estimate",
-   "site": "sds",
-   "page": "estimation",
-   "div": "def-estimate",
-   "kind": "def",
-   "title": "estimate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimate"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-observation",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-observation",
-   "kind": "def",
-   "title": "observation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-sample",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-sample",
-   "kind": "def",
-   "title": "sample",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-sample-mean",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-sample-mean",
-   "kind": "def",
-   "title": "sample mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean"
-  },
-  {
    "id": "sds/exponential-families#def-glm-deviance",
    "site": "sds",
    "page": "exponential-families",
@@ -9030,56 +8870,6 @@
    "title": "glm deviance",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance"
-  },
-  {
-   "id": "sds/exponential-families#def-glm-null-deviance",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-glm-null-deviance",
-   "kind": "def",
-   "title": "glm null deviance",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance"
-  },
-  {
-   "id": "sds/logistic-inference#def-covariate-pattern",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-covariate-pattern",
-   "kind": "def",
-   "title": "covariate pattern",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern"
-  },
-  {
-   "id": "sds/logistic-inference#def-replicates",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-replicates",
-   "kind": "def",
-   "title": "replicates",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates"
-  },
-  {
-   "id": "sds/model-validation#def-data-set",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-data-set",
-   "kind": "def",
-   "title": "data set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-data-set"
-  },
-  {
-   "id": "sds/model-validation#def-fitted-model",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-fitted-model",
-   "kind": "def",
-   "title": "fitted model",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model"
   },
   {
    "id": "sds/model-validation#def-leverage",
@@ -9436,14 +9226,6 @@
   [
    "rme/additive-hazards-models#def-additive-haz",
    "rme/intro-to-survival-analysis#def-hazard"
-  ],
-  [
-   "rme/additive-hazards-models#def-cumulative-coef",
-   "mds/calculus-integration#def-riemann-integral"
-  ],
-  [
-   "rme/additive-hazards-models#def-cumulative-coef",
-   "mds/linear-algebra-vectors#def-linear-combination"
   ],
   [
    "rme/additive-hazards-models#def-cumulative-coef",
@@ -10862,14 +10644,6 @@
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
-   "rme/causal-inference#def-classical-error",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/causal-inference#def-classical-error",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "rme/causal-inference#def-collider",
    "cie/causal-diagrams#def-path"
   ],
@@ -11078,10 +10852,6 @@
    "rme/causal-inference#def-population-slope"
   ],
   [
-   "rme/causal-inference#def-reliability-ratio",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
    "rme/causal-inference#def-unconditional-exchangeability",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -11092,26 +10862,6 @@
   [
    "rme/causal-inference#def-unconditional-exchangeability",
    "rme/causal-inference#def-potential-outcomes"
-  ],
-  [
-   "rme/causal-inference#lem-reliability-ratio",
-   "mds/algebra-sums#def-denominator"
-  ],
-  [
-   "rme/causal-inference#lem-reliability-ratio",
-   "mds/algebra-sums#def-numerator"
-  ],
-  [
-   "rme/causal-inference#lem-reliability-ratio",
-   "mds/algebra-sums#def-ratio"
-  ],
-  [
-   "rme/causal-inference#lem-reliability-ratio",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/causal-inference#lem-reliability-ratio",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "rme/causal-inference#lem-reliability-ratio",
@@ -11403,18 +11153,6 @@
   ],
   [
    "rme/causal-inference#thm-regression-dilution",
-   "mds/algebra-sums#def-denominator"
-  ],
-  [
-   "rme/causal-inference#thm-regression-dilution",
-   "pds/variance-covariance#def-cov"
-  ],
-  [
-   "rme/causal-inference#thm-regression-dilution",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "rme/causal-inference#thm-regression-dilution",
    "rme/Intro-to-GLMs#def-outcome"
   ],
   [
@@ -11428,18 +11166,6 @@
   [
    "rme/causal-inference#thm-regression-dilution",
    "rme/causal-inference#def-reliability-ratio"
-  ],
-  [
-   "rme/causal-inference#thm-reliability-correlation",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "rme/causal-inference#thm-reliability-correlation",
-   "pds/variance-covariance#def-correlation"
-  ],
-  [
-   "rme/causal-inference#thm-reliability-correlation",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "rme/causal-inference#thm-reliability-correlation",
@@ -11472,10 +11198,6 @@
   [
    "rme/causal-inference#thm-standardization",
    "rme/odds-ratio-alternatives#def-potential-mean"
-  ],
-  [
-   "rme/common-mistakes#def-equation-cascade",
-   "sds/model-validation#def-data-set"
   ],
   [
    "rme/count-regression#cor-pois-fitted-group-totals",
@@ -12922,14 +12644,6 @@
    "rme/independence-diagnostics#def-breusch-godfrey-regression"
   ],
   [
-   "rme/independence-diagnostics#def-breusch-godfrey-diagnostic",
-   "sds/correlation-regression#def-r-squared"
-  ],
-  [
-   "rme/independence-diagnostics#def-breusch-godfrey-diagnostic",
-   "sds/exploratory-descriptive#def-sample"
-  ],
-  [
    "rme/independence-diagnostics#def-breusch-godfrey-regression",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -13158,24 +12872,12 @@
    "rme/intro-multilevel-models#def-one-way-re"
   ],
   [
-   "rme/intro-multilevel-models#def-random-effect",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
    "rme/intro-multilevel-models#def-random-intercept-logistic",
    "rme/Intro-to-GLMs#def-predictors"
   ],
   [
    "rme/intro-multilevel-models#def-random-intercept-logistic",
    "rme/intro-multilevel-models#def-glmm"
-  ],
-  [
-   "rme/intro-multilevel-models#def-shrinkage",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/intro-multilevel-models#def-shrinkage",
-   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "rme/intro-multilevel-models#def-variance-components",
@@ -13470,10 +13172,6 @@
    "rme/intro-to-survival-analysis#def-hazard"
   ],
   [
-   "rme/intro-to-survival-analysis#def-discrete-haz-risk",
-   "pds/random-variables#def-discrete-hazard"
-  ],
-  [
    "rme/intro-to-survival-analysis#def-discrete-risk",
    "rme/Intro-to-GLMs#def-outcome-event"
   ],
@@ -13484,10 +13182,6 @@
   [
    "rme/intro-to-survival-analysis#def-hazard-ratio",
    "rme/intro-to-survival-analysis#def-hazard"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-hazard-ratio",
-   "sds/logistic-inference#def-covariate-pattern"
   ],
   [
    "rme/intro-to-survival-analysis#def-incidence-rate",
@@ -13823,23 +13517,7 @@
   ],
   [
    "rme/linear-model-diagnostics#def-external-stred",
-   "pds/variance-covariance#def-sd"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
    "rme/linear-model-diagnostics#def-resid-fitted"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/model-validation#def-fitted-model"
   ],
   [
    "rme/linear-model-diagnostics#def-fligner-killeen-test",
@@ -14178,10 +13856,6 @@
    "rme/linear-models-fit-and-selection#def-null-model"
   ],
   [
-   "rme/linear-models-fit-and-selection#def-null-deviance",
-   "sds/exponential-families#def-glm-null-deviance"
-  ],
-  [
    "rme/linear-models-fit-and-selection#def-null-model",
    "rme/Intro-to-GLMs#def-regression-model"
   ],
@@ -14208,18 +13882,6 @@
   [
    "rme/linear-models-fit-and-selection#def-reduced-model",
    "rme/Linear-models-overview#def-lm-general-form"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/logistic-inference#def-replicates"
   ],
   [
    "rme/linear-models-fit-and-selection#def-saturated-model",
@@ -17260,10 +16922,6 @@
   [
    "rme/proportional-hazards-models#def-risk-score",
    "rme/proportional-hazards-models#def-ph-model"
-  ],
-  [
-   "rme/proportional-hazards-models#def-rmst",
-   "pds/expectation#def-expectation"
   ],
   [
    "rme/proportional-hazards-models#lem-diffloghaz-ph",

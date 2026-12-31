@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:37:37 (UTC)
+Last modified: 2026-12-31: 15:13:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1826,12 +1826,14 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &\quad \text{(add the two equal terms)}
 > \\ &= 2 \mathopen{}\left(1 - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}
 > - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
-> \\ &\quad \text{(subtract from 0)}
+> \\ &\quad \text{(0 minus a number is its negative)}
 > \\ &= 2 \mathopen{}\left(\frac{1 + \text{e}^{\beta}}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}
 > - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
 > \\ &\quad \text{(write 1 with the shared denominator)}
-> \\ &= \frac{2}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &= 2 \cdot\frac{1}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
 > \\ &\quad \text{(subtract the numerators)}
+> \\ &= \frac{2}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &\quad \text{(multiply by 2)}
 > \end{aligned}
 > \tag{2.10}$$
 >

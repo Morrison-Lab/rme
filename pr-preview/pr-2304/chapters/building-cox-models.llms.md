@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:37:37 (UTC)
+Last modified: 2026-12-31: 15:13:58 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -548,10 +548,10 @@ $${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T \mid\mathord{\smash[b]{\
 
 ### 1.4.4 Wide prediction intervals
 
-The nature of time-to-event data results in very wide [prediction intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval):
+The nature of time-to-event data results in very wide [prediction intervals](https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval):
 
 - Suppose a cancer patient is predicted to have a mean lifetime of 5 years after diagnosis and suppose the distribution is [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
-- If we want a 95% interval for survival, the lower end is at the 0.025 [percentage point](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of the exponential which is `qexp(.025, rate = 1/5)` = 0.126589 years, or 1/40 of the mean lifetime.
+- If we want a 95% interval for survival, the lower end is at the 0.025 [percentage point](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the exponential which is `qexp(.025, rate = 1/5)` = 0.126589 years, or 1/40 of the mean lifetime.
 - The upper end is at the 0.975 point which is `qexp(.975, rate = 1/5)` = 18.444397 years, or 3.7 times the mean lifetime.
 - Saying that the survival time is somewhere between 6 weeks and 18 years does not seem very useful, but it may be the best we can do.
 - For survival analysis, something is like a residual if it is small when the model is accurate or if the accumulation of them is in some way minimized by the estimation algorithm, but there is no exact equivalence to linear regression residuals.
@@ -934,7 +934,7 @@ Intuitively, $r^S_{ik}$ measures how unusual subject $i$’s covariate value is,
 
 [Theorem 1.2](#thm-scaled-schoenfeld) is the reason that we plot [scaled Schoenfeld residuals](#def-scaled-schoenfeld) against time. A smooth curve through them [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) at each time. If the [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) holds, the curve should be close to a horizontal line. A trend in the curve makes us doubt the assumption.
 
-We can test for such a trend with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time. The default in [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) uses the [KM survival curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) as a transform, which handles censoring better than raw ranks. The [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) function implements a score test proposed in Grambsch and Therneau [\[3\]](#ref-grambsch1994proportional).
+We can test for such a trend with the [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between Schoenfeld residuals and a function of time. The default in [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) uses the [KM survival curve](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) as a transform, which handles censoring better than raw ranks. The [`cox.zph()`](https://rdrr.io/pkg/survival/man/cox.zph.html) function implements a score test proposed in Grambsch and Therneau [\[3\]](#ref-grambsch1994proportional).
 
 Show R code
 
@@ -3957,7 +3957,7 @@ bmt_coxph_TV2 |> summary()
 - Sometimes an appropriate analysis requires consideration of recurrent events.
 - A patient with arthritis may have more than one flareup. The same is true of many recurring-remitting diseases.
 - In this case, we have more than one line in the data frame, but each line may have an event.
-- We have to use a “robust” [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) to account for [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of time-to-events within a patient.
+- We have to use a “robust” [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) to account for [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of time-to-events within a patient.
 
 ### 1.11.1 Bladder Cancer Data Set
 
