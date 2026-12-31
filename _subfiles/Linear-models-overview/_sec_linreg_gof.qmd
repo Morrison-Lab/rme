@@ -100,9 +100,18 @@ BIC(bw_lm2)
 -   To compare models, calculate the criterion for each model and
     choose the model with the **smallest value**.
 
--   Differences of less than 2 units are generally considered negligible;
-    differences greater than 10 are considered strong evidence in favor
-    of the lower-criterion model.
+-   A common guideline for [AIC](@sds:def-aic) calls two models "comparable"
+    when their AICs [differ by](@mds:def-signed-difference) less than 2 units.
+    The model with the higher AIC has "considerably less support" <!-- check-term-links: allow: "support" is a quoted word about evidence, not the support of a distribution -->
+    when it is higher by 4 to 7 units,
+    and "essentially no support" <!-- check-term-links: allow: "support" is a quoted word about evidence, not the support of a distribution -->
+    when it is higher by more than 10 units [@clark2022arm].
+
+-   Adding one [parameter](@sds:def-population-parameter) raises AIC by at most 2 units,
+    even when the added [predictor](#def-predictors) is unrelated to the [outcome](#def-outcome)
+    (@cor-aic-increase and @exm-aic-noise-predictor). <!-- check-forward-crossrefs: allow: a later page proves this result -->
+    A [larger model](@sds:def-nested-regression-models) whose AIC is less than 2 units higher
+    therefore does not show that its added predictor matters.
 
 -   BIC tends to favor simpler models than AIC,
     especially when the [sample size](@sds:def-sample) is large:

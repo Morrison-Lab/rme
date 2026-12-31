@@ -114,6 +114,14 @@ The [difference](@mds:def-signed-difference) $\logf{\nobs} - 2$ grows with $\nob
 
 {{< slidebreak >}}
 
+{{< include _subfiles/predictor-selection/_cor-aic-increase.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-aic-noise-predictor.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/predictor-selection/_thm-bic-lrt.qmd >}}
 
 {{< slidebreak >}}
