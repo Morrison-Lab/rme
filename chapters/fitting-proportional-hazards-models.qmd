@@ -77,7 +77,7 @@ Recall the model:
 
 $$
 \ba
-\diffloghaz(\vx) &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
+\diffloghaz\paren{\vx} &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
 && \text{(difference in log-hazard)}
 \\
 \hazfactorf{\vx} &= \expf{\diffloghaz\paren{\vx}}
@@ -316,7 +316,7 @@ The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ withou
 ::: notes
 **Stage 2: estimating the baseline hazard.**
 Once we have the [coefficient estimates](@sds:def-estimate) $\evb = \paren{\ecoef{1}, \ldots, \ecoef{p}}$ ---
-and hence $\hat\diffloghaz(\vx)$ and $\hat\hazfactorf{\vx}$ ---
+and hence $\Est{\diffloghaz}\paren{\vx}$ and $\ehazfactorf{\vx}$ ---
 the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est)
 [@breslow1975analysis]:
 :::
