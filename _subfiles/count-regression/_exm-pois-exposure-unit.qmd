@@ -9,10 +9,12 @@ with 100,000 person-years as the unit:
 
 ```{r}
 #| code-fold: show
+doctors_100k <- doctors |>
+  dplyr::mutate(log_exposure = log(personyears / 100000))
 doctors_per_100k <- glm(
-  deaths ~ smoking + age_group + offset(log(personyears / 100000)),
+  deaths ~ smoking + age_group + offset(log_exposure),
   family = stats::poisson,
-  data = doctors
+  data = doctors_100k
 )
 stopifnot(doctors_per_100k$converged)
 coef(doctors_per_100k)
@@ -38,7 +40,7 @@ Its [exponential](@mds:def-exponential-function) is the [estimated](@sds:def-est
 instead of `r sprintf("%.5f", exp(unit_intercepts[1]))` deaths per person-year.
 
 The [standard errors](@sds:def-estimated-standard-error) do not change either.
-They depend on the [data](@sds:def-data-set) only through the [covariates](#def-predictors) and the fitted means,
+They depend on the [data](@sds:def-data-set) only through the [covariates](#def-predictors) and the [fitted means](#def-fitted-value),
 which are the same in both models.
 
 :::
