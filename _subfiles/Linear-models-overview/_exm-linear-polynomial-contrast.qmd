@@ -53,7 +53,8 @@ stopifnot(abs(line_slope - slope_per_level[["estimate"]]) < 1e-6)
 #|   with a nearly flat straight line through them.
 #|   Vertical bars of about 5 to 10 mg/dL surround the dots and overlap.
 physact_se <- sigma(lm_physact) / sqrt(physact_means$participants)
-t_critical <- qt(0.975, df = df.residual(lm_physact))
+residual_df <- df.residual(lm_physact)
+t_critical <- qt(0.975, df = residual_df)
 physact_means |>
   dplyr::mutate(
     lower = mean_ldl - t_critical * physact_se,
