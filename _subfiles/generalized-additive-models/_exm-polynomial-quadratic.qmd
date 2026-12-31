@@ -1,0 +1,36 @@
+::::{#exm-polynomial-quadratic}
+#### Quadratic fit to a U-shaped exposure
+
+<!-- no-figure: the example works out where a general parabola has its minimum -->
+
+Let $\Predvar$ be body mass index (BMI),
+and let $\Outvar = 1$
+if a person dies.
+A model for the [log-odds](#def-logit-fn) of death can use a [polynomial](@mds:def-polynomial) of [degree](@mds:def-polynomial-degree) 2:
+
+$$\logitf{\condPr{\Outvar = 1}{\Predvar = \predvar}} = \b_0 + \b_1 \predvar + \b_2 \predvar^2$$ {#eq-polynomial-quadratic}
+
+If $\b_2 > 0$,
+this curve is a [parabola](@mds:def-parabola) that opens upward,
+which is a U-shape.
+The curve is lowest
+where the [derivative](@mds:def-derivative) is zero:
+
+$$
+\ba
+\b_1 + 2 \b_2 \predvar &= 0
+&& \text{(set the derivative to zero)}
+\\
+2 \b_2 \predvar &= -\b_1
+&& \text{(subtract } \b_1 \text{ from both sides)}
+\\
+\predvar &= -\frac{\b_1}{2 \b_2}
+&& \text{(divide both sides by } 2 \b_2 \text{)}
+\ea
+$$ {#eq-polynomial-quadratic-minimum}
+
+So the [risk](#def-risk-epi) of death is lowest at a BMI of $-\b_1 / (2 \b_2)$.
+
+A [quadratic](@mds:def-quadratic-polynomial) is the lowest-degree polynomial that can fall and then rise,
+so it is a natural model to try after a straight line.
+::::

@@ -1,0 +1,25 @@
+::::{#cor-truncated-power-sum}
+#### A polynomial plus truncated power functions is a spline
+
+Let $d$ be a [positive integer](@mcs:def-integers),
+and let $\xi_1, \ldots, \xi_K$ be [knots](#def-knot).
+According to @thm-truncated-power-spline, every [function](@mcs:def-function) of the form in @eq-truncated-power-sum is a [spline of degree $d$](#def-spline) with those knots
+[@wood2017generalized, Section 4.2; @james2021islr2e, Section 7.4]:
+
+<!-- check-literal-math-letters: allow: s is the spline -->
+$$s(\predvar) \eqdef \b_0 + \b_1 \predvar + \cdots + \b_d \predvar^d + \sumto{k}{K} \b_{d+k} \pospart{\predvar - \xi_k}^d$$ {#eq-truncated-power-sum}
+::::
+
+::: proof
+The [polynomial](@mds:def-polynomial) $\b_0 + \b_1 \predvar + \cdots + \b_d \predvar^d$ has [continuous](@mds:def-continuous) [derivatives](@mds:def-derivative) of every order.
+According to @thm-truncated-power-spline, each term $\b_{d+k} \pospart{\predvar - \xi_k}^d$ has continuous derivatives through order $d - 1$.
+A [sum](@mds:def-summation) of [functions](@mcs:def-function)
+whose derivatives through order $d - 1$ are continuous
+also has continuous derivatives through that order.
+
+Between consecutive [knots](#def-knot), every term is a polynomial of [degree](@mds:def-polynomial-degree) at most $d$,
+and so is their sum.
+So $s$ is a [piecewise polynomial of degree $d$](#def-piecewise-polynomial)
+whose derivatives through order $d - 1$ are continuous.
+Such a function is a [spline of degree $d$](#def-spline).
+:::
