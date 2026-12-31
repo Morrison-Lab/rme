@@ -10,14 +10,21 @@ $$\esurv(t) = 1 - \ecdf(t)$$ {#eq-emp-surv-no-cens}
 :::
 
 ::: proof
+
 $$
-\begin{aligned}
+\ba
 \esurv(t)
-&\eqdef \frac{1}{n}\sumin \indicp{Y_i > t}
-\\ &= \frac{1}{n}\sumin \sb{1 - \indicp{Y_i \le t}}
-\\ &= \frac{1}{n}\sumin 1 - \frac{1}{n}\sumin \indicp{Y_i \le t}
-\\ &= 1 - \frac{1}{n}\sumin \indicp{Y_i \le t}
+&= \frac{1}{\nobs} \sumin \indicp{\Outvar_i > t}
+\\ &\quad \text{(definition of } \esurv(t) \text{)}
+\\ &= \frac{1}{\nobs} \sumin \paren{1 - \indicp{\Outvar_i \le t}}
+\\ &\quad \text{(each time is either later than } t \text{ or not)}
+\\ &= \frac{1}{\nobs} \paren{\nobs - \sumin \indicp{\Outvar_i \le t}}
+\\ &\quad \text{(add up the terms)}
+\\ &= 1 - \frac{1}{\nobs} \sumin \indicp{\Outvar_i \le t}
+\\ &\quad \text{(multiply by } 1 / \nobs \text{)}
 \\ &= 1 - \ecdf(t)
-\end{aligned}
-$$
+\\ &\quad \text{(definition of the empirical CDF)}
+\ea
+$$ {#eq-prf-emp-surv-no-cens}
+
 :::

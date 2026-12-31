@@ -1,33 +1,33 @@
-:::{#thm-KM-est-no-cens}
-#### Kaplan-Meier Estimate with No Censored Observations
+::: {#thm-KM-est-no-cens}
+#### Without censoring, the Kaplan-Meier estimate is one minus the empirical CDF
 
-If there are no censored data, and there are $n$ data points, then just
-after (say) the third event time
+Suppose that $\nobs$ people all have the event, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+with no [censoring](#def-right-censor).
+Then at every time $t$,
+the [Kaplan-Meier estimate](#def-KM-estimator) equals one minus the [empirical CDF](@sds:def-empirical-cdf) $\ecdf(t)$ of the event times: <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 
 $$
-\begin{aligned}
-\esurv(t)
-&= \prod_{t_i \le t}\sb{1-\frac{d_i}{r_i}}
-\\ &= \sb{\frac{n-d_1}{n}} \sb{\frac{n-d_1-d_2}{n-d_1}} \sb{\frac{n-d_1-d_2-d_3}{n-d_1-d_2}}
-\\ &= \frac{n-d_1-d_2-d_3}{n}
-\\ &=1-\frac{d_1+d_2+d_3}{n}
-\\ &=1-\ecdf(t)
-\end{aligned}
-$$
-
-where $\ecdf(t)$ is the usual empirical CDF estimate.
+\eskmf{t} = 1 - \ecdf(t)
+$$ {#eq-km-no-cens}
 
 :::
 
-{{< slidebreak >}}
+::: proof
 
-:::{.proof}
-
-Let $t$ be any time, not only a time just after the third event. <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 As in @def-KM-estimator, let $t_1, \ldots, t_k$ be the distinct event times in increasing order, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 let $d_i$ be the [number of events](#def-KM-estimator) at time $t_i$,
 and let $r_i$ be the [number at risk at time](#def-number-at-risk) $t_i$.
 Let $m$ be the number of these times that are at most $t$.
+
+First, suppose that $t$ is before $t_1$.
+The product in @eq-km-estimator has no factors,
+so $\eskmf{t}$ is 1.
+Nobody has had the event by time $t$, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
+so $\ecdf(t)$ is 0.
+Both sides of @eq-km-no-cens are 1.
+
+Now suppose that $t$ is at least $t_1$,
+so that $m$ is at least 1.
 
 At the first of the $k$ times, everyone is [at risk](#def-risk-set):
 
@@ -60,12 +60,12 @@ $$ {#eq-km-no-cens-risk-sum}
 At least one person has the event at each $t_i$, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 so none of $r_1, \ldots, r_k$ is 0, and we can divide by them.
 In the [Kaplan-Meier estimate](#def-KM-estimator), each [numerator](@mds:def-numerator) then equals the next [denominator](@mds:def-denominator),
-so all but the last numerator cancel:
+so the product keeps only its first denominator and its last numerator:
 
 $$
 \ba
-\esurv(t)
-&= \prod_{t_i \le t} \est{\cs}_i
+\eskmf{t}
+&= \prodover{\set{i:\ t_i \le t}} \est{\cs}_i
 \\ &\quad \text{(definition of the Kaplan-Meier estimate)}
 \\ &= \prodto{i}{m} \est{\cs}_i
 \\ &\quad \text{(definition of } m \text{)}
@@ -76,7 +76,7 @@ $$
 \\ &= \frac{r_2}{r_1} \cdot \frac{r_3}{r_2} \cdots \frac{r_{m+1}}{r_m}
 \\ &\quad \text{(write out the product)}
 \\ &= \frac{r_{m+1}}{r_1}
-\\ &\quad \text{(cancel } r_2, \ldots, r_m \text{)}
+\\ &\quad \text{(divide by the shared factors } r_2, \ldots, r_m \text{)}
 \\ &= \frac{r_{m+1}}{\nobs}
 \\ &\quad \text{(everyone is at risk at } t_1 \text{)}
 \\ &= \frac{1}{\nobs} \sb{\nobs - \sumto{i}{m} d_i}
@@ -93,18 +93,12 @@ Dividing it by $\nobs$ gives the [empirical CDF](@sds:def-empirical-cdf):
 
 $$
 \ba
-\esurv(t)
+\eskmf{t}
 &= 1 - \frac{1}{\nobs} \sumto{i}{m} d_i
 \\ &\quad \text{(previous result)}
 \\ &= 1 - \ecdf(t)
 \\ &\quad \text{(definition of the empirical CDF)}
 \ea
 $$ {#eq-prf-km-no-cens-ecdf}
-
-Before the first of the $k$ times, $m$ is 0 and the product is empty,
-so both sides of @eq-prf-km-no-cens equal 1.
-
-Just after the third event time, $m$ is 3, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
-and these steps give the [expressions](@mcs:def-expression) in @thm-KM-est-no-cens.
 
 :::
