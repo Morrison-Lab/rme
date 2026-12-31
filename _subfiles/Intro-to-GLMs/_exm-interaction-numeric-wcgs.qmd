@@ -1,0 +1,75 @@
+:::{#exm-interaction-numeric-wcgs}
+#### In the WCGS data, the slope of blood pressure on BMI is smaller for heavier smokers
+
+We [fit](@sds:def-fitted-model) a [regression model](#def-regression-model) to the men of the [Western Collaborative Group Study](#exm-outcome-event-wcgs).
+The [outcome](#def-outcome) is systolic blood pressure, in mmHg.
+The model has two numeric [covariates](#def-predictors) and their [interaction term](#def-interaction-term):
+
+- $b$: body mass index (BMI), in kg/m²
+- $c$: cigarettes smoked per day
+
+```{r}
+#| label: interaction-numeric-wcgs-fit
+#| code-fold: show
+bp_model <- lm(sbp ~ bmi + ncigs + bmi:ncigs, data = wcgs_events)
+bp_coefs <- coef(bp_model)
+bp_coefs
+```
+
+```{r}
+#| include: false
+slope_at_0 <- bp_coefs[["bmi"]]
+slope_change <- bp_coefs[["bmi:ncigs"]]
+slope_at_20 <- slope_at_0 + 20 * slope_change
+slope_at_40 <- slope_at_0 + 40 * slope_change
+```
+
+According to @thm-interaction-slope,
+the [estimated](@sds:def-estimate) [slope of](@mds:def-slope) [mean](@pds:def-expectation) blood pressure with respect to BMI is:
+
+$$
+\eb_b + \eb_{bc} c = `r round(slope_at_0, 2)` - `r abs(round(slope_change, 4))` c
+$$ {#eq-interaction-numeric-wcgs}
+
+@fig-interaction-numeric-wcgs shows the line for each of three values of $c$:
+
+- **For men who do not smoke** ($c = 0$):
+  the [slope](@mds:def-slope) is `r round(slope_at_0, 2)` mmHg per kg/m².
+- **For men who smoke 20 cigarettes per day:**
+  the slope is `r round(slope_at_20, 2)` mmHg per kg/m².
+- **For men who smoke 40 cigarettes per day:**
+  the slope is `r round(slope_at_40, 2)` mmHg per kg/m².
+
+:::{#fig-interaction-numeric-wcgs}
+
+```{r}
+#| label: interaction-numeric-wcgs-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Three rising straight lines of estimated mean systolic blood pressure
+#|   against body mass index from 18 to 35.
+#|   The line for 0 cigarettes per day is the steepest and the line for 40 is the flattest.
+#|   The lines cross near a body mass index of 27.
+bp_lines <- tidyr::expand_grid(bmi = 18:35, ncigs = 20 * 0:2)
+
+bp_lines |>
+  dplyr::mutate(
+    sbp = predict(bp_model, bp_lines),
+    ncigs = factor(ncigs)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = bmi, y = sbp, colour = ncigs, linetype = ncigs) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(
+    x = "Body mass index (kg/m\u00b2)",
+    y = "Estimated mean systolic\nblood pressure (mmHg)",
+    colour = "Cigarettes\nper day",
+    linetype = "Cigarettes\nper day"
+  )
+```
+
+[Estimated](@sds:def-estimate) [mean](@pds:def-expectation) blood pressure against BMI, for men who smoke 0, 20, and 40 cigarettes per day
+:::
+
+:::

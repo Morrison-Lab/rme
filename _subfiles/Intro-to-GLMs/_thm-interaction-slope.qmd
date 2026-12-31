@@ -1,0 +1,35 @@
+:::{#thm-interaction-slope}
+#### With an interaction term, the slope of one covariate is a linear function of the other
+
+Let $\lincomp(\predvar_j, \predvar_k)$ be a [linear predictor](#def-linear-predictor)
+of the form in @eq-interaction-term.
+
+The [difference in](@mds:def-signed-difference) $\lincomp$ per unit difference in $\predvar_j$, at the same value of $\predvar_k$, is:
+
+$$
+\lincomp(\predvar_j + 1, \predvar_k) - \lincomp(\predvar_j, \predvar_k)
+= \b_j + \b_{jk} \predvar_k
+$$ {#eq-interaction-slope}
+
+:::
+
+::: proof
+
+$$
+\ba
+&\lincomp(\predvar_j + 1, \predvar_k) - \lincomp(\predvar_j, \predvar_k)
+\\
+&= \sb{\b_0 + \b_j (\predvar_j + 1) + \b_k \predvar_k + \b_{jk} (\predvar_j + 1) \predvar_k}
+\\ &\quad - \sb{\b_0 + \b_j \predvar_j + \b_k \predvar_k + \b_{jk} \predvar_j \predvar_k}
+\\ &\quad \text{(substitute into } \lincomp\text{)}
+\\
+&= \sb{\b_0 + \b_j \predvar_j + \b_j + \b_k \predvar_k + \b_{jk} \predvar_j \predvar_k + \b_{jk} \predvar_k}
+\\ &\quad - \sb{\b_0 + \b_j \predvar_j + \b_k \predvar_k + \b_{jk} \predvar_j \predvar_k}
+\\ &\quad \text{(distribute)}
+\\
+&= \b_j + \b_{jk} \predvar_k
+\\ &\quad \text{(subtract the equal terms)}
+\ea
+$$ {#eq-interaction-slope-proof}
+
+:::
