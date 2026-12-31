@@ -56,6 +56,7 @@ project:
     - chapters/mcmc.qmd
     - chapters/mcmc-diagnostics.qmd
     - chapters/bayesian-examples.qmd
+    - chapters/bayesian-model-averaging.qmd
     - chapters/midterm-2-review-session.qmd
     - chapters/top-ten-concepts.qmd
     - chapters/appendices-are-prereqs.qmd

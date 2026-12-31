@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+Most [marginal likelihoods](@sds:def-marginal-likelihood) are hard to compute.
+The [Bayesian information criterion (BIC)](@sds:def-bic) gives a way around that work.
+When the models have equal [prior](@sds:def-prior) [probabilities](@pds:def-probability),
+a large-sample approximation to the [posterior model probability](#def-posterior-model-probability) is
+[@schwarz1978estimating;
+@dobson4e, {Section 14.8, p. 340}]
+
+$$
+\condp{M_k}{\vy} \approx
+\frac{\expf{-\frac{1}{2} \text{BIC}_k}}{\sumto{l}{K} \expf{-\frac{1}{2} \text{BIC}_l}}.
+$$ {#eq-bic-weights}
+
+Here $\text{BIC}_k$ is the criterion of model $M_k$, one of the $K$ candidates.
+The code subtracts the smallest BIC from every BIC first.
+Doing so divides the [numerator](@mds:def-numerator) and the [denominator](@mds:def-denominator) by the same number,
+and it keeps the [exponentials](@mds:def-exponential-function) from rounding to 0.

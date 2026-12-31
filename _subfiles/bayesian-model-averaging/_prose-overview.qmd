@@ -1,0 +1,10 @@
+Several candidate models can fit the same [data](@sds:def-data-set) about equally well.
+Choosing one "best" model then hides the uncertainty about which model is right.
+[Bayesian model averaging](#def-bma) keeps that uncertainty.
+It [averages](@lads:def-weighted-average) the inferences of the candidate models
+and weights each model by its [posterior probability](#def-posterior-model-probability)
+[@dobson4e, {Section 14.8, pp. 338-339}].
+
+This page starts with the [probability](@pds:def-probability) of a model.
+It then averages over models.
+Averaging is an alternative to the methods on the [Predictor Selection](predictor-selection.qmd) page, which choose a single model.

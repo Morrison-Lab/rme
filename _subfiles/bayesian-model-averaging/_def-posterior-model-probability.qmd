@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-posterior-model-probability}
+#### Posterior model probability
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Let $M_1, \ldots, M_K$ be candidate models, with [prior](@sds:def-prior) [probabilities](@pds:def-probability) $\pf{M_k}$ that add up to 1.
+Let $\condp{\vy}{M_k}$ be the [marginal likelihood](@sds:def-marginal-likelihood) of the [observed](@pds:def-realization) [data](@sds:def-data-set) $\vy$ under model $M_k$.
+The **posterior model probability** of $M_k$ is the probability of that model given the data
+[@dobson4e, {Section 14.8, p. 339}]:
+
+$$
+\condp{M_k}{\vy} \eqdef
+\frac{\condp{\vy}{M_k} \, \pf{M_k}}{\sumto{l}{K} \condp{\vy}{M_l} \, \pf{M_l}}.
+$$ {#eq-posterior-model-probability}
+
+:::

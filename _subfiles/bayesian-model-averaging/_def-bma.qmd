@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-bma}
+#### Bayesian model averaging
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Let $M_1, \ldots, M_K$ be candidate models,
+and let $\estimand$ be a quantity that has the same meaning in every one of them.
+**Bayesian model averaging** is the use of the [posterior distribution](@sds:def-posterior) of $\estimand$ averaged over the models,
+with the [posterior model probabilities](#def-posterior-model-probability) as weights
+[@dobson4e, {Section 14.8, p. 339}]:
+
+$$
+\condp{\estimand}{\vy} \eqdef \sumto{k}{K} \condp{\estimand}{M_k, \vy} \, \condp{M_k}{\vy}.
+$$ {#eq-bma}
+
+Source: @wikipedia_bayesian_model_averaging.
+
+:::

@@ -1,0 +1,47 @@
+---
+title: "Bayesian Model Averaging"
+format:
+  html: default
+  revealjs:
+    output-file: bayesian-model-averaging-slides.html
+  pdf:
+    output-file: bayesian-model-averaging-handout.pdf
+  docx:
+    output-file: bayesian-model-averaging-handout.docx
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/bayesian-model-averaging/_prose-overview.qmd >}}
+
+# The probability of a model {#sec-model-probability}
+
+{{< include _subfiles/bayesian-model-averaging/_def-posterior-model-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-model-averaging/_exm-posterior-model-probability.qmd >}}
+
+# Model probabilities from the BIC {#sec-bic-weights}
+
+{{< include _subfiles/bayesian-model-averaging/_prose-bic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-model-averaging/_exm-bic-weights.qmd >}}
+
+# Averaging over models {#sec-bayes-examples-bma}
+
+{{< include _subfiles/bayesian-model-averaging/_def-bma.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-model-averaging/_exm-bayes-bma.qmd >}}
+
+# Inclusion probabilities of the covariates {#sec-inclusion-probability}
+
+{{< include _subfiles/bayesian-model-averaging/_def-pip.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-model-averaging/_exm-pip.qmd >}}
