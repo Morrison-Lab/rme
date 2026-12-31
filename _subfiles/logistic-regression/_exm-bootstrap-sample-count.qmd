@@ -1,0 +1,66 @@
+:::{#exm-bootstrap-sample-count}
+
+#### Percentile limits vary more from run to run than bootstrap standard errors
+
+<!-- no-figure: the table compares two numbers for each number of bootstrap samples -->
+
+Suppose that a [bootstrap distribution](@sds:def-bootstrap-distribution) is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) 0 and [standard deviation](@pds:def-sd) 1,
+so that 1 is the [standard error](@sds:def-SE) that we want.
+We repeat the whole computation 2,000 times for each number of [bootstrap samples](@sds:def-bootstrap-sample).
+Each time, we compute the [bootstrap standard error](@sds:def-bootstrap-se) and the 2.5% [percentile limit](@sds:def-bootstrap-ci-percentile):
+
+```{r}
+#| label: bootstrap-sample-count
+#| code-fold: show
+n_repeats <- 2000
+bootstrap_sample_counts <- c(200, 500, 1000, 2000)
+
+summarize_one_bootstrap <- function(repeat_index, n_samples) {
+  bootstrap_estimates <- rnorm(n_samples)
+  lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
+  tibble::tibble(standard_error = sd(bootstrap_estimates), lower_limit)
+}
+
+vary_between_repeats <- function(n_samples) {
+  seq_len(n_repeats) |>
+    purrr::map(summarize_one_bootstrap, n_samples = n_samples) |>
+    purrr::list_rbind() |>
+    dplyr::summarize(
+      bootstrap_samples = n_samples,
+      sd_of_standard_error = sd(standard_error),
+      sd_of_lower_limit = sd(lower_limit)
+    )
+}
+
+set.seed(204)
+bootstrap_variation <- bootstrap_sample_counts |>
+  purrr::map(vary_between_repeats) |>
+  purrr::list_rbind()
+bootstrap_variation |>
+  dplyr::mutate(dplyr::across(dplyr::starts_with("sd"), \(x) round(x, 3))) |>
+  as.data.frame()
+```
+
+```{r}
+#| include: false
+sd_se <- bootstrap_variation$sd_of_standard_error
+sd_limit <- bootstrap_variation$sd_of_lower_limit
+limit_to_se <- sd_limit / sd_se
+stopifnot(
+  "the text says that the limit varies more than 3 times as much" =
+    limit_to_se > 3,
+  "the text says that both columns decrease" =
+    diff(sd_se) < 0,
+  "the text says that both columns decrease" =
+    diff(sd_limit) < 0
+)
+```
+
+- **Standard error:** with 1,000 bootstrap samples,
+  it varies from run to run by about `r round(100 * sd_se[3])`% of its value.
+- **Percentile limit:** for every number of bootstrap samples,
+  the percentile limit varies more than 3 times as much as the standard error.
+  With 2,000 bootstrap samples,
+  it varies by about `r round(100 * sd_limit[4])`% of a standard error.
+
+:::

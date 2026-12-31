@@ -77,3 +77,7 @@
 #### Important considerations when computing marginal effects {#sec-marginal-effect-considerations}
 
 {{< include _subfiles/logistic-regression/_sec-logistic-marginal-considerations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-bootstrap-sample-count.qmd >}}

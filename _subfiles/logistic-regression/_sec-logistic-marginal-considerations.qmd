@@ -23,16 +23,15 @@
 
    Non-collapsibility is not the same as [effect-measure modification](#def-effect-measure-modification). <!-- check-forward-crossrefs: allow: a contrast with a later topic, which this passage does not rely on -->
 
-3. **Bootstrap sample size**:
+3. **Number of [bootstrap samples](@sds:def-bootstrap-sample)**:
    A [confidence interval](@sds:def-confidence-interval) needs more bootstrap resamples than a [standard error](@sds:def-SE),
    because it depends on the tails of the [bootstrap distribution](@sds:def-bootstrap-distribution)
    rather than just its spread
    [@efron1993introduction, Chapter 6; @davison1997bootstrap, Chapter 2].
-   As a conservative rule of thumb,
-   use at least 1000 iterations for standard errors
-   and at least 2000 for confidence intervals.
-   More iterations give more stable estimates
-   but take longer to compute.
+   @vittinghoff2e recommend 500 or more bootstrap samples for [percentile intervals](@sds:def-bootstrap-ci-percentile) [p. 119].
+   We recommend at least 1,000 for standard errors
+   and at least 2,000 for confidence intervals.
+   @exm-bootstrap-sample-count shows how much both quantities then vary from run to run.
 
 4. **Alternative methods**:
    The multivariate delta method can also be used
@@ -43,8 +42,12 @@
    for marginal effects.
 
 5. **Case-control studies**:
-   These methods are **not valid** for case-control studies,
-   where sampling is stratified by outcome.
-   In case-control designs,
-   only odds ratios can be estimated consistently
-   (see [Odds Ratios in Case-Control Studies](binary-outcome-associations.qmd#sec-CC-studies)).
+   Do not apply these methods to a [fitted](@sds:def-fitted-model) [logistic regression model](#def-logistic-regression)
+   if the [data](@sds:def-data-set) come from a case-control study.
+   According to @thm-logistic-case-control,
+   the [intercept term](#def-linear-predictor) of that model depends on the sampling probabilities of the [cases](@sds:def-case) and the [controls](@sds:def-control).
+   If we do not know those probabilities,
+   we cannot [estimate](@sds:def-estimate) the risks [@kleinbaum2010logistic, p. 14],
+   so we cannot compute risk differences or risk ratios from the model.
+   We can still estimate odds ratios
+   (see [Odds Ratios in Case-Control Studies](#sec-CC-studies)).
