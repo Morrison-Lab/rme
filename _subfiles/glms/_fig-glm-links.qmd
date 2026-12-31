@@ -30,12 +30,15 @@ The curves turn a [linear predictor](#def-linear-predictor) into a [mean](@pds:d
 # the inverse link: from the linear predictor eta to the mean mu
 link_curve <- function(link, panel, label_at, from = -4, label_vjust = 0.5) {
   eta <- c(seq(from, 4, by = 0.01), label_at)
+  n_eta <- length(eta)
+  no_label <- rep(NA, n_eta - 1)
+  label <- c(no_label, link)
   data.frame(
     link = link,
     panel = panel,
     eta = eta,
     mu = make.link(link)$linkinv(eta),
-    label = c(rep(NA, length(eta) - 1), link),
+    label = label,
     label_vjust = label_vjust
   )
 }
