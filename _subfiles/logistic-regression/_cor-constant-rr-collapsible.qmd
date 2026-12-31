@@ -18,16 +18,16 @@ $$
 \ba
 \CMRR
 &= \frac{\E{\RR\paren{Z} \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
-&& \text{(weighted average of the conditional risk ratios)}
+\\ &\quad \text{(weighted average of the conditional risk ratios)}
 \\
 &= \frac{\E{r \cd \probf{0, Z}}}{\E{\probf{0, Z}}}
-&& \text{(constant conditional risk ratio)}
+\\ &\quad \text{(constant conditional risk ratio)}
 \\
 &= \frac{r \cd \E{\probf{0, Z}}}{\E{\probf{0, Z}}}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\
 &= r
-&& \text{(cancel the common factor)}
+\\ &\quad \text{(divide top and bottom by } \E{\probf{0, Z}} \text{)}
 \ea
 $$ {#eq-constant-rr-collapsible-proof}
 

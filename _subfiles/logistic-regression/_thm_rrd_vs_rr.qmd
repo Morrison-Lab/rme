@@ -29,7 +29,7 @@ $$
 && \text{(split the fraction)}
 \\
 &= \frac{\prob_1}{\prob_2} - 1
-&& \text{(cancel } \prob_2\text{)}
+&& \text{(} \prob_2/\prob_2 = 1 \text{)}
 \\
 &\eqdef \rho(\prob_1,\prob_2) - 1
 && \text{(definition of risk ratio)}

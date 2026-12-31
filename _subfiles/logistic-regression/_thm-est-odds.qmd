@@ -40,7 +40,7 @@ $$
 \\ &= \frac{\frac{\nevents}{\nobs}}{\frac{\nobs - \nevents}{\nobs}}
 && \text{(common denominator)}
 \\ &= \frac{\nevents}{\nobs - \nevents}
-&& \text{(cancel the common factor } 1/\nobs \text{)}
+&& \text{(multiply top and bottom by } \nobs \text{)}
 \ea
 $$ {#eq-est-odds}
 

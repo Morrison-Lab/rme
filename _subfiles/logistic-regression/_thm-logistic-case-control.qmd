@@ -46,7 +46,7 @@ $$
 }{
   \condPr{S}{\Outvar = 0, \vX = \vx} \cd \condPr{\Outvar = 0}{\vX = \vx}
 }
-\\ &\quad \text{(cancel } \condPr{S}{\vX = \vx} \text{)}
+\\ &\quad \text{(multiply top and bottom by } \condPr{S}{\vX = \vx} \text{)}
 \\ &= \frac{s_1 \cd \condPr{\Outvar = 1}{\vX = \vx}}{s_0 \cd \condPr{\Outvar = 0}{\vX = \vx}}
 \\ &\quad \text{(sampling probabilities)}
 \\ &= \frac{s_1}{s_0} \cd \frac{\condPr{\Outvar = 1}{\vX = \vx}}{\condPr{\Outvar = 0}{\vX = \vx}}

@@ -40,13 +40,13 @@ $$
 \ba
 \riskratio(\vx,\vxs)
 &= \frac{\risk(\vx)}{\risk(\vxs)}
-&& \text{(definition)}
+\\ &\quad \text{(definition)}
 \\
 &= \frac{\ror(\vx,\vxs) \cdot \risk(\vxs)}{\cb{1 - \risk(\vxs) + \ror(\vx,\vxs) \cdot \risk(\vxs)} \cdot \risk(\vxs)}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= \frac{\ror(\vx,\vxs)}{1 - \risk(\vxs) + \ror(\vx,\vxs) \cdot \risk(\vxs)}
-&& \text{(cancel } \risk(\vxs) \text{)}
+\\ &\quad \text{(divide top and bottom by } \risk(\vxs) \text{)}
 \ea
 $$ {#eq-logistic-rr-from-risks}
 

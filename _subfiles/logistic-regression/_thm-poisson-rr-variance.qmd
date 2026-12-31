@@ -89,7 +89,7 @@ $$
 \\ &= \frac{\expf{\lincomp_g} - \expf{\lincomp_g} \expf{\lincomp_g} + \expf{\lincomp_g} \expf{\lincomp_g}}{\paren{1 - \expf{\lincomp_g}}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(distribute)}
 \\ &= \frac{\expf{\lincomp_g}}{\paren{1 - \expf{\lincomp_g}}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(subtract the equal products)}
 \ea
 $$ {#eq-prf-logbin-rr-quotient}
 
@@ -103,7 +103,7 @@ $$
 \\ &= \groupsize{g} \paren{1 - \erisk_g} \frac{\erisk_g}{\paren{1 - \erisk_g}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(definition of } \erisk_g \text{)}
 \\ &= \frac{\groupsize{g} \erisk_g}{1 - \erisk_g}
-\\ &\quad \text{(cancel } 1 - \erisk_g \text{)}
+\\ &\quad \text{(divide top and bottom by } 1 - \erisk_g \text{)}
 \\ &= \frac{\nevents_g}{1 - \erisk_g}
 \\ &\quad \text{(definition of } \erisk_g \text{)}
 \ea
