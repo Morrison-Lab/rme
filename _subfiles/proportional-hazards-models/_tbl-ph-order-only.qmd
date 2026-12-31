@@ -10,12 +10,14 @@ list(Days = fit_days, Ranks = fit_ranks) |>
     \(fit) {
       tibble::tibble(
         estimate = coef(fit)[["age"]],
-        se = sqrt(vcov(fit)[["age", "age"]]),
+        variance = vcov(fit)[["age", "age"]],
         loglik = fit$loglik[[2]]
       )
     }
   ) |>
   dplyr::bind_rows(.id = "time") |>
+  dplyr::mutate(se = sqrt(variance), .before = loglik) |>
+  dplyr::select(-variance) |>
   knitr::kable(
     digits = 4,
     col.names = order_table_names

@@ -30,8 +30,10 @@ coef(fit_ranks)
 
 Both ways to record the time give the same numbers in @tbl-ph-order-only,
 as @thm-ph-order-only says:
-the ranks keep the women in the order of their follow-up times.
+the ranks keep the women in the order of their follow-up times. <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix -->
+Kleinbaum and Klein make the same comparison with two small data sets [@kleinbaum2012survival, p. 130].
+
 A [parametric survival model](parametric-survival-models.qmd) uses the lengths of the times too,
-so its [estimates](@sds:def-estimate) would change.
+so its [estimates](@sds:def-estimate) from the days and from the ranks are different.
 
 :::
