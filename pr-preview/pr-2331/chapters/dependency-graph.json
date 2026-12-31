@@ -5367,6 +5367,16 @@
    "position": 27
   },
   {
+   "id": "rme/linear-models-categorical-covariates#cor-sum-to-zero-coefficient",
+   "site": "rme",
+   "page": "linear-models-categorical-covariates",
+   "div": "cor-sum-to-zero-coefficient",
+   "kind": "cor",
+   "title": "A level coefficient in the sum-to-zero parametrization compares its level with the average of the level means",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "rme/linear-models-categorical-covariates#def-cell-means-parametrization",
    "site": "rme",
    "page": "linear-models-categorical-covariates",
@@ -5385,6 +5395,16 @@
    "title": "Corner-point parametrization",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "rme/linear-models-categorical-covariates#def-sum-to-zero-parametrization",
+   "site": "rme",
+   "page": "linear-models-categorical-covariates",
+   "div": "def-sum-to-zero-parametrization",
+   "kind": "def",
+   "title": "Sum-to-zero parametrization",
+   "external": false,
+   "position": 4
   },
   {
    "id": "rme/linear-models-categorical-covariates#prp-numeric-coding-steps",
@@ -5414,7 +5434,17 @@
    "kind": "thm",
    "title": "The linear polynomial contrast is a multiple of the slope through the level means",
    "external": false,
-   "position": 4
+   "position": 7
+  },
+  {
+   "id": "rme/linear-models-categorical-covariates#thm-sum-to-zero-intercept",
+   "site": "rme",
+   "page": "linear-models-categorical-covariates",
+   "div": "thm-sum-to-zero-intercept",
+   "kind": "thm",
+   "title": "The intercept term in the sum-to-zero parametrization is the average of the level means",
+   "external": false,
+   "position": 5
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",
@@ -13759,6 +13789,14 @@
    "rme/linear-model-diagnostics#def-stred"
   ],
   [
+   "rme/linear-models-categorical-covariates#cor-sum-to-zero-coefficient",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-categorical-covariates#cor-sum-to-zero-coefficient",
+   "rme/linear-models-categorical-covariates#thm-sum-to-zero-intercept"
+  ],
+  [
    "rme/linear-models-categorical-covariates#def-cell-means-parametrization",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -13769,6 +13807,14 @@
   [
    "rme/linear-models-categorical-covariates#def-corner-point-parametrization",
    "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-categorical-covariates#def-sum-to-zero-parametrization",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/linear-models-categorical-covariates#def-sum-to-zero-parametrization",
+   "rme/Intro-to-GLMs#def-regression-model"
   ],
   [
    "rme/linear-models-categorical-covariates#prp-numeric-coding-steps",
@@ -13801,6 +13847,14 @@
   [
    "rme/linear-models-categorical-covariates#thm-linear-polynomial-contrast",
    "rme/Linear-models-overview#def-lm-general-form"
+  ],
+  [
+   "rme/linear-models-categorical-covariates#thm-sum-to-zero-intercept",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/linear-models-categorical-covariates#thm-sum-to-zero-intercept",
+   "rme/linear-models-categorical-covariates#def-sum-to-zero-parametrization"
   ],
   [
    "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",

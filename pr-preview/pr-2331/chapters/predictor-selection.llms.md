@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 21:19:06 (UTC)
+Last modified: 2026-12-31: 22:10:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3166,8 +3166,8 @@ How much these issues matter depends on the inferential goal [\[1, p. 426\]](#r
 >
 > 1.  Report every one of the [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), and the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) of the model that includes them all [\[2, Sec. 3.2\]](#ref-heinze2018variable).
 > 2.  Report the selection criterion and procedure used. Item 10b of the TRIPOD checklist asks for them [\[34\]](#ref-collins2015tripod).
-> 3.  Interpret **novel, weak, and borderline significant** findings with explicit caution [\[1, p. 426\]](#ref-vittinghoff2e).
-> 4.  Examine **alternative models** with different predictor subsets and report consistency of key results.
+> 3.  Interpret novel, weak, and borderline [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) findings with explicit caution [\[1, p. 426\]](#ref-vittinghoff2e).
+> 4.  Fit other models with different [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), and report whether the main findings stay the same [\[2, Sec. 3.1.3\]](#ref-heinze2018variable).
 
 # 7 Summary
 

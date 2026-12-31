@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 21:19:06 (UTC)
+Last modified: 2026-12-31: 22:10:23 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1900,7 +1900,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.02 1.03  total = 4.05 
+  #> 1.00 1.01  total = 4.01 
   #> 
   #> REML score: 16231.9
   ```
@@ -2075,7 +2075,7 @@ m <- gam(
 
 Reading the formula:
 
-- `s(age)`, `s(bmi)`, `s(chol, k = 10)` are **smooth terms**. Each introduces a basis expansion plus a smoothness penalty. The default basis (`bs = "tp"`, thin-plate regression spline) is almost always a good choice. `k = 10` requests a basis of dimension up to 10 — large enough that the smoothness penalty, not the basis, controls flexibility.
+- `s(age)`, `s(bmi)`, `s(chol, k = 10)` are **smooth terms**. Each introduces a basis expansion plus a smoothness penalty. The default [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) (`bs = "tp"`) is a thin-plate [regression spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-regression-spline). Of the bases in `mgcv`, it usually gives the smallest [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse), but it takes longer to set up than the others [\[19\]](#ref-wood2026mgcv),`smooth.terms`. `k = 10` requests a basis of dimension 10. The basis dimension only caps the [flexibility](https://morrison-lab.github.io/sds/model-validation.html#def-flexibility) of the curve. The smoothness penalty sets the flexibility below that cap, so the choice of `k` matters little when `k` is large enough [\[2, p. 243\]](#ref-wood2017generalized).
 - `dibpat` (behavior pattern, Type A or B) is a **parametric term**, treated exactly as in a GLM.
 
 You can mix smooth and parametric terms freely. Parametric terms contribute conventional regression coefficients (with $t$/$z$ statistics in the model summary); smooth terms contribute fitted curves with effective-degrees-of-freedom summaries.
@@ -2089,7 +2089,7 @@ You can mix smooth and parametric terms freely. Parametric terms contribute conv
 > | Argument | What it controls | When to change from default |
 > |:---|:---|:---|
 > | `bs` | basis type (`"tp"`, `"cr"`, `"ps"`, …) | rarely; `"tp"` is the default and the safe choice |
-> | `k` | basis dimension (max EDF + 1) | when [`gam.check()`](https://rdrr.io/pkg/mgcv/man/gam.check.html) flags `k-index < 1` |
+> | `k` | basis dimension (max EDF + 1) | when [`gam.check()`](https://rdrr.io/pkg/mgcv/man/gam.check.html) gives a small [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) and an EDF close to its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) |
 > | `by` | factor for per-level smooths | predictor-by-factor interactions |
 > | `id` | label for sharing smoothness across smooths | when two or more smooths should share a single $\lambda$, e.g. `s(x1, id = 1) + s(x2, id = 1)` |
 > | `m` | order of the penalty derivative | rarely; default penalizes 2nd derivative |
@@ -2181,7 +2181,40 @@ GCV and REML have opposite strengths [\[2, p. 266\]](#ref-wood2017generalized):
 > >
 > > Figure 10.1: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooth of age in the same [GAM](#def-gam), with the [smoothing parameters](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) selected by two methods. Each band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
-**Recommendation: use `method = "REML"`** for routine work. To compare a GAM with a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), use [`AIC()`](https://rdrr.io/r/stats/AIC.html) on the two fits, with no refit. Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). `select = TRUE` adds an extra null-space penalty to each smooth (separate from the wiggliness penalty) that can shrink an *entire* smooth term to zero — effectively functioning as variable selection [\[2, Sec. 5.4\]](#ref-wood2017generalized). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero. `select = TRUE` extends that floor all the way down. The GAM is then allowed to “discover” that a predictor’s smooth shouldn’t be there at all.
+**Recommendation: use `method = "REML"`** for routine work. To compare a GAM with a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm), use [`AIC()`](https://rdrr.io/r/stats/AIC.html) on the two fits, with no refit. Set `select = TRUE` if you also want the GAM to be able to drop a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Without it, the ordinary wiggliness penalty can only shrink a smooth down to a straight line, never to identically zero, because the penalty of every straight line is already 0 [\[2, p. 214\]](#ref-wood2017generalized). `select = TRUE` adds an extra [null-space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-null-space) penalty to each smooth, which penalizes only the lines that the wiggliness penalty leaves alone. It can shrink an *entire* smooth term to zero, so the choice of the [smoothing parameters](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) also selects the predictors [\[2, p. 315\]](#ref-wood2017generalized).
+
+> **NOTE:**
+>
+> **Example 10.2 (In the WCGS data, the extra penalty removes diastolic blood pressure from a model with systolic blood pressure)**
+>
+> We add smooths of systolic (`sbp`) and diastolic (`dbp`) blood pressure to the [GAM](#def-gam) `m`, with and without the extra penalty, and compare the [effective degrees of freedom](#def-effective-degrees-of-freedom) of the smooths:
+>
+> Show R code
+>
+> ``` downlit
+> m_bp <- update(m, . ~ . + s(sbp) + s(dbp))
+> m_bp_select <- update(m_bp, select = TRUE)
+>
+> bp_fits <- list("select = FALSE" = m_bp, "select = TRUE" = m_bp_select)
+> five_edfs <- numeric(5)
+> # smooth_edf() is defined in the example that compares REML, ML, and GCV.Cp
+> bp_edf <- vapply(bp_fits, smooth_edf, five_edfs)
+> round(bp_edf, 2)
+> #>         select = FALSE select = TRUE
+> #> s(age)            1.00          2.20
+> #> s(bmi)            1.00          0.51
+> #> s(chol)           1.66          1.54
+> #> s(sbp)            1.00          0.97
+> #> s(dbp)            1.02          0.00
+> stopifnot(
+>   "the text says that the smooth of dbp is zero" =
+>     bp_edf["s(dbp)", "select = TRUE"] < 0.01,
+>   "the text says that the smooth of bmi has an EDF between 0 and 1" =
+>     bp_edf["s(bmi)", "select = TRUE"] < 0.9
+> )
+> ```
+>
+> Without the extra penalty, the smooth of diastolic pressure is almost a straight line. With it, the smooth of diastolic pressure is zero for every man, so the model no longer uses that [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). The smooth of BMI has an effective degrees of freedom between 0 and 1: the extra penalty shrinks its line toward zero but keeps it.
 
 ## 10.4 Checking the fit
 
@@ -2194,9 +2227,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000404069,-1.352e-05]
+#> Gradient range [-0.000358419,-2.1343e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -2226,9 +2259,87 @@ It also draws the four plots in [Figure 10.2](#fig-gam-check).
 
 Output includes:
 
-- A **convergence diagnostic** (REML/GCV optimization should converge to a stationary point — usually it does without intervention).
-- **Basis-dimension check** (`k'`, `edf`, `k-index`, `p-value`) for each smooth. If `edf` is close to `k'`, the smooth is hitting its maximum allowed flexibility — bump `k` up and refit. If `k-index < 1` with a small p-value, the basis may be too small.
-- **Residual diagnostics**: QQ plot, residuals vs. linear predictor, histogram of residuals, observed vs. fitted. Same intuition as for a GLM.
+- A convergence diagnostic. The REML or GCV optimization should converge to a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point), and here [`gam.check()`](https://rdrr.io/pkg/mgcv/man/gam.check.html) reports “full convergence”.
+- **Basis-dimension check** (`k'`, `edf`, `k-index`, `p-value`) for each smooth.
+  - `k'` is the largest `edf` that the [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) allows. If `edf` is close to `k'`, the smooth is hitting its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) allowed [flexibility](https://morrison-lab.github.io/sds/model-validation.html#def-flexibility).
+  - `k-index` divides an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) from the [differences](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between neighboring [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) by the residual variance itself [\[19\]](#ref-wood2026mgcv),`gam.check`. A value below 1 suggests that neighboring residuals are alike, so the smooth may have missed a pattern.
+  - `p-value` compares `k-index` with its values after the residuals are shuffled [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice).
+  - If the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is small and `edf` is close to `k'`, increase `k` and refit. [Correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) residuals or a wrong model for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) can also make the p-value small, even with a large enough basis [\[2, p. 243\]](#ref-wood2017generalized).
+- **Residual diagnostics**: QQ plot, residuals vs. linear predictor, histogram of residuals, observed vs. fitted. We read them as we read the same plots for a [GLM](../chapters/Intro-to-GLMs.llms.md#def-glm).
+
+> **NOTE:**
+>
+> **Example 10.3 (In the motorcycle data, a basis of dimension 5 is too small)**
+>
+> A study measured the acceleration of a dummy’s head in a simulated motorcycle crash [\[2, p. 383\]](#ref-wood2017generalized). Its measurements are the `mcycle` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `MASS` package [\[20\]](#ref-venables2002modern). We fit one smooth of time with three values of `k`, and run the basis-dimension check on each fit:
+>
+> Show R code
+>
+> ``` downlit
+> motorcycle <- MASS::mcycle
+> fit_with_k <- function(k) {
+>   gam(accel ~ s(times, k = k), data = motorcycle, method = "REML")
+> }
+> basis_dimensions <- c(5, 10, 20)
+> motorcycle_fits <- purrr::map(basis_dimensions, fit_with_k)
+>
+> set.seed(204)
+> basis_checks <- motorcycle_fits |>
+>   purrr::map(k.check) |>
+>   purrr::reduce(rbind)
+> rownames(basis_checks) <- paste("k =", basis_dimensions)
+> round(basis_checks, 2)
+> #>        k'   edf k-index p-value
+> #> k = 5   4  3.79    0.40    0.00
+> #> k = 10  9  8.62    1.15    0.94
+> #> k = 20 19 12.18    1.17    0.96
+> ```
+>
+> - **k = 5:** the [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) is too small. The EDF is close to its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), the `k-index` is far below 1, and its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is small.
+> - **k = 10:** the p-value is large, but the EDF is still close to its maximum.
+> - **k = 20:** the EDF is well below its maximum, so the penalty, not the basis, sets the [flexibility](https://morrison-lab.github.io/sds/model-validation.html#def-flexibility).
+>
+> In [Figure 10.3](#fig-gam-basis-dimension), the curve with `k = 5` misses both the values near 0 just after the impact and the lowest values.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > time_range <- range(motorcycle$times)
+> > time_values <- seq(time_range[1], time_range[2], length.out = 200)
+> > time_grid <- data.frame(
+> >   times = time_values
+> > )
+> > curve_with_k <- function(fit, k) {
+> >   time_grid |>
+> >     dplyr::mutate(accel = predict(fit, time_grid), k = factor(k))
+> > }
+> > motorcycle_curves <- purrr::map2(
+> >   motorcycle_fits,
+> >   basis_dimensions,
+> >   curve_with_k
+> > ) |>
+> >   purrr::list_rbind()
+> > ggplot(motorcycle) +
+> >   aes(x = times, y = accel) +
+> >   geom_point(alpha = 0.4) +
+> >   geom_line(
+> >     aes(color = k, linetype = k),
+> >     data = motorcycle_curves,
+> >     linewidth = 1
+> >   ) +
+> >   labs(
+> >     x = "Time after impact (milliseconds)",
+> >     y = "Head acceleration (g)",
+> >     color = "k",
+> >     linetype = "k"
+> >   )
+> > ```
+> >
+> > [![Scatterplot of head acceleration against time after impact, with three curves. The curve for k = 5 starts near 37, falls to about -60 near 19 milliseconds, and rises to about 21. The curves for k = 10 and k = 20 almost coincide: they stay near 0 until about 13 milliseconds, fall to about -120 near 21 milliseconds, rise to about 37 near 32 milliseconds, and return to near 0.](generalized-additive-models_files/figure-html/gam-basis-dimension-curves-1.png)](generalized-additive-models_files/figure-html/gam-basis-dimension-curves-1.png "Figure 10.3: Head acceleration in the mcycle data,  with the fitted smooth of time for three basis dimensions.")
+> >
+> > Figure 10.3: Head acceleration in the `mcycle` data, with the [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) smooth of time for three [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) dimensions.
 
 ## 10.5 Plotting smooths
 
@@ -2240,11 +2351,11 @@ Output includes:
 > plot(m, pages = 1, scheme = 1)
 > ```
 >
-> [![Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png "Figure 10.3: Estimated smooths of age, BMI, and cholesterol in the GAM m, on the log-odds scale. Each smooth has mean zero over the data, and its band extends two standard errors to each side.")
+> [![Three plots of partial effects with shaded bands. The smooths of age and BMI are straight, rising lines. The smooth of cholesterol rises from about -1.8 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png)](generalized-additive-models_files/figure-html/unnamed-chunk-13-1.png "Figure 10.4: Estimated smooths of age, BMI, and cholesterol in the GAM m, on the log-odds scale. Each smooth has mean zero over the data, and its band extends two standard errors to each side.")
 >
-> Figure 10.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths of age, BMI, and cholesterol in the GAM `m`, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Each smooth has mean zero over the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and its band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
+> Figure 10.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths of age, BMI, and cholesterol in the GAM `m`, on the [log-odds scale](../chapters/binary-outcome-associations.llms.md#def-logodds). Each smooth has mean zero over the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), and its band extends two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) to each side.
 
-[Figure 10.3](#fig-gam-smooths) has one partial-effect plot for each smooth term, with a 2-SE pointwise [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The y-axis is on the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) scale by default, not on the [response](../chapters/Intro-to-GLMs.llms.md#def-outcome) scale. Each curve is centered to mean zero, so it shows how far the smooth moves ${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}}$ above its mean.
+[Figure 10.4](#fig-gam-smooths) has one partial-effect plot for each smooth term, with a 2-SE pointwise [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). The y-axis is on the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) scale by default, not on the [response](../chapters/Intro-to-GLMs.llms.md#def-outcome) scale. Each curve is centered to mean zero, so it shows how far the smooth moves ${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}}$ above its mean.
 
 For a publication-quality plot on the response scale, use `predict(m, type = "response", se.fit = TRUE)` on a grid of $x$ values with the other [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) held at typical values.
 
@@ -2271,9 +2382,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>               Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
-#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
+#>              Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
+#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -2284,9 +2395,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq    p-value
-#> s(age) 1.00156 1.00312 36.3980 0.00000000
-#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
+#>            edf  Ref.df  Chi.sq   p-value
+#> s(age) 1.00107 1.00214 36.4005 0.0000000
+#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
 ```
 
 Each column reports:
@@ -2294,13 +2405,13 @@ Each column reports:
 - **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 6.4](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
 - **`Ref.df`** — a reference degrees of freedom used in constructing the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 - **`Chi.sq`** — the test statistic for “is this smooth different from zero?”.
-- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[19\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
+- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[21\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ### 11.1.3 Adjusted $R^2$ and deviance explained
 
 > **NOTE:**
 >
-> **Definition 11.1 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[20\]](#ref-wiktionary_deviance), [\[21\]](#ref-wiktionary_explained):
+> **Definition 11.1 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[22\]](#ref-wiktionary_deviance), [\[23\]](#ref-wiktionary_explained):
 >
 > $$\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{11.1}$$
 
@@ -2416,7 +2527,7 @@ A reasonable workflow:
 
 # 12 Worked example
 
-We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[22\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
+We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[24\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
 
 ## Setup
 
@@ -2502,10 +2613,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 5.8e-07 ***
+#> s(age)  1.00   1.00  26.55 1.1e-06 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -2636,7 +2747,7 @@ Pair this with a table giving each smooth’s EDF and approximate p-value, plus 
 
 ## Setup
 
-Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[23, Sec. 7.8\]](#ref-james2023islp).
+Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[25, Sec. 7.8\]](#ref-james2023islp).
 
 ## R
 
@@ -3910,20 +4021,28 @@ J. Merder *et al.*, “Distributional regression using generalized additive mode
 
 \[19\]
 
-S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
+S. N. Wood, *mgcv: Mixed GAM computation vehicle with automatic smoothness estimation*. 2026. Available: <https://CRAN.R-project.org/package=mgcv>
 
 \[20\]
 
-Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
 
 \[21\]
 
-Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
 
 \[22\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[23\]
+
+Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+
+\[24\]
+
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+
+\[25\]
 
 G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor, *An introduction to statistical learning: With applications in Python*. New York: Springer, 2023. Available: <https://www.statlearning.com>
