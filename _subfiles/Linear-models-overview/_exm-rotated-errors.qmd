@@ -2,7 +2,7 @@
 #### Two errors, rotated by 30 degrees
 
 Take two [errors](@sds:def-noise) with a [standard deviation](@pds:def-sd) of 2.
-Let the first [column of](@lads:def-matrix-column) $\matr{U}$ be the horizontal unit [vector](@lads:def-column-vector),
+Let the first [column of](@lads:def-matrix-column) $\matr{U}$ be the horizontal [unit vector](@lads:def-unit-vector),
 and let the second be the vertical one,
 both turned by 30 degrees: <!-- check-term-links: allow: degrees of an angle, not of a polynomial -->
 
