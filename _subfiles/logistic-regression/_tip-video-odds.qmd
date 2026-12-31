@@ -1,0 +1,7 @@
+::: {.callout-tip title="Video tutorial"}
+Josh Starmer's StatQuest video
+[*Odds and Log(Odds), Clearly Explained!!!*](https://www.youtube.com/watch?v=ARfXDSkQf1Y)
+explains how [odds](#def-odds) differ from probabilities
+and why the log of the odds is a useful scale
+[@starmer-statquest].
+:::

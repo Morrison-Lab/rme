@@ -1,0 +1,7 @@
+::: {.callout-tip title="Video tutorial"}
+Josh Starmer's StatQuest video
+[*Odds Ratios and Log(Odds Ratios), Clearly Explained!!!*](https://www.youtube.com/watch?v=8nm0G-1uJzA)
+explains [odds ratios](#def-OR) and log odds ratios
+and how to test whether an odds ratio differs from 1
+[@starmer-statquest].
+:::

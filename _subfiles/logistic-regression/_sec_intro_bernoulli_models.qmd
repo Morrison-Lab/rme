@@ -21,6 +21,10 @@ which are important concepts for interpreting [logistic regression](logistic-reg
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_exm-risk-epi-counterexample.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_rem-cumulative-incidence.qmd >}}
 
 {{< slidebreak >}}
@@ -35,13 +39,7 @@ which are important concepts for interpreting [logistic regression](logistic-reg
 
 ### Odds and probabilities
 
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Odds and Log(Odds), Clearly Explained!!!*](https://www.youtube.com/watch?v=ARfXDSkQf1Y)
-explains how [odds](#def-odds) differ from probabilities
-and why the log of the odds is a useful scale
-[@starmer-statquest].
-:::
+{{< include _subfiles/logistic-regression/_tip-video-odds.qmd >}}
 
 {{< include _subfiles/logistic-regression/_sec_odds.qmd >}}
 
@@ -51,13 +49,7 @@ and why the log of the odds is a useful scale
 
 ### Odds ratios
 
-::: {.callout-tip title="Video tutorial"}
-Josh Starmer's StatQuest video
-[*Odds Ratios and Log(Odds Ratios), Clearly Explained!!!*](https://www.youtube.com/watch?v=8nm0G-1uJzA)
-explains [odds ratios](#def-OR) and log odds ratios
-and how to test whether an odds ratio differs from 1
-[@starmer-statquest].
-:::
+{{< include _subfiles/logistic-regression/_tip-video-odds-ratios.qmd >}}
 
 {{< include _subfiles/logistic-regression/_sec_odds_ratios.qmd >}}
 
