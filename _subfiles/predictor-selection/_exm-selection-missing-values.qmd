@@ -1,11 +1,12 @@
 ::::{#exm-selection-missing-values}
 #### Two unneeded predictors remove a third of the patients in the PBC study
-<!-- no-figure: the example compares three fits, which its table shows -->
+<!-- no-figure: the example compares two fits, which its table shows -->
 
-A study of primary biliary cholangitis (PBC) followed patients until death [@dickson1989prognosis].
+A study of primary biliary cholangitis (PBC) followed the survival of its patients [@dickson1989prognosis],
+and the `survival` package has its data [@therneau2026survival].
 We select [predictors](#def-predictors) for a [Cox model](#def-ph-model) of the time to death, <!-- check-forward-crossrefs: allow: the example needs only the coefficients and the number of patients of this model -->
 starting from nine candidates.
-The cholesterol and triglyceride values were measured only in the patients who took part in the trial:
+The cholesterol and triglyceride values were measured only in the patients who joined the study's randomized trial:
 
 ```{r}
 #| label: selection-missing-values
@@ -17,7 +18,9 @@ pbc_complete <- pbc_patients |>
   tidyr::drop_na(
     age, sex, edema, bili, albumin, protime, chol, trig, platelet
   )
-c(all = nrow(pbc_patients), complete = nrow(pbc_complete))
+n_all <- nrow(pbc_patients)
+n_complete <- nrow(pbc_complete)
+c(all = n_all, complete = n_complete)
 
 candidates_fit <- survival::coxph(
   survival::Surv(time, died) ~ age + sex + edema + log(bili) +
