@@ -57,6 +57,9 @@ $$
 &= \frac{\odds}{1 + \odds} \cdot (1 + \odds)
 && \text{(divide by a fraction)}
 \\
+&= \frac{\odds \cdot (1 + \odds)}{1 + \odds}
+&& \text{(multiply the numerators)}
+\\
 &= \odds
 && \text{(divide top and bottom by } 1 + \odds \text{)}
 \ea

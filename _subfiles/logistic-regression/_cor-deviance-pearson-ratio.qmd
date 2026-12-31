@@ -27,8 +27,11 @@ $$
 &= \frac{\sqrt{\eprob_k \paren{1 - \eprob_k} / \nobs_k}}{\sqrt{c_k \paren{1 - c_k} / \nobs_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(divide top and bottom by } \outbar_k - \eprob_k \text{)}
 \\
-&= \sqrt{\frac{\eprob_k \paren{1 - \eprob_k}}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&= \frac{\sqrt{\eprob_k \paren{1 - \eprob_k}}}{\sqrt{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(multiply top and bottom by } \sqrt{\nobs_k} \text{)}
+\\
+&= \sqrt{\frac{\eprob_k \paren{1 - \eprob_k}}{c_k \paren{1 - c_k}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(a ratio of square roots is the square root of the ratio)}
 \ea
 $$ {#eq-deviance-pearson-ratio-proof}
 
