@@ -1,0 +1,40 @@
+::: {#tbl-selection-missing-values}
+
+```{r}
+#| label: selection-missing-values-table
+#| code-fold: true
+
+pbc_fits <- list(
+  "First selection" = first_selection,
+  "Same model, refitted" = refit
+)
+pbc_sizes <- pbc_fits |>
+  purrr::map(broom::glance) |>
+  dplyr::bind_rows(.id = "model") |>
+  dplyr::select(model, n, nevent)
+pbc_sex <- pbc_fits |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "model") |>
+  dplyr::filter(term == "sexf") |>
+  dplyr::select(model, estimate, std.error)
+sex_ratio <- pbc_sex$estimate[[2]] / pbc_sex$estimate[[1]]
+stopifnot(nrow(pbc_sex) == 2, sex_ratio > 0.45, sex_ratio < 0.6)
+
+missing_headings <- c(
+  "Model",
+  "Patients",
+  "Deaths",
+  "Coefficient of female sex",
+  "Standard error"
+)
+missing_digits <- c(0, 0, 0, 2, 2)
+pbc_sizes |>
+  dplyr::left_join(pbc_sex, by = "model") |>
+  knitr::kable(digits = missing_digits, col.names = missing_headings)
+```
+
+[Coefficient](#def-linear-predictor) of female sex in two fits of the selected [Cox model](#def-ph-model) for the PBC study. <!-- check-forward-crossrefs: allow: the table needs only the coefficients and the number of patients of this model -->
+The first selection used the patients with a value for every one of the nine [candidate predictors](#def-predictors).
+The refitted model used the patients with a value for the six [predictors](#def-predictors) that the first selection kept.
+
+:::
