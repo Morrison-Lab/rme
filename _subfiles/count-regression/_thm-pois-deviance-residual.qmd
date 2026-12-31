@@ -38,7 +38,7 @@ $$
 &\phantom{={}} - \sb{\outvar_\iobs \logf{\emean_\iobs} - \emean_\iobs - \logf{\outvar_\iobs!}}
 \\ &\quad \text{(substitute } \mean = \outvar_\iobs \text{ and } \mean = \emean_\iobs \text{)} \\
 &= \outvar_\iobs \logf{\outvar_\iobs} - \outvar_\iobs - \outvar_\iobs \logf{\emean_\iobs} + \emean_\iobs
-\\ &\quad \text{(cancel } \logf{\outvar_\iobs!} \text{)} \\
+\\ &\quad \text{(subtract the equal terms } \logf{\outvar_\iobs!} \text{)} \\
 &= \outvar_\iobs \paren{\logf{\outvar_\iobs} - \logf{\emean_\iobs}} - (\outvar_\iobs - \emean_\iobs)
 \\ &\quad \text{(group terms)} \\
 &= \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - (\outvar_\iobs - \emean_\iobs)
@@ -59,7 +59,7 @@ $$
 &= \emean_\iobs
 \\ &\quad \text{(} \logf{0!} = \logf{1} = 0 \text{)} \\
 &= 0 - (0 - \emean_\iobs)
-\\ &\quad \text{(the bracket in the residual formula, with } \outvar_\iobs \logf{\outvar_\iobs/\emean_\iobs} \eqdef 0 \text{)}
+\\ &\quad \text{(the bracket in the residual formula, with } 0 \logf{0} \eqdef 0 \text{)}
 \ea
 $$ {#eq-pois-deviance-residual-zero}
 

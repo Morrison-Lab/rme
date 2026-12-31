@@ -21,7 +21,7 @@ $$
 && \text{(add 0)}
 \\
 &= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-&& \text{(cancel } \sspred \text{)}
+&& \text{(} \sspred / \sspred^2 = 1 / \sspred \text{)}
 \ea
 $$ {#eq-within-cluster-slope-steps}
 

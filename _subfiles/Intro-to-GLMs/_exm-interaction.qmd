@@ -16,13 +16,13 @@ $$
 &\lincomp(\predvar + 1, z) - \lincomp(\predvar, z)
 \\
 &= \sb{1 + 2(\predvar + 1) + 3z + 4(\predvar + 1)z} - \sb{1 + 2\predvar + 3z + 4\predvar z}
-&& \text{(substitute into } \lincomp\text{)}
+\\ &\quad \text{(substitute into } \lincomp\text{)}
 \\
 &= \sb{1 + 2\predvar + 2 + 3z + 4\predvar z + 4z} - \sb{1 + 2\predvar + 3z + 4\predvar z}
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\
 &= 2 + 4z
-&& \text{(cancel shared terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-exm-interaction-difference}
 

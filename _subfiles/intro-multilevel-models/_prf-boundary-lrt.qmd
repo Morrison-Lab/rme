@@ -22,16 +22,16 @@ $$
 \ba
 \lrstat
 &= 2 \paren{\llikf{u} - \llikf{0}} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
-&& \text{(definition)}
+\\ &\quad \text{(definition)}
 \\
 &= 2 \paren{-\frac{1}{2 \tau^2} \sqf{u - u} + \frac{1}{2 \tau^2} \sqf{u - 0}}
-&& \text{(cancel the logarithms)}
+\\ &\quad \text{(subtract the equal logarithms)}
 \\
 &= 2 \cdot \frac{u^2}{2 \tau^2}
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \\
 &= \frac{u^2}{\tau^2}
-&& \text{(cancel 2)}
+\\ &\quad \text{(} 2/2 = 1 \text{)}
 \ea
 $$ {#eq-boundary-lrt-positive}
 

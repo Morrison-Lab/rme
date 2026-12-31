@@ -26,7 +26,7 @@ $$
 && \text{(distribute)}
 \\
 &= \frac{\outvar - \nobs\prob}{\prob(1-\prob)}
-&& \text{(cancel } \outvar\prob \text{)}
+&& \text{(} {-\outvar\prob} + \outvar\prob = 0 \text{)}
 \ea
 $$ {#eq-prac-binom-lik-score}
 

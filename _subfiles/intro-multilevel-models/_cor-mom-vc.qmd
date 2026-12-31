@@ -36,10 +36,10 @@ $$
 && \text{(expected mean squares)}
 \\
 &= \frac{m\sigma_\alpha^2}{m}
-&& \text{(cancel } \sigma^2\text{)}
+&& \text{(} \sigma^2 - \sigma^2 = 0 \text{)}
 \\
 &= \sigma_\alpha^2
-&& \text{(cancel } m\text{)}
+&& \text{(} m/m = 1 \text{)}
 \ea
 $$ {#eq-mom-vc-unbiased}
 
