@@ -857,6 +857,14 @@
     none: ""
   };
 
+  /* The texts above say "module" for a sidebar section; a site that calls it something else
+     sets the graph's groupNoun (build_dependency_graph.py --group-noun, gha#3311). */
+  function namedGroups(text, g) {
+    var noun = g.groupNoun || "module";
+    return text.replace(/\bmodule\b/g, noun)
+      .replace(/\bModule\b/g, noun.charAt(0).toUpperCase() + noun.slice(1));
+  }
+
   function menu(label, options, names, value, onChange) {
     var lab = document.createElement("label");
     lab.style.cssText = "margin-right:1.2em;font-size:0.9em";
@@ -935,7 +943,7 @@
         HOW[state.layout === "rings" && state.group === "none" ? "radial" : state.layout];  // one ring: drawn as radial
       var ringGroup = state.layout === "rings" && state.group === "module" && bands.length === 1 &&
         bands[0].leaves.length > 1 ? "page" : state.group;  // one module: its pages are the rings' groups
-      how.textContent = how0 + (state.layout === "rings" ? RINGS[ringGroup] : GROUPED[state.group]) +
+      how.textContent = how0 + namedGroups(state.layout === "rings" ? RINGS[ringGroup] : GROUPED[state.group], g) +
         (state.group === "none" ? "" : "Arrows between groups are fainter than arrows within one.");
       frame.classList.toggle("dg-square", state.layout !== "layered");  // radial and rings: square, so fit them on the page too
       s.textContent = "";
@@ -943,7 +951,9 @@
     }
     controls.appendChild(menu("Layout", ["radial", "rings", "layered"], LAYOUT_NAME, state.layout,
       function (v) { state.layout = v; redraw(); }));
-    controls.appendChild(menu("Group by", groups, GROUP_NAME, state.group,
+    var groupNames = {};
+    Object.keys(GROUP_NAME).forEach(function (k) { groupNames[k] = namedGroups(GROUP_NAME[k], g); });
+    controls.appendChild(menu("Group by", groups, groupNames, state.group,
       function (v) { state.group = v; redraw(); }));
     controls.appendChild(slider("Curvature", state.bend, function (v) { state.bend = v; redraw(); }));
     controls.appendChild(directBox());
