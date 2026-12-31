@@ -3,7 +3,8 @@ If our [Gaussian linear regression model](#def-lm-general-form) is correct, the 
 - an approximately [Gaussian distribution](@pds:def-normal)
 - a [mean](@pds:def-expectation) of 0
 - a nearly [constant variance](@pds:def-homosked):
-    - The [variance](@pds:def-variance) of $\resid_i$ is exactly $\ss \paren{1 - \leverage{ii}}$, as @eq-var-resid-leverage says. <!-- check-macro-expansions: allow: one minus a leverage, not a deviation -->
+    - The [variance](@pds:def-variance) of $\resid_i$ is exactly $\ss \paren{1 - \leverage{ii}}$, <!-- check-macro-expansions: allow: one minus a leverage, not a deviation -->
+      as @eq-var-resid-leverage says.
       It is close to $\ss$ when the [leverage](@sds:def-leverage) is small.
     - The variance of $\stdresid_i$ is approximately 1.
 
