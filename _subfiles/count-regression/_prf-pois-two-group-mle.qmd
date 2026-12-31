@@ -1,81 +1,97 @@
 ::: proof
-Let $\mean_\iobs \eqdef t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs}$
-be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
+First, we find the [score equations](@sds:def-score-equation).
+Let $\mean_\iobs$ [denote](@mcs:def-denotes) the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$,
+which is $t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs}$.
 Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
-so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+so the [log-likelihood](@sds:def-loglik) $\llik$ is:
 
 $$
 \ba
 \llik(\b_0, \b_1)
 &= \sumin \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\factorial{\outvar_\iobs}}}
-&& \text{(independence; Poisson PMF)} \\
+\\ &\quad \text{(independence; Poisson PMF)} \\
 &= \sumin \paren{\outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
-&& \text{(log of a product and quotient)} \\
+\\ &\quad \text{(log of a product and quotient)} \\
 &= \sumin \paren{\outvar_\iobs \paren{\logf{t_\iobs} + \b_0 + \b_1 \predvar_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
-&& \text{(} \logf{\mean_\iobs} = \logf{t_\iobs} + \b_0 + \b_1 \predvar_\iobs \text{)}
+\\ &\quad \text{(log of } \mean_\iobs = t_\iobs \expf{\b_0 + \b_1 \predvar_\iobs} \text{)}
 \ea
 $$ {#eq-prf-two-group-llik}
 
-Each mean has derivatives
-$\deriv{\b_0} \mean_\iobs = \mean_\iobs$
-and
-$\deriv{\b_1} \mean_\iobs = \mean_\iobs \predvar_\iobs$
-(chain rule for $\expf{\cdot}$),
-so the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) are:
+The [chain rule](@mds:thm-chain-rule) gives the [derivatives](@mds:def-derivative) of each mean:
+
+$$
+\deriv{\b_0} \mean_\iobs = \mean_\iobs
+\qquad
+\deriv{\b_1} \mean_\iobs = \mean_\iobs \predvar_\iobs
+$$ {#eq-prf-two-group-mean-derivs}
+
+The two derivatives of the log-likelihood are:
 
 $$
 \ba
-0 = \deriv{\b_0} \llik
-&= \sumin \paren{\outvar_\iobs - \mean_\iobs}
+\deriv{\b_0} \llik
+&= \sumin \paren{\outvar_\iobs - \deriv{\b_0} \mean_\iobs}
 && \text{(differentiate term by term)} \\
-0 = \deriv{\b_1} \llik
+&= \sumin \paren{\outvar_\iobs - \mean_\iobs}
+&& \text{(derivative of the mean)} \\
+\deriv{\b_1} \llik
+&= \sumin \paren{\outvar_\iobs \predvar_\iobs - \deriv{\b_1} \mean_\iobs}
+&& \text{(differentiate term by term)} \\
+&= \sumin \paren{\outvar_\iobs \predvar_\iobs - \mean_\iobs \predvar_\iobs}
+&& \text{(derivative of the mean)} \\
 &= \sumin \predvar_\iobs \paren{\outvar_\iobs - \mean_\iobs}
-&& \text{(differentiate term by term)}
+&& \text{(factor out } \predvar_\iobs \text{)}
 \ea
 $$ {#eq-prf-two-group-score}
 
-In the second score equation, the terms with $\predvar_\iobs = 0$ vanish,
-and every remaining term has mean $\mean_\iobs = t_\iobs \expf{\b_0 + \b_1}$:
+Next, we solve the score equation for $\b_1$.
+Its terms with $\predvar_\iobs = 0$ are zero,
+and every remaining term has $\predvar_\iobs = 1$ and mean $\mean_\iobs = t_\iobs \expf{\b_0 + \b_1}$:
 
 $$
 \ba
-0
-&= \sum_{\iobs: \predvar_\iobs = 1} \paren{\outvar_\iobs - t_\iobs \expf{\b_0 + \b_1}}
-&& \text{(drop the } \predvar_\iobs = 0 \text{ terms)} \\
-&= D_1 - T_1 \expf{\b_0 + \b_1}
-&& \text{(definitions of } D_1 \text{ and } T_1 \text{)} \\
-\expf{\b_0 + \b_1}
-&= \frac{D_1}{T_1}
-&& \text{(solve for } \expf{\b_0 + \b_1} \text{)}
+\sumover{\iobs:\, \predvar_\iobs = 1} \paren{\outvar_\iobs - t_\iobs \expf{\b_0 + \b_1}} &= 0
+&& \text{(score equation for } \b_1 \text{)} \\
+D_1 - T_1 \expf{\b_0 + \b_1} &= 0
+&& \text{(split the sum)} \\
+D_1 &= T_1 \expf{\b_0 + \b_1}
+&& \text{(add to both sides)} \\
+\frac{D_1}{T_1} &= \expf{\b_0 + \b_1}
+&& \text{(divide by } T_1 > 0 \text{)}
 \ea
 $$ {#eq-prf-two-group-exposed}
 
-Subtracting the second score equation from the first
-leaves the terms with $\predvar_\iobs = 0$,
-whose [means](@pds:def-expectation) are $\mean_\iobs = t_\iobs \expf{\b_0}$:
+Then we subtract the score equation for $\b_1$ from the score equation for $\b_0$.
+The terms with $\predvar_\iobs = 0$ remain,
+and each has mean $\mean_\iobs = t_\iobs \expf{\b_0}$:
 
 $$
 \ba
-0
-&= \sum_{\iobs: \predvar_\iobs = 0} \paren{\outvar_\iobs - t_\iobs \expf{\b_0}}
-&& \text{(first equation minus second)} \\
-&= D_0 - T_0 \expf{\b_0}
-&& \text{(definitions of } D_0 \text{ and } T_0 \text{)} \\
-\expf{\b_0}
-&= \frac{D_0}{T_0}
-&& \text{(solve for } \expf{\b_0} \text{)}
+\sumover{\iobs:\, \predvar_\iobs = 0} \paren{\outvar_\iobs - t_\iobs \expf{\b_0}} &= 0
+&& \text{(subtract the equations)} \\
+D_0 - T_0 \expf{\b_0} &= 0
+&& \text{(split the sum)} \\
+D_0 &= T_0 \expf{\b_0}
+&& \text{(add to both sides)} \\
+\frac{D_0}{T_0} &= \expf{\b_0}
+&& \text{(divide by } T_0 > 0 \text{)}
 \ea
 $$ {#eq-prf-two-group-unexposed}
 
-Both solutions are positive because $D_k > 0$,
-so the logarithm gives a unique stationary point $(\eb_0, \eb_1)$.
-That stationary point is the maximum,
-because $\llik$ is strictly concave.
-To see this concavity,
-let $\predvar_{\iobs 0} \eqdef 1$ and $\predvar_{\iobs 1} \eqdef \predvar_\iobs$,
-so that both score equations read
-$\deriv{\b_j} \llik = \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}$.
-Differentiating again:
+Both crude [event rates](@pds:def-event-rate) are positive because $D_0$ and $D_1$ are positive,
+so their [logarithms](@mds:def-natural-log) give exactly one [stationary point](@vcods:def-stationary-point) $(\eb_0, \eb_1)$:
+
+$$
+\eb_0 = \logf{\frac{D_0}{T_0}}
+\qquad
+\eb_1 = \logf{\frac{D_1}{T_1}} - \logf{\frac{D_0}{T_0}}
+$$ {#eq-prf-two-group-solution}
+
+Finally, we show that this stationary point is the [maximum](@mds:def-maximum) of $\llik$.
+Let $\predvar_{\iobs 0} = 1$ and $\predvar_{\iobs 1} = \predvar_\iobs$,
+so that $\deriv{\b_j} \mean_\iobs = \mean_\iobs \predvar_{\iobs j}$
+and $\deriv{\b_j} \llik = \sumin \predvar_{\iobs j} \paren{\outvar_\iobs - \mean_\iobs}$ for $j \in \cb{0, 1}$.
+Differentiating again gives:
 
 $$
 \ba
@@ -85,69 +101,69 @@ $$
 &= -\sumin \predvar_{\iobs j} \deriv{\b_k} \mean_\iobs
 && \text{(} \outvar_\iobs \text{ and } \predvar_{\iobs j} \text{ do not depend on } \b_k \text{)} \\
 &= -\sumin \predvar_{\iobs j} \predvar_{\iobs k} \mean_\iobs
-&& \text{(} \deriv{\b_k} \mean_\iobs = \mean_\iobs \predvar_{\iobs k} \text{)}
+&& \text{(derivative of the mean)}
 \ea
 $$ {#eq-prf-two-group-second-derivative}
 
-Let $\mean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} \mean_\iobs > 0$
-be group $k$'s [total](@mds:def-summation) mean.
-Because $\predvar_\iobs^2 = \predvar_\iobs$
-for $\predvar_\iobs \in \cb{0, 1}$,
-$\sumin \predvar_\iobs^2 \mean_\iobs = \sumin \predvar_\iobs \mean_\iobs = \mean_{\cdot 1}$
-and $\sumin \mean_\iobs = \mean_{\cdot 0} + \mean_{\cdot 1}$,
-so the [Hessian](@vcods:def-hessian) of $\llik$ is
+Let $\mean_{\cdot k}$ denote the [total](@mds:def-summation) mean of group $k$,
+which is positive
+because every $\mean_\iobs$ is positive:
 
 $$
-\underbrace{\hessian}_{2 \times 2}
-= -\underbrace{\begin{bmatrix}
+\mean_{\cdot k} = \sumover{\iobs:\, \predvar_\iobs = k} \mean_\iobs
+$$ {#eq-prf-two-group-mean-totals}
+
+Because $\predvar_\iobs$ is 0 or 1,
+$\predvar_\iobs^2 = \predvar_\iobs$.
+The [sums](@mds:def-summation) $\sumin \predvar_\iobs^2 \mean_\iobs$ and $\sumin \predvar_\iobs \mean_\iobs$ are both $\mean_{\cdot 1}$,
+and the sum $\sumin \mean_\iobs$ is $\mean_{\cdot 0} + \mean_{\cdot 1}$.
+The [Hessian](@vcods:def-hessian) of $\llik$ is:
+
+$$
+\ba
+\dims{\hessian}{2 \times 2}
+&= -\dims{\begin{bmatrix}
 \sumin \mean_\iobs & \sumin \predvar_\iobs \mean_\iobs \\
 \sumin \predvar_\iobs \mean_\iobs & \sumin \predvar_\iobs^2 \mean_\iobs
-\end{bmatrix}}_{2 \times 2}
-= -\underbrace{\begin{bmatrix}
+\end{bmatrix}}{2 \times 2}
+&& \text{(second derivatives)} \\
+&= -\dims{\begin{bmatrix}
 \mean_{\cdot 0} + \mean_{\cdot 1} & \mean_{\cdot 1} \\
 \mean_{\cdot 1} & \mean_{\cdot 1}
-\end{bmatrix}}_{2 \times 2}
+\end{bmatrix}}{2 \times 2}
+&& \text{(group totals)}
+\ea
 $$ {#eq-pois-two-group-hessian}
 
-Its upper-left entry $-(\mean_{\cdot 0} + \mean_{\cdot 1})$ is negative
-and its determinant is
+For any [vector](@lads:def-column-vector) $\vec{v} = (v_0, v_1)$,
+the [quadratic form](@lads:def-quadratic-form) in $-\hessian$ is:
 
 $$
 \ba
-\det \hessian
-&= (-1)^2 \det \begin{bmatrix}
-\mean_{\cdot 0} + \mean_{\cdot 1} & \mean_{\cdot 1} \\
-\mean_{\cdot 1} & \mean_{\cdot 1}
-\end{bmatrix}
-&& \text{(} \det(-\mat{A}) = (-1)^2 \det \mat{A} \text{ for a } 2 \times 2 \text{ matrix)} \\
-&= (\mean_{\cdot 0} + \mean_{\cdot 1}) \mean_{\cdot 1} - \mean_{\cdot 1}^2
-&& \text{(} 2 \times 2 \text{ determinant formula; } (-1)^2 = 1 \text{)} \\
-&= \mean_{\cdot 0} \mean_{\cdot 1} + \mean_{\cdot 1}^2 - \mean_{\cdot 1}^2
-&& \text{(distribute)} \\
-&= \mean_{\cdot 0} \mean_{\cdot 1}
-&& \text{(cancel)} \\
-&> 0
-&& \text{(both group totals are positive)}
+\qform{(-\hessian)}{\vec{v}}
+&= \paren{\mean_{\cdot 0} + \mean_{\cdot 1}} v_0^2 + 2 \mean_{\cdot 1} v_0 v_1 + \mean_{\cdot 1} v_1^2
+&& \text{(multiply out)} \\
+&= \mean_{\cdot 0} v_0^2 + \mean_{\cdot 1} v_0^2 + 2 \mean_{\cdot 1} v_0 v_1 + \mean_{\cdot 1} v_1^2
+&& \text{(distribute } v_0^2 \text{)} \\
+&= \mean_{\cdot 0} v_0^2 + \mean_{\cdot 1} \paren{v_0^2 + 2 v_0 v_1 + v_1^2}
+&& \text{(factor out } \mean_{\cdot 1} \text{)} \\
+&= \mean_{\cdot 0} v_0^2 + \mean_{\cdot 1} \paren{v_0 + v_1}^2
+&& \text{(square of a sum)}
 \ea
-$$ {#eq-prf-two-group-det}
+$$ {#eq-prf-two-group-quadratic-form}
 
-so $\hessian$ is negative definite at every $(\b_0, \b_1)$,
-which makes $\llik$ strictly concave.
+Both terms are at least zero,
+because $\mean_{\cdot 0}$ and $\mean_{\cdot 1}$ are positive.
+At least one term is positive when $\vec{v}$ is not the [zero vector](@lads:def-zero-vector):
 
-Finally, the rate ratio estimate follows by division:
+- **If $v_0 \ne 0$:** the first term is positive.
+- **If $v_0 = 0$ and $v_1 \ne 0$:** the second term is $\mean_{\cdot 1} v_1^2$,
+  which is positive.
 
-$$
-\ba
-\erateratio(1 : 0)
-&= \frac{\erate(1)}{\erate(0)}
-&& \text{(definition of rate ratio)} \\
-&= \frac{\expf{\eb_0 + \eb_1}}{\expf{\eb_0}}
-&& \text{(fitted rate function)} \\
-&= \expf{\eb_1}
-&& \text{(quotient rule for exponentials)} \\
-&= \frac{D_1 / T_1}{D_0 / T_0}
-&& \text{(substitute the two solutions)}
-\ea
-$$ {#eq-prf-two-group-rr}
-
+The quadratic form is positive in both cases, <!-- check-term-links: allow: the cases are the two bullets, not people with an outcome -->
+so $-\hessian$ [is positive definite](@lads:def-positive-definite) at every $(\b_0, \b_1)$.
+Then $\llik$ is [strictly concave](@mds:def-strictly-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian),
+which makes $-\llik$ a [convex function](@mds:def-convex-function).
+[Every stationary point of a convex function minimizes it](@vcods:cor-convex-stationary),
+so $(\eb_0, \eb_1)$ minimizes $-\llik$ and [maximizes](@mds:def-maximum) $\llik$.
 :::
