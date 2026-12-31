@@ -1,0 +1,26 @@
+:::{#thm-cause-hazard-sum}
+#### The hazard is the sum of the cause-specific hazards
+
+Suppose that each [event](#def-outcome-event) has exactly one of the types $1$ to $K$.
+Let $\haz(t)$ be the [hazard](#def-hazard) of the time $T$ of the first event of any type.
+At every time $t$,
+the hazard is the [sum](@mds:def-summation) of the [cause-specific hazards](#def-cause-specific-hazard) $\haz_k(t)$:
+
+$$
+\haz(t) = \sumto{k}{K} \haz_k(t)
+$$ {#eq-cause-hazard-sum}
+:::
+
+::: proof
+$$
+\ba
+\sumto{k}{K} \haz_k(t)
+&= \sumto{k}{K} \condp{T = t, \text{ the event has type } k}{T \ge t}
+\\ &\quad \text{(definition of the cause-specific hazard)}
+\\ &= \condp{T = t}{T \ge t}
+\\ &\quad \text{(each event has exactly one type)}
+\\ &= \haz(t)
+\\ &\quad \text{(definition of the hazard)}
+\ea
+$$ {#eq-prf-cause-hazard-sum}
+:::

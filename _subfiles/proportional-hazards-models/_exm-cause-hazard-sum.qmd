@@ -1,0 +1,35 @@
+:::{#exm-cause-hazard-sum}
+#### Rates of fracture and death in the MrOS study
+
+<!-- no-figure: the example compares three numbers, which its text shows -->
+
+```{r}
+#| label: mros-cause-rates
+#| include: false
+mros_rates <- rmb::mros |>
+  dplyr::summarize(
+    person_years = sum(years),
+    n_fracture = sum(status == 1),
+    n_death = sum(status == 2)
+  ) |>
+  dplyr::mutate(
+    fracture = 1000 * n_fracture / person_years,
+    death = 1000 * n_death / person_years,
+    any = 1000 * (n_fracture + n_death) / person_years
+  )
+```
+
+The men in the Osteoporotic Fractures in Men (MrOS) study were followed for `r format(round(mros_rates$person_years), big.mark = ",")` [person-years](@mds:def-person-years) [@vittinghoff2e, p. 240].
+In that time, `r mros_rates$n_fracture` men had a fracture,
+and `r mros_rates$n_death` men died without a fracture.
+If each [cause-specific hazard](#def-cause-specific-hazard) is constant,
+then its [estimate](@sds:def-estimate) is the [number of events](@sds:def-count) divided by the person-years:
+
+- $\ehaz_1 = `r sprintf("%.1f", mros_rates$fracture)`$ fractures per 1,000 person-years;
+- $\ehaz_2 = `r sprintf("%.1f", mros_rates$death)`$ deaths per 1,000 person-years.
+
+According to @thm-cause-hazard-sum,
+the [estimated hazard](@sds:def-estimate) of either one is their [sum](@mds:def-summation),
+`r sprintf("%.1f", mros_rates$any)` per 1,000 person-years.
+
+:::

@@ -1,0 +1,29 @@
+:::{#prp-cause-share}
+#### Each type's share of the hazard is its probability for an event at that time
+
+Suppose that each [event](#def-outcome-event) has exactly one of the types $1$ to $K$.
+Let $T$ be the time of the first event of any type,
+with [hazard](#def-hazard) $\haz(t)$.
+At a time $t$ when that hazard is positive ($\haz(t) > 0$),
+the [conditional probability](@pds:def-conditional-prob) that an event at time $t$ has type $k$ is the [ratio](@mds:def-ratio) of the [cause-specific hazard](#def-cause-specific-hazard) to the hazard:
+
+$$
+\condPr{\text{the event has type } k}{T = t} = \frac{\haz_k(t)}{\haz(t)}
+$$ {#eq-cause-share}
+:::
+
+::: proof
+$$
+\ba
+&\condPr{\text{the event has type } k}{T = t}
+\\ &= \frac{\pf{T = t, \text{ the event has type } k}}{\pf{T = t}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\pf{T = t, \text{ the event has type } k} / \Prf{T \ge t}}{\pf{T = t} / \Prf{T \ge t}}
+\\ &\quad \text{(divide both parts by the same number)}
+\\ &= \frac{\condp{T = t, \text{ the event has type } k}{T \ge t}}{\condp{T = t}{T \ge t}}
+\\ &\quad \text{(} T = t \text{ gives } T \ge t \text{)}
+\\ &= \frac{\haz_k(t)}{\haz(t)}
+\\ &\quad \text{(definitions of the two hazards)}
+\ea
+$$ {#eq-prf-cause-share}
+:::
