@@ -37,9 +37,8 @@ round(bikers_by_weather_base, 1)
 #| python.reticulate: false
 # Not run: the rme render has no Python environment.
 # The sample mean of the hourly count for each weather, largest first.
-bikers_by_weather = (
-    bikeshare.groupby("weathersit")["bikers"].mean().sort_values(ascending=False)
-)
+weather_means = bikeshare.groupby("weathersit")["bikers"].mean()
+bikers_by_weather = weather_means.sort_values(ascending=False)
 bikers_by_weather.round(1)
 ```
 
