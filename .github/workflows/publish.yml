@@ -65,10 +65,6 @@ jobs:
           ls
 
       - name: Set up Quarto
-        # Pinned to the release tag rather than @HEAD: a branch pin moves under
-        # us with no review and no dependabot PR, and dependabot's
-        # github-actions updater deliberately skips unversioned pins, so @HEAD
-        # was outside every safety net we have. claude.yml already used @v2.
         uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b  # v2.2.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
