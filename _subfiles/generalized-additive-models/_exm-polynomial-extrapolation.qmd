@@ -14,7 +14,8 @@ fit_age_polynomial <- function(degree) {
 polynomial_degrees <- c(1, 2, 3, 4, 6, 10)
 polynomial_fits <- purrr::map(polynomial_degrees, fit_age_polynomial)
 
-two_ages <- data.frame(age = c(50, 65))
+age_inside_and_outside <- c(50, 65)
+two_ages <- data.frame(age = age_inside_and_outside)
 predict_two_ages <- function(fit) {
   two_predictions <- predict(fit, two_ages)
   names(two_predictions) <- c("Age 50", "Age 65")

@@ -23,6 +23,7 @@ polynomial_curves <- purrr::map2(
   curve_of_degree
 ) |>
   purrr::list_rbind()
+chol_limits <- c(200, 300)
 ggplot(polynomial_curves) +
   aes(x = age, y = chol, color = degree, linetype = degree) +
   annotate(
@@ -34,7 +35,7 @@ ggplot(polynomial_curves) +
     alpha = 0.15
   ) +
   geom_line(linewidth = 1) +
-  coord_cartesian(ylim = c(200, 300)) +
+  coord_cartesian(ylim = chol_limits) +
   labs(
     x = "Age (years)",
     y = "Mean cholesterol (mg/dL)",
