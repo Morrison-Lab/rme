@@ -4,11 +4,11 @@
 Suppose we want the [local regression estimate at](#def-local-regression) zero,
 from a neighborhood of five hypothetical [observations](@sds:def-observation)
 whose farthest members are one unit away.
-@tbl-local-constant lists their [tricube kernel](#def-tricube-kernel) weights $w_i = K(\predvari - 0)$.
+@tbl-local-constant lists their [tricube kernel](#def-tricube-kernel) weights $w_\iobs = K(\predvar_\iobs - 0)$.
 
 :::{#tbl-local-constant}
 
-| $\predvari$ | $\outvari$ | $w_i = (1 - \abs{\predvari}^3)^3$ |
+| $\predvar_\iobs$ | $\outvar_\iobs$ | $w_\iobs = (1 - \abs{\predvar_\iobs}^3)^3$ |
 |:---:|:---:|:---:|
 | $-1$ | 10 | $(1 - 1)^3 = 0$ |
 | $-0.5$ | 2 | $(1 - 0.125)^3 \approx 0.6699$ |
