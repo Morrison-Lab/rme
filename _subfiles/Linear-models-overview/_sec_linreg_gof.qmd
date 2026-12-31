@@ -9,7 +9,7 @@ Likelihood ratio tests require **nested** models: one must be a special case of 
 
 [AIC](@sds:def-aic) and [BIC](@sds:def-bic) can be used to compare both nested and non-nested models.
 
----
+{{< slidebreak >}}
 
 ### Formulas
 
@@ -22,37 +22,38 @@ and the [Bayesian information criterion](@sds:def-bic)
 are defined in the [statistics notes](https://morrison-lab.github.io/sds/):
 
 $$
-\begin{aligned}
-\text{AIC} &= -2 \llik(\eth) + 2 p \\
-\text{BIC} &= -2 \llik(\eth) + p \log(n),
-\end{aligned}
+\ba
+\text{AIC} &= -2 \llikf{\evparam} + 2 \nparams
+\\
+\text{BIC} &= -2 \llikf{\evparam} + \nparams \logf{\nobs}
+\ea
 $$ {#eq-aic-bic}
 
-where $\llik(\eth)$ is the [log-likelihood](@sds:def-loglik) evaluated at the
-[maximum-likelihood estimates](@sds:def-mle) $\eth$,
-$p$ is the number of estimated parameters
-(including $\hat\sigma^2$ for Gaussian models),
-and $n$ is the number of observations.
+- $\llikf{\evparam}$ is the [log-likelihood](@sds:def-loglik) evaluated at the
+  [maximum-likelihood estimates](@sds:def-mle) $\evparam$.
+- $\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),
+  including $\evarpar$ for [Gaussian](@pds:def-normal) models.
+- $\nobs$ is the [number of observations](@sds:def-observation).
 
----
+{{< slidebreak >}}
 
 ### Conceptual basis
 
 Each criterion has two components:
 
--   The fit term ($-2\llik(\eth)$):
+-   The fit term ($-2 \llikf{\evparam}$):
     measures lack of fit --- lower is better.
     A model with more parameters will always achieve a higher (or equal)
     log-likelihood on the observed data.
 
--   The penalty term ($2 p$ for [AIC](@sds:def-aic); $p \log(n)$ for [BIC](@sds:def-bic)):
+-   The penalty term ($2 \nparams$ for [AIC](@sds:def-aic) and $\nparams \logf{\nobs}$ for [BIC](@sds:def-bic)):
     penalizes model complexity to guard against [overfitting](#def-overfitting). <!-- check-forward-crossrefs: allow: the Predictor Selection chapter defines this term -->
 
 Together, they balance **goodness of fit** against **parsimony**.
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_gof_rem-history.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### AIC vs. BIC
 
@@ -68,7 +69,7 @@ With at least 8 [observations](@sds:def-observation),
 BIC never chooses a model with more parameters than the model that AIC chooses,
 according to @thm-bic-aic-size. <!-- check-forward-crossrefs: allow: a later page proves this result -->
 
----
+{{< slidebreak >}}
 
 #### AIC in R
 
@@ -88,7 +89,7 @@ AIC(bw_lm2)
 BIC(bw_lm2)
 ```
 
----
+{{< slidebreak >}}
 
 ### Interpretation
 

@@ -51,13 +51,13 @@ For **[continuous outcomes](@sds:def-continuous-var)**:
   as @thm-adjusted-r2-f says.
 
 - **[AIC](@sds:def-aic)** and **[BIC](@sds:def-bic)** impose steeper penalties [@vittinghoff2e, p. 398].
-  For a model with $k$ [parameters](@sds:def-population-parameter) and the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\est{\llik}$:
+  For a model with $\nparams$ [parameters](@sds:def-population-parameter) and the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik) $\llikf{\evparam}$:
 
   $$
   \ba
-  \text{AIC} &= -2 \est{\llik} + 2 k
+  \text{AIC} &= -2 \llikf{\evparam} + 2 \nparams
   \\
-  \text{BIC} &= -2 \est{\llik} + k \logf{\nobs}
+  \text{BIC} &= -2 \llikf{\evparam} + \nparams \logf{\nobs}
   \ea
   $$ {#eq-pred-sel-aic-bic}
 
