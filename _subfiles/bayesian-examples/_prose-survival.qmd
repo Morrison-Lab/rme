@@ -1,0 +1,8 @@
+JAGS can fit parametric [survival](#def-surv-fn) models too [@dobson4e, chap. 14, p. 327].
+The [priors](@sds:def-prior) go on the [coefficients](@lads:def-lincom-coefficient) of the [hazard](#def-hazard),
+and [censoring](#def-right-censor) enters through the [likelihood with censoring](#sec-likelihood-with-censoring).
+
+JAGS has no built-in [distribution](@pds:def-distribution) for a [follow-up time](@mds:def-follow-up) that may be [censored](#def-right-censor).
+The *zeros trick* gets around this gap.
+We give JAGS made-up [data](@sds:def-data-set), all equal to 0,
+and choose their [Poisson](@pds:def-poisson) [means](@pds:def-expectation) so that the zeros have the [likelihood](@sds:def-lik) we want.

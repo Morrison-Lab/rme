@@ -1,0 +1,59 @@
+---
+title: "Fitting Models with JAGS"
+format:
+  html: default
+  revealjs:
+    output-file: bayesian-examples-slides.html
+  pdf:
+    output-file: bayesian-examples-handout.pdf
+  docx:
+    output-file: bayesian-examples-handout.docx
+---
+
+{{< include shared-config.qmd >}}
+
+{{< include _subfiles/bayesian-examples/_prose-overview.qmd >}}
+
+# A first example: a single proportion {#sec-bayes-examples}
+
+{{< include _subfiles/bayesian-examples/_prose-jags.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-proportion.qmd >}}
+
+# Stan, another program for the same task {#sec-bayes-examples-stan-jags}
+
+{{< include _subfiles/bayesian-examples/_prose-stan-vs-jags.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-proportion-stan.qmd >}}
+
+# Logistic regression {#sec-bayes-examples-logistic}
+
+{{< include _subfiles/bayesian-examples/_prose-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-logistic.qmd >}}
+
+# Survival analysis {#sec-bayes-examples-survival}
+
+{{< include _subfiles/bayesian-examples/_prose-survival.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_prp-zeros-trick.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-survival.qmd >}}
+
+# Random effects {#sec-bayes-examples-random-effects}
+
+{{< include _subfiles/bayesian-examples/_prose-random-effects.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/bayesian-examples/_exm-bayes-random-effects.qmd >}}

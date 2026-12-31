@@ -1,0 +1,30 @@
+::: {#exm-bayes-proportion-stan}
+#### The single proportion as a Stan program
+
+<!-- no-figure: the example compares the text of two programs -->
+
+Here is the model of @exm-bayes-proportion in Stan:
+
+```stan
+data {
+  int<lower=0> trials;
+  int<lower=0, upper=trials> successes;
+}
+parameters {
+  real<lower=0, upper=1> p;
+}
+model {
+  p ~ beta(1, 1);
+  successes ~ binomial(trials, p);
+}
+```
+
+The last block states the same [prior](@sds:def-prior) and the same [likelihood](@sds:def-lik) as the JAGS model.
+The programs are not the same in two ways:
+
+- **Declarations:** Stan needs the type and the allowed values of every variable.
+  JAGS infers them.
+- **Order of the [arguments](@mcs:def-argument):** Stan has `binomial(trials, p)`.
+  JAGS has `dbin(p, trials)`.
+
+:::

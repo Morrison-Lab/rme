@@ -1,0 +1,7 @@
+Feature,JAGS,Stan
+Model language,"A description of a graphical model, in which the order of the statements does not matter","A typed program in blocks, whose statements run in order and add up the log density"
+Gaussian distribution,"`dnorm(mean, precision)`, where the precision is 1 over the variance","`normal(mean, sd)`"
+Discrete parameters,Allowed,Not allowed
+Execution,Interpreted by the JAGS library,Translated to C++ and compiled before it draws
+R packages,"`rjags`, `runjags`","`rstan`, `cmdstanr`"
+Official site,"[mcmc-jags.sourceforge.io](https://mcmc-jags.sourceforge.io/)","[mc-stan.org](https://mc-stan.org/)"

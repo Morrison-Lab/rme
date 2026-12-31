@@ -1,0 +1,135 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-bayes-proportion}
+#### A single proportion fitted with JAGS
+
+We use the [data](@sds:def-data-set) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli):
+
+```{r}
+#| label: jags-proportion-data
+#| code-fold: show
+proportion_data <- tibble::tibble(
+  successes = 55,
+  trials = 91
+)
+proportion_data
+```
+
+The [prior](@sds:def-prior) for the success [probability](@pds:def-probability) $\prob$ is uniform on $(0, 1)$.
+That prior is a $\dBetaf{1, 1}$ [distribution](@pds:def-beta-dist).
+The [posterior](@sds:def-posterior) is then a $\dBetaf{`r proportion_data$successes + 1`, `r proportion_data$trials - proportion_data$successes + 1`}$ distribution.
+Here is the same model in JAGS.
+Each chain gets its own seed, so the output is reproducible.
+
+```{r}
+#| label: jags-proportion
+#| code-fold: show
+proportion_model <- "
+model {
+  successes ~ dbin(p, trials)
+  p ~ dbeta(1, 1)
+}
+"
+first_chain <- list(
+  .RNG.name = "base::Mersenne-Twister",
+  .RNG.seed = 1
+)
+second_chain <- list(
+  .RNG.name = "base::Mersenne-Twister",
+  .RNG.seed = 2
+)
+chain_seeds <- list(first_chain, second_chain)
+proportion_file <- textConnection(proportion_model)
+proportion_fit <- rjags::jags.model(
+  file = proportion_file,
+  data = proportion_data,
+  inits = chain_seeds,
+  n.chains = 2,
+  quiet = TRUE
+)
+# the burn-in
+stats::update(
+  object = proportion_fit,
+  n.iter = 1000,
+  progress.bar = "none"
+)
+proportion_draws <- rjags::coda.samples(
+  model = proportion_fit,
+  variable.names = "p",
+  n.iter = 10000,
+  progress.bar = "none"
+)
+coda::gelman.diag(proportion_draws)
+```
+
+The [potential scale reduction factor](#def-psrf) is close to 1, so the two chains agree.
+@fig-bayes-proportion compares the draws with the exact posterior.
+
+::: {#fig-bayes-proportion}
+
+```{r}
+#| label: jags-proportion-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   A histogram of the draws of p from about 0.4 to 0.8, with one peak near
+#|   0.6. The curve of the exact Beta density follows the tops of the bars.
+exact_shapes <- list(
+  shape1 = proportion_data$successes + 1,
+  shape2 = proportion_data$trials - proportion_data$successes + 1
+)
+proportion_table <- proportion_draws |>
+  as.matrix() |>
+  tibble::as_tibble()
+proportion_label <- "Success probability"
+density_label <- "Density"
+proportion_table |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = p) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    bins = 40,
+    fill = "grey80",
+    colour = "white"
+  ) +
+  ggplot2::stat_function(
+    fun = stats::dbeta,
+    args = exact_shapes,
+    colour = "#0072B2"
+  ) +
+  ggplot2::labs(
+    x = proportion_label,
+    y = density_label
+  )
+```
+
+```{r}
+#| label: jags-proportion-check
+#| include: false
+exact_mean <- exact_shapes$shape1 / (proportion_data$trials + 2)
+tail_levels <- c(0.025, 0.975)
+exact_limits <- stats::qbeta(
+  p = tail_levels,
+  shape1 = exact_shapes$shape1,
+  shape2 = exact_shapes$shape2
+)
+drawn_mean <- mean(proportion_table$p)
+drawn_limits <- stats::quantile(
+  x = proportion_table$p,
+  probs = tail_levels
+)
+mean_gap <- abs(drawn_mean - exact_mean)
+limit_gaps <- abs(drawn_limits - exact_limits)
+stopifnot(mean_gap < 0.005, limit_gaps < 0.005)
+```
+
+A [histogram](@sds:def-histogram) of 20,000 JAGS draws and the exact [Beta density](@pds:def-beta-dist).
+It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak.
+
+:::
+
+- **Mean:** the draws give `r sprintf("%.3f", drawn_mean)`, and the exact value is `r sprintf("%.3f", exact_mean)`.
+- **95% [credible interval](@sds:def-credible-interval):** the draws give `r sprintf("%.3f", drawn_limits[1])` to `r sprintf("%.3f", drawn_limits[2])`.
+  The exact values are `r sprintf("%.3f", exact_limits[1])` to `r sprintf("%.3f", exact_limits[2])`.
+
+:::

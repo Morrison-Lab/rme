@@ -1,0 +1,176 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-bayes-survival}
+#### Remission times of children with leukemia
+
+The `drug6mp` [data set](@sds:def-data-set) records 42 children with leukemia, half of them on the drug 6-MP and half on a placebo [@freireich1963effect].
+For child $i$, $t_i$ is the [follow-up time](@mds:def-follow-up) in weeks,
+$\event_i$ is 1 if the leukemia came back then and 0 if the time is [censored](#def-right-censor),
+and $x_i$ is 1 for the drug and 0 for the placebo.
+The study matched each child on the drug with one on the placebo.
+Our model ignores the matching.
+Our model is an [exponential regression](#def-exp-reg), with [hazard](#def-hazard)
+
+$$
+\haz_i = \expf{\b_0 + \b_1 x_i}.
+$$ {#eq-6mp-hazard}
+
+The [hazard ratio](#def-hazard-ratio) of the drug is $\expf{\b_1}$.
+An [exponential](@pds:def-exponential) time has [survival function](#def-surv-fn) $\expf{-\haz_i t}$ at time $t$,
+so child $i$ contributes this [log-likelihood](@sds:def-loglik):
+
+$$
+\llik_i = \event_i \logf{\haz_i} - \haz_i t_i
+$$ {#eq-6mp-loglik}
+
+The code gives JAGS @eq-6mp-loglik with the zeros trick of @prp-zeros-trick, with $C = 100$.
+Both [coefficients](@lads:def-lincom-coefficient) have the same [priors](@sds:def-prior) as in @exm-bayes-logistic.
+
+```{r}
+#| label: jags-survival
+#| code-fold: show
+utils::data(
+  list = "drug6mp",
+  package = "KMsurv"
+)
+# `t1` holds the placebo times, all of which end in a relapse
+placebo_children <- drug6mp |>
+  dplyr::transmute(
+    drug = 0,
+    weeks = t1,
+    relapsed = 1
+  )
+drug_children <- drug6mp |>
+  dplyr::transmute(
+    drug = 1,
+    weeks = t2,
+    relapsed = relapse
+  )
+remission <- placebo_children |>
+  dplyr::bind_rows(drug_children)
+n_children <- nrow(remission)
+survival_model <- "
+model {
+  for (i in 1:n_children) {
+    log(hazard[i]) <- intercept + slope * drug[i]
+    log_lik[i] <- relapsed[i] * log(hazard[i]) - hazard[i] * weeks[i]
+    zeros[i] ~ dpois(100 - log_lik[i])
+  }
+  intercept ~ dnorm(0, 0.01)
+  slope ~ dnorm(0, 0.01)
+  hazard_ratio <- exp(slope)
+}
+"
+survival_data <- list(
+  drug = remission$drug,
+  weeks = remission$weeks,
+  relapsed = remission$relapsed,
+  zeros = 0 * remission$weeks,
+  n_children = n_children
+)
+survival_file <- textConnection(survival_model)
+# Uses `chain_seeds`, made in _exm-bayes-proportion.qmd.
+# nolint start: object_usage_linter.
+survival_fit <- rjags::jags.model(
+  file = survival_file,
+  data = survival_data,
+  inits = chain_seeds,
+  n.chains = 2,
+  quiet = TRUE
+)
+# nolint end
+stats::update(
+  object = survival_fit,
+  n.iter = 1000,
+  progress.bar = "none"
+)
+survival_names <- c("intercept", "slope", "hazard_ratio")
+survival_draws <- rjags::coda.samples(
+  model = survival_fit,
+  variable.names = survival_names,
+  n.iter = 10000,
+  progress.bar = "none"
+)
+coda::gelman.diag(
+  x = survival_draws,
+  multivariate = FALSE
+)
+```
+
+The [potential scale reduction factors](#def-psrf) are close to 1.
+@fig-bayes-survival shows the draws of the [hazard ratio](#def-hazard-ratio).
+
+::: {#fig-bayes-survival}
+
+```{r}
+#| label: jags-survival-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   A histogram of hazard ratios with one peak near 0.2 and a longer tail to
+#|   the right. Nearly all the draws are below 0.6, far to the left of the
+#|   dashed vertical line at 1.
+survival_table <- survival_draws |>
+  as.matrix() |>
+  tibble::as_tibble()
+ratio_label <- "Hazard ratio, drug to placebo"
+# Uses `density_label`, made in _exm-bayes-proportion.qmd.
+# nolint start: object_usage_linter.
+ratio_plot <- survival_table |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = hazard_ratio) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    bins = 50,
+    fill = "grey80",
+    colour = "white"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 1,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = ratio_label,
+    y = density_label
+  )
+# nolint end
+ratio_plot
+```
+
+```{r}
+#| label: jags-survival-check
+#| include: false
+ratio_draws <- survival_table$hazard_ratio
+ratio_mean <- mean(ratio_draws)
+tail_levels <- c(0.025, 0.975)
+ratio_limits <- stats::quantile(
+  x = ratio_draws,
+  probs = tail_levels
+)
+arm_totals <- remission |>
+  dplyr::summarize(
+    relapses = sum(relapsed),
+    total_weeks = sum(weeks),
+    .by = drug
+  ) |>
+  dplyr::mutate(rate = relapses / total_weeks)
+placebo_arm <- dplyr::filter(arm_totals, drug == 0)
+drug_arm <- dplyr::filter(arm_totals, drug == 1)
+ratio_estimate <- drug_arm$rate / placebo_arm$rate
+share_below <- mean(ratio_draws < 0.6)
+stopifnot(share_below > 0.99)
+```
+
+A [histogram](@sds:def-histogram) of 20,000 draws of the [hazard ratio](#def-hazard-ratio).
+It has 50 bars, rather than the default 30, so that the shape of the narrow peak shows.
+The dashed line marks a hazard ratio of 1: no effect.
+
+:::
+
+- **[Bayesian](@sds:def-bayesian-paradigm) [estimate](@sds:def-estimate):** the [posterior](@sds:def-posterior) mean is `r sprintf("%.2f", ratio_mean)`,
+  with a 95% [credible interval](@sds:def-credible-interval) from `r sprintf("%.2f", ratio_limits[1])` to `r sprintf("%.2f", ratio_limits[2])`.
+- **[Maximum likelihood estimate](@sds:def-mle):** @thm-mle-exp divides the number of relapses by the sum of the weeks.
+  The hazard is `r drug_arm$relapses`/`r drug_arm$total_weeks` with the drug and `r placebo_arm$relapses`/`r placebo_arm$total_weeks` with the placebo.
+  The first divided by the second is `r sprintf("%.2f", ratio_estimate)`.
+
+:::

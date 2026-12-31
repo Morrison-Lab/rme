@@ -1,0 +1,8 @@
+A [Bayesian](@sds:def-bayesian-paradigm) [logistic regression](#def-logistic-regression) adds a [prior](@sds:def-prior) for its [coefficients](@lads:def-lincom-coefficient)
+and draws them from their [posterior](@sds:def-posterior) [@dobson4e, chap. 14, p. 318].
+The analysis has two advantages:
+
+- A [credible interval](@sds:def-credible-interval) comes straight from the [quantiles](@pds:def-quantile-function) of the draws, with no large-sample approximation.
+- The posterior of any [function](@mcs:def-function) of the coefficients, such as an [odds ratio](#def-OR), comes from applying the function to every draw.
+
+Richard McElreath's lecture [*Modeling Events*](https://www.youtube.com/watch?v=RuBUVQELw-c) is a video introduction.

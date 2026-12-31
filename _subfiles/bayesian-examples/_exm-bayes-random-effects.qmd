@@ -1,0 +1,232 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-bayes-random-effects}
+#### Batches of dyestuff, fitted with JAGS
+
+@exm-dyestuff has the yields of 30 preparations from six batches of a product.
+We fit the [one-way random-effects model](#def-one-way-re) $\Outvar_{ij} = \mean + \alpha_i + \epsilon_{ij}$ again.
+The JAGS model names the mean of batch $i$, $\mean + \alpha_i$, `batch_mean[i]`.
+The [priors](@sds:def-prior) are uniform:
+
+- from 0 to 5,000 grams for the overall mean $\mean$,
+- from 0 to 1,000 grams for each of the two [standard deviations](@pds:def-sd) $\sigma_\alpha$ and $\sigma$.
+
+```{r}
+#| label: jags-random-effects
+#| code-fold: show
+dyestuff_model <- "
+model {
+  for (k in 1:n_yields) {
+    yield[k] ~ dnorm(batch_mean[batch[k]], 1 / sd_within^2)
+  }
+  for (i in 1:n_batches) {
+    batch_mean[i] ~ dnorm(overall_mean, 1 / sd_between^2)
+  }
+  overall_mean ~ dunif(0, 5000)
+  sd_between ~ dunif(0, 1000)
+  sd_within ~ dunif(0, 1000)
+}
+"
+dyestuff <- lme4::Dyestuff
+batch_numbers <- as.integer(dyestuff$Batch)
+n_yields <- nrow(dyestuff)
+dyestuff_data <- list(
+  yield = dyestuff$Yield,
+  batch = batch_numbers,
+  n_yields = n_yields,
+  n_batches = 6
+)
+dyestuff_file <- textConnection(dyestuff_model)
+# Uses `chain_seeds`, made in _exm-bayes-proportion.qmd.
+# nolint start: object_usage_linter.
+dyestuff_fit <- rjags::jags.model(
+  file = dyestuff_file,
+  data = dyestuff_data,
+  inits = chain_seeds,
+  n.chains = 2,
+  quiet = TRUE
+)
+# nolint end
+stats::update(
+  object = dyestuff_fit,
+  n.iter = 2000,
+  progress.bar = "none"
+)
+dyestuff_names <- c(
+  "overall_mean", "sd_between", "sd_within", "batch_mean"
+)
+dyestuff_draws <- rjags::coda.samples(
+  model = dyestuff_fit,
+  variable.names = dyestuff_names,
+  n.iter = 20000,
+  progress.bar = "none"
+)
+dyestuff_psrf <- coda::gelman.diag(
+  x = dyestuff_draws,
+  multivariate = FALSE
+)
+max(dyestuff_psrf$psrf)
+```
+
+Even the largest [potential scale reduction factor](#def-psrf) is close to 1.
+@tbl-bayes-random-effects compares the draws of the two [standard deviations](@pds:def-sd)
+with the [estimates](@sds:def-estimate) that `lmer()` finds by [restricted maximum likelihood](@lds:def-reml).
+
+::: {#tbl-bayes-random-effects}
+
+```{r}
+#| label: jags-random-effects-table
+#| code-fold: true
+dyestuff_summary <- dyestuff_draws |>
+  as.matrix() |>
+  tibble::as_tibble() |>
+  tidyr::pivot_longer(
+    cols = dplyr::everything(),
+    names_to = "quantity",
+    values_to = "draw"
+  ) |>
+  dplyr::summarize(
+    posterior_mean = mean(draw),
+    posterior_median = stats::median(draw),
+    lower = stats::quantile(draw, 0.025),
+    upper = stats::quantile(draw, 0.975),
+    .by = quantity
+  )
+dyestuff_reml <- lme4::lmer(
+  formula = Yield ~ 1 + (1 | Batch),
+  data = dyestuff
+)
+converged <- is.null(dyestuff_reml@optinfo$conv$lme4$code)
+stopifnot(converged)
+reml_table <- lme4::VarCorr(dyestuff_reml) |>
+  as.data.frame()
+sd_rows <- tibble::tribble(
+  ~quantity, ~label, ~grp,
+  "sd_between", "Between batches", "Batch",
+  "sd_within", "Within a batch", "Residual"
+)
+sd_summary <- sd_rows |>
+  dplyr::left_join(
+    dyestuff_summary,
+    by = "quantity",
+    relationship = "one-to-one"
+  ) |>
+  dplyr::left_join(
+    reml_table,
+    by = "grp",
+    relationship = "one-to-one"
+  )
+sd_summary |>
+  dplyr::select(
+    `Standard deviation (grams)` = label,
+    `Posterior mean` = posterior_mean,
+    `Posterior median` = posterior_median,
+    `Lower 95% limit` = lower,
+    `Upper 95% limit` = upper,
+    `Restricted maximum likelihood` = sdcor
+  ) |>
+  knitr::kable(digits = 0)
+```
+
+[Bayesian](@sds:def-bayesian-paradigm) and [restricted maximum likelihood](@lds:def-reml) [estimates](@sds:def-estimate) of the [standard deviations](@pds:def-sd) of dyestuff yields.
+
+:::
+
+The [credible interval](@sds:def-credible-interval) between batches is wide, because six batches say little about how much batches vary.
+Restricted maximum likelihood gives one number and hides this uncertainty.
+
+@fig-bayes-random-effects shows the mean of each batch.
+The [sample mean](@sds:def-sample-mean) of batch B is already near the overall mean.
+In every other batch, the [posterior](@sds:def-posterior) mean is between the sample mean and the overall mean.
+This pull toward the overall mean is the [shrinkage](#def-shrinkage) of a [random-effects model](#def-one-way-re).
+
+::: {#fig-bayes-random-effects}
+
+```{r}
+#| label: jags-random-effects-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Six rows, one for each batch, with a vertical dashed line at the overall
+#|   mean near 1530 grams. In each row the filled dot of the posterior mean is
+#|   nearer the line than the open dot of the sample mean, or level with it.
+#|   Each filled dot sits on a horizontal 95% interval about 85 grams wide.
+sample_means <- dyestuff |>
+  dplyr::summarize(
+    sample_mean = mean(Yield),
+    .by = Batch
+  )
+batch_rows <- sample_means |>
+  dplyr::mutate(
+    quantity = paste0("batch_mean[", as.integer(Batch), "]")
+  )
+batch_summary <- batch_rows |>
+  dplyr::left_join(
+    dyestuff_summary,
+    by = "quantity",
+    relationship = "one-to-one"
+  )
+overall_row <- dyestuff_summary |>
+  dplyr::filter(quantity == "overall_mean")
+yield_label <- "Mean yield (grams of standard color)"
+batch_label <- "Batch"
+batch_summary |>
+  ggplot2::ggplot() +
+  ggplot2::aes(y = Batch) +
+  ggplot2::geom_vline(
+    xintercept = overall_row$posterior_mean,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = lower,
+      xend = upper,
+      yend = Batch
+    ),
+    colour = "#0072B2"
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = posterior_mean),
+    colour = "#0072B2",
+    size = 3
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(x = sample_mean),
+    shape = "circle open",
+    size = 3
+  ) +
+  ggplot2::labs(
+    x = yield_label,
+    y = batch_label
+  )
+```
+
+```{r}
+#| label: jags-random-effects-check
+#| include: false
+shrinkage_check <- batch_summary |>
+  dplyr::mutate(
+    overall = overall_row$posterior_mean,
+    drawn_gap = abs(posterior_mean - overall),
+    sample_gap = abs(sample_mean - overall),
+    width_gap = abs(upper - lower - 85),
+    is_shrunk = drawn_gap < sample_gap | Batch == "B",
+    same_side = (posterior_mean - overall) * (sample_mean - overall) > 0
+  )
+near_b <- shrinkage_check$sample_gap[shrinkage_check$Batch == "B"]
+stopifnot(
+  near_b < 2,
+  shrinkage_check$is_shrunk,
+  shrinkage_check$same_side | shrinkage_check$Batch == "B",
+  shrinkage_check$width_gap < 15
+)
+```
+
+[Estimates](@sds:def-estimate) of the mean yield of each of the six batches.
+Open dots are [sample means](@sds:def-sample-mean).
+Filled dots are [posterior](@sds:def-posterior) [means](@pds:def-expectation), with 95% [credible intervals](@sds:def-credible-interval).
+The dashed line is the posterior mean of $\mean$.
+
+:::
+
+:::
