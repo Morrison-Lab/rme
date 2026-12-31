@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -375,7 +375,7 @@ The same two directions hold in clusters of any size, if $\rho$ is positive. The
 > && \text{(substitute)}
 > \\
 > &= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 - \rho + \rho \cdot m\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-> && \text{(cancel } S_{xx}\text{)}
+> && \text{(} S_{xx}/ S_{xx}^2 = 1 / S_{xx}\text{)}
 > \\
 > &= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 + \mathopen{}\left(m- 1\right)\mathclose{} \rho\right)\mathclose{} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->
 > && \text{(collect terms)}
@@ -407,7 +407,7 @@ The same two directions hold in clusters of any size, if $\rho$ is positive. The
 > && \text{(add 0)}
 > \\
 > &= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 - \rho\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-> && \text{(cancel } S_{xx}\text{)}
+> && \text{(} S_{xx}/ S_{xx}^2 = 1 / S_{xx}\text{)}
 > \end{aligned}
 > \tag{1.16}$$
 
@@ -1037,7 +1037,7 @@ One way to estimate the [variance components](#def-variance-components) uses the
 > && \text{(add } m \text{ equal variances)}
 > \\
 > &= \sigma_\alpha^2 + \frac{\sigma^2}{m}
-> && \text{(cancel } m \text{)}
+> && \text{(} m / m^2 = 1 / m \text{)}
 > \end{aligned}
 > \tag{2.16}$$
 >
@@ -1117,10 +1117,10 @@ One way to estimate the [variance components](#def-variance-components) uses the
 > && \text{(expected mean squares)}
 > \\
 > &= \frac{m\sigma_\alpha^2}{m}
-> && \text{(cancel } \sigma^2\text{)}
+> && \text{(} \sigma^2 - \sigma^2 = 0 \text{)}
 > \\
 > &= \sigma_\alpha^2
-> && \text{(cancel } m\text{)}
+> && \text{(} m/m = 1 \text{)}
 > \end{aligned}
 > \tag{2.21}$$
 >
@@ -1439,7 +1439,7 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 > \\ &\quad \text{(expected mean squares)}
 > \\
 > &= br\sigma_L^2
-> \\ &\quad \text{(cancel } r\sigma_B^2 + \sigma^2 \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{2.35}$$
 >
@@ -1706,16 +1706,16 @@ Testing whether a [variance component](#def-variance-components) is zero is hard
 > $$\begin{aligned}
 > \Lambda
 > &= 2 \mathopen{}\left({\ell\mathopen{}\left(u\right)\mathclose{}} - {\ell\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
-> && \text{(definition)}
+> \\ &\quad \text{(definition)}
 > \\
 > &= 2 \mathopen{}\left(-\frac{1}{2 \tau^2} {\mathopen{}\left(u - u\right)\mathclose{}}^{2} + \frac{1}{2 \tau^2} {\mathopen{}\left(u - 0\right)\mathclose{}}^{2}\right)\mathclose{}
-> && \text{(cancel the logarithms)}
+> \\ &\quad \text{(subtract the equal logarithms)}
 > \\
 > &= 2 \cdot \frac{u^2}{2 \tau^2}
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \\
 > &= \frac{u^2}{\tau^2}
-> && \text{(cancel 2)}
+> \\ &\quad \text{(} 2/2 = 1 \text{)}
 > \end{aligned}
 > \tag{2.46}$$
 >
@@ -2378,7 +2378,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > \\ &= {\mathopen{}\left(\mu+ c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \mathopen{}\left(\mu+ \alpha_j\right)\mathclose{}\right)\mathclose{}}
 > \\ &\quad \text{(substitute the sample mean and the group mean)}
 > \\ &= c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \alpha_j
-> \\ &\quad \text{(cancel } \mu\text{)}
+> \\ &\quad \text{(} \mu- \mu= 0 \text{)}
 > \\ &= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
 > \\ &\quad \text{(distribute } c \text{)}
 > \\ &= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->
@@ -2913,7 +2913,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > && \text{(odds in group } j\text{)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> && \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\text{)}
+> && \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}} \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 > && \text{(ratio of exponentials)}

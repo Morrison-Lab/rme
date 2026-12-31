@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 # Acknowledgements
 
@@ -344,7 +344,7 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 > &\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j b}}} + \ldots+ \beta_p x_p\right)\mathclose{}
 > \\ &\quad \text{(substitute the linear predictor)} \\
 > &= {{\color{red}{\beta_j a}}} - {{\color{red}{\beta_j b}}}
-> \\ &\quad \text{(cancel the shared terms)} \\
+> \\ &\quad \text{(subtract the equal terms)} \\
 > &= {{\color{red}{\beta_j (a - b)}}}
 > \\ &\quad \text{(factor out } \beta_j \text{)}
 > \end{aligned}
@@ -355,13 +355,13 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 > $$\begin{aligned}
 > \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> && \text{(definition of rate ratio)} \\
+> \\ &\quad \text{(definition of rate ratio)} \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}}
-> && \text{(Poisson regression rate function)} \\
+> \\ &\quad \text{(Poisson regression rate function)} \\
 > &= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}
-> && \text{(quotient rule for exponentials)} \\
+> \\ &\quad \text{(quotient rule for exponentials)} \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}}
-> && \text{(substitute the difference of linear predictors)}
+> \\ &\quad \text{(substitute the difference of linear predictors)}
 > \end{aligned}
 > \tag{2.7}$$
 >
@@ -372,7 +372,7 @@ So Poisson regression coefficients are naturally interpreted through rate ratios
 > &= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot t}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot t}
 > && \text{(Poisson regression mean function)} \\
 > &= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> && \text{(cancel } t > 0 \text{)} \\
+> && \text{(divide top and bottom by } t > 0 \text{)} \\
 > &= \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > && \text{(definition of rate ratio)}
 > \end{aligned}
@@ -1924,7 +1924,7 @@ $$\begin{aligned}
 > \\ &= {\operatorname{exp}\mathopen{}\left\{\mathopen{}\left(\beta_0 + \beta_S + \beta_A a + \beta_Q a^2 + \beta_I a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A a + \beta_Q a^2\right)\mathclose{}\right\}\mathclose{}}
 > \\ &\quad \text{(substitute } s = 1 \text{ and } s = 0 \text{)}
 > \\ &= {\operatorname{exp}\mathopen{}\left\{\beta_S + \beta_I a\right\}\mathclose{}}
-> \\ &\quad \text{(cancel the shared terms)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{5.4}$$
 >
@@ -2387,7 +2387,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > &\phantom{={}} - \mathopen{}\left[y_i{\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}} - \hat{\mu}_i- {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
 > \\ &\quad \text{(substitute } \mu= y_i\text{ and } \mu= \hat{\mu}_i\text{)} \\
 > &= y_i{\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - y_i- y_i{\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}} + \hat{\mu}_i
-> \\ &\quad \text{(cancel } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{)} \\
+> \\ &\quad \text{(subtract the equal terms } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{)} \\
 > &= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}}\right)\mathclose{} - (y_i- \hat{\mu}_i)
 > \\ &\quad \text{(group terms)} \\
 > &= y_i{\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}} - (y_i- \hat{\mu}_i)
@@ -2404,7 +2404,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > &= \hat{\mu}_i
 > \\ &\quad \text{(} {\operatorname{log}\mathopen{}\left\{0!\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0 \text{)} \\
 > &= 0 - (0 - \hat{\mu}_i)
-> \\ &\quad \text{(the bracket in the residual formula, with } y_i{\operatorname{log}\mathopen{}\left\{y_i/\hat{\mu}_i\right\}\mathclose{}} \stackrel{\text{def}}{=}0 \text{)}
+> \\ &\quad \text{(the bracket in the residual formula, with } 0 {\operatorname{log}\mathopen{}\left\{0\right\}\mathclose{}} \stackrel{\text{def}}{=}0 \text{)}
 > \end{aligned}
 > \tag{6.10}$$
 >
@@ -2757,7 +2757,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > && \text{(the exponential of a sum is a product)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
-> && \text{(cancel the common factor } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
+> && \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{7.4}$$
 >

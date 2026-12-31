@@ -1190,7 +1190,7 @@ x_{ik}
 \\ &amp;\quad \text{(linear approximation at } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
 \\
 &amp;= \underbrace{\mathbf{V}_i(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}_{p \times p} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i) - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{p \times 1}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal means)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation" class="cross-site-xref">linear approximation</a> uses the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the risk-set covariate mean, which is <a href="../chapters/fitting-proportional-hazards-models.html#eq-ph-deriv-mean">the risk-set covariance matrix</a>.</p>
@@ -1219,13 +1219,13 @@ x_{ik}
 \\ &amp;\quad \text{(nearly equal covariance matrices)}
 \\
 &amp;= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}+ {\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1} \mathopen{}\left\{-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right\}\mathclose{} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i) - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-\\ &amp;\quad \text{(cancel } K \text{)}
+\\ &amp;\quad \text{(} K \cdot 1 / K = 1 \text{)}
 \\
 &amp;= \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}+ {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i) - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
 \\ &amp;\quad \text{(a matrix times its inverse)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}(t_i)
-\\ &amp;\quad \text{(cancel } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+\\ &amp;\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 \end{aligned}
 \tag{18}\]</span></span></p>
 </div>
@@ -2387,7 +2387,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 \\ &amp;\quad \text{(distribute)}
 \\
 &amp;= -{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j + {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= -{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out)}
@@ -3114,7 +3114,7 @@ Figure&nbsp;28: Average <a href="../chapters/intro-to-survival-analysis.html#def
 &amp;= \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(hazard ratio between strata, with } z^* = z \text{)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\\ &amp;\quad \text{(cancel the baseline hazard)}
+\\ &amp;\quad \text{(the baseline hazard divided by itself is 1)}
 \end{aligned}
 \tag{51}\]</span></span></p>
 </div>
@@ -3720,7 +3720,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 \\ &amp;= \frac{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t)\right\}\mathclose{}}}{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x^*_j \cdot g(t)\right\}\mathclose{}}}
 \\ &amp;\quad \text{(model with a time interaction)}
 \\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t)\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x^*_j \cdot g(t)\right\}\mathclose{}}}
-\\ &amp;\quad \text{(cancel the baseline hazard)}
+\\ &amp;\quad \text{(divide top and bottom by the baseline hazard)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t) - \gamma \cdot x^*_j \cdot g(t)\right\}\mathclose{}}
 \\ &amp;\quad \text{(quotient of exponentials)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \gamma \cdot (x_j - x^*_j) \cdot g(t)\right\}\mathclose{}}
@@ -4610,7 +4610,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 \\ &amp;= \frac{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 \\ &amp;\quad \text{(Cox model with time-dependent covariates)}
 \\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{{(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-\\ &amp;\quad \text{(cancel the baseline hazard)}
+\\ &amp;\quad \text{(divide top and bottom by the baseline hazard)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(quotient of exponentials)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
@@ -5426,7 +5426,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 \\ &amp;= \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) - \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) + \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) \cdot\frac{d_{ki}}{n_i}
 \\ &amp;\quad \text{(distribute)}
 \\ &amp;= \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) \cdot\frac{d_{ki}}{n_i}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{82}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the drops.</em> Adding the drops up to time <span class="math inline">\(t\)</span> gives the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> decrease from 1:</p>

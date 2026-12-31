@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -653,19 +653,19 @@ See [`?quasipoisson`](https://rdrr.io/r/stats/family.html) in R for implementati
 > D_0 S_1 - D_1 S_0 \\
 > D_0 S_1
 > \end{bmatrix}}_{2 \times 1}
-> \\ &\quad \text{(cancel } D_1 S_1 \text{ in each row)}
+> \\ &\quad \text{(} {-D_1 S_1} + D_1 S_1 = 0 \text{ in each row)}
 > \\ &= \frac{-D_1 \mathopen{}\left(D_0 S_1 - D_1 S_0\right)\mathclose{} + \mathopen{}\left(D_0 + D_1\right)\mathclose{} D_0 S_1}{\mathopen{}\left(D_0 D_1\right)\mathclose{}^2}
 > \\ &\quad \text{(multiply the last two factors)}
 > \\ &= \frac{-D_0 D_1 S_1 + D_1^2 S_0 + D_0^2 S_1 + D_0 D_1 S_1}{\mathopen{}\left(D_0 D_1\right)\mathclose{}^2}
 > \\ &\quad \text{(distribute)}
 > \\ &= \frac{D_1^2 S_0 + D_0^2 S_1}{\mathopen{}\left(D_0 D_1\right)\mathclose{}^2}
-> \\ &\quad \text{(cancel } D_0 D_1 S_1 \text{)}
+> \\ &\quad \text{(} {-D_0 D_1 S_1} + D_0 D_1 S_1 = 0 \text{)}
 > \\ &= \frac{D_1^2 S_0 + D_0^2 S_1}{D_0^2 D_1^2}
 > \\ &\quad \text{(square each factor)}
 > \\ &= \frac{D_1^2 S_0}{D_0^2 D_1^2} + \frac{D_0^2 S_1}{D_0^2 D_1^2}
 > \\ &\quad \text{(split the fraction)}
 > \\ &= \frac{S_0}{D_0^2} + \frac{S_1}{D_1^2}
-> \\ &\quad \text{(cancel the common factor in each fraction)}
+> \\ &\quad \text{(divide out the shared factor in each fraction)}
 > \end{aligned}
 > \tag{1.18}$$
 

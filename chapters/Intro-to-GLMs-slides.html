@@ -1463,7 +1463,7 @@ Figure&nbsp;10: The <a href="#/def-linear-predictor">linear predictor</a> with <
 &amp;= \frac{1/(1 + \text{e}^{-1.2})}{\text{e}^{-1.2}/(1 + \text{e}^{-1.2})}
 &amp;&amp; \text{(since } 1 - \mu= \text{e}^{-1.2}/(1 + \text{e}^{-1.2})\text{)}
 \\ &amp;= \frac{1}{\text{e}^{-1.2}}
-&amp;&amp; \text{(cancel } 1 + \text{e}^{-1.2}\text{)}
+&amp;&amp; \text{(multiply top and bottom by } 1 + \text{e}^{-1.2} \text{)}
 \\ &amp;= \text{e}^{1.2}
 &amp;&amp; \text{(reciprocal of an exponential)}
 \end{aligned}
@@ -1777,13 +1777,13 @@ Figure&nbsp;15: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 &amp;\eta(x+ 1, z) - \eta(x, z)
 \\
 &amp;= \mathopen{}\left[1 + 2(x+ 1) + 3z + 4(x+ 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
-&amp;&amp; \text{(substitute into } \eta\text{)}
+\\ &amp;\quad \text{(substitute into } \eta\text{)}
 \\
 &amp;= \mathopen{}\left[1 + 2x+ 2 + 3z + 4xz + 4z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
-&amp;&amp; \text{(distribute)}
+\\ &amp;\quad \text{(distribute)}
 \\
 &amp;= 2 + 4z
-&amp;&amp; \text{(cancel shared terms)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{22}\]</span></span></p>
 <ul>
@@ -1825,13 +1825,13 @@ Figure&nbsp;16: The <a href="#/def-linear-predictor">linear predictor</a> <span 
 \begin{aligned}
 \eta(x+ 1, z) - \eta(x, z)
 &amp;= \mathopen{}\left[1 + 2(x+ 1) + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
-&amp;&amp; \text{(substitute into } \eta\text{)}
+\\ &amp;\quad \text{(substitute into } \eta\text{)}
 \\
 &amp;= \mathopen{}\left[1 + 2x+ 2 + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
-&amp;&amp; \text{(distribute)}
+\\ &amp;\quad \text{(distribute)}
 \\
 &amp;= 2
-&amp;&amp; \text{(cancel shared terms)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{24}\]</span></span></p>
 <p>The difference is 2 at both values of <span class="math inline">\(z\)</span>, so this model has no <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>. The lines for <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(z = 1\)</span> are parallel on the scale of <span class="math inline">\(\eta\)</span>. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here --></p>
@@ -2325,7 +2325,7 @@ Y_i \mid x_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Pois}(\mu_i)
 &amp;&amp; \text{(exponential of a sum)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
-&amp;&amp; \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
+&amp;&amp; \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 \end{aligned}
 \tag{36}\]</span></span></p>
 </div>
@@ -2668,7 +2668,7 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 &amp;&amp; \text{(split the fraction over the sum)}
 \\
 &amp;= \frac{1}{21} + \frac{1}{37}
-&amp;&amp; \text{(cancel the common factors)}
+&amp;&amp; \text{(divide out the shared factors)}
 \\
 &amp;\approx 0.0746
 &amp;&amp; \text{(arithmetic)}

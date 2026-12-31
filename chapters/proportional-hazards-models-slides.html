@@ -465,7 +465,7 @@ text-align: center;
 \\ &amp;= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
 \\ &amp;\quad \text{(substitute the exponential density and survival function)}
 \\ &amp;= {\lambda}
-\\ &amp;\quad \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } \text{e}^{-{\lambda}t} \text{)}
 \end{aligned}
 \tag{4}\]</span></span></p>
 <p>The first step uses <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">Theorem: Hazard equals density over survival</a>, and the survival function comes from <a href="#/thm-exp-surv" class="quarto-xref">Theorem&nbsp;1</a>.</p>
@@ -888,7 +888,7 @@ Figure&nbsp;4: <a href="#/def-cond-loghaz">Conditional log-hazard functions</a> 
 \\ &amp;\quad \text{(definition of baseline log-hazard)}
 \\
 &amp;= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-\\ &amp;\quad \text{(cancel } {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}\text{)}
+\\ &amp;\quad \text{(} {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} = 0 \text{)}
 \end{aligned}
 \tag{24}\]</span></span></p>
 </div>
@@ -1128,7 +1128,7 @@ Figure&nbsp;6: <a href="#/def-cond-loghaz">Log-hazard functions</a> of death for
 \\ &amp;\quad \text{(distribute the subtraction)}
 \\
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\\ &amp;\quad \text{(cancel the baseline log-hazard } {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}\text{)}
+\\ &amp;\quad \text{(} {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} - {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} = 0 \text{)}
 \\
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 \\ &amp;\quad \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
@@ -1498,7 +1498,7 @@ Figure&nbsp;8: The <a href="https://morrison-lab.github.io/pds/random-variables.
 &amp;&amp; \text{(hazard decomposition)}
 \\
 &amp;= \frac{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-&amp;&amp; \text{(cancel } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
+&amp;&amp; \text{(divide top and bottom by } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
 \end{aligned}
 \tag{59}\]</span></span></p>
 <p>The second step uses <a href="#/thm-ph-haz-decomp" class="quarto-xref">Theorem&nbsp;8</a>.</p>

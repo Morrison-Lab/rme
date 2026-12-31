@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -343,7 +343,7 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
 > && \text{(distribute)}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{{\mathopen{}\left(1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}\right)\mathclose{}}^{2}}
-> && \text{(cancel)}
+> && \text{(} {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{2\theta\right\}\mathclose{}} = 0 \text{)}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}
 > && \text{(split into two fractions)}
 > \\ &= {\operatorname{expit}\mathopen{}\left\{\theta\right\}\mathclose{}} \cdot \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{\theta\right\}\mathclose{}}}

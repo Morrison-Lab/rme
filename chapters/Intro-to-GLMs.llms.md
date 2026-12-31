@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 # 1 Introduction
 
@@ -990,7 +990,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > &= \frac{1/(1 + \text{e}^{-1.2})}{\text{e}^{-1.2}/(1 + \text{e}^{-1.2})}
 > && \text{(since } 1 - \mu= \text{e}^{-1.2}/(1 + \text{e}^{-1.2})\text{)}
 > \\ &= \frac{1}{\text{e}^{-1.2}}
-> && \text{(cancel } 1 + \text{e}^{-1.2}\text{)}
+> && \text{(multiply top and bottom by } 1 + \text{e}^{-1.2} \text{)}
 > \\ &= \text{e}^{1.2}
 > && \text{(reciprocal of an exponential)}
 > \end{aligned}
@@ -1288,13 +1288,13 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > &\eta(x+ 1, z) - \eta(x, z)
 > \\
 > &= \mathopen{}\left[1 + 2(x+ 1) + 3z + 4(x+ 1)z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
-> && \text{(substitute into } \eta\text{)}
+> \\ &\quad \text{(substitute into } \eta\text{)}
 > \\
 > &= \mathopen{}\left[1 + 2x+ 2 + 3z + 4xz + 4z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z + 4xz\right]\mathclose{}
-> && \text{(distribute)}
+> \\ &\quad \text{(distribute)}
 > \\
 > &= 2 + 4z
-> && \text{(cancel shared terms)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{7.22}$$
 >
@@ -1334,13 +1334,13 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > $$\begin{aligned}
 > \eta(x+ 1, z) - \eta(x, z)
 > &= \mathopen{}\left[1 + 2(x+ 1) + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
-> && \text{(substitute into } \eta\text{)}
+> \\ &\quad \text{(substitute into } \eta\text{)}
 > \\
 > &= \mathopen{}\left[1 + 2x+ 2 + 3z\right]\mathclose{} - \mathopen{}\left[1 + 2x+ 3z\right]\mathclose{}
-> && \text{(distribute)}
+> \\ &\quad \text{(distribute)}
 > \\
 > &= 2
-> && \text{(cancel shared terms)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{7.24}$$
 >
@@ -1800,7 +1800,7 @@ Dobson and Barnett [\[20, Sec. 2.3.2\]](#ref-dobson4e) describes model specific
 > && \text{(exponential of a sum)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
-> && \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}\text{)}
+> && \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{9.2}$$
 
@@ -2152,7 +2152,7 @@ The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobso
 > && \text{(split the fraction over the sum)}
 > \\
 > &= \frac{1}{21} + \frac{1}{37}
-> && \text{(cancel the common factors)}
+> && \text{(divide out the shared factors)}
 > \\
 > &\approx 0.0746
 > && \text{(arithmetic)}

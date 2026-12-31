@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -646,7 +646,7 @@ The simplest way to handle missing values is to leave out the people who have th
 > \\ &= \frac{{{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}
 > \\ &\quad \text{(conditional independence)}
 > \\ &= {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by } {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{4.3}$$
 
@@ -989,7 +989,7 @@ Each recorded person can also stand for the people like them whose values are mi
 > \\ &= {\mathbb{E}\mathopen{}\left[\frac{\pi(X) \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
 > \\ &\quad \text{(mean of an indicator)}
 > \\ &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(} \pi(X)/\pi(X) = 1 \text{)}
 > \\ &= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 > \\ &\quad \text{(law of iterated expectations)}
 > \end{aligned}
@@ -1175,7 +1175,7 @@ Another approach fills in the missing values and then analyzes everyone.
 > \\ &\quad - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 > \\ &\quad \text{(distribute the minus sign)}
 > \\ &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
-> \\ &\quad \text{(cancel the equal terms)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\ &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} - R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
 > \\ &\quad \text{(linearity of expectation)}
 > \\ &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(1 - R\right)\mathclose{} {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus an indicator, not a deviation -->

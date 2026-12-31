@@ -650,7 +650,7 @@ S_{xx}
 &amp;&amp; \text{(substitute)}
 \\
 &amp;= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 - \rho + \rho \cdot m\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-&amp;&amp; \text{(cancel } S_{xx}\text{)}
+&amp;&amp; \text{(} S_{xx}/ S_{xx}^2 = 1 / S_{xx}\text{)}
 \\
 &amp;= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 + \mathopen{}\left(m- 1\right)\mathclose{} \rho\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a count minus one, not a deviation --&gt;
 &amp;&amp; \text{(collect terms)}
@@ -680,7 +680,7 @@ S_{xx}
 &amp;&amp; \text{(add 0)}
 \\
 &amp;= \frac{\sigma^2}{S_{xx}} \cdot \mathopen{}\left(1 - \rho\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-&amp;&amp; \text{(cancel } S_{xx}\text{)}
+&amp;&amp; \text{(} S_{xx}/ S_{xx}^2 = 1 / S_{xx}\text{)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 </div>
@@ -1299,7 +1299,7 @@ Y_{ij} \perp\!\!\!\perp Y_{i'k} \quad \text{if } i' \ne i
 &amp;&amp; \text{(add } m \text{ equal variances)}
 \\
 &amp;= \sigma_\alpha^2 + \frac{\sigma^2}{m}
-&amp;&amp; \text{(cancel } m \text{)}
+&amp;&amp; \text{(} m / m^2 = 1 / m \text{)}
 \end{aligned}
 \tag{39}\]</span></span></p>
 <p>The <a href="#/def-one-way-mean-squares">between-group mean square</a> is <span class="math inline">\(m\)</span> times the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance" class="cross-site-xref">sample variance</a> of the <span class="math inline">\(a\)</span> group sample means, and a sample variance is an <a href="https://morrison-lab.github.io/sds/estimation.html#def-unbiased" class="cross-site-xref">unbiased estimator</a>, so:</p>
@@ -1373,10 +1373,10 @@ Y_{ij} \perp\!\!\!\perp Y_{i'k} \quad \text{if } i' \ne i
 &amp;&amp; \text{(expected mean squares)}
 \\
 &amp;= \frac{m\sigma_\alpha^2}{m}
-&amp;&amp; \text{(cancel } \sigma^2\text{)}
+&amp;&amp; \text{(} \sigma^2 - \sigma^2 = 0 \text{)}
 \\
 &amp;= \sigma_\alpha^2
-&amp;&amp; \text{(cancel } m\text{)}
+&amp;&amp; \text{(} m/m = 1 \text{)}
 \end{aligned}
 \tag{44}\]</span></span></p>
 <p>The third step uses <a href="#/thm-ems-within" class="quarto-xref">Theorem&nbsp;5</a> and <a href="#/thm-ems-one-way" class="quarto-xref">Theorem&nbsp;6</a>.</p>
@@ -1690,7 +1690,7 @@ Y_{ijk} \stackrel{\text{def}}{=}\mu+ L_i + B_{ij} + \varepsilon_{ijk},
 \\ &amp;\quad \text{(expected mean squares)}
 \\
 &amp;= br\sigma_L^2
-\\ &amp;\quad \text{(cancel } r\sigma_B^2 + \sigma^2 \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{58}\]</span></span></p>
 <p>Both <span class="math inline">\(b\)</span> and <span class="math inline">\(r\)</span> are positive, so this <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> is zero exactly when <span class="math inline">\(\sigma_L^2 = 0\)</span>.</p>
@@ -1953,16 +1953,16 @@ Figure&nbsp;6: The diameters differ between solutions more than between plates. 
 \begin{aligned}
 \Lambda
 &amp;= 2 \mathopen{}\left({\ell\mathopen{}\left(u\right)\mathclose{}} - {\ell\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference --&gt;
-&amp;&amp; \text{(definition)}
+\\ &amp;\quad \text{(definition)}
 \\
 &amp;= 2 \mathopen{}\left(-\frac{1}{2 \tau^2} {\mathopen{}\left(u - u\right)\mathclose{}}^{2} + \frac{1}{2 \tau^2} {\mathopen{}\left(u - 0\right)\mathclose{}}^{2}\right)\mathclose{}
-&amp;&amp; \text{(cancel the logarithms)}
+\\ &amp;\quad \text{(subtract the equal logarithms)}
 \\
 &amp;= 2 \cdot \frac{u^2}{2 \tau^2}
-&amp;&amp; \text{(subtract)}
+\\ &amp;\quad \text{(subtract)}
 \\
 &amp;= \frac{u^2}{\tau^2}
-&amp;&amp; \text{(cancel 2)}
+\\ &amp;\quad \text{(} 2/2 = 1 \text{)}
 \end{aligned}
 \tag{69}\]</span></span></p>
 <hr>
@@ -2641,7 +2641,7 @@ w_j = \frac{\sigma_\alpha^2}{\sigma_\alpha^2 + \sigma^2/ {n_{j}}}
 \\ &amp;= {\mathopen{}\left(\mu+ c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \mathopen{}\left(\mu+ \alpha_j\right)\mathclose{}\right)\mathclose{}}
 \\ &amp;\quad \text{(substitute the sample mean and the group mean)}
 \\ &amp;= c \mathopen{}\left(\alpha_j + {{\bar{\epsilon}}_{j}}\right)\mathclose{} - \alpha_j
-\\ &amp;\quad \text{(cancel } \mu\text{)}
+\\ &amp;\quad \text{(} \mu- \mu= 0 \text{)}
 \\ &amp;= c \alpha_j + c {{\bar{\epsilon}}_{j}} - \alpha_j
 \\ &amp;\quad \text{(distribute } c \text{)}
 \\ &amp;= \mathopen{}\left(c - 1\right)\mathclose{} \alpha_j + c {{\bar{\epsilon}}_{j}} % &lt;!-- check-macro-expansions: allow: a weight minus one, not a deviation --&gt;
@@ -3194,7 +3194,7 @@ Y_{ij} \mid\alpha_j &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Bernoulli}(\pi
 &amp;&amp; \text{(odds in group } j\text{)}
 \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-&amp;&amp; \text{(cancel } {\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\text{)}
+&amp;&amp; \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}} \text{)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{kj} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 &amp;&amp; \text{(ratio of exponentials)}

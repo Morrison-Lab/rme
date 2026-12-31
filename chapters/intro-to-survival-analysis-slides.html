@@ -1685,7 +1685,7 @@ Figure&nbsp;13: <a href="#/def-hazard">Hazard rates</a> of three individuals (so
 \\ &amp;= \frac{1}{N} N {\mathbb{h}}(t)
 &amp;&amp; \text{(add } N \text{ identical terms)}
 \\ &amp;= {\mathbb{h}}(t)
-&amp;&amp; \text{(cancel } N \text{)}
+&amp;&amp; \text{(} N / N = 1 \text{)}
 \end{aligned}
 \tag{49}\]</span></span></p>
 </div>
@@ -1764,6 +1764,7 @@ Figure&nbsp;13: <a href="#/def-hazard">Hazard rates</a> of three individuals (so
 </div>
 </section><section class="slide level2"><div id="exm-exp-haz" class="theorem example">
 <p><span class="theorem-title"><strong>Example 20 (exponential distribution)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: this chapter's figure and distribution summary build on this example -->
 <!-- no-figure: @fig-exp-hazard, right after this example, plots these hazard functions -->
 <p>Suppose <span class="math inline">\(T\)</span> has an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential distribution</a> with <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> <span class="math inline">\({\lambda}&gt; 0\)</span>. For <span class="math inline">\(t \ge 0\)</span>, its <a href="#/def-hazard">hazard function</a> is:</p>
 <p><span id="eq-exp-haz"><span class="math display">\[
@@ -1774,7 +1775,7 @@ Figure&nbsp;13: <a href="#/def-hazard">Hazard rates</a> of three individuals (so
 &amp;= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
 &amp;&amp; \text{(exponential density and survival function)}\\
 &amp;= {\lambda}
-&amp;&amp; \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+&amp;&amp; \text{(divide top and bottom by } \text{e}^{-{\lambda}t} \text{)}
 \end{aligned}
 \tag{56}\]</span></span></p>
 <p>The first step uses <a href="#/thm-hazard-dens-surv" class="quarto-xref">Theorem&nbsp;7</a>. The <a href="#/def-hazard">hazard</a> is the same at every time <span class="math inline">\(t \ge 0\)</span>. <a href="#/fig-exp-hazard" class="quarto-xref">Figure&nbsp;14</a> shows some examples of exponential hazard functions.</p>
@@ -3510,7 +3511,7 @@ Figure&nbsp;27: <a href="#/def-surv-fn">Survival</a> and <a href="#/def-hazard">
 \begin{aligned}
 {\mathbb{h}}(t) &amp;= \frac{c^2 t \text{e}^{-ct}}{(1 + ct) \text{e}^{-ct}}
 \\ &amp;= \frac{c^2 t}{1 + ct}
-\\ &amp;\quad \text{(cancel the exponentials)}
+\\ &amp;\quad \text{(divide top and bottom by } \text{e}^{-ct} \text{)}
 \end{aligned}
 \tag{127}\]</span></span></p>
 <p>A <a href="#/def-median-survival">median</a> of 5 years needs <span class="math inline">\((1 + 5c) \text{e}^{-5c} = 1/2\)</span>. This equation has no solution in closed form; R gives <span class="math inline">\(c =\)</span> <code>qgamma(0.5, shape = 2) / 5</code> <span class="math inline">\(\approx 0.336\)</span>. As <span class="math inline">\(t\)</span> grows, the 1 in the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator">denominator</a> matters less and less, and the hazard levels off at <span class="math inline">\(c^2 t / (ct) = c\)</span>, as <a href="#/fig-surv-dist-gamma" class="quarto-xref">Figure&nbsp;28</a> shows.</p>

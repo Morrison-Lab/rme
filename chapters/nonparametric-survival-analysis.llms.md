@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 10:12:48 (UTC)
+Last modified: 2026-12-31: 11:01:34 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -818,7 +818,7 @@ The [Kaplan-Meier estimator](#def-KM-estimator) is a product because the [surviv
 > && \text{(count the patients)}
 > \\
 > &= \frac{16}{21}
-> && \text{(cancel)}
+> && \text{(divide out the repeated counts)}
 > \end{aligned}
 > \tag{1.21}$$
 >
@@ -1373,7 +1373,7 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > && \text{(binomial variance)}
 > \\
 > &= \frac{\kappa_i (1-\kappa_i)}{r_i}
-> && \text{(cancel } r_i \text{)}
+> && \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 > \end{aligned}
 > \tag{1.37}$$
 >
@@ -2119,7 +2119,7 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 > \\ &\quad \text{(distribute)}
 > \\
 > &= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> \\ &\quad \text{(cancel } r_i d_i \text{)}
+> \\ &\quad \text{(} r_i d_i - d_i r_i = 0 \text{)}
 > \\
 > &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > \\ &\quad \text{(factor out } -1 \text{)}
@@ -2207,7 +2207,7 @@ According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus ex
 > && \text{(square the numerator)}
 > \\
 > &= \frac{49}{17}
-> && \text{(cancel the common factor $1/36$)}
+> && \text{(multiply top and bottom by 36)}
 > \\
 > &\approx 2.88.
 > && \text{(arithmetic)}
@@ -2825,7 +2825,7 @@ Show R code
 > && \text{(binomial variance)}
 > \\
 > &= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
-> && \text{(cancel } r_i \text{)}
+> && \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 > \end{aligned}
 > \tag{4.4}$$
 >
@@ -3810,7 +3810,7 @@ Survival times are measured from some initial time, with more than one possible 
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V < t\right)\mathclose{}}}
 > \\ &\quad \text{(independence of } T \text{ and } V \text{)}
 > \\ &= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
-> \\ &\quad \text{(cancel } {\Pr\mathopen{}\left(V < t\right)\mathclose{}} \text{)}
+> \\ &\quad \text{(divide top and bottom by } {\Pr\mathopen{}\left(V < t\right)\mathclose{}} \text{)}
 > \\ &= {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
 > \\ &\quad \text{(definition of conditional probability)}
 > \end{aligned}
@@ -3831,7 +3831,7 @@ Survival times are measured from some initial time, with more than one possible 
 > \\ &= \frac{0.2 \cdot 0.6}{1 \cdot 0.6}
 > \\ &\quad \text{(substitute)}
 > \\ &= 0.2
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(divide top and bottom by 0.6)}
 > \end{aligned}
 > \tag{7.7}$$
 >

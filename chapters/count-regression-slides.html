@@ -687,7 +687,7 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 &amp;\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j b}}} + \ldots+ \beta_p x_p\right)\mathclose{}
 \\ &amp;\quad \text{(substitute the linear predictor)} \\
 &amp;= {{\color{red}{\beta_j a}}} - {{\color{red}{\beta_j b}}}
-\\ &amp;\quad \text{(cancel the shared terms)} \\
+\\ &amp;\quad \text{(subtract the equal terms)} \\
 &amp;= {{\color{red}{\beta_j (a - b)}}}
 \\ &amp;\quad \text{(factor out } \beta_j \text{)}
 \end{aligned}
@@ -697,13 +697,13 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 \begin{aligned}
 \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 &amp;= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-&amp;&amp; \text{(definition of rate ratio)} \\
+\\ &amp;\quad \text{(definition of rate ratio)} \\
 &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}}
-&amp;&amp; \text{(Poisson regression rate function)} \\
+\\ &amp;\quad \text{(Poisson regression rate function)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{}}
-&amp;&amp; \text{(quotient rule for exponentials)} \\
+\\ &amp;\quad \text{(quotient rule for exponentials)} \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}}
-&amp;&amp; \text{(substitute the difference of linear predictors)}
+\\ &amp;\quad \text{(substitute the difference of linear predictors)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 <p>For the expected counts at a common exposure <span class="math inline">\(t &gt; 0\)</span>:</p>
@@ -713,7 +713,7 @@ Table&nbsp;1: Exposure in Poisson and binomial models
 &amp;= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot t}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot t}
 &amp;&amp; \text{(Poisson regression mean function)} \\
 &amp;= \frac{{\lambda}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{{\lambda}(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-&amp;&amp; \text{(cancel } t &gt; 0 \text{)} \\
+&amp;&amp; \text{(divide top and bottom by } t &gt; 0 \text{)} \\
 &amp;= \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 &amp;&amp; \text{(definition of rate ratio)}
 \end{aligned}
@@ -906,23 +906,23 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="fqkevcethd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fqkevcethd table {
+<div id="lhbjenkhdg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lhbjenkhdg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fqkevcethd thead, #fqkevcethd tbody, #fqkevcethd tfoot, #fqkevcethd tr, #fqkevcethd td, #fqkevcethd th {
+#lhbjenkhdg thead, #lhbjenkhdg tbody, #lhbjenkhdg tfoot, #lhbjenkhdg tr, #lhbjenkhdg td, #lhbjenkhdg th {
   border-style: none;
 }
 
-#fqkevcethd p {
+#lhbjenkhdg p {
   margin: 0;
   padding: 0;
 }
 
-#fqkevcethd .gt_table {
+#lhbjenkhdg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -948,12 +948,12 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-left-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_caption {
+#lhbjenkhdg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fqkevcethd .gt_title {
+#lhbjenkhdg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -965,7 +965,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-width: 0;
 }
 
-#fqkevcethd .gt_subtitle {
+#lhbjenkhdg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -977,7 +977,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-width: 0;
 }
 
-#fqkevcethd .gt_heading {
+#lhbjenkhdg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -989,13 +989,13 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_bottom_border {
+#lhbjenkhdg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_col_headings {
+#lhbjenkhdg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1010,7 +1010,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_col_heading {
+#lhbjenkhdg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1030,7 +1030,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#fqkevcethd .gt_column_spanner_outer {
+#lhbjenkhdg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1042,15 +1042,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 4px;
 }
 
-#fqkevcethd .gt_column_spanner_outer:first-child {
+#lhbjenkhdg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fqkevcethd .gt_column_spanner_outer:last-child {
+#lhbjenkhdg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fqkevcethd .gt_column_spanner {
+#lhbjenkhdg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1062,11 +1062,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   width: 100%;
 }
 
-#fqkevcethd .gt_spanner_row {
+#lhbjenkhdg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fqkevcethd .gt_group_heading {
+#lhbjenkhdg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1092,7 +1092,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   text-align: left;
 }
 
-#fqkevcethd .gt_empty_group_heading {
+#lhbjenkhdg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1107,15 +1107,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: middle;
 }
 
-#fqkevcethd .gt_from_md > :first-child {
+#lhbjenkhdg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fqkevcethd .gt_from_md > :last-child {
+#lhbjenkhdg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fqkevcethd .gt_row {
+#lhbjenkhdg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1134,7 +1134,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   overflow-x: hidden;
 }
 
-#fqkevcethd .gt_stub {
+#lhbjenkhdg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1147,7 +1147,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#fqkevcethd .gt_stub_row_group {
+#lhbjenkhdg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1161,15 +1161,15 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   vertical-align: top;
 }
 
-#fqkevcethd .gt_row_group_first td {
+#lhbjenkhdg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fqkevcethd .gt_row_group_first th {
+#lhbjenkhdg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fqkevcethd .gt_summary_row {
+#lhbjenkhdg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1179,16 +1179,16 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#fqkevcethd .gt_first_summary_row {
+#lhbjenkhdg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_first_summary_row.thick {
+#lhbjenkhdg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fqkevcethd .gt_last_summary_row {
+#lhbjenkhdg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1198,7 +1198,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_grand_summary_row {
+#lhbjenkhdg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1208,7 +1208,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#fqkevcethd .gt_first_grand_summary_row {
+#lhbjenkhdg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1218,7 +1218,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-top-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_last_grand_summary_row_top {
+#lhbjenkhdg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1228,11 +1228,11 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_striped {
+#lhbjenkhdg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fqkevcethd .gt_table_body {
+#lhbjenkhdg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1241,7 +1241,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-bottom-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_footnotes {
+#lhbjenkhdg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1255,7 +1255,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_footnote {
+#lhbjenkhdg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1264,7 +1264,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#fqkevcethd .gt_sourcenotes {
+#lhbjenkhdg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1278,7 +1278,7 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   border-right-color: #D3D3D3;
 }
 
-#fqkevcethd .gt_sourcenote {
+#lhbjenkhdg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1286,72 +1286,72 @@ Table&nbsp;3: Demographics and behavioural variables for the needle-sharing data
   padding-right: 5px;
 }
 
-#fqkevcethd .gt_left {
+#lhbjenkhdg .gt_left {
   text-align: left;
 }
 
-#fqkevcethd .gt_center {
+#lhbjenkhdg .gt_center {
   text-align: center;
 }
 
-#fqkevcethd .gt_right {
+#lhbjenkhdg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fqkevcethd .gt_font_normal {
+#lhbjenkhdg .gt_font_normal {
   font-weight: normal;
 }
 
-#fqkevcethd .gt_font_bold {
+#lhbjenkhdg .gt_font_bold {
   font-weight: bold;
 }
 
-#fqkevcethd .gt_font_italic {
+#lhbjenkhdg .gt_font_italic {
   font-style: italic;
 }
 
-#fqkevcethd .gt_super {
+#lhbjenkhdg .gt_super {
   font-size: 65%;
 }
 
-#fqkevcethd .gt_footnote_marks {
+#lhbjenkhdg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fqkevcethd .gt_asterisk {
+#lhbjenkhdg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fqkevcethd .gt_indent_1 {
+#lhbjenkhdg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fqkevcethd .gt_indent_2 {
+#lhbjenkhdg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fqkevcethd .gt_indent_3 {
+#lhbjenkhdg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fqkevcethd .gt_indent_4 {
+#lhbjenkhdg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fqkevcethd .gt_indent_5 {
+#lhbjenkhdg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fqkevcethd .katex-display {
+#lhbjenkhdg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fqkevcethd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lhbjenkhdg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3174,7 +3174,7 @@ Table&nbsp;9: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{\mathopen{}\left(\beta_0 + \beta_S + \beta_A a + \beta_Q a^2 + \beta_I a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A a + \beta_Q a^2\right)\mathclose{}\right\}\mathclose{}}
 \\ &amp;\quad \text{(substitute } s = 1 \text{ and } s = 0 \text{)}
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_S + \beta_I a\right\}\mathclose{}}
-\\ &amp;\quad \text{(cancel the shared terms)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{62}\]</span></span></p>
 <p>Each step up in age group multiplies the <a href="#/def-rate-ratio-patterns">rate ratio</a> by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_I\right\}\mathclose{}}\)</span>. If <span class="math inline">\(\beta_I = 0\)</span>, the rate ratio is the same at every age.</p>
@@ -3638,7 +3638,7 @@ d_i= \operatorname{sign}(y_i- \hat{\mu}_i)
 &amp;\phantom{={}} - \mathopen{}\left[y_i{\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}} - \hat{\mu}_i- {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}\right]\mathclose{}
 \\ &amp;\quad \text{(substitute } \mu= y_i\text{ and } \mu= \hat{\mu}_i\text{)} \\
 &amp;= y_i{\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - y_i- y_i{\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}} + \hat{\mu}_i
-\\ &amp;\quad \text{(cancel } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{)} \\
+\\ &amp;\quad \text{(subtract the equal terms } {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}} \text{)} \\
 &amp;= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{y_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\mu}_i\right\}\mathclose{}}\right)\mathclose{} - (y_i- \hat{\mu}_i)
 \\ &amp;\quad \text{(group terms)} \\
 &amp;= y_i{\operatorname{log}\mathopen{}\left\{\frac{y_i}{\hat{\mu}_i}\right\}\mathclose{}} - (y_i- \hat{\mu}_i)
@@ -3654,7 +3654,7 @@ d_i= \operatorname{sign}(y_i- \hat{\mu}_i)
 &amp;= \hat{\mu}_i
 \\ &amp;\quad \text{(} {\operatorname{log}\mathopen{}\left\{0!\right\}\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0 \text{)} \\
 &amp;= 0 - (0 - \hat{\mu}_i)
-\\ &amp;\quad \text{(the bracket in the residual formula, with } y_i{\operatorname{log}\mathopen{}\left\{y_i/\hat{\mu}_i\right\}\mathclose{}} \stackrel{\text{def}}{=}0 \text{)}
+\\ &amp;\quad \text{(the bracket in the residual formula, with } 0 {\operatorname{log}\mathopen{}\left\{0\right\}\mathclose{}} \stackrel{\text{def}}{=}0 \text{)}
 \end{aligned}
 \tag{78}\]</span></span></p>
 <p>Substituting either case into <a href="#/eq-pois-deviance-residual-def" class="quarto-xref">Equation&nbsp;74</a> gives <a href="#/eq-pois-deviance-residual" class="quarto-xref">Equation&nbsp;75</a>.</p>
@@ -4021,7 +4021,7 @@ Figure&nbsp;13: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm
 &amp;&amp; \text{(the exponential of a sum is a product)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}
-&amp;&amp; \text{(cancel the common factor } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
+&amp;&amp; \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}} \text{)}
 \end{aligned}
 \tag{87}\]</span></span></p>
 <p>So <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}\)</span> is the <strong><a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">rate ratio</a></strong> (or count ratio): <!-- check-term-links: allow: ordinary English in an exercise statement --> the multiplicative factor by which the expected count changes when <span class="math inline">\(x_i\)</span> increases from 0 to 1.</p>

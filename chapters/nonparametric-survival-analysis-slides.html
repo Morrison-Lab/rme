@@ -1279,7 +1279,7 @@ Table&nbsp;6: Placebo patients who reached each week and who survived past it. T
 &amp;&amp; \text{(count the patients)}
 \\
 &amp;= \frac{16}{21}
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(divide out the repeated counts)}
 \end{aligned}
 \tag{24}\]</span></span></p>
 <p>This number is the share of the 21 patients who relapsed after week 3. <a href="#/fig-surv-product" class="quarto-xref">Figure&nbsp;4</a> shows the three factors as steps down the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a>.</p>
@@ -2166,7 +2166,7 @@ r_2 &amp;= n- d_1
 &amp;&amp; \text{(binomial variance)}
 \\
 &amp;= \frac{\kappa_i (1-\kappa_i)}{r_i}
-&amp;&amp; \text{(cancel } r_i \text{)}
+&amp;&amp; \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \end{aligned}
 \tag{40}\]</span></span></p>
 <p>Both the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> and the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> are products over the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times: <!-- check-serial-comma: allow --> <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t) = \prod_{t_i \le t} \hat{\kappa}_i\)</span> and <span class="math inline">\(\mathbb{S}(t) = \prod_{t_i \le t} \kappa_i\)</span>, so their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is:</p>
@@ -3202,7 +3202,7 @@ E_2
 \\ &amp;\quad \text{(distribute)}
 \\
 &amp;= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-\\ &amp;\quad \text{(cancel } r_i d_i \text{)}
+\\ &amp;\quad \text{(} r_i d_i - d_i r_i = 0 \text{)}
 \\
 &amp;= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
 \\ &amp;\quad \text{(factor out } -1 \text{)}
@@ -3290,7 +3290,7 @@ E_2
 &amp;&amp; \text{(square the numerator)}
 \\
 &amp;= \frac{49}{17}
-&amp;&amp; \text{(cancel the common factor $1/36$)}
+&amp;&amp; \text{(multiply top and bottom by 36)}
 \\
 &amp;\approx 2.88.
 &amp;&amp; \text{(arithmetic)}
@@ -3955,7 +3955,7 @@ Figure&nbsp;15: <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 2
 &amp;&amp; \text{(binomial variance)}
 \\
 &amp;= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
-&amp;&amp; \text{(cancel } r_i \text{)}
+&amp;&amp; \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \end{aligned}
 \tag{76}\]</span></span></p>
 <p>Replacing each unknown <span class="math inline">\({\mathbb{h}}_i\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(d_i/r_i\)</span> gives the first line of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;75</a>. When <span class="math inline">\(d_i\)</span> is small compared with <span class="math inline">\(r_i\)</span>, the factor <span class="math inline">\(1-d_i/r_i\)</span> is close to 1, and leaving it out gives the second line:</p>
@@ -5177,7 +5177,7 @@ T \perp\!\!\!\perp V
 \\ &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}} {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}} {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}}}
 \\ &amp;\quad \text{(independence of } T \text{ and } V \text{)}
 \\ &amp;= \frac{{\Pr\mathopen{}\left(T \in [t, t + \Delta)\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
-\\ &amp;\quad \text{(cancel } {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}} \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } {\Pr\mathopen{}\left(V &lt; t\right)\mathclose{}} \text{)}
 \\ &amp;= {{\Pr\mathopen{}\left(T \in [t, t + \Delta) \mid T \ge t\right)\mathclose{}}}
 \\ &amp;\quad \text{(definition of conditional probability)}
 \end{aligned}
@@ -5196,7 +5196,7 @@ T \perp\!\!\!\perp V
 \\ &amp;= \frac{0.2 \cdot 0.6}{1 \cdot 0.6}
 \\ &amp;\quad \text{(substitute)}
 \\ &amp;= 0.2
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(divide top and bottom by 0.6)}
 \end{aligned}
 \tag{104}\]</span></span></p>
 <p>If we ignore the entry times, we also include the patients who enter later, as if they had been <a href="#/def-number-at-risk">at risk</a> at year 1. They are the ones with <span class="math inline">\(V = 1\)</span> and <span class="math inline">\(T &gt; 1\)</span>, because the others died before they could enter:</p>

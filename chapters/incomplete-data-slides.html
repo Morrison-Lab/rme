@@ -964,7 +964,7 @@ Figure&nbsp;6: Missing values in the variables of a <a href="../chapters/Intro-t
 \\ &amp;= \frac{{{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}} \, {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}}}
 \\ &amp;\quad \text{(conditional independence)}
 \\ &amp;= {{\mathbb{p}\mathopen{}\left(Y= y \mid X= x\right)\mathclose{}}}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(divide top and bottom by } {{\Pr\mathopen{}\left(C = 1 \mid X= x\right)\mathclose{}}} \text{)}
 \end{aligned}
 \tag{12}\]</span></span></p>
 </div>
@@ -1282,7 +1282,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 \\ &amp;= {\mathbb{E}\mathopen{}\left[\frac{\pi(X) \, {{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}}{\pi(X)}\right]\mathclose{}}
 \\ &amp;\quad \text{(mean of an indicator)}
 \\ &amp;= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right]\mathclose{}}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(} \pi(X)/\pi(X) = 1 \text{)}
 \\ &amp;= {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
 \\ &amp;\quad \text{(law of iterated expectations)}
 \end{aligned}
@@ -1457,7 +1457,7 @@ Figure&nbsp;10: Year 1 LDL against baseline LDL, <!-- check-term-links: allow: "
 \\ &amp;\quad - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}\right)\mathclose{}}
 \\ &amp;\quad \text{(distribute the minus sign)}
 \\ &amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
-\\ &amp;\quad \text{(cancel the equal terms)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\ &amp;= {\mathbb{E}\mathopen{}\left[{{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}} - R {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}}
 \\ &amp;\quad \text{(linearity of expectation)}
 \\ &amp;= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(1 - R\right)\mathclose{} {{\operatorname{Var}\mathopen{}\left(Y \mid X\right)\mathclose{}}}\right]\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus an indicator, not a deviation --&gt;

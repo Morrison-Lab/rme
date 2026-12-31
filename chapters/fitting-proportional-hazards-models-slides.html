@@ -493,7 +493,7 @@ text-align: center;
 &amp;&amp; \text{(share of the total)}
 \\
 &amp;\quad = \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(cancel the baseline)}
+&amp;&amp; \text{(divide by the shared factor)}
 \end{aligned}
 \tag{2}\]</span></span></p>
 <aside class="notes"><p>Because the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> cancels, this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> depends only on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. <a href="#/lem-ph-which-subject" class="quarto-xref">Lemma&nbsp;8</a> proves the approximation. The last <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is the <a href="#/def-ph-partial-lik-contribution">contribution</a> of the time <span class="math inline">\(t_i\)</span> to the <a href="#/def-ph-partial-lik">partial likelihood</a>, which multiplies these <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> across the <span class="math inline">\(K\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times.</p>
@@ -1771,13 +1771,13 @@ Figure&nbsp;5: <a href="#/def-breslow-baseline-cuhaz-est">Breslow estimate</a> o
 \begin{aligned}
 \frac{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \tilde{{\mathbb{H}}}_0\right)\mathclose{}}}{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\mathbb{H}}_0}\right)\mathclose{}}}
 &amp;= {\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{1}}}\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{2}}}\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{3}}}\right\}\mathclose{}}
-&amp;&amp; \text{(cancel the equal factors)}
+\\ &amp;\quad \text{(divide out the equal factors)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{0.30\right\}\mathclose{}}
-&amp;&amp; \text{(add the exponents)}
+\\ &amp;\quad \text{(add the exponents)}
 \\
 &amp;\approx 1.35
-&amp;&amp; \text{(arithmetic)}
+\\ &amp;\quad \text{(arithmetic)}
 \end{aligned}
 \tag{69}\]</span></span></p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
