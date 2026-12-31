@@ -156,7 +156,7 @@ At least one term is positive when $\vec{v}$ is not the [zero vector](@lads:def-
 - **If $v_0 \ne 0$:** the first term is positive.
 - **If $v_0 = 0$ and $v_1 \ne 0$:** the second term is $\mean_{\cdot 1} v_1^2$, which is positive.
 
-The quadratic form is positive in both cases,
+The quadratic form is positive in both cases, <!-- check-term-links: allow: the cases are the two bullets, not people with an outcome -->
 so $-\hessian$ [is positive definite](@lads:def-positive-definite) at every $(\b_0, \b_1)$.
 Then $\llik$ is [strictly concave](@mds:def-strictly-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian),
 which makes $-\llik$ a [convex function](@mds:def-convex-function).
