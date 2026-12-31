@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-30: 23:07:59 (UTC)
+Last modified: 2026-12-31: 0:20:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -658,7 +658,7 @@ When building a prediction model, adding more predictors generally **reduces [bi
 
 Including too many predictors relative to the effective [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size causes [overfitting](https://morrison-lab.github.io/sds/model-validation.html#def-overfitting).
 
-A good prediction model minimizes the sum of bias and variance — the **[bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)**. Adding a predictor helps only if the reduction in bias outweighs the increase in variance.
+A good prediction model [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) bias and the variance — the **[bias–variance trade-off](https://morrison-lab.github.io/sds/model-validation.html#def-bias-variance-tradeoff)**. Adding a predictor helps only if the reduction in squared bias outweighs the increase in variance.
 
 ## 3.2 Numerical example of overfitting
 
@@ -736,17 +736,137 @@ To select a model that minimizes [prediction error](https://morrison-lab.github.
 
 For **[continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)**:
 
-- **Adjusted** $R^2$ penalizes the number of predictors: $$\bar R^2 = 1 - \frac{n-1}{n-p-1}(1 - R^2)$$ Adding a variable increases $\bar R^2$ only if it reduces the residual variance more than the penalty.
+- **[Adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared)** $R^2$ penalizes the number $p$ of [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors):
 
-- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties: $$\text{AIC} = -2\hat{\ell} + 2p, \quad
-  \text{BIC} = -2\hat{\ell} + p\log n$$ (see [AIC and BIC](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-aic-bic)).
+  $$R^2_{\text{adj}} = 1 - \frac{n- 1}{n- p - 1} \mathopen{}\left(1 - R^2\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+  \tag{3.1}$$
 
-For **[binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary)**, common measures include **balanced accuracy** and the **C-statistic**.
+  Adding a predictor increases the adjusted $R^2$ only if its [partial F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is larger than 1, as [Theorem 3.1](#thm-adjusted-r2-f) says.
+
+- **[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)** and **[BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic)** impose steeper penalties [\[1, p. 398\]](#ref-vittinghoff2e). For a model with $k$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) and the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) $\hat{\ell}$:
+
+  $$\begin{aligned}
+  \text{AIC} &= -2 \hat{\ell} + 2 k
+  \\
+  \text{BIC} &= -2 \hat{\ell} + k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
+  \end{aligned}
+  \tag{3.2}$$
+
+  (see [AIC and BIC](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-aic-bic)).
+
+> **NOTE:**
+>
+> **Theorem 3.1 (Adjusted** $R^2$ is larger for the larger model exactly when $F$ is larger than 1) Let two [nested linear regression models](../chapters/linear-models-fit-and-selection.llms.md#def-nested-lm) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) be [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) to the same $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let $\operatorname{RSS}_0$ and $\operatorname{RSS}_1$ be the [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of the smaller and the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models). Suppose that:
+>
+> - the larger model has $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), and the smaller model has $q$ fewer
+> - the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), $n$, is larger than $p + 1$
+> - the larger model does not fit perfectly, so that $\operatorname{RSS}_1$ is positive
+>
+> Let $F$ be the [partial F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) that compares the two models. Then the [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ of the larger model is larger than that of the smaller model exactly when $F$ is larger than 1:
+>
+> $$\mathopen{}\left(R^2_{\text{adj}, 1} > R^2_{\text{adj}, 0}\right)\mathclose{} \iff \mathopen{}\left(F > 1\right)\mathclose{}
+> \tag{3.3}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\nu$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p - 1$ of the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models)’s [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss). The smaller model has $q$ fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), so its residual sum of squares has $\nu + q$ degrees of freedom. Both models have the same [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), so they have the same [total sum of squares](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-tss) $\operatorname{TSS}$. It is positive, because it is at least as large as $\operatorname{RSS}_1$. Compare the two values of the [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$:
+>
+> $$\begin{aligned}
+> & R^2_{\text{adj}, 1} > R^2_{\text{adj}, 0}
+> \\ &\iff 1 - \frac{\operatorname{RSS}_1 / \nu}{\operatorname{TSS}/ (n- 1)} > 1 - \frac{\operatorname{RSS}_0 / (\nu + q)}{\operatorname{TSS}/ (n- 1)}
+> \\ &\qquad \text{(definition of adjusted } R^2 \text{)}
+> \\ &\iff -\frac{\operatorname{RSS}_1 / \nu}{\operatorname{TSS}/ (n- 1)} > -\frac{\operatorname{RSS}_0 / (\nu + q)}{\operatorname{TSS}/ (n- 1)}
+> \\ &\qquad \text{(subtract 1)}
+> \\ &\iff \frac{\operatorname{RSS}_1}{\nu} < \frac{\operatorname{RSS}_0}{\nu + q}
+> \\ &\qquad \text{(multiply by the negative number } -\operatorname{TSS}/ (n- 1) \text{)}
+> \\ &\iff \operatorname{RSS}_1 (\nu + q) < \operatorname{RSS}_0 \nu
+> \\ &\qquad \text{(multiply by the positive number } \nu (\nu + q) \text{)}
+> \\ &\iff \operatorname{RSS}_1 \nu + \operatorname{RSS}_1 q < \operatorname{RSS}_0 \nu
+> \\ &\qquad \text{(distribute)}
+> \\ &\iff \operatorname{RSS}_1 q < \operatorname{RSS}_0 \nu - \operatorname{RSS}_1 \nu
+> \\ &\qquad \text{(subtract } \operatorname{RSS}_1 \nu \text{)}
+> \\ &\iff \operatorname{RSS}_1 q < \mathopen{}\left(\operatorname{RSS}_0 - \operatorname{RSS}_1\right)\mathclose{} \nu % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+> \\ &\qquad \text{(factor out } \nu \text{)}
+> \\ &\iff 1 < \frac{\mathopen{}\left(\operatorname{RSS}_0 - \operatorname{RSS}_1\right)\mathclose{} \nu}{q \operatorname{RSS}_1} % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+> \\ &\qquad \text{(divide by the positive number } q \operatorname{RSS}_1 \text{)}
+> \\ &\iff 1 < \frac{\mathopen{}\left(\operatorname{RSS}_0 - \operatorname{RSS}_1\right)\mathclose{} / q}{\operatorname{RSS}_1 / \nu} % <!-- check-macro-expansions: allow: a difference of two sums of squares, neither a fixed reference -->
+> \\ &\qquad \text{(divide top and bottom by } q \nu \text{)}
+> \\ &\iff 1 < F
+> \\ &\qquad \text{(definition of } F \text{)}
+> \end{aligned}
+> \tag{3.4}$$
+
+> **NOTE:**
+>
+> **Example 3.1 (Adding one predictor to a model for LDL cholesterol)**
+>
+> Start from the [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) for LDL cholesterol in the HERS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with body mass index as its only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). [Table 3.2](#tbl-adjusted-r2-f) adds one more predictor at a time.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > added <- c("glucose", "waist", "SBP")
+> > hers_complete <- hers_ldl |>
+> >   tidyr::drop_na(LDL, BMI, glucose, waist, SBP)
+> > ldl_small <- lm(LDL ~ BMI, data = hers_complete)
+> > compare_added <- function(variable) {
+> >   larger_terms <- c("BMI", variable)
+> >   larger_formula <- reformulate(larger_terms, response = "LDL")
+> >   ldl_large <- lm(larger_formula, data = hers_complete)
+> >   f_table <- anova(ldl_small, ldl_large)
+> >   small_summary <- summary(ldl_small)
+> >   large_summary <- summary(ldl_large)
+> >   tibble::tibble(
+> >     predictor = variable,
+> >     f_value = f_table[["F"]][2],
+> >     p_value = f_table[["Pr(>F)"]][2],
+> >     before = small_summary$adj.r.squared,
+> >     after = large_summary$adj.r.squared
+> >   )
+> > }
+> > ldl_gains <- purrr::map(added, compare_added) |>
+> >   purrr::list_rbind()
+> > ldl_f_cutoff <- qf(0.95, df1 = 1, df2 = nrow(hers_complete) - 3)
+> > larger_r2 <- ldl_gains$after > ldl_gains$before
+> > larger_f <- ldl_gains$f_value > 1
+> > stopifnot(larger_r2 == larger_f)
+> > gain_columns <- c(
+> >   "Added predictor", "$F$", "p-value",
+> >   "Adjusted $R^2$ before", "Adjusted $R^2$ after"
+> > )
+> > predictor_labels <- c(
+> >   "Glucose", "Waist circumference", "Systolic blood pressure"
+> > )
+> > gain_digits <- c(0, 2, 3, 5, 5)
+> > ldl_gains |>
+> >   dplyr::mutate(predictor = predictor_labels) |>
+> >   knitr::kable(digits = gain_digits, col.names = gain_columns)
+> > ```
+> >
+> > | Added predictor | $F$ | p-value | Adjusted $R^2$ before | Adjusted $R^2$ after |
+> > |:---|---:|---:|---:|---:|
+> > | Glucose | 0.33 | 0.564 | 0.00306 | 0.00282 |
+> > | Waist circumference | 1.26 | 0.261 | 0.00306 | 0.00316 |
+> > | Systolic blood pressure | 6.61 | 0.010 | 0.00306 | 0.00510 |
+> >
+> > Table 3.2: [Partial F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) and [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ when one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is added to a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) for LDL cholesterol
+>
+> According to [Theorem 3.1](#thm-adjusted-r2-f), the [adjusted](https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared) $R^2$ increases exactly when the [F-statistic](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is larger than 1:
+>
+> - Adding glucose makes it smaller, because $F$ is 0.33.
+> - Adding waist circumference makes it larger, because $F$ is 1.26.
+> - Adding systolic blood pressure makes it larger too, because $F$ is 6.61.
+>
+> The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for waist circumference is 0.26. So the adjusted $R^2$ can increase even when the [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) is far from rejecting the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis). An F-test at the 5% [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) needs $F$ to be larger than 3.84 here.
+
+For **[binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary)**, common measures include **[balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy)** and the **[C-statistic](#def-c-statistic)**.
 
 [Balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) and [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity):
 
 $$\text{BA} = \frac{\mathrm{sens}+ \mathrm{spec}}{2}
-\tag{3.1}$$
+\tag{3.5}$$
 
 For a model that [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a binary outcome $Y$ by $\hat{Y}$, the sensitivity and specificity are:
 
@@ -755,7 +875,7 @@ $$\begin{aligned}
 \\
 \mathrm{spec}&= {\Pr\mathopen{}\left(\hat{Y} = 0 \mid Y= 0\right)\mathclose{}}
 \end{aligned}
-\tag{3.2}$$
+\tag{3.6}$$
 
 > **NOTE:**
 >
@@ -764,11 +884,11 @@ $$\begin{aligned}
 > **Youden’s** $J$ statistic, also called **Youden’s index**, is the [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) plus the [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), minus 1 [\[12\]](#ref-wikipedia_youden_j):
 >
 > $$J \stackrel{\text{def}}{=}\mathrm{sens}+ \mathrm{spec}- 1
-> \tag{3.3}$$
+> \tag{3.7}$$
 
 > **NOTE:**
 >
-> **Example 3.1 (Predicting coronary heart disease from age alone)**
+> **Example 3.2 (Predicting coronary heart disease from age alone)**
 >
 > Show R code
 >
@@ -795,14 +915,14 @@ $$\begin{aligned}
 > So the estimate of [Youden’s](#def-youden-j) $J$ is:
 >
 > $$0.436 + 0.726 - 1 = 0.162
-> \tag{3.4}$$
+> \tag{3.8}$$
 
 > **NOTE:**
 >
-> **Theorem 3.1 (Balanced accuracy is a rescaled Youden’s J)** The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\text{BA}$ is an [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) of [Youden’s](#def-youden-j) $J$:
+> **Theorem 3.2 (Balanced accuracy is a rescaled Youden’s J)** The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\text{BA}$ is an [affine function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-affine-function) of [Youden’s](#def-youden-j) $J$:
 >
 > $$\text{BA} = \frac{J + 1}{2}
-> \tag{3.5}$$
+> \tag{3.9}$$
 
 > **NOTE:**
 >
@@ -817,13 +937,13 @@ $$\begin{aligned}
 > &= \frac{J + 1}{2}
 > && \text{(definition of $J$)}
 > \end{aligned}
-> \tag{3.6}$$
+> \tag{3.10}$$
 
 > **NOTE:**
 >
-> **Example 3.2 (Two age cutoffs for predicting coronary heart disease)**
+> **Example 3.3 (Two age cutoffs for predicting coronary heart disease)**
 >
-> [Table 3.2](#tbl-balanced-accuracy-youden) compares two versions of the rule in [Example 3.1](#exm-youden-j). They [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease (CHD) for men who are at least 45, or at least 50, years old.
+> [Table 3.3](#tbl-balanced-accuracy-youden) compares two versions of the rule in [Example 3.2](#exm-youden-j). They [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease (CHD) for men who are at least 45, or at least 50, years old.
 >
 > > **NOTE:**
 > >
@@ -855,20 +975,20 @@ $$\begin{aligned}
 > > |         45 |       0.712 |       0.474 | 0.186 |             0.593 |       0.593 |
 > > |         50 |       0.436 |       0.726 | 0.162 |             0.581 |       0.581 |
 > >
-> > Table 3.2: [Youden’s](#def-youden-j) $J$ and [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of two rules that [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease from age, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
+> > Table 3.3: [Youden’s](#def-youden-j) $J$ and [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of two rules that [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease from age, [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 >
-> The last two columns agree, as [Theorem 3.1](#thm-balanced-accuracy-youden) says.
+> The last two columns agree, as [Theorem 3.2](#thm-balanced-accuracy-youden) says.
 
 > **NOTE:**
 >
 > **Corollary 3.1 (The model with the larger Youden’s J has the larger balanced accuracy)** One model has a larger [Youden’s](#def-youden-j) $J$ than another exactly when it has a larger [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy):
 >
 > $$\mathopen{}\left(J_1 > J_2\right)\mathclose{} \iff \mathopen{}\left(\text{BA}_1 > \text{BA}_2\right)\mathclose{}
-> \tag{3.7}$$
+> \tag{3.11}$$
 
 > **NOTE:**
 >
-> *Proof*. [Theorem 3.1](#thm-balanced-accuracy-youden) gives the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two values of [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy):
+> *Proof*. [Theorem 3.2](#thm-balanced-accuracy-youden) gives the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the two values of [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy):
 >
 > $$\begin{aligned}
 > \text{BA}_1 - \text{BA}_2
@@ -881,41 +1001,155 @@ $$\begin{aligned}
 > &= \frac{J_1 - J_2}{2}
 > && \text{(the 1s cancel)}
 > \end{aligned}
-> \tag{3.8}$$
+> \tag{3.12}$$
 >
 > So $\text{BA}_1 - \text{BA}_2$ is positive exactly when $J_1 - J_2$ is positive.
 
 > **NOTE:**
 >
-> **Example 3.3 (The better of two age rules)**
+> **Example 3.4 (The better of two age rules)**
 >
-> In [Table 3.2](#tbl-balanced-accuracy-youden), [Youden’s](#def-youden-j) $J$ is larger for the rule “at least 45 years old”. The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) is larger for the rule “at least 45 years old”. So both choose the same rule.
+> In [Table 3.3](#tbl-balanced-accuracy-youden), [Youden’s](#def-youden-j) $J$ is larger for the rule “at least 45 years old”. The [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) is larger for the rule “at least 45 years old”. So both choose the same rule.
 
-**C-statistic** (area under the ROC curve, AUC): $$\begin{aligned}
-C \stackrel{\text{def}}{=}{} & \Pr(\hat{\pi}_i > \hat{\pi}_j \mid Y_i = 1, Y_j = 0) \\
-& + \frac{1}{2}\Pr(\hat{\pi}_i = \hat{\pi}_j \mid Y_i = 1, Y_j = 0)
-\end{aligned}$$ where $\hat{\pi}$ is the predicted event probability. An empirical estimator is $$\hat{C}
-= \frac{1}{n_1 n_0}
-\sum_{i:Y_i=1}
-\sum_{j:Y_j=0}
-\mathopen{}\left[
-I(\hat{\pi}_i > \hat{\pi}_j)
-+ \frac{1}{2}I(\hat{\pi}_i = \hat{\pi}_j)
-\right]\mathclose{}.$$ It measures discrimination: the model’s ability to rank events above non-events.
+Another measure compares [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of people.
+
+> **NOTE:**
+>
+> **Definition 3.2 (C-statistic)**
+>
+> Let two people $i$ and $j$ be [sampled](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-random-sample) [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt), with [binary outcomes](https://morrison-lab.github.io/sds/data.html#def-binary) $Y_i$ and $Y_j$. Let $\hat{\pi}_i$ and $\hat{\pi}_j$ be their [predicted probabilities](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) from a model. The **C-statistic** of the model is a [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob), given that person $i$ has the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and person $j$ does not. It is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that person $i$ has the larger predicted probability, plus half of the probability that the two predicted probabilities are equal:
+>
+> $$\begin{aligned}
+> C \stackrel{\text{def}}{=}{} & {{\Pr\mathopen{}\left(\hat{\pi}_i > \hat{\pi}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
+> \\
+> & + \frac{1}{2} {{\Pr\mathopen{}\left(\hat{\pi}_i = \hat{\pi}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
+> \end{aligned}
+> \tag{3.13}$$
+>
+> [\[1, p. 397\]](#ref-vittinghoff2e), [\[13\]](#ref-wikipedia_receiver_operating_characteristic).
+
+> **NOTE:**
+>
+> **Example 3.5 (The C-statistic of a model with age alone)**
+>
+> Show R code
+>
+> ``` downlit
+> wcgs_age_fit <- glm(
+>   chd69 == 1 ~ age,
+>   family = "binomial",
+>   data = rmb::wcgs
+> )
+> stopifnot(wcgs_age_fit$converged)
+> age_probs <- fitted(wcgs_age_fit)
+> had_chd <- rmb::wcgs$chd69 == 1
+> pair_gaps <- outer(age_probs[had_chd], age_probs[!had_chd], "-")
+> n_pairs <- length(pair_gaps)
+> n_larger <- sum(pair_gaps > 0)
+> n_equal <- sum(pair_gaps == 0)
+> c_age <- (n_larger + n_equal / 2) / n_pairs
+> pair_counts <- c(pairs = n_pairs, larger = n_larger, equal = n_equal)
+> pair_counts
+> #>  pairs larger  equal 
+> #> 744529 443269  36563
+> ```
+>
+> [Fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) for coronary heart disease (CHD) in the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with age as its only [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). Of the men in the study, $n_1 = 257$ had a CHD [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and $n_0 = 2{,}897$ did not.
+>
+> To [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [C-statistic](#def-c-statistic), compare each man $i$ who had an event with each man $j$ who did not, and [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) over all $n_1 n_0$ [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair):
+>
+> $$\hat{C}
+> = \frac{1}{n_1 n_0}
+> \sum_{i:\, y_i = 1} \sum_{j:\, y_j = 0}
+> \mathopen{}\left({\mathbb{1}\mathopen{}\left(\hat{\pi}_i > \hat{\pi}_j\right)\mathclose{}} + \frac{1}{2} {\mathbb{1}\mathopen{}\left(\hat{\pi}_i = \hat{\pi}_j\right)\mathclose{}}\right)\mathclose{}
+> \tag{3.14}$$
+>
+> - There are 744,529 pairs.
+> - The man with the event has the larger [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) in 443,269 pairs.
+> - The two men have the same age in 36,563 pairs, and so the same predicted probability.
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) C-statistic is 0.620.
+
+The [C-statistic](#def-c-statistic) is equal to the [area under the ROC curve](https://morrison-lab.github.io/lds/chapters/metrics.html#def-roc-auc) (AUC) [\[1, p. 397\]](#ref-vittinghoff2e). The C-statistic measures discrimination: the model’s ability to rank [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) above non-events.
+
+> **NOTE:**
+>
+> **Theorem 3.3 (The C-statistic of a yes-or-no rule is its balanced accuracy)** Suppose that a rule [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) by $\hat{Y}$, which is 1 or 0, and let its [predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) $\hat{\pi}$ be $\hat{Y}$. Then the [C-statistic](#def-c-statistic) $C$ of the rule is the average of its [sensitivity](https://morrison-lab.github.io/sds/classification.html#def-sensitivity) and its [specificity](https://morrison-lab.github.io/sds/classification.html#def-specificity), which is its [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) $\mathrm{BA}$:
+>
+> $$C = \mathrm{BA}
+> \tag{3.15}$$
+
+> **NOTE:**
+>
+> *Proof*. Take person $i$ with the [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) and person $j$ without it. The rule [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) 1 for person $i$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathrm{sens}$, and it predicts 0 for person $j$ with probability $\mathrm{spec}$. The two people are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the probabilities multiply.
+>
+> The [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) for person $i$ is larger only if it is 1 and the prediction for person $j$ is 0:
+>
+> $${{\Pr\mathopen{}\left(\hat{Y}_i > \hat{Y}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
+> = \mathrm{sens}\cdot \mathrm{spec}
+> \tag{3.16}$$
+>
+> The two predictions are equal if both are 1 or both are 0:
+>
+> $${{\Pr\mathopen{}\left(\hat{Y}_i = \hat{Y}_j \mid Y_i = 1, Y_j = 0\right)\mathclose{}}}
+> = \mathrm{sens}\cdot (1 - \mathrm{spec}) + (1 - \mathrm{sens}) \cdot \mathrm{spec}
+> \tag{3.17}$$
+>
+> Substitute [Equation 3.16](#eq-c-statistic-binary-larger) and [Equation 3.17](#eq-c-statistic-binary-equal) into [Equation 3.13](#eq-c-statistic), which defines the [C-statistic](#def-c-statistic):
+>
+> $$\begin{aligned}
+> C
+> &= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}\cdot (1 - \mathrm{spec}) + (1 - \mathrm{sens}) \cdot \mathrm{spec}}{2}
+> \\ &\quad \text{(substitute)}
+> \\ &= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}- \mathrm{sens}\cdot \mathrm{spec}+ \mathrm{spec}- \mathrm{sens}\cdot \mathrm{spec}}{2}
+> \\ &\quad \text{(distribute)}
+> \\ &= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}+ \mathrm{spec}- 2 \cdot \mathrm{sens}\cdot \mathrm{spec}}{2}
+> \\ &\quad \text{(collect terms)}
+> \\ &= \mathrm{sens}\cdot \mathrm{spec}+ \frac{\mathrm{sens}+ \mathrm{spec}}{2} - \mathrm{sens}\cdot \mathrm{spec}
+> \\ &\quad \text{(split the fraction)}
+> \\ &= \frac{\mathrm{sens}+ \mathrm{spec}}{2}
+> \\ &\quad \text{(cancel)}
+> \\ &= \mathrm{BA}
+> \\ &\quad \text{(definition of balanced accuracy)}
+> \end{aligned}
+> \tag{3.18}$$
+
+> **NOTE:**
+>
+> **Example 3.6 (Replacing age by a yes-or-no rule)**
+>
+> Show R code
+>
+> ``` downlit
+> older <- as.numeric(rmb::wcgs$age >= 50)
+> rule_gaps <- outer(older[had_chd], older[!had_chd], "-")
+> c_rule <- mean(rule_gaps > 0) + mean(rule_gaps == 0) / 2
+> ba_rule <- (sens_age + spec_age) / 2
+> rule_gap <- abs(c_rule - ba_rule)
+> stopifnot(rule_gap < 1e-8)
+> rule_measures <- c(c_statistic = c_rule, balanced_accuracy = ba_rule)
+> round(rule_measures, 3)
+> #>       c_statistic balanced_accuracy 
+> #>             0.581             0.581
+> ```
+>
+> The rule in [Example 3.2](#exm-youden-j) [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) coronary heart disease for men who are at least 50 years old. Counting [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair) of men gives the [C-statistic](#def-c-statistic) 0.581, which is also the [balanced accuracy](https://morrison-lab.github.io/lds/chapters/metrics.html#def-balanced-accuracy) of the rule, as [Theorem 3.3](#thm-c-statistic-binary) says.
+>
+> The model with age itself has the C-statistic 0.620 in [Example 3.5](#exm-c-statistic). The rule has the smaller C-statistic, because it treats all men on the same side of 50 as equal.
 
 For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), the analogous measure compares two people at a time [\[1, p. 397\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Definition 3.2 (Comparable pair)**
+> **Definition 3.3 (Comparable pair)**
 >
-> A **comparable pair** is two people with different times, the earlier of which is the time of an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), not of [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [\[13, vignette “Concordance”\]](#ref-therneau2026survival).
+> A **comparable pair** is two people with different times, the earlier of which is the time of an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), not of [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) [\[14, vignette “Concordance”\]](#ref-therneau2026survival).
 
 > **NOTE:**
 >
-> **Example 3.4 (Six patients with lung cancer)**
+> **Example 3.7 (Six patients with lung cancer)**
 >
-> [Table 3.3](#tbl-comparable-pair) shows the first six patients in the `lung` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the `survival` package [\[13\]](#ref-therneau2026survival).
+> [Table 3.4](#tbl-comparable-pair) shows the first six patients in the `lung` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) from the `survival` package [\[14\]](#ref-therneau2026survival).
 >
 > > **NOTE:**
 > >
@@ -945,39 +1179,39 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 > > |       5 | 1010 | censored      |  56 |
 > > |       6 | 1022 | censored      |  74 |
 > >
-> > Table 3.3: [Follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) of six patients with lung cancer, in order of time
+> > Table 3.4: [Follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) of six patients with lung cancer, in order of time
 >
 > There are 15 ways to choose two of the patients. Patients 5 and 6 are both [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), so we don’t know who lived longer. The other 14 choices are [comparable pairs](#def-comparable-pair).
 
 > **NOTE:**
 >
-> **Definition 3.3 (Concordant pair)**
+> **Definition 3.4 (Concordant pair)**
 >
-> A **concordant pair** is a [comparable pair](#def-comparable-pair) in which the person with the earlier [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has the higher [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) [\[13, vignette “Concordance”\]](#ref-therneau2026survival), [\[14\]](#ref-wikipedia_concordant_pair).
+> A **concordant pair** is a [comparable pair](#def-comparable-pair) in which the person with the earlier [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has the higher [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) [\[14, vignette “Concordance”\]](#ref-therneau2026survival), [\[15\]](#ref-wikipedia_concordant_pair).
 
 > **NOTE:**
 >
-> **Example 3.5 (Age as the risk score)**
+> **Example 3.8 (Age as the risk score)**
 >
-> Suppose that a model gives older patients a higher [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score). In [Table 3.3](#tbl-comparable-pair):
+> Suppose that a model gives older patients a higher [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score). In [Table 3.4](#tbl-comparable-pair):
 >
 > - Patients 2 and 3 are a [concordant pair](#def-concordant-pair): patient 2 was older (74 and 68 years) and died first.
 > - Patients 1 and 2 are not: patient 1 was younger (57 and 74 years) and died first.
 
 > **NOTE:**
 >
-> **Definition 3.4 (C-index)**
+> **Definition 3.5 (C-index)**
 >
-> The **C-index**, also called the **concordance index**, of a model for a [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair), where a pair with equal [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) adds one half [\[13, vignette “Concordance”\]](#ref-therneau2026survival):
+> The **C-index**, also called the **concordance index**, of a model for a [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is the [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) of [comparable pairs](#def-comparable-pair) that are [concordant](#def-concordant-pair), where a pair with equal [predicted](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) [risk scores](../chapters/proportional-hazards-models.llms.md#def-risk-score) adds one half [\[14, vignette “Concordance”\]](#ref-therneau2026survival):
 >
 > $$\hat{C}_{\text{index}}
 > \stackrel{\text{def}}{=}\frac{N_{\text{concordant}} + 0.5\,N_{\text{tied}}}
 > {N_{\text{comparable}}}
-> \tag{3.9}$$
+> \tag{3.19}$$
 
 > **NOTE:**
 >
-> **Example 3.6 (The C-index of age for six patients)**
+> **Example 3.9 (The C-index of age for six patients)**
 >
 > Show R code
 >
@@ -1000,12 +1234,12 @@ For [time-to-event](../chapters/intro-to-survival-analysis.llms.md#def-time-to-e
 > #>          7          6          1          0          0
 > ```
 >
-> Among the 14 [comparable pairs](#def-comparable-pair) in [Example 3.4](#exm-comparable-pair), 7 are [concordant](#def-concordant-pair) when age is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), and 1 has two patients of the same age. So the [C-index](#def-c-index) is:
+> Among the 14 [comparable pairs](#def-comparable-pair) in [Example 3.7](#exm-comparable-pair), 7 are [concordant](#def-concordant-pair) when age is the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score), and 1 has two patients of the same age. So the [C-index](#def-c-index) is:
 >
 > $$\frac{7 + 0.5 \cdot 1}{14} \approx 0.536
-> \tag{3.10}$$
+> \tag{3.20}$$
 >
-> Guessing by coin flips gives a C-index of about 0.5 [\[13, vignette “Concordance”\]](#ref-therneau2026survival). So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.
+> Guessing by coin flips gives a C-index of about 0.5 [\[14, vignette “Concordance”\]](#ref-therneau2026survival). So among these six patients, age puts the deaths in order little better than guessing does. Six patients are too few to say how age does in other patients.
 
 ## 3.4 Optimism and cross-validation
 
@@ -1093,7 +1327,7 @@ A practical approach is **backward selection with a liberal criterion**:
 
 The liberal threshold ($p > 0.2$ rather than $p > 0.05$) is important for confounding control: in small samples, even important confounders may have large p-values, and removing them could introduce [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias).
 
-Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[15, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[16, p. 125\]](#ref-MickeyGreenland1989), [\[17, p. 340\]](#ref-Greenland1989Modeling).
+Another criterion looks at how much the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the primary predictor changes [\[1, p. 409\]](#ref-vittinghoff2e), [\[16, pp. 250–251\]](#ref-kleinbaum2010logistic), [\[17, p. 125\]](#ref-MickeyGreenland1989), [\[18, p. 340\]](#ref-Greenland1989Modeling).
 
 > **NOTE:**
 >
@@ -1213,7 +1447,7 @@ A smaller threshold (such as 10%) keeps more variables. A larger threshold (such
 
 The WCGS (Western Collaborative Group Study) is an observational prospective cohort of 3,154 men followed for CHD events. Unlike HERS (a randomized trial), the WCGS exposure — Type A behavior pattern — was not randomly assigned, so [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) is a genuine concern.
 
-Adapted from Kleinbaum and Klein [\[15, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
+Adapted from Kleinbaum and Klein [\[16, Ch. 8\]](#ref-kleinbaum2010logistic), which describes the change-in-estimate procedure for logistic regression models.
 
 In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`), and the outcome is CHD incidence (`chd69`). We fit [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) models and apply the 10% change-in-estimate rule to assess whether age, cholesterol, SBP, and BMI are meaningful confounders of the Type A → CHD relationship, while also examining smoking as an additional covariate.
 
@@ -1256,7 +1490,7 @@ In the WCGS study, the exposure of interest is Type A behavior pattern (`dibpat`
 
 In this example, none of the individual confounders causes a \>10% change when dropped, so the rule calls none of them a meaningful confounder on its own. Comparing the unadjusted log-OR for Type A ($\approx$ 0.86) with the fully adjusted log-OR ($\approx$ 0.7) shows the effect of adjusting for the five [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) together. The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) changes by 24%. In practice, covariates with established biological relationships to the outcome (such as age, smoking, and blood pressure for CHD) are typically retained regardless of the change-in-estimate result, for reasons of face validity.
 
-For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[15, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[18, Ch. 21\]](#ref-me4), section “Model Selection”.
+For further reading on model selection strategies in epidemiologic analyses, see Vittinghoff et al. [\[1, Ch. 10\]](#ref-vittinghoff2e), pp. 395–429, Kleinbaum and Klein [\[16, Ch. 6–8\]](#ref-kleinbaum2010logistic), and Rothman et al. [\[19, Ch. 21\]](#ref-me4), section “Model Selection”.
 
 ### 4.3.2 Backward elimination with the 10% rule
 
@@ -1455,13 +1689,13 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 >
 > **Definition 4.3 (Instrumental variable)**
 >
-> An **instrumental variable** for the relationship between an exposure and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is a variable that causes the exposure and that has no relationship with the outcome except through the exposure [\[19\]](#ref-vanderweele2019principles), [\[20\]](#ref-wikipedia_instrumental_variable).
+> An **instrumental variable** for the relationship between an exposure and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is a variable that causes the exposure and that has no relationship with the outcome except through the exposure [\[20\]](#ref-vanderweele2019principles), [\[21\]](#ref-wikipedia_instrumental_variable).
 
 > **NOTE:**
 >
 > **Example 4.3 (Treatment assignment in HERS)**
 >
-> In HERS, some women in the hormone therapy group stopped taking the treatment [\[21\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
+> In HERS, some women in the hormone therapy group stopped taking the treatment [\[22\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
 >
 > Assignment causes the exposure, because only the women in the hormone therapy group were given the hormones. Chance decided the assignment, and the placebo pills hid it from the women, so it should affect their heart disease only through the hormones that they took. Assignment is therefore an [instrumental variable](#def-instrumental-variable) for taking hormone therapy.
 
@@ -1469,7 +1703,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 >
 > **Definition 4.4 (Modified disjunctive cause criterion)**
 >
-> The **modified disjunctive cause criterion** chooses the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to adjust for from what we know about causes, in three steps [\[19\]](#ref-vanderweele2019principles), [\[22\]](#ref-wiktionary_modified), [\[23\]](#ref-wiktionary_disjunctive), [\[24\]](#ref-wiktionary_cause), [\[25\]](#ref-wiktionary_criterion):
+> The **modified disjunctive cause criterion** chooses the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) to adjust for from what we know about causes, in three steps [\[20\]](#ref-vanderweele2019principles), [\[23\]](#ref-wiktionary_modified), [\[24\]](#ref-wiktionary_disjunctive), [\[25\]](#ref-wiktionary_cause), [\[26\]](#ref-wiktionary_criterion):
 >
 > 1.  Include each covariate that causes the exposure, the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome), or both.
 > 2.  Leave out any variable that we know is an [instrumental variable](#def-instrumental-variable).
@@ -1546,7 +1780,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> *Remark 4.1* (Limits of choosing confounders from the data alone). In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 10% rule in [Table 4.1](#tbl-wcgs-10pct) calls no single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a meaningful [confounder](../chapters/causal-inference.llms.md#def-confounder), while the criterion in [Definition 4.4](#def-modified-disjunctive-cause) includes four of them. VanderWeele [\[19\]](#ref-vanderweele2019principles) gives several reasons not to rely on the data alone:
+> *Remark 4.1* (Limits of choosing confounders from the data alone). In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), the 10% rule in [Table 4.1](#tbl-wcgs-10pct) calls no single [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) a meaningful [confounder](../chapters/causal-inference.llms.md#def-confounder), while the criterion in [Definition 4.4](#def-modified-disjunctive-cause) includes four of them. VanderWeele [\[20\]](#ref-vanderweele2019principles) gives several reasons not to rely on the data alone:
 >
 > - A [mediator](../chapters/causal-inference.llms.md#def-mediator) can change the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) just as a [confounder](../chapters/causal-inference.llms.md#def-confounder) does, and the data alone cannot tell them apart.
 > - An estimate can change by 10% by chance.
@@ -1569,7 +1803,7 @@ The same strategies recommended for Goal 2 (face validity, backward selection wi
 
 ## 5.2 Allen–Cady modified backward selection
 
-A modified backward selection procedure due to Allen and Cady [\[26\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
+A modified backward selection procedure due to Allen and Cady [\[27\]](#ref-AllenCady1982) limits false-positive findings while still allowing variable selection.
 
 The procedure works as follows:
 
@@ -1593,7 +1827,7 @@ Instead, the recommended approach is:
 
 ## 5.4 Example: risk factors for CHD in HERS
 
-Vittinghoff et al. [\[27\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
+Vittinghoff et al. [\[28\]](#ref-Vittinghoff2003) identified independent CHD risk factors in the HERS cohort using a multipredictor [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model). The large number of outcome events ($n = 361$) allowed all previously identified risk factors with $p < 0.2$ in unadjusted models to be included.
 
 Among 11 predictors retained as important on both substantive and statistical grounds were: ethnicity, exercise habits, diabetes, angina, congestive heart failure, prior heart attacks, blood pressure, LDL, HDL, Lp(a), and creatinine clearance.
 
@@ -1622,7 +1856,7 @@ How we handle collinearity depends on the inferential goal:
 >
 > **Definition 6.2 (Variance inflation factor, VIF)**
 >
-> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[28\]](#ref-wikipedia_variance_inflation_factor):
+> Let $R_j^2$ be the $R^2$ from a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) of [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $j$ on all of the other predictors, with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **variance inflation factor** (**VIF**) of predictor $j$ is [\[29\]](#ref-wikipedia_variance_inflation_factor):
 >
 > $$\text{VIF}_j \stackrel{\text{def}}{=}\frac{1}{1 - R_j^2}
 > \tag{6.1}$$
@@ -1701,7 +1935,7 @@ How we handle collinearity depends on the inferential goal:
 
 > **NOTE:**
 >
-> *Remark 6.1* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[29, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[30, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
+> *Remark 6.1* (Cutoffs for the variance inflation factor). The smallest possible [variance inflation factor](#def-vif) is 1. Textbooks give different rules of thumb for a value that is too large. One suggests concern when the factor exceeds 5 [\[30, Sec. 6.3.4\]](#ref-dobson4e), p. 119. Another says that a value over 5 or 10 indicates a problematic amount of [collinearity](#def-collinearity) [\[31, Sec. 3.3.3\]](#ref-james2021islr2e), p. 102.
 
 > **NOTE:**
 >
@@ -2184,7 +2418,7 @@ This EPV guideline exists because with too many parameters relative to informati
 
 > **NOTE:**
 >
-> The precision of estimates depends on more than just the EPV: residual variance, effect size, and correlations among predictors all matter. Adding covariates that are weakly correlated with the primary predictor but explain substantial outcome variance can *improve* precision. Conversely, adding a single collinear covariate can degrade it severely.
+> [Events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) per [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) (EPV) alone do not determine the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate): residual variance, effect size, and correlations among predictors all matter. Adding covariates that are weakly correlated with the primary predictor but explain substantial outcome variance can *improve* precision. Conversely, adding a single collinear covariate can degrade it severely.
 
 The rule is best used as a **warning flag**: if the EPV falls below 10, check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large, and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to $p < 0.15$ or $p < 0.10$) and verify that a more parsimonious model gives consistent results.
 
@@ -2194,7 +2428,7 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure). Computationally intensive for large sets of predictors.
 
-- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing *negatively confounded* sets of variables (sets where no member appears important unless all are included).
+- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.9](#exm-negative-confounding-forward).
 
 - **Stepwise selection**: augments forward selection by also allowing previously added variables to be removed. Better than pure forward but still misses some models that backward selection would find.
 
@@ -2202,7 +2436,253 @@ The main alternatives to backward selection are:
 
 > **NOTE:**
 >
-> Backward selection begins with the full set of candidates, so it is **less likely to miss negatively confounded sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own.
+> **Definition 6.3 (Negative confounding)**
+>
+> Let $\gamma_{x}$ be the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ in a model without a second predictor $Z$. Let $\beta_{x}$ be the slope of $X$ in the model with $Z$. **Negative confounding** of $X$ by $Z$ means that the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is closer to 0:
+>
+> $$\mathopen{}\left|\gamma_{x}\right|\mathclose{} < \mathopen{}\left|\beta_{x}\right|\mathclose{}
+> \tag{6.21}$$
+>
+> [\[1, p. 90\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Example 6.7 (Diabetes and diastolic blood pressure in HERS)**
+>
+> [Table 6.4](#tbl-negative-confounding-hers) has two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for diastolic blood pressure in the HERS [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Only the second model includes systolic blood pressure.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > hers_plain <- haven::zap_labels(rmb::hers)
+> > fit_dbp_alone <- lm(DBP ~ diabetes, data = hers_plain)
+> > fit_dbp_both <- lm(DBP ~ diabetes + SBP, data = hers_plain)
+> > dbp_alone <- coef(fit_dbp_alone)
+> > dbp_both <- coef(fit_dbp_both)
+> > dbp_models <- list(
+> >   "Without systolic pressure" = fit_dbp_alone,
+> >   "With systolic pressure" = fit_dbp_both
+> > )
+> > dbp_slopes <- dbp_models |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "model") |>
+> >   dplyr::filter(term == "diabetes") |>
+> >   dplyr::mutate(p.value = format.pval(p.value, digits = 2, eps = 0.0001)) |>
+> >   dplyr::select(model, estimate, std.error, p.value)
+> > dbp_slope_columns <- c("Model", "Slope of diabetes", "Standard error", "p-value")
+> > knitr::kable(dbp_slopes, digits = 2, col.names = dbp_slope_columns)
+> > ```
+> >
+> > | Model                     | Slope of diabetes | Standard error | p-value |
+> > |:--------------------------|------------------:|---------------:|:--------|
+> > | Without systolic pressure |              0.08 |           0.42 | 0.84    |
+> > | With systolic pressure    |             -1.65 |           0.36 | \<1e-04 |
+> >
+> > Table 6.4: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) diabetes (yes or no) in two models for diastolic blood pressure in mmHg.
+>
+> Without systolic pressure, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) diabetes is close to 0, and its [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is large. In the second model, compare two women with the same systolic pressure. The [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) diastolic pressure is 1.65 mmHg less for the woman with diabetes. Systolic pressure [negatively confounds](#def-negative-confounding) diabetes here.
+
+> **NOTE:**
+>
+> *Remark 6.2* (Negative confounding has a second meaning in causal inference). Hernán and Robins [\[32, p. 96\]](#ref-hernan2020causal) name [confounding](../chapters/causal-inference.llms.md#def-confounding-obs) by the direction of the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) instead. In their terms, [negative confounding](#def-negative-confounding) pulls the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect downwards, whatever the sign of the true effect. In [Definition 6.3](#def-negative-confounding), it pulls the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) toward 0.
+
+> **NOTE:**
+>
+> **Theorem 6.4 (The slope without a second predictor is the adjusted slope plus a shift)** Let $X$ and $Z$ be two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be positive. Suppose that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ of the outcome is linear in the two predictors:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} = \beta_0 + \beta_{x} X+ \beta_z Z
+> \tag{6.22}$$
+>
+> Then the [least squares slope](../chapters/causal-inference.llms.md#def-population-slope) $\gamma_{x}$ of $Y$ on $X$ alone is:
+>
+> $$\gamma_{x}
+> = \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \tag{6.23}$$
+
+> **NOTE:**
+>
+> *Proof*. First, find the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome):
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\beta_0 + \beta_{x} X+ \beta_z Z\right]\mathclose{}}
+> \\ &\quad \text{(the model)}
+> \\ &= \beta_0 + \beta_{x} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> \\ &\quad \text{(linearity of expectation)}
+> \end{aligned}
+> \tag{6.24}$$
+>
+> Next, find the mean of the product $XY$:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\mathbb{E}\mathopen{}\left[XY \mid X, Z\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \\ &= {\mathbb{E}\mathopen{}\left[X{{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}\right]\mathclose{}}
+> \\ &\quad \text{(} X\text{ is constant given } X\text{ and } Z \text{)}
+> \\ &= {\mathbb{E}\mathopen{}\left[X\mathopen{}\left(\beta_0 + \beta_{x} X+ \beta_z Z\right)\mathclose{}\right]\mathclose{}}
+> \\ &\quad \text{(the model)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\beta_0 X+ \beta_{x} X^2 + \beta_z XZ\right]\mathclose{}}
+> \\ &\quad \text{(distribute } X\text{)}
+> \\ &= \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
+> \\ &\quad \text{(linearity of expectation)}
+> \end{aligned}
+> \tag{6.25}$$
+>
+> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ combines [Equation 6.24](#eq-unadjusted-slope-mean) and [Equation 6.25](#eq-unadjusted-slope-product):
+>
+> $$\begin{aligned}
+> &{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
+> \\ &= {\mathbb{E}\mathopen{}\left[XY\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}
+> \\ &\quad \text{(alternative formula for covariance)}
+> \\ &= \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
+> \\ &\quad - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \mathopen{}\left(\beta_0 + \beta_{x} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(substitute the two means)}
+> \\ &= \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
+> \\ &\quad - \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} - \beta_{x} {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2} - \beta_z {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> \\ &\quad \text{(distribute } {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} \text{)}
+> \\ &= \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
+> - \beta_{x} {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2} - \beta_z {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> \\ &\quad \text{(the terms in } \beta_0 \text{ add to 0)}
+> \\ &= \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - \beta_{x} {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}
+> + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}} - \beta_z {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
+> \\ &\quad \text{(reorder)}
+> \\ &= \beta_{x} \mathopen{}\left({\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}\right)\mathclose{}}^{2}\right)\mathclose{}
+> + \beta_z \mathopen{}\left({\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(factor out the coefficients)}
+> \\ &= \beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}
+> + \beta_z \mathopen{}\left({\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}\right)\mathclose{}
+> \\ &\quad \text{(simplified expression for variance)}
+> \\ &= \beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + \beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}
+> \\ &\quad \text{(alternative formula for covariance)}
+> \end{aligned}
+> \tag{6.26}$$
+>
+> Finally, divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which is positive:
+>
+> $$\begin{aligned}
+> \gamma_{x}
+> &= \frac{{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(definition of the least squares slope)}
+> \\ &= \frac{\beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + \beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(substitute the covariance)}
+> \\ &= \frac{\beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} + \frac{\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(split the fraction)}
+> \\ &= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(cancel } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
+> \end{aligned}
+> \tag{6.27}$$
+>
+> The proof uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation), the [simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance), and the [alternative formula for covariance](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov).
+
+> **NOTE:**
+>
+> **Example 6.8 (Two correlated predictors with opposite slopes)**
+>
+> Suppose that two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $Z$ each have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, and that their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0.9. Suppose also that their [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in the model with both are 1 and $-1$. [Theorem 6.4](#thm-unadjusted-slope) gives the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $X$ alone:
+>
+> $$\begin{aligned}
+> \gamma_{x}
+> &= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
+> \\ &\quad \text{(slope without } Z \text{)}
+> \\ &= 1 + (-1) \cdot \frac{0.9}{1}
+> \\ &\quad \text{(substitute)}
+> \\ &= 0.1
+> \\ &\quad \text{(calculate)}
+> \end{aligned}
+> \tag{6.28}$$
+>
+> The same calculation with the two predictors exchanged gives the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone. Each predictor alone loses nine tenths of its slope.
+
+> **NOTE:**
+>
+> **Corollary 6.3 (Negative confounding is a shift against the sign of the slope)** In the setting of [Theorem 6.4](#thm-unadjusted-slope), suppose that $Z$ [negatively confounds](#def-negative-confounding) $X$. Then the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ and the shift $\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ have opposite signs:
+>
+> $$\beta_{x} \cdot \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} < 0
+> \tag{6.29}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $s$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the shift. The [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is $\beta_{x} + s$, according to [Theorem 6.4](#thm-unadjusted-slope). It is closer to 0 than $\beta_{x}$, so its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is smaller:
+>
+> $$\begin{aligned}
+> {\mathopen{}\left(\beta_{x} + s\right)\mathclose{}}^{2} &< \beta_{x}^2
+> \\ &\quad \text{(closer to 0)}
+> \\ \beta_{x}^2 + 2 \beta_{x} s + s^2 &< \beta_{x}^2
+> \\ &\quad \text{(expand the square)}
+> \\ 2 \beta_{x} s + s^2 &< 0
+> \\ &\quad \text{(subtract } \beta_{x}^2 \text{ from both sides)}
+> \\ 2 \beta_{x} s &< - s^2
+> \\ &\quad \text{(subtract } s^2 \text{ from both sides)}
+> \\ \beta_{x} s &< - \frac{s^2}{2}
+> \\ &\quad \text{(divide both sides by 2)}
+> \end{aligned}
+> \tag{6.30}$$
+>
+> The right side is at most 0, so the product $\beta_{x} s$ is negative. Two numbers with a negative product have opposite signs.
+
+> **NOTE:**
+>
+> **Example 6.9 (Forward selection misses two predictors that matter together)**
+>
+> [Example 6.8](#exm-unadjusted-slope) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone. Each slope and its shift have opposite signs, as [Corollary 6.3](#cor-negative-confounding-signs) says.
+>
+> [Table 6.5](#tbl-negative-confounding-forward) has the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a constructed [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of 100 people. The sample has exactly the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the slopes of that example.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > x_cov <- c(x = 1, z = 0.9, y = 0.1)
+> > z_cov <- c(x = 0.9, z = 1, y = -0.1)
+> > y_cov <- c(x = 0.1, z = -0.1, y = 1.2)
+> > pair_cov <- rbind(x = x_cov, z = z_cov, y = y_cov)
+> > pair_means <- c(x = 0, z = 0, y = 0)
+> > set.seed(1)
+> > pair_sample <- MASS::mvrnorm(
+> >   n = 100, mu = pair_means, Sigma = pair_cov, empirical = TRUE
+> > ) |>
+> >   tibble::as_tibble()
+> > fit_first <- lm(y ~ x, data = pair_sample)
+> > fit_second <- lm(y ~ z, data = pair_sample)
+> > fit_pair <- lm(y ~ x + z, data = pair_sample)
+> > pair_models <- list(
+> >   "First predictor alone" = fit_first,
+> >   "Second predictor alone" = fit_second,
+> >   "Both predictors" = fit_pair
+> > )
+> > pair_slopes <- pair_models |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "model") |>
+> >   dplyr::filter(term != "(Intercept)") |>
+> >   dplyr::mutate(
+> >     term = dplyr::recode(term, x = "First", z = "Second"),
+> >     p.value = format.pval(p.value, digits = 1, eps = 0.0001)
+> >   ) |>
+> >   dplyr::select(model, term, estimate, p.value)
+> > pair_columns <- c("Model", "Predictor", "Slope", "p-value")
+> > knitr::kable(pair_slopes, digits = 2, col.names = pair_columns)
+> > ```
+> >
+> > | Model                  | Predictor | Slope | p-value |
+> > |:-----------------------|:----------|------:|:--------|
+> > | First predictor alone  | First     |   0.1 | 0.4     |
+> > | Second predictor alone | Second    |  -0.1 | 0.4     |
+> > | Both predictors        | First     |   1.0 | \<1e-04 |
+> > | Both predictors        | Second    |  -1.0 | \<1e-04 |
+> >
+> > Table 6.5: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) of two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that matter together, in models with one or both of them.
+>
+> Forward selection starts with an empty model. Neither predictor alone has a small [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value), so forward selection adds neither and stops. Backward selection starts with both predictors. Both p-values are small there, so backward selection keeps both.
+
+> **NOTE:**
+>
+> Backward selection begins with the full set of candidates, so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own [\[1, p. 424\]](#ref-vittinghoff2e).
 
 ## 6.6 Model selection complicates inference
 
@@ -2210,9 +2690,126 @@ When predictors are selected from the data, the [p-values](https://morrison-lab.
 
 Specific problems include:
 
-- **Inflated type-I error**: searching over many models greatly increases the chance of at least one spurious finding.
-- **Testimation bias**: selected predictors tend to have overstated estimated effects, because we select those that appear large by chance.
+- **Inflated type-I error**: searching over many models greatly increases the chance of at least one spurious finding (the [family-wise error rate](https://morrison-lab.github.io/sds/multiple-testing.html#def-fwer)).
+- **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have overstated estimated effects, because we select those that appear large by chance. The [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) this [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) and a proof of its direction come next.
 - **Biased CIs**: confidence intervals are too narrow because they do not account for model uncertainty.
+
+> **NOTE:**
+>
+> **Definition 6.4 (Testimation bias)**
+>
+> Let $\hat{\theta}$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than a chosen number $c$. A [hypothesis test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) that decides which [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) stay in a model is such a rule. The **testimation bias** is the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) among the reported estimates. It is their [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}$ minus $\theta$:
+>
+> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} - \theta
+> \tag{6.31}$$
+>
+> [\[1, p. 426\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Example 6.10 (A coefficient that is one standard error above 0)**
+>
+> Suppose that the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{x}$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). Suppose also that the true value $\beta_{x}$ is [one standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) above 0. In units of the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
+>
+> $$\hat{\beta}_{x} \sim {\operatorname{N}\mathopen{}\left(1, 1\right)\mathclose{}}
+> \tag{6.32}$$
+>
+> The [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) stays in the model only if $\hat{\beta}_{x}$ is greater than 1.96. Such an estimate is [significantly](https://morrison-lab.github.io/sds/inference.html#def-significance-level) greater than 0.
+>
+> Show R code
+>
+> ``` downlit
+> mean_if_kept <- function(true_value, cutoff = qnorm(0.975)) {
+>   weighted_density <- function(b) b * dnorm(b, mean = true_value)
+>   numerator <- integrate(weighted_density, lower = cutoff, upper = Inf)
+>   prob_kept <- pnorm(cutoff, mean = true_value, lower.tail = FALSE)
+>   numerator$value / prob_kept
+> }
+> kept_one <- mean_if_kept(1)
+> kept_one
+> #> [1] 2.49316
+> ```
+>
+> The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that pass this [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) have the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 2.49, although the true value is 1. The [testimation bias](#def-testimation-bias) is 1.49 standard errors. The reported coefficient is, on average, about 2.5 times the true one.
+
+> **NOTE:**
+>
+> **Theorem 6.5 (Testimation bias is positive for an unbiased estimator)** Let $\hat{\theta}$ be an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than $c$. Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\hat{\theta}> c\right)\mathclose{}}$ of a report is neither 0 nor 1. Then the [testimation bias](#def-testimation-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}}$ is positive:
+>
+> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} > 0
+> \tag{6.33}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\pi$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\hat{\theta}> c\right)\mathclose{}}$ of a report.
+>
+> First, compare the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that are reported with those that are not. Every reported estimate is greater than $c$, so their [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) is greater than $c$ too. No other estimate is greater than $c$, so the mean of the others is at most $c$. Therefore the others have the smaller mean:
+>
+> $${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}\le c\right]\mathclose{}}} < {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
+> \tag{6.34}$$
+>
+> Now split $\theta$ into these two [means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation):
+>
+> $$\begin{aligned}
+> \theta
+> &= {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}
+> \\ &\quad \text{(} \hat{\theta}\text{ is unbiased)}
+> \\ &= \pi{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} + (1 - \pi) {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}\le c\right]\mathclose{}}}
+> \\ &\quad \text{(law of iterated expectations)}
+> \\ &< \pi{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} + (1 - \pi) {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
+> \\ &\quad \text{(the others have the smaller mean, and } 1 - \pi\text{ is positive)}
+> \\ &= \mathopen{}\left(\pi+ 1 - \pi\right)\mathclose{} {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
+> \\ &\quad \text{(factor out the mean)}
+> \\ &= {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
+> \\ &\quad \text{(add the two weights)}
+> \end{aligned}
+> \tag{6.35}$$
+>
+> The second line of [Equation 6.35](#eq-prf-testimation-bias) uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie). The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported estimates is therefore greater than $\theta$. The [testimation bias](#def-testimation-bias) is that mean minus $\theta$. It is positive.
+
+> **NOTE:**
+>
+> **Example 6.11 (Testimation bias for weak and strong predictors)**
+>
+> [Table 6.6](#tbl-testimation-bias-size) repeats [Example 6.10](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > reported <- tibble::tibble(true_value = 1:4) |>
+> >   dplyr::mutate(
+> >     prob_kept = pnorm(1.96, mean = true_value, lower.tail = FALSE),
+> >     mean_kept = purrr::map_dbl(true_value, mean_if_kept),
+> >     bias = mean_kept - true_value,
+> >     times_true = mean_kept / true_value
+> >   )
+> > stopifnot(reported$bias > 0)
+> > bias_change <- diff(reported$bias)
+> > stopifnot(bias_change < 0)
+> > reported_columns <- c(
+> >   "True value", "Probability of a report", "Mean if reported",
+> >   "Bias", "Mean / true value"
+> > )
+> > reported_digits <- c(0, 3, 2, 2, 2)
+> > knitr::kable(reported, digits = reported_digits, col.names = reported_columns)
+> > ```
+> >
+> > | True value | Probability of a report | Mean if reported | Bias | Mean / true value |
+> > |-----------:|------------------------:|-----------------:|-----:|------------------:|
+> > |          1 |                   0.169 |             2.49 | 1.49 |              2.49 |
+> > |          2 |                   0.516 |             2.77 | 0.77 |              1.39 |
+> > |          3 |                   0.851 |             3.27 | 0.27 |              1.09 |
+> > |          4 |                   0.979 |             4.05 | 0.05 |              1.01 |
+> >
+> > Table 6.6: [Testimation bias](#def-testimation-bias) of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The estimate is reported only if it is greater than 1.96 [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). All values except the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are in standard errors.
+>
+> The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is greater than the true value in every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as [Theorem 6.5](#thm-testimation-bias) says.
+>
+> The [testimation bias](#def-testimation-bias) is largest for the weakest [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). This predictor rarely passes the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests). Only an unusually large estimate gets it into the model [\[1, p. 426\]](#ref-vittinghoff2e).
+>
+> A strong predictor nearly always passes, so the test changes the mean of its reported estimates very little.
 
 How much these issues matter depends on the inferential goal:
 
@@ -2329,74 +2926,82 @@ Wikipedia contributors, “Youden’s J statistic — Wikipedia, the free encycl
 
 \[13\]
 
-T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
+Wikipedia contributors, “Receiver operating characteristic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Receiver_operating_characteristic>
 
 \[14\]
 
-Wikipedia contributors, “Concordant pair — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Concordant_pair>
+T. M. Therneau, *A package for survival analysis in R*. 2026. Available: <https://CRAN.R-project.org/package=survival>
 
 \[15\]
 
-D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
+Wikipedia contributors, “Concordant pair — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Concordant_pair>
 
 \[16\]
 
-R. M. Mickey and S. Greenland, “The impact of confounder selection criteria on effect estimation,” *American Journal of Epidemiology*, vol. 129, no. 1, pp. 125–137, Jan. 1989, doi: [10.1093/oxfordjournals.aje.a115101](https://doi.org/10.1093/oxfordjournals.aje.a115101).
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 \[17\]
 
-S. Greenland, “Modeling and variable selection in epidemiologic analysis,” *American Journal of Public Health*, vol. 79, no. 3, pp. 340–349, Mar. 1989, doi: [10.2105/AJPH.79.3.340](https://doi.org/10.2105/AJPH.79.3.340).
+R. M. Mickey and S. Greenland, “The impact of confounder selection criteria on effect estimation,” *American Journal of Epidemiology*, vol. 129, no. 1, pp. 125–137, Jan. 1989, doi: [10.1093/oxfordjournals.aje.a115101](https://doi.org/10.1093/oxfordjournals.aje.a115101).
 
 \[18\]
 
-K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
+S. Greenland, “Modeling and variable selection in epidemiologic analysis,” *American Journal of Public Health*, vol. 79, no. 3, pp. 340–349, Mar. 1989, doi: [10.2105/AJPH.79.3.340](https://doi.org/10.2105/AJPH.79.3.340).
 
 \[19\]
 
-T. J. VanderWeele, “Principles of confounder selection,” *European Journal of Epidemiology*, vol. 34, no. 3, pp. 211–219, 2019, doi: [10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6).
+K. J. Rothman, T. L. Lash, T. J. VanderWeele, and S. Haneuse, *Modern epidemiology*, Fourth edition. Philadelphia: Wolters Kluwer, 2021.
 
 \[20\]
 
-Wikipedia contributors, “Instrumental variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variable>
+T. J. VanderWeele, “Principles of confounder selection,” *European Journal of Epidemiology*, vol. 34, no. 3, pp. 211–219, 2019, doi: [10.1007/s10654-019-00494-6](https://doi.org/10.1007/s10654-019-00494-6).
 
 \[21\]
 
-S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
+Wikipedia contributors, “Instrumental variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Instrumental_variable>
 
 \[22\]
 
-Wiktionary contributors, “Modified — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/modified>
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998.
 
 \[23\]
 
-Wiktionary contributors, “Disjunctive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/disjunctive>
+Wiktionary contributors, “Modified — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/modified>
 
 \[24\]
 
-Wiktionary contributors, “Cause — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cause>
+Wiktionary contributors, “Disjunctive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/disjunctive>
 
 \[25\]
 
-Wiktionary contributors, “Criterion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/criterion>
+Wiktionary contributors, “Cause — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cause>
 
 \[26\]
 
-D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
+Wiktionary contributors, “Criterion — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/criterion>
 
 \[27\]
 
-E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
+D. M. Allen and F. B. Cady, *Analyzing experimental data by regression*. Belmont, CA: Lifetime Learning Publications, 1982.
 
 \[28\]
 
-Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
+E. Vittinghoff *et al.*, “Risk factors and secondary prevention in women with heart disease: The Heart and Estrogen/progestin Replacement Study,” *Annals of Internal Medicine*, vol. 139, no. 4, pp. 274–281, 2003, doi: [10.7326/0003-4819-139-4-200308190-00006](https://doi.org/10.7326/0003-4819-139-4-200308190-00006).
 
 \[29\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+Wikipedia contributors, “Variance inflation factor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance_inflation_factor>
 
 \[30\]
 
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+
+\[31\]
+
 G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+
+\[32\]
+
+M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
 
 Back to top

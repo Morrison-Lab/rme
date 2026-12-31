@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 23:07:59 (UTC)
+Last modified: 2026-12-31: 0:20:12 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1127,7 +1127,7 @@ We don’t pick $\lambda$ by hand — we pick it from the data using one of:
 
 - **Cross-validation** (typically leave-one-out for smoothing splines, which [needs only one fit per value of](../chapters/automated-predictor-selection.llms.md#thm-penalized-leave-one-out) $\lambda$).
 - **Generalized cross-validation** (GCV), a fast computational approximation to LOO-CV.
-- **REML** (restricted maximum likelihood), which treats the penalty as arising from a normal-prior [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) and selects $\lambda$ by likelihood. REML is not the default in [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [\[2, Sec. 6.2\]](#ref-wood2017generalized); pass `method = "REML"` explicitly.
+- **[Restricted maximum likelihood (REML)](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml)**, which treats the penalty as arising from a normal-prior [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) and selects $\lambda$ by [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). REML is not the default in [`mgcv::gam()`](https://rdrr.io/pkg/mgcv/man/gam.html) (which uses `method = "GCV.Cp"`), but it is generally preferred for its better statistical properties [\[2, Sec. 6.2\]](#ref-wood2017generalized). To use REML, pass `method = "REML"`.
 
 The user typically specifies a maximum dimension for the basis (`k = ...` in [`mgcv::s()`](https://rdrr.io/pkg/mgcv/man/s.html)) and lets the software select the effective smoothness automatically.
 
