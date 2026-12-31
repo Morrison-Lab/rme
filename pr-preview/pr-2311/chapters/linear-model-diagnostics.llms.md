@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:21:54 (UTC)
+Last modified: 2026-12-31: 17:03:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -509,9 +509,9 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > crossprod(bw_design, bw_resid)
 > #>                    [,1]
 > #> (Intercept) 3.41061e-13
-> #> sexmale     1.13687e-13
-> #> age         1.81899e-11
-> #> sexmale:age 6.36646e-12
+> #> sexmale     8.52651e-14
+> #> age         1.45519e-11
+> #> sexmale:age 3.63798e-12
 > ```
 >
 > All four entries are zero, apart from rounding, as [Theorem 2.2](#thm-ols-resid-orthogonal) says. One [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for male babies, so its entry is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [residuals](#def-resid-fitted) of the male babies.
@@ -600,7 +600,7 @@ Maybe we can transform the data and model in some way to make it easier to inspe
 > ``` downlit
 > bw_fitted2 <- fitted(bw_lm2)
 > sum(bw_fitted2 * bw_resid)
-> #> [1] -5.09317e-10
+> #> [1] -5.02041e-10
 > ```
 >
 > The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, apart from rounding, as [Corollary 2.2](#cor-ols-resid-fitted-orthogonal) says.
@@ -1473,7 +1473,7 @@ Hard to tell with this small amount of data, but I’m a bit concerned that the 
 >
 > Figure 3.3: [Histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of the [standardized residuals](#def-stred) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 30 bars, the `ggplot2` default, chosen because bars this narrow show the gap between the two groups
 
-The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of [standardized residuals](#def-stred) in [Figure 3.3](#fig-marg-stresd) looks similar, although the scale of the x-axis got narrower, because we divided by $\hat\sigma$ (roughly speaking).
+The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of [standardized residuals](#def-stred) in [Figure 3.3](#fig-marg-stresd) looks similar, although the scale of the x-axis got narrower, because we divided by $\hat{\sigma}$ (roughly speaking).
 
 Still hard to tell if the distribution is Gaussian.
 
@@ -2065,7 +2065,7 @@ For linear regression [residuals](#def-resid-fitted), five common tests are:
 >
 > Let ${{\bar{u}}_{g}}$ be the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) score in group $g$, and let ${\bar{u}}$ and $s_u^2$ be the mean and [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of all $n$ scores. The **Fligner–Killeen test** for equal [residual variances](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) uses the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[15\]](#ref-conover1981comparative):
 >
-> $$\text{FK} \stackrel{\text{def}}{=}\frac{1}{s_u^2} \sum_{g=1}^{G} n_g \mathopen{}\left({{\bar{u}}_{g}} - {\bar{u}}\right)\mathclose{}^2
+> $$\text{FK} \stackrel{\text{def}}{=}\frac{1}{s_u^2} \sum_{g=1}^{G} n_g {\mathopen{}\left({{\bar{u}}_{g}} - {\bar{u}}\right)\mathclose{}}^2
 > \tag{3.8}$$
 
 > **NOTE:**
