@@ -187,7 +187,8 @@ or interpolating between rows. Some answers gave only a verbal description
 :::
 
 ::: {.solution}
-$\esurv(t)$ is a right-continuous [step function](https://en.wikipedia.org/wiki/Step_function): it only changes at [observed](@pds:def-realization)
+$\esurv(t)$ is a right-continuous [step function](https://en.wikipedia.org/wiki/Step_function):
+it only changes at [observed](@pds:def-realization)
 [event times](#def-time-to-event) and stays flat in between. <!-- check-term-links: allow: a flat curve here is constant, not a flat of a vector space -->
 To evaluate it at $t = 17$, find the
 **most recent event time at or before 17**, which is $t = 14$ (the subsequent
@@ -280,7 +281,8 @@ overweight ($B$), and high cholesterol ($C$).
 
 The exam also provided the estimated [covariance matrix](@pds:def-cov-vec-x) of the coefficient
 [estimates](@sds:def-estimate), which are [logarithms](@mds:def-natural-log) of [hazard ratios](#def-hazard-ratio).
-Let $\hazratio$ [denote](@mcs:def-denotes) a hazard ratio, and let $\ehazratio$ denote its estimate.
+Let $\hazratio$ [denote](@mcs:def-denotes) a hazard ratio,
+and let $\ehazratio$ denote its estimate.
 The relevant entries are:
 
 $$
