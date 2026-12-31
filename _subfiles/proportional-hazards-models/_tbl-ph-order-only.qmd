@@ -1,0 +1,27 @@
+:::{#tbl-ph-order-only}
+
+```{r}
+#| code-fold: true
+order_table_names <- c(
+  "Time", "Coefficient", "Standard error", "Log partial likelihood"
+)
+list(Days = fit_days, Ranks = fit_ranks) |>
+  purrr::map(
+    \(fit) {
+      tibble::tibble(
+        estimate = coef(fit)[["age"]],
+        se = sqrt(vcov(fit)[["age", "age"]]),
+        loglik = fit$loglik[[2]]
+      )
+    }
+  ) |>
+  dplyr::bind_rows(.id = "time") |>
+  knitr::kable(
+    digits = 4,
+    col.names = order_table_names
+  )
+```
+
+[Estimated coefficient](@sds:def-estimate) of age, its [standard error](@sds:def-estimated-standard-error), and the largest [log](@mds:def-natural-log) [partial likelihood](#def-ph-partial-lik), for two ways to record the time
+
+:::

@@ -1,0 +1,63 @@
+:::{#thm-ph-order-only}
+#### The partial likelihood depends on the follow-up times only through their order
+
+Suppose that a [proportional hazards model](#def-ph-model) with [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) $\vb$ holds,
+with [covariates](#def-predictors) that do not change over time.
+Suppose also that $K$ subjects have the [event](@pds:def-event), all at different times.
+Let $\Lik^*(\vb)$ be the [partial likelihood](#def-ph-partial-lik).
+
+Let $g$ be a [function](@mcs:def-function) that keeps every two times in their order,
+so that an earlier time $s < t$ has a smaller value $g(s) < g(t)$.
+Replace the [follow-up](@mds:def-follow-up) time $\tilde{T}_k$ of every subject by $g(\tilde{T}_k)$,
+and let $\Lik^*_g(\vb)$ be the partial likelihood of the new [data](@sds:def-data-set).
+The two partial likelihoods are equal at every $\vb$:
+
+$$
+\Lik^*_g(\vb) = \Lik^*(\vb)
+$$ {#eq-ph-order-only}
+:::
+
+::: proof
+First, we compare the [events](@pds:def-event).
+Let $t_1, \dots, t_K$ be the old [event times](#def-time-to-event), in increasing order.
+The new event times are $g(t_1), \dots, g(t_K)$.
+They are also in increasing order,
+and the subject who has the event at $g(t_i)$ is still subject $(i)$.
+
+Next, we compare the [risk sets](#def-risk-set).
+Let $\mathcal{R}_g(s)$ be the risk set of the new [data](@sds:def-data-set) at time $s$.
+Since $g$ keeps the order of the times,
+$g(\tilde{T}_k) \ge g(t_i)$ [if and only if](@mcs:def-biconditional) $\tilde{T}_k \ge t_i$:
+
+$$
+\ba
+\mathcal{R}_g(g(t_i))
+&= \cb{k: g(\tilde{T}_k) \ge g(t_i)}
+&& \text{(definition of the risk set)}
+\\
+&= \cb{k: \tilde{T}_k \ge t_i}
+&& (g \text{ keeps the order)}
+\\
+&= \risksetf{t_i}
+&& \text{(definition of the risk set)}
+\ea
+$$ {#eq-ph-order-risk-set}
+
+Finally, we compare the [partial likelihood contributions](#def-ph-partial-lik-contribution).
+The [risk scores](#def-risk-score) $\hazfactorf{\vx_k}$ do not involve the times,
+so each new [contribution](#def-ph-partial-lik-contribution) equals the old one:
+
+$$
+\ba
+\frac{\hazfactorf{\vx_{(i)}}}{\sumover{k \in \mathcal{R}_g(g(t_i))} \hazfactorf{\vx_k}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&= \frac{\hazfactorf{\vx_{(i)}}}{\sumover{k \in \risksetf{t_i}} \hazfactorf{\vx_k}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&& \text{(the risk sets are equal)}
+\\
+&= \Lik^*_i(\vb)
+&& \text{(definition of the contribution)}
+\ea
+$$ {#eq-ph-order-contribution}
+
+The [partial likelihoods](#def-ph-partial-lik) are the products of these $K$ equal contributions,
+so they are equal.
+:::

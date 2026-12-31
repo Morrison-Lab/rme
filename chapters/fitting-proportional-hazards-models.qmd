@@ -137,6 +137,14 @@ which multiplies these [probabilities](@pds:def-probability) across the $K$ [eve
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-order-only.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-order-only.qmd >}}
+
 ::: notes
 To prove that this partial likelihood is free of the baseline hazard,
 we first assemble a chain of general discretized-likelihood building blocks ---
