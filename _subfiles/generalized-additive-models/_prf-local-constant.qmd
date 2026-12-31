@@ -1,31 +1,47 @@
 ::: proof
-The weighted residual sum of squares for a constant $a$ is
-$Q(a) \eqdef \sum_{i=1}^n w_i (y_i - a)^2$.
-Its derivative is
+Let $Q(a)$ [denote](@mcs:def-denotes) the [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square) that @eq-local-regression [minimizes](@mds:def-minimum) over the constant $a$:
+
+$$
+Q(a) = \sumin w_\iobs \devof{\outvar_\iobs}{a}^2
+$$ {#eq-local-constant-objective}
+
+First, we take the [derivative](@mds:def-derivative) $Q'(a)$:
 
 $$
 \ba
 Q'(a)
-&= \sum_{i=1}^n w_i \cdot 2 (y_i - a) \cdot (-1)
+&= \sumin w_\iobs \cdot 2 \devof{\outvar_\iobs}{a} \cdot (-1)
 && \text{(chain rule, term by term)}
-\\ &= \sum_{i=1}^n \paren{-2 w_i y_i + 2 a w_i}
+\\ &= \sumin (-2 w_\iobs) \devof{\outvar_\iobs}{a}
+&& \text{(multiply the constants)}
+\\ &= \sumin \paren{-2 w_\iobs \outvar_\iobs + 2 a w_\iobs}
 && \text{(distribute)}
-\\ &= -2 \sum_{i=1}^n w_i y_i + 2 a \sum_{i=1}^n w_i
-&& \text{(distribute the sum over the terms)}
+\\ &= -2 \sumin w_\iobs \outvar_\iobs + 2 a \sumin w_\iobs
+&& \text{(sum each term separately)}
 \ea
-$$
+$$ {#eq-local-constant-derivative}
 
-Setting $Q'(a) = 0$:
+Next, we solve $Q'(a) = 0$:
 
 $$
 \ba
-2 a \sum_{i=1}^n w_i &= 2 \sum_{i=1}^n w_i y_i
-&& \text{(add } 2 \textstyle\sumin w_i \outvari \text{ to both sides)}
-\\ a &= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-&& \text{(divide by } 2 \textstyle\sumin w_i > 0\text{)}
+-2 \sumin w_\iobs \outvar_\iobs + 2 a \sumin w_\iobs &= 0
+&& \text{(set the derivative to zero)}
+\\ 2 a \sumin w_\iobs &= 2 \sumin w_\iobs \outvar_\iobs
+&& \text{(add } 2 \textstyle\sumin w_\iobs \outvar_\iobs \text{ to both sides)}
+\\ a &= \frac{\sumin w_\iobs \outvar_\iobs}{\sumin w_\iobs}
+&& \text{(divide by } 2 \textstyle\sumin w_\iobs > 0\text{)}
 \ea
 $$ {#eq-local-constant-minimizer}
 
-The second derivative $Q''(a) = 2\sum_{i=1}^n w_i$ is positive,
-so this stationary point is the minimizer.
+Finally, the [second derivative](@mds:def-second-derivative) $Q''(a)$ is positive for every $a$:
+
+$$
+Q''(a) = 2 \sumin w_\iobs > 0
+$$ {#eq-local-constant-second-derivative}
+
+According to the [second-derivative test for convexity](@vcods:thm-convex-hessian),
+$Q$ is a [convex function](@mds:def-convex-function).
+[Every stationary point of a convex function minimizes it](@vcods:cor-convex-stationary),
+so the solution in @eq-local-constant-minimizer minimizes $Q(a)$.
 :::
