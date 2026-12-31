@@ -26,7 +26,7 @@ $$
 && \text{(substitute } \eb_0 \text{)}
 \\
 &= \outbar
-&& \text{(cancel)}
+&& \text{(} {-\eb_A \smean{a}} + \eb_A \smean{a} = 0 \text{)}
 \ea
 $$ {#eq-slr-line-through-means-proof}
 :::

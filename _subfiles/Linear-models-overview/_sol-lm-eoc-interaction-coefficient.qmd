@@ -10,7 +10,7 @@ $$
 \ba
 \paren{\regcoef_D + \regcoef_{DV}} - \regcoef_D
 &= \regcoef_{DV}
-&& \text{(cancel } \regcoef_D \text{)}
+&& \text{(} \regcoef_D - \regcoef_D = 0 \text{)}
 \ea
 $$ {#eq-lm-eoc-slope-difference}
 

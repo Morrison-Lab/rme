@@ -26,11 +26,11 @@
   \\ &= \paren{\regcoef_0 + \regcoef_D (d + 1) + \regcoef_V v} - \paren{\regcoef_0 + \regcoef_D d + \regcoef_V v}
   \\ &\quad \text{(the model)}
   \\ &= \regcoef_D (d + 1) - \regcoef_D d
-  \\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_V v \text{)}
+  \\ &\quad \text{(subtract the equal terms)}
   \\ &= \regcoef_D d + \regcoef_D - \regcoef_D d
   \\ &\quad \text{(distribute)}
   \\ &= \regcoef_D
-  \\ &\quad \text{(cancel } \regcoef_D d \text{)}
+  \\ &\quad \text{(} \regcoef_D d - \regcoef_D d = 0 \text{)}
   \ea
   $$ {#eq-lm-eoc-dose-slope}
 
@@ -46,7 +46,7 @@
   \\ &= \paren{\regcoef_0 + \regcoef_D d + \regcoef_V \cd 1} - \paren{\regcoef_0 + \regcoef_D d + \regcoef_V \cd 0}
   \\ &\quad \text{(the model)}
   \\ &= \regcoef_V \cd 1 - \regcoef_V \cd 0
-  \\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_D d \text{)}
+  \\ &\quad \text{(subtract the equal terms)}
   \\ &= \regcoef_V
   \\ &\quad \text{(simplify)}
   \ea

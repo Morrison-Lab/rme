@@ -55,7 +55,7 @@ $$
 && \text{(substitute both slopes)}
 \\
 &= \red{\regcoef_{AM}}
-&& \text{(cancel } \teal{\regcoef_A} \text{)}
+&& \text{(} \teal{\regcoef_A} - \teal{\regcoef_A} = 0 \text{)}
 \ea
 $$ {#eq-lm-interact-deriv-diff}
 
@@ -73,7 +73,7 @@ $$
 \\ &\quad \text{(substitute into the model)}
 \\
 &= \teal{\regcoef_A} \cdot (a+1) - \teal{\regcoef_A} \cdot a + \red{\regcoef_{AM}} \cdot (a+1) - \red{\regcoef_{AM}} \cdot a
-\\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_M \text{)}
+\\ &\quad \text{(subtract the equal terms)}
 \\
 &= \teal{\regcoef_A} \cdot \paren{(a+1) - a} + \red{\regcoef_{AM}} \cdot \paren{(a+1) - a}
 \\ &\quad \text{(factor out each coefficient)}
@@ -97,7 +97,7 @@ $$
 \\ &\quad \text{(drop the zeros)}
 \\
 &= \teal{\regcoef_A} \cdot (a+1) - \teal{\regcoef_A} \cdot a
-\\ &\quad \text{(cancel } \regcoef_0 \text{)}
+\\ &\quad \text{(} \regcoef_0 - \regcoef_0 = 0 \text{)}
 \\
 &= \teal{\regcoef_A} \cdot \paren{(a+1) - a}
 \\ &\quad \text{(factor out } \teal{\regcoef_A} \text{)}
@@ -118,7 +118,7 @@ $$
 \\ &\quad \text{(substitute both differences)}
 \\
 &= \red{\regcoef_{AM}}
-\\ &\quad \text{(cancel } \teal{\regcoef_A} \text{)}
+\\ &\quad \text{(} \teal{\regcoef_A} - \teal{\regcoef_A} = 0 \text{)}
 \ea
 $$ {#eq-lm-interact-slope-diff}
 

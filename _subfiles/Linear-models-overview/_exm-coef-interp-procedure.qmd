@@ -41,7 +41,7 @@ $$
 \\ &= \paren{\b_0 + \b_M + \b_A a} - \paren{\b_0 + \b_A a}
 && \text{(multiply)}
 \\ &= \b_M
-&& \text{(cancel)}
+&& \text{(subtract the equal terms)}
 \ea
 $$ {#eq-exm-interp-sex}
 

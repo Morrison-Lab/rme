@@ -14,7 +14,7 @@ $$
 && \text{(regroup)}
 \\
 &= \eb_M + \eb_{AM} \cdot 36
-&& \text{(cancel)}
+&& \text{(subtract the equal terms)}
 \\
 &= `r pred_male - pred_female`
 && \text{(estimates)}

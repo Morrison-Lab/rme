@@ -24,8 +24,11 @@ $$
 &= \eb_0 - \eb_0 + \eb_M \cdot 1 - \eb_M \cdot 0 + \eb_A \cdot 36 - \eb_A \cdot 36
 && \text{(regroup)}
 \\
+&= \eb_M \cdot 1 - \eb_M \cdot 0
+&& \text{(subtract the equal terms)}
+\\
 &= \eb_M
-&& \text{(cancel)}
+&& \text{(multiply)}
 \\
 &= `r coef(bw_lm1)[["sexmale"]]`
 && \text{(estimate)}

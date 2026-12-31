@@ -44,7 +44,7 @@ z
 && \text{(rearrange)}
 \\
 &= \frac{1}{\sqrt{2}} \cdot \frac{\eb_{(1)} + \eb_{(2)}}{s}
-&& \text{(cancel } \sqrt{2} \text{)}
+&& \text{(} \sqrt{2} / 2 = 1 / \sqrt{2} \text{)}
 \\
 &= \frac{1}{\sqrt{2}} \cdot \paren{\frac{\eb_{(1)}}{s} + \frac{\eb_{(2)}}{s}}
 && \text{(split the fraction)}

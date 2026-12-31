@@ -22,7 +22,7 @@ $$
 \\ &= \mX\vb - \mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
 && \text{(} \hatmat\mX = \mX \text{)}
 \\ &= (\idmat_{\nobs} - \hatmat)\s\vec{z}
-&& \text{(cancel)}
+&& \text{(} \mX\vb - \mX\vb = \mathbf{0}_{\nobs \times 1} \text{)}
 \\ &= \s(\idmat_{\nobs} - \hatmat)\vec{z}
 && \text{(move the scalar } \s \text{ to the front)}
 \\ &= \s\vec{w}
@@ -69,7 +69,7 @@ $$
 \\ &= \frac{\s w_i}{\s\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
 && \text{(substitute } \es \text{)}
 \\ &= \frac{w_i}{\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
-&& \text{(cancel } \s \text{)}
+&& \text{(divide top and bottom by } \s \text{)}
 \ea
 $$ {#eq-stred-parameter-free}
 

@@ -88,10 +88,10 @@ D
 \\ &\quad \text{(substitute)}
 \\
 &= 2\paren{\frac{\RSS}{2\varpar} - \frac{\RSS_{\mathrm{sat}}}{2\varpar}}
-\\ &\quad \text{(cancel the logs)}
+\\ &\quad \text{(subtract the equal logarithms)}
 \\
 &= \frac{\RSS - \RSS_{\mathrm{sat}}}{\varpar}
-\\ &\quad \text{(cancel the 2s)}
+\\ &\quad \text{(} 2 / 2 = 1 \text{)}
 \ea
 $$ {#eq-exm-deviance-rss}
 

@@ -54,7 +54,7 @@ $$
 && \text{(coordinates of } \vY \text{ in the basis)}
 \\
 &= \sum_{j=r+1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
-&& \text{(cancel the first } r \text{ terms)}
+&& \text{(subtract the first } r \text{ terms)}
 \ea
 $$ {#eq-fitted-difference-rotated}
 

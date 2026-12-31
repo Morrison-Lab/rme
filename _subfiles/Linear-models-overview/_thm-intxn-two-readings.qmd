@@ -49,7 +49,7 @@ $$
 && \text{(multiply)}
 \\
 &= \b_M + \b_{AM} a
-&& \text{(cancel)}
+&& \text{(subtract the equal terms)}
 \ea
 $$ {#eq-intxn-gap}
 

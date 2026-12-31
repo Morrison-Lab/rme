@@ -36,7 +36,7 @@ D
 \\ &\quad \text{(distribute the minus sign)}
 \\
 &= 2\paren{\frac{\RSS}{2\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}}
-\\ &\quad \text{(cancel the logarithms)}
+\\ &\quad \text{(subtract the equal logarithms)}
 \\
 &= \frac{\RSS}{\es^2} - \frac{\RSS_{\text{sat}}}{\es^2}
 \\ &\quad \text{(distribute the 2)}

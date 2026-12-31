@@ -71,7 +71,7 @@ $$
 && \text{(substitute } V \text{)}
 \\
 &= \frac{Z}{\sqrt{\es^2/\ss}}
-&& \text{(cancel } \nobs - p \text{)}
+&& \text{(} (\nobs-p) \cdot 1/(\nobs-p) = 1 \text{)}
 \\
 &= \frac{Z}{\es/\s}
 && \text{(take the square root)}
@@ -83,7 +83,7 @@ $$
 && \text{(substitute } Z \text{)}
 \\
 &= \frac{\Outvar^* - \hat{\Outvar}^*}{\es\sqrt{1 + h^*}}
-&& \text{(cancel } \s \text{)}
+&& \text{(} \s/\s = 1 \text{)}
 \\
 &= \frac{\Outvar^* - \hat{\Outvar}^*}{\HSE{\Outvar^* - \hat{\Outvar}^*}}
 && \text{(estimated standard error)}

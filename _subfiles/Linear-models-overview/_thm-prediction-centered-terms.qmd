@@ -50,7 +50,7 @@ $$
 && \text{(add } \nobs \text{ equal values)}
 \\
 &= \eb_0 + \avgin \sumjp \eb_j \predvar_{ij}
-&& \text{(cancel } \nobs \text{)}
+&& \text{(} \nobs/\nobs = 1 \text{)}
 \\
 &= \eb_0 + \frac{1}{\nobs} \sumjp \sumin \eb_j \predvar_{ij}
 && \text{(swap the sums)}
@@ -74,7 +74,7 @@ $$
 &= \paren{\eb_0 + \sumjp \eb_j \predvar_j} - \paren{\eb_0 + \sumjp \eb_j \samplemean{\predvar}{j}}
 \\
 &= \sumjp \eb_j \predvar_j - \sumjp \eb_j \samplemean{\predvar}{j}
-&& \text{(cancel } \eb_0 \text{)}
+&& \text{(} \eb_0 - \eb_0 = 0 \text{)}
 \\
 &= \sumjp \paren{\eb_j \predvar_j - \eb_j \samplemean{\predvar}{j}}
 && \text{(combine the sums)}

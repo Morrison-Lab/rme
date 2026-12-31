@@ -24,7 +24,7 @@ $$
 && \text{(definition of } F \text{)}
 \\
 &= 1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}
-&& \text{(cancel } q \text{ and } \nobs - p_2 \text{)}
+&& \text{(divide out } q \text{ and } \nobs - p_2 \text{)}
 \\
 &= \frac{\RSS_1 + \RSS_0 - \RSS_1}{\RSS_1}
 && \text{(add the fractions)}

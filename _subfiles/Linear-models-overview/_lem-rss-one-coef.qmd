@@ -66,7 +66,7 @@ $$
 \\
 &= \paren{\qform{\invn{\mat{A}}}{\vec{u}_j}}
 \paren{\qform{\mat{A}}{\vec{d}}}
-&& \text{(cancel)}
+&& \text{(} \mat{A}\invn{\mat{A}} \text{ is the identity matrix)}
 \\
 &= v_j \, \qform{\mat{A}}{\vec{d}}
 && \text{(definition of } v_j\text{)}
