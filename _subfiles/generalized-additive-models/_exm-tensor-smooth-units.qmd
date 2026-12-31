@@ -1,0 +1,57 @@
+::::{#exm-tensor-smooth-units}
+#### In the WCGS data, the units of age change an isotropic smooth but not a tensor-product smooth
+<!-- no-figure: the example compares one number for each of six fits -->
+
+We fit a surface for cholesterol by age and BMI in two ways,
+with age in years, in months, and in decades,
+and compare the [effective degrees of freedom](#def-effective-degrees-of-freedom) (EDF):
+
+```{r}
+#| label: tensor-smooth-units
+#| code-fold: show
+ages_by_unit <- list(
+  years = wcgs$age,
+  months = wcgs$age * 12,
+  decades = wcgs$age / 10
+)
+
+fit_surface <- function(age_in_unit, formula) {
+  wcgs_in_unit <- wcgs |> dplyr::mutate(age = age_in_unit)
+  mgcv::gam(formula, data = wcgs_in_unit, method = "REML")
+}
+
+fits_isotropic <- ages_by_unit |>
+  purrr::map(fit_surface, formula = chol ~ s(age, bmi))
+fits_tensor <- ages_by_unit |>
+  purrr::map(fit_surface, formula = chol ~ te(age, bmi))
+
+total_edf <- function(fit) sum(fit$edf)
+edf_isotropic <- purrr::map_dbl(fits_isotropic, total_edf)
+edf_tensor <- purrr::map_dbl(fits_tensor, total_edf)
+
+rbind("s(age, bmi)" = edf_isotropic, "te(age, bmi)" = edf_tensor) |>
+  round(1)
+```
+
+```{r}
+#| include: false
+fitted_years <- fitted(fits_isotropic$years)
+fitted_months <- fitted(fits_isotropic$months)
+largest_change <- max(abs(fitted_years - fitted_months))
+change_tensor <- fitted(fits_tensor$years) - fitted(fits_tensor$months)
+range_edf_tensor <- diff(range(edf_tensor))
+stopifnot(
+  "the text says that the tensor-product fits agree" =
+    abs(change_tensor) < 1e-6,
+  "the text says that the tensor-product EDFs agree" =
+    range_edf_tensor < 1e-4,
+  "the text says that the isotropic smooth is less flexible in months" =
+    edf_isotropic[["months"]] < edf_isotropic[["years"]]
+)
+```
+
+- **Tensor-product smooth:** the three fits are the same.
+- **Isotropic smooth:** the EDF depends on the units,
+  and the [fitted](@sds:def-fitted-model) cholesterol of one man changes by `r round(largest_change, 1)` mg/dL
+  when age is in months instead of years.
+::::
