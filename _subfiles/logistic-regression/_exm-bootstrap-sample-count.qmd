@@ -38,8 +38,10 @@ bootstrap_variation <- bootstrap_sample_counts |>
   purrr::map(vary_between_repeats) |>
   purrr::list_rbind()
 bootstrap_variation |>
-  dplyr::mutate(dplyr::across(dplyr::starts_with("sd"), \(x) round(x, 3))) |>
-  as.data.frame()
+  dplyr::mutate(
+    sd_of_standard_error = round(sd_of_standard_error, 3),
+    sd_of_lower_limit = round(sd_of_lower_limit, 3)
+  )
 ```
 
 ```{r}
