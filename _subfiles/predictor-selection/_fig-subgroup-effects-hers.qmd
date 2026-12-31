@@ -38,7 +38,7 @@ fit_interaction <- function(rows) {
     dplyr::filter(term == "HTHT:levelYes")
 }
 subgroup_effects <- subgroup_rows |>
-  tidyr::nest(.by = c(characteristic, level)) |>
+  tidyr::nest(.by = !HT & !LDL & !LDL1) |>
   dplyr::mutate(effect = purrr::map(data, fit_subgroup)) |>
   tidyr::unnest(effect)
 interaction_tests <- subgroup_rows |>
@@ -57,6 +57,7 @@ statin_effects <- subgroup_effects |>
   tibble::deframe()
 stopifnot(subgroup_effects$conf.high < 0)
 
+horizontal_text <- ggplot2::element_text(angle = 0)
 ggplot2::ggplot(subgroup_effects) +
   ggplot2::aes(x = estimate, y = level, xmin = conf.low, xmax = conf.high) +
   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
@@ -64,7 +65,7 @@ ggplot2::ggplot(subgroup_effects) +
   ggplot2::facet_grid(rows = ggplot2::vars(characteristic), switch = "y") +
   ggplot2::theme(
     strip.placement = "outside",
-    strip.text.y.left = ggplot2::element_text(angle = 0)
+    strip.text.y.left = horizontal_text
   ) +
   ggplot2::labs(
     x = "Difference in mean LDL cholesterol, hormone therapy minus placebo (mg/dL)",
