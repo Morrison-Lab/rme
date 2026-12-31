@@ -59,7 +59,7 @@ $$
 &= \emean_\iobs
 \\ &\quad \text{(} \logf{0!} = \logf{1} = 0 \text{)} \\
 &= 0 - (0 - \emean_\iobs)
-\\ &\quad \text{(the bracket in the residual formula, with } \outvar_\iobs \logf{\outvar_\iobs/\emean_\iobs} \eqdef 0 \text{)}
+\\ &\quad \text{(the bracket in the residual formula, with } 0 \logf{0} \eqdef 0 \text{)}
 \ea
 $$ {#eq-pois-deviance-residual-zero}
 

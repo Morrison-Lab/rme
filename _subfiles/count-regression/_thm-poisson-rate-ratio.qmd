@@ -42,13 +42,13 @@ $$
 \ba
 \rateratio(\vx : \vxs)
 &= \frac{\rate(\vx)}{\rate(\vxs)}
-&& \text{(definition of rate ratio)} \\
+\\ &\quad \text{(definition of rate ratio)} \\
 &= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}}
-&& \text{(Poisson regression rate function)} \\
+\\ &\quad \text{(Poisson regression rate function)} \\
 &= \expf{\eta(\vx) - \eta(\vxs)}
-&& \text{(quotient rule for exponentials)} \\
+\\ &\quad \text{(quotient rule for exponentials)} \\
 &= \expf{\b_j (a - b)}
-&& \text{(substitute the difference of linear predictors)}
+\\ &\quad \text{(substitute the difference of linear predictors)}
 \ea
 $$ {#eq-poisson-rate-ratio-steps}
 

@@ -13,13 +13,13 @@ $$
 \ba
 \lincomp(\predvar + 1, z) - \lincomp(\predvar, z)
 &= \sb{1 + 2(\predvar + 1) + 3z} - \sb{1 + 2\predvar + 3z}
-&& \text{(substitute into } \lincomp\text{)}
+\\ &\quad \text{(substitute into } \lincomp\text{)}
 \\
 &= \sb{1 + 2\predvar + 2 + 3z} - \sb{1 + 2\predvar + 3z}
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\
 &= 2
-&& \text{(subtract the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-exm-no-interaction-difference}
 
