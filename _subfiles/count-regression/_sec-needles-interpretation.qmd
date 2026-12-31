@@ -14,10 +14,10 @@ including the part that acts through how often a person injects.
 ```{r}
 #| label: needles-pois-ratios
 #| code-fold: true
-irr <- exp(coef(glm1))
+irr <- coef(glm1) |> exp()
 round(irr, 3)
 glm1_crude <- update(glm1, . ~ homeless, data = glm1$model)
-irr_crude <- exp(coef(glm1_crude))
+irr_crude <- coef(glm1_crude) |> exp()
 round(irr_crude, 3)
 ```
 
