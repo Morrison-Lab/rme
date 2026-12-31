@@ -15,7 +15,7 @@ an effect measurement.
 
 They make an exception for [case-control studies](@sds:def-case-control-study) with matched [samples](@sds:def-sample).
 
-Another reason, which is ours and not theirs,
+Another reason, which Norton et al. do not give,
 is that the odds ratio does not determine the [risk difference](#def-RD).
 A decision about an intervention depends on the number of [cases](@sds:def-case) that it would prevent,
 and the risk difference tells us that number.

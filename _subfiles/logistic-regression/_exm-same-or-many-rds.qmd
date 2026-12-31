@@ -57,7 +57,7 @@ That number is `r round(additional_cases[[1]])`
 when the disease is rare,
 and `r round(additional_cases[[4]])`
 when half of the unexposed people get the disease.
-The odds ratio is 2 in both populations,
+The odds ratio is 2 in all four populations,
 so the odds ratio alone does not tell us how many cases an intervention would prevent.
 @fig-same-or-many-rds shows the risk difference for every risk in the unexposed group.
 
