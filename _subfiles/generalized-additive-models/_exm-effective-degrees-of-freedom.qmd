@@ -8,11 +8,11 @@ the [smoother matrix](#def-smoother-matrix) has entries
 
 $$
 \ba
-(\mat{S}_\l)_{\iobs j}
+(\matr{S}_\l)_{\iobs j}
 &= \sbmat{1 & \predvar_\iobs} \sbmat{1/3 & 0 \\ 0 & 1/(2 + \l)} \sbmat{1 \\ \predvar_j}
-&& \text{(row } i \text{ of } \mat{B}\text{, then column } j \text{ of } \tp{\mat{B}}\text{)}
+\\ &\quad \text{(row } i \text{ of } \matr{B}\text{, then column } j \text{ of } \tp{\matr{B}}\text{)}
 \\ &= \frac{1}{3} + \frac{\predvar_\iobs \predvar_j}{2 + \l}
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \ea
 $$ {#eq-smoother-matrix-three-point-fit}
 

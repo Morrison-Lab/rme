@@ -10,8 +10,11 @@ $$
 &= \stprod{\vy} - \tprod{\vy}{\matr{B}\vb} - \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\gram{\matr{B}}}{\vb} + \l \, \qform{\matr{P}}{\vb}
 \\ &\quad \text{(distribute the product)}
 \\
+&= \stprod{\vy} - \tp{\vb}\tprod{\matr{B}}{\vy} - \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\gram{\matr{B}}}{\vb} + \l \, \qform{\matr{P}}{\vb}
+\\ &\quad \text{(} \tprod{\vy}{\matr{B}\vb} \text{ is a scalar, so it equals its transpose)}
+\\
 &= \stprod{\vy} - 2 \, \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\gram{\matr{B}}}{\vb} + \l \, \qform{\matr{P}}{\vb}
-\\ &\quad \text{(a scalar equals its transpose)}
+\\ &\quad \text{(add the two equal terms)}
 \\
 &= \stprod{\vy} - 2 \, \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\paren{\gram{\matr{B}} + \l\matr{P}}}{\vb}
 \\ &\quad \text{(factor the quadratic terms)}
@@ -27,6 +30,9 @@ and @vcods:cor-quadratic-form-symmetric for the [quadratic form](@lads:def-quadr
 $$
 \ba
 \dims{\deriv{\vb} \text{PRSS}_\l(\vb)}{q \times 1}
+&= \deriv{\vb} \paren{\stprod{\vy}} + \deriv{\vb} \paren{-2 \, \tp{\vb}\tprod{\matr{B}}{\vy}} + \deriv{\vb} \paren{\qform{\matr{A}}{\vb}}
+\\ &\quad \text{(gradient of a sum)}
+\\
 &= \deriv{\vb} \paren{-2 \, \tp{\vb}\tprod{\matr{B}}{\vy}} + \deriv{\vb} \paren{\qform{\matr{A}}{\vb}}
 \\ &\quad \text{(} \stprod{\vy} \text{ does not depend on } \vb \text{)}
 \\
@@ -70,6 +76,9 @@ For every $q \times 1$ [vector](@lads:def-column-vector) $\vec{v}$:
 $$
 \ba
 \qform{\paren{2 \matr{A}}}{\vec{v}}
+&= 2 \, \qform{\matr{A}}{\vec{v}}
+\\ &\quad \text{(move the constant to the front)}
+\\
 &= 2 \, \qform{\paren{\gram{\matr{B}} + \l\matr{P}}}{\vec{v}}
 \\ &\quad \text{(definition of } \matr{A} \text{)}
 \\
