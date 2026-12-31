@@ -27,6 +27,6 @@ summary(step_model_ldl)
 ```
 
 The selected model drops hormone therapy and smoking.
-Hormone therapy started after this LDL value was measured,
-so it cannot have changed the value.
+This LDL value is the baseline measurement of the HERS trial [@vittinghoff2e, p. 106], <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+so hormone therapy cannot have changed it.
 :::

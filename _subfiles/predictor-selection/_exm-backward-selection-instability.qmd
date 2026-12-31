@@ -2,10 +2,12 @@
 #### Backward selection gives different models in different bootstrap samples
 <!-- no-figure: the example counts selections, which its table shows -->
 
-[Predictor](#def-predictors) selection can change when a few [observations](@sds:def-observation) are added or removed.
-Repeating the selection in [bootstrap samples](@sds:def-bootstrap-sample) shows how much it changes [@vittinghoff2e, p. 426].
+[Predictor](#def-predictors) selection can change
+when a few [observations](@sds:def-observation) are added or removed.
+Repeating the selection in [bootstrap samples](@sds:def-bootstrap-sample) shows
+how much the selected model changes [@vittinghoff2e, p. 426].
 
-Here the selection of @exm-stepwise-ldl is repeated in 200 bootstrap samples:
+Here the selection of @exm-stepwise-ldl is repeated in many bootstrap samples:
 
 ```{r}
 #| label: bootstrap-backward-selection
@@ -26,7 +28,9 @@ select_in_bootstrap_sample <- function(sample_number) {
 
 # the samples are random, so fix them
 set.seed(204)
-bootstrap_selections <- purrr::map(1:200, select_in_bootstrap_sample)
+n_bootstrap <- 200
+bootstrap_selections <- seq_len(n_bootstrap) |>
+  purrr::map(select_in_bootstrap_sample)
 bootstrap_models <- bootstrap_selections |>
   purrr::map_chr(paste, collapse = " + ")
 dplyr::n_distinct(bootstrap_models)
@@ -34,7 +38,7 @@ dplyr::n_distinct(bootstrap_models)
 
 {{< include _subfiles/predictor-selection/_tbl-backward-selection-frequency.qmd >}}
 
-The 200 bootstrap samples lead to `r dplyr::n_distinct(bootstrap_models)` different models.
+The `r n_bootstrap` bootstrap samples lead to `r dplyr::n_distinct(bootstrap_models)` different models.
 The model that @exm-stepwise-ldl selects is the most common one,
 but it appears in only `r percent_same_model`% of the bootstrap samples.
 @tbl-backward-selection-frequency shows which choices are stable.
