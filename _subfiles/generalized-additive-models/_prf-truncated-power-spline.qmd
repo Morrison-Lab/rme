@@ -21,7 +21,7 @@ $$ {#eq-truncated-power-derivative-right}
 Next, we show by [induction](@mcs:def-proof-by-induction) that $h^{(j)}(\xi) = 0$ for every $j \in \set{0, \ldots, d - 1}$.
 For $j = 0$, $h(\xi) = 0$.
 Suppose that $h^{(j)}(\xi) = 0$ for some $j \le d - 2$.
-The [difference quotient](@mds:def-difference-quotient) of $h^{(j)}$ at $\xi$, taken between $\xi$ and $\xi + t$, is 0 for $t < 0$.
+The [difference quotient](@mds:def-difference-quotient) of $h^{(j)}$ from $\xi$ to $\xi + t$ is 0 for $t < 0$.
 For $t > 0$, it is:
 
 $$
