@@ -2,28 +2,28 @@
 #### A logistic regression model as a cascade
 
 In the Western Collaborative Group Study (WCGS),
-let $\Outvar_i$ indicate whether man $i$ developed coronary heart disease (CHD),
-and let $a_i$ be his age in years.
+let $\Outvar_\iobs$ indicate whether man $\iobs$ developed coronary heart disease (CHD),
+and let $a_\iobs$ be his age in years.
 Here is a [logistic regression model](#def-logistic-regression) for CHD by age:
 
 $$
 \ba
-\Outvar_i \given \vx_i &\simind \Ber(\pi_i)
+\Outvar_\iobs \given \vx_\iobs &\simind \Ber(\prob_\iobs)
 && \text{(outcome distribution)}
 \\
-\pi_i &= \expitf{\lincomp_i}
+\prob_\iobs &= \expitf{\lincomp_\iobs}
 && \text{(inverse link)}
 \\
-\lincomp_i &= \vx_i \cdot \vb
+\lincomp_\iobs &= \dprodf{\vx_\iobs}{\vb}
 && \text{(linear predictor)}
 \\
-\vx_i &= \tp{(1, a_i)}
+\vx_\iobs &= \tp{\paren{1, a_\iobs}}
 && \text{(covariates)}
 \ea
 $$ {#eq-cascade-model}
 
 A later line explains each new quantity,
-until only the [data](@sds:def-data-set) $a_i$ and the parameters $\vb$ are left.
+until only the [data](@sds:def-data-set) $a_\iobs$ and the [parameters](@sds:def-population-parameter) $\vb$ are left.
 
 Each line of @eq-cascade-model is one modeling choice,
 and we can change one line
@@ -31,7 +31,7 @@ without rewriting the others.
 For a [count](@sds:def-count) [outcome](#def-outcome),
 we would change the first two lines.
 To add cholesterol to the model,
-we would add it to $\vx_i$ in the last line,
+we would add it to $\vx_\iobs$ in the last line,
 and add its [coefficient](#def-linear-predictor) to $\vb$.
 
 @fig-cascade-model shows two lines of the [fitted model](@sds:def-fitted-model).

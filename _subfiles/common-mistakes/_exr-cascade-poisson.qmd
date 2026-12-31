@@ -1,15 +1,15 @@
 :::{#exr-cascade-poisson}
 #### Rewrite a Poisson log-likelihood as a cascade
 
-Let $\outvar_i$ be the [number of events](@sds:def-count) for person $i$,
-and let $t_i$ be that person's [follow-up](@mds:def-follow-up) time.
+Let $\outvar_\iobs$ be the [number of events](@sds:def-count) for person $\iobs$,
+and let $t_\iobs$ be that person's [follow-up](@mds:def-follow-up) time.
 The [log-likelihood](@sds:def-loglik) of a [Poisson regression model](#def-poisson-reg) for these [counts](@sds:def-count) is:
 
 $$
 \llik(\vb) = \sumin \cb{
-\outvar_i \paren{\logf{t_i} + \vx_i \cdot \vb}
-- t_i \expf{\vx_i \cdot \vb}
-- \logf{\outvar_i!}
+\outvar_\iobs \paren{\logf{t_\iobs} + \dprodf{\vx_\iobs}{\vb}}
+- t_\iobs \expf{\dprodf{\vx_\iobs}{\vb}}
+- \logf{\outvar_\iobs!}
 }
 $$ {#eq-poisson-loglik-one-line}
 

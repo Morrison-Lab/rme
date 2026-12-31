@@ -5,32 +5,32 @@ The [log-likelihood](@sds:def-loglik) of the model in @exm-cascade-model fits on
 
 $$
 \llik(\vb) = \sumin \cb{
-\outvar_i \logf{\frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
-+ (1 - \outvar_i) \logf{1 - \frac{\expf{\vx_i \cdot \vb}}{1 + \expf{\vx_i \cdot \vb}}}
+\outvar_\iobs \logf{\frac{\expf{\dprodf{\vx_\iobs}{\vb}}}{1 + \expf{\dprodf{\vx_\iobs}{\vb}}}}
++ \paren{1 - \outvar_\iobs} \logf{1 - \frac{\expf{\dprodf{\vx_\iobs}{\vb}}}{1 + \expf{\dprodf{\vx_\iobs}{\vb}}}}
 }
 $$ {#eq-loglik-one-line}
 
 That line is correct,
-but it writes $\vx_i \cdot \vb$ four times,
+but it writes $\dprodf{\vx_\iobs}{\vb}$ four times,
 and it doesn't show
 which part comes from which assumption.
 Here is the same function as a cascade:
 
 $$
 \ba
-\llik(\vb) &= \sumin \llik_i(\vb)
+\llik(\vb) &= \sumin \llik_\iobs(\vb)
 && \text{(independent outcomes)}
 \\
-\llik_i(\vb) &= \logf{\Lik_i(\vb)}
+\llik_\iobs(\vb) &= \logf{\Lik_\iobs(\vb)}
 && \text{(definition)}
 \\
-\Lik_i(\vb) &= \pi_i^{\outvar_i} (1 - \pi_i)^{1 - \outvar_i}
+\Lik_\iobs(\vb) &= \prob_\iobs^{\outvar_\iobs} {\paren{1 - \prob_\iobs}}^{1 - \outvar_\iobs} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(Bernoulli outcome)}
 \\
-\pi_i &= \expitf{\lincomp_i}
+\prob_\iobs &= \expitf{\lincomp_\iobs}
 && \text{(inverse link)}
 \\
-\lincomp_i &= \vx_i \cdot \vb
+\lincomp_\iobs &= \dprodf{\vx_\iobs}{\vb}
 && \text{(linear predictor)}
 \ea
 $$ {#eq-loglik-cascade}
