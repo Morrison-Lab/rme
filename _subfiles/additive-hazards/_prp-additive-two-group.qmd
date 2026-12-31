@@ -35,13 +35,13 @@ $$
 \ba
 \haz(t \given 0) + 1 \cd \paren{\haz(t \given 1) - \haz(t \given 0)}
 &= \haz(t \given 0) + \haz(t \given 1) - \haz(t \given 0)
-&& \text{(multiply by 1)}
+\\ &\quad \text{(multiply by 1)}
 \\
 &= \haz(t \given 1) + \haz(t \given 0) - \haz(t \given 0)
-&& \text{(reorder)}
+\\ &\quad \text{(reorder)}
 \\
 &= \haz(t \given 1)
-&& \text{(the last two add to 0)}
+\\ &\quad \text{(the last two add to 0)}
 \ea
 $$ {#eq-additive-two-group-one}
 
