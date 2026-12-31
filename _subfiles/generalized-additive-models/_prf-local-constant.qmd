@@ -1,5 +1,5 @@
 ::: proof
-Let $Q(a)$ [denote](@mcs:def-denotes) the [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square) that the constant $a$ minimizes in @eq-local-regression:
+Let $Q(a)$ [denote](@mcs:def-denotes) the [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square) that @eq-local-regression [minimizes](@mds:def-minimum) over the constant $a$:
 
 $$
 Q(a) = \sumin w_\iobs \devof{\outvar_\iobs}{a}^2
@@ -43,5 +43,5 @@ $$ {#eq-local-constant-second-derivative}
 According to the [second-derivative test for convexity](@vcods:thm-convex-hessian),
 $Q$ is a [convex function](@mds:def-convex-function).
 [Every stationary point of a convex function minimizes it](@vcods:cor-convex-stationary),
-so the solution in @eq-local-constant-minimizer [minimizes](@mds:def-minimum) $Q(a)$.
+so the solution in @eq-local-constant-minimizer minimizes $Q(a)$.
 :::
