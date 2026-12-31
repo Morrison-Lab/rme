@@ -485,6 +485,8 @@ so cannot be interpreted.
 
 {{< include _subfiles/count-regression/_sec-needles-pois-model.qmd >}}
 
+{{< include _subfiles/count-regression/_sec-needles-complete-cases.qmd >}}
+
 ---
 
 @tbl-needles-pois gives the [estimates](@sds:def-estimate).
@@ -556,81 +558,7 @@ The dots are the observed [counts](@sds:def-count).
 
 ## Interpreting the coefficients {.smaller}
 
-For a Poisson model with a log link,
-exponentiating a coefficient turns it into a *ratio of expected counts*
-(an **incidence rate ratio**, IRR, in @vittinghoff2e's terminology):
-$\exp{\b_j}$ is the multiplicative change in the expected number of
-shared syringes per one-unit increase in $x_j$,
-holding the other covariates fixed.
-Our **focal estimate is the IRR for homelessness**;
-the remaining coefficients are adjustments for [confounding](causal-inference.qmd#def-confounding-obs),
-not effects of separate interest.
-Because we do not condition on the [mediator](causal-inference.qmd#def-mediator) `nivdu`,
-the homelessness IRR is a *total* effect.
-The fitted ratios are reported in @tbl-needles-pois.
-
-```{r}
-#| code-fold: true
-irr <- exp(coef(glm1))
-```
-
-**Baseline (intercept).**
-$\exp{\hat\b_0} = `r round(irr[["(Intercept)"]], 3)`$
-is the expected count of shared syringes for the reference participant
-(male, not homeless, White, one drug used, HIV-negative,
-no sexual-abuse history, hopelessness score 0), extrapolated to age 0.
-Age 0 is outside the data, so the intercept is a mathematical anchor
-rather than a directly interpretable quantity.
-
-**Age.**
-$\exp{\hat\b_{\text{age}}} = `r round(irr[["age"]], 3)`$ per year:
-essentially no association between age and the expected count.
-
-**Sex.**
-$\exp{\hat\b_{\text{sexF}}} = `r round(irr[["sexF"]], 2)`$:
-women's expected count of shared syringes is about
-`r round(irr[["sexF"]], 2)` times men's,
-adjusting for the other covariates.
-
-**Homelessness (the focal exposure).**
-$\exp{\hat\b_{\text{homeless}}} = `r round(irr[["homelesshomeless"]], 2)`$:
-homeless participants share syringes about
-`r round(irr[["homelesshomeless"]], 2)` times as often as the non-homeless,
-adjusting for the other covariates.
-@vittinghoff2e [§8.3.1] reports an *unadjusted* IRR of about 3.3
-for homelessness in a single-predictor model;
-adjusting for the confounder-proxies here moves the estimate
-to about `r round(irr[["homelesshomeless"]], 1)`.
-
-**Multiple-drug use.**
-$\exp{\hat\b_{\text{polydrug}}} = `r round(irr[["polydrugmultiple drugs used"]], 2)`$:
-multiple-drug users have a *lower* expected count than single-drug users,
-though only `r sum(glm1$model[["polydrug"]] == "multiple drugs used")`
-participants used multiple drugs, so this estimate is imprecise.
-
-**HIV serostatus.**
-$\exp{\hat\b_{\text{hivstatHIV+}}} = `r round(irr[["hivstatHIV+"]], 2)`$:
-HIV-positive participants have a lower expected count of shared syringes
-than HIV-negative participants, adjusting for the other covariates.
-Only `r sum(glm1$model[["hivstat"]] == "HIV+")` participants are HIV+
-in this sample, so this estimate is imprecise.
-
-**Ethnicity.**
-The `ethn` coefficients compare each retained group to the White reference
-(small groups were lumped into "Other"); they adjust for any confounding
-of the homelessness effect by ethnicity but are not of separate interest.
-
-**Sexual-abuse history.**
-$\exp{\hat\b_{\text{sexabuse}}} = `r round(irr[["sexabuseyes"]], 2)`$:
-participants with a history of sexual abuse share syringes about
-`r round(irr[["sexabuseyes"]], 2)` times as often as those without,
-adjusting for the other covariates.
-
-**Hopelessness.**
-$\exp{\hat\b_{\text{hplsns}}} = `r round(irr[["hplsns"]], 2)`$ per point:
-each one-point increase in the hopelessness score multiplies the expected
-count by `r round(irr[["hplsns"]], 2)`,
-adjusting for the other covariates.
+{{< include _subfiles/count-regression/_sec-needles-interpretation.qmd >}}
 
 ::: {.callout-warning title="Overdispersion caveat"}
 These [data](@sds:def-data-set) are highly [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) --- the [variance](@pds:def-variance) far exceeds the mean --- <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example -->
