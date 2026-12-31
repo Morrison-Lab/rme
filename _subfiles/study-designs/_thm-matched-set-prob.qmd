@@ -21,12 +21,15 @@ The [probability](@pds:def-probability) that person $k$ is the only case is:
 
 $$
 \ba
-\risk_{sk} \prod_{j=1,\, j \ne k}^{m} (1 - \risk_{sj})
-&= \odds_k (1 - \risk_{sk}) \prod_{j=1,\, j \ne k}^{m} (1 - \risk_{sj}) && \text{(use the odds)}
+\risk_{sk} \prodoverf{j \ne k}{1 - \risk_{sj}}
+&= \odds_k \paren{1 - \risk_{sk}} \prodoverf{j \ne k}{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(write } \risk_{sk} \text{ with the odds)}
 \\
-&= \odds_k \prodto{j}{m} (1 - \risk_{sj}) && \text{(combine)}
+&= \odds_k \prodto{j}{m} \paren{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(include the factor for person } k \text{ in the product)}
 \\
-&= \odds_k C && \text{(definition of } C \text{)}
+&= \odds_k C
+\\ &\quad \text{(definition of } C \text{)}
 \ea
 $$ {#eq-matched-set-only-case}
 
@@ -37,17 +40,23 @@ So:
 $$
 \ba
 \Prf{\Outvar_{sk} = 1 \given \sumto{j}{m} \Outvar_{sj} = 1}
-&= \frac{\odds_k C}{\sumto{j}{m} \odds_j C} && \text{(conditional probability)}
+&= \frac{\odds_k C}{\sumto{j}{m} \odds_j C}
+\\ &\quad \text{(conditional probability)}
 \\
-&= \frac{\odds_k}{\sumto{j}{m} \odds_j} && \text{(cancel } C \text{)}
+&= \frac{\odds_k}{\sumto{j}{m} \odds_j}
+\\ &\quad \text{(divide top and bottom by } C \text{)}
 \\
-&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s + \vx_{sj} \cdot \vb}} && \text{(logistic model)}
+&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s + \vx_{sj} \cdot \vb}}
+\\ &\quad \text{(logistic model)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}} && \text{(split the exponentials)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(split the exponentials)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(factor)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sumto{j}{m} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(factor } \expf{\alpha_s} \text{ out of the sum)}
 \\
-&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(cancel } \expf{\alpha_s} \text{)}
+&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(divide top and bottom by } \expf{\alpha_s} \text{)}
 \ea
 $$ {#eq-matched-set-prob-proof}
 :::

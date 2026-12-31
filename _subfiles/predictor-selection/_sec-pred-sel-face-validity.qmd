@@ -1,5 +1,5 @@
 Some predictors are such well-established causal antecedents of the outcome
-that they should be included regardless of their [statistical significance](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant)
+that they should be included regardless of their [statistical significance](@sds:def-statistically-significant)
 in the current data.
 Including these variables ensures the **face validity** of the model:
 readers and reviewers can be confident that obvious [confounders](causal-inference.qmd#def-confounder)

@@ -58,6 +58,14 @@ until relapse.
 
 {{< include _subfiles/additive-hazards/_exm-additive-haz-diff.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_prp-additive-two-group.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-additive-two-group.qmd >}}
+
 # Cumulative coefficients
 <!-- No slidebreak here: the heading shares its slide with the def-cumulative-coef div. -->
 
@@ -89,6 +97,14 @@ until relapse.
 {{< slidebreak >}}
 
 {{< include _subfiles/additive-hazards/_rem-aalen-est-rank.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_prp-aalen-no-covariates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-aalen-no-covariates.qmd >}}
 
 {{< slidebreak >}}
 

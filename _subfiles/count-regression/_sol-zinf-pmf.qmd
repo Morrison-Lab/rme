@@ -8,14 +8,20 @@ A [count](@sds:def-count) of zero has two possible causes:
 
 $$
 \ba
-\condPr{\Outvar=0}{\vX=\vx, T=t}
-&= \probs \, \condPr{\Outvar=0}{Z=1, \vX=\vx, T=t} \\
-&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=0}{Z=0, \vX=\vx, T=t} \\
-&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
-&= \probs \cdot 1 + (1-\probs) \expf{-\mean_0} \\
-&\quad \text{(substituting the two conditional PMFs)} \\
-&= \probs + (1-\probs) \expf{-\mean_0} \\
-&\quad \text{(simplifying arithmetic)}
+&\condPr{\Outvar=0}{\vX=\vx, T=t}
+\\
+&= \probs \, \condPr{\Outvar=0}{Z=1, \vX=\vx, T=t}
+\\ &\phantom{={}} + (1-\probs) \, \condPr{\Outvar=0}{Z=0, \vX=\vx, T=t}
+\\ &\quad \text{(law of total probability, with } Z \ind T \given \vX \text{)}
+\\
+&= \probs \cdot 1 + (1-\probs) \, \condPr{\Outvar=0}{Z=0, \vX=\vx, T=t}
+\\ &\quad \text{(a structural zero is always 0)}
+\\
+&= \probs \cdot 1 + (1-\probs) \expf{-\mean_0}
+\\ &\quad \text{(Poisson probability of 0)}
+\\
+&= \probs + (1-\probs) \expf{-\mean_0}
+\\ &\quad \text{(multiply by 1)}
 \ea
 $$ {#eq-zinf-pmf-zero}
 :::

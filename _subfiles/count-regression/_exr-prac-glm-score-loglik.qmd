@@ -21,13 +21,13 @@ $$
 \ba
 \llik(\regcoef_0, \regcoef_1; \vy, \vx)
 &= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i - \logf{\outvar_i!}}
-&& \text{(sum of Poisson log pmfs)}
+\\ &\quad \text{(sum of Poisson log pmfs)}
 \\
 &= \sumtof{i}{\nobs}{\outvar_i \logf{\mean_i} - \mean_i} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
-&& \text{(split the sum)}
+\\ &\quad \text{(split the sum)}
 \\
 &= \sumtof{i}{\nobs}{\outvar_i (\regcoef_0 + \regcoef_1 \predvar_i) - \exp{\regcoef_0 + \regcoef_1 \predvar_i}} - \sumtof{i}{\nobs}{\logf{\outvar_i!}}
-&& \text{(substitute the model for } \logf{\mean_i} \text{ and } \mean_i \text{)}
+\\ &\quad \text{(substitute the model for } \logf{\mean_i} \text{ and } \mean_i \text{)}
 \ea
 $$ {#eq-prac-glm-score-loglik}
 

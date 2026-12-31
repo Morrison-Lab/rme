@@ -18,7 +18,7 @@ coded 1 for people who have the event during the study and 0 for everyone else,
 the two phrases describe the same number.
 The [mean of the variable is the risk of the event](@pds:thm-bernoulli-mean)
 over the time that the study covers:
-$\E{\Outvar} = \Pr(\Outvar = 1)$.
+$\E{\Outvar} = \Prf{\Outvar = 1}$.
 
 When you read "outcome" alone, <!-- check-term-links: allow: the word itself, whose senses this remark compares -->
 use the sentence around it to decide which one it refers to:

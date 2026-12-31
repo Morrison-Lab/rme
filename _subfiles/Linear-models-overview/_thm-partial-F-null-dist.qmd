@@ -23,16 +23,16 @@ $$
 \ba
 V_1
 &= \frac{\RSS_0 - \RSS_1}{\ss}
-&& \text{(definition of } V_1 \text{)}
+\\ &\quad \text{(definition of } V_1 \text{)}
 \\
-&= \frac{1}{\ss}\paren{\ss \sum_{j=p_1+1}^{\nobs} Z_j^2 - \ss \sum_{j=p_2+1}^{\nobs} Z_j^2}
-&& \text{(substitute both sums of squares)}
+&= \frac{1}{\ss}\paren{\ss \sumfrom{j}{p_1+1}{\nobs} Z_j^2 - \ss \sumfrom{j}{p_2+1}{\nobs} Z_j^2}
+\\ &\quad \text{(substitute both sums of squares)}
 \\
-&= \sum_{j=p_1+1}^{\nobs} Z_j^2 - \sum_{j=p_2+1}^{\nobs} Z_j^2
-&& \text{(cancel } \ss \text{)}
+&= \sumfrom{j}{p_1+1}{\nobs} Z_j^2 - \sumfrom{j}{p_2+1}{\nobs} Z_j^2
+\\ &\quad \text{(distribute } 1 / \ss \text{ over the difference)}
 \\
-&= \sum_{j=p_1+1}^{p_2} Z_j^2
-&& \text{(cancel the terms with } j > p_2 \text{)}
+&= \sumfrom{j}{p_1+1}{p_2} Z_j^2
+\\ &\quad \text{(subtract the terms with } j > p_2 \text{)}
 \ea
 $$ {#eq-F-numerator-chisq}
 
@@ -42,11 +42,11 @@ V_2
 &= \frac{\RSS_1}{\ss}
 && \text{(definition of } V_2 \text{)}
 \\
-&= \frac{1}{\ss} \cdot \ss \sum_{j=p_2+1}^{\nobs} Z_j^2
+&= \frac{1}{\ss} \cdot \ss \sumfrom{j}{p_2+1}{\nobs} Z_j^2
 && \text{(substitute the sum of squares)}
 \\
-&= \sum_{j=p_2+1}^{\nobs} Z_j^2
-&& \text{(cancel } \ss \text{)}
+&= \sumfrom{j}{p_2+1}{\nobs} Z_j^2
+&& \text{(} 1 / \ss \cdot \ss = 1 \text{)}
 \ea
 $$ {#eq-F-denominator-chisq}
 
@@ -71,7 +71,7 @@ F
 && \text{(definitions of } V_1 \text{ and } V_2 \text{)}
 \\
 &= \frac{V_1/q}{V_2/(\nobs - p_2)}
-&& \text{(cancel } \ss \text{)}
+&& \text{(divide top and bottom by } \ss \text{)}
 \ea
 $$ {#eq-F-chisq-ratio}
 

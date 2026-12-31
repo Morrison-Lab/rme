@@ -20,13 +20,17 @@ This proof uses @lem-diffloghaz-ph.
 $$
 \ba
 \logf{\frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}}
-&= \logf{\condhaz{t}{\vx}} - \logf{\condhaz{t}{\vxs}} && \text{(logarithm of a quotient)}
+&= \logf{\condhaz{t}{\vx}} - \logf{\condhaz{t}{\vxs}}
+\\ &\quad \text{(logarithm of a quotient)}
 \\
-&= \condloghaz{t}{\vx} - \condloghaz{t}{\vxs} && \text{(definition of log-hazard)}
+&= \condloghaz{t}{\vx} - \condloghaz{t}{\vxs}
+\\ &\quad \text{(definition of log-hazard)}
 \\
-&= \conddiffloghaz{t}{\vx : \vxs} && \text{(definition of log-hazard difference)}
+&= \conddiffloghaz{t}{\vx : \vxs}
+\\ &\quad \text{(definition of log-hazard difference)}
 \\
-&= \dprod{(\vx - \vxs)}{\vb} && \text{(log-hazard difference lemma)}
+&= \dprod{(\vx - \vxs)}{\vb}
+\\ &\quad \text{(log-hazard difference lemma)}
 \ea
 $$ {#eq-difference-of-log-hazards-is-1}
 

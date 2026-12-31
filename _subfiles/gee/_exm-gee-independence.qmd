@@ -1,0 +1,48 @@
+:::{#exm-gee-independence}
+#### Logistic regression and an independence working correlation for the cattle data
+
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+
+@exm-gee-mean-zero fits the cattle [data](@sds:def-data-set) with an [independence](@pds:def-indpt) [working correlation](#def-working-correlation).
+@tbl-gee-independence compares that fit with ordinary [logistic regression](#def-logistic-regression) on the same data, which have `r nrow(cbpp_animals)` [rows](@lads:def-matrix-row).
+
+::::{#tbl-gee-independence}
+
+```{r}
+#| label: gee-independence
+#| code-fold: true
+cbpp_glm <- glm(case ~ period, data = cbpp_animals, family = "binomial")
+stopifnot(cbpp_glm$converged)
+independence_fits <- list(
+  `Logistic regression` = cbpp_glm,
+  `Estimating equations` = cbpp_gee_indep
+)
+independence_columns <- c(
+  "Coefficient", "Logistic regression, estimate",
+  "Estimating equations, estimate", "Logistic regression, standard error",
+  "Estimating equations, robust standard error"
+)
+gee_independence_table <- independence_fits |>
+  purrr::map(broom::tidy) |>
+  dplyr::bind_rows(.id = "method") |>
+  dplyr::select(method, term, estimate, std.error) |>
+  tidyr::pivot_wider(
+    names_from = method,
+    values_from = estimate:std.error
+  )
+gee_independence_table |>
+  knitr::kable(digits = 3, col.names = independence_columns)
+```
+
+[Estimated coefficients](@sds:def-estimate) for the cattle [data](@sds:def-data-set)
+from [logistic regression](#def-logistic-regression)
+and from [generalized estimating equations](#def-gee) with an [independence](@pds:def-indpt) [working correlation](#def-working-correlation).
+
+::::
+
+The two [estimates](@sds:def-estimate) in each row are equal,
+as @thm-gee-independence says.
+The [standard errors](@sds:def-SE) are not equal.
+Logistic regression treats the animals of one herd as [independent](@pds:def-indpt).
+The [robust standard errors](#def-robust-se) do not.
+:::

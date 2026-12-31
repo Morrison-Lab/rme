@@ -107,13 +107,16 @@ When comparing non-nested models,
 we can use information criteria:
 
 - **AIC** ([Akaike Information Criterion](@sds:def-aic)):
-$$\text{AIC} = -2\,\est{\llik} + 2p$$
-- **BIC** ([Bayesian Information Criterion](@sds:def-bic)):
-$$\text{BIC} = -2\,\est{\llik} + p\log n$$
 
-where $\est{\llik}$ is the maximized [log-likelihood](@sds:def-loglik),
-$p$ is the number of model parameters,
-and $n$ is the sample size.
+  $$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-auto-sel-aic}
+
+- **BIC** ([Bayesian Information Criterion](@sds:def-bic)):
+
+  $$\text{BIC} = -2 \llikf{\evparam} + \nparams \logf{\nobs}$$ {#eq-auto-sel-bic}
+
+Here $\llikf{\evparam}$ is the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik),
+$\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),
+and $\nobs$ is the [number of observations](@sds:def-observation).
 
 Lower values of AIC or BIC indicate a better model.
 With at least 8 [observations](@sds:def-observation), $\logf{\nobs}$ is greater than 2,
@@ -199,6 +202,10 @@ it [ranks linear models in the same order as AIC](@sds:rem-criteria-training-err
 {{< slidebreak >}}
 
 {{< include _subfiles/predictor-selection/_rem-mallows-cp-scales.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-mallows-cp-target.qmd >}}
 
 ## Comparing models for LDL
 
@@ -451,6 +458,16 @@ The [hormone therapy and LDL example](#sec-pred-sel-hers-ldl)
 uses the year 1 value instead.
 
 :::
+
+## Penalties that remove every predictor {#sec-lasso-all-zero}
+
+<!-- No slidebreak here: the heading shares its slide with the thm-lasso-all-zero div. -->
+
+{{< include _subfiles/predictor-selection/_thm-lasso-all-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-lasso-all-zero.qmd >}}
 
 ## Leave-one-out error of a penalized fit {#sec-penalized-leave-one-out}
 

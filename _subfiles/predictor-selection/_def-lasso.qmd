@@ -1,19 +1,19 @@
 :::{#def-lasso}
 #### LASSO estimate
 
-The **LASSO** (Least Absolute Shrinkage and Selection Operator) estimate
-of the coefficients $\vb = \tp{(\beta_1, \dots, \beta_p)}$
-maximizes the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik)
+The **LASSO** (Least Absolute Shrinkage and Selection Operator) [estimate](@sds:def-estimate)
+of the [coefficients](#def-linear-predictor) $\vb = \tp{\paren{\regcoef_1, \dots, \regcoef_p}}$
+[maximizes](@mds:def-maximum) the [log-likelihood](@sds:def-loglik)
 minus an $\lpnorm{1}$ penalty:
 
 $$
-\evb_\lambda \eqdef \arg\max_{\vb} \set{
-\llik(\vb) - \lambda \sum_{j=1}^p \abs{\beta_j}
+\evb_{\regpar} \eqdef \argmax_{\vb} \set{
+\llikf{\vb} - \regpar \sumto{j}{p} \abs{\regcoef_j}
 }
 $$ {#eq-lasso}
 
-where $\lambda \ge 0$ is a
-[tuning parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter).
-The intercept, if any, is not penalized.
+where $\regpar \ge 0$ is a
+[tuning parameter](@sds:def-tuning-parameter).
+The [intercept term](@mds:def-intercept-term), if any, is not penalized.
 
 :::

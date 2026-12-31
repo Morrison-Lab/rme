@@ -1,29 +1,29 @@
 :::{#thm-pois-two-group-mle}
-#### Poisson regression estimates for two groups
+#### The estimated rates of two groups are their crude rates
 
-Suppose we [fit](@sds:def-fitted-model) the [Poisson regression model](#def-poisson-reg)
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+Suppose that we [fit](@sds:def-fitted-model) the [Poisson regression model](#def-poisson-reg)
 $\logf{\rate(\predvar)} = \b_0 + \b_1 \predvar$
 with a single [binary covariate](@sds:def-binary-var) $\predvar \in \cb{0, 1}$
 to [independent](@pds:def-indpt) [observations](@sds:def-observation) $(\outvar_\iobs, \predvar_\iobs, t_\iobs)$, $\iobs = 1, \lds, \nobs$.
 For each group $k \in \cb{0, 1}$,
-let $D_k \eqdef \sum_{\iobs: \predvar_\iobs = k} \outvar_\iobs$
-be the group's [total](@mds:def-summation) [event](@pds:def-event) [count](@sds:def-count),
-and let $T_k \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs$
-be its total [exposure](@pds:def-exposure).
-Suppose that the event counts $D_0$ and $D_1$ and the exposures $T_0$ and $T_1$ are all positive.
-Then the [maximum likelihood estimates](@sds:def-mle)
-of the two [event rates](@pds:def-event-rate) are the groups' crude event rates:
+let $D_k$ [denote](@mcs:def-denotes) the group's [total](@mds:def-summation) [event](@pds:def-event) [count](@sds:def-count),
+and let $T_k$ denote its total [exposure](@pds:def-exposure):
 
 $$
-\erate(0) = \expf{\eb_0} = \frac{D_0}{T_0},
+D_k = \sumover{\iobs:\, \predvar_\iobs = k} \outvar_\iobs
 \qquad
-\erate(1) = \expf{\eb_0 + \eb_1} = \frac{D_1}{T_1}
-$$ {#eq-pois-two-group-rates}
+T_k = \sumover{\iobs:\, \predvar_\iobs = k} t_\iobs
+$$ {#eq-pois-two-group-totals}
 
-so the estimated [rate ratio](#def-rate-ratio-patterns) is the [ratio](@mds:def-ratio) of the crude rates:
+Suppose that the event counts $D_0$ and $D_1$ and the exposures $T_0$ and $T_1$ are all positive.
+Let $\erate(0) = \expf{\eb_0}$ and $\erate(1) = \expf{\eb_0 + \eb_1}$ denote the [maximum likelihood estimates](@sds:def-mle) of the two [event rates](@pds:def-event-rate).
+Each [estimate](@sds:def-estimate) $\erate(k)$ is its group's crude event rate:
 
 $$
-\erateratio(1 : 0) = \expf{\eb_1} = \frac{D_1 / T_1}{D_0 / T_0}
-$$ {#eq-pois-two-group-rr}
+\erate(0) = \frac{D_0}{T_0}
+\qquad
+\erate(1) = \frac{D_1}{T_1}
+$$ {#eq-pois-two-group-rates}
 
 :::

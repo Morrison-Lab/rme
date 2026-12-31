@@ -12,19 +12,31 @@ cox_four_info <- sum(cox_four_means * (1 - cox_four_means))
 
 At the [estimate](@sds:def-estimate) of the [log hazard](#def-loghaz) [ratio](@mds:def-ratio) in @exm-ph-partial-score,
 the [risk-set covariate means](#def-ph-risk-set-mean) are `r sprintf("%.3f", cox_four_means[1])`, `r sprintf("%.3f", cox_four_means[2])`, and `r sprintf("%.3f", cox_four_means[3])`.
-By @thm-ph-partial-hessian and @exm-ph-risk-set-cov:
+According to @thm-ph-partial-hessian, minus the [Hessian](@sds:def-hessian) is the [sum](@mds:def-summation) of the three [risk-set variances](#def-ph-risk-set-cov),
+which @exm-ph-risk-set-cov finds:
 
 $$
 \ba
 -\hess^*(\eb)
-&= `r sprintf("%.3f", cox_four_means[1])` (1 - `r sprintf("%.3f", cox_four_means[1])`) + `r sprintf("%.3f", cox_four_means[2])` (1 - `r sprintf("%.3f", cox_four_means[2])`)
-\\ &\quad + `r sprintf("%.3f", cox_four_means[3])` (1 - `r sprintf("%.3f", cox_four_means[3])`)
+&= \sumto{i}{3} \samplemean{\predvar}{i} \paren{1 - \samplemean{\predvar}{i}} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+\\ &\quad \text{(add the risk-set variances)}
+\\ &\approx `r sprintf("%.3f", cox_four_means[1])` \cdot `r sprintf("%.3f", 1 - cox_four_means[1])`
+ + `r sprintf("%.3f", cox_four_means[2])` \cdot `r sprintf("%.3f", 1 - cox_four_means[2])`
+ + `r sprintf("%.3f", cox_four_means[3])` \cdot `r sprintf("%.3f", 1 - cox_four_means[3])`
+\\ &\quad \text{(substitute the three means)}
 \\ &\approx `r sprintf("%.3f", cox_four_info)`
+\\ &\quad \text{(multiply and add)}
 \ea
 $$ {#eq-cox-four-hessian}
 
 The [estimated standard error](@sds:def-estimated-standard-error) is the [square root](@mds:def-square-root) of the [inverse](@mcs:def-reciprocal) of this number:
-$1/\sqrt{`r sprintf("%.3f", cox_four_info)`} \approx `r sprintf("%.2f", 1 / sqrt(cox_four_info))`$.
+
+$$
+\ese{\eb}
+= \frac{1}{\sqrt{-\hess^*(\eb)}}
+\approx `r sprintf("%.2f", 1 / sqrt(cox_four_info))`
+$$ {#eq-cox-four-se}
+
 The `coxph()` function finds the same estimate and [standard error](@sds:def-SE):
 
 ```{r}

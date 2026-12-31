@@ -10,7 +10,7 @@ The [partial likelihood contribution](#def-ph-partial-lik-contribution) of year 
 
 $$
 \ba
-\Lik^*_i(\vb)
+\Lik^*_i\paren{\vb}
 &= \frac{\red{\hazfactorf{\vx_2}}}{\red{S_i}}
 && \text{(subject 2 fails)}
 \\

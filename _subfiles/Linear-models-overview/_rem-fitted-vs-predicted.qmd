@@ -19,4 +19,13 @@ fitted values tend to be closer to their observed outcomes
 than predicted values are to the outcomes of new observations.
 So the [residuals](#def-resid-fitted) $\outvari - \eoutvar_i$ <!-- check-forward-crossrefs: allow: the Diagnostics for Linear Models chapter defines this term -->
 tend to understate how far off the model's predictions will be for new data.
+
+Suppose that the [noise](@sds:def-noise) terms are [independent](@pds:def-indpt) with the same [variance](@pds:def-variance) $\ss$,
+and let $\leverage{ii}$ be the [leverage](@sds:def-leverage) of observation $i$.
+Two variances show the size of this [difference](@mds:def-signed-difference):
+
+- **Residual of observation $i$:** its variance is $\ss\paren{1 - \leverage{ii}}$,
+  according to @thm-resid-variance. <!-- check-forward-crossrefs: allow: a later page proves this result -->
+- **[Prediction error](@pds:def-prediction-error) for a new observation with the same [covariates](@sds:def-covariate):** its variance is $\ss\paren{1 + \leverage{ii}}$,
+  according to @thm-prediction-error-var. <!-- check-forward-crossrefs: allow: a later page proves this result -->
 :::

@@ -1,0 +1,52 @@
+:::{#prp-aalen-no-covariates}
+#### With no covariates, the Aalen estimator is the Nelson-Aalen estimator
+
+Let an [additive hazards model](#def-additive-haz) have no [covariates](@sds:def-covariate).
+Its only [coefficient](@lads:def-linear-combination) is $\regcoef_0(t)$.
+Let $\ecuhaz(t)$ be the [Nelson-Aalen estimate](#def-na-cuhaz-est) from everyone in the [data](@sds:def-data-set).
+Then the [Aalen estimate](#def-aalen-est) of $B_0(t)$ equals the Nelson-Aalen estimate:
+
+$$
+\est{B}_0(t) = \ecuhaz(t)
+$$ {#eq-aalen-no-covariates}
+:::
+
+::: proof
+Let $d_i$ [denote](@mcs:def-denotes) the [number of events](@sds:def-count) at time $t_i$.
+With no [covariates](@sds:def-covariate),
+the [design matrix](@sds:def-design-matrix) $\mX_i$ is one [column of 1s](@lads:def-matrix-column),
+$\vone$, with $r_i$ entries.
+
+First, we find the two products in @eq-aalen-est:
+
+- The [dot product](@lads:def-dot-product) of this [column](@lads:def-matrix-column) with itself adds up $r_i$ ones:
+
+  $$
+  \tprod{\vone}{\vone} = r_i
+  $$ {#eq-aalen-no-covariates-ones}
+
+- The dot product of this column with $\vd_i$ adds up the event indicators, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+  which counts the events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+
+  $$
+  \tprod{\vone}{\vd_i} = d_i
+  $$ {#eq-aalen-no-covariates-events}
+
+Next, we substitute @eq-aalen-no-covariates-ones and @eq-aalen-no-covariates-events into @eq-aalen-est:
+
+$$
+\ba
+\est{B}_0(t)
+&= \sumover{i:\, t_i \le t} \inv{\tprod{\vone}{\vone}} \tprod{\vone}{\vd_i}
+\\ &\quad \text{(Aalen estimator)}
+\\ &= \sumover{i:\, t_i \le t} \frac{1}{r_i} \tprod{\vone}{\vd_i}
+\\ &\quad \text{(product of the 1s)}
+\\ &= \sumover{i:\, t_i \le t} \frac{1}{r_i} d_i
+\\ &\quad \text{(count of the events)}
+\\ &= \sumover{i:\, t_i \le t} \frac{d_i}{r_i}
+\\ &\quad \text{(multiply the fraction)}
+\\ &= \ecuhaz(t)
+\\ &\quad \text{(Nelson-Aalen estimator)}
+\ea
+$$ {#eq-aalen-no-covariates-sum}
+:::

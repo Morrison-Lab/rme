@@ -36,7 +36,7 @@ $$
 \\ &= \frac{1-\prob + \prob}{\sqf{1-\prob}}
 \\ &\quad \text{(add the fractions)}
 \\ &= \frac{1}{\sqf{1-\prob}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} {-\prob} + \prob = 0 \text{)}
 \ea
 $$ {#eq-prf-deriv-odds}
 

@@ -1,7 +1,7 @@
 ## Distributions of Time-to-Event Data  {.smaller}
 
 -   The distribution of event times is asymmetric and can be long-tailed,
-and starts at 0 (that is, $P(T<0) = 0$).
+and starts at 0 (that is, $\Prf{T < 0} = 0$).
 -   The base distribution is not [normal](@pds:def-normal), but [exponential](@pds:def-exponential).
 -   There are usually **censored** observations, which are ones in which
 the failure time is not observed.

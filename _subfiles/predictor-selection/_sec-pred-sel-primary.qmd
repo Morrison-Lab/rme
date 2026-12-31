@@ -19,7 +19,7 @@ At each step:
 4. Among those candidates,
    drop the covariate
    that gives the largest reduction
-   in the exposure coefficient's [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+   in the exposure coefficient's [standard error](@sds:def-SE).
 5. Repeat until no remaining covariate can be dropped
    without either
    exceeding the 10% threshold
@@ -136,29 +136,11 @@ is always the Type A coefficient in the original full model.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary_callout-collinearity.qmd >}}
 
-## Example: backward selection for CHD confounders {#sec-pred-sel-backward-hers}
+## Backward selection in a randomized trial {#sec-pred-sel-backward-hers}
 
-In the HERS data, we can use backward selection
-to identify which baseline covariates confound
-the effect of hormone therapy on LDL.
-Since HT was randomized in HERS,
-adjustment is needed for precision, not confounding;
-but this toy example illustrates the procedure.
+<!-- No slidebreak here: the heading shares its slide with the exm-backward-selection-hers div. -->
 
-```{r}
-#| label: backward-sel-ldl-hers
-
-full_model <- lm(
-  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
-  data = hers_ldl
-)
-
-# Backward selection using AIC
-back_model <- MASS::stepAIC(full_model, direction = "backward", trace = FALSE)
-summary(back_model)
-```
-
-{{< include _subfiles/predictor-selection/_sec-pred-sel-primary_notes-backward.qmd >}}
+{{< include _subfiles/predictor-selection/_exm-backward-selection-hers.qmd >}}
 
 ## Interactions with the primary predictor {#sec-pred-sel-interactions}
 
@@ -173,36 +155,6 @@ strengthens credibility.
 
 ## Randomized experiments {#sec-pred-sel-rct}
 
-In randomized trials, participants are allocated to treatment randomly,
-so the treatment indicator is by design [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated)
-with pre-treatment covariates in expectation.
-[Confounding](causal-inference.qmd#def-confounding-obs) adjustment is therefore **not required** for causal inference.
-
-However, there are several reasons to include covariates
-in trial analyses:
-
-1. **Improving precision** ([continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)).
-   Adjusting for strong predictors of the outcome
-   reduces residual variance and tightens the treatment effect estimate.
-   Because treatment is uncorrelated with the covariates by randomization,
-   [variance inflation](#sec-pred-sel-vif) is negligible.
-   Later on this page,
-   @cor-adjustment-precision states exactly when the [standard error](@sds:def-SE) becomes smaller. <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later -->
-
-2. **De-attenuation** (binary and survival outcomes).
-   In logistic and [Cox models](proportional-hazards-models.qmd#def-ph-model),
-   omitting important predictors attenuates the treatment effect estimate.
-   Adjusting for them moves the estimate closer to the true subject-specific effect.
-
-3. **Accounting for stratified designs**.
-   In stratified or cluster-randomized trials,
-   including stratification variables in the model
-   yields correct [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value).
-
-4. **Correcting for chance imbalances**.
-   In small trials, randomization may leave residual imbalance
-   in important prognostic covariates.
-   Adjusted analyses demonstrate that the main inference
-   is not materially affected by any such imbalance.
+{{< include _subfiles/predictor-selection/_sec-pred-sel-randomized.qmd >}}
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary_callout-prespecify.qmd >}}

@@ -6,7 +6,7 @@
 Continue @exm-ph-single-subj-fail.
 The [interval](@mcs:def-interval) that starts at year 4 contributes two factors to @eq-ph-factored-lik:
 
-- The kept factor is $\Lik^*_i(\vb) = 1/3$ (from @exm-ph-which-subject).
+- The kept factor is $\Lik^*_i\paren{\vb} = 1/3$ (from @exm-ph-which-subject).
 - The dropped factor is about 0.30 (from @exm-ph-whether-failure).
 
 Their product is about 0.10,

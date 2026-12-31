@@ -7,7 +7,7 @@ from 919 houses in 85 Minnesota counties.
 We use the copy of these data distributed with the `rstanarm` R package
 [@goodrich2024rstanarm]:
 
-- `log_radon`: [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the radon measurement in the house;
+- `log_radon`: [natural log](@mds:def-natural-log) of the radon measurement in the house;
 - `floor`: `0` if the measurement was taken in the basement, `1` if on the first floor;
 - `county`: the county the house is in;
 - `log_uranium`: natural log of the county-level soil uranium measurement.

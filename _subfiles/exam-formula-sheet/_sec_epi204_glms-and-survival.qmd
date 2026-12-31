@@ -1,10 +1,20 @@
 {{< include _subfiles/Intro-to-GLMs/_sec_glm_structure_brief.qmd >}}
 
-$$\eqGLMRatio$$
+The [odds ratio](#def-OR) comparing [covariate patterns](@sds:def-covariate-pattern) $\vx$ and $\vxs$ in a [logistic regression model](#def-logistic-regression) is:
+
+$$
+\orf{\vx, \vxs} = \expf{\dprod{\diffvx}{\vb}}
+$$ {#eq-formula-logistic-or}
 
 ## Estimates of odds ratios from 2x2 contingency tables
 
-$$\eth =\frac{ad}{bc}$$
+Let $\cella$ and $\cellb$ be the [counts](@sds:def-count) of [exposed](@pds:def-exposure) people with and without the [event](@pds:def-event),
+and let $\cellc$ and $\celld$ be the same counts for unexposed people.
+The [estimated](@sds:def-estimate) [odds ratio](#def-OR) is:
+
+$$
+\eror = \frac{\cella \celld}{\cellb \cellc}
+$$ {#eq-formula-2x2-or}
 
 <!-- ### Logistic model interpretation -->
 
@@ -34,12 +44,12 @@ $$\eth =\frac{ad}{bc}$$
 
 $$
 \ba
-\p(Y=y,D=d)
-&= [\pdf_T(y)]^{d} [\surv_T(y)]^{1-d}
+\Lik_T(\outvar, d)
+&= \pdf_T(\outvar)^d \cd \surv_T(\outvar)^{1-d}
 \\
-&= [\haz_T(y)]^{d} [\surv_T(y)]
+&= \surv_T(\outvar) \cd \haz_T(\outvar)^d
 \ea
-$$
+$$ {#eq-formula-surv-lik}
 
 ### Nonparametric time-to-event distribution estimators
 

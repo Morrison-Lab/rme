@@ -1,0 +1,42 @@
+::: {#exm-tiny-slope}
+#### A statistically significant but negligible slope
+
+<!-- no-figure: the slope is too small to see in a plot of the data -->
+
+We [simulate](@sds:def-simulation-study) $\nobs = 10^6$ [observations](@sds:def-observation) from this model:
+
+$$
+\ba
+\Predvar_i &\sim \dNf{0, 1}
+\\
+\Outvar_i \given \Predvar_i &\sim \dNf{0.01 \Predvar_i, 1} % <!-- check-hardcoded-values: allow: the model states the slope that the code simulates -->
+\ea
+$$ {#eq-tiny-slope-model}
+
+So the true [slope](@sds:def-slr-slope) is $\coef{1} = 0.01$. <!-- check-hardcoded-values: allow: the model states the slope that the code simulates -->
+A one-unit increase in $\Predvar$ is one [standard deviation](@pds:def-sd) of $\Predvar$.
+It changes the [mean](@pds:def-expectation) of $\Outvar$ by 0.01 standard deviations of the [noise](@sds:def-noise). <!-- check-hardcoded-values: allow: the model states the slope that the code simulates -->
+
+```{r}
+#| label: tiny-slope-sim
+set.seed(571)
+n_sim <- 1e6
+beta1_true <- 0.01
+x_sim <- rnorm(n_sim)
+y_sim <- rnorm(n_sim, mean = beta1_true * x_sim, sd = 1)
+lm_tiny <- lm(y_sim ~ x_sim)
+tiny_coef <- summary(lm_tiny)$coefficients["x_sim", ]
+tiny_ci <- confint(lm_tiny)["x_sim", ]
+tiny_r2 <- summary(lm_tiny)$r.squared
+```
+
+The estimated slope is `r signif(tiny_coef["Estimate"], 3)`
+(standard error `r signif(tiny_coef["Std. Error"], 2)`),
+with a 95% [confidence interval](@sds:def-confidence-interval) of
+(`r signif(tiny_ci[1], 3)`, `r signif(tiny_ci[2], 3)`)
+and $p =$ `r format.pval(tiny_coef["Pr(>|t|)"], digits = 2)`.
+We reject the [null hypothesis](@sds:def-null-hypothesis) $H_0: \coef{1} = 0$,
+yet the model explains `r signif(100 * tiny_r2, 2)`% of the [variance](@pds:def-variance) of $\Outvar$.
+The confidence interval tells the same story:
+it excludes zero, and every value in it is tiny.
+:::

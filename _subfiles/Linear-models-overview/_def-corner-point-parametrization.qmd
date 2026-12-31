@@ -12,7 +12,7 @@ With level 1 as the reference level
 
 $$
 \condE{\Outvar}{\Predvar = k}
-= \coef{0} + \sum_{j=2}^{K} \coef{j} \indicp{k = j}
+= \coef{0} + \sumfrom{j}{2}{K} \coef{j} \indicp{k = j}
 $$ {#eq-corner-point-parametrization}
 
 :::

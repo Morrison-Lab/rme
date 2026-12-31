@@ -71,7 +71,7 @@ The [sum](@mds:def-summation) in @eq-var-est-surv is:
 <!-- check-tautological-equations: allow -->
 $$
 \ba
-\sum_{t_i \le `r first_two$time[2]`}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\sumover{t_i \le `r first_two$time[2]`}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 &= \frac{`r first_two$d[1]`}{`r first_two$r[1]` \cdot `r first_two$r[1] - first_two$d[1]`}
 + \frac{`r first_two$d[2]`}{`r first_two$r[2]` \cdot `r first_two$r[2] - first_two$d[2]`}
 && \text{(substitute the counts)}

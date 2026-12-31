@@ -1,11 +1,21 @@
 :::{#sol-prac-exp-mle-oinf-at-mle .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
 
-The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) from @sol-prac-exp-mle-oinf, evaluated at $\hat\pmean_{ML} = \bar{x}$ from @sol-prac-exp-mle-mle is
+We evaluate the [observed information](@sds:def-oinf) from @sol-prac-exp-mle-oinf
+at $\emean_{\text{ML}} = \rvarbar$ from @sol-prac-exp-mle-mle:
 
 $$
-I(\hat\pmean_{ML}; \vx) = \frac{2n\bar{x}}{\bar{x}^3} - \frac{n}{\bar{x}^2}
-= \frac{2n}{\bar{x}^2} - \frac{n}{\bar{x}^2}
-= \frac{n}{\bar{x}^2}
-$$
+\ba
+\oinff{\emean_{\text{ML}}; \vx}
+&= \frac{2 \nobs \rvarbar}{\rvarbar^3} - \frac{\nobs}{\rvarbar^2}
+&& \text{(substitute } \pmean = \rvarbar \text{)}
+\\
+&= \frac{2 \nobs}{\rvarbar^2} - \frac{\nobs}{\rvarbar^2}
+&& \text{(divide top and bottom by } \rvarbar \text{)}
+\\
+&= \frac{\nobs}{\rvarbar^2}
+&& \text{(subtract)}
+\ea
+$$ {#eq-prac-exp-mle-oinf-at-mle}
 
 :::

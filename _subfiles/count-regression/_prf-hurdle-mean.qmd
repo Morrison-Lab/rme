@@ -9,15 +9,15 @@ $$
 \ba
 \Ef{\Outvar}
 &= \Prf{\Outvar > 0} \, \mean_+ + \Prf{\Outvar = 0} \, \condE{\Outvar}{\Outvar = 0}
-&& \text{(total expectation)} \\
+\\ &\quad \text{(total expectation)} \\
 &= \Prf{\Outvar > 0} \, \mean_+ + \Prf{\Outvar = 0} \cdot 0
-&& \text{(} \Outvar = 0 \text{)} \\
+\\ &\quad \text{(} \Outvar = 0 \text{)} \\
 &= \Prf{\Outvar > 0} \, \mean_+
-&& \text{(drop the zero)} \\
+\\ &\quad \text{(drop the zero)} \\
 &= \probs_+ \, \mean_+
-&& \text{(first part)} \\
+\\ &\quad \text{(first part)} \\
 &= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}}
-&& \text{(second part, } \mean_+ \text{ is the truncated Poisson mean)}
+\\ &\quad \text{(second part, } \mean_+ \text{ is the truncated Poisson mean)}
 \ea
 $$ {#eq-hurdle-mean-proof}
 

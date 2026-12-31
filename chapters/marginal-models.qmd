@@ -1,0 +1,137 @@
+---
+title: "Marginal Models and Generalized Estimating Equations"
+subtitle: "Models for the average over a population of clusters"
+format:
+  html: default
+  revealjs:
+    output-file: marginal-models-slides.html
+  pdf:
+    output-file: marginal-models-handout.pdf
+  docx:
+    output-file: marginal-models-handout.docx
+
+---
+
+{{< include shared-config.qmd >}}
+
+```{r}
+#| label: setup-marginal-models
+#| include: false
+library(lme4)
+cbpp_glmer <- glmer(
+  cbind(incidence, size - incidence) ~ period + (1 | herd),
+  family = binomial,
+  data = cbpp
+)
+```
+
+The [coefficients](#def-linear-predictor) of a [mixed-effects](#def-mixed-model) [logistic model](#def-logistic-regression) compare [outcomes](#def-outcome) within one group.
+Some questions are about the whole [population](@sds:def-population) instead,
+such as how much an intervention would reduce the average [risk](#def-risk-epi) across all herds.
+
+::: {.callout-note collapse="true" title="Prerequisites"}
+From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
+
+- [mixed models](#def-mixed-model) and their [random effects](#def-random-effect)
+- the [cattle data](#exm-cbpp),
+  which every example on this page uses
+:::
+
+# Marginal models
+
+{{< include _subfiles/gee/_def-marginal-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-marginal-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_lem-averaged-logit-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-averaged-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-averaged-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-averaged-toward-half.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-averaged-toward-half.qmd >}}
+
+# Working correlation
+
+{{< include _subfiles/gee/_def-working-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-working-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-exchangeable-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-exchangeable-correlation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-working-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-working-covariance.qmd >}}
+
+# Generalized estimating equations {#sec-gee}
+
+{{< include _subfiles/gee/_def-gee.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-gee-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-gee-independence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-independence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-robust.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-row-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-row-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_rem-gee-packages.qmd >}}
+
+{{< include _subfiles/gee/_tbl-gee-packages.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-c-statistic}
+#### The C-statistic of a model with age alone
+
+<!-- no-figure: the example computes one number from three other counts -->
+
+```{r}
+#| label: c-statistic-wcgs
+#| code-fold: true
+wcgs_age_fit <- glm(
+  chd69 == 1 ~ age,
+  family = "binomial",
+  data = rmb::wcgs
+)
+stopifnot(wcgs_age_fit$converged)
+# Rounding keeps men of the same age tied on every computer.
+age_probs <- fitted(wcgs_age_fit) |> round(digits = 10)
+had_chd <- rmb::wcgs$chd69 == 1
+pair_gaps <- outer(age_probs[had_chd], age_probs[!had_chd], "-")
+n_pairs <- length(pair_gaps)
+n_larger <- sum(pair_gaps > 0)
+n_equal <- sum(pair_gaps == 0)
+age_gaps <- outer(
+  rmb::wcgs$age[had_chd],
+  rmb::wcgs$age[!had_chd],
+  "-"
+)
+stopifnot(n_equal == sum(age_gaps == 0))
+c_age <- (n_larger + n_equal / 2) / n_pairs
+pair_counts <- c(pairs = n_pairs, larger = n_larger, equal = n_equal)
+pair_counts
+```
+
+[Fit](@sds:def-fitted-model) a [logistic regression model](#def-logistic-regression) for coronary heart disease (CHD) in the WCGS [data](@sds:def-data-set),
+with age as its only [predictor](#def-predictors).
+Of the men in the study,
+$\nobs_1 = `r sum(had_chd)`$ had a CHD [event](#def-outcome-event)
+and $\nobs_0 = `r format(sum(!had_chd), big.mark = "{,}")`$ did not.
+
+To [estimate](@sds:def-estimate) the [C-statistic](#def-c-statistic),
+compare each man $i$ who had an event with each man $j$ who did not,
+and [average](@lads:def-weighted-average) over all $\nobs_1 \nobs_0$ [pairs](@mcs:def-ordered-pair):
+
+$$
+\est{C}
+= \frac{1}{\nobs_1 \nobs_0}
+\sumover{i:\, \outvar_i = 1} \sumover{j:\, \outvar_j = 0}
+\paren{\indicp{\eprob_i > \eprob_j} + \frac{1}{2} \indicp{\eprob_i = \eprob_j}}
+$$ {#eq-c-statistic-estimate}
+
+- There are `r format(n_pairs, big.mark = ",")` pairs.
+- The man with the event has the larger [predicted probability](@sds:def-predicted-probability) in `r format(n_larger, big.mark = ",")` pairs.
+- The two men have the same age in `r format(n_equal, big.mark = ",")` pairs,
+  and so the same predicted probability.
+
+The [estimated](@sds:def-estimate) C-statistic is `r sprintf("%.3f", c_age)`.
+
+:::

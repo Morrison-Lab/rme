@@ -1,8 +1,10 @@
 :::{#def-cooks-distance}
 #### Cook's distance
 
-For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters,
-the **Cook's distance** for observation $i$ is
+<!-- local-definition-ok: this is the least-squares form; def-cooks-distance-glm is the form for generalized linear models -->
+
+For [ordinary least squares](@sds:def-ols) with $p$ parameters,
+the **Cook's distance** for [observation](@sds:def-observation) $i$ is [@wikipedia_cook_s_distance]
 
 $$
 D_i

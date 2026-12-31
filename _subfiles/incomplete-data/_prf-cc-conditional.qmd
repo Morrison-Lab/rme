@@ -8,7 +8,7 @@ $$
 \\ &= \frac{\condp{\Outvar = \outvar}{\Predvar = \predvar} \, \condPr{C = 1}{\Predvar = \predvar}}{\condPr{C = 1}{\Predvar = \predvar}}
 \\ &\quad \text{(conditional independence)}
 \\ &= \condp{\Outvar = \outvar}{\Predvar = \predvar}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(divide top and bottom by } \condPr{C = 1}{\Predvar = \predvar} \text{)}
 \ea
 $$ {#eq-cc-conditional-steps}
 

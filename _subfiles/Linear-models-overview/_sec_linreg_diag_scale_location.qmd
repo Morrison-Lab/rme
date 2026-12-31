@@ -15,21 +15,24 @@
 Unlike the residuals-versus-fitted plot (@fig-bw_lm2-resid-vs-fitted),
 the blue line in a scale-location plot doesn't need to be near 0,
 but it should be flat.
-If the standardized residuals have a standard [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
-the line should sit near $\E{\sqrt{\abs{Z}}} \approx 0.82$,
-where $Z \sim \ndist{0,1}$:
+How high it should be depends on the [distribution](@pds:def-distribution) of the [standardized residuals](#def-stred).
 
-```{r}
-#| code-fold: false
-gamma(3 / 4) * 2^(1 / 4) / sqrt(pi)
-```
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-mean-root-abs-gaussian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-mean-root-abs-gaussian.qmd >}}
+
+{{< slidebreak >}}
 
 If the line trends upward or downward,
-the residual variance $\sigma^2$ might not be constant.
+the [residual variance](@lds:def-residual-variance) $\resvar$ might not be constant.
 In a residuals-versus-fitted plot,
-the same problem shows up as a funnel shape;
-transforming the outcome $Y$
-(for example, with $\log{Y}$ or $\sqrt{Y}$)
+the same problem shows up as a funnel shape.
+Transforming the [outcome](#def-outcome) $\Outvar$
+(for example, with $\logf{\Outvar}$ or $\sqrt{\Outvar}$)
 or using a model that allows non-constant variance
 can help [@james2021islr2e, Section 3.3.3].
 

@@ -25,7 +25,7 @@ $$
 && \text{(log undoes the exponential)}
 \\
 &= (\lambda t)^p
-&& \text{(cancel the signs)}
+&& \text{(multiply the two minus signs)}
 \ea
 $$ {#eq-prf-weibull-cuhaz}
 

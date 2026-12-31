@@ -1,10 +1,9 @@
 :::{#thm-pois-two-group-se}
-#### Standard error of a two-group log rate ratio
+#### The standard error of a two-group log rate ratio depends only on the event counts
 
 Under the conditions of @thm-pois-two-group-mle,
-the standard error of $\eb_1$ estimated from the inverse of the
-[observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf)
-at $\evb$ is
+let $\ese{\eb_1}$ [denote](@mcs:def-denotes) the [estimated standard error](@sds:def-estimated-standard-error) of $\eb_1$ from the [inverse](@lads:def-matrix-inverse) of the [observed information matrix](@sds:def-oinf) at $\evb$.
+Its [square](@mds:def-square) is the [sum](@mds:def-summation) of the [reciprocals](@mcs:def-reciprocal) of the two [event](@pds:def-event) [counts](@sds:def-count):
 
 $$
 \ese{\eb_1} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
@@ -13,86 +12,113 @@ $$ {#eq-pois-two-group-se}
 :::
 
 ::: proof
-The observed information matrix is the negative Hessian of $\llik$,
-so by @eq-pois-two-group-hessian,
-evaluated at $\evb$:
+First, we find the [observed information matrix](@sds:def-oinf),
+which is the [Hessian](@vcods:def-hessian) in @eq-pois-two-group-hessian with the opposite sign.
+At $\evb$, it is:
 
 $$
-\underbrace{\oinff{\evb}}_{2 \times 2}
-= \underbrace{\begin{bmatrix}
+\dims{\oinff{\evb}}{2 \times 2}
+= \dims{\begin{bmatrix}
 \emean_{\cdot 0} + \emean_{\cdot 1} & \emean_{\cdot 1} \\
 \emean_{\cdot 1} & \emean_{\cdot 1}
-\end{bmatrix}}_{2 \times 2}
+\end{bmatrix}}{2 \times 2}
 $$ {#eq-pois-two-group-oinf}
 
-where $\emean_{\cdot k} \eqdef \sum_{\iobs: \predvar_\iobs = k} t_\iobs \erate(k)$
-is group $k$'s total fitted count.
-By @thm-pois-two-group-mle,
-each group's total fitted count equals its observed count:
+Here $\emean_{\cdot k}$ is the [total](@mds:def-summation) [fitted](@sds:def-fitted-model) [count](@sds:def-count) of group $k$.
+It equals the group's [observed](@pds:def-realization) count $D_k$,
+because the fitted [rate](@mds:def-rate) is the crude rate $D_k / T_k$ according to @thm-pois-two-group-mle:
 
 $$
 \ba
 \emean_{\cdot k}
-&= \erate(k) \sum_{\iobs: \predvar_\iobs = k} t_\iobs
+&= \sumover{\iobs:\, \predvar_\iobs = k} t_\iobs \erate(k)
+&& \text{(add the fitted counts)} \\
+&= \erate(k) \sumover{\iobs:\, \predvar_\iobs = k} t_\iobs
 && \text{(factor out the common rate)} \\
+&= \erate(k) \cdot T_k
+&& \text{(definition of } T_k \text{)} \\
 &= \frac{D_k}{T_k} \cdot T_k
-&& \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
+&& \text{(fitted rate equals crude rate)} \\
 &= D_k
-&& \text{(cancel } T_k \text{)}
+&& \text{(simplify the fraction)}
 \ea
 $$ {#eq-pois-two-group-fitted-count}
 
-so
+The [observed information matrix](@sds:def-oinf) in terms of the [event](@pds:def-event) counts is:
 
 $$
-\underbrace{\oinff{\evb}}_{2 \times 2}
-= \underbrace{\begin{bmatrix}
+\dims{\oinff{\evb}}{2 \times 2}
+= \dims{\begin{bmatrix}
 D_0 + D_1 & D_1 \\
 D_1 & D_1
-\end{bmatrix}}_{2 \times 2}
+\end{bmatrix}}{2 \times 2}
 $$ {#eq-pois-two-group-oinf-counts}
 
-Its determinant is
+Next, we show that its [inverse](@lads:def-matrix-inverse) is:
+
+$$
+\dims{\inv{\oinff{\evb}}}{2 \times 2}
+= \frac{1}{D_0 D_1}
+\dims{\begin{bmatrix}
+D_1 & -D_1 \\
+-D_1 & D_0 + D_1
+\end{bmatrix}}{2 \times 2}
+$$ {#eq-pois-two-group-oinf-inverse}
+
+The [product](@lads:def-matrix-mult) of the two [matrices](@lads:def-matrix) is the [identity matrix](@lads:def-identity-matrix):
 
 $$
 \ba
-\det \oinff{\evb}
-&= (D_0 + D_1) D_1 - D_1^2
-&& \text{(} 2 \times 2 \text{ determinant formula)} \\
-&= D_0 D_1 + D_1^2 - D_1^2
-&& \text{(distribute)} \\
-&= D_0 D_1
-&& \text{(cancel)}
-\ea
-$$ {#eq-pois-two-group-oinf-det}
-
-and the $2 \times 2$ inverse formula
-$\inv{\begin{bmatrix} a & b \\ c & d \end{bmatrix}}
-= \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
-gives
-
-$$
-\underbrace{\inv{\oinff{\evb}}}_{2 \times 2}
-= \frac{1}{D_0 D_1}
-\underbrace{\begin{bmatrix}
+&\begin{bmatrix}
+D_0 + D_1 & D_1 \\
+D_1 & D_1
+\end{bmatrix}
+\cdot \frac{1}{D_0 D_1}
+\begin{bmatrix}
 D_1 & -D_1 \\
 -D_1 & D_0 + D_1
-\end{bmatrix}}_{2 \times 2}
-$$ {#eq-pois-two-group-oinf-inverse}
+\end{bmatrix}
+\\ &= \frac{1}{D_0 D_1}
+\begin{bmatrix}
+(D_0 + D_1) D_1 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+D_1^2 - D_1^2 & -D_1^2 + D_1 (D_0 + D_1)
+\end{bmatrix}
+\\ &\quad \text{(multiply the matrices)}
+\\ &= \frac{1}{D_0 D_1}
+\begin{bmatrix}
+D_0 D_1 + D_1^2 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+D_1^2 - D_1^2 & -D_1^2 + D_1 D_0 + D_1^2
+\end{bmatrix}
+\\ &\quad \text{(distribute on the diagonal)}
+\\ &= \frac{1}{D_0 D_1}
+\begin{bmatrix}
+D_0 D_1 & 0 \\
+0 & D_0 D_1
+\end{bmatrix}
+\\ &\quad \text{(subtract equal terms)}
+\\ &= \begin{bmatrix}
+1 & 0 \\
+0 & 1
+\end{bmatrix}
+\\ &\quad \text{(divide each entry by } D_0 D_1 > 0 \text{)}
+\ea
+$$ {#eq-pois-two-group-oinf-check}
 
-The estimated variance of $\eb_1$ is the lower-right entry:
+Finally, the [estimated](@sds:def-estimate) [variance](@pds:def-variance) of $\eb_1$ is the lower-right entry of the inverse:
 
 $$
 \ba
 \ese{\eb_1}^2
 &= \frac{D_0 + D_1}{D_0 D_1}
-&& \text{(lower-right entry of the inverse)} \\
+\\ &\quad \text{(lower-right entry)} \\
 &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
-&& \text{(distribute the division over the sum in the numerator)} \\
+\\ &\quad \text{(split the fraction)} \\
 &= \frac{1}{D_1} + \frac{1}{D_0}
-&& \text{(cancel)}
+\\ &\quad \text{(simplify each fraction)} \\
+&= \frac{1}{D_0} + \frac{1}{D_1}
+\\ &\quad \text{(swap the two terms)}
 \ea
 $$ {#eq-pois-two-group-var}
 
-Taking the square root gives @eq-pois-two-group-se.
+The [square root](@mds:def-square-root) of this variance is @eq-pois-two-group-se.
 :::

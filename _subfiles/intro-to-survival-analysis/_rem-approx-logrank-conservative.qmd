@@ -1,0 +1,10 @@
+:::{#rem-approx-logrank-conservative}
+#### The approximate log-rank statistic rejects less often
+
+A smaller [statistic](@sds:def-statistic) has a larger [p-value](@sds:def-p-value).
+So with two groups,
+the [approximate log-rank statistic](#def-approx-logrank) never rejects the [null hypothesis](@sds:def-null-hypothesis)
+when the [log-rank test](#def-logrank-test) does not.
+@peto1973conservatism proved that the approximation is conservative in this sense. <!-- check-term-links: allow: it describes a test that rejects less often, not a confidence interval -->
+
+:::

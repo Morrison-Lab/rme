@@ -1,0 +1,27 @@
+:::{#exm-single-imputation-variance}
+#### The spread that single imputation loses in the HERS data
+
+<!-- no-figure: the example compares three numbers, which its table shows -->
+
+@exm-single-imputation [imputes](#def-imputation) the hidden year 1 LDL values by their [predicted values](#def-predicted-value).
+Those [predictions](@pds:def-prediction) [estimate](@sds:def-estimate) the [conditional means](@pds:def-cond-expectation) in @thm-single-imputation-variance.
+
+{{< include _subfiles/incomplete-data/_tbl-single-imputation-variance.qmd >}}
+
+We know the hidden values here,
+so the [average](@sds:def-sample-mean) of their [squared prediction errors](@lds:def-squared-prediction-error) estimates the mean [conditional variance](@pds:def-cond-variance) among them:
+`r sprintf("%.0f", hidden_variance)`.
+Of the `r n_women_sim` women, `r n_women_hidden` have a hidden value.
+@eq-single-imputation-variance, with the [sample variance](@sds:def-sample-variance) of all the values in place of $\Var{\Outvar}$,
+gives the third [standard deviation](@sds:def-sample-sd) in @tbl-single-imputation-variance.
+That value is within `r sprintf("%.1f", sd_gap)` mg/dL of the second one,
+which comes from the completed [data](@sds:def-data-set).
+
+In this example, the recorded values alone understate how much [variance](@pds:def-variance) is lost.
+Their average squared prediction error is only `r sprintf("%.0f", recorded_variance)`.
+Women with a baseline LDL above the [median](@sds:def-sample-median) are hidden more often, <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+and their year 1 values are more variable:
+their average squared prediction error is `r sprintf("%.0f", high_variance)`,
+compared with `r sprintf("%.0f", low_variance)` for the other women.
+
+:::

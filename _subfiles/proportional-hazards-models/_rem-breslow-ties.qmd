@@ -7,8 +7,8 @@ and nobody left the [risk set](#def-risk-set) between them:
 
 $$
 \Lik^*_{\text{Breslow}}(\vb) =
-\prodto{i}{K} \prod_{j \in D_i}
-\frac{\red{\hazfactor(\vx_j)}}{\red{S_i}}
+\prodto{i}{K} \prodover{j \in D_i}
+\frac{\red{\hazfactorf{\vx_j}}}{\red{S_i}}
 $$ {#eq-breslow-ties-factors}
 
 :::

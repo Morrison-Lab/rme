@@ -1,0 +1,11 @@
+::: {.callout-note}
+## Why backward selection is preferred
+
+Backward selection begins with the full set of candidates,
+so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables ---
+groups of variables that appear unimportant individually
+but are jointly important.
+Forward and stepwise selection will only include such sets
+if at least one member passes the inclusion criterion on its own
+[@vittinghoff2e, p. 424].
+:::

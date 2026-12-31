@@ -14,7 +14,7 @@ while the subject is [at risk](#def-number-at-risk)
 $$
 \dims{\vec{r}^U_j}{p \times 1} \eqdef
 \delta_j \dims{\devof{\vx_j}{\samplemean{\vx}{i(j)}}}{p \times 1}
-- \sum_{i : t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \dims{\devof{\vx_j}{\samplemean{\vx}{i}}}{p \times 1}
+- \sumover{i:\, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \dims{\devof{\vx_j}{\samplemean{\vx}{i}}}{p \times 1}
 $$ {#eq-score-residual}
 
 Here

@@ -23,10 +23,10 @@ $$
 \ba
 \condhaz{\tau}{\vx_j}
 &= \lim_{\Delta t \to 0} \frac{\condPr{T_j \in [\tau,\, \tau + \Delta t)}{T_j \ge \tau}}{\Delta t}
-&& \text{(hazard as a limit)}
+\\ &\quad \text{(hazard as a limit)}
 \\
 &= \lim_{\Delta t \to 0} \frac{q_j(\tau)}{\Delta t}
-&& \text{(non-informative censoring)}
+\\ &\quad \text{(non-informative censoring)}
 \ea
 $$ {#eq-hazard-limit-interval-fail}
 

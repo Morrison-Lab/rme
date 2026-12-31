@@ -15,7 +15,7 @@ $$
 \\ &\quad \text{(take $\ss$ out of the square root)}
 \\
 &= \frac{-\leverage{ij}}{\sqrt{\paren{1 - \leverage{ii}} \paren{1 - \leverage{jj}}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-\\ &\quad \text{(cancel $\ss$)}
+\\ &\quad \text{(divide top and bottom by } \ss \text{)}
 \ea
 $$ {#eq-prf-resid-corr}
 

@@ -1,0 +1,17 @@
+:::{#def-testimation-bias}
+#### Testimation bias
+
+<!-- wiktionary-link: no-entry: testimation bias -->
+Let $\eparam$ be an [estimator](@sds:def-estimator) of $\param$.
+Suppose that an [estimate](@sds:def-estimate) $\eparam$ is reported
+only if it is greater than a chosen number $c$.
+A [hypothesis test](@sds:sec-hypothesis-tests) that decides which [predictors](#def-predictors) stay in a model is such a rule.
+The **testimation bias** is the [bias](@sds:def-bias) among the reported estimates.
+It is their [conditional mean](@pds:def-cond-expectation) $\condE{\eparam}{\eparam > c}$ minus $\param$:
+
+$$
+\bias{\eparam \given \eparam > c} \eqdef \condE{\eparam}{\eparam > c} - \param
+$$ {#eq-testimation-bias}
+
+[@vittinghoff2e, p. 426].
+:::

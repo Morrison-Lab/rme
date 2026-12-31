@@ -4,5 +4,6 @@
 Adjusted analyses in clinical trials should ideally be
 **pre-specified in the study protocol**,
 to prevent post-hoc selection of covariates
-that minimize the treatment effect p-value.
+that [minimize](@mds:def-minimum) the [treatment](@pds:def-exposure) effect [p-value](@sds:def-p-value)
+[@vittinghoff2e, p. 417].
 :::

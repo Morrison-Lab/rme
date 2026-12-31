@@ -4,6 +4,8 @@ Describe the similarities and differences between the graphs of the KM and NA su
 
 :::{#sol-compare-km-na .solution}
 
-The curves are very similar for this data set, with the KM curve returning slightly lower estimates of survival.
+The two curves are very similar for this [data set](@sds:def-data-set).
+The [Kaplan-Meier curve](#def-KM-estimator) gives slightly smaller [estimates](@sds:def-estimate) of [survival](#def-surv-fn),
+as it does in every data set, according to @thm-na-above-km.
 
 :::

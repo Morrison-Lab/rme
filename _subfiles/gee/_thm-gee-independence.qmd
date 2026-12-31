@@ -1,0 +1,87 @@
+:::{#thm-gee-independence}
+#### With an independence working correlation, the equations of a logistic marginal model are the logistic score equations
+
+Consider a [marginal model](#def-marginal-model) with the [logit link](#def-logit-fn) for [binary outcomes](@sds:def-binary-var).
+Let $\outvar_{ij}$ be the [outcome](#def-outcome) of [observation](@sds:def-observation) $j$ in cluster $i$,
+let $\mean_{ij}$ be its mean,
+and let $\vx_{ij}$ be its [covariate vector](@sds:def-slr-covariate-vector).
+Suppose that the [working correlation](#def-working-correlation) assumes [independence](@pds:def-indpt),
+so that $\matr{R}_i$ is the [identity matrix](@lads:def-identity-matrix).
+
+Then the left side of the [generalized estimating equations](#def-gee) is a [sum](@mds:def-summation) over every observation in every cluster.
+Each term is the observation's covariate vector times its [error](@pds:def-deviation-pop-mean) $\devof{\outvar_{ij}}{\mean_{ij}}$:
+
+$$
+\sumin \bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vy_i}{\vm_i}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+= \sumin \sumto{j}{\groupsize{i}} \vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}
+$$ {#eq-gee-independence}
+
+The right side of @eq-gee-independence is the [score function](@sds:def-score) of a [logistic regression model](#def-logistic-regression)
+that treats all the observations as [independent](@pds:def-indpt)
+(@thm-logistic-score-fn).
+A [coefficient vector](#def-linear-predictor) $\vb$ solves the generalized estimating equations
+[if and only if](@mcs:def-biconditional) it solves the [score equation](@sds:def-score-equation) of that logistic regression model.
+:::
+
+::: proof
+
+First, we find the [derivative of](@mds:def-derivative) one mean.
+The mean is $\mean_{ij} = \expitf{\lincomp_{ij}}$,
+where $\lincomp_{ij} = \dprodf{\vx_{ij}}{\vb}$ is the [linear component](#def-linear-predictor):
+
+$$
+\ba
+\deriv{\vb} \mean_{ij}
+&= \paren{\deriv{\vb} \lincomp_{ij}} \dexpitf{\lincomp_{ij}}
+&& \text{(chain rule)}
+\\ &= \vx_{ij} \dexpitf{\lincomp_{ij}}
+&& \text{(derivative of a dot product)}
+\\ &= \vx_{ij} \mean_{ij} \paren{1 - \mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(derivative of expit)}
+\ea
+$$ {#eq-gee-independence-deriv}
+
+Next, we find the [working covariance matrix](#def-working-covariance):
+
+$$
+\ba
+\matr{V}_i
+&= \matr{S}_i \matr{R}_i \matr{S}_i
+&& \text{(working covariance matrix)}
+\\ &= \matr{S}_i \idmat_{\groupsize{i}} \matr{S}_i
+&& \text{(independence)}
+\\ &= \matr{S}_i \matr{S}_i
+&& \text{(identity matrix)}
+\ea
+$$ {#eq-gee-independence-cov}
+
+The [matrix](@lads:def-matrix) $\matr{S}_i$ is [diagonal](@lads:def-diagonal-matrix),
+and it holds the [standard deviations](@pds:def-sd),
+so $\matr{V}_i$ is diagonal and holds the [variances](@pds:def-variance).
+According to @pds:thm-binomial-moments with one trial,
+the variance of a [binary outcome](@sds:def-binary-var) is $\mean_{ij} \paren{1 - \mean_{ij}}$. <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+This variance is positive,
+because the values of the [expit function](#def-expit) are greater than 0 and less than 1.
+The [inverse](@lads:def-matrix-inverse) of $\matr{V}_i$ is therefore diagonal,
+and it holds the [reciprocals](@mcs:def-reciprocal) of the variances.
+
+Finally, we multiply the three factors for cluster $i$.
+[Column](@lads:def-matrix-column) $j$ in the first factor $\tp{\paren{\deriv{\tp{\vb}} \vm_i}}$ is $\deriv{\vb} \mean_{ij}$, <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+so the product is a [sum](@mds:def-summation) over the [observations](@sds:def-observation) of the cluster:
+
+$$
+\ba
+&\bform{\inv{\matr{V}_i}}{\paren{\deriv{\tp{\vb}} \vm_i}}{\devof{\vy_i}{\vm_i}} % <!-- check-macro-expansions: allow: the derivative of the mean, not a product -->
+\\[1.5ex] &= \sumto{j}{\groupsize{i}} \paren{\deriv{\vb} \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(product with a diagonal matrix)}
+\\ &= \sumto{j}{\groupsize{i}} \vx_{ij} \mean_{ij} \paren{1 - \mean_{ij}} \frac{1}{\mean_{ij} \paren{1 - \mean_{ij}}} \devof{\outvar_{ij}}{\mean_{ij}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(derivative of one mean)}
+\\ &= \sumto{j}{\groupsize{i}} \vx_{ij} \devof{\outvar_{ij}}{\mean_{ij}}
+\\ &\quad \text{(a number times its reciprocal is 1)}
+\ea
+$$ {#eq-gee-independence-proof}
+
+Adding the clusters gives @eq-gee-independence.
+The left side of the [generalized estimating equations](#def-gee) equals the [score function](@sds:def-score) for every $\vb$,
+so both are zero for the same values of $\vb$.
+:::

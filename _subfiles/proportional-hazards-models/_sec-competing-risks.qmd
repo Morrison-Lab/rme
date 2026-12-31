@@ -65,12 +65,31 @@ the time when [follow-up](@mds:def-follow-up) ended, and what ended it.
 <!-- No slidebreak here: the heading shares its slide with the def-cause-specific-hazard div. -->
 {{< include _subfiles/proportional-hazards-models/_def-cause-specific-hazard.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-cause-hazard-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-cause-hazard-sum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_prp-cause-share.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-cause-share.qmd >}}
+
+{{< slidebreak >}}
+
 **Key properties:**
 
 - The numerator counts only events of type $k$
 - The denominator includes all participants
   who could have developed the event by time $t$
-- Reduces to the ordinary [hazard function](#def-hazard) when there is only one failure type
+- Reduces to the ordinary [hazard function](#def-hazard) when there is only one failure type,
+  as @thm-cause-hazard-sum shows with $K = 1$
 
 **Estimation:**
 
@@ -140,7 +159,7 @@ at 5 years of follow-up:
 The cumulative incidence at time $t$ is calculated as:
 
 $$
-\ecumincf{k}{t} = \sum_{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
+\ecumincf{k}{t} = \sumover{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
 $$ {#eq-cumulative-incidence-est}
 
 where:

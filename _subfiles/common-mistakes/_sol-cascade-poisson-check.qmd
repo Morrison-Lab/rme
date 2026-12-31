@@ -3,43 +3,43 @@
 
 <!-- restated-ok: it recovers the formula that the exercise starts from -->
 
-Start with the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of one person:
+Start with the [log-likelihood](@sds:def-loglik) of one person:
 
 $$
 \ba
-\llik_i(\vb)
-&= \logf{\Lik_i(\vb)}
-&& \text{(line 2)}
+\llik_\iobs(\vb)
+&= \logf{\Lik_\iobs(\vb)}
+\\ &\quad \text{(line 2)}
 \\
-&= \logf{\frac{\mean_i^{\outvar_i} \expf{-\mean_i}}{\outvar_i!}}
-&& \text{(line 3)}
+&= \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\outvar_\iobs!}}
+\\ &\quad \text{(line 3)}
 \\
-&= \logf{\mean_i^{\outvar_i} \expf{-\mean_i}} - \logf{\outvar_i!}
-&& \text{(log of ratio)}
+&= \logf{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log of ratio)}
 \\
-&= \logf{\mean_i^{\outvar_i}} + \logf{\expf{-\mean_i}} - \logf{\outvar_i!}
-&& \text{(log of product)}
+&= \logf{\mean_\iobs^{\outvar_\iobs}} + \logf{\expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log of product)}
 \\
-&= \outvar_i \logf{\mean_i} + \logf{\expf{-\mean_i}} - \logf{\outvar_i!}
-&& \text{(log of power)}
+&= \outvar_\iobs \logf{\mean_\iobs} + \logf{\expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log of power)}
 \\
-&= \outvar_i \logf{\mean_i} - \mean_i - \logf{\outvar_i!}
-&& \text{(log and exp cancel)}
+&= \outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log undoes exp)}
 \\
-&= \outvar_i \logf{t_i \lambda_i} - t_i \lambda_i - \logf{\outvar_i!}
-&& \text{(line 4)}
+&= \outvar_\iobs \logf{t_\iobs \rate_\iobs} - t_\iobs \rate_\iobs - \logf{\outvar_\iobs!}
+\\ &\quad \text{(line 4)}
 \\
-&= \outvar_i \paren{\logf{t_i} + \logf{\lambda_i}} - t_i \lambda_i - \logf{\outvar_i!}
-&& \text{(log of product)}
+&= \outvar_\iobs \paren{\logf{t_\iobs} + \logf{\rate_\iobs}} - t_\iobs \rate_\iobs - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log of product)}
 \\
-&= \outvar_i \paren{\logf{t_i} + \logf{\expf{\lincomp_i}}} - t_i \expf{\lincomp_i} - \logf{\outvar_i!}
-&& \text{(line 5)}
+&= \outvar_\iobs \paren{\logf{t_\iobs} + \logf{\expf{\lincomp_\iobs}}} - t_\iobs \expf{\lincomp_\iobs} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(line 5)}
 \\
-&= \outvar_i \paren{\logf{t_i} + \lincomp_i} - t_i \expf{\lincomp_i} - \logf{\outvar_i!}
-&& \text{(log and exp cancel)}
+&= \outvar_\iobs \paren{\logf{t_\iobs} + \lincomp_\iobs} - t_\iobs \expf{\lincomp_\iobs} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(log undoes exp)}
 \\
-&= \outvar_i \paren{\logf{t_i} + \vx_i \cdot \vb} - t_i \expf{\vx_i \cdot \vb} - \logf{\outvar_i!}
-&& \text{(line 6)}
+&= \outvar_\iobs \paren{\logf{t_\iobs} + \dprodf{\vx_\iobs}{\vb}} - t_\iobs \expf{\dprodf{\vx_\iobs}{\vb}} - \logf{\outvar_\iobs!}
+\\ &\quad \text{(line 6)}
 \ea
 $$ {#eq-poisson-cascade-check}
 

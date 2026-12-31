@@ -1,0 +1,107 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#thm-unadjusted-slope}
+#### The slope without a second predictor is the adjusted slope plus a shift
+
+Let $\Predvar$ and $Z$ be two [predictors](#def-predictors) of an [outcome](#def-outcome) $\Outvar$,
+and let the [variance](@pds:def-variance) $\Var{\Predvar}$ be positive.
+Suppose that the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar, Z}$ of the outcome is linear in the two predictors:
+
+$$
+\condE{\Outvar}{\Predvar, Z} = \regcoef_0 + \regcoef_{\predvar} \Predvar + \regcoef_z Z
+$$ {#eq-unadjusted-slope-model}
+
+Then the [least squares slope](#def-population-slope) $\g_{\predvar}$ of $\Outvar$ on $\Predvar$ alone is:
+
+$$
+\g_{\predvar}
+= \regcoef_{\predvar} + \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}}
+$$ {#eq-unadjusted-slope}
+
+:::
+
+::: proof
+
+First, find the [mean](@pds:def-expectation) of the [outcome](#def-outcome):
+
+$$
+\ba
+\E{\Outvar}
+&= \E{\condE{\Outvar}{\Predvar, Z}}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &= \E{\regcoef_0 + \regcoef_{\predvar} \Predvar + \regcoef_z Z}
+\\ &\quad \text{(the model)}
+\\ &= \regcoef_0 + \regcoef_{\predvar} \E{\Predvar} + \regcoef_z \E{Z}
+\\ &\quad \text{(linearity of expectation)}
+\ea
+$$ {#eq-unadjusted-slope-mean}
+
+Next, find the mean of the product $\Predvar \Outvar$:
+
+$$
+\ba
+\E{\Predvar \Outvar}
+&= \E{\condE{\Predvar \Outvar}{\Predvar, Z}}
+\\ &\quad \text{(law of iterated expectations)}
+\\ &= \E{\Predvar \condE{\Outvar}{\Predvar, Z}}
+\\ &\quad \text{(} \Predvar \text{ is constant given } \Predvar \text{ and } Z \text{)}
+\\ &= \E{\Predvar \paren{\regcoef_0 + \regcoef_{\predvar} \Predvar + \regcoef_z Z}}
+\\ &\quad \text{(the model)}
+\\ &= \E{\regcoef_0 \Predvar + \regcoef_{\predvar} \Predvar^2 + \regcoef_z \Predvar Z}
+\\ &\quad \text{(distribute } \Predvar \text{)}
+\\ &= \regcoef_0 \E{\Predvar} + \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
+\\ &\quad \text{(linearity of expectation)}
+\ea
+$$ {#eq-unadjusted-slope-product}
+
+The [covariance](@pds:def-cov) $\Covs{\Predvar}{\Outvar}$ combines @eq-unadjusted-slope-mean and @eq-unadjusted-slope-product:
+
+$$
+\ba
+&\Covs{\Predvar}{\Outvar}
+\\ &= \E{\Predvar \Outvar} - \E{\Predvar} \E{\Outvar}
+\\ &\quad \text{(alternative formula for covariance)}
+\\ &= \regcoef_0 \E{\Predvar} + \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
+\\ &\quad - \E{\Predvar} \paren{\regcoef_0 + \regcoef_{\predvar} \E{\Predvar} + \regcoef_z \E{Z}}
+\\ &\quad \text{(substitute the two means)}
+\\ &= \regcoef_0 \E{\Predvar} + \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
+\\ &\quad - \regcoef_0 \E{\Predvar} - \regcoef_{\predvar} \sqf{\E{\Predvar}} - \regcoef_z \E{\Predvar} \E{Z}
+\\ &\quad \text{(distribute } \E{\Predvar} \text{)}
+\\ &= \regcoef_{\predvar} \E{\Predvar^2} + \regcoef_z \E{\Predvar Z}
+- \regcoef_{\predvar} \sqf{\E{\Predvar}} - \regcoef_z \E{\Predvar} \E{Z}
+\\ &\quad \text{(the terms in } \regcoef_0 \text{ add to 0)}
+\\ &= \regcoef_{\predvar} \E{\Predvar^2} - \regcoef_{\predvar} \sqf{\E{\Predvar}}
++ \regcoef_z \E{\Predvar Z} - \regcoef_z \E{\Predvar} \E{Z}
+\\ &\quad \text{(reorder)}
+\\ &= \regcoef_{\predvar} \paren{\E{\Predvar^2} - \sqf{\E{\Predvar}}}
++ \regcoef_z \paren{\E{\Predvar Z} - \E{\Predvar} \E{Z}}
+\\ &\quad \text{(factor out the coefficients)}
+\\ &= \regcoef_{\predvar} \Var{\Predvar}
++ \regcoef_z \paren{\E{\Predvar Z} - \E{\Predvar} \E{Z}}
+\\ &\quad \text{(simplified expression for variance)}
+\\ &= \regcoef_{\predvar} \Var{\Predvar} + \regcoef_z \Covs{\Predvar}{Z}
+\\ &\quad \text{(alternative formula for covariance)}
+\ea
+$$ {#eq-unadjusted-slope-cov}
+
+Finally, divide by the [variance](@pds:def-variance) $\Var{\Predvar}$, which is positive:
+
+$$
+\ba
+\g_{\predvar}
+&= \frac{\Covs{\Predvar}{\Outvar}}{\Var{\Predvar}}
+\\ &\quad \text{(definition of the least squares slope)}
+\\ &= \frac{\regcoef_{\predvar} \Var{\Predvar} + \regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
+\\ &\quad \text{(substitute the covariance)}
+\\ &= \frac{\regcoef_{\predvar} \Var{\Predvar}}{\Var{\Predvar}} + \frac{\regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
+\\ &\quad \text{(split the fraction)}
+\\ &= \regcoef_{\predvar} + \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}}
+\\ &\quad \text{(divide by } \Var{\Predvar} \text{ in the first term)}
+\ea
+$$ {#eq-unadjusted-slope-divide}
+
+The proof uses the [law of iterated expectations](@pds:thm-lie),
+[linearity of expectation](@pds:thm-linearity-expectation),
+the [simplified expression for variance](@pds:thm-variance),
+and the [alternative formula for covariance](@pds:thm-alt-cov).
+
+:::

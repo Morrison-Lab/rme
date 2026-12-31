@@ -1,0 +1,36 @@
+:::{#tbl-single-imputation-variance}
+
+```{r}
+#| label: single-imputation-variance
+#| code-fold: true
+n_women_sim <- nrow(hers_sim)
+is_hidden <- !hers_sim$observed
+n_women_hidden <- sum(is_hidden)
+share_hidden <- n_women_hidden / n_women_sim
+squared_errors <- (hers_sim$LDL1_full - ldl_predicted)^2
+hidden_variance <- mean(squared_errors[is_hidden])
+recorded_variance <- mean(squared_errors[hers_sim$observed])
+is_high <- hers_sim$high_ldl == 1
+high_variance <- mean(squared_errors[is_high])
+low_variance <- mean(squared_errors[!is_high])
+variance_full <- var(hers_sim$LDL1_full)
+variance_from_theorem <- variance_full - share_hidden * hidden_variance
+sd_full <- sd(hers_sim$LDL1_full)
+sd_completed <- sd(ldl_single)
+sd_from_theorem <- sqrt(variance_from_theorem)
+sd_gap <- abs(sd_completed - sd_from_theorem)
+spread_headings <- c("Year 1 LDL values", "Standard deviation (mg/dL)")
+tibble::tribble(
+  ~values, ~spread,
+  "All values", sd_full,
+  "Recorded and imputed values", sd_completed,
+  "Recorded and imputed values, from the theorem", sd_from_theorem
+) |>
+  knitr::kable(digits = 1, col.names = spread_headings)
+```
+
+[Standard deviation](@sds:def-sample-sd) of year 1 LDL among the HERS women,
+before some values are hidden
+and after each hidden value is [imputed](#def-imputation) by its [predicted value](#def-predicted-value).
+
+:::

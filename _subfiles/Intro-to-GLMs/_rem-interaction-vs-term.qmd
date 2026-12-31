@@ -2,7 +2,7 @@
 #### An interaction is not the same as an interaction term
 
 An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor):
-a product of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) with its own coefficient. <!-- check-term-links: allow: "product" means ordinary multiplication here -->
+a product of [covariates](@sds:def-covariate) with its own coefficient. <!-- check-term-links: allow: "product" means ordinary multiplication here -->
 
 An [interaction](#def-interaction), as defined here, is a property of how $\eta(\vx)$ changes:
 it is present

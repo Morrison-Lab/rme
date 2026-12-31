@@ -1,0 +1,13 @@
+:::{#def-martingale-residual}
+#### Martingale residual
+
+Let $\delta_i = 1$ if subject $i$ failed,
+and let $\delta_i = 0$ if subject $i$ was [censored](#def-right-censor).
+The **martingale residual** of subject $i$ subtracts the [Cox-Snell residual](#def-CS-resid) $r^{CS}_i$ from $\delta_i$:
+
+$$
+r^M_i \eqdef \delta_i - r^{CS}_i
+$$ {#eq-martingale-residual}
+
+[@klein2003survival, p. 360].
+:::

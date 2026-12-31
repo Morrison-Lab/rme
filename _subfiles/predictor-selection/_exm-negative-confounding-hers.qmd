@@ -1,0 +1,17 @@
+:::{#exm-negative-confounding-hers}
+#### Diabetes and diastolic blood pressure in HERS
+
+<!-- no-figure: the example compares two numbers, which its table shows -->
+
+@tbl-negative-confounding-hers has two [linear regression models](#def-lm-general-form) for diastolic blood pressure in the HERS [dataset](@sds:def-data-set).
+Only the second model includes systolic blood pressure.
+
+{{< include _subfiles/predictor-selection/_tbl-negative-confounding-hers.qmd >}}
+
+Without systolic pressure, the [estimated](@sds:def-estimate) [slope of](@sds:def-slr-slope) diabetes is close to 0,
+and its [p-value](@sds:def-p-value) is large.
+In the second model, compare two women with the same systolic pressure.
+The [mean](@sds:def-sample-mean) diastolic pressure is `r sprintf("%.2f", abs(dbp_both["diabetes"]))` mmHg less for the woman with diabetes.
+Systolic pressure [negatively confounds](#def-negative-confounding) diabetes here.
+
+:::

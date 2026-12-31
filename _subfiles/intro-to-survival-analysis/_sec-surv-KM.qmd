@@ -64,7 +64,13 @@ so for any time $t$ we simply count the fraction of patients whose event time is
 
 {{< include _subfiles/intro-to-survival-analysis/_exr-nonparametric-survival.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_thm-KM-est-no-cens.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-km-no-cens-placebo.qmd >}}
 
 {{< slidebreak >}}
 

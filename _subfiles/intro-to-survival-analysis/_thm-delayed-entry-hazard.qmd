@@ -31,7 +31,7 @@ $$
 \\ &= \frac{\Prf{T \in [t, t + \Delta)} \Prf{V < t}}{\Prf{T \ge t} \Prf{V < t}}
 \\ &\quad \text{(independence of } T \text{ and } V \text{)}
 \\ &= \frac{\Prf{T \in [t, t + \Delta)}}{\Prf{T \ge t}}
-\\ &\quad \text{(cancel } \Prf{V < t} \text{)}
+\\ &\quad \text{(divide top and bottom by } \Prf{V < t} \text{)}
 \\ &= \condPr{T \in [t, t + \Delta)}{T \ge t}
 \\ &\quad \text{(definition of conditional probability)}
 \ea

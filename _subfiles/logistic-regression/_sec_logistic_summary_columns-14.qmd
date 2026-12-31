@@ -40,7 +40,7 @@ $$ {#eq-summary-potential-mean}
 $$
 \ba
 \potprob{\trtvar}
-&= \Pr(\Outvar^{\trtvar} = 1)
+&= \Prf{\Outvar^{\trtvar} = 1}
 \\
 &= \E{\probf{\trtvar, Z}}
 \ea
@@ -89,7 +89,7 @@ exactly $\samplemean{\Outvar}{\trtvar}$ by @lem-subgroup-pm-proportion)
 $$
 \ba
 \eprob_{\trtvar}(\trtvar)
-&= \frac{1}{\groupsize{\trtvar}} \sum_{i : \Trtvar_i = \trtvar} \eprob_{\trtvar, i}
+&= \frac{1}{\groupsize{\trtvar}} \sumover{i : \Trtvar_i = \trtvar} \eprob_{\trtvar, i}
 \\
 &= \samplemean{\Outvar}{\trtvar}
 \ea

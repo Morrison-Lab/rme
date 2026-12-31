@@ -2,7 +2,7 @@
 #### The estimated mean survival time is follow-up time divided by events
 
 Under the conditions of @thm-mle-exp,
-the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) of the mean [survival](#def-surv-fn) time $\mean$
+the [maximum likelihood estimate](@sds:def-mle) of the mean [survival](#def-surv-fn) time $\mean$
 is the follow-up time of all $\nobs$ people together divided by the number of observed events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 
 $$

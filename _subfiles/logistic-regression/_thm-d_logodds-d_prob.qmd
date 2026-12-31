@@ -23,7 +23,7 @@ $$
 \\ &= \frac{1-\prob}{\prob} \cd \frac{1}{\sqf{1-\prob}}
 && \text{(substitute both derivatives)}
 \\ &= \frac{1}{\prob(1-\prob)}
-&& \text{(cancel)}
+&& \text{(divide top and bottom by } 1-\prob \text{)}
 \ea
 $$ {#eq-prf-d_logodds-d_prob}
 

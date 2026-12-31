@@ -16,7 +16,7 @@ $$
 \\ &= \frac{1+\odds - \odds}{\sqf{1+\odds}}
 \\ &\quad \text{(subtract the fractions)}
 \\ &= \frac{1}{\sqf{1+\odds}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} \odds - \odds = 0 \text{)}
 \\ &= \sqf{1-\prob}
 \\ &\quad \text{(one minus the probability)}
 \ea

@@ -1,15 +1,15 @@
 :::{.proof}
 
-[Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) @eq-ph-full-score with respect to $\tp{\vb}$:
+[Differentiate](@mds:def-derivative) @eq-ph-full-score with respect to $\tp{\vb}$:
 
 $$
 \ba
 \deriv{\vb}\deriv{\tp{\vb}} \llikf{\vb, \teal{\basehaz}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
-&= \sumjn \vx_j \deriv{\tp{\vb}} \paren{D_j - \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= \sumjn \vx_j \deriv{\tp{\vb}} \paren{D_j - \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(derivative of a sum)}
-\\ &= -\sumjn \teal{\basecuhazf{\Outvar_j}} \vx_j \deriv{\tp{\vb}} \red{\hazfactor(\vx_j)} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &= -\sumjn \teal{\basecuhazf{\Outvar_j}} \vx_j \deriv{\tp{\vb}} \red{\hazfactorf{\vx_j}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(only the risk score depends on } \vb \text{)}
-\\ &= -\sumjn \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)} \vx_j \tp{\vx_j}
+\\ &= -\sumjn \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}} \vx_j \tp{\vx_j}
 \\ &\quad \text{(derivative of the risk score)}
 \ea
 $$ {#eq-ph-full-hessian-steps}

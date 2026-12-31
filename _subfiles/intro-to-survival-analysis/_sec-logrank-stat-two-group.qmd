@@ -1,8 +1,6 @@
-
-For two groups ($G = 2$), the observed-minus-expected scores satisfy
-$O_1 - E_1 = -(O_2 - E_2)$ (the total failures at each $t_i$ are by
-definition partitioned across the two groups), so it does not matter
-which group we use to form the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic).
+According to @prp-logrank-scores-sum, the [observed minus expected scores](#def-logrank-score) of two groups add up to zero,
+so $O_1 - E_1 = -\paren{O_2 - E_2}$. <!-- check-macro-expansions: allow: a gap between two counts -->
+Both groups then give the same [test statistic](@sds:def-test-statistic).
 
 {{< slidebreak >}}
 

@@ -221,12 +221,12 @@ $$ {#eq-expected-event-time}
 ### Wide prediction intervals
 
 The nature of time-to-event data results in very wide [prediction
-intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval):
+intervals](@sds:def-prediction-interval):
 
 -   Suppose a cancer patient is predicted to have a mean lifetime of 5
-    years after diagnosis and suppose the distribution is [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential).
+    years after diagnosis and suppose the distribution is [exponential](@pds:def-exponential).
 -   If we want a 95% interval for survival, the lower end is at the
-    0.025 [percentage point](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) of the exponential which is
+    0.025 [percentage point](@pds:def-quantile-function) of the exponential which is
     `qexp(.025, rate = 1/5)` = `r qexp(.025, rate = 1/5)` years, or 1/40
     of the mean lifetime.
 -   The upper end is at the 0.975 point which is
@@ -314,7 +314,7 @@ A trend in the curve makes us doubt the assumption.
 
 ::: notes
 We can test for such a trend
-with the [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) between Schoenfeld residuals and a function of time.
+with the [correlation](@pds:def-correlation) between Schoenfeld residuals and a function of time.
 The default in `cox.zph()` uses the [KM survival curve](nonparametric-survival-analysis.qmd#def-KM-estimator) as a transform,
 which handles censoring better than raw ranks.
 The `cox.zph()` function implements a score test proposed in @grambsch1994proportional.
@@ -359,7 +359,7 @@ print(hodg_zph)
 
 -   By `cox.zph()`, the Karnofsky score and the [interaction](Intro-to-GLMs.qmd#def-interaction)
     of graft type with disease type show modest but [statistically
-    significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) non-proportionality.
+    significant](@sds:def-statistically-significant) non-proportionality.
 -   The sample size here is relatively small (26 events in 43 subjects).
     If the sample size is large, very small amounts of
     non-proportionality can induce a significant result.
@@ -395,26 +395,11 @@ print(hodg_zph)
 
 {{< slidebreak >}}
 
-:::{#def-CS-resid}
+{{< include _subfiles/cox-diagnostics/_def-cox-snell-residual.qmd >}}
 
-#### Cox-Snell generalized residuals
+{{< slidebreak >}}
 
-::: notes
-The **Cox-Snell generalized residuals** are defined as:
-:::
-
-$$
-r^{CS}_i \eqdef \hat \cuhaz(t_i|\vx_i)
-$$
-
-:::
-
-::: notes
-If the [estimate](@sds:def-estimate) $\esurv_i$ is accurate, $r^{CS}_i$
-should have an [exponential distribution](@pds:def-exponential) with constant [hazard](intro-to-survival-analysis.qmd#def-hazard) $\haz(t)=1$, 
-which means that these values
-should look like a censored sample from this exponential distribution.
-:::
+{{< include _subfiles/cox-diagnostics/_rem-cox-snell-exponential.qmd >}}
 
 {{< slidebreak >}}
 
@@ -431,36 +416,29 @@ so we don't see lack of fit here.
 
 ## Martingale Residuals
 
-:::{#def-martingale-residual}
+<!-- No slidebreak here: the heading shares its slide with the def-martingale-residual div. -->
 
-#### Martingale Residual
+{{< include _subfiles/cox-diagnostics/_def-martingale-residual.qmd >}}
 
-The **martingale residual** for subject $i$ is:
+{{< slidebreak >}}
 
-$$r^M_i = \delta_i - r^{CS}_i$$
-
-where $\delta_i = 1$ if subject $i$ experienced the event ($0$ if censored)
-and $r^{CS}_i = \hat{\cuhaz}(t_i \mid \vx_i)$ is the Cox-Snell residual
-(@def-CS-resid) [@klein2003survival, §11.3].
-
-:::
-
-::: {.callout-note}
-Martingale residuals estimate the excess number of events in the data
-relative to what the model predicted.
-They are bounded above by $1$
-(a subject who died very early has residual close to $1 - 0 = 1$)
-but unbounded below
-(a long-lived censored subject in a high-risk group can have a very large negative residual).
-This asymmetry makes it harder to spot unexpectedly early deaths,
-motivating the deviance residual.
-
-We will use martingale residuals to examine the functional forms of [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) covariates.
-:::
+{{< include _subfiles/cox-diagnostics/_rem-martingale-excess.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/cox-diagnostics/_exm-martingale-four.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_prp-martingale-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_exm-martingale-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/cox-diagnostics/_rem-martingale-skewed.qmd >}}
 
 {{< slidebreak >}}
 
@@ -492,8 +470,8 @@ kind of the opposite of a lottery.
 
 martingale
 
-:   In probability, a **martingale** is a sequence of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-    such that the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the next event at any time is the present observed value,
+:   In probability, a **martingale** is a sequence of [random variables](@pds:def-random-variable)
+    such that the [expected value](@pds:def-expectation) of the next event at any time is the present observed value,
     and that no better predictor can be derived even with all past values of the series available.
     At least to a close approximation, the stock market is a martingale.
     Under the assumptions of the [proportional hazards model](proportional-hazards-models.qmd#def-ph-model),
@@ -514,7 +492,7 @@ numeric variable.
     be discretized.
 
 Let's use this to examine the `score` and `wtime` variables in the
-`hodg2` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+`hodg2` [data](@sds:def-data-set).
 
 #### Karnofsky score {.unnumbered}
 
@@ -570,7 +548,7 @@ hodg_cox2 <-
 
 {{< include _subfiles/cox-diagnostics/_tbl-drop1-hodg-cox2.qmd >}}
 
-The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+The new model has better (lower) [AIC](@sds:def-aic).
 
 {{< slidebreak >}}
 
@@ -579,12 +557,10 @@ The new model has better (lower) [AIC](https://morrison-lab.github.io/sds/model-
 ## Checking for Outliers and Influential Observations
 
 We will check for outliers using the [deviance residuals](#def-deviance-residual).
-The martingale
-residuals show excess events or the opposite, but highly skewed, with
-the maximum possible value being 1, but the smallest value can be very
-large negative. Martingale residuals can detect unexpectedly long-lived
-patients, but patients who die unexpectedly early show up only in the
-deviance residual.
+The [martingale residuals](#def-martingale-residual) also show excess events, <!-- check-term-links: allow: the events are failures, not sets of outcomes -->
+but they are highly skewed (@rem-martingale-skewed).
+They can detect unexpectedly long-lived patients.
+Patients who die unexpectedly early show up only in the deviance residual.
 Influence will be examined using [dfbeta](multiple-logistic-regression.qmd#def-dfbeta) in a similar
 way to [linear regression](Linear-models-overview.qmd#def-lm-general-form), [logistic regression](logistic-regression.qmd#def-logistic-regression), or Poisson regression.
 
@@ -624,7 +600,7 @@ r_i^D = \signf{r_i^M}\sqrt{-2\sb{r_i^M+\delta_i\lnf{r_i^{CS}}}}
 $$ {#eq-deviance-residual-cox-snell}
 
 ::: notes
-Deviance residuals are roughly centered on 0 with approximate [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1.
+Deviance residuals are roughly centered on 0 with approximate [standard deviation](@pds:def-sd) 1.
 By symmetrizing the skewed martingale residuals,
 they make it equally easy to identify
 unexpectedly early events (large positive $r^D_i$)
@@ -791,7 +767,7 @@ hodg2[c(1, 15, 16, 18, 29), ] |>
 {{< include _subfiles/cox-diagnostics/_tbl-hodg-cox2-lp.qmd >}}
 
 For non-Hodgkin's, the allogenic graft has the smaller [estimated hazard](intro-to-survival-analysis.qmd#def-hazard),
-but this result is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
+but this result is not [statistically significant](@sds:def-statistically-significant) ($p =$ `r round(summary(hodg_cox2)$coefficients["gtypeAutologous", "Pr(>|z|)"], 2)`).
 For Hodgkin's, the autologous graft has a much smaller estimated hazard.
 
 ## Addressing Diagnostic Issues Through Model Modification
@@ -936,7 +912,7 @@ print(hodg_cox4_zph)
 {{< include _subfiles/cox-diagnostics/_tbl-model-compare.qmd >}}
 
 ::: notes
-We deliberately omit [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) and [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) from this comparison:
+We deliberately omit [log-likelihood](@sds:def-loglik) and [AIC](@sds:def-aic) from this comparison:
 the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) of a stratified model
 is computed within strata and excludes the between-stratum
 comparisons that `hodg_cox2`'s partial likelihood includes,
@@ -946,7 +922,7 @@ In @tbl-model-compare, `cox.zph()` rejects [proportional hazards](proportional-h
 The trade-off is that `hodg_cox4` gives no [hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) for disease type or graft type,
 because their effects are absorbed into the four [baseline hazards](proportional-hazards-models.qmd#def-base-hazard).
 It also has only 26 deaths or relapses in four strata,
-so `cox.zph()` has little [power](https://morrison-lab.github.io/sds/mle-data-examples.html#def-power) to detect non-proportionality that remains.
+so `cox.zph()` has little [power](@sds:def-power) to detect non-proportionality that remains.
 :::
 
 ## Stratified survival models
@@ -1031,7 +1007,7 @@ which indicates a problem in the proportionality assumption by sex.
 
 ### Graph the Nelson-Aalen cumulative hazard
 
-We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
+We can also look at the [cumulative hazard](intro-to-survival-analysis.qmd#def-cuhaz) on a [log](@mds:def-natural-log) scale (the "cloglog" scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" -->
 The curves for the two sexes cross in @fig-cuhaz-anderson:
 
 {{< include _subfiles/cox-diagnostics/_fig-cuhaz-anderson.qmd >}}
@@ -1046,7 +1022,7 @@ or possibly by other model alterations.
 -   But the coefficients for each variable not used in the strata
     definitions are assumed to be the same across strata.
 -   To check if this assumption is reasonable one can include
-    interactions with strata and see if they are [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) (this specification may
+    interactions with strata and see if they are [significant](@sds:def-statistically-significant) (this specification may
     generate a warning and NA lines, but these warnings and NA lines can be ignored).
 -   Since the `sex` variable shows possible non-proportionality, we try
     stratifying on `sex`.
@@ -1318,7 +1294,7 @@ results of adding or removing variables.
     records (lines in the data frame).
     For example, one goes from t = 0 to the
     time of platelet recovery, and one goes from that time to relapse,
-    death, or the end of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up).
+    death, or the end of [follow-up](@mds:def-follow-up).
 -   We do the same for acute GVHD and chronic GVHD.
 -   For each record, the covariates are constant.
 
@@ -1482,7 +1458,7 @@ bmt_coxph_TV <- coxph(
 summary(bmt_coxph_TV)
 ```
 
-Platelet recovery is highly [significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant).
+Platelet recovery is highly [significant](@sds:def-statistically-significant).
 
 Neither acute GVHD (`agvhd`) nor chronic GVHD (`cgvhd`) has a
 statistically significant effect here, nor are they significant in
@@ -1520,8 +1496,8 @@ bmt_coxph_TV2 |> summary()
     true of many recurring-remitting diseases.
 -   In this case, we have more than one line in the data frame, but each
     line may have an event.
--   We have to use a "robust" [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) to account for
-    [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of time-to-events within a patient.
+-   We have to use a "robust" [variance](@pds:def-variance) [estimator](@sds:def-estimator) to account for
+    [correlation](@pds:def-correlation) of time-to-events within a patient.
 
 ### Bladder Cancer Data Set
 
@@ -1554,14 +1530,29 @@ related to cow tuberculosis.
 
 #### Different intervals for the same patient are correlated.
 
--   Is the effective sample size 47 or 112?
-    This difference might narrow [confidence
-    intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by as much as a factor of $\sqrt{112/47}=1.54$
+How much do the 112 recurrences of 47 patients tell us?
+If the later recurrences of a patient told us nothing new,
+the effective [number of events](@sds:def-count) would be 47 rather than 112.
+[Confidence intervals](@sds:def-confidence-interval) that treat all 112 as [independent](@pds:def-indpt) would then be too narrow,
+by a factor of about $\sqrt{112/47} \approx 1.54$.
 
--   What happens if I have 5 treatment and 5 control values and want to
-    do a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#sec-two-sample-t-test) and I then duplicate the 10 values as if the sample size
-    was 20? This falsely narrows confidence intervals by a factor of
-    $\sqrt{2}=1.41$.
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_thm-copied-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_exm-copied-rows.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_exr-copied-t-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/recurrent-events/_sol-copied-t-test.qmd >}}
+
+#### Fitting the model to the bladder cancer data
 
 The code reads the copy of the bladder cancer [data](@sds:def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
@@ -1599,9 +1590,9 @@ summary(bladder_cox1)
 ```
 
 ::: callout-note
-The [likelihood ratio](multiple-logistic-regression.qmd#def-lrt) and score tests assume [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) of observations
+The [likelihood ratio](multiple-logistic-regression.qmd#def-lrt) and score tests assume [independence](@pds:def-indpt) of observations
 within a cluster.
-The [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and robust score tests do not.
+The [Wald](@sds:def-wald-test) and robust score tests do not.
 :::
 
 #### adding `cluster = id`

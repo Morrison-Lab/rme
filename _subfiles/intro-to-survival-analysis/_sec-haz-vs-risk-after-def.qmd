@@ -1,6 +1,19 @@
-
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_exm-haz-vs-risk.qmd >}}
 
+While anyone is still event-free,
+the risk can be recovered from the hazards,
+and @cor-risk-never-decreases shows why it can never decrease.
+
+{{< slidebreak >}}
+
 {{< include _subfiles/intro-to-survival-analysis/_thm-risk-from-haz.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_cor-risk-never-decreases.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-risk-from-haz.qmd >}}

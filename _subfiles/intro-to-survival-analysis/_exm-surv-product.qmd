@@ -52,7 +52,7 @@ $$
 && \text{(count the patients)}
 \\
 &= \frac{`r placebo_first$n_past[3]`}{`r placebo_first$n_reach[1]`}
-&& \text{(cancel)}
+&& \text{(divide out the repeated counts)}
 \ea
 $$ {#eq-surv-product-placebo}
 

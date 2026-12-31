@@ -5,13 +5,18 @@ To choose between two competing models,
 we can instead compare their fits against each other,
 using criteria that trade off fit against complexity:
 
--   AIC = $-2 * \llik(\hat\theta) + 2 * p$ \[lower is better\]
-    [@akaike1974new]
-    (see [the AIC definition](@sds:def-aic))
--   BIC = $-2 * \llik(\hat\theta) + p * \text{log}(n)$ \[lower is
-better\]
-    [@schwarz1978estimating]
-    (see [the BIC definition](@sds:def-bic))
+-   the [Akaike information criterion (AIC)](@sds:def-aic) [@akaike1974new]:
+
+    $$\text{AIC} = -2 \llikf{\evparam} + 2 \nparams$$ {#eq-logistic-gof-aic}
+
+-   the [Bayesian information criterion (BIC)](@sds:def-bic) [@schwarz1978estimating]:
+
+    $$\text{BIC} = -2 \llikf{\evparam} + \nparams \logf{\nobs}$$ {#eq-logistic-gof-bic}
+
+Here $\llikf{\evparam}$ is the [maximized](@mds:def-maximum) [log-likelihood](@sds:def-loglik),
+$\nparams$ is the number of [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter),
+and $\nobs$ is the [number of observations](@sds:def-observation).
+A smaller value of either criterion is better.
 
 The next comparison needs two models of a particular kind.
 

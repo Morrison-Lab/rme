@@ -59,9 +59,9 @@ D_i
 \\ &= \frac{(\stdresid_i)^2 \es^2 \devof{1}{\leverage{ii}}}{\sqf{1 - \leverage{ii}}} \cdot \frac{\leverage{ii}}{p\,\es^2}
 \\ &\quad \text{(substitute the squared residual)}
 \\ &= \frac{(\stdresid_i)^2 \es^2}{1 - \leverage{ii}} \cdot \frac{\leverage{ii}}{p\,\es^2}
-\\ &\quad \text{(cancel one factor } 1 - \leverage{ii} \text{)}
+\\ &\quad \text{(divide top and bottom by } 1 - \leverage{ii} \text{)}
 \\ &= \frac{(\stdresid_i)^2}{1 - \leverage{ii}} \cdot \frac{\leverage{ii}}{p}
-\\ &\quad \text{(cancel } \es^2 \text{)}
+\\ &\quad \text{(} \es^2/\es^2 = 1 \text{)}
 \\ &= \frac{(\stdresid_i)^2}{p} \cdot \frac{\leverage{ii}}{1 - \leverage{ii}}
 \\ &\quad \text{(swap the denominators)}
 \ea

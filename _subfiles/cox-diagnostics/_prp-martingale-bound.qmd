@@ -1,0 +1,26 @@
+:::{#prp-martingale-bound}
+#### A martingale residual is at most 1
+
+For every subject $i$, the [martingale residual](#def-martingale-residual) satisfies
+
+$$
+r^M_i \le 1
+$$ {#eq-martingale-bound}
+:::
+
+::: proof
+The [Cox-Snell residual](#def-CS-resid) $r^{CS}_i$ is an [estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz),
+so it is at least 0.
+
+$$
+\ba
+r^M_i
+&= \delta_i - r^{CS}_i
+&& \text{(martingale residual)}
+\\ &\le \delta_i
+&& \text{(} r^{CS}_i \ge 0 \text{)}
+\\ &\le 1
+&& \text{(} \delta_i \text{ is 0 or 1)}
+\ea
+$$ {#eq-martingale-bound-proof}
+:::

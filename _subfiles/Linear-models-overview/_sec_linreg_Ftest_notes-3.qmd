@@ -1,7 +1,7 @@
 ::: notes
 Compare the p-values from `anova()` (exact F-test) and `lmtest::lrtest()` (approximate LRT).
 They are similar but not identical:
-the F-test uses the $F_{1, n-4}$ distribution,
-while the LRT uses the asymptotic $\chi^2_1$ distribution.
-For large $n$, these p-values converge.
+the F-test uses the [F-distribution with $1$ and $\nobs - 4$ degrees of freedom](@sds:def-f-dist),
+while the LRT uses the asymptotic $\dchisq_1$ [distribution](@sds:def-chi-square-dist).
+The two p-values get closer together as $\nobs$ grows.
 :::

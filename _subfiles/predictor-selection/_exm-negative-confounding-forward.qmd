@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-negative-confounding-forward}
+#### Forward selection misses two predictors that matter together
+
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+
+@exm-unadjusted-slope has two [predictors](#def-predictors) with [slopes](@sds:def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone.
+Each slope and its shift have opposite signs,
+as @cor-negative-confounding-signs says.
+
+@tbl-negative-confounding-forward has the [fitted models](@sds:def-fitted-model) for a constructed [sample](@sds:def-sample) of 100 people.
+The sample has exactly the [variances](@pds:def-variance), the [covariance](@pds:def-cov), and the slopes of that example.
+
+{{< include _subfiles/predictor-selection/_tbl-negative-confounding-forward.qmd >}}
+
+Forward selection starts with an empty model.
+Neither predictor alone has a small [p-value](@sds:def-p-value),
+so forward selection adds neither and stops.
+Backward selection starts with both predictors.
+Both p-values are small there,
+so backward selection keeps both.
+
+:::

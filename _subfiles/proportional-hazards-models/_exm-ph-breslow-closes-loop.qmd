@@ -18,6 +18,6 @@ $$
 $$ {#eq-exm-ph-breslow-closes-loop}
 
 The two [fractions](@mds:def-fraction) are the [partial likelihood contributions](#def-ph-partial-lik-contribution) of years 2 and 4,
-so their product is the [partial likelihood](#def-ph-partial-lik) $\Lik^*(\vb)$.
+so their product is the [partial likelihood](#def-ph-partial-lik) $\Lik^*\paren{\vb}$.
 The constant $\ef{-2}$ matches @lem-ph-breslow-closes-loop with $K = 2$.
 :::

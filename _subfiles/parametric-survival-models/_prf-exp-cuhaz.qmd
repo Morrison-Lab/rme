@@ -13,7 +13,7 @@ $$
 && \text{(log undoes the exponential)}
 \\
 &= \rate t
-&& \text{(cancel the signs)}
+&& \text{(multiply the two minus signs)}
 \ea
 $$ {#eq-prf-exp-cuhaz}
 

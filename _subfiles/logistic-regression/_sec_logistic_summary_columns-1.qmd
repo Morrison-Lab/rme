@@ -1,10 +1,10 @@
 :::{style="column-count: 2; column-gap: 2em;"}
 
 **[Odds](#def-odds)**
-$$\odds = \frac{\Pr(A)}{\Pr(\neg A)}$$ {#eq-summary-odds}
+$$\odds = \frac{\Prf{A}}{\Prf{\neg A}}$$ {#eq-summary-odds}
 
 **[Conditional odds](#def-c-odds)**
-$$\odds(A \given B) = \frac{\Pr(A \given B)}{\Pr(\neg A \given B)}$$ {#eq-summary-conditional-odds}
+$$\odds(A \given B) = \frac{\condPr{A}{B}}{\condPr{\neg A}{B}}$$ {#eq-summary-conditional-odds}
 
 **[Odds function](#def-odds-fn)**
 $$\oddsf{\prob} = \frac{\prob}{1-\prob}$$ {#eq-summary-odds-fn}

@@ -8,7 +8,7 @@ is the [sum](@mds:def-summation) of the [risk scores](#def-risk-score) $\red{\ha
 over the subjects $k$ in the [risk set](#def-risk-set) $\risksetf{t_i}$:
 
 $$
-S_i \eqdef \sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
+S_i \eqdef \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
 $$ {#eq-ph-risk-set-score}
 
 :::

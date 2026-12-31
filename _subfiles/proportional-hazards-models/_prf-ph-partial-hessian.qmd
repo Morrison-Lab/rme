@@ -1,25 +1,93 @@
 :::{.proof}
 
-The [covariate vectors](@sds:def-slr-covariate-vector) $\vx_{(i)}$ in @eq-ph-partial-score do not depend on $\vb$, <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
-so the [Hessian](@sds:def-hessian) is minus the [sum](@mds:def-summation) of the [derivatives](@mds:def-derivative) of the [risk-set covariate means](#def-ph-risk-set-mean).
-The derivative of the [risk score](#def-risk-score) is found as in the proof of @thm-ph-partial-score:
+First, we [differentiate](@mds:def-derivative) the [partial score](#thm-ph-partial-score) term by term:
+
+$$
+\ba
+\hess^*(\vb)
+&= \deriv{\tp{\vb}} \score^*(\vb) % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(definition of the Hessian)}
+\\ &= \sumtof{i}{K}{\deriv{\tp{\vb}} \vx_{(i)} - \deriv{\tp{\vb}} \samplemean{\vx}{i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik --> <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(derivative of a sum)}
+\\ &= -\sumto{i}{K} \deriv{\tp{\vb}} \samplemean{\vx}{i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(} \vx_{(i)} \text{ does not depend on } \vb \text{)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\ea
+$$ {#eq-ph-partial-hessian-split}
+
+Next, we show that each [derivative](@mds:def-derivative) in the last line is the [risk-set covariate covariance matrix](#def-ph-risk-set-cov) $\matr{V}_i$.
+
+**Derivatives of the [risk scores](#def-risk-score).**
+The [derivative of](@mds:def-derivative) one subject's risk score is:
+
+$$
+\ba
+\deriv{\tp{\vb}} \red{\hazfactorf{\vx_k}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= \deriv{\tp{\vb}} \red{\expf{\tprod{\vx_k}{\vb}}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(definition of the risk score)}
+\\ &= \red{\expf{\tprod{\vx_k}{\vb}}} \tp{\vx_k} % <!-- check-macro-expansions: allow: a number times a row vector, not an outer product -->
+\\ &\quad \text{(chain rule)}
+\\ &= \red{\hazfactorf{\vx_k}} \tp{\vx_k} % <!-- check-macro-expansions: allow: a number times a row vector, not an outer product -->
+\\ &\quad \text{(definition of the risk score)}
+\ea
+$$ {#eq-ph-deriv-risk-score}
+
+The derivative of the [risk-set score total](#def-ph-risk-set-score) is therefore:
+
+$$
+\ba
+\deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+&= \sumover{k \in \risksetf{t_i}} \deriv{\tp{\vb}} \red{\hazfactorf{\vx_k}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(derivative of a sum)}
+\\ &= \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \tp{\vx_k} % <!-- check-macro-expansions: allow: a number times a row vector, not an outer product -->
+\\ &\quad \text{(derivative of a risk score)}
+\\ &= \red{S_i} \tp{\samplemean{\vx}{i}}
+\\ &\quad \text{(definition of the risk-set covariate mean)}
+\ea
+$$ {#eq-ph-deriv-score-total}
+
+**The [matrix](@lads:def-matrix) $\matr{V}_i$.**
+The [product](@lads:def-outer-product) in the [covariance matrix](#def-ph-risk-set-cov) $\matr{V}_i$ multiplies out:
+
+$$
+\ba
+\matr{V}_i
+&= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\devof{\vx_k}{\samplemean{\vx}{i}}}
+\\ &\quad \text{(definition of the covariance matrix)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \paren{\soprod{\vx_k} - \oprod{\vx_k}{\samplemean{\vx}{i}} - \oprod{\samplemean{\vx}{i}}{\vx_k} + \soprod{\samplemean{\vx}{i}}}
+\\ &\quad \text{(multiply out)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \vx_k} \tp{\samplemean{\vx}{i}}
+\\ &\quad - \samplemean{\vx}{i} \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \tp{\vx_k}} + \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} \soprod{\samplemean{\vx}{i}}
+\\ &\quad \text{(split the sum)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \soprod{\samplemean{\vx}{i}} - \soprod{\samplemean{\vx}{i}} + \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} \soprod{\samplemean{\vx}{i}}
+\\ &\quad \text{(definition of the mean, twice)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \soprod{\samplemean{\vx}{i}} - \soprod{\samplemean{\vx}{i}} + \soprod{\samplemean{\vx}{i}}
+\\ &\quad \text{(the risk scores add up to } S_i \text{)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \soprod{\samplemean{\vx}{i}}
+\\ &\quad \text{(add the last two terms)}
+\ea
+$$ {#eq-ph-risk-set-cov-expand}
+
+**Derivative of the [risk-set covariate mean](#def-ph-risk-set-mean).**
+Finally, we differentiate the mean:
 
 $$
 \ba
 \deriv{\tp{\vb}} \samplemean{\vx}{i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
-&= \deriv{\tp{\vb}} \cb{\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k}
+&= \deriv{\tp{\vb}} \cb{\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \vx_k} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(definition of the mean)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \vx_k \deriv{\tp{\vb}} \red{\hazfactor(\vx_k)} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
- - \samplemean{\vx}{i} \frac{1}{\red{S_i}} \deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \vx_k \deriv{\tp{\vb}} \red{\hazfactorf{\vx_k}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad - \frac{1}{\sqf{\red{S_i}}} \cb{\sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \vx_k} \deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 \\ &\quad \text{(quotient rule)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \vx_k \tp{\vx_k}
- - \soprod{\samplemean{\vx}{i}}
-\\ &\quad \text{(derivatives of the risk score and of } S_i \text{)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
- \soprod{\devof{\vx_k}{\samplemean{\vx}{i}}}
-\\ &\quad \text{(mean outer product minus outer product of the mean)}
-\\ &= \mat{V}_i
-\\ &\quad \text{(definition of the covariance matrix)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \vx_k \deriv{\tp{\vb}} \red{\hazfactorf{\vx_k}} - \frac{1}{\red{S_i}} \samplemean{\vx}{i} \deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(definition of the mean)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \frac{1}{\red{S_i}} \samplemean{\vx}{i} \deriv{\tp{\vb}} \red{S_i} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+\\ &\quad \text{(derivative of a risk score)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \frac{1}{\red{S_i}} \samplemean{\vx}{i} \red{S_i} \tp{\samplemean{\vx}{i}}
+\\ &\quad \text{(derivative of } S_i \text{)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \soprod{\vx_k} - \soprod{\samplemean{\vx}{i}}
+\\ &\quad \text{(} S_i / S_i = 1 \text{)}
+\\ &= \matr{V}_i
+\\ &\quad \text{(covariance matrix, multiplied out)}
 \ea
 $$ {#eq-ph-deriv-mean}
 

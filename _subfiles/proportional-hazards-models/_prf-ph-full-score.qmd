@@ -1,23 +1,23 @@
 :::{.proof}
 
-[Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) @eq-ph-full-loglik term by term:
+[Differentiate](@mds:def-derivative) @eq-ph-full-loglik term by term:
 
 $$
 \ba
 \deriv{\vb} \llikf{\vb, \teal{\basehaz}}
 &= \sumjn \cb{
 D_j \deriv{\vb} \paren{\teal{\logf{\basehazf{\Outvar_j}}} + \tprod{\vx_j}{\vb}}
-- \teal{\basecuhazf{\Outvar_j}} \deriv{\vb} \red{\hazfactor(\vx_j)}}
+- \teal{\basecuhazf{\Outvar_j}} \deriv{\vb} \red{\hazfactorf{\vx_j}}}
 \\ &\quad \text{(derivative of a sum)}
 \\ &= \sumjn \cb{
 D_j \vx_j
-- \teal{\basecuhazf{\Outvar_j}} \deriv{\vb} \red{\hazfactor(\vx_j)}}
+- \teal{\basecuhazf{\Outvar_j}} \deriv{\vb} \red{\hazfactorf{\vx_j}}}
 \\ &\quad \text{(the baseline hazard does not depend on } \vb \text{)}
 \\ &= \sumjn \cb{
 D_j \vx_j
-- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)} \vx_j}
+- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}} \vx_j}
 \\ &\quad \text{(derivative of the risk score)}
-\\ &= \sumjn \devof{D_j}{\teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}} \vx_j
+\\ &= \sumjn \devof{D_j}{\teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}} \vx_j
 \\ &\quad \text{(factor out } \vx_j \text{)}
 \ea
 $$ {#eq-ph-full-score-steps}

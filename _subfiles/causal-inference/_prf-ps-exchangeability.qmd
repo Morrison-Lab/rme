@@ -8,15 +8,16 @@ Given the [potential outcomes](#def-potential-outcomes) and the score:
 
 $$
 \ba
-\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+\\
 &= \condE{\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), \vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
-&& \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
+\\ &\quad \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
 &= \condE{\condPr{\Trtvar = 1}{\vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
-&& \text{(exchangeability given $\vec{L}$)} \\
+\\ &\quad \text{(exchangeability given $\vec{L}$)} \\
 &= \condE{e(\vec{L})}{\Outvar(0), \Outvar(1), e(\vec{L})}
-&& \text{(definition of the propensity score)} \\
+\\ &\quad \text{(definition of the propensity score)} \\
 &= e(\vec{L})
-&& \text{($e(\vec{L})$ is known, given itself)}
+\\ &\quad \text{($e(\vec{L})$ is known, given itself)}
 \ea
 $$ {#eq-ps-given-outcomes}
 

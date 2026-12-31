@@ -2,10 +2,10 @@
 #### Two working correlations for four repeated measurements
 
 Suppose that each person is measured four times.
-An [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation) assumes that the four measurements are [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated).
+An [independence](@pds:def-indpt) [working correlation](#def-working-correlation) assumes that the four measurements are [uncorrelated](@pds:def-uncorrelated).
 A first-order autoregressive working correlation assumes that measurements closer in time are more alike.
 In @fig-working-correlation,
-neighboring measurements have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.5,
+neighboring measurements have a [correlation](@pds:def-correlation) of 0.5,
 and each further step in time multiplies the correlation by 0.5 again.
 
 :::{#fig-working-correlation}
@@ -44,7 +44,7 @@ tidyr::expand_grid(
   ggplot2::labs(x = "Measurement", y = "Measurement")
 ```
 
-[Independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) and first-order autoregressive [working correlations](#def-working-correlation) for four measurements of one person.
+[Independence](@pds:def-indpt) and first-order autoregressive [working correlations](#def-working-correlation) for four measurements of one person.
 
 :::
 

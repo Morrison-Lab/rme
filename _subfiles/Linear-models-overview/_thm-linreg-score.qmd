@@ -93,7 +93,7 @@ $$
 \\ &\quad \text{(chain rule)}
 \\
 &= -\frac{1}{\ss} \derivf{\noise_i}{\vb} \noise_i
-\\ &\quad \text{(cancel the 2s)}
+\\ &\quad \text{(} 2 / 2 = 1 \text{)}
 \\
 &= -\frac{1}{\ss} \paren{-\vx_i} \noise_i % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
 \\ &\quad \text{(gradient of the error)}

@@ -20,13 +20,13 @@ $$
 \ba
 \derivf{\prob}{\vb}
 &= \red{\derivf{\logodds}{\vb}} \teal{\dif{\prob}{\logodds}}
-&& \text{(vector chain rule, through } \logodds \text{)}
+\\ &\quad \text{(vector chain rule, through } \logodds \text{)}
 \\
 &= \red{\vx} \teal{\dif{\prob}{\logodds}}
-&& \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\logodds}{\vb} = \vx \text{)}
+\\ &\quad \text{(gradient of log-odds w.r.t. coefficients: } \derivf{\logodds}{\vb} = \vx \text{)}
 \\
 &= \red{\vx} \teal{\prob (1-\prob)}
-&& \text{(derivative of probability w.r.t. log-odds: } \dif{\prob}{\logodds} = \prob(1-\prob) \text{)}
+\\ &\quad \text{(derivative of probability w.r.t. log-odds: } \dif{\prob}{\logodds} = \prob(1-\prob) \text{)}
 \ea
 $$ {#eq-d-pi-d-beta-proof}
 :::

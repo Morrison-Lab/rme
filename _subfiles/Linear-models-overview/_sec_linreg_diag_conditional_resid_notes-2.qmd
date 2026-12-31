@@ -1,9 +1,12 @@
 ::: notes
-If the model is correct, the blue line should stay flat and close to 0, and the cloud of dots should have the same vertical spread regardless of the fitted value.
+If the model is correct,
+the blue line should stay horizontal and close to 0,
+and the cloud of dots should have the same vertical spread at every [fitted value](#def-fitted-value).
 
-If not,
-we probably need to change the functional form
-of the linear component of the mean,
-$$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
+If the blue line is not horizontal,
+we probably need to change the [mean function](@sds:def-mean-function) in @eq-resid-mean-function.
+
+If the vertical spread changes with the fitted value,
+the [variance](@pds:def-variance) is probably not [constant](@pds:def-homosked).
 
 :::

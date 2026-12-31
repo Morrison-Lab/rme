@@ -47,10 +47,10 @@ $$
 \ba
 \Prf{\abs{T_{`r dfresid`}} \ge \abs{t_{AM}}}
 &= 2 \, \Prf{T_{`r dfresid`} \ge `r t_size |> round(3)`}
-&& \text{(the density is symmetric around 0)}
+\\ &\quad \text{(the density is symmetric around 0)}
 \\
 &\approx `r pval_t |> round(3)`
-&& \text{(compute with } \texttt{pt()} \text{)}
+\\ &\quad \text{(compute with } \texttt{pt()} \text{)}
 \ea
 $$ {#eq-bw-wald-p-value}
 

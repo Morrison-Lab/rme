@@ -7,7 +7,9 @@
 cox_four_hr <- (1 + sqrt(17)) / 2
 ```
 
-For the subjects in @tbl-cox-four, @thm-ph-partial-score and @exm-ph-risk-set-mean give
+For the subjects in @tbl-cox-four,
+we substitute the [covariates](@sds:def-covariate) of the three subjects who fail (1, 0, and 1)
+and the [risk-set covariate means](#def-ph-risk-set-mean) in @eq-cox-four-means into @thm-ph-partial-score:
 
 $$
 \ba
@@ -15,20 +17,48 @@ $$
 &= \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
  + \devof{0}{\frac{\ef{\regcoef}}{2 + \ef{\regcoef}}}
  + \devof{1}{\frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+\\ &\quad \text{(covariate minus risk-set mean, at each event time)}
+\\ &= 2 \paren{1 - \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+ + \devof{0}{\frac{\ef{\regcoef}}{2 + \ef{\regcoef}}}
+\\ &\quad \text{(add the two equal terms)}
+\\ &= 2 \paren{1 - \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+ - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &\quad \text{(0 minus a number is its negative)}
+\\ &= 2 \paren{\frac{1 + \ef{\regcoef}}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
+ - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &\quad \text{(write 1 with the shared denominator)}
+\\ &= 2 \cd \frac{1}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &\quad \text{(subtract the numerators)}
 \\ &= \frac{2}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &\quad \text{(multiply by 2)}
 \ea
 $$ {#eq-cox-four-score}
 
-Set this score to 0 and clear the [denominators](@mds:def-denominator) to get a [quadratic equation](@mds:def-quadratic-equation) in $\ef{\regcoef}$:
+Next, we set this score to 0.
+Multiplying both sides by $\paren{1 + \ef{\regcoef}}\paren{2 + \ef{\regcoef}}$, <!-- check-term-links: allow: this multiplies numbers, not matrices -->
+which is positive,
+gives a [quadratic equation](@mds:def-quadratic-equation) in $\ef{\regcoef}$:
 
 $$
 \ba
 0 &= 2\paren{2 + \ef{\regcoef}} - \ef{\regcoef}\paren{1 + \ef{\regcoef}}
+\\ &\quad \text{(multiply both sides by the two denominators)}
+\\ &= 4 + 2\ef{\regcoef} - \ef{\regcoef} - \sqf{\ef{\regcoef}}
+\\ &\quad \text{(distribute)}
 \\ &= 4 + \ef{\regcoef} - \sqf{\ef{\regcoef}}
+\\ &\quad \text{(subtract the terms in } \ef{\regcoef} \text{)}
 \ea
 $$ {#eq-cox-four-quadratic}
 
-The [hazard ratio](#def-hazard-ratio) [estimate](@sds:def-estimate) is the positive [root](@mds:def-polynomial-root) of this equation:
+According to the [quadratic formula](@mds:thm-quadratic-formula), this equation has two [roots](@mds:def-polynomial-root):
+
+$$
+\ef{\regcoef} = \frac{1 \pm \sqrt{17}}{2}
+$$ {#eq-cox-four-two-roots}
+
+The root with the minus sign is negative, because $\sqrt{17} > 1$.
+An [exponential](@mds:def-exponential-function) is always positive,
+so the [hazard ratio](#def-hazard-ratio) [estimate](@sds:def-estimate) is the other root:
 
 $$
 \ef{\eb} = \frac{1 + \sqrt{17}}{2} \approx `r sprintf("%.2f", cox_four_hr)`

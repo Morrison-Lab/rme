@@ -1,0 +1,34 @@
+:::{#exm-approx-logrank}
+#### The approximate statistic for four participants
+
+<!-- no-figure: the example computes one number from three others -->
+
+@exm-logrank-test has 3 failures and gives two of the three numbers that we need:
+
+- $O_1 - E_1 = 7/6$; <!-- check-macro-expansions: allow: a gap between two counts -->
+- $E_1 = 5/6$.
+
+The two [expected](@pds:def-expectation) numbers add up to 3, so $E_2 = 13/6$.
+The [approximate log-rank statistic](#def-approx-logrank) is:
+
+$$
+\ba
+\chi^2_{\text{approx}}
+&= \frac{(7/6)^2}{5/6} + \frac{(7/6)^2}{13/6}
+&& \text{(one term for each group)}
+\\
+&= \frac{49}{30} + \frac{49}{78}
+&& \text{(simplify each fraction)}
+\\
+&\approx 1.63 + 0.63
+&& \text{(divide)}
+\\
+&= 2.26
+&& \text{(add)}
+\ea
+$$ {#eq-approx-logrank-exm}
+
+The [log-rank statistic](#def-logrank-test) in @exm-logrank-test is larger, about $2.88$,
+as @thm-approx-logrank says.
+
+:::

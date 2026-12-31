@@ -229,6 +229,14 @@ so their overall mean can be wrong when every group mean is right
 
 {{< include _subfiles/incomplete-data/_exm-cc-mean-bias.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_cor-cc-mean-bias-mar.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-cc-mean-bias-mar.qmd >}}
+
 # Checking the mechanism {#sec-checking-the-mechanism}
 
 The recorded [data](@sds:def-data-set) can rule out some [mechanisms](#def-missing-data-mechanism).
@@ -337,6 +345,14 @@ and then analyzes everyone.
 
 {{< include _subfiles/incomplete-data/_exm-single-imputation.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-single-imputation-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-single-imputation-variance.qmd >}}
+
 ## Multiple imputation {#sec-multiple-imputation}
 
 Repeating the [imputation](#def-imputation) shows how much the [estimates](@sds:def-estimate) depend on the values
@@ -383,6 +399,14 @@ that were filled in.
 <!-- No slidebreak here: the heading shares its slide with the exm-multiple-imputation div. -->
 
 {{< include _subfiles/incomplete-data/_exm-multiple-imputation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_thm-finite-imputations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-finite-imputations.qmd >}}
 
 {{< slidebreak >}}
 

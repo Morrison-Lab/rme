@@ -1,0 +1,41 @@
+:::{#tbl-copied-rows}
+
+```{r}
+#| label: copied-rows
+#| code-fold: true
+once <- dplyr::mutate(anderson, patient = dplyr::row_number())
+twice <- dplyr::bind_rows(once, once)
+
+fit_rows <- function(data) {
+  fit <- survival::coxph(
+    survival::Surv(survt, status == "relapse") ~ rx,
+    data = data,
+    cluster = patient,
+    ties = "breslow"
+  )
+  stopifnot(fit$iter < survival::coxph.control()$iter.max)
+  broom::tidy(fit)
+}
+
+copied_rows <- list(Once = once, Twice = twice) |>
+  purrr::map(fit_rows) |>
+  dplyr::bind_rows(.id = "rows") |>
+  dplyr::select(rows, estimate, std.error, robust.se)
+
+usual_ratio <- copied_rows$std.error[1] / copied_rows$std.error[2]
+robust_ratio <- copied_rows$robust.se[1] / copied_rows$robust.se[2]
+stopifnot(abs(usual_ratio - sqrt(2)) < 1e-6)
+stopifnot(abs(robust_ratio - 1) < 1e-6)
+
+copied_names <- c(
+  "Rows entered", "Coefficient", "Usual standard error",
+  "Robust standard error"
+)
+three_places <- list(nsmall = 3)
+copied_rows |>
+  knitr::kable(col.names = copied_names, digits = 3, format.args = three_places)
+```
+
+[Cox model](#def-ph-model) for [treatment](@pds:def-exposure) in the leukemia [data](@sds:def-data-set), with every row entered once or twice. <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+
+:::

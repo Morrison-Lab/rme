@@ -14,7 +14,7 @@ $$ {#eq-naive-cause-risk}
 :::
 
 ::: proof
-Since each [event](#def-outcome-event) has exactly one type,
+According to @thm-cause-hazard-sum,
 the [hazard](#def-hazard) of an event of any type is the [sum](@mds:def-summation) of the [cause-specific hazards](#def-cause-specific-hazard).
 None of them is negative,
 so the [cumulative hazard](#def-cuhaz) $\cuhaz(u)$ of an event of any type is at least $\cuhaz_k(u)$.

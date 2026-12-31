@@ -94,7 +94,8 @@ To put a number on each fit,
 we use the [root mean squared error](@sds:def-prediction-rmse) (RMSE) over $m = `r nrow(grid)`$ equally spaced values $\predvar_1, \ldots, \predvar_m$
 from the smallest to the largest [observed value](@pds:def-realization) of $\predvar$:
 
-$$\text{RMSE} = \sqrt{\avgto{j}{m} \devof{\est{f}(\predvar_j)}{f(\predvar_j)}^2}$$ {#eq-method-comparison-rmse}
+<!-- check-literal-math-letters: allow: f is the true curve of the simulation -->
+$$\RMSEt = \sqrt{\avgto{j}{m} \devof{\est{f}(\predvar_j)}{f(\predvar_j)}^2}$$ {#eq-method-comparison-rmse}
 
 Here the RMSE compares each fit with the true curve,
 which we know

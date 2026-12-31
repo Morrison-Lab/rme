@@ -1,23 +1,26 @@
 :::{#exm-cond-surv-ratio}
 #### Conditional survival ratio for an exponential lifetime
 
-Let $T \sim \mathrm{Exponential}(\lambda)$, so $\surv(t) = \expf{-\lambda t}$.
-The probability of surviving past $\tau_2$ given survival past $\tau_1 < \tau_2$ is
+<!-- no-figure: the example is one line of arithmetic -->
+
+Suppose that $T$ has an [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate$,
+so that $\survf{t} = \expf{-\rate t}$.
+For $\tau_1 < \tau_2$, @lem-cond-surv-ratio gives:
 
 $$
 \ba
-\Pr(T > \tau_2 \mid T > \tau_1)
-&= \frac{\surv(\tau_2)}{\surv(\tau_1)}
-&& \text{(conditional survival ratio)}
-\\
-&= \frac{\expf{-\lambda \tau_2}}{\expf{-\lambda \tau_1}}
-&& \text{(substitute the exponential survival function)}
-\\
-&= \expf{-\lambda(\tau_2 - \tau_1)} ,
-&& \text{(quotient of exponentials)}
+\condPr{T > \tau_2}{T > \tau_1}
+&= \frac{\survf{\tau_2}}{\survf{\tau_1}}
+\\ &\quad \text{(conditional survival ratio)}
+\\ &= \frac{\expf{-\rate \tau_2}}{\expf{-\rate \tau_1}}
+\\ &\quad \text{(exponential survival function)}
+\\ &= \expf{-\rate \tau_2 + \rate \tau_1}
+\\ &\quad \text{(quotient of exponentials)}
+\\ &= \expf{-\rate \paren{\tau_2 - \tau_1}}
+\\ &\quad \text{(factor out } -\rate \text{)}
 \ea
-$$
+$$ {#eq-exm-cond-surv-ratio}
 
-which depends only on the elapsed time $\tau_2 - \tau_1$, not on $\tau_1$ itself ---
-the memoryless property of the exponential distribution.
+This [probability](@pds:def-probability) depends only on the elapsed time $\tau_2 - \tau_1$, not on $\tau_1$ itself.
+This property is the [memoryless property](#thm-exp-memoryless) of the exponential distribution. <!-- check-forward-crossrefs: allow: the parametric survival chapter proves this property -->
 :::

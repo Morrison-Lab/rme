@@ -3,7 +3,7 @@
 
 @fig-scale-loc-hetero shows a scale-location plot
 for simulated data
-whose residual [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) grows in proportion to the mean.
+whose residual [standard deviation](@pds:def-sd) grows in proportion to the mean.
 The blue line slopes clearly upward,
 which is the pattern that signals non-constant variance.
 

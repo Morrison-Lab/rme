@@ -1,0 +1,24 @@
+::::{#cor-penalized-fitted-values}
+#### The fitted values of penalized least squares are the smoother matrix times the outcomes
+
+Let $\est{\vy} = \matr{B}\evb_\l$ be the [vector](@lads:def-column-vector) of [fitted values](#def-fitted-value) of a [penalized least squares](#thm-penalized-least-squares) fit.
+The fitted values are the [smoother matrix](#def-smoother-matrix) times the [outcome vector](@sds:def-outcome-vector):
+
+$$\est{\vy} = \matr{S}_\l \vy$$ {#eq-penalized-fitted-values}
+::::
+
+::: proof
+$$
+\ba
+\est{\vy}
+&= \matr{B}\evb_\l
+\\ &\quad \text{(fitted values of a basis expansion)}
+\\
+&= \matr{B} \inv{\gram{\matr{B}} + \l \matr{P}} \tprod{\matr{B}}{\vy}
+\\ &\quad \text{(substitute the solution for } \evb_\l \text{)}
+\\
+&= \matr{S}_\l \vy
+\\ &\quad \text{(definition of the smoother matrix)}
+\ea
+$$ {#eq-penalized-fitted-values-steps}
+:::

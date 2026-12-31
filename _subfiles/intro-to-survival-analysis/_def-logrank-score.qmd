@@ -1,0 +1,16 @@
+:::{#def-logrank-score}
+#### Observed minus expected score
+
+<!-- check-literal-math-letters: ignore-file: e with subscripts is the textbook's letter for an expected number of failures, not Euler's number -->
+<!-- wiktionary-link: no-entry: observed minus expected score -->
+
+Let $O_g \eqdef \sumto{\iobs}{k} d_{g\iobs}$ be the [observed](@pds:def-realization) [number of failures](@sds:def-count) in group $g$,
+and let $E_g \eqdef \sumto{\iobs}{k} e_{g\iobs}$ be the [sum](@mds:def-summation) of the group's [expected numbers of failures](#def-logrank-expected).
+The **observed minus expected score** of group $g$ is the [difference between](@mds:def-signed-difference) them
+[@kleinbaum2012survival, p. 69]:
+
+$$
+O_g - E_g \eqdef \sumto{\iobs}{k} \paren{d_{g\iobs} - e_{g\iobs}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+$$ {#eq-logrank-score}
+
+:::

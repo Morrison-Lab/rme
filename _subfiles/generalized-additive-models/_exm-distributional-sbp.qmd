@@ -1,12 +1,12 @@
 ::::{#exm-distributional-sbp}
 #### Blood pressure varies more among older men
 
-In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+In the WCGS [data](@sds:def-data-set),
 older men have higher systolic blood pressure on average,
 and their blood pressures are also more spread out.
-We compare two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models:
-one with the same [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) at every age,
-and one with a [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) of age for the mean and another for the standard deviation.
+We compare two [normal](@pds:def-normal) models:
+one with the same [standard deviation](@pds:def-sd) at every age,
+and one with a [smooth function](@mds:def-smooth-function) of age for the mean and another for the standard deviation.
 The `gaulss()` family in `mgcv` fits the second model from a list.
 The first `formula` in the list is for the mean,
 and the second is for the standard deviation.
@@ -21,7 +21,7 @@ sbp_spread <- gam(
 AIC(sbp_constant, sbp_spread)
 ```
 
-The second model has the smaller [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic).
+The second model has the smaller [AIC](@sds:def-aic).
 
 ```{r}
 #| label: gam-sbp-spread-by-age
@@ -36,7 +36,7 @@ prob_high_sbp <- function(mean, sd) {
 }
 ```
 
-Its [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) standard deviation rises from `r sprintf("%.1f", sbp_spread_sd[1])` mm Hg at age `r min(ages$age)` to `r sprintf("%.1f", sbp_spread_sd[oldest])` mm Hg at age `r max(ages$age)` (@fig-gam-sbp-distributional).
+Its [estimated](@sds:def-estimate) standard deviation rises from `r sprintf("%.1f", sbp_spread_sd[1])` mm Hg at age `r min(ages$age)` to `r sprintf("%.1f", sbp_spread_sd[oldest])` mm Hg at age `r max(ages$age)` (@fig-gam-sbp-distributional).
 
 :::{#fig-gam-sbp-distributional}
 
@@ -113,15 +113,15 @@ ggplot(sbp_curves) +
   theme(legend.position = "bottom")
 ```
 
-Mean and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of systolic blood pressure by age, in two [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models.
-Each dot is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) value for one year of age.
-The shaded bands are 95% [confidence](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) bands.
+Mean and [standard deviation](@pds:def-sd) of systolic blood pressure by age, in two [normal](@pds:def-normal) models.
+Each dot is the [sample](@sds:def-sample) value for one year of age.
+The shaded bands are 95% [confidence](@sds:def-confidence-interval) bands.
 
 :::
 
 The two models give nearly the same mean at every age,
 but they disagree about high blood pressures.
 At age `r max(ages$age)`,
-the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a blood pressure over 160 mm Hg is `r sprintf("%.3f", prob_high_sbp(predict(sbp_constant, ages)[oldest], sqrt(sbp_constant$sig2)))` with a constant [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
+the [estimated](@sds:def-estimate) [probability](@pds:def-probability) of a blood pressure over 160 mm Hg is `r sprintf("%.3f", prob_high_sbp(predict(sbp_constant, ages)[oldest], sqrt(sbp_constant$sig2)))` with a constant [standard deviation](@pds:def-sd),
 and `r sprintf("%.3f", prob_high_sbp(sbp_spread_fit[oldest, 1], sbp_spread_sd[oldest]))` with a standard deviation that varies with age.
 ::::

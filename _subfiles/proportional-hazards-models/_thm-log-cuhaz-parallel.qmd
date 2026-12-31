@@ -28,16 +28,16 @@ $$
 &\logf{\condcuhaz{t}{\vx}}
 \\
 &= \logf{\hazfactorf{\vx} \basecuhazf{t}}
-&& \text{(cumulative hazards are proportional)}
+\\ &\quad \text{(cumulative hazards are proportional)}
 \\
 &= \logf{\basecuhazf{t}} + \logf{\hazfactorf{\vx}}
-&& \text{(log of a product)}
+\\ &\quad \text{(log of a product)}
 \\
 &= \logf{\basecuhazf{t}} + \logf{\expf{\reglincomb}}
-&& \text{(risk score under the model)}
+\\ &\quad \text{(risk score under the model)}
 \\
 &= \logf{\basecuhazf{t}} + \reglincomb
-&& \text{(the log inverts the exponential)}
+\\ &\quad \text{(the log inverts the exponential)}
 \ea
 $$ {#eq-the-logarithms-of-cumulative-hazard-1}
 

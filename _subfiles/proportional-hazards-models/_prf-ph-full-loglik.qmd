@@ -1,26 +1,30 @@
 :::{.proof}
 
-Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [censored-data likelihood](#lem-censored-lik):
+Take the [logarithm](@mds:def-natural-log) of the [censored-data likelihood](#lem-censored-lik):
 
 $$
 \ba
 \llikf{\vb, \teal{\basehaz}}
 &\eqdef \logf{\prodto{j}{\nobs} \condsurvf{\Outvar_j}{\vx_j} \condhaz{\Outvar_j}{\vx_j}^{D_j}}
+\\ &= \sumjn \cb{\logf{\condsurvf{\Outvar_j}{\vx_j}} + \logf{\condhaz{\Outvar_j}{\vx_j}^{D_j}}}
+\\ &\quad \text{(logarithm of a product)}
 \\ &= \sumjn \cb{\logf{\condsurvf{\Outvar_j}{\vx_j}} + D_j \logf{\condhaz{\Outvar_j}{\vx_j}}}
-\\ &\quad \text{(logarithms of a product and of a power)}
-\\ &= \sumjn \cb{D_j \logf{\condhaz{\Outvar_j}{\vx_j}} - \condcuhaz{\Outvar_j}{\vx_j}}
+\\ &\quad \text{(logarithm of a power)}
+\\ &= \sumjn \cb{-\condcuhaz{\Outvar_j}{\vx_j} + D_j \logf{\condhaz{\Outvar_j}{\vx_j}}}
 \\ &\quad \text{(log survival is minus the cumulative hazard)}
+\\ &= \sumjn \cb{D_j \logf{\condhaz{\Outvar_j}{\vx_j}} - \condcuhaz{\Outvar_j}{\vx_j}}
+\\ &\quad \text{(reorder the terms)}
 \\ &= \sumjn \cb{
-D_j \logf{\teal{\basehazf{\Outvar_j}} \red{\hazfactor(\vx_j)}}
-- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}}
+D_j \logf{\teal{\basehazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}}
+- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}}
 \\ &\quad \text{(proportional hazards)}
 \\ &= \sumjn \cb{
-D_j \paren{\teal{\logf{\basehazf{\Outvar_j}}} + \logf{\red{\hazfactor(\vx_j)}}}
-- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}}
+D_j \paren{\teal{\logf{\basehazf{\Outvar_j}}} + \logf{\red{\hazfactorf{\vx_j}}}}
+- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}}
 \\ &\quad \text{(logarithm of a product)}
 \\ &= \sumjn \cb{
 D_j \paren{\teal{\logf{\basehazf{\Outvar_j}}} + \tprod{\vx_j}{\vb}}
-- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactor(\vx_j)}}
+- \teal{\basecuhazf{\Outvar_j}} \red{\hazfactorf{\vx_j}}}
 \\ &\quad \text{(definition of the risk score)}
 \ea
 $$ {#eq-ph-full-loglik-steps}

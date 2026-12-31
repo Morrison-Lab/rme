@@ -8,7 +8,7 @@ $$
 \\ &= \frac{\basehazf{t} \cdot \expf{\tprod{(\vx(t))}{\vb}}}{\basehazf{t} \cdot \expf{\tprod{(\vxs(t))}{\vb}}}
 \\ &\quad \text{(Cox model with time-dependent covariates)}
 \\ &= \frac{\expf{\tprod{(\vx(t))}{\vb}}}{\expf{\tprod{(\vxs(t))}{\vb}}}
-\\ &\quad \text{(cancel the baseline hazard)}
+\\ &\quad \text{(divide top and bottom by the baseline hazard)}
 \\ &= \expf{\tprod{(\vx(t))}{\vb} - \tprod{(\vxs(t))}{\vb}}
 \\ &\quad \text{(quotient of exponentials)}
 \\ &= \expf{\tp{\devof{\vx(t)}{\vxs(t)}}\vb}

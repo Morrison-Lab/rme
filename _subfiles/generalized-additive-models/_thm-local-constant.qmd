@@ -1,15 +1,12 @@
 ::::{#thm-local-constant}
 #### A local constant fit is a kernel-weighted average
 
-In @def-local-regression,
-suppose the local polynomial has degree 0 (a constant $a$),
-and let $w_i \ge 0$ be the kernel weight of observation $i$ at the target point $x_0$,
-with $\sum_{i=1}^n w_i > 0$.
-Then the weighted least-squares fit at $x_0$ is the weighted average
+Suppose that the [polynomial](@mds:def-polynomial) in @def-local-regression is a constant $a$, of [degree](@mds:def-polynomial-degree) 0.
+Let $w_\iobs$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](@sds:def-observation) $\iobs$ at the value $\predvar_0$,
+and suppose that the [sum](@mds:def-summation) of the weights is positive ($\sumin w_\iobs > 0$).
+The [local regression estimate at](#def-local-regression) $\predvar_0$, $\est{f}(\predvar_0)$, is the [weighted average](@lads:def-weighted-average) of the [outcomes](#def-outcome) [@hastie2009esl2e, §6.1]:
 
 $$
-\est{f}(x_0) = \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-$$
-
-[@hastie2009esl2e, §6.1].
+\est{f}(\predvar_0) = \frac{\sumin w_\iobs \outvar_\iobs}{\sumin w_\iobs}
+$$ {#eq-local-constant}
 ::::

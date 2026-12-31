@@ -103,7 +103,7 @@ to the [Cox proportional hazards model](#def-ph-model) and its [partial likeliho
 # Fitting and building these models
 
 - The [Fitting Proportional Hazards Models](fitting-proportional-hazards-models.qmd) chapter
-  [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the [coefficients](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)
+  [estimates](@sds:def-estimate) the [coefficients](@lads:def-linear-combination)
   with the [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik)
   and the [baseline cumulative hazard](#def-base-cuhaz)
   with the [Breslow estimator](fitting-proportional-hazards-models.qmd#def-breslow-baseline-cuhaz-est).

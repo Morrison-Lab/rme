@@ -9,7 +9,7 @@ Counterparts in the lab's other notes:
   In cie, a [counterfactual outcome](#def-potential-outcomes) is only a potential outcome of an action that was not taken.
   Here, as in win, the two terms are synonyms.
   The definitions in cie cover any action, not only a binary treatment,
-  and the one in win is for a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) as well as a binary treatment.
+  and the one in win is for a [binary outcome](@sds:def-binary-var) as well as a binary treatment.
 
 - [Observed outcome](#def-observed-outcome):
   [factual outcome in cie](https://morrison-lab.github.io/cie/intro-causal.html#def-factual-outcome).

@@ -2,8 +2,8 @@
 #### Classical measurement error
 
 Let $\Predvar$ be the true value of a variable and let $W$ be its measured value.
-The measurement has **classical measurement error** if there is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $U$,
-with mean 0 and [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\Predvar$,
+The measurement has **classical measurement error** if there is a [random variable](@pds:def-random-variable) $U$,
+with mean 0 and [independent](@pds:def-indpt) of $\Predvar$,
 such that:
 
 $$W = \Predvar + U$${#eq-classical-error}

@@ -1,0 +1,49 @@
+::: proof
+
+All $\nreps$ [observations](@sds:def-observation) of cluster $i$ have the same [deviation](@pds:def-deviation) $\devof{\predvar_i}{\predbar}$.
+The [centered sum of squares](@sds:def-centered-sums) is therefore:
+
+$$
+\ba
+\sspred
+&= \sumto{i}{\ngroups} \sumto{j}{\nreps} \sqf{\predvar_i - \predbar}
+&& \text{(definition)}
+\\
+&= \nreps \sumto{i}{\ngroups} \sqf{\predvar_i - \predbar}
+&& \text{(add } \nreps \text{ equal terms)}
+\ea
+$$ {#eq-cluster-constant-sxx}
+
+The last [sum](@mds:def-summation) in @lem-clustered-slope-variance is:
+
+$$
+\ba
+\sumto{i}{\ngroups} \sqf{\sumto{j}{\nreps} \devof{\predvar_i}{\predbar}}
+&= \sumto{i}{\ngroups} \sqf{\nreps \devof{\predvar_i}{\predbar}}
+&& \text{(add } \nreps \text{ equal terms)}
+\\
+&= \nreps^2 \sumto{i}{\ngroups} \sqf{\predvar_i - \predbar}
+&& \text{(factor)}
+\\
+&= \nreps \cdot \sspred
+&& \text{(substitute the centered sum)}
+\ea
+$$ {#eq-cluster-constant-sums}
+
+Put this value into @lem-clustered-slope-variance:
+
+$$
+\ba
+\condVar{\ecoef{\predvar}}{\vx}
+&= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sspred + \rho \cdot \nreps \cdot \sspred} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(substitute)}
+\\
+&= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho + \rho \cdot \nreps} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(} \sspred / \sspred^2 = 1 / \sspred \text{)}
+\\
+&= \frac{\varpar}{\sspred} \cdot \paren{1 + \paren{\nreps - 1} \rho} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->
+&& \text{(collect terms)}
+\ea
+$$ {#eq-cluster-constant-slope-steps}
+
+:::

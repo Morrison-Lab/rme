@@ -22,16 +22,16 @@ $$
 \ba
 \obsprob{\trtvar}
 &= \condPr{\Outvar = 1}{\Trtvar = \trtvar}
-&& \text{(definition of observed marginal risk)}
+\\ &\quad \text{(definition of observed marginal risk)}
 \\
 &= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}\, \red{\condp{z}{\trtvar}}\, dz
-&& \text{(law of total probability)}
+\\ &\quad \text{(law of total probability)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\condp{z}{\trtvar}}\, dz
-&& \text{(definition of conditional risk)}
+\\ &\quad \text{(definition of conditional risk)}
 \\
 &= \condE{\teal{\probf{\trtvar, Z}}}{\red{\Trtvar = \trtvar}}
-&& \text{(expectation of a function of } Z \text{)}
+\\ &\quad \text{(expectation of a function of } Z \text{)}
 \ea
 $$ {#eq-observed-marginal-risk-proof}
 

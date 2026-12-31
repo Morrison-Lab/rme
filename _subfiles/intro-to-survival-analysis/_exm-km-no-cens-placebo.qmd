@@ -1,0 +1,38 @@
+::: {#exm-km-no-cens-placebo}
+#### Kaplan-Meier estimate for the placebo patients at week 3
+
+<!-- no-figure: the example compares two numbers, which its text shows -->
+
+All 21 placebo patients in @exm-surv-6mp-placebo relapsed,
+and no relapse time was [censored](#def-right-censor).
+Two patients relapsed in week 1, two in week 2, and one in week 3.
+The [Kaplan-Meier estimate](#def-KM-estimator) at week 3 has three factors:
+
+$$
+\ba
+\eskmf{3}
+&= \est{\cs}_1 \cd \est{\cs}_2 \cd \est{\cs}_3
+\\ &\quad \text{(three event times up to week 3)}
+\\ &= \frac{19}{21} \cd \frac{17}{19} \cd \frac{16}{17}
+\\ &\quad \text{(fraction who do not relapse each week)}
+\\ &= \frac{16}{21}
+\\ &\quad \text{(divide by the shared factors 19 and 17)}
+\ea
+$$ {#eq-km-no-cens-placebo}
+
+Five of the 21 patients relapsed by week 3.
+One minus the [empirical CDF](@sds:def-empirical-cdf) is the same number:
+
+$$
+\ba
+1 - \ecdf(3)
+&= 1 - \frac{5}{21}
+&& \text{(five relapses by week 3)}
+\\ &= \frac{16}{21}
+&& \text{(subtract)}
+\ea
+$$ {#eq-ecdf-no-cens-placebo}
+
+Both ways [estimate](@sds:def-estimate) a [probability](@pds:def-probability) of about 76% of staying in remission for more than 3 weeks.
+
+:::

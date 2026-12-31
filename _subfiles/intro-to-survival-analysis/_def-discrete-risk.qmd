@@ -1,0 +1,16 @@
+:::{#def-discrete-risk}
+#### Discrete-time risk
+
+<!-- wiktionary-link: no-entry: discrete-time risk -->
+<!-- no-graph: the example after the next definition graphs this risk together with the hazard -->
+
+Let $T$ be an [event time](#def-time-to-event) that takes values in $\set{1, 2, 3, \ldots}$.
+For each $k = 1, 2, \ldots$,
+the **discrete-time risk** by $k$ is the [probability](@pds:def-probability) of an [event](#def-outcome-event) in any [interval](@mcs:def-interval) up to and including $k$,
+among everyone at baseline: <!-- check-term-links: allow: "baseline" is the start of follow-up here, not the baseline hazard -->
+
+$$
+\risk(k) \eqdef \Prf{T \le k}
+$$ {#eq-discrete-risk}
+
+:::

@@ -1,0 +1,17 @@
+:::{#def-approx-logrank}
+#### Approximate log-rank statistic
+
+<!-- wiktionary-link: no-entry: approximate log-rank statistic -->
+<!-- check-example-placement: allow: the example after the next theorem uses this definition -->
+
+Let $O_g$ and $E_g$ be the [observed](@pds:def-realization) and [expected](@pds:def-expectation) [numbers of failures](@sds:def-count) in each of $G$ groups,
+as in @sec-logrank-notation.
+The **approximate log-rank statistic** is the [sum](@mds:def-summation) over the groups of the [squared](@mds:def-square) gap between $O_g$ and $E_g$,
+divided by $E_g$
+[@kleinbaum2012survival, p. 71]:
+
+$$
+\chi^2_{\text{approx}} \eqdef \sumto{g}{G} \frac{\paren{O_g - E_g}^2}{E_g} % <!-- check-macro-expansions: allow: a gap between two counts -->
+$$ {#eq-approx-logrank}
+
+:::

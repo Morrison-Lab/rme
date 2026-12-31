@@ -9,7 +9,7 @@ Their two [contributions](#def-ph-partial-lik-contribution) multiply the one in 
 to give the [partial likelihood](#def-ph-partial-lik):
 
 $$
-\Lik^*(\regcoef)
+\Lik^*\paren{\regcoef}
 = \frac{\ef{\regcoef}}{2 + 2\ef{\regcoef}}
   \cd \frac{1}{2 + \ef{\regcoef}}
   \cd \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}

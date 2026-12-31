@@ -234,7 +234,7 @@ a shared syringe is necessarily one of the injections,
 so homelessness can raise sharing partly by raising how often a person injects.
 Because `nivdu` lies *on* the causal path from `homeless` to `shared_syr`,
 we do **not** adjust for it
-(neither as a covariate nor as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset));
+(neither as a covariate nor as an [offset](@pds:def-offset));
 doing so would block that path and estimate only a partial effect.
 We want the **total** effect of homelessness on needle-sharing.
 
@@ -438,7 +438,7 @@ earlier circumstances, which we cannot resolve into a causal order.
 A Poisson *rate* model would add `offset(log(nivdu))`,
 forcing the expected count to be proportional to injection frequency
 (the coefficient of `log(nivdu)` fixed at exactly 1).
-Why not use `nivdu` as an [offset](https://morrison-lab.github.io/pds/distributions.html#def-offset) here?
+Why not use `nivdu` as an [offset](@pds:def-offset) here?
 :::
 
 {{< slidebreak >}}
@@ -484,6 +484,8 @@ so cannot be interpreted.
 {{< include _subfiles/count-regression/_setup-needles-pois-fit.qmd >}}
 
 {{< include _subfiles/count-regression/_sec-needles-pois-model.qmd >}}
+
+{{< include _subfiles/count-regression/_sec-needles-complete-cases.qmd >}}
 
 ---
 
@@ -545,99 +547,25 @@ ggplot(glm1$model) +
   theme(legend.position = "bottom")
 ```
 
-[Fitted](Linear-models-overview.qmd#def-fitted-value) [Poisson model](#def-poisson-reg): [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) sharing by age and housing status.
-The other [categorical covariates](https://morrison-lab.github.io/sds/data.html#def-categorical-var) are at their [reference levels](https://morrison-lab.github.io/sds/data.html#def-reference-level),
-and the hopelessness score is at its [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
-The shaded bands are pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [expected count](https://morrison-lab.github.io/pds/expectation.html#def-expectation),
-from the model-based [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE).
-The dots are the observed [counts](https://morrison-lab.github.io/sds/data.html#def-count).
+[Fitted](Linear-models-overview.qmd#def-fitted-value) [Poisson model](#def-poisson-reg): [expected](@pds:def-expectation) sharing by age and housing status.
+The other [categorical covariates](@sds:def-categorical-var) are at their [reference levels](@sds:def-reference-level),
+and the hopelessness score is at its [median](@sds:def-sample-median).
+The shaded bands are pointwise 95% [confidence intervals](@sds:def-confidence-interval) for the [expected count](@pds:def-expectation),
+from the model-based [standard errors](@sds:def-SE).
+The dots are the observed [counts](@sds:def-count).
 
 :::
 
 ## Interpreting the coefficients {.smaller}
 
-For a Poisson model with a log link,
-exponentiating a coefficient turns it into a *ratio of expected counts*
-(an **incidence rate ratio**, IRR, in @vittinghoff2e's terminology):
-$\exp{\b_j}$ is the multiplicative change in the expected number of
-shared syringes per one-unit increase in $x_j$,
-holding the other covariates fixed.
-Our **focal estimate is the IRR for homelessness**;
-the remaining coefficients are adjustments for [confounding](causal-inference.qmd#def-confounding-obs),
-not effects of separate interest.
-Because we do not condition on the [mediator](causal-inference.qmd#def-mediator) `nivdu`,
-the homelessness IRR is a *total* effect.
-The fitted ratios are reported in @tbl-needles-pois.
-
-```{r}
-#| code-fold: true
-irr <- exp(coef(glm1))
-```
-
-**Baseline (intercept).**
-$\exp{\hat\b_0} = `r round(irr[["(Intercept)"]], 3)`$
-is the expected count of shared syringes for the reference participant
-(male, not homeless, White, one drug used, HIV-negative,
-no sexual-abuse history, hopelessness score 0), extrapolated to age 0.
-Age 0 is outside the data, so the intercept is a mathematical anchor
-rather than a directly interpretable quantity.
-
-**Age.**
-$\exp{\hat\b_{\text{age}}} = `r round(irr[["age"]], 3)`$ per year:
-essentially no association between age and the expected count.
-
-**Sex.**
-$\exp{\hat\b_{\text{sexF}}} = `r round(irr[["sexF"]], 2)`$:
-women's expected count of shared syringes is about
-`r round(irr[["sexF"]], 2)` times men's,
-adjusting for the other covariates.
-
-**Homelessness (the focal exposure).**
-$\exp{\hat\b_{\text{homeless}}} = `r round(irr[["homelesshomeless"]], 2)`$:
-homeless participants share syringes about
-`r round(irr[["homelesshomeless"]], 2)` times as often as the non-homeless,
-adjusting for the other covariates.
-@vittinghoff2e [§8.3.1] reports an *unadjusted* IRR of about 3.3
-for homelessness in a single-predictor model;
-adjusting for the confounder-proxies here moves the estimate
-to about `r round(irr[["homelesshomeless"]], 1)`.
-
-**Multiple-drug use.**
-$\exp{\hat\b_{\text{polydrug}}} = `r round(irr[["polydrugmultiple drugs used"]], 2)`$:
-multiple-drug users have a *lower* expected count than single-drug users,
-though only `r sum(glm1$model[["polydrug"]] == "multiple drugs used")`
-participants used multiple drugs, so this estimate is imprecise.
-
-**HIV serostatus.**
-$\exp{\hat\b_{\text{hivstatHIV+}}} = `r round(irr[["hivstatHIV+"]], 2)`$:
-HIV-positive participants have a lower expected count of shared syringes
-than HIV-negative participants, adjusting for the other covariates.
-Only `r sum(glm1$model[["hivstat"]] == "HIV+")` participants are HIV+
-in this sample, so this estimate is imprecise.
-
-**Ethnicity.**
-The `ethn` coefficients compare each retained group to the White reference
-(small groups were lumped into "Other"); they adjust for any confounding
-of the homelessness effect by ethnicity but are not of separate interest.
-
-**Sexual-abuse history.**
-$\exp{\hat\b_{\text{sexabuse}}} = `r round(irr[["sexabuseyes"]], 2)`$:
-participants with a history of sexual abuse share syringes about
-`r round(irr[["sexabuseyes"]], 2)` times as often as those without,
-adjusting for the other covariates.
-
-**Hopelessness.**
-$\exp{\hat\b_{\text{hplsns}}} = `r round(irr[["hplsns"]], 2)`$ per point:
-each one-point increase in the hopelessness score multiplies the expected
-count by `r round(irr[["hplsns"]], 2)`,
-adjusting for the other covariates.
+{{< include _subfiles/count-regression/_sec-needles-interpretation.qmd >}}
 
 ::: {.callout-warning title="Overdispersion caveat"}
 These [data](@sds:def-data-set) are highly [overdispersed](overdispersion-excess-zeros.qmd#def-overdispersion) --- the [variance](@pds:def-variance) far exceeds the mean --- <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example -->
-so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small,
+so the model-based [Poisson](#def-poisson-reg) [standard errors](@sds:def-SE) are too small,
 and the bands in @fig-needles-pois are too narrow.
 @vittinghoff2e [§8.3.1] recommends
 [robust standard errors](overdispersion-excess-zeros.qmd#def-robust-se) or a <!-- check-forward-crossrefs: allow: names a remedy that the next page defines -->
-[negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
+[negative-binomial](@pds:def-nb) model for this example.
 :::
 

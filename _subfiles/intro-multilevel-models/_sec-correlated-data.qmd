@@ -1,5 +1,5 @@
-The models in earlier chapters assumed that the outcomes
-$Y_1, \ldots, Y_n$ were mutually independent given the covariates.
+The models in earlier chapters assumed that the [outcomes](#def-outcome)
+$\Outvar_1, \ldots, \Outvar_{\nobs}$ were [mutually independent](@pds:def-indpt) given the [covariates](@sds:def-covariate).
 Many epidemiologic studies collect data in **clusters**:
 repeated measurements on the same person,
 patients treated at the same hospital,
@@ -22,18 +22,53 @@ The direction depends on what we compare.
 
 {{< include _subfiles/intro-multilevel-models/_exm-cluster-pair-variance.qmd >}}
 
-The same two directions hold in larger clusters,
-if $\rho$ is positive [@vittinghoff2e, pp. 301-304]:
+The same two directions hold in clusters of any size,
+if $\rho$ is positive.
+The next four [theorems](@mcs:def-theorem) and [lemmas](@mcs:def-lemma) prove them for one [covariate](@sds:def-covariate)'s [slope](@sds:def-slr-slope).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_lem-clustered-sum-variance.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-clustered-sum-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_lem-clustered-slope-variance.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-clustered-slope-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-cluster-constant-slope.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-cluster-constant-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_thm-within-cluster-slope.qmd >}}
+
+{{< include _subfiles/intro-multilevel-models/_prf-within-cluster-slope.qmd >}}
+
+If the [observations](@sds:def-observation) were [independent](@pds:def-indpt),
+$\rho$ would be 0,
+and both [variances](@pds:def-variance) would be $\varpar / \sspred$.
+When $\rho$ is positive,
+one kind of covariate has a larger variance than that,
+and the other kind has a smaller one:
 
 - **A [covariate](@sds:def-covariate) that is the same for a whole cluster**, such as the hospital's size:
-  the standard error of its [coefficient](#def-linear-predictor) is too small if we ignore the correlation,
-  because the data carry less information than the same number of [independent](@pds:def-indpt) observations would.
+  the [standard error](@sds:def-SE) of its [coefficient](#def-linear-predictor) is too small if we ignore the [correlation](@pds:def-correlation),
+  because the [data](@sds:def-data-set) carry less information than the same number of independent observations would.
 - **A covariate that varies within clusters and has the same average in each one**, such as the drug in @exm-cluster-pair-variance:
   its standard error is too large if we ignore the correlation,
   because each cluster is compared with itself.
 
-We cite this rule for larger clusters rather than prove it.
-@exm-cluster-pair-variance shows both directions for clusters of two.
+@vittinghoff2e [pp. 301-304] uses the same two factors to choose the [number of observations](@sds:def-observation) in a study.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-multilevel-models/_exm-orthodont-slopes.qmd >}}
 
 Two kinds of model term describe clusters.
 

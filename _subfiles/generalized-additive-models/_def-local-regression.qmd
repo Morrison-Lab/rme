@@ -27,6 +27,6 @@ $$
 \est{f}(\predvar_0) \eqdef \est{a}_0,
 \qquad
 (\est{a}_0, \ldots, \est{a}_d) = \argmin_{a_0, \ldots, a_d}
-\sumin w_i \devof{\outvari}{\sum_{j=0}^{d} a_j (\predvari - \predvar_0)^j}^2
+\sumin w_i \devof{\outvari}{\sumfrom{j}{0}{d} a_j (\predvari - \predvar_0)^j}^2
 $$ {#eq-local-regression}
 ::::

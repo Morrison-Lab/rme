@@ -17,7 +17,7 @@
 {{< include _subfiles/logistic-regression/_exm-full-sample-pm.qmd >}}
 
 Because the [full-sample predictive margin](#def-full-sample-predictive-margin) is defined identically
-to the g-computation [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) (@exm-full-sample-pm),
+to the g-computation [estimator](@sds:def-estimator) (@exm-full-sample-pm),
 it inherits the same consistency guarantee:
 
 {{< slidebreak >}}

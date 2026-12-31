@@ -46,7 +46,7 @@ $$
 && \text{(substitute both means)}
 \\
 &= \red{\regcoef_M}
-&& \text{(cancel } \regcoef_0 \text{)}
+&& \text{(} \regcoef_0 - \regcoef_0 = 0 \text{)}
 \ea
 $$ {#eq-lm-interact-male-coef}
 

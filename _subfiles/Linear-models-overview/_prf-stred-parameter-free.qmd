@@ -12,21 +12,21 @@ $$
 \ba
 \dims{\vresid}{\nobs \times 1}
 &= \dims{(\idmat_{\nobs} - \hatmat)}{\nobs \times \nobs}\dims{\vY}{\nobs \times 1}
-&& \text{(residuals in terms of the hat matrix)}
+\\ &\quad \text{(residuals in terms of the hat matrix)}
 \\ &= (\idmat_{\nobs} - \hatmat)(\dims{\mX}{\nobs \times p}\dims{\vb}{p \times 1} + \s\dims{\vec{z}}{\nobs \times 1})
-&& \text{(substitute } \vY \text{)}
+\\ &\quad \text{(substitute } \vY \text{)}
 \\ &= (\idmat_{\nobs} - \hatmat)\mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
-&& \text{(distribute over the sum)}
+\\ &\quad \text{(distribute over the sum)}
 \\ &= \mX\vb - \hatmat\mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
-&& \text{(distribute over the difference)}
+\\ &\quad \text{(distribute over the difference)}
 \\ &= \mX\vb - \mX\vb + (\idmat_{\nobs} - \hatmat)\s\vec{z}
-&& \text{(} \hatmat\mX = \mX \text{)}
+\\ &\quad \text{(} \hatmat\mX = \mX \text{)}
 \\ &= (\idmat_{\nobs} - \hatmat)\s\vec{z}
-&& \text{(cancel)}
+\\ &\quad \text{(} \mX\vb - \mX\vb = \mathbf{0}_{\nobs \times 1} \text{)}
 \\ &= \s(\idmat_{\nobs} - \hatmat)\vec{z}
-&& \text{(move the scalar } \s \text{ to the front)}
+\\ &\quad \text{(move the scalar } \s \text{ to the front)}
 \\ &= \s\vec{w}
-&& \text{(definition of } \vec{w} \text{)}
+\\ &\quad \text{(definition of } \vec{w} \text{)}
 \ea
 $$ {#eq-resid-scaled-noise}
 
@@ -69,7 +69,7 @@ $$
 \\ &= \frac{\s w_i}{\s\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
 && \text{(substitute } \es \text{)}
 \\ &= \frac{w_i}{\sqrt{\frac{1}{\nobs - p}\sumn{j} w_j^2}\sqrt{1 - \leverage{ii}}}
-&& \text{(cancel } \s \text{)}
+&& \text{(divide top and bottom by } \s \text{)}
 \ea
 $$ {#eq-stred-parameter-free}
 

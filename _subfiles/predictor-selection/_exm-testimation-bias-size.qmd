@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file -->
+:::{#exm-testimation-bias-size}
+#### Testimation bias for weak and strong predictors
+
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+
+@tbl-testimation-bias-size repeats @exm-testimation-bias for four true values of the [coefficient](#def-linear-predictor).
+
+{{< include _subfiles/predictor-selection/_tbl-testimation-bias-size.qmd >}}
+
+The [mean](@pds:def-cond-expectation) of the reported [estimates](@sds:def-estimate) is greater than the true value in every [row](@lads:def-matrix-row),
+as @thm-testimation-bias says.
+
+The [testimation bias](#def-testimation-bias) is largest for the weakest [predictor](#def-predictors).
+This predictor rarely passes the [test](@sds:sec-hypothesis-tests).
+Only an unusually large estimate gets it into the model [@vittinghoff2e, p. 426].
+
+A strong predictor nearly always passes,
+so the test changes the mean of its reported estimates very little.
+
+:::

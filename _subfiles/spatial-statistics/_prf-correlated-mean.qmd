@@ -9,20 +9,20 @@ $$
 \\ &\quad \text{(factor out the constant)}
 \\ &= \frac{1}{\nobs^2} \sumin \sumjn \Covs{\Outvar_i}{\Outvar_j}
 \\ &\quad \text{(variance of a sum)}
-\\ &= \frac{1}{\nobs^2} \paren{\sumin \Var{\Outvar_i} + \sumin \sum_{j=1,\, j \ne i}^{\nobs} \Covs{\Outvar_i}{\Outvar_j}}
+\\ &= \frac{1}{\nobs^2} \paren{\sumin \Var{\Outvar_i} + \sumin \sumover{j \ne i} \Covs{\Outvar_i}{\Outvar_j}}
 \\ &\quad \text{(separate the terms with } j = i \text{)}
-\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \sumin \sum_{j=1,\, j \ne i}^{\nobs} \Covs{\Outvar_i}{\Outvar_j}}
+\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \sumin \sumover{j \ne i} \Covs{\Outvar_i}{\Outvar_j}}
 \\ &\quad \text{(equal variances)}
-\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \sumin \sum_{j=1,\, j \ne i}^{\nobs} \varpar \Cors{\Outvar_i}{\Outvar_j}}
+\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \sumin \sumover{j \ne i} \varpar \Cors{\Outvar_i}{\Outvar_j}}
 \\ &\quad \text{(definition of correlation, equal variances)}
-\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \varpar \sumin \sum_{j=1,\, j \ne i}^{\nobs} \Cors{\Outvar_i}{\Outvar_j}}
+\\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \varpar \sumin \sumover{j \ne i} \Cors{\Outvar_i}{\Outvar_j}}
 \\ &\quad \text{(factor out the constant)}
 \\ &= \frac{1}{\nobs^2} \paren{\nobs \varpar + \varpar \, \nobs (\nobs - 1) \smean{r}}
 \\ &\quad \text{(definition of the average correlation)}
 \\ &= \frac{\nobs \varpar}{\nobs^2} \paren{1 + (\nobs - 1) \smean{r}}
 \\ &\quad \text{(factor out } \nobs \varpar \text{)}
 \\ &= \frac{\varpar}{\nobs} \paren{1 + (\nobs - 1) \smean{r}}
-\\ &\quad \text{(cancel } \nobs \text{)}
+\\ &\quad \text{(} \nobs / \nobs^2 = 1 / \nobs \text{)}
 \ea
 $$ {#eq-correlated-mean-steps}
 

@@ -1,0 +1,15 @@
+::::{#def-polynomial-regression}
+#### Polynomial regression
+
+<!-- local-definition-ok: restates the lds model in this chapter's notation, with Gaussian noise -->
+
+For a [continuous predictor](@sds:def-continuous-var) $\Predvar$ and an [integer](@mcs:def-integers) $d \ge 1$,
+the **polynomial regression model** of [degree](@mds:def-polynomial-degree) $d$ is a [linear regression model](@sds:def-linear-regression)
+whose [predictors](#def-predictors) are the first $d$ [powers](@mds:def-power) of $\Predvar$
+[@james2021islr2e, Section 7.1; @wikipedia_polynomial_regression]:
+
+<!-- def-lhs-ok: a model for the outcome, not an equality that defines a symbol -->
+$$\outvari = \b_0 + \b_1 \predvari + \b_2 \predvari^2 + \cdots + \b_d \predvari^d + \noise_i$$ {#eq-polynomial-regression}
+
+The [noise](@sds:def-noise) terms are $\noise_i \siid \ndist{0, \ss}$.
+::::

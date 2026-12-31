@@ -1,0 +1,68 @@
+::: proof
+
+Let $u$ be the [observed value](@pds:def-realization) of $U$.
+The [log-likelihood](@sds:def-loglik) is the [logarithm](@mds:def-natural-log) of the [Gaussian density](@pds:def-normal) at $u$:
+
+$$
+\llikf{\param} = -\frac{1}{2} \logf{2 \pi \tau^2} - \frac{1}{2 \tau^2} \sqf{u - \param}
+$$ {#eq-boundary-loglik}
+
+It is largest where $\param$ is closest to $u$.
+Among the values that are not negative,
+the [maximum likelihood estimate](@sds:def-mle) $\eparam$ is therefore $u$ if $u > 0$,
+and 0 if $u \le 0$.
+
+If the observed value is not positive,
+the two log-likelihoods in the [likelihood ratio statistic](@sds:def-lrt-stat) are the same,
+which makes the [statistic](@sds:def-statistic) 0.
+If the observed value is positive,
+the statistic is:
+
+$$
+\ba
+\lrstat
+&= 2 \paren{\llikf{u} - \llikf{0}} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
+\\ &\quad \text{(definition)}
+\\
+&= 2 \paren{-\frac{1}{2 \tau^2} \sqf{u - u} + \frac{1}{2 \tau^2} \sqf{u - 0}}
+\\ &\quad \text{(subtract the equal logarithms)}
+\\
+&= 2 \cdot \frac{u^2}{2 \tau^2}
+\\ &\quad \text{(subtract)}
+\\
+&= \frac{u^2}{\tau^2}
+\\ &\quad \text{(} 2/2 = 1 \text{)}
+\ea
+$$ {#eq-boundary-lrt-positive}
+
+{{< slidebreak >}}
+
+Suppose now that $\param = 0$,
+and let $Z \eqdef U / \tau$, <!-- check-informal-definitions: allow: a symbol for this proof only -->
+which has the [distribution](@pds:def-distribution) $\ndist{0, 1}$.
+The statistic is 0 exactly when $Z \le 0$,
+which has [probability](@pds:def-probability) $1/2$,
+because $\ndist{0, 1}$ is symmetric around 0. <!-- check-term-links: allow: a symmetric distribution, not a symmetric matrix -->
+For $c > 0$:
+
+$$
+\ba
+\Prf{\lrstat > c}
+&= \Prf{Z > 0, Z^2 > c}
+&& \text{(the two cases)}
+\\
+&= \Prf{Z > \sqrt{c}}
+&& \text{(take square roots)}
+\\
+&= \frac{1}{2} \paren{\Prf{Z > \sqrt{c}} + \Prf{Z < -\sqrt{c}}}
+&& \text{(symmetry around 0)}
+\\
+&= \frac{1}{2} \Prf{Z^2 > c}
+&& \text{(combine the events)}
+\\
+&= \frac{1}{2} \Prf{Q > c}
+&& (Z^2 \sim \dchisq_1)
+\ea
+$$ {#eq-boundary-lrt-tail}
+
+:::

@@ -23,29 +23,29 @@ $$
 \ba
 \magenta{\scorei(\vb)}
 &= \red{\derivf{\logodds_i}{\vb}}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
-&& \text{(chain rule applied to the score component)}
+\\ &\quad \text{(chain rule applied to the score component)}
 \\
 &= \red{\vx_i}\outvar_i - \purple{\derivf{\odds_i}{\vb}}\frac{1}{1+\odds_i}
-&& \text{(the gradient of the log-odds is } \vx_i \text{)}
+\\ &\quad \text{(the gradient of the log-odds is } \vx_i \text{)}
 \\
 &= \red{\vx_i}\outvar_i - \red{\vx_i} \teal{\odds_i}\frac{1}{1+\odds_i}
-&& \text{(the gradient of the odds is } \vx_i \odds_i \text{)}
+\\ &\quad \text{(the gradient of the odds is } \vx_i \odds_i \text{)}
 \\
 &= \red{\vx_i}\outvar_i - \red{\vx_i} \frac{\teal{\odds_i}}{1+\odds_i}
-&& \text{(combine the scalar factors into one fraction)}
+\\ &\quad \text{(combine the scalar factors into one fraction)}
 \\
 &= \vx_i \outvar_i - \vx_i \prob_i
-&& \text{(inverse-odds identity: } \frac{\odds_i}{1+\odds_i} = \prob_i \text{)}
+\\ &\quad \text{(inverse-odds identity: } \frac{\odds_i}{1+\odds_i} = \prob_i \text{)}
 \\ &= \vx_i \devof{\outvar_i}{\prob_i}
-&& \text{(factor out } \vx_i \text{)}
+\\ &\quad \text{(factor out } \vx_i \text{)}
 \\ &= \vx_i \devof{\outvar_i}{\mean_i}
-&& \text{(Bernoulli conditional mean: } \prob_i = \mean_i \text{)}
+\\ &\quad \text{(Bernoulli conditional mean: } \prob_i = \mean_i \text{)}
 \\ &= \vx_i \devof{\outvar_i}{\condE{\Outvar_i}{\vX_i = \vx_i}}
-&& \text{(definition of the conditional mean } \mean_i \text{)}
+\\ &\quad \text{(definition of the conditional mean } \mean_i \text{)}
 \\ &= \vx_i \cd \noise\paren{\outvar_i \given \vX_i = \vx_i}
-&& \text{(definition of the error)}
+\\ &\quad \text{(definition of the error)}
 \\ &= \magenta{\vx_i \noise_i}
-&& \text{(abbreviation } \noise_i \text{)}
+\\ &\quad \text{(abbreviation } \noise_i \text{)}
 \ea
 $$ {#eq-score-comp-proof}
 :::

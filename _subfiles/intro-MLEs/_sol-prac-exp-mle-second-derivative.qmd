@@ -1,14 +1,18 @@
 :::{#sol-prac-exp-mle-second-derivative .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
 
-Differentiating the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) from @sol-prac-exp-mle-score gives the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative):
+We [differentiate](@mds:def-derivative) the [score](@sds:def-score) from @sol-prac-exp-mle-score,
+in its form with two separate terms:
 
 $$
 \ba
 \hess(\pmean; \vx)
-&= \deriv{\pmean}\paren{-\frac{n}{\pmean} + \frac{n\bar{x}}{\pmean^2}}
+&= \deriv{\pmean} \paren{-\frac{\nobs}{\pmean} + \frac{\nobs \rvarbar}{\pmean^2}}
+&& \text{(substitute the score)}
 \\
-&= \frac{n}{\pmean^2} - \frac{2n\bar{x}}{\pmean^3}
+&= \frac{\nobs}{\pmean^2} - \frac{2 \nobs \rvarbar}{\pmean^3}
+&& \text{(power rule, for each term)}
 \ea
-$$
+$$ {#eq-prac-exp-mle-second-derivative}
 
 :::

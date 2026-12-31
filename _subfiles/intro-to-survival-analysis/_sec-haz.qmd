@@ -15,7 +15,7 @@ Another important quantity is the **hazard function**:
 ---
 
 ::: notes
-The hazard function has an important relationship to the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) and [survival functions](#def-surv-fn),
+The hazard function has an important relationship to the [density](@pds:def-pdf) and [survival functions](#def-surv-fn),
 which we can use to derive the hazard function for a given probability distribution (@thm-hazard-dens-surv).
 :::
 
@@ -56,7 +56,7 @@ is a [limit](@mds:def-limit) of [probabilities](@pds:def-probability) of short [
 
 {{< slidebreak >}}
 
-We can also view the hazard function as the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the negative of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the survival function:
+We can also view the hazard function as the [derivative](@mds:def-derivative) of the negative of the [logarithm](@mds:def-natural-log) of the survival function:
 
 {{< include _subfiles/intro-to-survival-analysis/_thm-h-logS.qmd >}}
 

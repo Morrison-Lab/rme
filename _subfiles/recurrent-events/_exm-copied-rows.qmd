@@ -1,0 +1,16 @@
+:::{#exm-copied-rows}
+#### Entering every leukemia patient twice
+
+<!-- no-figure: the example compares two pairs of numbers, which its table shows -->
+
+@tbl-copied-rows shows two fits of a [Cox model](#def-ph-model) for [treatment](@pds:def-exposure) to the `anderson` [data](@sds:def-data-set):
+one with a single row for each patient, and one with every row entered twice. <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+
+{{< include _subfiles/recurrent-events/_tbl-copied-rows.qmd >}}
+
+As @thm-copied-rows says,
+the [coefficient](@lads:def-linear-combination) is the same in both fits,
+and the usual [standard error](@sds:def-estimated-standard-error) in the second fit is smaller by a factor of $\sqrt{2} \approx `r sprintf("%.2f", sqrt(2))`$.
+The [robust standard error](#def-robust-se) groups the rows of each patient, <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+and the copies do not change it.
+:::

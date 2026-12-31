@@ -10,7 +10,7 @@ of a statistic without making strong parametric assumptions.
 The method was introduced by @efron1979bootstrap;
 @efron1993introduction give a book-length treatment.
 For an introduction to the bootstrap,
-see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci).
+see [Bootstrap Confidence Intervals](@sds:sec-bootstrap-ci).
 
 {{< slidebreak >}}
 
@@ -18,7 +18,7 @@ see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstra
 
 #### Bootstrap algorithm for a marginal risk difference
 
-To construct a bootstrap [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval)
+To construct a bootstrap [confidence interval](@sds:def-confidence-interval)
 for a marginal risk difference:
 
 1. For $b = 1, \ldots, B$

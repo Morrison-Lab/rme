@@ -1,11 +1,21 @@
 :::{#sol-prac-exp-mle-oinf .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
+<!-- restated-ok: a worked answer on the practice exam, not a result the notes cite -->
 
-Negating the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) from @sol-prac-exp-mle-second-derivative
-gives the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf):
+The [observed information](@sds:def-oinf) is minus the [second derivative](@mds:def-second-derivative) from @sol-prac-exp-mle-second-derivative:
 
 $$
-I(\pmean; \vx) = -\hess(\pmean; \vx)
-= \frac{2n\bar{x}}{\pmean^3} - \frac{n}{\pmean^2}
-$$
+\ba
+\oinff{\pmean; \vx}
+&= -\hess(\pmean; \vx)
+&& \text{(definition of observed information)}
+\\
+&= -\paren{\frac{\nobs}{\pmean^2} - \frac{2 \nobs \rvarbar}{\pmean^3}}
+&& \text{(substitute the second derivative)}
+\\
+&= \frac{2 \nobs \rvarbar}{\pmean^3} - \frac{\nobs}{\pmean^2}
+&& \text{(distribute the minus sign)}
+\ea
+$$ {#eq-prac-exp-mle-oinf}
 
 :::

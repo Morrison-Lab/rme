@@ -5,14 +5,23 @@ The reasoning of @sol-zinf-pmf-one applies to every positive [count](@sds:def-co
 
 $$
 \ba
-\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
-&= \probs \, \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t} \\
-&\phantom{={}} + (1-\probs) \, \condPr{\Outvar=\outvar}{Z=0, \vX=\vx, T=t} \\
-&\quad \text{(by Law of Total Probability; } Z \ind T \given \vX\text{)} \\
-&= \probs \cdot 0 + (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!} \\
-&\quad \text{(since } \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t}=0 \text{ for } \outvar \geq 1\text{)} \\
-&= (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!} \\
-&\quad \text{(simplifying arithmetic)}
+&\condPr{\Outvar=\outvar}{\vX=\vx, T=t}
+\\
+&= \probs \, \condPr{\Outvar=\outvar}{Z=1, \vX=\vx, T=t}
+\\ &\phantom{={}} + (1-\probs) \, \condPr{\Outvar=\outvar}{Z=0, \vX=\vx, T=t}
+\\ &\quad \text{(law of total probability, with } Z \ind T \given \vX \text{)}
+\\
+&= \probs \cdot 0 + (1-\probs) \, \condPr{\Outvar=\outvar}{Z=0, \vX=\vx, T=t}
+\\ &\quad \text{(a structural zero is never positive)}
+\\
+&= \probs \cdot 0 + (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!}
+\\ &\quad \text{(Poisson probability of } \outvar \text{)}
+\\
+&= 0 + (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!}
+\\ &\quad \text{(multiply by 0)}
+\\
+&= (1-\probs) \frac{\mean_0^\outvar \expf{-\mean_0}}{\outvar!}
+\\ &\quad \text{(add 0)}
 \ea
 $$ {#eq-zinf-pmf-positive}
 :::

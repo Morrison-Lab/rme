@@ -48,14 +48,21 @@ $$
 &= \frac{15}{600}
 && \text{(add)} \\
 &= 0.025
-&& \text{(divide)} \\
+&& \text{(divide)}
+\ea
+$$ {#eq-confounding-coffee-crude}
+
+So the crude risk difference is:
+
+$$
+\ba
 \condPr{\Outvar = 1}{\Trtvar = 1} - \condPr{\Outvar = 1}{\Trtvar = 0}
 &= 0.055 - 0.025
 && \text{(substitute)} \\
 &= 0.03
 && \text{(subtract)}
 \ea
-$$ {#eq-confounding-coffee-crude}
+$$ {#eq-confounding-coffee-crude-difference}
 
 The crude risk difference of $0.03$ suggests that coffee is harmful,
 even though coffee has no effect in this cohort.

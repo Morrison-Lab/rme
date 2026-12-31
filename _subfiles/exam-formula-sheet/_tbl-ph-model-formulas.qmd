@@ -2,15 +2,15 @@
 
 | Formula | Description |
 |:--------|:------------|
-| $\condhaz{t}{\vx} = \basehazf{t}\cdot\hazfactor(\vx)$ | [Proportional hazards assumption](#def-pha) |
-| $\condcuhaz{t}{\vx} = \basecuhazf{t}\cdot\hazfactor(\vx)$ | [Cumulative hazard factorization](#thm-ph-cuhaz) |
-| $\condloghaz{t}{\vx} = \baseloghazf{t} + \Delta\eta(\vx)$ | [Log-hazard decomposition](#thm-loghaz-decomp) |
-| $\Delta\eta(\vx) = \dprod{\vx}{\vb}$ | [Linear predictor](#def-linear-predictor) |
+| $\condhaz{t}{\vx} = \basehazf{t}\cdot\hazfactorf{\vx}$ | [Proportional hazards assumption](#def-pha) |
+| $\condcuhaz{t}{\vx} = \basecuhazf{t}\cdot\hazfactorf{\vx}$ | [Cumulative hazard factorization](#thm-ph-cuhaz) |
+| $\condloghaz{t}{\vx} = \baseloghazf{t} + \diffeta\paren{\vx}$ | [Log-hazard decomposition](#thm-loghaz-decomp) |
+| $\diffeta\paren{\vx} = \dprod{\vx}{\vb}$ | [Linear predictor](#def-linear-predictor) |
 | $\dprod{\vx}{\vb} = \b_1 \predvar_1 + \cdots + \b_p \predvar_p$ | The same [dot product](@lads:def-dot-product), written out |
-| $\hazfactor(\vx) = \expf{\Delta\eta(\vx)}$ | [Hazard multiplier](#def-risk-score) |
+| $\hazfactorf{\vx} = \expf{\diffeta\paren{\vx}}$ | [Hazard multiplier](#def-risk-score) |
 | $\defHR$ | [Hazard ratio definition](#def-hazard-ratio) |
-| $\hr(t \given \vx : \vxs) = \expf{\Delta\eta(\vx) - \Delta\eta(\vxs)}$ | [Hazard ratio](#def-hazard-ratio) from two linear predictors |
-| $\hr(t \given \vx : \vxs) = \expf{\dprod{(\vx-\vxs)}{\vb}}$ | [Hazard ratio formula](#thm-hazard-ratio-ph) |
+| $\hrf{t \given \vx : \vxs} = \expf{\diffeta\paren{\vx} - \diffeta\paren{\vxs}}$ | [Hazard ratio](#def-hazard-ratio) from two linear predictors |
+| $\hrf{t \given \vx : \vxs} = \expf{\dprod{\paren{\vx - \vxs}}{\vb}}$ | [Hazard ratio formula](#thm-hazard-ratio-ph) |
 
 Formulas of the [proportional hazards model](#def-ph-model).
 

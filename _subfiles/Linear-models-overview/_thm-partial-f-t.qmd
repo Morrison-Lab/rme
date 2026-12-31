@@ -39,7 +39,7 @@ F
 &= \frac{\eb_j^2}{s^2 v_j}
 && \text{(combine fractions)}
 \\
-&= \paren{\frac{\eb_j}{s \sqrt{v_j}}}^2
+&= \sqf{\frac{\eb_j}{s \sqrt{v_j}}}
 && \text{(factor out the square)}
 \\
 &= T^2
@@ -47,7 +47,7 @@ F
 \ea
 $$ {#eq-partial-f-t-proof}
 
-The fourth line uses @lem-rss-one-coef.
+The fourth equality uses @lem-rss-one-coef.
 
 For the [p-values](@sds:def-p-value),
 let $T_\nu$ have the [t-distribution](@sds:def-t-dist) with $\nu = \nobs - p_2$ df.
@@ -59,12 +59,12 @@ Then:
 
 $$
 \ba
-\P(T_\nu^2 \ge f)
-&= \P(T_\nu^2 \ge t^2)
-&& (f = t^2)
+\Prf{T_\nu^2 \ge f}
+&= \Prf{T_\nu^2 \ge t^2}
+&& \text{(definition of } f \text{)}
 \\
-&= \P(\abs{T_\nu} \ge \abs{t})
-&& \text{(square roots)}
+&= \Prf{\abs{T_\nu} \ge \abs{t}}
+&& \text{(take square roots of both sides)}
 \ea
 $$ {#eq-partial-f-t-pvalue}
 

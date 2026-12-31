@@ -17,5 +17,5 @@ Scale-location plot of `birthweight` data
 :::
 
 The blue trend line is roughly flat,
-so this plot shows no clear sign that the residual [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) changes with the fitted value.
+so this plot shows no clear sign that the residual [variance](@pds:def-variance) changes with the fitted value.
 ::::

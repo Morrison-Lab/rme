@@ -1,0 +1,21 @@
+::::{#rem-penalized-smoothing-spline}
+#### A smoothing spline minimizes a penalized residual sum of squares
+
+@thm-penalized-least-squares applies to the [smoothing spline](#def-smoothing-spline),
+because @rem-smoothing-spline-natural-cubic says that the smoothing spline is a [natural cubic spline](#def-natural-cubic-spline):
+
+- The curve is a [linear combination](@lads:def-linear-combination) of $q$ [basis functions](@lds:def-basis-function):
+
+  <!-- check-literal-math-letters: allow: g and b are this chapter's letters for a curve and its basis functions -->
+  $$g(\predvar) = \sumto{k}{q} \b_k \, b_k(\predvar)$$ {#eq-smoothing-spline-basis-form}
+
+- The smoothing penalty is a [quadratic form](@lads:def-quadratic-form) in the [coefficient vector](#def-linear-predictor):
+
+  <!-- check-literal-math-letters: allow: g is this chapter's letter for a curve -->
+  $$\int_{t=-\infty}^{\infty} \sqf{g''(t)} \, dt = \qform{\matr{P}}{\vb}$$ {#eq-smoothing-spline-penalty-form}
+
+- The [penalty matrix](#def-penalized-rss) has these entries:
+
+  <!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
+  $$P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t) \, b_k''(t) \, dt$$ {#eq-smoothing-spline-penalty-entries}
+::::

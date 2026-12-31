@@ -2,10 +2,10 @@
 #### Exchangeable working correlation
 
 An **[exchangeable](@sds:def-exchangeable) working [correlation](@pds:def-correlation)** is a [working correlation](#def-working-correlation)
-that gives every pair of [outcomes](#def-outcome) in a cluster the same [correlation](@pds:def-correlation) $\rho$.
+that gives any two [outcomes](#def-outcome) in a cluster the same [correlation](@pds:def-correlation) $\corpar$.
 For [observations](@sds:def-observation) $j$ and $k$ of cluster $i$, with $j \ne k$:
 
-$$\Cor{Y_{ij}, Y_{ik}} \eqdef \rho$${#eq-exchangeable-correlation}
+$$\Cor{\Outvar_{ij}, \Outvar_{ik}} \eqdef \corpar$$ {#eq-exchangeable-correlation}
 
 [@gallis2020xtgeebcv].
 :::

@@ -30,7 +30,7 @@ using the `anderson` data
 
 ## Exponential Distribution {#sec-psm-exp-dist}
 
-The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the baseline parametric model in survival analysis.
+The [exponential distribution](@pds:def-exponential) is the baseline parametric model in survival analysis.
 It assumes a constant [hazard rate](intro-to-survival-analysis.qmd#def-hazard) $\lambda > 0$ over time.
 This constant hazard implies that the event probability in any short interval depends only on the interval duration and not on elapsed time ([the memoryless property](#thm-exp-memoryless)).
 
@@ -82,7 +82,7 @@ This constant hazard implies that the event probability in any short interval de
 
 ## Weibull Distribution
 
-The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) generalizes the exponential distribution by introducing a shape parameter $p > 0$ alongside the scale parameter $\lambda > 0$ [@kalbfleisch2011statistical].
+The [Weibull distribution](@pds:def-weibull) generalizes the exponential distribution by introducing a shape parameter $p > 0$ alongside the scale parameter $\lambda > 0$ [@kalbfleisch2011statistical].
 This flexibility allows the hazard rate to change monotonically over time, accommodating situations where risk increases or decreases as time elapses.
 
 In the parametrization of @kalbfleisch2011statistical, the [density](@pds:def-pdf) for $t > 0$ is:
@@ -130,7 +130,7 @@ Recall from calculus:
 
 -   $\Gamma(t) \eqdef \int_{u=0}^{\infty}u^{t-1}\ef{-u}du$
 
--   $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$
+-   $\Gamma(t) = (t-1)!$ for [positive integers](@mcs:def-positive-integer) $t$
 
 -   It is implemented by the `gamma()` function in R.
 
@@ -214,7 +214,7 @@ with $\lambda = 1$ and $p$ varying:
 {{< slidebreak >}}
 
 Exponential regression models the hazard rate using a log [link function](Intro-to-GLMs.qmd#def-link-function).
-This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#def-glm) for [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) or rate outcomes.
+This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#def-glm) for [Poisson](@pds:def-poisson) or rate outcomes.
 
 {{< slidebreak >}}
 
@@ -239,16 +239,16 @@ This model uses a log link as in a [generalized linear model](Intro-to-GLMs.qmd#
 ## Accelerated Failure Time
 
 In a [proportional hazards (PH) model](#def-ph-model),
-the [covariates](#def-predictors) multiply the [baseline hazard](#def-base-hazard) by the [risk score](#def-risk-score) $\hazfactor(\vx)$.
+the [covariates](#def-predictors) multiply the [baseline hazard](#def-base-hazard) by the [risk score](#def-risk-score) $\hazfactorf{\vx}$.
 That one assumption also fixes the [cumulative hazard](#thm-ph-cuhaz) and the [survival function](#thm-ph-surv):
 
 $$
 \ba
-\condhaz{t}{\vx} &= \basehazf{t} \cd \hazfactor(\vx)
+\condhaz{t}{\vx} &= \basehazf{t} \cd \hazfactorf{\vx}
 \\
-\condcuhaz{t}{\vx} &= \hazfactor(\vx) \cd \basecuhazf{t}
+\condcuhaz{t}{\vx} &= \hazfactorf{\vx} \cd \basecuhazf{t}
 \\
-\condsurvf{t}{\vx} &= \sb{\basesurvf{t}}^{\hazfactor(\vx)}
+\condsurvf{t}{\vx} &= \sb{\basesurvf{t}}^{\hazfactorf{\vx}}
 \ea
 $$ {#eq-ph-recap}
 
@@ -386,18 +386,18 @@ The second kind has a [Weibull](@pds:def-weibull) baseline.
 
 Let $\vb_{\text{PH}}$ [denote](@mcs:def-denotes) the [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) in $\lincomp(\vx)$.
 By @eq-weibull-log-linear,
-the coefficients in the model for [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) time are:
+the coefficients in the model for [log](@mds:def-natural-log) time are:
 
 $$
 \vb_{\text{AFT}} = -\sigma \vb_{\text{PH}}
 $$ {#eq-weibull-aft-ph-coef}
 
-R's `survreg()` function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\vb_{\text{AFT}}$ and $\sigma$.
-Both sides of @eq-weibull-aft-ph-coef belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model.
+R's `survreg()` function [estimates](@sds:def-estimate) $\vb_{\text{AFT}}$ and $\sigma$.
+Both sides of @eq-weibull-aft-ph-coef belong to the same [Weibull](@pds:def-weibull) model.
 The `coxph()` function fits a different model,
 which does not assume a Weibull [baseline hazard](proportional-hazards-models.qmd#def-base-hazard),
 so its estimates do not satisfy @eq-weibull-aft-ph-coef exactly.
-@exm-aft-ph-hr compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+@exm-aft-ph-hr compares the estimates in the leukemia [data](@sds:def-data-set).
 
 The [Weibull distribution](@pds:def-weibull) is the only [continuous distribution](@pds:def-continuous-rv)
 that is both a [proportional hazards model](#def-ph-model) and an [accelerated failure time model](#def-aft)
@@ -485,7 +485,7 @@ summary(anderson_weib)
 
 In `survreg()`, regression parameters are reported on the log-time scale ($Y = \log T = \alpha + \vb_{\text{AFT}} \vx + \sigma W$).
 The estimated coefficient $\eb_{\text{AFT}}$ for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse).
-The scale [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\es$ corresponds to $1 / p$.
+The scale [estimate](@sds:def-estimate) $\es$ corresponds to $1 / p$.
 By @eq-weibull-aft-ph-coef,
 this Weibull model's estimated [log hazard ratio](intro-to-survival-analysis.qmd#def-hazard-ratio) is $\eb_{\text{PH}} = -\eb_{\text{AFT}} / \es$.
 
@@ -521,7 +521,7 @@ The [AFT](#def-aft) [coefficient](Intro-to-GLMs.qmd#def-linear-predictor) is the
 
 ### Diagnostic: complementary log-log survival plot
 
-To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$,
+To check whether a [Weibull](@pds:def-weibull) [proportional hazards assumption](proportional-hazards-models.qmd#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](nonparametric-survival-analysis.qmd#def-KM-estimator), $\log(-\log \esurv(t)) = p \log \lambda + p \log t$,
 in @fig-weibull-cloglog-check:
 
 :::{#fig-weibull-cloglog-check}
@@ -646,7 +646,7 @@ Standard software tools in R make distinct trade-offs between these two observat
 In particular, `coxph()` constructs risk sets dynamically at each observed failure time $t_j$ using counting process format (`time1 = entry`, `time2 = exit`), enabling seamless handling of left-truncation.
 However, because [partial likelihood](fitting-proportional-hazards-models.qmd#def-ph-partial-lik) relies on ordered exact failure times, standard Cox models cannot easily accommodate interval-censored data.
 
-Conversely, `survreg()` accommodates interval-censored outcomes via `Surv(time1 = L, time2 = R, type = "interval")` by maximizing the interval parametric [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) $\P(L_i < T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.
+Conversely, `survreg()` accommodates interval-censored outcomes via `Surv(time1 = L, time2 = R, type = "interval")` by maximizing the interval parametric [likelihood](@sds:def-lik) $\P(L_i < T_i \le R_i) = \cdf_0(R_i) - \cdf_0(L_i)$.
 However, standard `survreg()` assumes all subjects enter observation at time 0, and does not condition likelihood terms on surviving past a delayed entry time $L_{\text{entry}}$.
 
 When a study contains both delayed entry and interval-censored event times,

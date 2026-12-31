@@ -1,0 +1,20 @@
+::: {#exm-modified-poisson-variance}
+#### The robust variance for behavior pattern in the WCGS
+
+<!-- no-figure: the example computes one number from three others -->
+
+{{< include _subfiles/logistic-regression/_tbl-modified-poisson-variance.qmd >}}
+
+@tbl-modified-poisson-variance computes the [robust variance](#def-sandwich-variance) by hand, <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it -->
+for the [modified Poisson model](#def-modified-poisson) of @exm-poisson-rr-variance.
+The two terms add to `r sprintf("%.5f", robust_by_hand)`.
+According to @cor-modified-poisson-variance,
+this [sum](@mds:def-summation) is the log-binomial [variance](@pds:def-variance),
+which is `r sprintf("%.5f", crude_variances$variance[1])` in @tbl-poisson-rr-variance.
+
+The models in @exm-modified-poisson-wcgs also contain age,
+so @cor-modified-poisson-variance does not cover them.
+There the [standard error](@sds:def-SE) of the [log](@mds:def-natural-log) [risk ratio](#def-RR) is `r sprintf("%.4f", rr_models$se[1])` from the [log-binomial model](#def-log-binomial-model)
+and `r sprintf("%.4f", rr_models$se[3])` from the modified Poisson model.
+
+:::

@@ -1,0 +1,17 @@
+::: notes
+Adapted from [@kleinbaum2012survival, Section IV, pp. 67--68]:
+
+- The [log-rank test](#def-logrank-test) is a large-sample [chi-square test](@sds:def-chi-square-dist). <!-- check-forward-crossrefs: allow: this overview comes before the formal definition -->
+
+- The log-rank test uses a [test statistic](@sds:def-test-statistic) that compares KM curves <!-- check-forward-crossrefs: allow: this overview comes before the formal definition -->
+between groups across all survival times.
+
+- Like many other statistics used in chi-square tests,
+the log-rank statistic compares observed versus expected cell counts
+over categories of outcomes.
+
+- The categories for the log-rank statistic
+are defined by each of the ordered failure times for the entire set of
+data being analyzed.
+
+:::

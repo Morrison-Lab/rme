@@ -26,7 +26,7 @@ include_reference_lines <- FALSE
 
 {{< include _subfiles/Linear-models-overview/_setup-bw-models.qmd >}}
 
-This chapter checks the assumptions of a [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model)
+This chapter checks the assumptions of a [fitted](@sds:def-fitted-model)
 [Gaussian linear regression model](Linear-models-overview.qmd).
 
 ::: {.callout-note collapse="true" title="Prerequisites"}
@@ -37,6 +37,13 @@ From the [Linear (Gaussian) Models](Linear-models-overview.qmd) chapter:
 :::
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diagnostics.qmd >}}
+
+# Further reading {#sec-lm-diagnostics-reading .unnumbered}
+
+- [Lecture 10](https://artowen.su.domains/courses/305a-2627/lec10_problemsandfixes.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers which failed assumptions of a [linear model](#def-lm-general-form) do the most damage,
+  and [outliers](#def-lm-outlier) that hide each other.
 
 # References {.unnumbered}
 

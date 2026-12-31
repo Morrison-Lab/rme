@@ -16,6 +16,8 @@ Express $f(\Predvar)$ as two [cubics](@mds:def-cubic-polynomial), $f_1(\Predvar)
 
 ::::{#sol-spline-continuity}
 
+<!-- check-literal-math-letters: ignore-file: f_1 and f_2 are the two cubic pieces of a spline, not density functions -->
+
 <!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
 
 For $\Predvar < \xi$, the positive part is zero. <!-- check-term-links: allow: ordinary English in an exercise statement -->
@@ -25,9 +27,9 @@ $$
 \begin{aligned}
 f_1(\Predvar)
 &= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3 + \b_4 \cdot 0^3
-&& \text{(for } \Predvar < \xi \text{, } (\Predvar-\xi)_+ = 0 \text{)} \\
+\\ &\quad \text{(for } \Predvar < \xi \text{, } (\Predvar-\xi)_+ = 0 \text{)} \\
 &= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3
-&& \text{(} 0^3 = 0 \text{, so the last term drops out)}
+\\ &\quad \text{(} 0^3 = 0 \text{, so the last term drops out)}
 \end{aligned}
 $$ {#eq-spline-continuity-f1}
 
@@ -38,9 +40,9 @@ $$
 \begin{aligned}
 f_2(\Predvar)
 &= \b_0 + \b_1 \Predvar + \b_2 \Predvar^2 + \b_3 \Predvar^3 + \b_4 (\Predvar-\xi)^3
-&& \text{(for } \Predvar \ge \xi \text{, } (\Predvar-\xi)_+ = \Predvar-\xi \text{)} \\
+\\ &\quad \text{(for } \Predvar \ge \xi \text{, } (\Predvar-\xi)_+ = \Predvar-\xi \text{)} \\
 &= f_1(\Predvar) + \b_4 (\Predvar-\xi)^3
-&& \text{(the first four terms are } f_1(\Predvar) \text{)}
+\\ &\quad \text{(the first four terms are } f_1(\Predvar) \text{)}
 \end{aligned}
 $$ {#eq-spline-continuity-f2}
 

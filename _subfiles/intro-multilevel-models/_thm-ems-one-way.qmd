@@ -37,7 +37,7 @@ $$
 && \text{(add } m \text{ equal variances)}
 \\
 &= \sigma_\alpha^2 + \frac{\sigma^2}{m}
-&& \text{(cancel } m \text{)}
+&& \text{(} m / m^2 = 1 / m \text{)}
 \ea
 $$ {#eq-ems-var-group-mean}
 

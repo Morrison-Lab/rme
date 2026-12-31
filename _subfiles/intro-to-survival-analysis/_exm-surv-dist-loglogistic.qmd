@@ -8,6 +8,7 @@ Its [survival function](#def-surv-fn) is:
 $$
 \ba
 \surv(t) &= \frac{1}{1 + (t/5)^2}
+\\ &\quad \text{(log-logistic survival function)}
 \\ &= \frac{25}{25 + t^2}
 \\ &\quad \text{(multiply the top and bottom by 25)}
 \ea
@@ -28,7 +29,7 @@ $$
 \ea
 $$ {#eq-surv-dist-loglogistic-haz}
 
-Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) shows where the hazard peaks:
+Its [derivative](@mds:def-derivative) shows where the hazard peaks:
 
 $$
 \ba
@@ -60,7 +61,7 @@ plot_surv_dist(
 )
 ```
 
-[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in @exm-surv-dist-loglogistic, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [log-logistic distribution](#def-loglogistic) in @exm-surv-dist-loglogistic, and of the [exponential distribution](@pds:def-exponential) with the same [median](#def-median-survival).
 The dotted line is the median, 5 years.
 
 ::::

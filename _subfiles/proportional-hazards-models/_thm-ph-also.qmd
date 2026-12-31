@@ -2,7 +2,7 @@
 
 #### The log-hazard is the baseline log-hazard plus a linear combination of the covariates
 
-If $\condhaz{t}{\vx} = \basehazf{t}\hazfactor(\vx)$ and $\hazfactor(\vx) = \expf{\reglincomb}$,
+If $\condhaz{t}{\vx} = \basehazf{t}\hazfactorf{\vx}$ and $\hazfactorf{\vx} = \expf{\reglincomb}$,
 then the [log-hazard](#def-loghaz) is the [baseline log-hazard](#def-base-loghaz) plus a [linear combination](@lads:def-linear-combination) of the [covariates](#def-predictors):
 
 $$
@@ -19,9 +19,9 @@ $$
 \ba
 \condloghaz{t}{\vx}
 &\eqdef \logf{\condhaz{t}{\vx}} && \text{(definition of log-hazard)} \\
-&= \logf{\basehazf{t}\hazfactor(\vx)} && \text{(first hypothesis)} \\
-&= \logf{\basehazf{t}} + \logf{\hazfactor(\vx)} && \text{(logarithm of a product)} \\
-&= \baseloghazf{t} + \logf{\hazfactor(\vx)} && \text{(definition of } \baseloghazf{t}\text{)} \\
+&= \logf{\basehazf{t}\hazfactorf{\vx}} && \text{(first hypothesis)} \\
+&= \logf{\basehazf{t}} + \logf{\hazfactorf{\vx}} && \text{(logarithm of a product)} \\
+&= \baseloghazf{t} + \logf{\hazfactorf{\vx}} && \text{(definition of } \baseloghazf{t}\text{)} \\
 &= \baseloghazf{t} + \logf{\expf{\reglincomb}} && \text{(second hypothesis)} \\
 &= \baseloghazf{t} + \reglincomb && \text{(log inverts exp)} \\
 &= \baseloghazf{t} + \regcoef_1\predvar_1+\cdots+\regcoef_p\predvar_p && \text{(definition of dot product)}

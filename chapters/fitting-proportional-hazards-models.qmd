@@ -77,10 +77,10 @@ Recall the model:
 
 $$
 \ba
-\diffloghaz(\vx) &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
+\diffloghaz\paren{\vx} &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
 && \text{(difference in log-hazard)}
 \\
-\hazfactorf{\vx} &= \expf{\diffloghaz(\vx)}
+\hazfactorf{\vx} &= \expf{\diffloghaz\paren{\vx}}
 && \text{(risk score)}
 \\
 \condhaz{t}{\vx} &= \teal{\basehazf{t}}\,\red{\hazfactorf{\vx}}
@@ -106,10 +106,10 @@ $$
 &\condPr{\text{subject } (i) \text{ fails}}{\text{1 failure at } t_i,\ \risksetf{t_i}}
 \\
 &\quad \approx \frac{\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}}\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(share of the total)}
+\\ &\qquad \text{(share of the total)}
 \\
 &\quad = \frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(cancel the baseline)}
+\\ &\qquad \text{(divide by the shared factor)}
 \ea
 $$ {#eq-ph-which-subject-idea}
 
@@ -136,6 +136,14 @@ which multiplies these [probabilities](@pds:def-probability) across the $K$ [eve
 {{< slidebreak >}}
 
 {{< include _subfiles/proportional-hazards-models/_exm-ph-partial-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_thm-ph-order-only.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/proportional-hazards-models/_exm-ph-order-only.qmd >}}
 
 ::: notes
 To prove that this partial likelihood is free of the baseline hazard,
@@ -298,7 +306,7 @@ and finally the assembly that cancels the baseline hazard.
 
 ::: notes
 We maximize this partial likelihood numerically with respect to $\vb$
-(which determines $\diffloghaz(\vx) = \tp{\vx}\vb$ and $\hazfactor(\vx) = \expf{\diffloghaz(\vx)}$).
+(which determines $\diffloghaz\paren{\vx} = \tprod{\vx}{\vb}$ and $\hazfactorf{\vx} = \expf{\diffloghaz\paren{\vx}}$).
 When there are tied event times some adjustments are needed, but the likelihood is similar.
 The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ without [estimating](@sds:def-estimate) $\basehaz$.
 :::
@@ -307,8 +315,8 @@ The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ withou
 
 ::: notes
 **Stage 2: estimating the baseline hazard.**
-Once we have the coefficient estimates $\evb = (\hat\beta_1, \ldots, \hat\beta_p)$ ---
-and hence $\hat\diffloghaz(\vx)$ and $\hat\hazfactor(\vx)$ ---
+Once we have the [coefficient estimates](@sds:def-estimate) $\evb = \paren{\ecoef{1}, \ldots, \ecoef{p}}$ ---
+and hence $\Est{\diffloghaz}\paren{\vx}$ and $\ehazfactorf{\vx}$ ---
 the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est)
 [@breslow1975analysis]:
 :::

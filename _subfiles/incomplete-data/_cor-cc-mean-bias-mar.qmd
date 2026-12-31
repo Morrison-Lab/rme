@@ -1,0 +1,42 @@
+:::{#cor-cc-mean-bias-mar}
+#### The complete-case bias is a covariance of two conditional means if completeness depends only on the predictors
+
+In the setting of @thm-cc-mean-bias,
+suppose that $C$ and the [outcome](#def-outcome) $\Outvar$ are [conditionally independent given](@pds:def-cind) the [predictors](#def-predictors) $\Predvar$.
+Two [functions](@mcs:def-function) of the predictors matter:
+
+- the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\Predvar}$ of the outcome
+- the [conditional probability](@pds:def-conditional-prob) $\condPr{C = 1}{\Predvar}$ of a [complete case](#def-complete-case)
+
+The mean outcome $\condE{\Outvar}{C = 1}$ among the complete cases
+differs from the [population mean](@pds:def-expectation) $\E{\Outvar}$
+by the [covariance](@pds:def-cov) $\Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}$ of these two functions,
+divided by the probability $\Prf{C = 1}$ of a complete case:
+
+$$
+\condE{\Outvar}{C = 1} - \E{\Outvar} = \frac{\Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}}{\Prf{C = 1}}
+$$ {#eq-cc-mean-bias-mar}
+
+:::
+
+::: proof
+
+The [law of total covariance](@pds:thm-total-cov) splits the covariance in @eq-cc-mean-bias:
+
+$$
+\ba
+\Covs{\Outvar}{C}
+&= \E{\condCov{\Outvar}{C}{\Predvar}} + \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(law of total covariance)}
+\\ &= \E{0} + \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(conditional independence)}
+\\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
+\\ &\quad \text{(the mean of 0 is 0)}
+\\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}
+\\ &\quad \text{(mean of an indicator)}
+\ea
+$$ {#eq-cc-mean-bias-mar-steps}
+
+Substitute the last line into @eq-cc-mean-bias.
+
+:::

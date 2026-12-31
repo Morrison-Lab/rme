@@ -2,6 +2,6 @@
 
 #### The odds multiplier
 
-The factor $\expf{\diffvx \cdot \vb}$ in @eq-odds-multiplier is the [odds multiplier](https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier) of the change $\diffvx$.
+The factor $\expf{\diffvx \cdot \vb}$ in @eq-odds-multiplier is the [odds multiplier](@sds:def-odds-multiplier) of the change $\diffvx$.
 
 :::

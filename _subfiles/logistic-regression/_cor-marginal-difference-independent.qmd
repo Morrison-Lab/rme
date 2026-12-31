@@ -20,7 +20,7 @@ $$
 \\ &= \paren{\eta_0 + \b_C\E{C} + \b_\Predvar a} - \paren{\eta_0 + \b_C\E{C} + \b_\Predvar b}
 \\ &\quad \text{(} C \ind \Predvar \text{)}
 \\ &= \b_\Predvar a - \b_\Predvar b
-\\ &\quad \text{(cancel } \eta_0 + \b_C\E{C} \text{)}
+\\ &\quad \text{(subtract the equal terms } \eta_0 + \b_C\E{C} \text{)}
 \\ &= \teal{\b_\Predvar (a - b)}
 \\ &\quad \text{(factor out } \b_\Predvar \text{)}
 \ea

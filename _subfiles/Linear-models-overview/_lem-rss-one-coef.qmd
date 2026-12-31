@@ -1,7 +1,9 @@
 :::{#lem-rss-one-coef}
 #### Setting one coefficient to a chosen value raises the residual sum of squares
 
-Let $\evb$ be the [least-squares estimate](@sds:def-ols) in the [full model](#def-nested-lm),
+Suppose that the $\nobs \times p_2$ [design matrix](@sds:def-design-matrix) $\mX$ of the [full model](#def-nested-lm) has [full column rank](@lads:def-full-column-rank).
+Let $\evb$ be the [least-squares estimate](@sds:def-ols) in that model,
+let $\RSS_1$ be its [residual sum of squares](@sds:def-rss),
 and let $v_j$ be the $j$th [diagonal entry](@lads:def-diagonal-entry) of $\inv{\stprod{\mX}}$.
 If we set the [coefficient](#def-linear-predictor) $\b_j$ to a value $c$
 and [estimate](@sds:def-estimate) the others again,
@@ -10,75 +12,116 @@ by the squared change in $\b_j$, divided by $v_j$:
 
 $$
 \min_{\vb:\, \b_j = c} \RSS(\vb)
-= \RSS_1 + \frac{(\eb_j - c)^2}{v_j}
+= \RSS_1 + \frac{{\paren{\eb_j - c}}^2}{v_j}
 $$ {#eq-rss-one-coef}
 
 :::
 
 ::: proof
-Let $\mat{A} \eqdef \stprod{\mX}$,
+Let $\matr{A} \eqdef \stprod{\mX}$,
 let $\vec{d} \eqdef \vb - \evb$,
+let $\vresid \eqdef \vy - \mX\evb$,
 and let $\vec{u}_j$ be the [vector](@lads:def-column-vector) with 1 in position $j$ and 0 elsewhere.
 Both $\vec{d}$ and $\vec{u}_j$ are $p_2 \times 1$,
-and $\mat{A}$ is $p_2 \times p_2$.
+$\vresid$ is $\nobs \times 1$,
+and $\matr{A}$ is $p_2 \times p_2$.
+Because $\mX$ has [full column rank](@lads:def-full-column-rank),
+$\matr{A}$ [is positive definite](@lads:thm-pd-gram).
 
 First, we split the [residual sum of squares](@sds:def-rss) into two parts:
 
 $$
 \ba
-\RSS(\vb)
-&= \tp{(\vy - \mX\vb)}(\vy - \mX\vb)
-&& \text{(definition)}
-\\
-&= \tp{(\vy - \mX\evb - \mX\vec{d})}(\vy - \mX\evb - \mX\vec{d})
-&& (\vb = \evb + \vec{d})
-\\
-&= \RSS_1
-- 2\tp{\vec{d}}\tp{\mX}(\vy - \mX\evb)
-+ \qform{\stprod{\mX}}{\vec{d}}
-&& \text{(expand)}
-\\
-&= \RSS_1 + \qform{\stprod{\mX}}{\vec{d}}
-&& \text{(normal equations)}
-\\
-&= \RSS_1 + \qform{\mat{A}}{\vec{d}}
-&& \text{(definition of } \mat{A}\text{)}
+\RSS(\vb) &= \normsq{\vy - \mX\vb}
+\\ &\quad \text{(definition)}
+\\ &= \normsq{\vy - \mX\paren{\evb + \vec{d}}}
+\\ &\quad \text{(} \vb = \evb + \vec{d} \text{)}
+\\ &= \normsq{\vy - \mX\evb - \mX\vec{d}}
+\\ &\quad \text{(distribute } {-\mX} \text{)}
+\\ &= \normsq{\vresid - \mX\vec{d}}
+\\ &\quad \text{(definition of } \vresid \text{)}
+\\ &= \normsq{\vresid} - 2 \, \dprod{\paren{\mX\vec{d}}}{\vresid} + \normsq{\mX\vec{d}}
+\\ &\quad \text{(squared length of a difference)}
+\\ &= \RSS_1 - 2 \, \dprod{\paren{\mX\vec{d}}}{\vresid} + \normsq{\mX\vec{d}}
+\\ &\quad \text{(definition of } \RSS_1 \text{)}
+\\ &= \RSS_1 - 2 \, \tp{\vec{d}} \paren{\tprod{\mX}{\vresid}} + \normsq{\mX\vec{d}}
+\\ &\quad \text{(dot product as a matrix product)}
+\\ &= \RSS_1 - 2 \, \tp{\vec{d}} \, \vec{0}_{p_2 \times 1} + \normsq{\mX\vec{d}}
+\\ &\quad \text{(normal equations)}
+\\ &= \RSS_1 + \normsq{\mX\vec{d}}
+\\ &\quad \text{(drop the zero)}
+\\ &= \RSS_1 + \qform{\stprod{\mX}}{\vec{d}}
+\\ &\quad \text{(squared length as a quadratic form)}
+\\ &= \RSS_1 + \qform{\matr{A}}{\vec{d}}
+\\ &\quad \text{(definition of } \matr{A} \text{)}
 \ea
 $$ {#eq-rss-split}
 
-The [normal equations](@sds:def-normal-equations) say that $\tp{\mX}(\vy - \mX\evb) = \vec{0}_{p_2 \times 1}$.
+The [normal equations](@sds:def-normal-equations) say that $\tprod{\mX}{\vresid} = \vec{0}_{p_2 \times 1}$.
 
-Next, we find the smallest possible value of $\qform{\mat{A}}{\vec{d}}$ when $\b_j = c$.
+Next, we find the smallest possible value of $\qform{\matr{A}}{\vec{d}}$ when $\b_j = c$.
 Then the $j$th entry of $\vec{d}$ is $c - \eb_j$, and:
 
 $$
 \ba
-(c - \eb_j)^2
-&= \paren{\tprod{\vec{u}_j}{\vec{d}}}^2
-&& \text{(entry } j \text{ of } \vec{d}\text{)}
-\\
-&= \paren{\tprod{\vec{u}_j}{\invn{\mat{A}}\mat{A}\vec{d}}}^2
-&& \text{(insert } \invn{\mat{A}}\mat{A}\text{)}
-\\
-&\le \paren{\tprod{\vec{u}_j}{\invn{\mat{A}}\mat{A}\invn{\mat{A}}\vec{u}_j}}
-\paren{\qform{\mat{A}}{\vec{d}}}
-&& \text{(Cauchy-Schwarz)}
-\\
-&= \paren{\qform{\invn{\mat{A}}}{\vec{u}_j}}
-\paren{\qform{\mat{A}}{\vec{d}}}
-&& \text{(cancel)}
-\\
-&= v_j \, \qform{\mat{A}}{\vec{d}}
-&& \text{(definition of } v_j\text{)}
+{\paren{c - \eb_j}}^2 &= {\paren{\tprod{\vec{u}_j}{\vec{d}}}}^2
+\\ &\quad \text{(entry } j \text{ of } \vec{d} \text{)}
+\\ &= {\paren{\tprod{\vec{u}_j}{\invn{\matr{A}} \matr{A} \vec{d}}}}^2
+\\ &\quad \text{(insert } \invn{\matr{A}} \matr{A} \text{)}
+\\ &\le \paren{\tprod{\vec{u}_j}{\invn{\matr{A}} \matr{A} \invn{\matr{A}} \vec{u}_j}} \paren{\qform{\matr{A}}{\vec{d}}}
+\\ &\quad \text{(Cauchy-Schwarz)}
+\\ &= \paren{\qform{\invn{\matr{A}}}{\vec{u}_j}} \paren{\qform{\matr{A}}{\vec{d}}}
+\\ &\quad \text{(} \matr{A} \invn{\matr{A}} \text{ is the identity matrix)}
+\\ &= v_j \, \qform{\matr{A}}{\vec{d}}
+\\ &\quad \text{(definition of } v_j \text{)}
 \ea
 $$ {#eq-rss-one-coef-bound}
 
 The third line uses the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz)
-for the [inner product induced by](@lads:def-matrix-induced-inner-product) $\mat{A}$.
-We apply it to $\invn{\mat{A}}\vec{u}_j$ and $\vec{d}$.
-The two sides are equal
-when $\vec{d}$ is a multiple of $\invn{\mat{A}}\vec{u}_j$,
-and one such multiple has $j$th entry $c - \eb_j$.
-The smallest value of $\qform{\mat{A}}{\vec{d}}$ is therefore $(c - \eb_j)^2 / v_j$.
-Substituting it into @eq-rss-split gives @eq-rss-one-coef.
+for the [inner product induced by](@lads:def-matrix-induced-inner-product) $\matr{A}$.
+We apply it to $\invn{\matr{A}}\vec{u}_j$ and $\vec{d}$.
+The number $v_j$ is positive,
+because $\invn{\matr{A}}$ [is positive definite](@lads:thm-pd-inverse) and $\vec{u}_j$ is not the [zero vector](@lads:def-zero-vector).
+Dividing @eq-rss-one-coef-bound by $v_j$ gives a [lower bound](@mds:def-lower-bound) for $\qform{\matr{A}}{\vec{d}}$:
+
+$$
+\qform{\matr{A}}{\vec{d}} \ge \frac{{\paren{c - \eb_j}}^2}{v_j}
+$$ {#eq-rss-one-coef-lower}
+
+Finally, we show that one choice of $\vec{d}$ makes the two sides of @eq-rss-one-coef-lower equal.
+The two sides of the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz) are equal
+when $\vec{d}$ is a multiple of $\invn{\matr{A}}\vec{u}_j$.
+The $j$th entry of $\invn{\matr{A}}\vec{u}_j$ is $v_j$,
+so the multiple with $j$th entry $c - \eb_j$ is:
+
+$$
+\vec{d} = \frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j
+$$ {#eq-rss-one-coef-minimizer}
+
+We substitute this choice of $\vec{d}$ into $\qform{\matr{A}}{\vec{d}}$:
+
+$$
+\ba
+\qform{\matr{A}}{\vec{d}} &= \tp{\paren{\frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j}} \matr{A} \paren{\frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j}
+\\ &\quad \text{(substitute for } \vec{d} \text{)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tp{\paren{\invn{\matr{A}} \vec{u}_j}} \matr{A} \invn{\matr{A}} \vec{u}_j
+\\ &\quad \text{(move the two equal numbers to the front)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tp{\paren{\invn{\matr{A}} \vec{u}_j}} \vec{u}_j
+\\ &\quad \text{(} \matr{A} \invn{\matr{A}} \text{ is the identity matrix)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tprod{\vec{u}_j}{\tp{\paren{\invn{\matr{A}}}} \vec{u}_j}
+\\ &\quad \text{(transpose of a product)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \qform{\invn{\matr{A}}}{\vec{u}_j}
+\\ &\quad \text{(} \invn{\matr{A}} \text{ is symmetric)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, v_j
+\\ &\quad \text{(definition of } v_j \text{)}
+\\ &= \frac{{\paren{c - \eb_j}}^2}{v_j^2} \, v_j
+\\ &\quad \text{(square of a fraction)}
+\\ &= \frac{{\paren{c - \eb_j}}^2}{v_j}
+\\ &\quad \text{(divide top and bottom by } v_j \text{)}
+\ea
+$$ {#eq-rss-one-coef-attained}
+
+The smallest value of $\qform{\matr{A}}{\vec{d}}$ is therefore the right side of @eq-rss-one-coef-lower.
+Because ${\paren{c - \eb_j}}^2 = {\paren{\eb_j - c}}^2$,
+substituting it into @eq-rss-split gives @eq-rss-one-coef.
 :::

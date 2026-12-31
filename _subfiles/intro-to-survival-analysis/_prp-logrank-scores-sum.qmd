@@ -1,0 +1,59 @@
+:::{#prp-logrank-scores-sum}
+#### The observed minus expected scores of all groups add up to zero
+
+<!-- check-literal-math-letters: ignore-file: e with subscripts is the textbook's letter for an expected number of failures, not Euler's number -->
+
+The [sum](@mds:def-summation) of the [observed minus expected scores](#def-logrank-score) of all $G$ groups is zero:
+
+$$
+\sumto{g}{G} \paren{O_g - E_g} = 0 % <!-- check-macro-expansions: allow: a gap between two counts -->
+$$ {#eq-logrank-scores-sum}
+
+:::
+
+::: proof
+First, we add up the [expected numbers of failures](#def-logrank-expected) at one failure time $t_\iobs$:
+
+$$
+\ba
+\sumto{g}{G} e_{g\iobs}
+&= \sumto{g}{G} r_{g\iobs} \cd \frac{d_\iobs}{r_\iobs}
+&& \text{(definition)}
+\\
+&= \frac{d_\iobs}{r_\iobs} \cd \sumto{g}{G} r_{g\iobs}
+&& \text{(constant factor)}
+\\
+&= \frac{d_\iobs}{r_\iobs} \cd r_\iobs
+&& \text{(total at risk)}
+\\
+&= d_\iobs
+&& \text{(multiply)}
+\ea
+$$ {#eq-logrank-expected-sum}
+
+Next, we add up the scores of the groups:
+
+$$
+\ba
+\sumto{g}{G} \paren{O_g - E_g} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&= \sumto{g}{G} \sumto{\iobs}{k} \paren{d_{g\iobs} - e_{g\iobs}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&& \text{(definition)}
+\\
+&= \sumto{\iobs}{k} \sumto{g}{G} \paren{d_{g\iobs} - e_{g\iobs}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&& \text{(change the order)}
+\\
+&= \sumto{\iobs}{k} \paren{\sumto{g}{G} d_{g\iobs} - \sumto{g}{G} e_{g\iobs}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&& \text{(split the sum)}
+\\
+&= \sumto{\iobs}{k} \paren{d_\iobs - \sumto{g}{G} e_{g\iobs}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&& \text{(total failures)}
+\\
+&= \sumto{\iobs}{k} \paren{d_\iobs - d_\iobs} % <!-- check-macro-expansions: allow: a gap between two counts -->
+&& \text{(sum of expected numbers)}
+\\
+&= 0
+&& \text{(every term is zero)}
+\ea
+$$ {#eq-prf-logrank-scores-sum}
+
+:::

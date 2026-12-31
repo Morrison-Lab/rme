@@ -1,14 +1,22 @@
 :::{#sol-prac-exp-mle-mle .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
+<!-- restated-ok: a worked answer on the practice exam, not a result the notes cite -->
 
-Setting the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) from @sol-prac-exp-mle-score to zero,
-$\score(\pmean; \vx) = 0$:
+We set the [score](@sds:def-score) from @sol-prac-exp-mle-score to zero and solve for $\pmean$:
 
 $$
 \ba
-0 &= \frac{n}{\pmean^2}\paren{\bar{x} - \pmean}
+0 &= \frac{\nobs}{\pmean^2} \devof{\rvarbar}{\pmean}
+&& \text{(set the score to zero)}
 \\
-\hat\pmean_{ML} &= \bar{x}
+0 &= \rvarbar - \pmean
+&& \text{(multiply both sides by } \pmean^2 / \nobs \text{)}
+\\
+\pmean &= \rvarbar
+&& \text{(add } \pmean \text{ to both sides)}
 \ea
-$$
+$$ {#eq-prac-exp-mle-mle}
+
+So $\emean_{\text{ML}} = \rvarbar$.
 
 :::

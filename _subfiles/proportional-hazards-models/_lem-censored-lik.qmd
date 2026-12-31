@@ -30,16 +30,16 @@ $$
 \ba
 \Lik_j
 &= \condpdf{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
-&& \text{(likelihood with censoring)}
+\\ &\quad \text{(likelihood with censoring)}
 \\
 &= \sb{\condhaz{\Outvar_j}{\vx_j}\, \survf{\Outvar_j \given \vx_j}}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
-&& \text{(density as hazard times survival)}
+\\ &\quad \text{(density as hazard times survival)}
 \\
 &= \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}^{1 - D_j}
-&& \text{(power of a product)}
+\\ &\quad \text{(power of a product)}
 \\
 &= \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \survf{\Outvar_j \given \vx_j}
-&& \text{(add the exponents)}
+\\ &\quad \text{(add the exponents)}
 \ea
 $$ {#eq-obs-lik-contribution}
 

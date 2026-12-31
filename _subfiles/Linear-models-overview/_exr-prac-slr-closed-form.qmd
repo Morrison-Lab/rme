@@ -1,15 +1,16 @@
 ::: {#exr-prac-slr-closed-form}
 #### Closed-form OLS estimators (adapted from @vittinghoff2e, Chapter 4)
 
-Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from @exr-prac-linreg-score,
-show that the closed-form solutions are:
+The [normal equations](@sds:def-normal-equations) from @exr-prac-linreg-score have these closed-form [solutions](@mds:def-equation-solution):
 
 $$
 \ba
-\hat\beta_1 &= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-                    {\sum_{i=1}^n (x_i - \bar{x})^2}
+\ecoef{1} &= \frac{\sumto{i}{\nobs} \devof{\predvar_i}{\predbar} \devof{\outvar_i}{\outbar}}
+                  {\sumto{i}{\nobs} \sqf{\predvar_i - \predbar}}
 \\
-\hat\beta_0 &= \bar{y} - \hat\beta_1\bar{x}
+\ecoef{0} &= \outbar - \ecoef{1} \predbar
 \ea
-$$
+$$ {#eq-prac-slr-closed-form}
+
+Derive both solutions from the normal equations.
 :::

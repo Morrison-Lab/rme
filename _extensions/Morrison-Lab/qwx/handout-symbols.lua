@@ -3,7 +3,7 @@ Print, in a PDF handout, characters that the PDF's font lacks.
 
 Latin Modern, the default PDF font, has no archaic koppa (ϙ and Ϙ),
 which the lab's shared macros use for ratios (`\ratio`, `\hazratio`, ...).
-It also has no ✅, ❌, ⚠, or ⌘, no lines for a folder tree (├── and │),
+It also has no ✅, ❌, ⚠, ⌘, 😊, 😞, or 🤖, no lines for a folder tree (├── and │),
 and no β or ≤ outside math.
 LaTeX leaves such a character out with only a log message,
 so an odds ratio printed as only its hat and its subscript
@@ -48,6 +48,10 @@ local TEXT = {
   ["✅"] = "\\textcolor{green!50!black}{\\qwxding{51}}",
   ["❌"] = "\\textcolor{red!70!black}{\\qwxding{55}}",
   ["⚠"] = "\\qwxfont{FontAwesome5Free-Solid-900.otf}{\"F071}",
+  -- In black, the two faces are hard to tell apart at text size.
+  ["😊"] = "\\textcolor{green!50!black}{\\qwxfont{FontAwesome5Free-Solid-900.otf}{\"F118}}",
+  ["😞"] = "\\textcolor{red!70!black}{\\qwxfont{FontAwesome5Free-Solid-900.otf}{\"F119}}",
+  ["🤖"] = "\\qwxfont{FontAwesome5Free-Solid-900.otf}{\"F544}",
   ["⌘"] = "\\qwxfont{NewCMMath-Regular.otf}{\"2318}",
   -- The narrow no-break space, and the mark that asks for the emoji form of the character before it.
   ["\u{202F}"] = "\\,",

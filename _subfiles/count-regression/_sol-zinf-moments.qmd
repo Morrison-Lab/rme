@@ -60,7 +60,8 @@ or $\mean_0$ (with probability $1-\probs$), so:
 
 $$
 \ba
-\condVar{\condE{\Outvar}{Z}}{\vX=\vx, T=t}
+&\condVar{\condE{\Outvar}{Z}}{\vX=\vx, T=t}
+\\
 &= \probs \paren{0 - (1-\probs)\mean_0}^2 + (1-\probs) \paren{\mean_0 - (1-\probs)\mean_0}^2 \\
 &\quad \text{(variance over } Z\text{; } Z \ind T \given \vX\text{)} \\
 &= \probs(1-\probs)^2 \mean_0^2 + (1-\probs)\probs^2 \mean_0^2 \\
@@ -76,7 +77,8 @@ Combining both terms gives:
 
 $$
 \ba
-\condVar{\Outvar}{\vX=\vx, T=t}
+&\condVar{\Outvar}{\vX=\vx, T=t}
+\\
 &= (1-\probs)\mean_0 + \probs(1-\probs)\mean_0^2 \\
 &\quad \text{(summing expected variance and variance of expectation)} \\
 &= (1-\probs)\mean_0 \paren{1 + \probs\mean_0} \\

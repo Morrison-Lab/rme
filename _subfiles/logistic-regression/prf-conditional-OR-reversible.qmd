@@ -14,7 +14,7 @@ $$
 \\ &\quad \text{(definition of conditional probability)}
 \\
 &= \frac{\condPr{A, B}{C}}{\condPr{\neg A, B}{C}}
-\\ &\quad \text{(cancel } \condPr{B}{C} \text{)}
+\\ &\quad \text{(multiply top and bottom by } \condPr{B}{C} \text{)}
 \ea
 $$ {#eq-conditional-or-swap-odds}
 
@@ -30,7 +30,7 @@ $$
 \\ &\quad \text{(definition of conditional probability)}
 \\
 &= \frac{\condPr{A, \neg B}{C}}{\condPr{\neg A, \neg B}{C}}
-\\ &\quad \text{(cancel } \condPr{\neg B}{C} \text{)}
+\\ &\quad \text{(multiply top and bottom by } \condPr{\neg B}{C} \text{)}
 \ea
 $$ {#eq-conditional-or-swap-odds-not}
 

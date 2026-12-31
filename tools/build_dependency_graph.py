@@ -59,7 +59,7 @@ FRONT_MATTER = re.compile(r"---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|$)", re.S)
 
 def page_title(qmd):
     """The page's front-matter title, without its quotes, or its file stem."""
-    front = FRONT_MATTER.match(qmd.read_text(encoding="utf-8"))
+    front = FRONT_MATTER.match(qmd.read_text(encoding="utf-8", errors="replace"))
     m = TITLE.search(front.group(1)) if front else None
     return m.group(1).strip("\"'") if m else qmd.stem
 
@@ -124,7 +124,7 @@ def read_config(config, loses):
 
     Loader.add_multi_constructor("!", lambda loader, suffix, node: None)
     try:
-        config_data = yaml.load(config.read_text(encoding="utf-8"), Loader=Loader) or {}
+        config_data = yaml.load(config.read_text(encoding="utf-8", errors="replace"), Loader=Loader) or {}
     except yaml.YAMLError as e:
         print(f"warning: cannot parse {config}, so {loses}: {e}", file=sys.stderr)
         return {}
@@ -212,6 +212,22 @@ def source_lines(path):
     return lines
 
 
+def next_fence(line, fence):
+    """The fence of the code block still open after `line`, or "" outside a block.
+
+    `fence` is the run of backticks or tildes that opened the block before `line`, or "".
+    Only a bare run of the same character, at least as long, closes a block.
+    """
+    mark = FENCE.match(line)
+    if not mark:
+        return fence
+    run, rest = mark.groups()
+    if fence:
+        return "" if run.startswith(fence) and not rest.strip() else fence
+    # A backtick later on the line makes it inline code, not a fence.
+    return "" if run[0] == "`" and "`" in rest else run
+
+
 def expand_traced(path, seen=(), via=()):
     """Like `expand_numbered`, with a fourth item: the include lines the line came through.
 
@@ -220,13 +236,9 @@ def expand_traced(path, seen=(), via=()):
     adds or moves an include line can be traced to every line it brings in.
     """
     seen = seen or (path,)
-    fence = ""  # the run of backticks or tildes that opened the current code block
+    fence = ""
     for number, line in enumerate(source_lines(path), start=1):
-        mark = FENCE.match(line)
-        if mark and not fence and not (mark[1][0] == "`" and "`" in mark[2]):
-            fence = mark[1]
-        elif mark and fence and mark[1].startswith(fence) and not mark[2].strip():
-            fence = ""
+        fence = next_fence(line, fence)
         m = None if fence else INCLUDE.search(line)
         if m and not line.lstrip().startswith("<!--"):
             # Quarto resolves a leading `/` against the project root, and a
@@ -251,11 +263,10 @@ def parse_page(qmd, site):
     page = qmd.stem
     divs, stack, cur = [], [], None
     closed = None  # (stack index, div record) of a definition div that just closed, for its proof
-    in_code = False
+    code = ""  # the fence of the code block the line is in
     for line, src in expand(qmd, (qmd.resolve(),)):
-        if line.lstrip().startswith("```"):
-            in_code = not in_code
-        if in_code:  # example syntax in a code block is not a reference
+        code = next_fence(line, code)
+        if code:  # example syntax in a code block is not a reference
             continue
         m = DIV_OPEN.match(line)
         if m:
@@ -423,6 +434,8 @@ def main():
     ap.add_argument("--pages", default="chapters",
                     help="directory under --root holding the pages (default: chapters; . for pages at the root)")
     ap.add_argument("--fail", action="store_true", help="exit 1 on a cycle")
+    ap.add_argument("--group-noun", default="module",
+                    help="what the site calls a sidebar section in the tree's menu and captions (default: module)")
     a = ap.parse_args()
     root = Path(a.root).resolve()
     a.site = a.site or root.name
@@ -440,6 +453,8 @@ def main():
         "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
         # Sidebar sections in reading order, each with its pages: the site tree's grouping.
         "modules": modules(root, a.pages),
+        # The word the tree's menu and captions use for one of those sections (gha#3311).
+        "groupNoun": a.group_noun,
         "nodes": sorted(nodes.values(), key=lambda n: n["id"]),
         "edges": [list(e) for e in edges],
         "cycles": cycles,

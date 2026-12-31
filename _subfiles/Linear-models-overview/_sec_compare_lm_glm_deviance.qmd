@@ -176,13 +176,13 @@ as @thm-ungrouped-binary-deviance describes. <!-- check-forward-crossrefs: allow
 
 ##### Gaussian deviance with replicates
 
-When covariate pattern $k$ has $n_k$ replicates with sample mean $\bar{y}_k$,
-the saturated model fits $\hat\mu_k = \bar{y}_k$ for each pattern $k$,
+When [covariate pattern](@sds:def-covariate-pattern) $k$ has $\groupsize{k}$ [replicates](@sds:def-replicates) with [sample mean](@sds:def-sample-mean) $\outbar_k$,
+the [saturated model](#def-saturated-model) fits $\emean_k = \outbar_k$ for each pattern $k$,
 so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$
 \RSS_{\mathrm{sat}}
-= \sumto{k}{q} \sum_{i: \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
+= \sumto{k}{q} \sumover{i:\, \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
 $$ {#eq-within-pattern-rss}
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with
@@ -206,16 +206,16 @@ deviance(bw_lm2) - deviance(lm_max)   # lack-of-fit SS (variance times deviance)
 ##### GLM deviance with replicates
 
 For a Binomial GLM fit to data **grouped by covariate pattern**
-(with $y_k$ events and $n_k$ observations for pattern $k$),
-the saturated model sets $\hat\pi_k^{\text{sat}} = y_k / n_k$ for each pattern $k$.
+(with $\outvar_k$ [events](@pds:def-event) and $\groupsize{k}$ [observations](@sds:def-observation) for pattern $k$),
+the [saturated model](#def-saturated-model) sets $\eprob_k^{\text{sat}} = \outvar_k / \groupsize{k}$ for each pattern $k$.
 R's `deviance()` correctly computes $2\devof{\satllik}{\llikf{\evb}}$
 using this grouping:
 
 $$
 D = 2\sumto{k}{q}
 \sb{
-  \outvar_k \logf{\frac{\outvar_k / \groupsize{k}}{\est{\pi}_k}}
-  + \devof{\groupsize{k}}{\outvar_k}\logf{\frac{1 - \outvar_k/\groupsize{k}}{1 - \est{\pi}_k}}
+  \outvar_k \logf{\frac{\outvar_k / \groupsize{k}}{\eprob_k}}
+  + \devof{\groupsize{k}}{\outvar_k}\logf{\frac{1 - \outvar_k/\groupsize{k}}{1 - \eprob_k}}
 }
 $$ {#eq-grouped-binomial-deviance}
 

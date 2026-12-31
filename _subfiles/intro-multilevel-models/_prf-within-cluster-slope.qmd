@@ -1,0 +1,28 @@
+::: proof
+
+Every cluster has the same [number of observations](@sds:def-observation) and the same [average](@sds:def-sample-mean),
+so that average is $\predbar$.
+[Deviations from a sample mean sum to 0](@sds:lem-sum-deviations-zero),
+which gives for every cluster $i$:
+
+$$
+\sumto{j}{\nreps} \devof{\predvar_{ij}}{\predbar} = 0
+$$ {#eq-within-cluster-sums}
+
+Put this value into @lem-clustered-slope-variance:
+
+$$
+\ba
+\condVar{\ecoef{\predvar}}{\vx}
+&= \frac{\varpar}{\sspred^2} \cdot \paren{\paren{1 - \rho} \sspred + \rho \sumto{i}{\ngroups} 0^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(substitute)}
+\\
+&= \frac{\varpar}{\sspred^2} \cdot \paren{1 - \rho} \sspred % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(add 0)}
+\\
+&= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(} \sspred / \sspred^2 = 1 / \sspred \text{)}
+\ea
+$$ {#eq-within-cluster-slope-steps}
+
+:::

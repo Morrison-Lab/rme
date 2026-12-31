@@ -1,7 +1,7 @@
 ::: notes
 The [histogram](@sds:def-histogram) of [standardized residuals](#def-stred) in @fig-marg-stresd looks similar,
 although the scale of the x-axis got narrower,
-because we divided by $\hat\sigma$ (roughly speaking).
+because we divided by $\es$ (roughly speaking).
 
 Still hard to tell if the distribution is Gaussian.
 

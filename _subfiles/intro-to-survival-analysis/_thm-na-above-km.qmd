@@ -1,0 +1,37 @@
+:::{#thm-na-above-km}
+#### The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate
+
+In every [data set](@sds:def-data-set) and at every time $t$,
+the [Nelson-Aalen estimate of the survival function](#def-na-surv-est) $\esnaaf{t}$
+is at least as large as the [Kaplan-Meier estimate](#def-KM-estimator) $\eskmf{t}$:
+
+$$
+\esnaaf{t} \ge \eskmf{t}
+$$ {#eq-na-above-km}
+
+:::
+
+::: proof
+
+At each [event time](#def-time-to-event) $t_i$,
+the [estimated hazard](@sds:def-estimate) $\ehaz_i = d_i/r_i$ is at least 0 and at most 1.
+
+First, we compare the two factors at $t_i$.
+According to @vcods:thm-exp-above-tangent, applied at $-\ehaz_i$:
+
+$$
+\expf{-\ehaz_i} \ge 1 - \ehaz_i
+$$ {#eq-na-km-factor-order}
+
+Next, we multiply these [inequalities](@mds:def-non-strict-inequality) over the event times up to $t$.
+No factor is negative, because $\ehaz_i \le 1$,
+so the product keeps the direction of the inequality:
+
+$$
+\prodover{t_i \le t}\expf{-\ehaz_i} \ge \prodover{t_i \le t}\paren{1 - \ehaz_i} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+$$ {#eq-na-km-product-order}
+
+The left side is $\esnaaf{t}$, according to @thm-na-surv-product.
+The right side is $\eskmf{t}$, according to @eq-km-estimator.
+
+:::

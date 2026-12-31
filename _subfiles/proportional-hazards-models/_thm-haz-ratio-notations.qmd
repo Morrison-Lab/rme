@@ -28,7 +28,7 @@ $$
 && \text{(hazard decomposition)}
 \\
 &= \frac{\hazfactorf{\vx}}{\hazfactorf{\vxs}}
-&& \text{(cancel } \basehazf{t} \text{)}
+&& \text{(divide top and bottom by } \basehazf{t} \text{)}
 \ea
 $$ {#eq-relating-the-hazard-ratio-and-1}
 

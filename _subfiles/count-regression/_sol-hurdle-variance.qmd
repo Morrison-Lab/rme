@@ -32,19 +32,19 @@ $$
 \ba
 \Ef{\Outvar^2}
 &= \Prf{\Outvar > 0} \, \mean_{2+} + \Prf{\Outvar = 0} \, \condE{\Outvar^2}{\Outvar = 0}
-&& \text{(total expectation)} \\
+\\ &\quad \text{(total expectation)} \\
 &= \Prf{\Outvar > 0} \, \mean_{2+} + \Prf{\Outvar = 0} \cdot 0
-&& \text{(} \Outvar = 0 \text{)} \\
+\\ &\quad \text{(} \Outvar = 0 \text{)} \\
 &= \Prf{\Outvar > 0} \, \mean_{2+}
-&& \text{(drop the zero)} \\
+\\ &\quad \text{(drop the zero)} \\
 &= \probs_+ \, \mean_{2+}
-&& \text{(first part)} \\
+\\ &\quad \text{(first part)} \\
 &= \probs_+ \frac{\mean_0 + \mean_0^2}{1 - \expf{-\mean_0}}
-&& \text{(second part)} \\
+\\ &\quad \text{(second part)} \\
 &= \probs_+ \frac{\mean_0}{1 - \expf{-\mean_0}} \paren{1 + \mean_0}
-&& \text{(factor out } \mean_0 \text{)} \\
+\\ &\quad \text{(factor out } \mean_0 \text{)} \\
 &= \mean \paren{1 + \mean_0}
-&& \text{(hurdle mean)}
+\\ &\quad \text{(hurdle mean)}
 \ea
 $$ {#eq-sol-hurdle-second-moment}
 

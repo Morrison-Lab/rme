@@ -22,7 +22,7 @@ $$
 && \text{(the exponential of a sum is a product)}
 \\
 &= \exp{\regcoef_1}
-&& \text{(cancel the common factor } \exp{\regcoef_0} \text{)}
+&& \text{(divide top and bottom by } \exp{\regcoef_0} \text{)}
 \ea
 $$ {#eq-prac-glm-interp-ratio}
 

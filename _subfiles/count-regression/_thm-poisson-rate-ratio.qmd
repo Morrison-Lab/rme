@@ -1,6 +1,6 @@
 :::{#thm-poisson-rate-ratio}
 #### Rate ratios in Poisson regression
-<!-- local-definition-ok: restates the sds theorem (https://morrison-lab.github.io/sds/poisson-regression.html#thm-poisson-rate-ratio) with this chapter's linear predictor in place of the log rate (rme#1523) -->
+<!-- local-definition-ok: restates the sds theorem (@sds:thm-poisson-rate-ratio) with this chapter's linear predictor in place of the log rate (rme#1523) -->
 
 In a Poisson regression model (@def-poisson-reg),
 suppose [covariate](@sds:def-covariate) $\predvar_j$ enters the [linear predictor](#def-linear-predictor) $\eta(\vx)$
@@ -30,7 +30,7 @@ $$
 &\phantom{={}} - \paren{\b_0 + \b_1 \predvar_1 + \lds + \red{\b_j b} + \lds + \b_p \predvar_p}
 \\ &\quad \text{(substitute the linear predictor)} \\
 &= \red{\b_j a} - \red{\b_j b}
-\\ &\quad \text{(cancel the shared terms)} \\
+\\ &\quad \text{(subtract the equal terms)} \\
 &= \red{\b_j (a - b)}
 \\ &\quad \text{(factor out } \b_j \text{)}
 \ea
@@ -42,13 +42,13 @@ $$
 \ba
 \rateratio(\vx : \vxs)
 &= \frac{\rate(\vx)}{\rate(\vxs)}
-&& \text{(definition of rate ratio)} \\
+\\ &\quad \text{(definition of rate ratio)} \\
 &= \frac{\expf{\eta(\vx)}}{\expf{\eta(\vxs)}}
-&& \text{(Poisson regression rate function)} \\
+\\ &\quad \text{(Poisson regression rate function)} \\
 &= \expf{\eta(\vx) - \eta(\vxs)}
-&& \text{(quotient rule for exponentials)} \\
+\\ &\quad \text{(quotient rule for exponentials)} \\
 &= \expf{\b_j (a - b)}
-&& \text{(substitute the difference of linear predictors)}
+\\ &\quad \text{(substitute the difference of linear predictors)}
 \ea
 $$ {#eq-poisson-rate-ratio-steps}
 
@@ -60,7 +60,7 @@ $$
 &= \frac{\rate(\vx) \cdot t}{\rate(\vxs) \cdot t}
 && \text{(Poisson regression mean function)} \\
 &= \frac{\rate(\vx)}{\rate(\vxs)}
-&& \text{(cancel } t > 0 \text{)} \\
+&& \text{(divide top and bottom by } t > 0 \text{)} \\
 &= \rateratio(\vx : \vxs)
 && \text{(definition of rate ratio)}
 \ea

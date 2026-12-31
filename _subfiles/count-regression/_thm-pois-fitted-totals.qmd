@@ -1,6 +1,7 @@
 :::{#thm-pois-fitted-totals}
 #### Poisson regression reproduces observed totals
 
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
 <!-- hybrid-ok: the formulas name the linear predictor and the observations, and the one condition is in words -->
 Suppose we [fit](@sds:def-fitted-model) the [Poisson regression model](#def-poisson-reg)
 with [linear predictor](#def-linear-predictor) $\lincomp(\vx) = \b_0 + \b_1 \predvar_1 + \dots + \b_p \predvar_p$
@@ -13,16 +14,11 @@ and let $\emean_\iobs$
 be the [fitted value](#def-fitted-value) of observation $\iobs$,
 which is $t_\iobs \expf{\lincomp(\vx_\iobs)}$
 evaluated at $\vb = \evb$.
-Then, for every $j \in \cb{0, 1, \lds, p}$:
+Then the [outcomes](#def-outcome) and the fitted values have equal [totals](@mds:def-summation)
+after each is multiplied by any one covariate of the model.
+For every $j \in \cb{0, 1, \lds, p}$:
 
 $$
 \sumin \predvar_{\iobs j} \, \outvar_\iobs = \sumin \predvar_{\iobs j} \, \emean_\iobs
 $$ {#eq-pois-fitted-totals}
-
-In particular,
-taking $j = 0$,
-the fitted [event](@pds:def-event) [counts](@sds:def-count) add up to the observed event count:
-$\sumin \outvar_\iobs = \sumin \emean_\iobs$.
-If $\predvar_j$ is the [indicator variable](@sds:def-indicator-variable) for a group,
-then the fitted event counts in that group add up to the group's observed event count.
 :::

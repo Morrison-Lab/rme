@@ -1,0 +1,14 @@
+:::{#def-CS-resid}
+#### Cox-Snell residual, Cox-Snell generalized residual
+
+Let subject $i$ have [covariate vector](@sds:def-slr-covariate-vector) $\vx_i$,
+and let $t_i$ be the time when that subject failed or was [censored](#def-right-censor).
+The **Cox-Snell residual** (or **Cox-Snell generalized residual**) of subject $i$
+is the [estimated](@sds:def-estimate) [cumulative hazard](#def-cuhaz) at that time:
+
+$$
+r^{CS}_i \eqdef \ecuhaz(t_i \given \vx_i)
+$$ {#eq-cox-snell-residual}
+
+[@klein2003survival, p. 355].
+:::

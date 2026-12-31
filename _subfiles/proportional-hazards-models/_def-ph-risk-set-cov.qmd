@@ -10,8 +10,8 @@ of the [outer products](@lads:def-outer-product) of the [deviations](@pds:def-de
 @wikipedia_covariance_matrix]:
 
 $$
-\underbrace{\mat{V}_i}_{p \times p} \eqdef
-\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)}
+\dims{\matr{V}_i}{p \times p} \eqdef
+\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
 \dims{\devof{\vx_k}{\samplemean{\vx}{i}}}{p \times 1}
 \dims{\tp{\devof{\vx_k}{\samplemean{\vx}{i}}}}{1 \times p}
 $$ {#eq-ph-risk-set-cov}

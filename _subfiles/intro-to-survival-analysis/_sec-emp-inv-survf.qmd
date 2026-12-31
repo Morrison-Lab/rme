@@ -2,14 +2,18 @@
 
 #### Empirical inverse survival function (empirical survival quantile function)
 
-Given a time-to-event dataset,
-the **empirical inverse survival function** (empirical ISF),
-also called the **empirical survival quantile function** (empirical SQF),
-$\esurv^{-1}(p)$
-replaces the population [survival function](#def-surv-fn) $\surv(t)$
-with an estimated survival function $\esurv(t)$:
+<!-- wiktionary-link: no-entry: empirical inverse survival function -->
+<!-- wiktionary-link: no-entry: empirical survival quantile function -->
 
-$$\esurv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \esurv(t) \le p}, \quad 0 < p < 1.$$
+Let $\esurv(t)$ be an [estimate](@sds:def-estimate) of a [survival function](#def-surv-fn) $\surv(t)$,
+and let $p$ be a [probability](@pds:def-probability) that is neither 0 nor 1.
+The **empirical inverse survival function** (empirical ISF) at $p$,
+also called the **empirical survival quantile function** (empirical SQF),
+is the [estimate](@sds:def-estimate) of the [inverse survival function](#def-inv-surv-fn) that uses $\esurv(t)$ in place of $\surv(t)$:
+
+$$
+\esurv^{-1}(p) \eqdef \inf\cb{t \ge 0 : \esurv(t) \le p} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$ {#eq-emp-inv-surv-fn}
 
 :::
 
@@ -19,22 +23,19 @@ Since $\esurv(t)$ is a non-increasing step function,
 $\esurv^{-1}(p)$ equals the smallest observed event time
 at which the estimated survival probability has dropped to or below $p$.
 
-**From the Kaplan-Meier estimator.**
-Substituting $\eskmf{t}$ from @def-KM-estimator:
+- **If $\esurv(t)$ is the [Kaplan-Meier estimate](#def-KM-estimator):** we substitute the product $\eskmf{t}$:
 
 $$
 \eskm^{-1}(p)
-= \inf\cb{t \ge 0 : \prod_{t_i \le t}\sb{1 - \frac{d_i}{r_i}} \le p}.
-$$
+= \inf\cb{t \ge 0 : \prodover{t_i \le t}\paren{1 - \frac{d_i}{r_i}} \le p} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$ {#eq-km-inv-surv-fn}
 
-**From the Nelson-Aalen estimator.**
-Substituting $\esnaaf{t} = \expf{-\hat{\cuhaz}_{NA}(t)}$
-from @def-na-cuhaz-est:
+- **If $\esurv(t)$ is the [Nelson-Aalen estimate](#def-na-surv-est):** we substitute $\esnaaf{t} = \expf{-\ecuhaz_{NA}(t)}$:
 
 $$
 \esnaa^{-1}(p)
-= \inf\cb{t \ge 0 : \expf{-\sum_{t_i \le t}\frac{d_i}{r_i}} \le p}.
-$$
+= \inf\cb{t \ge 0 : \expf{-\sumover{t_i \le t}\frac{d_i}{r_i}} \le p} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+$$ {#eq-na-inv-surv-fn}
 
 In R, both estimators are computed from a `survfit()` object using `quantile()`.
 

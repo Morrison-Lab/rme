@@ -7,7 +7,7 @@ that subject $(i)$ is the only one who fails:
 $$
 \ba
 \Lik_{t_i}
-&= q_{(i)}(t_i) \prod_{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \devof{1}{q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&= q_{(i)}(t_i) \prodover{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \paren{1 - q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --> <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(one failure)}
 \\
 &= \condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}
@@ -16,7 +16,7 @@ $$
 &= \condPr{A_i}{N_{t_i} = 1,\, \risksetf{t_i}} \cd \condPr{N_{t_i} = 1}{\risksetf{t_i}}
 && \text{(chain rule)}
 \\
-&\approx \Lik^*_i(\vb) \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
+&\approx \Lik^*_i\paren{\vb} \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
 && \text{(both factors)}
 \ea
 $$ {#eq-ph-event-interval-factor}
@@ -28,7 +28,7 @@ Klein and Moeschberger form the same [ratio](@mds:def-ratio) of probabilities [@
 An interval with no failure has one factor for each survivor:
 
 $$
-\Lik_\tau = \prod_{m \in \risksetf{\tau}} \devof{1}{q_m(\tau)}
+\Lik_\tau = \prodover{m \in \risksetf{\tau}} \paren{1 - q_m(\tau)} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-ph-no-failure-interval-factor}
 
 Now separate the $K$ intervals with a failure from the others:
@@ -36,20 +36,20 @@ Now separate the $K$ intervals with a failure from the others:
 $$
 \ba
 \Lik
-&\approx \prod_{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
-&& \text{(product over intervals)}
+&\approx \prodover{\set{\tau:\ \tau \le t_{\max}}} \Lik_\tau
+\\ &\quad \text{(product over intervals)}
 \\
-&= \sb{\prodto{i}{K} \Lik_{t_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
-&& \text{(separate the intervals)}
+&= \sb{\prodto{i}{K} \Lik_{t_i}} \sb{\prodover{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+\\ &\quad \text{(separate the intervals)}
 \\
-&\approx \sb{\prodto{i}{K} \Lik^*_i(\vb) \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
-&& \text{(substitute } \Lik_{t_i} \text{)}
+&\approx \sb{\prodto{i}{K} \Lik^*_i\paren{\vb} \cd \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prodover{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+\\ &\quad \text{(substitute } \Lik_{t_i} \text{)}
 \\
-&= \sb{\prodto{i}{K} \Lik^*_i(\vb)} \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
-&& \text{(split the product)}
+&= \sb{\prodto{i}{K} \Lik^*_i\paren{\vb}} \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prodover{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+\\ &\quad \text{(split the product)}
 \\
-&= \Lik^*(\vb) \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prod_{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
-&& \text{(definition of } \Lik^*(\vb) \text{)}
+&= \Lik^*\paren{\vb} \sb{\prodto{i}{K} \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} \sb{\prodover{\set{\tau:\ N_\tau = 0}} \Lik_\tau}
+\\ &\quad \text{(definition of } \Lik^*\paren{\vb} \text{)}
 \ea
 $$ {#eq-ph-factored-lik-proof}
 

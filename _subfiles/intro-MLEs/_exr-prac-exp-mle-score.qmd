@@ -1,7 +1,10 @@
 :::{#exr-prac-exp-mle-score}
 #### Score function of the exponential
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle, use the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from @exr-prac-exp-mle to derive the [score function](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score)
-$\score(\pmean; \vx) = \deriv{\pmean}\llik(\pmean; \vx)$.
+Consider the setting of @exr-prac-exp-mle.
+
+Derive the [score function](@sds:def-score) $\score(\pmean; \vx) = \deriv{\pmean}\llik(\pmean; \vx)$,
+using the [log-likelihood](@sds:def-loglik) from @exr-prac-exp-mle.
 
 :::

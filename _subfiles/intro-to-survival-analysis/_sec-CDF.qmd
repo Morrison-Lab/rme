@@ -1,24 +1,30 @@
 
-The **[cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)** is defined as:
+The [cumulative distribution function (CDF)](@pds:def-cdf) of a [time-to-event variable](#def-time-to-event) $T$ is the [probability](@pds:def-probability) that the event happens by time $t$. <!-- check-term-links: allow: the event is the outcome being studied, not a set of outcomes -->
+When $T$ has a [density function](@pds:def-pdf), the CDF is the [integral](@mds:def-riemann-integral) of the density function up to $t$:
 
 $$
-\begin{aligned}
-F(t) &\eqdef \Pr(T \le t)\\
-&=\int_{u=-\infty}^t f(u) du
-\end{aligned}
-$$
+\ba
+\cdff{t}
+&= \Prf{T \le t}
+\\ &\quad \text{(definition of the CDF)}
+\\ &= \int_{u=-\infty}^t \pdf(u) \, du
+\\ &\quad \text{(probability from the density function)}
+\ea
+$$ {#eq-surv-cdf}
 
 :::{#exm-exp-cdf}
-##### exponential distribution
+#### CDFs of exponential distributions
 
-Recall from Epi 202: the cdf of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) family of
-models is:
+The [CDF](@pds:def-cdf) of the [exponential distribution](@pds:def-exponential) with [rate](@mds:def-rate) $\rate > 0$ is:
 
 $$
-P(T\le t) = \1{t \ge 0} \cdot (1- \ef{-\rate t})
+\cdff{t} =
+\begin{cases}
+1 - \ef{-\rate t}, & t \ge 0 \\
+0, & t < 0
+\end{cases}
 $$ {#eq-exp-cdf}
 
-where $\rate > 0$.
 @fig-exp-cdfs shows some examples of [exponential](@pds:def-exponential) cdfs.
 
 ::::{#fig-exp-cdfs}
@@ -47,7 +53,7 @@ ggplot() +
     aes(col = "5"),
     fun = \(x) pexp(x, rate = 5)
   ) +
-  ylab("Cumulative\nprobability,\np(T<=t)") +
+  ylab("Cumulative\nprobability,\nF(t)") +
   guides(col = guide_legend(title = expr(lambda))) +
   xlab("Time (t)") +
   xlim(0, 2.5) +

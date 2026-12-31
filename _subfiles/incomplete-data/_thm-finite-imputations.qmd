@@ -1,0 +1,60 @@
+:::{#thm-finite-imputations}
+#### Stopping at $M$ imputations adds the between-imputation variance divided by $M$
+
+Let $\matr{D}$ [denote](@mcs:def-denotes) the recorded [data](@sds:def-data-set).
+Suppose that the [estimates](@sds:def-estimate) $\est{\estimand}_1, \ldots, \est{\estimand}_M$ from $M \ge 2$ completed [data sets](@sds:def-data-set) are [independent and identically distributed](@pds:def-iid) given $\matr{D}$,
+with a finite [variance](@pds:def-variance). <!-- check-term-links: allow: a finite number, not a finite set -->
+Let $B$ be the [between-imputation variance](#def-between-variance),
+with [mean](@pds:def-expectation) $\E{B}$.
+Then the variance of the [pooled estimate](#def-pooled-estimate) $\bar{\estimand}$ is the variance of the [conditional mean](@pds:def-cond-expectation) $\condE{\est{\estimand}_1}{\matr{D}}$ of one estimate,
+plus $\E{B}$ divided by $M$:
+
+$$
+\Var{\bar{\estimand}} = \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \frac{\E{B}}{M}
+$$ {#eq-finite-imputations}
+
+:::
+
+::: proof
+
+Given $\matr{D}$,
+the [pooled estimate](#def-pooled-estimate) is the [average](@lads:def-weighted-average) of $M$ [independent and identically distributed](@pds:def-iid) values.
+@pds:cor-mean-iid-moments gives its [conditional mean](@pds:def-cond-expectation) and its [conditional variance](@pds:def-cond-variance):
+
+$$
+\condE{\bar{\estimand}}{\matr{D}} = \condE{\est{\estimand}_1}{\matr{D}}
+$$ {#eq-prf-finite-imputations-mean}
+
+$$
+\condVar{\bar{\estimand}}{\matr{D}} = \frac{1}{M} \condVar{\est{\estimand}_1}{\matr{D}}
+$$ {#eq-prf-finite-imputations-var}
+
+@def-between-variance makes $B$ the [sample variance](@sds:def-sample-variance) of the same $M$ values.
+A sample variance is an [unbiased estimator](@sds:def-unbiased),
+as @sds:exm-biased-variance-mle shows:
+
+$$
+\condE{B}{\matr{D}} = \condVar{\est{\estimand}_1}{\matr{D}}
+$$ {#eq-prf-finite-imputations-between}
+
+The [law of total variance](@pds:thm-total-variance) combines these pieces:
+
+$$
+\ba
+\Var{\bar{\estimand}}
+&= \Var{\condE{\bar{\estimand}}{\matr{D}}} + \E{\condVar{\bar{\estimand}}{\matr{D}}}
+\\ &\quad \text{(law of total variance)}
+\\ &= \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \E{\condVar{\bar{\estimand}}{\matr{D}}}
+\\ &\quad \text{(substitute the conditional mean)}
+\\ &= \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \E{\frac{1}{M} \condVar{\est{\estimand}_1}{\matr{D}}}
+\\ &\quad \text{(substitute the conditional variance)}
+\\ &= \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \frac{1}{M} \E{\condVar{\est{\estimand}_1}{\matr{D}}}
+\\ &\quad \text{(} 1 / M \text{ is constant)}
+\\ &= \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \frac{1}{M} \E{\condE{B}{\matr{D}}}
+\\ &\quad \text{(} B \text{ is unbiased given } \matr{D} \text{)}
+\\ &= \Var{\condE{\est{\estimand}_1}{\matr{D}}} + \frac{1}{M} \E{B}
+\\ &\quad \text{(law of iterated expectations)}
+\ea
+$$ {#eq-prf-finite-imputations}
+
+:::

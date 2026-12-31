@@ -7,7 +7,7 @@
 zero_age <- -b2[["sexmale"]] / b2[["sexmale:age"]]
 ```
 
-By @eq-intxn-gap, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) gap is $\eb_M + \eb_{AM} a$.
+By @eq-intxn-gap, the [estimated](@sds:def-estimate) gap is $\eb_M + \eb_{AM} a$.
 We set it to 0 and solve for $a$:
 
 $$
@@ -27,7 +27,7 @@ a &= -\frac{\eb_M}{\eb_{AM}}
 \ea
 $$ {#eq-intxn-zero-gap}
 
-The [fitted lines](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) cross at `r round(zero_age, 1)` weeks.
+The [fitted lines](@sds:def-fitted-model) cross at `r round(zero_age, 1)` weeks.
 This age is an extrapolation:
-the gestational ages in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) run from `r min(bw$age)` to `r max(bw$age)` weeks.
+the gestational ages in the [data](@sds:def-data-set) run from `r min(bw$age)` to `r max(bw$age)` weeks.
 :::

@@ -1,0 +1,39 @@
+:::{#exm-ph-order-only}
+#### Survival with ovarian cancer, in days and in ranks
+
+<!-- no-figure: the example compares two rows of numbers, which its table shows -->
+
+The `ovarian` [data set](@sds:def-data-set) in the `survival` package follows 26 women with ovarian cancer for 59 to 1,227 days.
+Twelve of them died, all on different days.
+We fit a [proportional hazards model](#def-ph-model) with age as its only [covariate](#def-predictors), twice:
+
+- with the [follow-up](@mds:def-follow-up) time in days;
+- with the rank of the follow-up time, from 1 for the shortest to 26 for the longest. <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix -->
+
+```{r}
+#| code-fold: show
+ovarian_ranks <- survival::ovarian |>
+  dplyr::mutate(time_rank = rank(futime))
+fit_days <- survival::coxph(
+  survival::Surv(futime, fustat) ~ age,
+  data = ovarian_ranks
+)
+fit_ranks <- survival::coxph(
+  survival::Surv(time_rank, fustat) ~ age,
+  data = ovarian_ranks
+)
+coef(fit_days)
+coef(fit_ranks)
+```
+
+{{< include _subfiles/proportional-hazards-models/_tbl-ph-order-only.qmd >}}
+
+Both ways to record the time give the same numbers in @tbl-ph-order-only,
+as @thm-ph-order-only says:
+the ranks keep the women in the order of their follow-up times. <!-- check-term-links: allow: a rank here is a place in a sorted list, not the rank of a matrix -->
+Kleinbaum and Klein make the same comparison with two small data sets [@kleinbaum2012survival, p. 130].
+
+A [parametric survival model](parametric-survival-models.qmd) uses the lengths of the times too,
+so in general it gives two different [estimates](@sds:def-estimate).
+
+:::

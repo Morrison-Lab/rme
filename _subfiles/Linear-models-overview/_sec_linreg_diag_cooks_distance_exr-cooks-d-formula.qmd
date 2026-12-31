@@ -1,6 +1,6 @@
 :::{#exr-cooks-d-formula}
 Verify @eq-cooks-distance-formula for the observations in `bw_lm2`:
-compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) values.
+compute $D_i$ using the [standardized residuals](#def-stred) and [leverage](@sds:def-leverage) values.
 :::
 
 :::{#sol-cooks-d-formula .solution}

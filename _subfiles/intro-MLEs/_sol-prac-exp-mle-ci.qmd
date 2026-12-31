@@ -1,24 +1,37 @@
 :::{#sol-prac-exp-mle-ci .solution}
+<!-- local-definition-ok: the practice exam gives this solution on its own page -->
 
-By @sol-prac-exp-mle-oinf-at-mle,
-$$
-\SE{\hat\pmean_{ML}}
-\approx \sqrt{I(\hat\pmean_{ML}; \vx)^{-1}}
-= \frac{\bar{x}}{\sqrt{n}}.
-$$
-An [approximate](https://morrison-lab.github.io/sds/inference.html#def-approximate-ci) 95% CI for $\pmean$ is:
+The [observed information](@sds:def-oinf) at the [MLE](@sds:def-mle), from @sol-prac-exp-mle-oinf-at-mle, gives an approximate [standard error](@sds:def-SE):
 
 $$
-\hat\pmean_{ML} \pm 1.96 \times \frac{\bar{x}}{\sqrt{n}}
-= \bar{x} \pm \frac{1.96\bar{x}}{\sqrt{n}}
-$$
+\ba
+\SE{\emean_{\text{ML}}}
+&\approx \sqrt{\inv{\oinff{\emean_{\text{ML}}; \vx}}}
+&& \text{(large-sample theory of MLEs)}
+\\
+&= \sqrt{\inv{\frac{\nobs}{\rvarbar^2}}}
+&& \text{(substitute the observed information)}
+\\
+&= \sqrt{\frac{\rvarbar^2}{\nobs}}
+&& \text{(reciprocal of a fraction)}
+\\
+&= \frac{\rvarbar}{\sqrt{\nobs}}
+&& \text{(} \rvarbar > 0 \text{)}
+\ea
+$$ {#eq-prac-exp-mle-se}
 
-Note: the exponential distribution has $\Varf{X} = \pmean^2$,
-so $\SE{\hat\pmean_{ML}} = \pmean/\sqrt{n}$,
-which is estimated by $\bar{x}/\sqrt{n}$.
-More generally,
-the standard error of a sample mean is $\SD{X}/\sqrt{n}$;
-here that reduces to $\pmean/\sqrt{n}$
-because $\SD{X} = \pmean$ for the exponential distribution.
+So an [approximate](@sds:def-approximate-ci) 95% [confidence interval](@sds:def-confidence-interval) for $\pmean$ is:
+
+$$
+\rvarbar \pm 1.96 \cd \frac{\rvarbar}{\sqrt{\nobs}}
+$$ {#eq-prac-exp-mle-ci}
+
+The [critical value](@sds:def-critical-point) 1.96 is the 97.5th percentile of the [standard Gaussian distribution](@pds:def-std-normal).
+
+The [standard deviation](@pds:def-sd) of $\Rvar$ gives the same answer.
+The standard error of a [sample mean](@sds:def-sample-mean) is $\SD{\Rvar} / \sqrt{\nobs}$,
+and an [exponential distribution](@pds:def-exponential) with mean $\pmean$ has $\SD{\Rvar} = \pmean$.
+So $\SE{\emean_{\text{ML}}} = \pmean / \sqrt{\nobs}$,
+which we [estimate](@sds:def-estimate) by $\rvarbar / \sqrt{\nobs}$.
 
 :::

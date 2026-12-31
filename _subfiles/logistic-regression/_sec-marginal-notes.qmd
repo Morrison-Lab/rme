@@ -54,6 +54,22 @@
 
 {{< slidebreak >}}
 
+{{< include _subfiles/logistic-regression/_thm-marginal-or-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-marginal-or-closer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-marginal-or-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_rem-marginal-or-below-one.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/logistic-regression/_rem-collapsibility-weights.qmd >}}
 
 {{< slidebreak >}}

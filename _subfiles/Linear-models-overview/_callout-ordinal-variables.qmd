@@ -1,0 +1,12 @@
+::: {.callout-note}
+## Working with ordinal variables
+
+When working with [ordinal covariates](@sds:def-ordinal-var) in linear models:
+
+1. Use `ordered()` or `factor(ordered = TRUE)` to create the variable
+2. Consider using polynomial contrasts (`contr.poly`) which respect ordering
+3. Alternatively, treat the ordinal variable as numeric if equal spacing is reasonable
+4. Check `?codingMatrices::contr.diff` for additional contrast options
+
+See @dobson4e [Section 2.4.4, p. 43] and @vittinghoff2e [Section 4.3.5, pp. 84--87] for more details on contrasts for ordinal variables.
+:::

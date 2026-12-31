@@ -28,7 +28,7 @@ $$
 \\ &= -2 \est{\llik}_0 + 2p + 2 \est{\llik}_1 - 2p - 2k
 \\ &\quad \text{(distribute the minus sign)}
 \\ &= 2 \est{\llik}_1 - 2 \est{\llik}_0 - 2k
-\\ &\quad \text{(cancel } 2p \text{)}
+\\ &\quad \text{(} 2p - 2p = 0 \text{)}
 \\ &= 2 \devof{\est{\llik}_1}{\est{\llik}_0} - 2k
 \\ &\quad \text{(factor out 2)}
 \\ &\eqdef \lrstat - 2k

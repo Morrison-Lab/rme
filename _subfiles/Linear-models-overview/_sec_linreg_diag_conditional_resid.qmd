@@ -1,25 +1,30 @@
 If our [Gaussian linear regression model](#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\resid_i$ and [standardized residuals](#def-stred) $\stdresid_i$ should have:
 
--   an approximately [Gaussian distribution](@pds:def-normal), with:
--   a mean of 0
--   a nearly [constant variance](@pds:def-homosked):
-    exactly $\ss(1-\leverage{ii})$ for $\resid_i$ (@eq-var-resid-leverage),
-    which is close to $\ss$ when the [leverage](@sds:def-leverage) is small,
-    and approximately 1 for $\stdresid_i$
+- an approximately [Gaussian distribution](@pds:def-normal)
+- a [mean](@pds:def-expectation) of 0
+- a nearly [constant variance](@pds:def-homosked):
+    - The [variance](@pds:def-variance) of $\resid_i$ is exactly $\ss \paren{1 - \leverage{ii}}$, <!-- check-macro-expansions: allow: one minus a leverage, not a deviation -->
+      as @eq-var-resid-leverage says.
+      It is close to $\ss$ when the [leverage](@sds:def-leverage) is small.
+    - The variance of $\stdresid_i$ is approximately 1.
 
-This mean and [variance](@pds:def-variance) structure should be true **for every** value of $x$.
+The mean and variance should follow this pattern at *every* value of the [covariate vector](@sds:def-slr-covariate-vector) $\vx$.
 
----
+{{< slidebreak >}}
 
-If we didn't correctly guess the functional form of the linear component of the mean,
-for covariate vector $x = (x_1,\ldots,x_p)$,
-$$\E{Y \mid X=x} = \b_0 + \b_1 x_1 + \cdots + \b_p x_p$$
+For the covariate vector $\vx = \paren{\predvar_1, \ldots, \predvar_p}$, the model's [mean function](@sds:def-mean-function) is:
 
-Then the residuals might have nonzero mean.
+$$
+\condE{\Outvar}{\vX = \vx} = \coef{0} + \sumto{j}{p} \coef{j} \predvar_j
+$$ {#eq-resid-mean-function}
 
-Regardless of whether we guessed the [mean function](@sds:def-mean-function) correctly, the variance of the residuals might differ between values of $x$.
+If this [formula](@mcs:def-expression) is wrong,
+the residuals might have a nonzero mean at some values of $\vx$.
 
----
+Whether or not the formula is right,
+the variance of the residuals might not be the same at every value of $\vx$.
+
+{{< slidebreak >}}
 
 #### Residuals versus fitted values
 
@@ -29,10 +34,11 @@ Regardless of whether we guessed the [mean function](@sds:def-mean-function) cor
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_conditional_resid_notes-2.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_exm-plot-fits.qmd >}}
----
+
+{{< slidebreak >}}
 
 #### Scale-location plot
 
@@ -40,7 +46,7 @@ Regardless of whether we guessed the [mean function](@sds:def-mean-function) cor
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_diag_scale_location.qmd >}}
 
----
+{{< slidebreak >}}
 
 #### Residuals versus leverage
 
@@ -78,4 +84,4 @@ The largest leverages belong to the youngest smokers.
 
 {{< include _subfiles/Linear-models-overview/_fig-hers-resid-vs-leverage.qmd >}}
 
----
+{{< slidebreak >}}

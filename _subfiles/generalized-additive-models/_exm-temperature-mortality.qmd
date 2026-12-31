@@ -1,0 +1,13 @@
+::::{#exm-temperature-mortality}
+#### Outdoor temperature and daily mortality
+
+<!-- no-figure: the curves come from the cited study of 384 locations, whose data this book does not have -->
+
+Studies of daily deaths and daily temperature show a smooth nonlinear relationship:
+both very cold and very hot days raise mortality in the short term,
+with an optimum temperature in between.
+In a study of 384 locations in 13 countries,
+the optimum was near the 60th percentile of the local temperatures in tropical areas
+and near the 80th to 90th percentile in temperate areas [@gasparrini2015mortality].
+No single linear term can describe such a curve.
+::::

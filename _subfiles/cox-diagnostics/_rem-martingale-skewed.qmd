@@ -1,0 +1,13 @@
+:::{#rem-martingale-skewed}
+#### Martingale residuals are skewed
+
+[Martingale residuals](#def-martingale-residual) have an [upper bound](@mds:def-upper-bound) but no [lower bound](@mds:def-lower-bound)
+[@klein2003survival, p. 381].
+Unexpectedly early failures are therefore harder to see than unexpectedly long [follow-up](@mds:def-follow-up) times:
+
+- **If subject $i$ failed very early:** the [Cox-Snell residual](#def-CS-resid) $r^{CS}_i$ is near 0,
+  and $r^M_i$ is near $1 - 0 = 1$.
+- **If subject $i$ is in a high-risk group and was [censored](#def-right-censor) after a long follow-up:** $r^{CS}_i$ is large,
+  and $r^M_i = 0 - r^{CS}_i$ is far below 0.
+
+:::
