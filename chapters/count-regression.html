@@ -293,65 +293,25 @@ window.movedAnchors = {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-fig.callout {
   border-left-color: #757575;
@@ -363,15 +323,65 @@ div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-tbl.callout {
-  border-left-color: #757575;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -383,15 +393,15 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -402,16 +412,6 @@ div.callout-cor.callout-style-default .callout-header {
 div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1317,7 +1317,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31: 18:49:39 (UTC)</p>
+      <p class="date">Last modified: 2026-12-31: 20:18:46 (UTC)</p>
     </div>
   </div>
   
@@ -2134,23 +2134,23 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
 </figcaption><div aria-describedby="tbl-needles-demographics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="fitaarggmu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#fitaarggmu table {
+<div id="sbmusdcobp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#sbmusdcobp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#fitaarggmu thead, #fitaarggmu tbody, #fitaarggmu tfoot, #fitaarggmu tr, #fitaarggmu td, #fitaarggmu th {
+#sbmusdcobp thead, #sbmusdcobp tbody, #sbmusdcobp tfoot, #sbmusdcobp tr, #sbmusdcobp td, #sbmusdcobp th {
   border-style: none;
 }
 
-#fitaarggmu p {
+#sbmusdcobp p {
   margin: 0;
   padding: 0;
 }
 
-#fitaarggmu .gt_table {
+#sbmusdcobp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2176,12 +2176,12 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-left-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_caption {
+#sbmusdcobp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#fitaarggmu .gt_title {
+#sbmusdcobp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2193,7 +2193,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-bottom-width: 0;
 }
 
-#fitaarggmu .gt_subtitle {
+#sbmusdcobp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2205,7 +2205,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-top-width: 0;
 }
 
-#fitaarggmu .gt_heading {
+#sbmusdcobp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2217,13 +2217,13 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-right-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_bottom_border {
+#sbmusdcobp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_col_headings {
+#sbmusdcobp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2238,7 +2238,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-right-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_col_heading {
+#sbmusdcobp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2258,7 +2258,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   overflow-x: hidden;
 }
 
-#fitaarggmu .gt_column_spanner_outer {
+#sbmusdcobp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2270,15 +2270,15 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 4px;
 }
 
-#fitaarggmu .gt_column_spanner_outer:first-child {
+#sbmusdcobp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#fitaarggmu .gt_column_spanner_outer:last-child {
+#sbmusdcobp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#fitaarggmu .gt_column_spanner {
+#sbmusdcobp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2290,11 +2290,11 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   width: 100%;
 }
 
-#fitaarggmu .gt_spanner_row {
+#sbmusdcobp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#fitaarggmu .gt_group_heading {
+#sbmusdcobp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2320,7 +2320,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   text-align: left;
 }
 
-#fitaarggmu .gt_empty_group_heading {
+#sbmusdcobp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2335,15 +2335,15 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   vertical-align: middle;
 }
 
-#fitaarggmu .gt_from_md > :first-child {
+#sbmusdcobp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#fitaarggmu .gt_from_md > :last-child {
+#sbmusdcobp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#fitaarggmu .gt_row {
+#sbmusdcobp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2362,7 +2362,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   overflow-x: hidden;
 }
 
-#fitaarggmu .gt_stub {
+#sbmusdcobp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2375,7 +2375,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 5px;
 }
 
-#fitaarggmu .gt_stub_row_group {
+#sbmusdcobp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2389,15 +2389,15 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   vertical-align: top;
 }
 
-#fitaarggmu .gt_row_group_first td {
+#sbmusdcobp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#fitaarggmu .gt_row_group_first th {
+#sbmusdcobp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#fitaarggmu .gt_summary_row {
+#sbmusdcobp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2407,16 +2407,16 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 5px;
 }
 
-#fitaarggmu .gt_first_summary_row {
+#sbmusdcobp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_first_summary_row.thick {
+#sbmusdcobp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#fitaarggmu .gt_last_summary_row {
+#sbmusdcobp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2426,7 +2426,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-bottom-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_grand_summary_row {
+#sbmusdcobp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2436,7 +2436,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 5px;
 }
 
-#fitaarggmu .gt_first_grand_summary_row {
+#sbmusdcobp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2446,7 +2446,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-top-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_last_grand_summary_row_top {
+#sbmusdcobp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2456,11 +2456,11 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-bottom-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_striped {
+#sbmusdcobp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#fitaarggmu .gt_table_body {
+#sbmusdcobp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2469,7 +2469,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-bottom-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_footnotes {
+#sbmusdcobp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2483,7 +2483,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-right-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_footnote {
+#sbmusdcobp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2492,7 +2492,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 5px;
 }
 
-#fitaarggmu .gt_sourcenotes {
+#sbmusdcobp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2506,7 +2506,7 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   border-right-color: #D3D3D3;
 }
 
-#fitaarggmu .gt_sourcenote {
+#sbmusdcobp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2514,72 +2514,72 @@ Table&nbsp;3.2: Demographics and behavioural variables for the needle-sharing da
   padding-right: 5px;
 }
 
-#fitaarggmu .gt_left {
+#sbmusdcobp .gt_left {
   text-align: left;
 }
 
-#fitaarggmu .gt_center {
+#sbmusdcobp .gt_center {
   text-align: center;
 }
 
-#fitaarggmu .gt_right {
+#sbmusdcobp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#fitaarggmu .gt_font_normal {
+#sbmusdcobp .gt_font_normal {
   font-weight: normal;
 }
 
-#fitaarggmu .gt_font_bold {
+#sbmusdcobp .gt_font_bold {
   font-weight: bold;
 }
 
-#fitaarggmu .gt_font_italic {
+#sbmusdcobp .gt_font_italic {
   font-style: italic;
 }
 
-#fitaarggmu .gt_super {
+#sbmusdcobp .gt_super {
   font-size: 65%;
 }
 
-#fitaarggmu .gt_footnote_marks {
+#sbmusdcobp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#fitaarggmu .gt_asterisk {
+#sbmusdcobp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#fitaarggmu .gt_indent_1 {
+#sbmusdcobp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#fitaarggmu .gt_indent_2 {
+#sbmusdcobp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#fitaarggmu .gt_indent_3 {
+#sbmusdcobp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#fitaarggmu .gt_indent_4 {
+#sbmusdcobp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#fitaarggmu .gt_indent_5 {
+#sbmusdcobp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#fitaarggmu .katex-display {
+#sbmusdcobp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#fitaarggmu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#sbmusdcobp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3231,6 +3231,7 @@ Table&nbsp;3.4: Numbers of participants in the needle-sharing study by sex, hous
 <li>
 <span class="math inline">\(x_{\text{AA}}\)</span>, <span class="math inline">\(x_{\text{Hispanic}}\)</span>, and <span class="math inline">\(x_{\text{Other}}\)</span> are 0 for White participants, who are the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference group</a>.</li>
 </ul>
+<p>Of these 127 participants, the fit uses the 109 who are <a href="../chapters/incomplete-data.html#def-complete-case">complete cases</a> for these variables. <!-- check-forward-crossrefs: allow: names the group in passing, and a later page studies missing data --> The other 18 have a missing value, most often for HIV status. Two of the missing HIV values are coded <code>2</code> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The data dictionary doesn’t explain that code, so we treat it as missing.</p>
 <hr>
 <p><a href="#tbl-needles-pois" class="quarto-xref">Table&nbsp;3.5</a> gives the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</p>
 <div class="callout callout-style-simple callout-tbl no-icon">
@@ -3439,20 +3440,50 @@ Figure&nbsp;3.4: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 </div>
 </section><section id="interpreting-the-coefficients" class="level2 smaller" data-number="3.4"><h2 class="smaller anchored" data-number="3.4" data-anchor-id="interpreting-the-coefficients">
 <span class="header-section-number">3.4</span> Interpreting the coefficients</h2>
-<p>For a Poisson model with a log link, exponentiating a coefficient turns it into a <em>ratio of expected counts</em> (an <strong>incidence rate ratio</strong>, IRR, in <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2]</a></span>’s terminology): <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is the multiplicative change in the expected number of shared syringes per one-unit increase in <span class="math inline">\(x_j\)</span>, holding the other covariates fixed. Our <strong>focal estimate is the IRR for homelessness</strong>; the remaining coefficients are adjustments for <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, not effects of separate interest. Because we do not condition on the <a href="../chapters/causal-inference.html#def-mediator">mediator</a> <code>nivdu</code>, the homelessness IRR is a <em>total</em> effect. The fitted ratios are reported in <a href="#tbl-needles-pois" class="quarto-xref">Table&nbsp;3.5</a>.</p>
+<p>For a <a href="#def-poisson-reg">Poisson regression model</a>, <a href="#thm-poisson-rate-ratio" class="quarto-xref">Theorem&nbsp;2.1</a> turns each <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> into a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected counts</a>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2]</a></span> calls this ratio an <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio" class="cross-site-xref">incidence rate ratio</a> (IRR). <!-- check-forward-crossrefs: allow: the textbook's name for a ratio that this page has already defined --> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}\)</span> is the ratio for two participants who <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ by</a> one unit in <span class="math inline">\(x_j\)</span> and have the same values of the other <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> that matters most here is the ratio for homelessness. The other coefficients adjust for <a href="../chapters/causal-inference.html#def-confounding-obs">confounding</a>, <!-- check-forward-crossrefs: allow: says why the covariates are in the model, and a later page studies confounding --> and their ratios are not effects of separate interest. The model leaves out the <a href="../chapters/causal-inference.html#def-mediator">mediator</a> <code>nivdu</code>, <!-- check-forward-crossrefs: allow: the diagram earlier on this page shows the role of this variable --> so the ratio for homelessness describes the whole effect of homelessness, including the part that acts through how often a person injects.</p>
 <div class="cell">
-<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">irr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">glm1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Show R code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">irr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">glm1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">irr</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                 (Intercept)            homelesshomeless </span></span>
+<span><span class="co">#&gt;                       3.690                       6.044 </span></span>
+<span><span class="co">#&gt;                         age                        sexF </span></span>
+<span><span class="co">#&gt;                       0.957                       2.419 </span></span>
+<span><span class="co">#&gt;                      ethnAA                ethnHispanic </span></span>
+<span><span class="co">#&gt;                       2.592                       1.782 </span></span>
+<span><span class="co">#&gt;                   ethnOther polydrugmultiple drugs used </span></span>
+<span><span class="co">#&gt;                       1.037                       0.187 </span></span>
+<span><span class="co">#&gt;                 hivstatHIV+                 sexabuseyes </span></span>
+<span><span class="co">#&gt;                       0.113                       0.229 </span></span>
+<span><span class="co">#&gt;                      hplsns </span></span>
+<span><span class="co">#&gt;                       0.969</span></span>
+<span><span class="va">glm1_crude</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/update.html">update</a></span><span class="op">(</span><span class="va">glm1</span>, <span class="va">.</span> <span class="op">~</span> <span class="va">homeless</span>, data <span class="op">=</span> <span class="va">glm1</span><span class="op">$</span><span class="va">model</span><span class="op">)</span></span>
+<span><span class="va">irr_crude</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">glm1_crude</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">irr_crude</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      (Intercept) homelesshomeless </span></span>
+<span><span class="co">#&gt;            1.000            3.074</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><strong>Baseline (intercept).</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_0\right\}\mathclose{}} = 3.69\)</span> is the expected count of shared syringes for the reference participant (male, not homeless, White, one drug used, HIV-negative, no sexual-abuse history, hopelessness score 0), extrapolated to age 0. Age 0 is outside the data, so the intercept is a mathematical anchor rather than a directly interpretable quantity.</p>
-<p><strong>Age.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{age}}\right\}\mathclose{}} = 0.957\)</span> per year: essentially no association between age and the expected count.</p>
-<p><strong>Sex.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexF}}\right\}\mathclose{}} = 2.42\)</span>: women’s expected count of shared syringes is about 2.42 times men’s, adjusting for the other covariates.</p>
-<p><strong>Homelessness (the focal exposure).</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{homeless}}\right\}\mathclose{}} = 6.04\)</span>: homeless participants share syringes about 6.04 times as often as the non-homeless, adjusting for the other covariates. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span> reports an <em>unadjusted</em> IRR of about 3.3 for homelessness in a single-predictor model; adjusting for the confounder-proxies here moves the estimate to about 6.</p>
-<p><strong>Multiple-drug use.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{polydrug}}\right\}\mathclose{}} = 0.19\)</span>: multiple-drug users have a <em>lower</em> expected count than single-drug users, though only 19 participants used multiple drugs, so this estimate is imprecise.</p>
-<p><strong>HIV serostatus.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hivstatHIV+}}\right\}\mathclose{}} = 0.11\)</span>: HIV-positive participants have a lower expected count of shared syringes than HIV-negative participants, adjusting for the other covariates. Only 8 participants are HIV+ in this sample, so this estimate is imprecise.</p>
-<p><strong>Ethnicity.</strong> The <code>ethn</code> coefficients compare each retained group to the White reference (small groups were lumped into “Other”); they adjust for any confounding of the homelessness effect by ethnicity but are not of separate interest.</p>
-<p><strong>Sexual-abuse history.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexabuse}}\right\}\mathclose{}} = 0.23\)</span>: participants with a history of sexual abuse share syringes about 0.23 times as often as those without, adjusting for the other covariates.</p>
-<p><strong>Hopelessness.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hplsns}}\right\}\mathclose{}} = 0.97\)</span> per point: each one-point increase in the hopelessness score multiplies the expected count by 0.97, adjusting for the other covariates.</p>
+<p><strong>Homelessness.</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{homeless}}\right\}\mathclose{}} = 6.04\)</span>: the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected number</a> of shared syringes is about 6 times as high for homeless participants as for participants who are not homeless. Without the other covariates, <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, Table 8.2, p.&nbsp;318]</a></span> reports a ratio of about 3.3 from 121 participants. For the 109 participants in our fit, the ratio without the other covariates is 3.1. So the adjustment, not the smaller <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">sample</a>, accounts for the larger ratio.</p>
+<p>The other <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated ratios</a> are:</p>
+<ul>
+<li>
+<strong><a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">Intercept term</a>:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{0}\right\}\mathclose{}} = 3.69\)</span> is the expected count for a reference participant at age 0. A reference participant is male, not homeless, White, and HIV-negative, used one drug, has no history of sexual abuse, and has a hopelessness score of 0. The youngest participant in the fit is 19 years old, so this value has no direct interpretation.</li>
+<li>
+<strong>Age:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{age}}\right\}\mathclose{}} = 0.957\)</span> per year, so the expected count is about 4% <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality" class="cross-site-xref">lower</a> for each additional year of age. Over 10 years, the ratio is <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{10 \, \hat{\beta}_{\text{age}}\right\}\mathclose{}} = 0.65\)</span>. <a href="#fig-needles-pois" class="quarto-xref">Figure&nbsp;3.4</a> shows the decline.</li>
+<li>
+<strong>Female sex:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{sexF}}\right\}\mathclose{}} = 2.42\)</span>, so women’s expected count is about 2.4 times men’s.</li>
+<li>
+<strong>Multiple-drug use:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{polydrug}}\right\}\mathclose{}} = 0.19\)</span>, so the expected count is lower for multiple-drug users than for single-drug users. Only 19 participants used multiple drugs, so this estimate is imprecise.</li>
+<li>
+<strong>HIV status:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{hivstatHIV+}}\right\}\mathclose{}} = 0.11\)</span>, so the expected count is lower for HIV-positive participants than for HIV-negative participants. Only 8 participants are HIV-positive, so this estimate is imprecise.</li>
+<li>
+<strong>Ethnicity:</strong> each ethnicity coefficient compares one group with White participants. Groups with fewer than 5 participants are combined as “Other”.</li>
+<li>
+<strong>History of sexual abuse:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{sexabuse}}\right\}\mathclose{}} = 0.23\)</span>, so the expected count is lower for participants with this history than for participants without it.</li>
+<li>
+<strong>Hopelessness:</strong> <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{hplsns}}\right\}\mathclose{}} = 0.97\)</span> per unit, so the expected count is about 3% lower for each additional unit of the hopelessness score.</li>
+</ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -3463,7 +3494,7 @@ Figure&nbsp;3.4: <a href="../chapters/Linear-models-overview.html#def-fitted-val
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>These <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> are highly <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersed</a> — the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> far exceeds the mean — <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example --> so the model-based <a href="#def-poisson-reg">Poisson</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> are too small, and the bands in <a href="#fig-needles-pois" class="quarto-xref">Figure&nbsp;3.4</a> are too narrow. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span> recommends <a href="../chapters/overdispersion-excess-zeros.html#def-robust-se">robust standard errors</a> or a <!-- check-forward-crossrefs: allow: names a remedy that the next page defines --> <a href="https://morrison-lab.github.io/pds/distributions.html#def-nb" class="cross-site-xref">negative-binomial</a> model for this example.</p>
+<p>These <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> are highly <a href="../chapters/overdispersion-excess-zeros.html#def-overdispersion">overdispersed</a> — the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> far exceeds the mean — <!-- check-forward-crossrefs: allow: says in words what the term means, and the next page returns to this example --> so the model-based <a href="#def-poisson-reg">Poisson</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> are too small, and the bands in <a href="#fig-needles-pois" class="quarto-xref">Figure&nbsp;3.4</a> are too narrow. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#ref-vittinghoff2e" role="doc-biblioref">[2, <span class="nocase">Sec.&nbsp;8.3.1</span>]</a></span> recommends <a href="../chapters/overdispersion-excess-zeros.html#def-robust-se">robust standard errors</a> or a <!-- check-forward-crossrefs: allow: names a remedy that the next page defines --> <a href="https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb" class="cross-site-xref">negative-binomial</a> model for this example.</p>
 </div>
 </div>
 </section></section><section id="inference-for-count-regression-models" class="level1" data-number="4"><h1 data-number="4">
@@ -4519,7 +4550,7 @@ Figure&nbsp;5.1: Coronary death <a href="https://morrison-lab.github.io/pds/dist
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios."><img src="count-regression_files/figure-revealjs/unnamed-chunk-18-1.png" class="img-fluid figure-img" alt="Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios."><img src="count-regression_files/figure-revealjs/unnamed-chunk-17-1.png" class="img-fluid figure-img" alt="Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4691,7 +4722,7 @@ Figure&nbsp;5.2: Three comparisons of coronary deaths between smokers and non-sm
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5.2: Three comparisons of coronary deaths between smokers and non-smokers"><img src="count-regression_files/figure-revealjs/unnamed-chunk-22-1.png" class="img-fluid figure-img" alt="Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5.2: Three comparisons of coronary deaths between smokers and non-smokers"><img src="count-regression_files/figure-revealjs/unnamed-chunk-21-1.png" class="img-fluid figure-img" alt="Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -4996,7 +5027,7 @@ Figure&nbsp;5.3: <a href="#def-rate-ratio-patterns">Rate ratio</a> for smokers a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-28-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation&nbsp;5.3, with 95% confidence intervals, and observed in Table&nbsp;5.1"><img src="count-regression_files/figure-revealjs/unnamed-chunk-28-1.png" class="img-fluid figure-img" alt="Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-27-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation&nbsp;5.3, with 95% confidence intervals, and observed in Table&nbsp;5.1"><img src="count-regression_files/figure-revealjs/unnamed-chunk-27-1.png" class="img-fluid figure-img" alt="Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -5266,7 +5297,7 @@ Figure&nbsp;5.4: <a href="https://morrison-lab.github.io/pds/probability-basics.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-31-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate"><img src="count-regression_files/figure-revealjs/unnamed-chunk-31-1.png" class="img-fluid figure-img" alt="Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-30-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate"><img src="count-regression_files/figure-revealjs/unnamed-chunk-30-1.png" class="img-fluid figure-img" alt="Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -5889,7 +5920,7 @@ Figure&nbsp;6.3: <a href="#def-pois-pearson-residual">Pearson residuals</a> and 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-36-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5"><img src="count-regression_files/figure-revealjs/unnamed-chunk-36-1.png" class="img-fluid figure-img" alt="Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-35-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5"><img src="count-regression_files/figure-revealjs/unnamed-chunk-35-1.png" class="img-fluid figure-img" alt="Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -5934,7 +5965,7 @@ Figure&nbsp;6.4: Diagnostic plots for the <a href="#def-poisson-reg">Poisson reg
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-37-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6.4: Diagnostic plots for the Poisson regression model of needle sharing"><img src="count-regression_files/figure-revealjs/unnamed-chunk-37-1.png" class="img-fluid figure-img" alt="Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7." width="816"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-36-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6.4: Diagnostic plots for the Poisson regression model of needle sharing"><img src="count-regression_files/figure-revealjs/unnamed-chunk-36-1.png" class="img-fluid figure-img" alt="Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7." width="816"></a></p>
 </figure>
 </div>
 </div>
@@ -6200,7 +6231,7 @@ Figure&nbsp;6.5: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-gl
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-42-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;6.5: Pearson residuals of two models of the British doctors data"><img src="count-regression_files/figure-revealjs/unnamed-chunk-42-1.png" class="img-fluid figure-img" alt="Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1." width="672"></a></p>
+<figure class="figure"><p><a href="count-regression_files/figure-revealjs/unnamed-chunk-41-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;6.5: Pearson residuals of two models of the British doctors data"><img src="count-regression_files/figure-revealjs/unnamed-chunk-41-1.png" class="img-fluid figure-img" alt="Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1." width="672"></a></p>
 </figure>
 </div>
 </div>

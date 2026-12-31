@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 18:49:39 (UTC)
+Last modified: 2026-12-31: 20:18:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1702,47 +1702,82 @@ retained_covars <- current_covars
 >
 > Unlike [collinearity](#def-collinearity) between a predictor of primary interest and other covariates (which inflates its standard error), collinearity *among* adjustment variables does not affect the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the primary predictor or its [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) [\[1, p. 408\]](#ref-vittinghoff2e). Later on this page, [Corollary 6.2](#cor-collinear-adjustment) proves this claim for two adjustment variables. Thus, two collinear confounders can both be retained if both are judged necessary on substantive grounds.
 
-## 4.4 Example: backward selection for CHD confounders
+## 4.4 Backward selection in a randomized trial
 
-In the HERS data, we can use backward selection to identify which baseline covariates confound the effect of hormone therapy on LDL. Since HT was randomized in HERS, adjustment is needed for precision, not confounding; but this toy example illustrates the procedure.
-
-Show R code
-
-``` downlit
-full_model <- lm(
-  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
-  data = hers_ldl
-)
-
-# Backward selection using AIC
-back_model <- MASS::stepAIC(full_model, direction = "backward", trace = FALSE)
-summary(back_model)
-#> 
-#> Call:
-#> lm(formula = LDL ~ age + BMI + diabetes + statins + SBP, data = hers_ldl)
-#> 
-#> Residuals:
-#>     Min      1Q  Median      3Q     Max 
-#> -103.69  -24.08   -3.45   19.33  241.89 
-#> 
-#> Coefficients:
-#>             Estimate Std. Error t value Pr(>|t|)    
-#> (Intercept) 142.6424     9.2977   15.34   <2e-16 ***
-#> age          -0.2881     0.1087   -2.65   0.0081 ** 
-#> BMI           0.4349     0.1337    3.25   0.0012 ** 
-#> diabetesYes  -5.3946     1.6742   -3.22   0.0013 ** 
-#> statinsYes  -16.6397     1.4603  -11.40   <2e-16 ***
-#> SBP           0.1232     0.0379    3.25   0.0012 ** 
-#> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-#> 
-#> Residual standard error: 36.8 on 2741 degrees of freedom
-#>   (5 observations deleted due to missingness)
-#> Multiple R-squared:  0.0565, Adjusted R-squared:  0.0548 
-#> F-statistic: 32.8 on 5 and 2741 DF,  p-value: <2e-16
-```
-
-The backward selection procedure retains the predictors that most improve model fit according to [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). In this setting, since HT was randomized, we interpret the selected set as prognostic covariates that improve precision of the HT estimate, not as confounders.
+> **NOTE:**
+>
+> **Example 4.3 (Backward selection for the effect of hormone therapy on LDL cholesterol)**
+>
+> The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is LDL cholesterol after one year. All seven [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) were measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) started. HERS assigned women to hormone therapy or placebo [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice), so none of these covariates is a [confounder](../chapters/causal-inference.llms.md#def-confounder). They can still improve the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect.
+>
+> Backward selection by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) can drop any variable, treatment included. The `scope` setting makes `stepAIC()` keep treatment in every model:
+>
+> Show R code
+>
+> ``` downlit
+> hers_followup <- hers_ldl |>
+>   tidyr::drop_na(LDL1, LDL, age, BMI, diabetes, smoking, statins, SBP)
+> all_covariates_fit <- lm(
+>   LDL1 ~ HT + LDL + age + BMI + diabetes + smoking + statins + SBP,
+>   data = hers_followup
+> )
+> keep_treatment <- list(lower = ~HT)
+> selected_fit <- MASS::stepAIC(
+>   all_covariates_fit,
+>   scope = keep_treatment,
+>   direction = "backward",
+>   trace = FALSE
+> )
+> formula(selected_fit)
+> #> LDL1 ~ HT + LDL + age
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > treatment_fit <- lm(LDL1 ~ HT, data = hers_followup)
+> > first_ldl_fit <- lm(LDL1 ~ HT + LDL, data = hers_followup)
+> > selection_fits <- list(
+> >   "None" = treatment_fit,
+> >   "First LDL value" = first_ldl_fit,
+> >   "Selected by AIC" = selected_fit,
+> >   "All seven covariates" = all_covariates_fit
+> > )
+> > selection_headings <- c(
+> >   "Covariates",
+> >   "Difference for hormone therapy (mg/dL)",
+> >   "Standard error (mg/dL)",
+> >   "AIC"
+> > )
+> > selection_digits <- c(0, 2, 3, 1)
+> > selection_aic <- purrr::map_dbl(selection_fits, AIC)
+> > selection_rows <- selection_fits |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "covariates") |>
+> >   dplyr::filter(term == "HTHT") |>
+> >   dplyr::mutate(aic = selection_aic) |>
+> >   dplyr::select(covariates, estimate, std.error, aic)
+> > selection_se <- selection_rows$std.error
+> > se_after_ldl <- selection_se[-1]
+> > se_range <- range(se_after_ldl)
+> > stopifnot(diff(se_range) < 0.01)
+> >
+> > selection_rows |>
+> >   knitr::kable(digits = selection_digits, col.names = selection_headings)
+> > ```
+> >
+> > | Covariates | Difference for hormone therapy (mg/dL) | Standard error (mg/dL) | AIC |
+> > |:---|---:|---:|---:|
+> > | None | -15.36 | 1.504 | 26267.0 |
+> > | First LDL value | -15.51 | 1.199 | 25091.5 |
+> > | Selected by AIC | -15.57 | 1.199 | 25090.7 |
+> > | All seven covariates | -15.55 | 1.200 | 25096.6 |
+> >
+> > Table 4.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups, in the 2593 HERS participants with complete [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). “First LDL value” is the one measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) started.
+>
+> The selected model keeps age and the LDL cholesterol measured before treatment started. In [Table 4.3](#tbl-backward-selection-hers), the first adjustment for that LDL value reduces the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) from 1.50 to 1.20 mg/dL. After that, neither selection nor adjustment for all seven covariates changes the standard error by as much as 0.01 mg/dL. A trial protocol could therefore name the LDL value measured before treatment as the only covariate, and selection would add nothing.
 
 ## 4.5 Interactions with the primary predictor
 
@@ -1752,21 +1787,20 @@ If a substantial and biologically plausible interaction is found, the analysis m
 
 ## 4.6 Randomized experiments
 
-In randomized trials, participants are allocated to treatment randomly, so the treatment indicator is by design [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with pre-treatment covariates in expectation. [Confounding](../chapters/causal-inference.llms.md#def-confounding-obs) adjustment is therefore **not required** for causal inference.
+In a [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct), [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of every [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that was measured before treatment started. So these covariates cause no [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), and [Theorem: Identification of the ATE under randomization](../chapters/causal-inference.llms.md#thm-rct-identification) identifies the [average treatment effect](../chapters/causal-inference.llms.md#def-ate) without any adjustment.
 
-However, there are several reasons to include covariates in trial analyses:
+There are still four reasons to include such covariates in the model [\[1, pp. 416–418\]](#ref-vittinghoff2e):
 
-1.  **Improving precision** ([continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)). Adjusting for strong predictors of the outcome reduces residual variance and tightens the treatment effect estimate. Because treatment is uncorrelated with the covariates by randomization, [variance inflation](#sec-pred-sel-vif) is negligible. Later on this page, [Corollary 6.1](#cor-adjustment-precision) states exactly when the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) becomes smaller.
+- **[Precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), for a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome):** a covariate that strongly [predicts](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the outcome reduces the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance). Randomization keeps the [variance inflation factor](#sec-pred-sel-vif) of treatment close to 1. [Corollary 6.1](#cor-adjustment-precision) states the condition for a smaller [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), and [Example 6.5](#exm-adjustment-precision-hers) has an example from HERS. In a small trial, or with a covariate that predicts the outcome poorly, adjustment can make the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect less accurate.
+- **A different [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand), for a [binary](https://morrison-lab.github.io/sds/data.html#def-binary-var) or [time-to-event outcome](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event):** the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) given a covariate is not the odds ratio without it. According to [Corollary: The marginal odds ratio is closer to 1 than a constant conditional odds ratio](../chapters/odds-ratio-alternatives.llms.md#cor-marginal-or-closer), the second one is closer to 1 if the first one is constant and the covariate predicts the outcome. The two odds ratios are unequal even without confounding, as [Example: Equal odds ratios in two strata, and a smaller one in the population](../chapters/odds-ratio-alternatives.llms.md#exm-or-noncollapsible) shows for a [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) with a randomized [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure). [Hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) also move toward 1 when a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) omits a strong [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors). In a trial of zidovudine for HIV infection, the estimated reduction in the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of AIDS or death was 49% without the CD4 [count](https://morrison-lab.github.io/sds/data.html#def-count) at the start of the trial, and 54% with it [\[1, pp. 248–249\]](#ref-vittinghoff2e).
+- **Stratified designs:** if the trial randomizes within [strata](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), such as medical centers, then outcomes in one stratum can be [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation). The model needs the stratification variables for correct standard errors and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+- **Chance imbalances:** the groups can be unbalanced by chance in a covariate that predicts the outcome, especially in a small trial. An analysis with adjustment for that covariate shows whether the conclusion depends on the imbalance.
 
-2.  **De-attenuation** (binary and survival outcomes). In logistic and [Cox models](../chapters/proportional-hazards-models.llms.md#def-ph-model), omitting important predictors attenuates the treatment effect estimate. Adjusting for them moves the estimate closer to the true subject-specific effect.
-
-3.  **Accounting for stratified designs**. In stratified or cluster-randomized trials, including stratification variables in the model yields correct [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value).
-
-4.  **Correcting for chance imbalances**. In small trials, randomization may leave residual imbalance in important prognostic covariates. Adjusted analyses demonstrate that the main inference is not materially affected by any such imbalance.
+The first two reasons need different interpretations. In a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) without [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction), adjustment changes the precision of the estimated effect but not its estimand. In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) or a Cox model, adjustment changes the estimand too, so a report must name the covariates in the model.
 
 > **NOTE:**
 >
-> Adjusted analyses in clinical trials should ideally be **pre-specified in the study protocol**, to prevent post-hoc selection of covariates that minimize the treatment effect p-value.
+> Adjusted analyses in clinical trials should ideally be **pre-specified in the study protocol**, to prevent post-hoc selection of covariates that [minimize](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) effect [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) [\[1, p. 417\]](#ref-vittinghoff2e).
 
 ## 4.7 Choosing confounders from causal knowledge
 
@@ -1780,7 +1814,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Example 4.3 (Treatment assignment in HERS)**
+> **Example 4.4 (Treatment assignment in HERS)**
 >
 > In HERS, some women in the hormone therapy group stopped taking the treatment [\[22\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
 >
@@ -1800,7 +1834,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Example 4.4 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4.4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
+> **Example 4.5 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4.4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
 >
 > > **NOTE:**
 > >
@@ -1812,7 +1846,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 > > | systolic blood pressure | causes the outcome | yes |
 > > | smoking | the exposure causes it | no: it comes after the exposure |
 > >
-> > Table 4.3: Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)
+> > Table 4.4: Applying the [modified disjunctive cause criterion](#def-modified-disjunctive-cause) to the WCGS [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors)
 >
 > In the diagram, smoking is a [mediator](../chapters/causal-inference.llms.md#def-mediator). Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
@@ -2496,18 +2530,38 @@ How we handle collinearity depends on the inferential goal:
 
 ## 6.4 Number of predictors
 
-A widely used rule of thumb specifies a minimum number of observations (or events) per predictor:
+A common guideline sets a [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) amount of information for each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[1, p. 422\]](#ref-vittinghoff2e):
 
-- **Linear models**: at least 10 observations per predictor.
-- **Logistic and Cox models**: at least 10 events per predictor (EPV).
+- **Linear models**: at least 10 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) per predictor.
+- **Logistic and Cox models**: at least 10 [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) per predictor (EPV).
 
-This EPV guideline exists because with too many parameters relative to information in the data, coefficient estimates become imprecise and logistic/Cox models can behave poorly (e.g., converge to extreme estimates).
+The guideline has two purposes [\[1, p. 422\]](#ref-vittinghoff2e). It keeps the [coefficient estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) adequately [precise](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision), and it keeps logistic and Cox models from converging to extreme estimates, which can happen when a model has too few events.
 
 > **NOTE:**
 >
 > [Events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) per [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) (EPV) alone do not determine the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate): residual variance, effect size, and correlations among predictors all matter. Adding covariates that are weakly correlated with the primary predictor but explain substantial outcome variance can *improve* precision. Conversely, adding a single collinear covariate can degrade it severely.
 
-The rule is best used as a **warning flag**: if the EPV falls below 10, check whether the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are unusually large, and whether [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) give consistent results. If problems are detected, tighten the backward selection criterion (e.g., to $p < 0.15$ or $p < 0.10$) and verify that a more parsimonious model gives consistent results.
+The guideline is best used as a warning flag. If a model has fewer than 10 [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) per [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), ask three questions [\[1, p. 423\]](#ref-vittinghoff2e):
+
+- Are the [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) much larger than in a model with fewer predictors?
+- Do the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) agree?
+- Does a model with fewer predictors lead to the same conclusions?
+
+If the answers show problems, make the criterion for staying in the model stricter, such as $p < 0.15$ or $p < 0.10$ in [backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) [\[1, p. 423\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> **Example 6.7 (A model with few events per predictor can still be stable)**
+>
+> A [time-to-event analysis](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) of the HERS cohort studied blood clots in the deep veins and lungs [\[1, p. 423\]](#ref-vittinghoff2e). There were 47 [events](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), and the final model had 11 [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors):
+>
+> $$\frac{47 \text{ events}}{11 \text{ predictors}} \approx 4.3 \text{ events per predictor} \tag{6.21}$$
+>
+> That number is less than half of the 10 that the guideline asks for. The model was still stable:
+>
+> - The largest [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) between two of the predictors was 0.16.
+> - Models with 5 predictors gave similar [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
+> - The [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) agreed.
 
 ## 6.5 Alternatives to backward selection
 
@@ -2515,11 +2569,11 @@ The main alternatives to backward selection are:
 
 - **Best subsets**: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure). Computationally intensive for large sets of predictors.
 
-- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.9](#exm-negative-confounding-forward).
+- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.10](#exm-negative-confounding-forward).
 
-- **Stepwise selection**: augments forward selection by also allowing previously added variables to be removed. Better than pure forward but still misses some models that backward selection would find.
+- **[Stepwise selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-mixed-selection)**: augments [forward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-forward-selection) by also allowing previously added variables to be removed. Like forward selection, it finds a [negatively confounded](#def-negative-confounding) set only if at least one member meets the inclusion criterion without the others [\[1, p. 424\]](#ref-vittinghoff2e).
 
-- **Bivariate screening**: evaluates each candidate predictor individually before multivariable modeling. Convenient but shares the limitation of forward selection.
+- **Bivariate screening**: evaluates each candidate predictor individually before multivariable modeling. It finds a negatively confounded set only if every member meets the screening criterion alone [\[1, p. 425\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
@@ -2528,13 +2582,13 @@ The main alternatives to backward selection are:
 > Let $\gamma_{x}$ be the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ in a model without a second predictor $Z$. Let $\beta_{x}$ be the slope of $X$ in the model with $Z$. **Negative confounding** of $X$ by $Z$ means that the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\gamma_{x}$ without $Z$ is closer to 0:
 >
 > $$\mathopen{}\left|\gamma_{x}\right|\mathclose{} < \mathopen{}\left|\beta_{x}\right|\mathclose{}
-> \tag{6.21}$$
+> \tag{6.22}$$
 >
 > [\[1, p. 90\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 6.7 (Diabetes and diastolic blood pressure in HERS)**
+> **Example 6.8 (Diabetes and diastolic blood pressure in HERS)**
 >
 > [Table 6.4](#tbl-negative-confounding-hers) has two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for diastolic blood pressure in the HERS [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Only the second model includes systolic blood pressure.
 >
@@ -2580,13 +2634,13 @@ The main alternatives to backward selection are:
 > **Theorem 6.4 (The slope without a second predictor is the adjusted slope plus a shift)** Let $X$ and $Z$ be two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) of an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be positive. Suppose that the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}}$ of the outcome is linear in the two predictors:
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid X, Z\right]\mathclose{}}} = \beta_0 + \beta_{x} X+ \beta_z Z
-> \tag{6.22}$$
+> \tag{6.23}$$
 >
 > Then the [least squares slope](../chapters/causal-inference.llms.md#def-population-slope) $\gamma_{x}$ of $Y$ on $X$ alone is:
 >
 > $$\gamma_{x}
 > = \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
-> \tag{6.23}$$
+> \tag{6.24}$$
 
 > **NOTE:**
 >
@@ -2601,7 +2655,7 @@ The main alternatives to backward selection are:
 > \\ &= \beta_0 + \beta_{x} {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[Z\right]\mathclose{}}
 > \\ &\quad \text{(linearity of expectation)}
 > \end{aligned}
-> \tag{6.24}$$
+> \tag{6.25}$$
 >
 > Next, find the mean of the product $XY$:
 >
@@ -2618,9 +2672,9 @@ The main alternatives to backward selection are:
 > \\ &= \beta_0 {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} + \beta_{x} {\mathbb{E}\mathopen{}\left[X^2\right]\mathclose{}} + \beta_z {\mathbb{E}\mathopen{}\left[XZ\right]\mathclose{}}
 > \\ &\quad \text{(linearity of expectation)}
 > \end{aligned}
-> \tag{6.25}$$
+> \tag{6.26}$$
 >
-> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ combines [Equation 6.24](#eq-unadjusted-slope-mean) and [Equation 6.25](#eq-unadjusted-slope-product):
+> The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}$ combines [Equation 6.25](#eq-unadjusted-slope-mean) and [Equation 6.26](#eq-unadjusted-slope-product):
 >
 > $$\begin{aligned}
 > &{\operatorname{Cov}\mathopen{}\left(X, Y\right)\mathclose{}}
@@ -2647,7 +2701,7 @@ The main alternatives to backward selection are:
 > \\ &= \beta_{x} {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} + \beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}
 > \\ &\quad \text{(alternative formula for covariance)}
 > \end{aligned}
-> \tag{6.26}$$
+> \tag{6.27}$$
 >
 > Finally, divide by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$, which is positive:
 >
@@ -2662,13 +2716,13 @@ The main alternatives to backward selection are:
 > \\ &= \beta_{x} + \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
 > \\ &\quad \text{(divide by } {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} \text{ in the first term)}
 > \end{aligned}
-> \tag{6.27}$$
+> \tag{6.28}$$
 >
 > The proof uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie), [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation), the [simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance), and the [alternative formula for covariance](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov).
 
 > **NOTE:**
 >
-> **Example 6.8 (Two correlated predictors with opposite slopes)**
+> **Example 6.9 (Two correlated predictors with opposite slopes)**
 >
 > Suppose that two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ and $Z$ each have [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1, and that their [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is 0.9. Suppose also that their [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) in the model with both are 1 and $-1$. [Theorem 6.4](#thm-unadjusted-slope) gives the [slope of](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $X$ alone:
 >
@@ -2681,7 +2735,7 @@ The main alternatives to backward selection are:
 > \\ &= 0.1
 > \\ &\quad \text{(calculate)}
 > \end{aligned}
-> \tag{6.28}$$
+> \tag{6.29}$$
 >
 > The same calculation with the two predictors exchanged gives the slope $-1 + 1 \cdot 0.9 = -0.1$ for $Z$ alone. Each predictor alone loses nine tenths of its slope.
 
@@ -2690,7 +2744,7 @@ The main alternatives to backward selection are:
 > **Corollary 6.3 (Negative confounding is a shift against the sign of the slope)** In the setting of [Theorem 6.4](#thm-unadjusted-slope), suppose that $Z$ [negatively confounds](#def-negative-confounding) $X$. Then the [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) $\beta_{x}$ and the shift $\beta_z {\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}} / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ have opposite signs:
 >
 > $$\beta_{x} \cdot \beta_z \frac{{\operatorname{Cov}\mathopen{}\left(X, Z\right)\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} < 0
-> \tag{6.29}$$
+> \tag{6.30}$$
 
 > **NOTE:**
 >
@@ -2708,15 +2762,15 @@ The main alternatives to backward selection are:
 > \\ \beta_{x} s &< - \frac{s^2}{2}
 > \\ &\quad \text{(divide both sides by 2)}
 > \end{aligned}
-> \tag{6.30}$$
+> \tag{6.31}$$
 >
 > The right side is at most 0, so the product $\beta_{x} s$ is negative. Two numbers with a negative product have opposite signs.
 
 > **NOTE:**
 >
-> **Example 6.9 (Forward selection misses two predictors that matter together)**
+> **Example 6.10 (Forward selection misses two predictors that matter together)**
 >
-> [Example 6.8](#exm-unadjusted-slope) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone. Each slope and its shift have opposite signs, as [Corollary 6.3](#cor-negative-confounding-signs) says.
+> [Example 6.9](#exm-unadjusted-slope) has two [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) with [slopes](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) 1 and $-1$ together, and 0.1 and $-0.1$ alone. Each slope and its shift have opposite signs, as [Corollary 6.3](#cor-negative-confounding-signs) says.
 >
 > [Table 6.5](#tbl-negative-confounding-forward) has the [fitted models](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) for a constructed [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of 100 people. The sample has exactly the [variances](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov), and the slopes of that example.
 >
@@ -2788,18 +2842,18 @@ Specific problems include:
 > Let $\hat{\theta}$ be an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than a chosen number $c$. A [hypothesis test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) that decides which [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) stay in a model is such a rule. The **testimation bias** is the [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) among the reported estimates. It is their [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}$ minus $\theta$:
 >
 > $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}} - \theta
-> \tag{6.31}$$
+> \tag{6.32}$$
 >
 > [\[1, p. 426\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 6.10 (A coefficient that is one standard error above 0)**
+> **Example 6.11 (A coefficient that is one standard error above 0)**
 >
 > Suppose that the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{x}$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). Suppose also that the true value $\beta_{x}$ is [one standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) above 0. In units of the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
 >
 > $$\hat{\beta}_{x} \sim {\operatorname{N}\mathopen{}\left(1, 1\right)\mathclose{}}
-> \tag{6.32}$$
+> \tag{6.33}$$
 >
 > The [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) stays in the model only if $\hat{\beta}_{x}$ is greater than 1.96. Such an estimate is [significantly](https://morrison-lab.github.io/sds/inference.html#def-significance-level) greater than 0.
 >
@@ -2824,7 +2878,7 @@ Specific problems include:
 > **Theorem 6.5 (Testimation bias is positive for an unbiased estimator)** Let $\hat{\theta}$ be an [unbiased estimator](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) of $\theta$. Suppose that an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\theta}$ is reported only if it is greater than $c$. Suppose that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\hat{\theta}> c\right)\mathclose{}}$ of a report is neither 0 nor 1. Then the [testimation bias](#def-testimation-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}}$ is positive:
 >
 > $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\mid\hat{\theta}> c\right)\mathclose{}} > 0
-> \tag{6.33}$$
+> \tag{6.34}$$
 
 > **NOTE:**
 >
@@ -2833,7 +2887,7 @@ Specific problems include:
 > First, compare the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that are reported with those that are not. Every reported estimate is greater than $c$, so their [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) is greater than $c$ too. No other estimate is greater than $c$, so the mean of the others is at most $c$. Therefore the others have the smaller mean:
 >
 > $${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}\le c\right]\mathclose{}}} < {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
-> \tag{6.34}$$
+> \tag{6.35}$$
 >
 > Now split $\theta$ into these two [means](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation):
 >
@@ -2850,15 +2904,15 @@ Specific problems include:
 > \\ &= {{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid\hat{\theta}> c\right]\mathclose{}}}
 > \\ &\quad \text{(add the two weights)}
 > \end{aligned}
-> \tag{6.35}$$
+> \tag{6.36}$$
 >
-> The second line of [Equation 6.35](#eq-prf-testimation-bias) uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie). The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported estimates is therefore greater than $\theta$. The [testimation bias](#def-testimation-bias) is that mean minus $\theta$. It is positive.
+> The second line of [Equation 6.36](#eq-prf-testimation-bias) uses the [law of iterated expectations](https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie). The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported estimates is therefore greater than $\theta$. The [testimation bias](#def-testimation-bias) is that mean minus $\theta$. It is positive.
 
 > **NOTE:**
 >
-> **Example 6.11 (Testimation bias for weak and strong predictors)**
+> **Example 6.12 (Testimation bias for weak and strong predictors)**
 >
-> [Table 6.6](#tbl-testimation-bias-size) repeats [Example 6.10](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> [Table 6.6](#tbl-testimation-bias-size) repeats [Example 6.11](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 >
 > > **NOTE:**
 > >

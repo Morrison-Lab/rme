@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 18:49:39 (UTC)
+Last modified: 2026-12-31: 20:18:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -110,7 +110,7 @@ run_graphs <- TRUE
 # 1 We use different probability models for different data types
 
 - Binary outcomes: [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) models
-- [Event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) outcomes: [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)/[Negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) models
+- [Event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) outcomes: [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)/[Negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) models
 - Time-to-event outcomes: Survival models
 - Catch-all: [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) models
 

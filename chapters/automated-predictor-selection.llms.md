@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-31: 18:49:39 (UTC)
+Last modified: 2026-12-31: 20:18:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -153,49 +153,138 @@ The basic idea of stepwise selection:
 - **Backward elimination**: Start with all predictors; remove the predictor that least worsens model fit at each step.
 - **Bidirectional stepwise**: Combine forward and backward steps.
 
-## 2.2 Example: stepwise selection for LDL
+## 2.2 Example: backward selection for LDL
 
-Show R code
+> **NOTE:**
+>
+> **Example 2.1 (Backward selection of predictors of LDL cholesterol)**
+>
+> The [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is LDL cholesterol at the first HERS visit, and there are seven [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). [Backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) starts from the model with all seven:
+>
+> Show R code
+>
+> ``` downlit
+> # Full model with all candidate predictors
+> full_model_ldl <- lm(
+>   LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
+>   data = hers_ldl
+> )
+>
+> # Backward elimination using AIC
+> step_model_ldl <- step(
+>   full_model_ldl,
+>   direction = "backward",
+>   trace = 0
+> )
+>
+> summary(step_model_ldl)
+> #> 
+> #> Call:
+> #> lm(formula = LDL ~ age + BMI + diabetes + statins + SBP, data = hers_ldl)
+> #> 
+> #> Residuals:
+> #>     Min      1Q  Median      3Q     Max 
+> #> -103.69  -24.08   -3.45   19.33  241.89 
+> #> 
+> #> Coefficients:
+> #>             Estimate Std. Error t value Pr(>|t|)    
+> #> (Intercept) 142.6424     9.2977   15.34   <2e-16 ***
+> #> age          -0.2881     0.1087   -2.65   0.0081 ** 
+> #> BMI           0.4349     0.1337    3.25   0.0012 ** 
+> #> diabetesYes  -5.3946     1.6742   -3.22   0.0013 ** 
+> #> statinsYes  -16.6397     1.4603  -11.40   <2e-16 ***
+> #> SBP           0.1232     0.0379    3.25   0.0012 ** 
+> #> ---
+> #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+> #> 
+> #> Residual standard error: 36.8 on 2741 degrees of freedom
+> #>   (5 observations deleted due to missingness)
+> #> Multiple R-squared:  0.0565, Adjusted R-squared:  0.0548 
+> #> F-statistic: 32.8 on 5 and 2741 DF,  p-value: <2e-16
+> ```
+>
+> The selected model drops hormone therapy and smoking. This LDL value is the baseline measurement of the HERS trial [\[1, p. 106\]](#ref-vittinghoff2e), so hormone therapy cannot have changed it.
 
-``` downlit
-# Full model with all candidate predictors
-full_model_ldl <- lm(
-  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
-  data = hers_ldl
-)
-
-# Backward elimination using AIC
-step_model_ldl <- step(
-  full_model_ldl,
-  direction = "backward",
-  trace = 0
-)
-
-summary(step_model_ldl)
-#> 
-#> Call:
-#> lm(formula = LDL ~ age + BMI + diabetes + statins + SBP, data = hers_ldl)
-#> 
-#> Residuals:
-#>     Min      1Q  Median      3Q     Max 
-#> -103.69  -24.08   -3.45   19.33  241.89 
-#> 
-#> Coefficients:
-#>             Estimate Std. Error t value Pr(>|t|)    
-#> (Intercept) 142.6424     9.2977   15.34   <2e-16 ***
-#> age          -0.2881     0.1087   -2.65   0.0081 ** 
-#> BMI           0.4349     0.1337    3.25   0.0012 ** 
-#> diabetesYes  -5.3946     1.6742   -3.22   0.0013 ** 
-#> statinsYes  -16.6397     1.4603  -11.40   <2e-16 ***
-#> SBP           0.1232     0.0379    3.25   0.0012 ** 
-#> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-#> 
-#> Residual standard error: 36.8 on 2741 degrees of freedom
-#>   (5 observations deleted due to missingness)
-#> Multiple R-squared:  0.0565, Adjusted R-squared:  0.0548 
-#> F-statistic: 32.8 on 5 and 2741 DF,  p-value: <2e-16
-```
+> **NOTE:**
+>
+> **Example 2.2 (Backward selection gives different models in different bootstrap samples)**
+>
+> [Predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) selection can change when a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) are added or removed. Repeating the selection in [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) shows how much the selected model changes [\[1, p. 426\]](#ref-vittinghoff2e).
+>
+> Here the selection of [Example 2.1](#exm-stepwise-ldl) is repeated in many bootstrap samples:
+>
+> Show R code
+>
+> ``` downlit
+> hers_ldl_candidates <- hers_ldl |>
+>   dplyr::select(LDL, HT, age, BMI, diabetes, smoking, statins, SBP) |>
+>   tidyr::drop_na()
+>
+> select_in_bootstrap_sample <- function(sample_number) {
+>   bootstrap_sample <- hers_ldl_candidates |>
+>     dplyr::slice_sample(prop = 1, replace = TRUE)
+>   lm(LDL ~ ., data = bootstrap_sample) |>
+>     step(direction = "backward", trace = 0) |>
+>     terms() |>
+>     attr("term.labels")
+> }
+>
+> # the samples are random, so fix them
+> set.seed(204)
+> n_bootstrap <- 200
+> bootstrap_selections <- seq_len(n_bootstrap) |>
+>   purrr::map(select_in_bootstrap_sample)
+> bootstrap_models <- bootstrap_selections |>
+>   purrr::map_chr(paste, collapse = " + ")
+> dplyr::n_distinct(bootstrap_models)
+> #> [1] 20
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > selection_frequency <- bootstrap_selections |>
+> >   purrr::list_c() |>
+> >   tibble::as_tibble_col("predictor") |>
+> >   dplyr::count(predictor, sort = TRUE) |>
+> >   dplyr::mutate(percent = 100 * n / n_bootstrap)
+> >
+> > step_model_label <- step_model_ldl |>
+> >   terms() |>
+> >   attr("term.labels") |>
+> >   paste(collapse = " + ")
+> > is_same_model <- bootstrap_models == step_model_label
+> > percent_same_model <- 100 * mean(is_same_model)
+> > model_counts <- table(bootstrap_models)
+> > stopifnot(sum(is_same_model) == max(model_counts))
+> > percent_smoking <- selection_frequency |>
+> >   dplyr::filter(predictor == "smoking") |>
+> >   dplyr::pull(percent)
+> > percent_statins <- selection_frequency |>
+> >   dplyr::filter(predictor == "statins") |>
+> >   dplyr::pull(percent)
+> > stopifnot(percent_statins == 100)
+> >
+> > frequency_headings <- c("Predictor", "Samples", "Percent")
+> > selection_frequency |>
+> >   knitr::kable(digits = 1, col.names = frequency_headings)
+> > ```
+> >
+> > | Predictor | Samples | Percent |
+> > |:----------|--------:|--------:|
+> > | statins   |     200 |   100.0 |
+> > | BMI       |     196 |    98.0 |
+> > | SBP       |     192 |    96.0 |
+> > | diabetes  |     189 |    94.5 |
+> > | age       |     165 |    82.5 |
+> > | smoking   |      76 |    38.0 |
+> > | HT        |      17 |     8.5 |
+> >
+> > Table 2.1: Number of [bootstrap samples](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample), out of 200, in which [backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) keeps each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) of LDL cholesterol.
+>
+> The 200 bootstrap samples lead to 20 different models. The model that [Example 2.1](#exm-stepwise-ldl) selects is the most common one, but it appears in only 45% of the bootstrap samples. [Table 2.1](#tbl-backward-selection-frequency) shows which choices are stable. Statins are selected in every bootstrap sample. Smoking, which [Example 2.1](#exm-stepwise-ldl) drops, is selected in 38% of the bootstrap samples.
 
 # 3 Criterion-based selection
 
@@ -1171,7 +1260,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >
 > **Example 4.2 (The penalty that removes every predictor of LDL)**
 >
-> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+> [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 >
 > $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \tag{4.10}$$
@@ -1219,7 +1308,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > >
 > > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
 >
-> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
 
 ## 4.4 Leave-one-out error of a penalized fit
 

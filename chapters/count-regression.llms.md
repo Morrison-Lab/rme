@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 18:49:39 (UTC)
+Last modified: 2026-12-31: 20:18:46 (UTC)
 
 # Acknowledgements
 
@@ -850,6 +850,8 @@ In [Equation 3.1](#eq-needles-pois-model):
 - Each other $x$ is an [indicator variable](https://morrison-lab.github.io/sds/data.html#def-indicator-variable): it is 1 if the participant is in the named group, and 0 otherwise.
 - $x_{\text{AA}}$, $x_{\text{Hispanic}}$, and $x_{\text{Other}}$ are 0 for White participants, who are the [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level).
 
+Of these 127 participants, the fit uses the 109 who are [complete cases](../chapters/incomplete-data.llms.md#def-complete-case) for these variables. The other 18 have a missing value, most often for HIV status. Two of the missing HIV values are coded `2` in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The data dictionary doesn’t explain that code, so we treat it as missing.
+
 ------------------------------------------------------------------------
 
 [Table 3.5](#tbl-needles-pois) gives the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
@@ -945,35 +947,50 @@ pred_grid$upper <- exp(pred_link$fit + 1.96 * pred_link$se.fit)
 
 ## 3.4 Interpreting the coefficients
 
-For a Poisson model with a log link, exponentiating a coefficient turns it into a *ratio of expected counts* (an **incidence rate ratio**, IRR, in Vittinghoff et al. [\[2\]](#ref-vittinghoff2e)’s terminology): ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is the multiplicative change in the expected number of shared syringes per one-unit increase in $x_j$, holding the other covariates fixed. Our **focal estimate is the IRR for homelessness**; the remaining coefficients are adjustments for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), not effects of separate interest. Because we do not condition on the [mediator](../chapters/causal-inference.llms.md#def-mediator) `nivdu`, the homelessness IRR is a *total* effect. The fitted ratios are reported in [Table 3.5](#tbl-needles-pois).
+For a [Poisson regression model](#def-poisson-reg), [Theorem 2.1](#thm-poisson-rate-ratio) turns each [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) into a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [expected counts](https://morrison-lab.github.io/pds/expectation.html#def-expectation). Vittinghoff et al. [\[2\]](#ref-vittinghoff2e) calls this ratio an [incidence rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) (IRR). ${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}}$ is the ratio for two participants who [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) one unit in $x_j$ and have the same values of the other [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
+
+The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that matters most here is the ratio for homelessness. The other coefficients adjust for [confounding](../chapters/causal-inference.llms.md#def-confounding-obs), and their ratios are not effects of separate interest. The model leaves out the [mediator](../chapters/causal-inference.llms.md#def-mediator) `nivdu`, so the ratio for homelessness describes the whole effect of homelessness, including the part that acts through how often a person injects.
 
 Show R code
 
 ``` downlit
-irr <- exp(coef(glm1))
+irr <- coef(glm1) |> exp()
+round(irr, 3)
+#>                 (Intercept)            homelesshomeless 
+#>                       3.690                       6.044 
+#>                         age                        sexF 
+#>                       0.957                       2.419 
+#>                      ethnAA                ethnHispanic 
+#>                       2.592                       1.782 
+#>                   ethnOther polydrugmultiple drugs used 
+#>                       1.037                       0.187 
+#>                 hivstatHIV+                 sexabuseyes 
+#>                       0.113                       0.229 
+#>                      hplsns 
+#>                       0.969
+glm1_crude <- update(glm1, . ~ homeless, data = glm1$model)
+irr_crude <- coef(glm1_crude) |> exp()
+round(irr_crude, 3)
+#>      (Intercept) homelesshomeless 
+#>            1.000            3.074
 ```
 
-**Baseline (intercept).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_0\right\}\mathclose{}} = 3.69$ is the expected count of shared syringes for the reference participant (male, not homeless, White, one drug used, HIV-negative, no sexual-abuse history, hopelessness score 0), extrapolated to age 0. Age 0 is outside the data, so the intercept is a mathematical anchor rather than a directly interpretable quantity.
+**Homelessness.** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{homeless}}\right\}\mathclose{}} = 6.04$: the [expected number](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of shared syringes is about 6 times as high for homeless participants as for participants who are not homeless. Without the other covariates, Vittinghoff et al. [\[2, Table 8.2, p. 318\]](#ref-vittinghoff2e) reports a ratio of about 3.3 from 121 participants. For the 109 participants in our fit, the ratio without the other covariates is 3.1. So the adjustment, not the smaller [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), accounts for the larger ratio.
 
-**Age.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{age}}\right\}\mathclose{}} = 0.957$ per year: essentially no association between age and the expected count.
+The other [estimated ratios](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are:
 
-**Sex.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexF}}\right\}\mathclose{}} = 2.42$: women’s expected count of shared syringes is about 2.42 times men’s, adjusting for the other covariates.
-
-**Homelessness (the focal exposure).** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{homeless}}\right\}\mathclose{}} = 6.04$: homeless participants share syringes about 6.04 times as often as the non-homeless, adjusting for the other covariates. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) reports an *unadjusted* IRR of about 3.3 for homelessness in a single-predictor model; adjusting for the confounder-proxies here moves the estimate to about 6.
-
-**Multiple-drug use.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{polydrug}}\right\}\mathclose{}} = 0.19$: multiple-drug users have a *lower* expected count than single-drug users, though only 19 participants used multiple drugs, so this estimate is imprecise.
-
-**HIV serostatus.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hivstatHIV+}}\right\}\mathclose{}} = 0.11$: HIV-positive participants have a lower expected count of shared syringes than HIV-negative participants, adjusting for the other covariates. Only 8 participants are HIV+ in this sample, so this estimate is imprecise.
-
-**Ethnicity.** The `ethn` coefficients compare each retained group to the White reference (small groups were lumped into “Other”); they adjust for any confounding of the homelessness effect by ethnicity but are not of separate interest.
-
-**Sexual-abuse history.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{sexabuse}}\right\}\mathclose{}} = 0.23$: participants with a history of sexual abuse share syringes about 0.23 times as often as those without, adjusting for the other covariates.
-
-**Hopelessness.** ${\operatorname{exp}\mathopen{}\left\{\hat\beta_{\text{hplsns}}\right\}\mathclose{}} = 0.97$ per point: each one-point increase in the hopelessness score multiplies the expected count by 0.97, adjusting for the other covariates.
+- **[Intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept):** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{0}\right\}\mathclose{}} = 3.69$ is the expected count for a reference participant at age 0. A reference participant is male, not homeless, White, and HIV-negative, used one drug, has no history of sexual abuse, and has a hopelessness score of 0. The youngest participant in the fit is 19 years old, so this value has no direct interpretation.
+- **Age:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{age}}\right\}\mathclose{}} = 0.957$ per year, so the expected count is about 4% [lower](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) for each additional year of age. Over 10 years, the ratio is ${\operatorname{exp}\mathopen{}\left\{10 \, \hat{\beta}_{\text{age}}\right\}\mathclose{}} = 0.65$. [Figure 3.4](#fig-needles-pois) shows the decline.
+- **Female sex:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{sexF}}\right\}\mathclose{}} = 2.42$, so women’s expected count is about 2.4 times men’s.
+- **Multiple-drug use:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{polydrug}}\right\}\mathclose{}} = 0.19$, so the expected count is lower for multiple-drug users than for single-drug users. Only 19 participants used multiple drugs, so this estimate is imprecise.
+- **HIV status:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{hivstatHIV+}}\right\}\mathclose{}} = 0.11$, so the expected count is lower for HIV-positive participants than for HIV-negative participants. Only 8 participants are HIV-positive, so this estimate is imprecise.
+- **Ethnicity:** each ethnicity coefficient compares one group with White participants. Groups with fewer than 5 participants are combined as “Other”.
+- **History of sexual abuse:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{sexabuse}}\right\}\mathclose{}} = 0.23$, so the expected count is lower for participants with this history than for participants without it.
+- **Hopelessness:** ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{\text{hplsns}}\right\}\mathclose{}} = 0.97$ per unit, so the expected count is about 3% lower for each additional unit of the hopelessness score.
 
 > **WARNING:**
 >
-> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
+> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) model for this example.
 
 # 4 Inference for count regression models
 
@@ -1733,7 +1750,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100.](count-regression_files/figure-revealjs/unnamed-chunk-18-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-18-1.png "Figure 5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios.")
+> > [![Death rate per 100,000 person-years against five age groups, on a logarithmic scale, with one line for smokers and one for non-smokers. Both lines rise steeply. The smokers' line starts far above, at about 61 against 11 at ages 35 to 44. The gap closes with age, and at ages 75 to 84 the smokers' rate, about 1,900, is slightly below the non-smokers' rate, about 2,100.](count-regression_files/figure-revealjs/unnamed-chunk-17-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-17-1.png "Figure 5.1: Coronary death rates by age and smoking. The vertical axis is logarithmic, so equal vertical gaps are equal rate ratios.")
 > >
 > > Figure 5.1: Coronary death [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) by age and smoking. The vertical axis is [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log), so equal vertical gaps are equal [rate ratios](#def-rate-ratio-patterns).
 
@@ -1827,7 +1844,7 @@ $$\begin{aligned}
 > >   labs(x = "Ratio, smokers against non-smokers", y = NULL)
 > > ```
 > >
-> > [![Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4.](count-regression_files/figure-revealjs/unnamed-chunk-22-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-22-1.png "Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers")
+> > [![Three points on a logarithmic scale. The ratio of the numbers of deaths is about 6.2. The rate ratio is about 1.7, and the age-adjusted rate ratio is about 1.4.](count-regression_files/figure-revealjs/unnamed-chunk-21-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-21-1.png "Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers")
 > >
 > > Figure 5.2: Three comparisons of coronary deaths between smokers and non-smokers
 
@@ -2008,7 +2025,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-revealjs/unnamed-chunk-28-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-28-1.png "Figure 5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 5.3, with 95% confidence intervals, and observed in Table 5.1")
+> > [![Rate ratio for smokers against non-smokers at five age groups, on a logarithmic scale. The fitted rate ratios fall along a straight line from about 3.1 at ages 35 to 44 to about 0.9 at ages 75 to 84, and the confidence intervals cross a dashed line at 1 in the oldest two groups. The observed ratios follow the line, except in the youngest group, where the observed ratio is about 5.7.](count-regression_files/figure-revealjs/unnamed-chunk-27-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 5.3: Rate ratio for smokers against non-smokers by age: fitted by the model in Equation 5.3, with 95% confidence intervals, and observed in Table 5.1")
 > >
 > > Figure 5.3: [Rate ratio](#def-rate-ratio-patterns) for smokers against non-smokers by age: [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by the model in [Equation 5.3](#eq-doctors-interaction), with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval), and observed in [Table 5.1](#tbl-doctors-rates)
 
@@ -2161,7 +2178,7 @@ $$\begin{aligned}
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray.](count-regression_files/figure-revealjs/unnamed-chunk-31-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-31-1.png "Figure 5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate")
+> > [![Bar chart of the binomial probability of each possible number of smokers' deaths from 0 to 34, if smokers and non-smokers have the same event rate. The bars peak at 25 deaths. Bars at 32 or more and at 17 or fewer are red, because those counts are no more probable than the observed 32. The other bars are gray.](count-regression_files/figure-revealjs/unnamed-chunk-30-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-30-1.png "Figure 5.4: Probability of each number of smokers’ deaths, if both groups have the same event rate")
 > >
 > > Figure 5.4: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each number of smokers’ deaths, if both groups have the same [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate)
 >
@@ -2522,7 +2539,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3.](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png "Figure 6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5")
+> > [![Two sets of points against the observed count from 0 to 10, for a fitted mean of 2.5. The Pearson residuals lie on a straight line from -1.6 at a count of 0 to 4.7 at a count of 10. The deviance residuals lie below it, from -2.2 at 0 to 3.6 at 10. The two are both near zero for counts of 2 and 3.](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-35-1.png "Figure 6.3: Pearson residuals and deviance residuals of a Poisson observation with fitted value 2.5")
 > >
 > > Figure 6.3: [Pearson residuals](#def-pois-pearson-residual) and [deviance residuals](#thm-pois-deviance-residual) of a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) 2.5
 
@@ -2540,7 +2557,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > > autoplot(glm1)
 > > ```
 > >
-> > [![Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7.](count-regression_files/figure-revealjs/unnamed-chunk-37-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-37-1.png "Figure 6.4: Diagnostic plots for the Poisson regression model of needle sharing")
+> > [![Four panels. In the residuals against fitted panel, most points lie on a smooth curve that falls from 0 to about -6 as the predicted value rises, and a few points lie far above it, up to about 12. The normal Q-Q panel bends far above the line at the right end. The scale-location panel rises from left to right. In the residuals against leverage panel, four points have standardized Pearson residuals above 15, and one point has a leverage near 0.7.](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-36-1.png "Figure 6.4: Diagnostic plots for the Poisson regression model of needle sharing")
 > >
 > > Figure 6.4: Diagnostic plots for the [Poisson regression model](#def-poisson-reg) of needle sharing
 >
@@ -2685,7 +2702,7 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > >   theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1.](count-regression_files/figure-revealjs/unnamed-chunk-42-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-42-1.png "Figure 6.5: Pearson residuals of two models of the British doctors data")
+> > [![Pearson residuals by age group, in one panel for each model, with separate symbols for smokers and non-smokers. In the panel for one rate ratio, the non-smokers' residuals rise from about -1.8 at ages 35 to 44 to about 2.0 at ages 75 to 84, and the smokers' residuals fall from about 0.9 to -0.9. In the panel where the rate ratio depends on age, all residuals are between -1 and 1.](count-regression_files/figure-revealjs/unnamed-chunk-41-1.png)](count-regression_files/figure-revealjs/unnamed-chunk-41-1.png "Figure 6.5: Pearson residuals of two models of the British doctors data")
 > >
 > > Figure 6.5: [Pearson residuals](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) of two models of the British doctors [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set)
 
