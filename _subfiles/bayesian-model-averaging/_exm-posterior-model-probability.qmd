@@ -31,7 +31,8 @@ We compare two models:
 - *Model $M_1$* fixes the success probability at 0.5.
 - *Model $M_2$* gives the success probability a [uniform prior](@sds:def-flat-prior).
 
-Model $M_1$ has no unknown [parameter](@sds:def-population-parameter), so its [marginal likelihood](@sds:def-marginal-likelihood) is the [likelihood](@sds:def-lik) of 0.5.
+Model $M_1$ has no unknown [parameter](@sds:def-population-parameter),
+so its [marginal likelihood](@sds:def-marginal-likelihood) is the [likelihood](@sds:def-lik) of 0.5.
 The marginal likelihood of $M_2$ is the average of the likelihood over the [prior](@sds:def-prior),
 which is a value of the [Beta function](@pds:def-beta-function):
 
@@ -82,7 +83,8 @@ stopifnot(
 )
 ```
 
-The equal prior probabilities cancel, so the marginal likelihoods alone set the [posterior probabilities](#def-posterior-model-probability).
+The equal prior probabilities cancel,
+so the marginal likelihoods alone set the [posterior probabilities](#def-posterior-model-probability).
 Model $M_1$ ends slightly ahead, at `r sprintf("%.3f", fixed_probability)`.
 @fig-two-models shows the reason.
 The likelihood near the [observed](@pds:def-realization) share of successes is much larger than at 0.5.
@@ -135,7 +137,8 @@ likelihood_curve |>
 
 The [likelihood](@sds:def-lik) of each success [probability](@pds:def-probability), divided by the likelihood of 0.5.
 The dot is model $M_1$.
-The dashed line is the average height of the curve, which is model $M_2$.
+The dashed line is the average height of the curve,
+which is model $M_2$.
 
 :::
 

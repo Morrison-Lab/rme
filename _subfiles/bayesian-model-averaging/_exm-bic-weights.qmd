@@ -6,7 +6,8 @@
 The `carbohydrate` [data set](@sds:def-data-set) records 20 men with diabetes [@dobson4e, {Section 6.3.1, Table 6.3}].
 The [outcome](#def-outcome) is the percentage of their calories that came from complex carbohydrates.
 The three [covariates](@sds:def-covariate) are age, body weight relative to the ideal, and the percentage of calories from protein.
-Each covariate can be in the model or not, which makes eight [linear models](#def-lm-general-form).
+Each covariate can be in the model or not,
+which makes eight [linear models](#def-lm-general-form).
 
 ```{r}
 #| label: bma-models

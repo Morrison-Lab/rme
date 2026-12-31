@@ -37,9 +37,11 @@ stopifnot(
 )
 ```
 
-Each covariate starts at 0.5, because it is in four of eight equally likely models.
+Each covariate starts at 0.5,
+because it is in four of eight equally likely models.
 The [data](@sds:def-data-set) raise the [probability](@pds:def-probability) for weight and for protein.
-They reduce it for age, as @fig-inclusion shows.
+They reduce it for age,
+as @fig-inclusion shows.
 
 ::: {#fig-inclusion}
 
