@@ -9,11 +9,14 @@
 #|   With the default method, the curve falls until about age 42, rises until about age 50,
 #|   is flat until about age 55, and then rises again to about 0.85.
 #|   With REML, it is a straight line from about -0.47 to about 0.82.
+ages <- seq(39, 59, by = 0.25)
+# The smooth of age is the same whatever the other predictors are
+one_man <- wcgs[1, ]
 age_grid <- data.frame(
-  age = seq(39, 59, by = 0.25),
-  bmi = mean(wcgs$bmi),
-  chol = mean(wcgs$chol),
-  dibpat = wcgs$dibpat[1]
+  age = ages,
+  bmi = one_man$bmi,
+  chol = one_man$chol,
+  dibpat = one_man$dibpat
 )
 age_smooth <- function(fit, method) {
   smooth <- predict(
