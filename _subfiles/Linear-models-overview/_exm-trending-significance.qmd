@@ -23,14 +23,14 @@ trend_probs <- tibble::tibble(
 pct <- function(x) paste0(round(100 * x), "%")
 ```
 
-Suppose a large study [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) a [slope](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope) with a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of `r p_first`.
-We then take a second [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) of the same size and design,
+Suppose a large study [estimates](@sds:def-estimate) a [slope](@sds:def-slr-slope) with a [p-value](@sds:def-p-value) of `r p_first`.
+We then take a second [sample](@sds:def-sample) of the same size and design,
 and estimate the slope from both samples together.
 
 Call the two separate estimates $\eb_{(1)}$ and $\eb_{(2)}$.
 With large samples of the same design,
-they have about the same [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) $s$,
-so their [z-statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) are $z_1 \eqdef \eb_{(1)} / s$ and $z_2 \eqdef \eb_{(2)} / s$.
+they have about the same [standard error](@sds:def-SE) $s$,
+so their [z-statistics](@sds:def-test-statistic) are $z_1 \eqdef \eb_{(1)} / s$ and $z_2 \eqdef \eb_{(2)} / s$.
 The combined estimate is the average of the two,
 and its standard error is $s / \sqrt{2}$.
 Its z-statistic is:
@@ -55,7 +55,7 @@ z
 $$ {#eq-combined-z}
 
 The first p-value gives $z_1 = `r round(z_first, 2)`$.
-The second z-statistic is approximately [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) 1,
+The second z-statistic is approximately [Gaussian](@pds:def-normal) with [variance](@pds:def-variance) 1,
 and its mean is the true slope divided by $s$.
 
 @fig-trending-significance shows where the new p-value can land.
@@ -96,7 +96,7 @@ trend_probs |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-More [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) can move a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.08 in either direction.
-Each bar shows the chances for the p-value after doubling the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size.
+More [data](@sds:def-data-set) can move a [p-value](@sds:def-p-value) of 0.08 in either direction.
+Each bar shows the chances for the p-value after doubling the [sample](@sds:def-sample) size.
 :::
 :::

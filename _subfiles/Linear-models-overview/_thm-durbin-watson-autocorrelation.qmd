@@ -5,8 +5,8 @@
 
 The [Durbin-Watson statistic](#def-durbin-watson-diagnostic) equals
 twice one minus the [lag-1 residual autocorrelation](#def-resid-autocorrelation),
-less the share of the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss)
-that comes from the first and last [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
+less the share of the [residual sum of squares](@sds:def-rss)
+that comes from the first and last [observations](@sds:def-observation):
 
 $$
 d = 2(1 - r_1) - \frac{\resid_1^2 + \resid_\nobs^2}{\sumn{t} \resid_t^2}
@@ -19,8 +19,8 @@ With many observations that share is usually small.
 
 ::: proof
 
-Let $S \eqdef \sumn{t} \resid_t^2$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
-The [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of $d$ is:
+Let $S \eqdef \sumn{t} \resid_t^2$ [denote](@mcs:def-denotes) the [residual sum of squares](@sds:def-rss).
+The [numerator](@mds:def-numerator) of $d$ is:
 
 $$
 \ba

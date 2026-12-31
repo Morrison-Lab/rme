@@ -15,7 +15,7 @@
 Unlike the residuals-versus-fitted plot (@fig-bw_lm2-resid-vs-fitted),
 the blue line in a scale-location plot doesn't need to be near 0,
 but it should be flat.
-If the standardized residuals have a standard [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+If the standardized residuals have a standard [Gaussian distribution](@pds:def-normal),
 the line should sit near $\E{\sqrt{\abs{Z}}} \approx 0.82$,
 where $Z \sim \ndist{0,1}$:
 

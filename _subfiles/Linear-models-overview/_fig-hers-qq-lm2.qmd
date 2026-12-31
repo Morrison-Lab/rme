@@ -9,6 +9,6 @@ ggplot(hers_diag2, aes(sample = .resid)) +
   facet_wrap(~statins, labeller = label_both)
 ```
 
-[QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) of residuals for `hers_lm2` (interaction model)
+[QQ plot](@sds:def-qq-plot) of residuals for `hers_lm2` (interaction model)
 
 :::
