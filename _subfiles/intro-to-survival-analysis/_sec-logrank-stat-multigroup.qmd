@@ -32,13 +32,23 @@ SAS) returns the exact log-rank statistic.
 
 ## Approximate (Pearson-style) statistic
 
-When only $(O_g, E_g)$ are available --- e.g., from a printed summary ---
-the variance--covariance matrix can be replaced by the diagonal $E_g$
-entries to yield the classic Pearson-style approximation:
+Sometimes only $O_g$ and $E_g$ are available,
+for example from a printed summary.
+Then the [variance--covariance matrix](@pds:def-cov-vec-x) can be replaced by a [diagonal matrix](@lads:def-diagonal-matrix) with the numbers $E_g$ on its diagonal,
+which gives the classic Pearson-style approximation.
 
-$$X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.$$
+{{< slidebreak >}}
 
-This approximate statistic is what some textbooks call "the log-rank test"; it is
-approximately equal to the exact statistic.
+{{< include _subfiles/intro-to-survival-analysis/_def-approx-logrank.qmd >}}
 
-[@kleinbaum2012survival, p. 70 (approximate formula)]
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_thm-approx-logrank.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_exm-approx-logrank.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/intro-to-survival-analysis/_rem-approx-logrank-conservative.qmd >}}
