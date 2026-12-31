@@ -3,7 +3,7 @@
 As the number of draws $M$ grows,
 a [Monte Carlo estimate](#def-monte-carlo-estimate) [converges](@mds:def-convergent-sequence) to the [posterior](@sds:def-posterior) [expectation](@pds:def-expectation) that it [estimates](@sds:def-estimate),
 by the [law of large numbers](@pds:thm-wlln)
-[@dobson4e, Chapter 13, p. 288].
+[@dobson4e, {in Chapter 13, p. 288}].
 Different [functions](@mcs:def-function) $\genfn$ give different summaries of the posterior:
 
 - **Posterior mean:** take $\genfnf{\param} = \param$,

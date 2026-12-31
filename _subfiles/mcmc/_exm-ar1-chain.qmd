@@ -2,6 +2,7 @@
 
 ::: {#exm-ar1-chain}
 #### An autoregressive chain is a Markov chain
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 @fig-ar1-chain shows a [first-order autoregressive chain](#def-ar1-chain) with $\arcoef = 0.9$ and $\sigma = 1$ that starts at $\iterpoint{\param}{1} = 10$.
 

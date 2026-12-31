@@ -2,6 +2,7 @@
 
 ::: {#def-markov-chain}
 #### Markov chain
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712); pds covers chains with finitely many values, and these chains can take any parameter value -->
 
 A **Markov chain** is a [sequence](@mcs:def-sequence) of [random variables](@pds:def-random-variable) $\iterpoint{\vparam}{1}, \iterpoint{\vparam}{2}, \ldots$
 in which the next value depends on the past only through the current value.

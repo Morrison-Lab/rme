@@ -201,6 +201,8 @@ website:
           - text: "Bayesian Computation"
           - text: "Markov Chain Monte Carlo"
             href: chapters/mcmc.qmd
+          - text: "Fitting Models with JAGS (sds)"
+            href: https://morrison-lab.github.io/sds/bayesian-examples.html
           - text: "---"
           - text: "Review"
           - text: "Midterm 2 Review Session"
@@ -296,8 +298,11 @@ website:
           - chapters/additive-hazards-models.qmd
           - chapters/causal-hazard-contrasts.qmd
           - chapters/parametric-survival-models.qmd
-      - text: "Markov Chain Monte Carlo"
-        href: chapters/mcmc.qmd
+      - section: "Bayesian Computation"
+        contents:
+          - chapters/mcmc.qmd
+          - text: "Fitting Models with JAGS (sds)"
+            href: https://morrison-lab.github.io/sds/bayesian-examples.html
       - section: "Review"
         contents:
           - chapters/midterm-2-review-session.qmd

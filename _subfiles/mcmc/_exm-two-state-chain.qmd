@@ -1,11 +1,13 @@
 ::: {#exm-two-state-chain}
 #### A two-state weather chain
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 Each day is dry or wet.
 A dry day is followed by a dry day with [probability](@pds:def-probability) 0.9.
 A wet day is followed by a dry day with probability 0.5.
 The weather on earlier days changes neither probability,
 so the daily weather is a [Markov chain](#def-markov-chain).
+A chain with a fixed list of values, as here, is described by its [transition matrix](@pds:def-transition-matrix).
 @fig-two-state-chain shows a [simulation](@sds:def-simulation-study) of the chain.
 
 ::: {#fig-two-state-chain}

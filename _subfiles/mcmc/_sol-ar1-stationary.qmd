@@ -1,11 +1,12 @@
 <!-- check-literal-math-letters: ignore-file: v is the variance in the exercise, and this file introduces t where it uses it -->
 
 ::: {#sol-ar1-stationary}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 Suppose that draw $t$ of the chain satisfies $\iterpoint{\param}{t} \sim \ndist{0, v}$.
 Draw $t$ is a function of $\iterpoint{\param}{1}, \iterpoint{\noise}{2}, \ldots, \iterpoint{\noise}{t}$,
 so the next [noise](@sds:def-noise) term $\iterpoint{\noise}{t+1}$ is [independent](@pds:def-indpt) of it.
-A [linear combination](@lads:def-linear-combination) of independent [Gaussian](@pds:def-normal) [random variables](@pds:def-random-variable) is Gaussian [@CaseBerg01, Corollary 4.6.10].
+A [linear combination](@lads:def-linear-combination) of independent [Gaussian](@pds:def-normal) [random variables](@pds:def-random-variable) is Gaussian [@CaseBerg01, {Corollary 4.6.10}].
 The next draw is therefore Gaussian.
 
 Its [mean](@pds:def-expectation) follows from the [linearity of expectation](@pds:thm-linearity-expectation):

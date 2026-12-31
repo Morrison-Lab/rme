@@ -14,5 +14,5 @@ even though the draws depend on one another
 @robert2004mcsm, Section 7.2, p. 269].
 
 An [MCMC](#def-mcmc) method builds a Markov chain whose stationary distribution is the [posterior](@sds:def-posterior) $\condp{\vparam}{\vy}$
-[@gelman2013bda, Chapter 11, p. 275].
+[@gelman2013bda, {in Chapter 11, p. 275}].
 The [Monte Carlo estimates](#def-monte-carlo-estimate) then use the draws of the chain in place of [independent](@pds:def-indpt) draws.

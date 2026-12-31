@@ -7,7 +7,7 @@ $$ {#eq-posterior-normalizer}
 
 This [integral](@mds:def-riemann-integral) runs over the whole parameter space and typically has no closed form.
 Computing it numerically becomes infeasible as $\vparam$ gets longer
-[@dobson4e, Chapter 13, p. 287].
+[@dobson4e, {in Chapter 13, p. 287}].
 
 [MCMC](#def-mcmc) methods avoid the integral.
 They use the posterior only through [ratios](@mds:def-ratio) of its [density](@pds:def-pdf) at two parameter values $\vparam^*$ and $\vparam$.

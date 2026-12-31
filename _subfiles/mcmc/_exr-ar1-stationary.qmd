@@ -2,6 +2,7 @@
 
 ::: {#exr-ar1-stationary}
 #### Stationary distribution of the autoregressive chain
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 Take a [first-order autoregressive chain](#def-ar1-chain) with $\abs{\arcoef} < 1$.
 

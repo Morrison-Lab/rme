@@ -2,6 +2,7 @@
 
 ::: {#def-monte-carlo-estimate}
 #### Monte Carlo estimate
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 Let $\iterpoint{\vparam}{1}, \ldots, \iterpoint{\vparam}{M}$ be $M$ [independent](@pds:def-indpt) draws from a [posterior](@sds:def-posterior) $\condp{\vparam}{\vy}$,
 and let $\genfn$ be a function of $\vparam$.

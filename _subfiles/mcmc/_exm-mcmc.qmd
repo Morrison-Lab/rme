@@ -2,6 +2,7 @@
 
 ::: {#exm-mcmc}
 #### A sequence that converges to the standard Gaussian
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 Start at $\iterpoint{\param}{1} = 4$.
 For each $t \ge 1$, let

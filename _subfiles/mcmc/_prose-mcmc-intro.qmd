@@ -7,4 +7,4 @@ We then cannot compute the posterior's summaries either.
 The methods on this page get around this problem.
 Instead of [independent](@pds:def-indpt) draws from the posterior,
 they generate a [sequence](@mcs:def-sequence) of draws that depend on one another
-[@dobson4e, Chapter 13, p. 287].
+[@dobson4e, {in Chapter 13, p. 287}].
