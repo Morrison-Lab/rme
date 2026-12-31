@@ -125,8 +125,9 @@ A reasonable workflow:
    diagnostic.
 2. Fit a GAM with `s(x)` for every continuous predictor where
    nonlinearity is plausible.
-3. Read the EDF: if EDF $\approx 1$, the linear form is fine --- drop
-   `s()` and refit as a GLM for parsimony.
+3. Read the EDF.
+   If it is close to 1, the [fitted](@sds:def-fitted-model) smooth is nearly a straight line,
+   so drop `s()` and refit as a [GLM](#def-glm) for parsimony.
 4. If the EDF is clearly larger than 1
    and the shape of the curve matters for your question,
    report the GAM with a curve plot.

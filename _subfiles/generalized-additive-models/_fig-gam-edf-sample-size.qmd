@@ -1,0 +1,37 @@
+::: {#fig-gam-edf-sample-size}
+
+```{r}
+#| label: gam-edf-sample-size-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Four curves against x from 0 to 1.
+#|   The true mean is a parabola that falls from 0.25 to 0 at x = 0.5 and rises to 0.25.
+#|   The fit with n = 50 is a rising straight line.
+#|   The fits with n = 500 and n = 5000 follow the parabola, the last one most closely.
+x_values <- seq(0, 1, length.out = 200)
+x_grid <- data.frame(x = x_values)
+curve_of_fit <- function(fit, n) {
+  curve_name <- paste("Fitted, n =", n)
+  x_grid |>
+    dplyr::mutate(y = predict(fit, x_grid), curve = curve_name)
+}
+first_fits <- parabola_fits |>
+  dplyr::slice_head(n = 1, by = n)
+fitted_curves <- purrr::map2(first_fits$fit, first_fits$n, curve_of_fit) |>
+  purrr::list_rbind()
+true_curve <- x_grid |>
+  dplyr::mutate(y = (x - 0.5)^2, curve = "True mean")
+curve_names <- c(paste("Fitted, n =", sample_sizes), "True mean")
+dplyr::bind_rows(fitted_curves, true_curve) |>
+  dplyr::mutate(curve = factor(curve, levels = curve_names)) |>
+  ggplot() +
+  aes(x = x, y = y, color = curve, linetype = curve) +
+  geom_line(linewidth = 1) +
+  labs(x = "Predictor, x", y = "Mean outcome", color = NULL, linetype = NULL)
+```
+
+The true [mean](@pds:def-expectation) of the simulated [outcome](#def-outcome),
+and the first [fitted](@sds:def-fitted-model) smooth for each [sample size](@sds:def-sample).
+
+:::
