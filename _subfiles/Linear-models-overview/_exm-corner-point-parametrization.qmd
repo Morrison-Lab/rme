@@ -17,11 +17,14 @@ c(none = glucose_none, extra = extra_insulin, insulin = glucose_insulin)
 ```
 
 $$
-\begin{aligned}
+\ba
 \ecoef{0} + \ecoef{2}
 &\approx `r sprintf("%.1f", glucose_none)` + `r sprintf("%.1f", extra_insulin)`
-\\ &\approx `r sprintf("%.1f", glucose_insulin)` \text{ mg/dL}
-\end{aligned}
+&& \text{(substitute the estimates)}
+\\
+&\approx `r sprintf("%.1f", glucose_insulin)` \text{ mg/dL}
+&& \text{(add)}
+\ea
 $$ {#eq-exm-corner-point}
 
 @fig-corner-point-coefs shows the three [means](@pds:def-expectation).

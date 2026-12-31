@@ -22,11 +22,14 @@ $$
 &= \E{\Outvar^{\trtvar}}
 \\ &\quad \text{(definition of the potential mean)}
 \\
-&= 1 \cdot \Pr(\Outvar^{\trtvar} = 1) + 0 \cdot \Pr(\Outvar^{\trtvar} = 0)
+&= 1 \cdot \Prf{\Outvar^{\trtvar} = 1} + 0 \cdot \Prf{\Outvar^{\trtvar} = 0}
 \\ &\quad \text{(expectation of a binary variable)}
 \\
-&= \Pr(\Outvar^{\trtvar} = 1)
-\\ &\quad \text{(simplify)}
+&= \Prf{\Outvar^{\trtvar} = 1} + 0
+\\ &\quad \text{(multiply by 1 and by 0)}
+\\
+&= \Prf{\Outvar^{\trtvar} = 1}
+\\ &\quad \text{(add 0)}
 \\
 &= \potprob{\trtvar}
 \\ &\quad \text{(definition of the causal marginal risk)}
