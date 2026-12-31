@@ -55,7 +55,8 @@ summary(m_gam)
 ```
 
 The summary reports an effective degrees of freedom (EDF) for each smooth.
-A smooth whose EDF stays close to 1 has collapsed to a straight line --- the data give no evidence of curvature for that predictor --- while an EDF meaningfully above 1 signals a nonlinear effect.
+A smooth whose EDF stays close to 1 has collapsed to a straight line,
+while an EDF well above 1 tells us that the [fitted](@sds:def-fitted-model) smooth bends.
 ```{r}
 #| label: gam-example-edf
 #| include: false
@@ -74,26 +75,54 @@ and its EDF is `r sprintf("%.1f", edf_gam[["s(chol)"]])`.
 
 ## Reading the EDFs {.unnumbered}
 
-For each smooth, ask:
+The EDF says how much [flexibility](@sds:def-flexibility) the [fitted](@sds:def-fitted-model) smooth uses.
+It does not say how strongly the [outcome](#def-outcome) depends on the [predictor](#def-predictors),
+or how many times the curve bends.
 
-- **EDF $\approx 1$**: the smooth has collapsed to a straight line.
-  No evidence the relationship is nonlinear.
-  You can drop the smoother and use a linear term without loss.
-- **EDF in 2--5**: meaningfully nonlinear.
-  The fitted curve is more than just a line but doesn't have lots of bumps.
-- **EDF $> 5$**: substantially nonlinear, possibly with multiple inflections.
-  Check whether the data actually support that wiggle (look at the plot;
-  check `gam.check()`'s `k-index`).
+- **EDF close to 1:** the fitted smooth is close to a straight line,
+  so a linear term gives nearly the same fit.
+  The true relationship may still be curved,
+  because a [sample](@sds:def-sample) that is too small can hide a curve (see @exm-gam-edf-sample-size).
+- **EDF well above 1:** the fitted smooth bends.
+  Look at its plot to see the shape,
+  because the EDF of the same true curve grows with the [sample size](@sds:def-sample).
+- **EDF close to its [maximum](@mds:def-maximum), `k'`:** the [basis](@lads:def-basis) may be too small.
+  Run `gam.check()`.
+  A low [p-value](@sds:def-p-value) "may indicate that k is too low, especially if edf is close to k'" [@wood2017generalized, p. 330].
 
-If `gam.check(m_gam)` flags any smooth as having `edf` close to
-`k'`, bump `k` up:
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-gam-edf-sample-size.qmd >}}
+
+{{< slidebreak >}}
+
+In our model for coronary heart disease, each smooth has a maximum EDF of 9,
+and none of the EDFs is close to 9.
+Raising `k` from 10 to 20 for cholesterol barely changes the EDF of its smooth:
 
 ```{r}
+#| label: gam-example-larger-basis
+#| code-fold: show
 m_gam2 <- gam(
   chd ~ s(age) + s(bmi) + s(chol, k = 20) + s(sbp),
   family = binomial(),
   data = wcgs,
   method = "REML"
+)
+edf_gam2 <- summary(m_gam2)$s.table[, "edf"]
+chol_edfs <- c(
+  "k = 10" = edf_gam[["s(chol)"]],
+  "k = 20" = edf_gam2[["s(chol)"]]
+)
+round(chol_edfs, 2)
+```
+
+```{r}
+#| include: false
+edf_change <- diff(chol_edfs) |> abs()
+stopifnot(
+  "the text says that a larger basis barely changes the EDF" =
+    edf_change < 0.05
 )
 ```
 

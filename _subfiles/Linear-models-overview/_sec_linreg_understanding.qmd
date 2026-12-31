@@ -156,6 +156,10 @@ $$ {#eq-BW-lm-interact-by-sex}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/Linear-models-overview/_rem-interaction-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_notes-13.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_understanding_exr-pred-fem-interact.qmd >}}

@@ -1,0 +1,76 @@
+<!-- check-literal-math-letters: ignore-file: v is the variance in the exercise, and this file introduces t where it uses it -->
+
+::: {#sol-ar1-stationary}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Suppose that draw $t$ of the chain satisfies $\iterpoint{\param}{t} \sim \ndist{0, v}$.
+Draw $t$ is a function of $\iterpoint{\param}{1}, \iterpoint{\noise}{2}, \ldots, \iterpoint{\noise}{t}$,
+so the next [noise](@sds:def-noise) term $\iterpoint{\noise}{t+1}$ is [independent](@pds:def-indpt) of it.
+A [linear combination](@lads:def-linear-combination) of independent [Gaussian](@pds:def-normal) [random variables](@pds:def-random-variable) is Gaussian [@CaseBerg01, {Corollary 4.6.10}].
+The next draw is therefore Gaussian.
+
+Its [mean](@pds:def-expectation) follows from the [linearity of expectation](@pds:thm-linearity-expectation):
+
+$$
+\ba
+\E{\iterpoint{\param}{t+1}}
+&= \E{\arcoef \, \iterpoint{\param}{t} + \iterpoint{\noise}{t+1}}
+&& \text{(definition of the chain)}
+\\
+&= \arcoef \, \E{\iterpoint{\param}{t}} + \E{\iterpoint{\noise}{t+1}}
+&& \text{(linearity)}
+\\
+&= \arcoef \cdot 0 + 0
+&& \text{(both means are 0)}
+\\
+&= 0.
+&& \text{(compute)}
+\ea
+$$ {#eq-ar1-stationary-exr}
+
+Its [variance](@pds:def-variance) follows from two rules:
+
+- [The variances of independent variables add](@pds:cor-var-sum-indpt).
+- [A constant factor comes out of a variance squared](@pds:thm-var-lincom).
+
+$$
+\ba
+\Var{\iterpoint{\param}{t+1}}
+&= \Var{\arcoef \, \iterpoint{\param}{t} + \iterpoint{\noise}{t+1}}
+&& \text{(definition of the chain)}
+\\
+&= \Var{\arcoef \, \iterpoint{\param}{t}} + \Var{\iterpoint{\noise}{t+1}}
+&& \text{(variances add)}
+\\
+&= \arcoef^2 \, \Var{\iterpoint{\param}{t}} + \Var{\iterpoint{\noise}{t+1}}
+&& \text{(factor squared)}
+\\
+&= \arcoef^2 \, v + \sigma^2.
+&& \text{(both variances)}
+\ea
+$$ {#eq-ar1-stationary-exr-2}
+
+The [distribution](@pds:def-distribution) $\ndist{0, v}$ is [stationary](#def-stationary-distribution)
+when this variance equals $v$.
+Solve for $v$:
+
+$$
+\ba
+v &= \arcoef^2 \, v + \sigma^2
+&& \text{(equal variances)}
+\\
+v - \arcoef^2 \, v &= \sigma^2
+&& \text{(subtract $\arcoef^2 \, v$)}
+\\
+\paren{1 - \arcoef^2} \, v &= \sigma^2
+&& \text{(factor out $v$)}
+\\
+v &= \frac{\sigma^2}{1 - \arcoef^2}.
+&& \text{(divide by $1 - \arcoef^2$)}
+\ea
+$$ {#eq-ar1-stationary-exr-3}
+
+The number $1 - \arcoef^2$ is positive,
+because $\abs{\arcoef} < 1$.
+
+:::

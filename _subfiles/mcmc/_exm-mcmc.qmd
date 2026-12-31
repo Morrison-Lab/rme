@@ -1,0 +1,82 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t before it uses it -->
+
+::: {#exm-mcmc}
+#### A sequence that converges to the standard Gaussian
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Start at $\iterpoint{\param}{1} = 4$.
+For each $t \ge 1$, let
+
+$$
+\iterpoint{\param}{t+1} = 0.5 \, \iterpoint{\param}{t} + \iterpoint{\noise}{t+1},
+$$ {#eq-mcmc-halving}
+
+where the [noise](@sds:def-noise) terms $\iterpoint{\noise}{2}, \iterpoint{\noise}{3}, \ldots$ are [independent](@pds:def-indpt) draws from $\ndist{0, 0.75}$.
+Each draw depends on the draw before it.
+Its [mean](@pds:def-expectation) is half of the previous mean.
+Its [variance](@pds:def-variance) is a quarter of the previous variance, plus $0.75$.
+These two rules give
+
+$$
+\iterpoint{\param}{t} \sim \ndist{4 \cdot 0.5^{t-1}, 1 - 0.25^{t-1}}.
+$$ {#eq-mcmc-halving-dist}
+
+As $t$ grows, the mean [converges](@mds:def-convergent-sequence) to 0
+and the variance converges to 1.
+@fig-mcmc-convergence shows the [densities](@pds:def-pdf) moving to the [standard Gaussian density](@pds:def-std-normal).
+The [sequence](@mcs:def-sequence) is therefore an [MCMC](#def-mcmc) method for the [standard Gaussian distribution](@pds:def-std-normal).
+
+::: {#fig-mcmc-convergence}
+
+```{r}
+#| label: mcmc-convergence
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Four bell-shaped density curves and a dashed standard Gaussian curve.
+#|   The curve for draw 2 is centered at 2, the one for draw 3 at 1, and the
+#|   one for draw 5 at 0.25. The curve for draw 9 lies on the dashed curve.
+shown_draws <- c(2, 3, 5, 9)
+value_grid <- seq(-4, 6, by = 0.02)
+value_label <- "Value of the parameter"
+draw_label <- "Draw number"
+density_label <- "Density"
+draw_densities <- tidyr::expand_grid(
+  draw = shown_draws,
+  value = value_grid
+) |>
+  dplyr::mutate(
+    center = 4 * 0.5^(draw - 1),
+    spread = sqrt(1 - 0.25^(draw - 1)),
+    density = stats::dnorm(
+      x = value,
+      mean = center,
+      sd = spread
+    ),
+    draw = factor(draw)
+  )
+draw_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value,
+    y = density
+  ) +
+  ggplot2::geom_line(ggplot2::aes(colour = draw)) +
+  ggplot2::stat_function(
+    fun = stats::dnorm,
+    linetype = "dashed"
+  ) +
+  ggplot2::labs(
+    x = value_label,
+    y = density_label,
+    colour = draw_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [densities](@pds:def-pdf) of draws 2, 3, 5, and 9 of the [sequence](@mcs:def-sequence) that starts at 4.
+The dashed curve is the [standard Gaussian density](@pds:def-std-normal).
+
+:::
+
+:::

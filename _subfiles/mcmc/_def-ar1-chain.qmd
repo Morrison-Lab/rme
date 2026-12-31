@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t where it uses it -->
+
+::: {#def-ar1-chain}
+#### First-order autoregressive chain
+
+Let $\arcoef$ and $\sigma > 0$ be [constants](@mcs:def-constant).
+Let the [noise](@sds:def-noise) terms $\iterpoint{\noise}{2}, \iterpoint{\noise}{3}, \ldots$ be [independent](@pds:def-indpt) draws from $\ndist{0, \sigma^2}$,
+and let the starting value $\iterpoint{\param}{1}$ be independent of them.
+The **first-order autoregressive chain** with these constants is the [sequence](@mcs:def-sequence) in which, for each $t \ge 1$,
+
+$$
+\iterpoint{\param}{t+1} \eqdef \arcoef \, \iterpoint{\param}{t} + \iterpoint{\noise}{t+1}.
+$$ {#eq-ar1-chain-exm}
+
+:::
