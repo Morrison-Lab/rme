@@ -11,6 +11,6 @@ Family | Default [link](#def-link-function) | Other links
 `quasibinomial` | `logit` | `probit`, `cauchit`, `log`, `cloglog`, `identity`
 `quasipoisson` | `log` | `identity`, `sqrt`
 
-Families available in R's `glm()`, and the links that each one lists by name, in R 4.6.2
+Families available in R's `glm()`, and the links that each one lists by name, in R 4.6
 
 :::

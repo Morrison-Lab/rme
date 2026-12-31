@@ -11,7 +11,7 @@
 * [Poisson](@pds:def-poisson)
 * [Exponential](@pds:def-exponential)
 * [Gamma](@pds:def-gamma)
-* [Negative binomial](@pds:def-nb), when its own dispersion parameter is known <!-- check-forward-crossrefs: allow: the negative binomial's own parameter, which @pds:def-nb defines --> <!-- check-term-links: allow: the negative binomial's own parameter, which the linked definition covers, not the one of an exponential dispersion family -->
+* [Negative binomial](@pds:def-nb), when its [overdispersion parameter](@pds:def-nb) is known
 
 {{< slidebreak >}}
 

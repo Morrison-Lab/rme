@@ -70,11 +70,11 @@ it cannot be applied directly to binary outcomes or to count outcomes that can e
 
 {{< slidebreak >}}
 
-@tbl-glm-families lists the outcome families available in R's `glm()` function,
-together with its default link and the other links that it lists by name.
-A family also accepts the quoted name of any other link in the table,
+@tbl-glm-families lists the outcome families available in R's `glm()` function.
+For each family, it gives the default link and the other links that the family lists by name.
+Each family also accepts the quoted name of any other link in @tbl-glm-links,
 as in `poisson(link = "inverse")`.
-@tbl-glm-links defines each link function.
+That second table defines each link function.
 
 {{< include _subfiles/glms/_tbl-glm-families.qmd >}}
 
