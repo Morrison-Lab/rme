@@ -7,8 +7,8 @@ With $D_i$, $d_i$, and $S_i$ as in [Breslow's partial likelihood](#def-breslow-t
 $$
 \Lik^*_{\text{Efron}}(\vb) \eqdef
 \prodto{i}{K}
-\frac{\prodover{j \in D_i} \red{\hazfactor(\vx_j)}}
-{\prodto{m}{d_i} \paren{\red{S_i} - \frac{m-1}{d_i} \sum_{k \in D_i} \red{\hazfactor(\vx_k)}}}
+\frac{\prodover{j \in D_i} \red{\hazfactorf{\vx_j}}}
+{\prodto{m}{d_i} \paren{\red{S_i} - \frac{m-1}{d_i} \sumover{k \in D_i} \red{\hazfactorf{\vx_k}}}}
 $$ {#eq-efron-ties}
 
 :::

@@ -9,7 +9,7 @@ weighted by their [risk scores](#def-risk-score)
 [@wiktionary_covariate; @wiktionary_mean]:
 
 $$
-\underbrace{\samplemean{\vx}{i}}_{p \times 1} \eqdef
-\frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\hazfactor(\vx_k)} \dims{\vx_k}{p \times 1}
+\dims{\samplemean{\vx}{i}}{p \times 1} \eqdef
+\frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \dims{\vx_k}{p \times 1}
 $$ {#eq-ph-risk-set-mean}
 :::

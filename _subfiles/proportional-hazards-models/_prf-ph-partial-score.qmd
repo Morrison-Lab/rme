@@ -1,22 +1,28 @@
 :::{.proof}
 
-First [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one [risk-set score total](#def-ph-risk-set-score):
+First, we [differentiate](@mds:def-derivative) the [logarithm](@mds:def-natural-log) of one [risk-set score total](#def-ph-risk-set-score):
 
 $$
 \ba
 \deriv{\vb} \logf{\red{S_i}}
 &= \frac{1}{\red{S_i}} \deriv{\vb} \red{S_i}
 \\ &\quad \text{(chain rule)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \deriv{\vb} \red{\expf{\tprod{\vx_k}{\vb}}}
-\\ &\quad \text{(definitions of } S_i \text{ and of the risk score)}
-\\ &= \frac{1}{\red{S_i}} \sum_{k \in R(t_i)} \red{\expf{\tprod{\vx_k}{\vb}}} \vx_k
+\\ &= \frac{1}{\red{S_i}} \deriv{\vb} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
+\\ &\quad \text{(definition of } S_i \text{)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \deriv{\vb} \red{\hazfactorf{\vx_k}}
+\\ &\quad \text{(derivative of a sum)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \deriv{\vb} \red{\expf{\tprod{\vx_k}{\vb}}}
+\\ &\quad \text{(definition of the risk score)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\expf{\tprod{\vx_k}{\vb}}} \vx_k
 \\ &\quad \text{(chain rule)}
+\\ &= \frac{1}{\red{S_i}} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}} \vx_k
+\\ &\quad \text{(definition of the risk score)}
 \\ &= \samplemean{\vx}{i}
 \\ &\quad \text{(definition of the risk-set covariate mean)}
 \ea
 $$ {#eq-ph-deriv-log-total}
 
-Then differentiate @eq-ph-partial-loglik term by term:
+Next, we differentiate @eq-ph-partial-loglik term by term:
 
 $$
 \ba
