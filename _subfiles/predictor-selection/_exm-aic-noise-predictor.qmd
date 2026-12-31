@@ -46,8 +46,8 @@ as @cor-aic-increase says.
 In the other `r round(100 * (1 - share_raised))`%,
 AIC preferred the model with the simulated predictor.
 
-Therefore, a [larger model](@sds:def-nested-regression-models) whose AIC is less than 2 units higher
-does not show that its added predictor matters:
-a predictor that is unrelated to the [outcome](#def-outcome) usually raises AIC by less than 2 units too.
+Therefore, an AIC that is less than 2 units higher
+does not show that the added predictor of a [larger model](@sds:def-nested-regression-models) matters:
+a predictor that is unrelated to the [outcome](#def-outcome) had the same effect in `r round(100 * share_raised)`% of the repetitions.
 
 ::::
