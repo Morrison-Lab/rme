@@ -1,0 +1,43 @@
+:::{#exm-sum-to-zero-means}
+#### In HERS, the sum-to-zero intercept term is not the average glucose of all the women
+
+<!-- no-figure: the example compares single numbers from two fits, which the code prints -->
+
+We compare the [intercept term](@mds:def-intercept) of the [sum-to-zero](#def-sum-to-zero-parametrization) [fit](@sds:def-fitted-model)
+with two [averages](@sds:def-sample-mean):
+
+```{r}
+#| label: sum-to-zero-averages
+#| code-fold: show
+level_means <- coef(hers_dm_lm2_no_int)
+average_of_means <- mean(level_means)
+sample_average <- mean(hers_dm$glucose)
+c(
+  intercept = sum_coefs[["(Intercept)"]],
+  average_of_means = average_of_means,
+  sample_average = sample_average
+)
+```
+
+As @thm-sum-to-zero-intercept says,
+the intercept term is the average of the three [estimated](@sds:def-estimate) [means](@pds:def-expectation).
+It is not the average glucose of all the women,
+because the three groups have different sizes.
+
+@cor-sum-to-zero-coefficient says
+that the [coefficient](#def-linear-predictor) of "insulin" is the estimated mean for insulin minus the average of the three means:
+
+```{r}
+#| label: sum-to-zero-insulin
+#| code-fold: show
+mean_insulin <- level_means[["treatmentinsulin"]]
+c(
+  coefficient = coef_insulin,
+  difference = mean_insulin - average_of_means
+)
+```
+
+The women who take insulin have an estimated mean glucose
+that is `r round(coef_insulin, 1)` mg/dL above the average of the three means.
+
+:::

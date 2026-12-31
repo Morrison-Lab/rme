@@ -1,0 +1,45 @@
+:::{#thm-sum-to-zero-intercept}
+#### The intercept term in the sum-to-zero parametrization is the average of the level means
+
+Let $\Predvar$ be a [categorical predictor](@sds:def-categorical-var) with [levels](@sds:def-categorical-var) $1, \ldots, K$,
+in the [sum-to-zero parametrization](#def-sum-to-zero-parametrization).
+Let $\mean_k \eqdef \condE{\Outvar}{\Predvar = k}$ be the mean [outcome](#def-outcome) at level $k$.
+
+The [intercept term](@mds:def-intercept) is the average of the $K$ level [means](@pds:def-expectation),
+with equal weights:
+
+$$
+\coef{0} = \avgto{k}{K} \mean_k
+$$ {#eq-sum-to-zero-intercept}
+
+<!-- check-example-placement: allow: the example after the corollary uses both results -->
+
+:::
+
+::: proof
+
+First, we [sum](@mds:def-summation) the [means](@pds:def-expectation) at the $K$ [levels](@sds:def-categorical-var):
+
+$$
+\ba
+\sumto{k}{K} \mean_k
+&= \sumtof{k}{K}{\coef{0} + \coef{k}}
+&& \text{(definition of the parametrization)}
+\\
+&= \sumto{k}{K} \coef{0} + \sumto{k}{K} \coef{k}
+&& \text{(split the sum)}
+\\
+&= K \coef{0} + \sumto{k}{K} \coef{k}
+&& \text{(add } K \text{ copies of } \coef{0} \text{)}
+\\
+&= K \coef{0} + 0
+&& \text{(the level coefficients sum to 0)}
+\\
+&= K \coef{0}
+&& \text{(add 0)}
+\ea
+$$ {#eq-sum-to-zero-intercept-proof}
+
+Finally, we divide both sides by $K$.
+
+:::

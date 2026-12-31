@@ -1,0 +1,20 @@
+:::{#def-sum-to-zero-parametrization}
+#### Sum-to-zero parametrization
+
+<!-- wiktionary-link: no-entry: sum-to-zero parametrization -->
+The **sum-to-zero parametrization**
+of a [categorical predictor](@sds:def-categorical-var) $\Predvar$ with levels $1, \ldots, K$
+is a [regression model](#def-regression-model) with an [intercept term](@mds:def-intercept),
+one [coefficient](#def-linear-predictor) for each level,
+and the restriction
+that the $K$ level coefficients [sum](@mds:def-summation) to 0
+[@dobson4e, pp. 43, 122]:
+
+$$
+\condE{\Outvar}{\Predvar = k}
+= \coef{0} + \coef{k},
+\quad \text{with} \quad
+\sumto{j}{K} \coef{j} = 0
+$$ {#eq-sum-to-zero-parametrization}
+
+:::
