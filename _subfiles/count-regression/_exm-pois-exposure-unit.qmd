@@ -1,0 +1,44 @@
+:::{#exm-pois-exposure-unit}
+#### Coronary deaths per 100,000 person-years
+
+<!-- no-figure: the example compares two columns of numbers, which its table shows -->
+
+In @exm-doctors-offset, the unit of [exposure](@pds:def-exposure) is one [person-year](@mds:def-person-years).
+We fit the age-adjusted model again,
+with 100,000 person-years as the unit:
+
+```{r}
+#| code-fold: show
+doctors_per_100k <- glm(
+  deaths ~ smoking + age_group + offset(log(personyears / 100000)),
+  family = stats::poisson,
+  data = doctors
+)
+stopifnot(doctors_per_100k$converged)
+coef(doctors_per_100k)
+```
+
+{{< include _subfiles/count-regression/_tbl-pois-exposure-unit.qmd >}}
+
+```{r}
+#| include: false
+unit_intercepts <- c(
+  coef(doctors_adjusted)[["(Intercept)"]],
+  coef(doctors_per_100k)[["(Intercept)"]]
+)
+```
+
+In @tbl-pois-exposure-unit, only the [intercept term](@mds:def-intercept-term) changes,
+as @thm-pois-exposure-unit says.
+It increases by $\logf{100{,}000} \approx `r sprintf("%.2f", log(100000))`$.
+
+The new intercept term is easier to read.
+Its [exponential](@mds:def-exponential-function) is the [estimated](@sds:def-estimate) [rate](@pds:def-event-rate) for non-smokers in the youngest age group:
+`r sprintf("%.0f", exp(unit_intercepts[2]))` deaths per 100,000 person-years,
+instead of `r sprintf("%.5f", exp(unit_intercepts[1]))` deaths per person-year.
+
+The [standard errors](@sds:def-estimated-standard-error) do not change either.
+They depend on the [data](@sds:def-data-set) only through the [covariates](#def-predictors) and the fitted means,
+which are the same in both models.
+
+:::
