@@ -1,10 +1,13 @@
 ::: {#exm-burnin}
 #### Burn-in for the Bernoulli sampler
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Two chains in @exm-mh-bernoulli start at the extreme values 0.05 and 0.95.
 @fig-mh-burnin shows their first 200 iterations.
 
 ::: {#fig-mh-burnin}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 ```{r}
 #| label: mh-burnin

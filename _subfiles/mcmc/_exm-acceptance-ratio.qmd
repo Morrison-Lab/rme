@@ -3,6 +3,8 @@
 ::: {#exm-acceptance-ratio}
 #### Acceptance ratio for a Bernoulli posterior
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Take the [data](@sds:def-data-set) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli), with 55 successes in 91 trials and a uniform [prior](@sds:def-prior).
 Use the random walk of @exm-proposal-distribution.
 Suppose that the current value is 0.5 and the candidate is 0.6.

@@ -3,6 +3,8 @@
 ::: {#exm-proposal-distribution}
 #### A Gaussian random-walk proposal
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Let the current value of a success [probability](@pds:def-probability) be $\prob$.
 One kind of random walk draws the candidate $\prob^*$ from the [Gaussian distribution](@pds:def-normal) centered at the current value.
 With [standard deviation](@pds:def-sd) 0.05, the [proposal distribution](#def-proposal-distribution) is

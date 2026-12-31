@@ -2,6 +2,8 @@
 
 ::: {#def-burnin}
 #### Burn-in
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 <!-- wiktionary-link: allow: no Wiktionary sense of the word is about sampling (read 2026-12-31) -->
 
 The **burn-in** is the set of the first $B$ draws of an [MCMC](#def-mcmc) method,

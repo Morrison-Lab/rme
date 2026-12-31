@@ -3,6 +3,8 @@
 ::: {#exm-mh-bernoulli}
 #### Metropolis--Hastings for a Bernoulli model
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 We draw from the [posterior](@sds:def-posterior) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli), with 55 successes in 91 trials and a uniform [prior](@sds:def-prior).
 The [Metropolis--Hastings algorithm](#def-mh) uses the random walk of @exm-proposal-distribution.
 The code runs three chains side by side, from the starting values 0.5, 0.05, and 0.95.

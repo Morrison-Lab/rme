@@ -3,6 +3,8 @@
 ::: {#exm-gibbs-bivariate-normal}
 #### Gibbs sampling from a correlated Gaussian target
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Take the [bivariate Gaussian distribution](@pds:def-mvn) of @exm-full-conditional as the target. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable -->
 The [Gibbs sampler](#def-gibbs-sampler) alternates between its two [full conditional distributions](#def-full-conditional).
 We run it with [correlation](@pds:def-correlation) $\corpar = 0$ and with $\corpar = 0.99$.

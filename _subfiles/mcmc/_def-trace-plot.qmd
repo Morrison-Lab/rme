@@ -1,6 +1,8 @@
 ::: {#def-trace-plot}
 #### Trace plot
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 <!-- def-prose-ok: the term names a kind of plot -->
 A **trace plot** is a plot of the values of a [parameter](@sds:def-population-parameter) in the draws of an [MCMC](#def-mcmc) method against the iteration number.
 :::
