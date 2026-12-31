@@ -41,39 +41,39 @@ The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
 $$
 \ba
 &\emean\paren{\vxs} \\
-&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\emean\paren{\vxs}}
+&\pm t_{\nobs-p}\paren{1 - \frac{\siglevel}{2}} \eSEf{\emean\paren{\vxs}}
 \ea
 $$ {#eq-formula-ci-mean}
 
 $\Outvar^*$ [denotes](@mcs:def-denotes) a [new observation](@sds:def-new-observation)
 (not in the training data),
 with corresponding covariate pattern $\vxs$.
-Let $\est{\Outvar}^* = \emean\paren{\vxs}$.
+Let $\est{\Outvar}^* \eqdef \emean\paren{\vxs}$.
 
 The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
 $$
 \ba
-&\hat{\Outvar}^* \\
-&\pm t_{\nobs-p}\devof{1}{\frac{\siglevel}{2}} \eSEf{\Outvar^*-\hat{\Outvar}^*}
+&\est{\Outvar}^* \\
+&\pm t_{\nobs-p}\paren{1 - \frac{\siglevel}{2}} \eSEf{\Outvar^*-\est{\Outvar}^*}
 \ea
 $$ {#eq-formula-pi}
 
 $$
 \ba
-&\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
+&\eSEf{\Outvar^*-\est{\Outvar}^*} \\
 &= \es\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
 \ea
 $$ {#eq-formula-pi-se}
 
 $$
 \ba
-&\Var{\Outvar^* - \hat{\Outvar}^*} \\
+&\Var{\Outvar^* - \est{\Outvar}^*} \\
 &= \resvar + \resvar \cd \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
 \ea
 $$ {#eq-formula-pi-variance}
 
-Let $\est{\Sigma} = \eCovt\paren{\evb}$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [coefficient estimates](@sds:def-estimate),
+Let $\est{\Sigma} \eqdef \eCovt\paren{\evb}$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [coefficient estimates](@sds:def-estimate),
 which equals $\es^2 \inv{\stprod{\mX}}$.
 
 $$

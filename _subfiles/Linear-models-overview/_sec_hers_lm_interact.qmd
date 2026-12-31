@@ -9,7 +9,7 @@ $$
 $$ {#eq-hers-interact}
 
 The [slope of mean LDL](@mds:def-slope) with respect to BMI now depends on age.
-It is $\coef{B}$ only at age 0:
+At age 0, it is $\coef{B}$:
 
 $$
 \ba
