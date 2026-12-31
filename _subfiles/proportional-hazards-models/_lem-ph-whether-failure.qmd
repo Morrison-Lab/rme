@@ -43,16 +43,16 @@ $$
 \ba
 \condPr{N_{t_i} = 1}{\risksetf{t_i}}
 &\approx \sumover{k \in \risksetf{t_i}} q_k(t_i)
-&& \text{(products close to 1)}
+\\ &\quad \text{(products close to 1)}
 \\
 &\approx \sumover{k \in \risksetf{t_i}} \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_k}}
-&& \text{(single-subject failure probability)}
+\\ &\quad \text{(single-subject failure probability)}
 \\
 &= \teal{\basehazf{t_i}\,\Delta t} \sumover{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}
-&& \text{(factor out the shared factor)}
+\\ &\quad \text{(factor out the shared factor)}
 \\
 &= \teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}
-&& \text{(definition of } S_i \text{)}
+\\ &\quad \text{(definition of } S_i \text{)}
 \ea
 $$ {#eq-ph-one-failure-proof}
 
