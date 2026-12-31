@@ -18,11 +18,14 @@ For either group,
 $$
 \ba
 \frac{\risk(1, z)}{\risk(0, z)}
-&= \frac{\risk(0, z) + d}{\risk(0, z)} && \text{(definition of } d \text{)}
+&= \frac{\risk(0, z) + d}{\risk(0, z)}
+\\ &\quad \text{(definition of } d \text{)}
 \\
-&= \frac{\risk(0, z)}{\risk(0, z)} + \frac{d}{\risk(0, z)} && \text{(split the fraction)}
+&= \frac{\risk(0, z)}{\risk(0, z)} + \frac{d}{\risk(0, z)}
+\\ &\quad \text{(split the fraction)}
 \\
-&= 1 + \frac{d}{\risk(0, z)} && \text{(cancel)}
+&= 1 + \frac{d}{\risk(0, z)}
+\\ &\quad \text{(divide } \risk(0, z) \text{ by itself)}
 \ea
 $$ {#eq-emm-scale-ratio}
 
@@ -31,11 +34,17 @@ Subtracting one [risk ratio](#def-RR) from the other gives:
 $$
 \ba
 \frac{\risk(1, z)}{\risk(0, z)} - \frac{\risk(1, z')}{\risk(0, z')}
-&= \paren{1 + \frac{d}{\risk(0, z)}} - \paren{1 + \frac{d}{\risk(0, z')}} && \text{(substitute)}
+&= \paren{1 + \frac{d}{\risk(0, z)}} - \paren{1 + \frac{d}{\risk(0, z')}}
+\\ &\quad \text{(substitute)}
 \\
-&= \frac{d}{\risk(0, z)} - \frac{d}{\risk(0, z')} && \text{(cancel the 1s)}
+&= 1 + \frac{d}{\risk(0, z)} - 1 - \frac{d}{\risk(0, z')}
+\\ &\quad \text{(distribute the minus sign)}
 \\
-&= d \cdot \paren{\frac{1}{\risk(0, z)} - \frac{1}{\risk(0, z')}} && \text{(factor out } d \text{)}
+&= \frac{d}{\risk(0, z)} - \frac{d}{\risk(0, z')}
+\\ &\quad \text{(} 1 - 1 = 0 \text{)}
+\\
+&= d \cdot \paren{\frac{1}{\risk(0, z)} - \frac{1}{\risk(0, z')}}
+\\ &\quad \text{(factor out } d \text{)}
 \ea
 $$ {#eq-emm-scale-difference}
 

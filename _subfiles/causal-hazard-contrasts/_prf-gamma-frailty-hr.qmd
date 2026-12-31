@@ -32,16 +32,16 @@ $$
 && \text{(gamma integral)}
 \\
 &= \frac{r^r}{\paren{r + G_a(t)}^r}
-&& \text{(cancel)}
+&& \text{(divide by } \Gamma(r) \text{)}
 \\
 &= \paren{\frac{r}{r + G_a(t)}}^r
 && \text{(one power)}
 \\
 &= \paren{\frac{1/\phi}{1/\phi + G_a(t)}}^{1/\phi}
-&& (r = 1/\phi)
+&& \text{(substitute } r = 1/\phi \text{)}
 \\
 &= \paren{\frac{1}{1 + \phi \, G_a(t)}}^{1/\phi}
-&& (\times \phi / \phi)
+&& \text{(multiply top and bottom by } \phi \text{)}
 \\
 &= \paren{1 + \phi \, G_a(t)}^{-1/\phi}
 && \text{(reciprocal)}
@@ -63,7 +63,7 @@ $$
 && \text{(log of a power)}
 \\
 &= \frac{1}{\phi} \logf{1 + \phi \, G_a(t)}
-&& \text{(cancel signs)}
+&& \text{(multiply the two minus signs)}
 \ea
 $$ {#eq-gamma-frailty-cuhaz}
 
@@ -72,7 +72,7 @@ Solve @eq-gamma-frailty-cuhaz for $G_a(t)$:
 $$
 \ba
 \phi \, \condcuhaz{t}{a} &= \logf{1 + \phi \, G_a(t)}
-&& (\times \phi)
+&& \text{(multiply by } \phi \text{)}
 \\
 \expf{\phi \, \condcuhaz{t}{a}} &= 1 + \phi \, G_a(t)
 && \text{(exponentiate)}
@@ -81,7 +81,7 @@ $$
 && \text{(subtract 1)}
 \\
 \frac{\expf{\phi \, \condcuhaz{t}{a}} - 1}{\phi} &= G_a(t)
-&& (\div \phi)
+&& \text{(divide by } \phi \text{)}
 \ea
 $$ {#eq-gamma-frailty-solve}
 
@@ -97,7 +97,7 @@ g_a(t)
 && \text{(chain rule)}
 \\
 &= \condhaz{t}{a} \, \expf{\phi \, \condcuhaz{t}{a}}
-&& \text{(cancel } \phi)
+&& \text{(} \phi / \phi = 1 \text{)}
 \ea
 $$ {#eq-gamma-frailty-g}
 
@@ -116,7 +116,7 @@ $$
 && \text{(subtract powers)}
 \\
 &= \frac{\condhaz{t}{1}}{\condhaz{t}{0}} \cdot \expf{\phi \sb{\condcuhaz{t}{1} - \condcuhaz{t}{0}}}
-&& \text{(factor out } \phi)
+&& \text{(factor out } \phi \text{)}
 \ea
 $$ {#eq-gamma-frailty-ratio}
 

@@ -33,7 +33,7 @@ $$
 && \text{(mean of an indicator)}
 \\
 &= \E{\indicp{\vec{L} = \vec{l}}}
-&& \text{(cancel)}
+&& \text{(a probability divided by itself is 1)}
 \\
 &= \Prf{\vec{L} = \vec{l}}
 && \text{(mean of an indicator)}

@@ -20,19 +20,19 @@ $$
 $$ {#eq-causal-hr-frailty-mean}
 
 The mean frailty of the always-survivors is the same number for $a = 1$ and $a = 0$,
-so it cancels:
+so it does not affect the [ratio](@mds:def-ratio):
 
 $$
 \ba
 \hazratio^*(t)
 &= \frac{\haz_1^*(t)}{\haz_0^*(t)}
-&& \text{(definition)}
+\\ &\quad \text{(definition of the causal hazard ratio)}
 \\
 &= \frac{g_1(t) \, \condE{Z}{\mathcal{S}_t}}{g_0(t) \, \condE{Z}{\mathcal{S}_t}}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute the two mean hazards)}
 \\
 &= \frac{g_1(t)}{g_0(t)}
-&& \text{(cancel)}
+\\ &\quad \text{(divide top and bottom by } \condE{Z}{\mathcal{S}_t} \text{)}
 \ea
 $$ {#eq-causal-hr-frailty-cancel}
 

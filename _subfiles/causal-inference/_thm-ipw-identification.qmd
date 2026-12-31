@@ -43,7 +43,7 @@ $$
 && \text{(mean of an indicator)}
 \\
 &= \E{\condE{\Outvar(a)}{\vec{L}}}
-&& \text{(cancel)}
+&& \text{(a probability divided by itself is 1)}
 \\
 &= \E{\Outvar(a)}
 && \text{(law of total expectation)}
