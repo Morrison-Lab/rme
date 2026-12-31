@@ -1,0 +1,23 @@
+:::{#exm-cause-share}
+#### The share of fractures among the events in the MrOS study
+
+<!-- no-figure: the example computes one number from two others -->
+
+In @exm-cause-hazard-sum, both [cause-specific hazards](#def-cause-specific-hazard) are constant.
+The [estimated](@sds:def-estimate) [probability](@pds:def-probability) that an [event](#def-outcome-event) is a fracture is then the same at every time:
+
+$$
+\ba
+\frac{\ehaz_1}{\ehaz}
+&= \frac{`r sprintf("%.1f", mros_rates$fracture)`}{`r sprintf("%.1f", mros_rates$any)`}
+&& \text{(substitute the estimates)}
+\\ &\approx `r sprintf("%.2f", mros_rates$fracture / mros_rates$any)`
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-cause-share}
+
+It is also the [proportion](@mds:def-proportion) of fractures among the events of the study,
+because the [person-years](@mds:def-person-years) divide out:
+`r mros_rates$n_fracture` of `r format(mros_rates$n_fracture + mros_rates$n_death, big.mark = ",")`.
+
+:::
