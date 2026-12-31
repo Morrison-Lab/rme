@@ -16,6 +16,8 @@ Express $f(\Predvar)$ as two [cubics](@mds:def-cubic-polynomial), $f_1(\Predvar)
 
 ::::{#sol-spline-continuity}
 
+<!-- check-literal-math-letters: ignore-file: f_1 and f_2 are the two cubic pieces of a spline, not density functions -->
+
 <!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
 
 For $\Predvar < \xi$, the positive part is zero. <!-- check-term-links: allow: ordinary English in an exercise statement -->

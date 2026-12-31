@@ -11,6 +11,8 @@ Show that the first [derivatives](@mds:def-derivative) of $f_1$ and $f_2$ agree 
 
 ::::{#sol-spline-continuity-first-derivative}
 
+<!-- check-literal-math-letters: ignore-file: f_1 and f_2 are the two cubic pieces of a spline, not density functions -->
+
 <!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
 
 Differentiate $f_2(\Predvar) = f_1(\Predvar) + \b_4 (\Predvar-\xi)^3$ term by term, <!-- check-term-links: allow: ordinary English in an exercise statement -->
