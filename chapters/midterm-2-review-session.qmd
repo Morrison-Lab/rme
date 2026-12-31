@@ -187,7 +187,7 @@ or interpolating between rows. Some answers gave only a verbal description
 :::
 
 ::: {.solution}
-$\esurv(t)$ is a **right-continuous step function**: it only changes at [observed](@pds:def-realization)
+$\esurv(t)$ is a right-continuous [step function](https://en.wikipedia.org/wiki/Step_function): it only changes at [observed](@pds:def-realization)
 [event times](#def-time-to-event) and stays flat in between. <!-- check-term-links: allow: a flat curve here is constant, not a flat of a vector space -->
 To evaluate it at $t = 17$, find the
 **most recent event time at or before 17**, which is $t = 14$ (the subsequent
@@ -658,7 +658,7 @@ hypothesis test agree.
 |:-:|:------:|:------|:--------|
 | 1 | 1.1 | Risk set after censoring (@sec-risk-set) | Remove **everyone** who has an event *or* is censored from later risk sets. |
 | 2 | 1.1 | [Nelson-Aalen](#def-na-cuhaz-est) (@sec-na-exp) | [Sum](@mds:def-summation) [hazards](#def-hazard) $d_j/\nobs_j$, then $\esnaa = \exp{-\ecuhaz}$. |
-| 3 | 1.3 | Reading $\esurv(t)$ (@sec-step-function) | Step function: use the most recent [event time](#def-time-to-event) $\le t$; give the number. |
+| 3 | 1.3 | Reading $\esurv(t)$ (@sec-step-function) | [Step function](https://en.wikipedia.org/wiki/Step_function): use the most recent [event time](#def-time-to-event) $\le t$; give the number. |
 | 4 | 1.4 | [Median survival](#def-median-survival) (@sec-median) | First $t$ with $\esurv(t) \le 0.5$ --- not a mean, not an [exponential](@pds:def-exponential) fit. |
 | 5 | 1.5 | Role of censoring (@sec-censoring-role) | Denominator until censoring; never the event numerator. |
 | 6 | 2.1 | Writing the model (@sec-write-model) | Name **and** apply every assumption; baseline hazard stays unspecified. |
