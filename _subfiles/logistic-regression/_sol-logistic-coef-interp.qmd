@@ -256,16 +256,16 @@ $$
 &\lincomp(1, a + 1) - \lincomp(1, a)
 \\
 &= \paren{\b_0 + \b_P + (\b_A + \b_{PA}) (a + 1)} - \paren{\b_0 + \b_P + (\b_A + \b_{PA}) a}
-&& \text{(model)}
+\\ &\quad \text{(model)}
 \\
 &= \b_0 + \b_P + (\b_A + \b_{PA}) (a + 1) - \b_0 - \b_P - (\b_A + \b_{PA}) a
-&& \text{(distribute the minus sign)}
+\\ &\quad \text{(distribute the minus sign)}
 \\
 &= (\b_A + \b_{PA}) (a + 1) - (\b_A + \b_{PA}) a
-&& \text{(subtract the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \\
 &= \b_A + \b_{PA}
-&& \text{(factor)}
+\\ &\quad \text{(factor)}
 \ea
 $$ {#eq-wcgs-type-a-difference}
 
