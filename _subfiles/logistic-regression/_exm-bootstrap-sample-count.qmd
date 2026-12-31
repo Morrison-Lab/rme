@@ -18,7 +18,8 @@ bootstrap_sample_counts <- c(200, 500, 1000, 2000)
 summarize_one_bootstrap <- function(repeat_index, n_samples) {
   bootstrap_estimates <- rnorm(n_samples)
   lower_limit <- quantile(bootstrap_estimates, 0.025, names = FALSE)
-  tibble::tibble(standard_error = sd(bootstrap_estimates), lower_limit)
+  standard_error <- sd(bootstrap_estimates)
+  tibble::tibble(standard_error, lower_limit)
 }
 
 vary_between_repeats <- function(n_samples) {

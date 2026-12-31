@@ -45,7 +45,7 @@
    Do not apply these methods to a [fitted](@sds:def-fitted-model) [logistic regression model](#def-logistic-regression)
    if the [data](@sds:def-data-set) come from a case-control study.
    According to @thm-logistic-case-control,
-   the [intercept term](#def-linear-predictor) of that model depends on the sampling probabilities of the [cases](@sds:def-case) and the [controls](@sds:def-control).
+   the [intercept term](#def-linear-predictor) of that model depends on the sampling [probabilities](@pds:def-probability) of the [cases](@sds:def-case) and the [controls](@sds:def-control).
    If we do not know those probabilities,
    we cannot [estimate](@sds:def-estimate) the risks [@kleinbaum2010logistic, p. 14],
    so we cannot compute risk differences or risk ratios from the model.
