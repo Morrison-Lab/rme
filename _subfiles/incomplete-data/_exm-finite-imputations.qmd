@@ -1,0 +1,23 @@
+:::{#exm-finite-imputations}
+#### Changing the number of imputations of year 1 LDL
+
+<!-- no-figure: the example compares five standard errors, which its table shows -->
+
+{{< include _subfiles/incomplete-data/_tbl-finite-imputations.qmd >}}
+
+The [total variance](#def-pooled-total-variance) has the same two parts as the [variance](@pds:def-variance) in @thm-finite-imputations:
+
+$$
+T = \paren{W + B} + \frac{B}{M}
+$$ {#eq-total-variance-parts}
+
+- The part $W + B$ would remain with infinitely many [imputations](#def-imputation).
+- The part $B / M$ is the variance that stopping at $M$ imputations adds.
+
+@tbl-finite-imputations keeps the values of $W$ and $B$ from the 20 imputations in @exm-multiple-imputation,
+and changes only $M$.
+Two imputations would give a [standard error](@sds:def-estimated-standard-error) `r sprintf("%.1f", 100 * extra_two)`% larger than infinitely many.
+Twenty give one that is `r sprintf("%.1f", 100 * extra_twenty)`% larger,
+so more imputations would hardly shorten the [confidence interval](@sds:def-confidence-interval).
+
+:::

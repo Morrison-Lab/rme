@@ -402,6 +402,14 @@ that were filled in.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/incomplete-data/_thm-finite-imputations.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/incomplete-data/_exm-finite-imputations.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/incomplete-data/_thm-impute-without-outcome.qmd >}}
 
 {{< slidebreak >}}
