@@ -1,0 +1,66 @@
+::::{#exm-selection-missing-values}
+#### Cholesterol and triglycerides, which selection drops, cost a third of the patients in the PBC study
+<!-- no-figure: the example compares two fits, which its table shows -->
+
+A study of primary biliary cholangitis (PBC) recorded
+when its patients died [@dickson1989prognosis],
+and the `survival` package has its [data](@sds:def-data-set) [@therneau2026survival].
+We select [predictors](#def-predictors) for a [Cox model](#def-ph-model) of the time to death, <!-- check-forward-crossrefs: allow: the example needs only the coefficients and the number of patients of this model -->
+starting from nine candidates.
+The cholesterol and triglyceride values were measured only in the patients who joined the study's randomized trial:
+
+```{r}
+#| label: selection-missing-values
+#| code-fold: show
+
+pbc_patients <- survival::pbc |>
+  dplyr::mutate(died = as.integer(status == 2))
+pbc_complete <- pbc_patients |>
+  tidyr::drop_na(
+    age, sex, edema, bili, albumin, protime, chol, trig, platelet
+  )
+n_all <- nrow(pbc_patients)
+n_complete <- nrow(pbc_complete)
+c(all = n_all, complete = n_complete)
+
+candidates_fit <- survival::coxph(
+  survival::Surv(time, died) ~ age + sex + edema + log(bili) +
+    albumin + log(protime) + chol + trig + platelet,
+  data = pbc_complete
+)
+first_selection <- MASS::stepAIC(
+  candidates_fit,
+  direction = "backward",
+  trace = FALSE
+)
+first_selection$formula
+```
+
+[Backward selection](@lds:def-backward-selection) by [AIC](@sds:def-aic) drops cholesterol, triglycerides, and platelets.
+The selected model does not use the variables with most of the missing values,
+so we can refit it with many more patients,
+and then repeat the selection:
+
+```{r}
+#| label: selection-missing-values-refit
+#| code-fold: show
+
+pbc_usable <- pbc_patients |>
+  tidyr::drop_na(age, sex, edema, bili, albumin, protime)
+refit <- update(first_selection, data = pbc_usable)
+second_selection <- MASS::stepAIC(
+  refit,
+  direction = "backward",
+  trace = FALSE
+)
+second_selection$formula
+```
+
+{{< include _subfiles/predictor-selection/_tbl-selection-missing-values.qmd >}}
+
+@tbl-selection-missing-values shows what the missing values changed.
+With the extra patients,
+the [estimated coefficient](@sds:def-estimate) of female sex is about half as large,
+and the second selection drops it,
+although the first selection kept it.
+::::

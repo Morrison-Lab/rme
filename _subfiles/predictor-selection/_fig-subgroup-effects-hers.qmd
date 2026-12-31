@@ -1,0 +1,88 @@
+:::{#fig-subgroup-effects-hers}
+
+```{r}
+#| label: subgroup-effects-hers
+#| code-fold: true
+#| fig-height: 5
+#| fig-alt: >
+#|   Twelve points with horizontal confidence intervals, in six pairs.
+#|   Every interval lies to the left of zero.
+#|   The two statin intervals are the farthest apart:
+#|   the effect is about 11 mg/dL among statin users and about 18 mg/dL among the other women.
+
+subgroup_rows <- hers_followup |>
+  dplyr::transmute(
+    HT,
+    LDL,
+    LDL1,
+    "Statin use" = as.character(statins),
+    "Diabetes" = as.character(diabetes),
+    "Current smoker" = as.character(smoking),
+    "Regular exercise" = dplyr::if_else(exercise == 1, "Yes", "No"),
+    "Age 65 or older" = dplyr::if_else(age >= 65, "Yes", "No"),
+    "BMI 30 or higher" = dplyr::if_else(BMI >= 30, "Yes", "No")
+  ) |>
+  tidyr::pivot_longer(
+    cols = !HT & !LDL & !LDL1,
+    names_to = "characteristic",
+    values_to = "level"
+  )
+fit_subgroup <- function(rows) {
+  lm(LDL1 ~ HT + LDL, data = rows) |>
+    broom::tidy(conf.int = TRUE) |>
+    dplyr::filter(term == "HTHT")
+}
+fit_interaction <- function(rows) {
+  lm(LDL1 ~ HT * level + LDL, data = rows) |>
+    broom::tidy() |>
+    dplyr::filter(term == "HTHT:levelYes")
+}
+subgroup_effects <- subgroup_rows |>
+  tidyr::nest(.by = !HT & !LDL & !LDL1) |>
+  dplyr::mutate(effect = purrr::map(data, fit_subgroup)) |>
+  tidyr::unnest(effect)
+interaction_tests <- subgroup_rows |>
+  tidyr::nest(.by = characteristic) |>
+  dplyr::mutate(test = purrr::map(data, fit_interaction)) |>
+  tidyr::unnest(test)
+
+statin_test <- interaction_tests |>
+  dplyr::filter(characteristic == "Statin use")
+other_tests <- interaction_tests |>
+  dplyr::filter(characteristic != "Statin use")
+smallest_other_p <- min(other_tests$p.value)
+statin_effects <- subgroup_effects |>
+  dplyr::filter(characteristic == "Statin use") |>
+  dplyr::select(level, estimate) |>
+  tibble::deframe()
+stopifnot(
+  "the text says that every subgroup interval lies below 0" =
+    subgroup_effects$conf.high < 0
+)
+
+horizontal_text <- ggplot2::element_text(angle = 0)
+ggplot2::ggplot(subgroup_effects) +
+  ggplot2::aes(x = estimate, y = level, xmin = conf.low, xmax = conf.high) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+  ggplot2::geom_pointrange() +
+  ggplot2::facet_grid(rows = ggplot2::vars(characteristic), switch = "y") +
+  ggplot2::theme(
+    strip.placement = "outside",
+    strip.text.y.left = horizontal_text
+  ) +
+  ggplot2::labs(
+    x = "Difference in mean LDL cholesterol, hormone therapy minus placebo (mg/dL)",
+    y = NULL
+  )
+```
+
+[Estimated](@sds:def-estimate) effect of hormone therapy on LDL cholesterol after one year in subgroups of `r nrow(hers_followup)` HERS participants,
+with 95% [confidence intervals](@sds:def-confidence-interval).
+Each effect comes from its own [linear model](#def-lm-general-form),
+which also contains the LDL value measured before [treatment](@pds:def-exposure) started.
+"Yes" and "No" say whether the women have the characteristic at the left.
+The dashed line marks no effect.
+Each confidence interval describes one subgroup,
+and a [test](@sds:sec-hypothesis-tests) of the [interaction](#def-interaction) compares the "Yes" and "No" subgroups.
+
+:::

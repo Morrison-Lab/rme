@@ -1,0 +1,50 @@
+:::{#fig-gam-smoothness-age}
+
+```{r}
+#| label: gam-smoothness-age-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Two panels of the smooth of age from 39 to 59 years, with shaded bands.
+#|   With the default method, the curve falls until about age 42, rises until about age 50,
+#|   is flat until about age 55, and then rises again to about 0.85.
+#|   With REML, it is a straight line from about -0.47 to about 0.82.
+ages <- seq(39, 59, by = 0.25)
+# The smooth of age is the same whatever the other predictors are
+other_predictors <- c("bmi", "chol", "dibpat")
+one_man <- wcgs[1, other_predictors]
+age_grid <- tidyr::expand_grid(age = ages, one_man)
+age_smooth <- function(fit, method) {
+  smooth <- predict(
+    fit,
+    age_grid,
+    type = "terms",
+    terms = "s(age)",
+    se.fit = TRUE
+  )
+  data.frame(
+    age = age_grid$age,
+    effect = smooth$fit[, 1],
+    se = smooth$se.fit[, 1],
+    method = method
+  )
+}
+age_smooth_reml <- age_smooth(m, "REML")
+age_smooth_default <- age_smooth(m_default, "GCV.Cp (UBRE)")
+rbind(age_smooth_reml, age_smooth_default) |>
+  ggplot() +
+  aes(x = age, y = effect) +
+  geom_ribbon(
+    aes(ymin = effect - 2 * se, ymax = effect + 2 * se),
+    alpha = 0.25
+  ) +
+  geom_line(linewidth = 1) +
+  facet_wrap(~method) +
+  labs(x = "Age (years)", y = "s(age), on the log-odds scale")
+```
+
+[Estimated](@sds:def-estimate) smooth of age in the same [GAM](#def-gam),
+with the [smoothing parameters](@sds:def-tuning-parameter) selected by two methods.
+Each band extends two [standard errors](@sds:def-SE) to each side.
+
+:::

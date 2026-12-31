@@ -1,0 +1,37 @@
+::::{#exm-gam-smoothness-selection}
+#### In the WCGS data, the default method gives a wigglier curve than REML
+
+The [GAM](#def-gam) `m` was [fitted](@sds:def-fitted-model) with [REML](@lds:def-reml).
+We fit the same model with ML and with the default method,
+and compare the [effective degrees of freedom](#def-effective-degrees-of-freedom) of the three smooths.
+The [outcome](#def-outcome) is binary,
+so the default method is UBRE.
+
+```{r}
+#| label: gam-smoothness-selection-edf
+#| code-fold: show
+m_ml <- update(m, method = "ML")
+m_default <- update(m, method = "GCV.Cp")
+
+smooth_edf <- function(fit) {
+  fit_summary <- summary(fit)
+  fit_summary$s.table[, "edf"]
+}
+fits <- list(REML = m, ML = m_ml, "GCV.Cp" = m_default)
+three_edfs <- numeric(3)
+edf_by_method <- vapply(fits, smooth_edf, three_edfs)
+t(edf_by_method) |> round(2)
+```
+
+With REML and ML,
+the smooth of age is a straight line.
+With UBRE,
+it uses `r round(edf_by_method["s(age)", "GCV.Cp"], 1)` effective degrees of freedom,
+and the curve falls, rises, flattens, and rises again (@fig-gam-smoothness-age).
+At every age,
+the straight line from REML lies inside the band around the UBRE curve,
+so these [data](@sds:def-data-set) do not show that the bends are more than [noise](@sds:def-noise).
+
+{{< include _subfiles/generalized-additive-models/_fig-gam-smoothness-age.qmd >}}
+
+::::

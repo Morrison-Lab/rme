@@ -1,9 +1,10 @@
 ::: notes
 
-If a substantial and biologically plausible interaction is found,
-the analysis must account for it.
+If a substantial and credible [interaction](#def-interaction) is found,
+the analysis must account for it,
+particularly when the direction of the association differs across subgroups [@vittinghoff2e, p. 409]. <!-- check-term-links: allow: "differs" means the directions are not the same here, not a difference of two sets -->
 However, exploratory interaction tests are susceptible to
-false-positive findings,
+[false-positive](@sds:def-false-positive) findings,
 and unexpected interactions should be interpreted cautiously.
 
 :::

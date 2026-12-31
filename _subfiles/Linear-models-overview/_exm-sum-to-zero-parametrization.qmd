@@ -1,0 +1,41 @@
+:::{#exm-sum-to-zero-parametrization}
+#### Sum-to-zero parametrization of diabetes treatment
+
+<!-- no-figure: the example finds one coefficient from two others -->
+
+We [fit](@sds:def-fitted-model) the glucose model again with the [sum-to-zero parametrization](#def-sum-to-zero-parametrization):
+
+```{r}
+#| label: sum-to-zero-fit
+#| code-fold: show
+sum_coding <- list(treatment = "contr.sum")
+hers_dm_lm2_sum <- lm(
+  glucose ~ treatment,
+  data = hers_dm,
+  contrasts = sum_coding
+)
+sum_coefs <- coef(hers_dm_lm2_sum)
+sum_coefs
+```
+
+R prints the [coefficients](#def-linear-predictor) of only two [levels](@sds:def-categorical-var):
+"none" is `treatment1`,
+and "pills" is `treatment2`.
+The three coefficients [sum](@mds:def-summation) to 0,
+so the coefficient of "insulin" is minus the sum of the other two:
+
+$$
+\ecoef{\text{insulin}}
+= -\paren{\ecoef{\text{none}} + \ecoef{\text{pills}}}
+$$ {#eq-exm-sum-to-zero-last}
+
+```{r}
+#| label: sum-to-zero-last-level
+#| code-fold: show
+coef_none <- sum_coefs[["treatment1"]]
+coef_pills <- sum_coefs[["treatment2"]]
+coef_insulin <- -(coef_none + coef_pills)
+c(none = coef_none, pills = coef_pills, insulin = coef_insulin)
+```
+
+:::
