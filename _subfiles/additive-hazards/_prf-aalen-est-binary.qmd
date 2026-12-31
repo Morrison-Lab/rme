@@ -34,7 +34,7 @@ $$
 \underbrace{\inv{\stprod{\mX_i}}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} & -r_{1i} \\ -r_{1i} & r_i \end{pmatrix}
 $$ {#eq-aalen-binary-inverse}
 
-The second entry of the $i$-th term in @eq-aalen-est is the second [row of](@lads:def-matrix-row) this inverse times $\tprod{\mX_i}{\vd_i}$:
+The second entry of the $i$-th term in @eq-aalen-est is the second [row of](@lads:def-matrix-row) this [inverse](@lads:def-matrix-inverse) times $\tprod{\mX_i}{\vd_i}$:
 
 $$
 \ba
