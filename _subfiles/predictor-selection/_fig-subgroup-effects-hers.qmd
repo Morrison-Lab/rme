@@ -55,7 +55,10 @@ statin_effects <- subgroup_effects |>
   dplyr::filter(characteristic == "Statin use") |>
   dplyr::select(level, estimate) |>
   tibble::deframe()
-stopifnot(subgroup_effects$conf.high < 0)
+stopifnot(
+  "the text says that every subgroup interval lies below 0" =
+    subgroup_effects$conf.high < 0
+)
 
 horizontal_text <- ggplot2::element_text(angle = 0)
 ggplot2::ggplot(subgroup_effects) +
@@ -79,5 +82,7 @@ Each effect comes from its own [linear model](#def-lm-general-form),
 which also contains the LDL value measured before [treatment](@pds:def-exposure) started.
 "Yes" and "No" say whether the women have the characteristic at the left.
 The dashed line marks no effect.
+Each confidence interval describes one subgroup,
+and a [test](@sds:sec-hypothesis-tests) of the [interaction](#def-interaction) compares the "Yes" and "No" subgroups.
 
 :::
