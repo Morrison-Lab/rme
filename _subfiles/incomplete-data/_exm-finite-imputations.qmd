@@ -12,7 +12,7 @@ T = \paren{W + B} + \frac{B}{M}
 $$ {#eq-total-variance-parts}
 
 - The part $W + B$ would remain with infinitely many [imputations](#def-imputation).
-- The part $B / M$ is the cost of stopping at $M$ of them.
+- The part $B / M$ is the variance that stopping at $M$ imputations adds.
 
 @tbl-finite-imputations keeps the values of $W$ and $B$ from the 20 imputations in @exm-multiple-imputation,
 and changes only $M$.
