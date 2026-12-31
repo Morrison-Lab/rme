@@ -15,13 +15,14 @@ $$\risk(k) = 1 - \prodto{j}{k} \paren{1 - \haz_j}$$ {#eq-risk-from-haz} <!-- che
 ::: proof
 
 First, we check that each [discrete-time hazard](#def-discrete-haz-risk) $\haz_j$ with $j \le k$ is defined.
-Whenever $T \ge k$, also $T \ge j$.
+Whenever $T \ge k$,
+also $T \ge j$.
 According to the [subset property](@pds:thm-prob-subset),
 $\Prf{T \ge k}$ equals $\Prf{T \ge k,\ T \ge j}$.
 $\Prf{T \ge j}$ is at least that positive value,
 so conditioning on $T \ge j$ is allowed.
 
-Next, we write the [probability](@pds:def-probability) $\Prf{T > j}$ in terms of $\Prf{T > j - 1}$.
+Next, we express the [probability](@pds:def-probability) $\Prf{T > j}$ in terms of $\Prf{T > j - 1}$.
 $T$ takes [integer](@mcs:def-integers) values,
 so $T > j - 1$ and $T \ge j$ are the same [event](@pds:def-event).
 The next display uses the [definition of](@mcs:def-definition) a [conditional probability](@pds:def-conditional-prob):

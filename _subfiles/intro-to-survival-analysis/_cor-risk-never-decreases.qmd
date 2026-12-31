@@ -5,7 +5,8 @@
 
 Suppose that the [event time](#def-time-to-event) $T$ takes values in the [positive integers](@mcs:def-integers),
 and that some people are still event-free at the start of interval $k$, $\Prf{T \ge k} > 0$, <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term -->
-where $k$ is at least 2.
+where $k$ is at least 2,
+so that $\risk(k - 1)$ is defined.
 Then the [risk](#def-discrete-risk) $\risk(k)$ by $k$ is at least the risk $\risk(k - 1)$ by $k - 1$:
 
 $$\risk(k) \ge \risk(k - 1)$$ {#eq-risk-never-decreases}
