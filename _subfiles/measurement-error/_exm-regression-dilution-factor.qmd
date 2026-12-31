@@ -8,7 +8,7 @@ The reliability ratio of measured BMI is `r sprintf("%.3f", bmi_reliability)` (@
 so @thm-regression-dilution gives a [slope of](#def-population-slope) $`r sprintf("%.3f", bmi_reliability)` \times `r sprintf("%.3f", bmi_slope)` = `r sprintf("%.3f", bmi_reliability * bmi_slope)`$ for measured BMI.
 The simulated [slope](#def-population-slope) is `r sprintf("%.3f", noisy_slope)`,
 which differs slightly
-because the simulated errors are not exactly [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated) with BMI and glucose.
+because the simulated errors are not exactly [uncorrelated](@pds:def-uncorrelated) with BMI and glucose.
 
 A study that knew only the measured values and the reliability ratio could correct its slope by dividing:
 $`r sprintf("%.3f", noisy_slope)` / `r sprintf("%.3f", bmi_reliability)` = `r sprintf("%.3f", noisy_slope / bmi_reliability)`$,

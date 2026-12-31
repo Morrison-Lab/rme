@@ -19,7 +19,7 @@ At each step:
 4. Among those candidates,
    drop the covariate
    that gives the largest reduction
-   in the exposure coefficient's [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE).
+   in the exposure coefficient's [standard error](@sds:def-SE).
 5. Repeat until no remaining covariate can be dropped
    without either
    exceeding the 10% threshold
@@ -174,14 +174,14 @@ strengthens credibility.
 ## Randomized experiments {#sec-pred-sel-rct}
 
 In randomized trials, participants are allocated to treatment randomly,
-so the treatment indicator is by design [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated)
+so the treatment indicator is by design [uncorrelated](@pds:def-uncorrelated)
 with pre-treatment covariates in expectation.
 [Confounding](causal-inference.qmd#def-confounding-obs) adjustment is therefore **not required** for causal inference.
 
 However, there are several reasons to include covariates
 in trial analyses:
 
-1. **Improving precision** ([continuous outcomes](https://morrison-lab.github.io/sds/data.html#def-continuous-var)).
+1. **Improving precision** ([continuous outcomes](@sds:def-continuous-var)).
    Adjusting for strong predictors of the outcome
    reduces residual variance and tightens the treatment effect estimate.
    Because treatment is uncorrelated with the covariates by randomization,
@@ -197,7 +197,7 @@ in trial analyses:
 3. **Accounting for stratified designs**.
    In stratified or cluster-randomized trials,
    including stratification variables in the model
-   yields correct [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) and [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value).
+   yields correct [standard errors](@sds:def-SE) and [p-values](@sds:def-p-value).
 
 4. **Correcting for chance imbalances**.
    In small trials, randomization may leave residual imbalance

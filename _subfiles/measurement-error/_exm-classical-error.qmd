@@ -2,8 +2,8 @@
 #### A noisy measurement of body mass index
 
 Suppose that the BMI values in HERS are the true values,
-and that a study records BMI with an [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) error
-that has mean 0 and [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 5 kg/m².
+and that a study records BMI with an [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) error
+that has mean 0 and [standard deviation](@pds:def-sd) 5 kg/m².
 We simulate the measured values:
 
 ```{r}

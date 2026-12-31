@@ -25,6 +25,6 @@ ggplot(cif_df) +
 ```
 
 Both [cumulative incidences](#def-cumulative-incidence) in the MrOS study rise steadily over six years.
-Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+Bands show pointwise 95% [confidence intervals](@sds:def-confidence-interval).
 
 :::

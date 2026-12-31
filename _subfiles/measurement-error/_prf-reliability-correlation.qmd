@@ -12,9 +12,9 @@ $$
 \ea
 $${#eq-reliability-cov}
 
-The errors have the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+The errors have the same [variance](@pds:def-variance),
 so $W_1$ and $W_2$ also have the same variance,
-which we [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\Var{W}$:
+which we [denote](@mcs:def-denotes) $\Var{W}$:
 
 $$
 \ba

@@ -1,7 +1,7 @@
 :::{#exm-complete-pooling}
 #### Complete pooling of the county radon levels
 
-[Complete pooling](#def-complete-pooling) [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) all `r nrow(radon)` houses in @exm-radon-data:
+[Complete pooling](#def-complete-pooling) [averages](@sds:def-sample-mean) all `r nrow(radon)` houses in @exm-radon-data:
 
 ```{r}
 #| label: radon-complete-pooling
@@ -10,7 +10,7 @@ radon_complete <- mean(radon$log_radon)
 radon_complete
 ```
 
-Every county gets this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate), `r round(radon_complete, 3)`.
+Every county gets this [estimate](@sds:def-estimate), `r round(radon_complete, 3)`.
 Hennepin County gets it with `r radon_n[["HENNEPIN"]]` houses,
 and so does Aitkin County with `r radon_n[["AITKIN"]]`.
 
@@ -33,7 +33,7 @@ ggplot2::ggplot(radon) +
 
 [Complete pooling](#def-complete-pooling) treats all the houses as one group.
 The vertical line is the average of all the measurements,
-which is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for every county.
+which is the [estimate](@sds:def-estimate) for every county.
 
 ::::
 

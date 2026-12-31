@@ -1,6 +1,6 @@
 :::{.proof}
 
-[Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) @eq-ph-full-score with respect to $\tp{\vb}$:
+[Differentiate](@mds:def-derivative) @eq-ph-full-score with respect to $\tp{\vb}$:
 
 $$
 \ba

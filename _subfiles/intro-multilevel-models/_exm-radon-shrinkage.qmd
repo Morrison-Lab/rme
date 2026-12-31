@@ -1,7 +1,7 @@
 :::{#exm-radon-shrinkage}
 #### Shrinkage of county mean radon levels
 
-@exm-partial-pooling fits the [random-intercept model](#def-one-way-re) to the radon [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+@exm-partial-pooling fits the [random-intercept model](#def-one-way-re) to the radon [data](@sds:def-data-set).
 The weight in @thm-partial-pooling needs its [estimated](@sds:def-estimate) [parameters](@sds:def-population-parameter)
 and the sizes and [sample means](@sds:def-sample-mean) of the counties:
 
@@ -133,10 +133,10 @@ ggplot2::ggplot(radon_estimates) +
   ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
 ```
 
-[Partial pooling](#def-partial-pooling) moves the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of counties with few houses
+[Partial pooling](#def-partial-pooling) moves the [estimates](@sds:def-estimate) of counties with few houses
 toward the overall mean.
-Each dot is one county's [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) geometric-mean radon level,
-which is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its estimated mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level.
+Each dot is one county's [estimated](@sds:def-estimate) geometric-mean radon level,
+which is the [exponential](@mds:def-exponential-function) of its estimated mean [log](@mds:def-natural-log) radon level.
 
 ::::
 

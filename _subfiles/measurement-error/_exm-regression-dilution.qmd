@@ -37,7 +37,7 @@ hers_me |>
 ```
 
 Fasting glucose against true BMI and against measured BMI,
-with [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines.
+with [least squares](@sds:def-ols) lines.
 
 :::
 

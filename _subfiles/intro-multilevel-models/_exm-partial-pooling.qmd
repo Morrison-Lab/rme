@@ -1,8 +1,8 @@
 :::{#exm-partial-pooling}
 #### Three estimates for three counties
 
-We fit the [random-intercept model](#def-one-way-re) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of @exm-radon-data,
-then compare its county [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with [complete pooling](#def-complete-pooling) and [no pooling](#def-no-pooling):
+We fit the [random-intercept model](#def-one-way-re) to the [data](@sds:def-data-set) of @exm-radon-data,
+then compare its county [estimates](@sds:def-estimate) with [complete pooling](#def-complete-pooling) and [no pooling](#def-no-pooling):
 
 ```{r}
 #| label: radon-three-estimates
@@ -108,7 +108,7 @@ ggplot2::ggplot(radon_three_long) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-[Partial pooling](#def-partial-pooling) moves the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a county with few houses
+[Partial pooling](#def-partial-pooling) moves the [estimate](@sds:def-estimate) of a county with few houses
 much more than the estimate of a county with many houses.
 Each symbol is an estimate,
 and the line through it is its 95% [interval](@mcs:def-interval).
