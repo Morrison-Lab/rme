@@ -144,14 +144,27 @@ is always the Type A coefficient in the original full model.
 
 ## Interactions with the primary predictor {#sec-pred-sel-interactions}
 
-A useful check on the validity of the selected model is to test
-for **interactions** between the primary predictor and
-key covariates.
-Particularly for novel findings,
-showing that the association is consistent across subgroups
-strengthens credibility.
+A useful check on the selected model is to assess
+[interactions](#def-interaction) between the primary [predictor](#def-predictors) and
+important [covariates](@sds:def-covariate),
+in particular the biologically plausible ones [@vittinghoff2e, p. 409].
+Particularly for novel or controversial findings,
+showing that the association is similar across subgroups
+adds credibility.
+
+Compare the subgroups with a [test](@sds:sec-hypothesis-tests) of the interaction,
+not with one test per subgroup [@vittinghoff2e, p. 108]:
+
+- **[Significant](@sds:def-statistically-significant) in one subgroup only:**
+  this pattern is no reason for concern when the subgroup [estimates](@sds:def-estimate) are similar.
+- **Significant interaction:**
+  the test gives evidence that the subgroup effects themselves [differ](@mds:def-signed-difference).
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary_notes-interactions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-primary-interactions-hers.qmd >}}
 
 ## Randomized experiments {#sec-pred-sel-rct}
 

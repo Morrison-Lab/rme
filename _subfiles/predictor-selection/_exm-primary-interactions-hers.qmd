@@ -1,0 +1,34 @@
+::::{#exm-primary-interactions-hers}
+#### The effect of hormone therapy on LDL cholesterol in twelve subgroups of HERS
+
+@fig-subgroup-effects-hers splits the HERS participants of @exm-backward-selection-hers in two,
+once for each of six characteristics measured before [treatment](@pds:def-exposure) started.
+In each subgroup it shows the [estimated](@sds:def-estimate) effect of hormone therapy on LDL cholesterol after one year,
+with adjustment for the first LDL value.
+
+{{< include _subfiles/predictor-selection/_fig-subgroup-effects-hers.qmd >}}
+
+The estimated effect is negative in all twelve subgroups,
+and every [confidence interval](@sds:def-confidence-interval) leaves out 0.
+The main finding therefore holds for each of these kinds of participant.
+
+For each characteristic,
+we also fit a model with an [interaction term](#def-interaction-term) between hormone therapy and that characteristic:
+
+- **Statin use:**
+  the [test](@sds:sec-hypothesis-tests) of this [interaction](#def-interaction) has a [p-value](@sds:def-p-value) of `r sprintf("%.3f", statin_test$p.value)`.
+  Hormone therapy [lowers](@mds:def-strict-inequality) mean LDL cholesterol by `r sprintf("%.1f", -statin_effects[["Yes"]])` mg/dL among statin users
+  and by `r sprintf("%.1f", -statin_effects[["No"]])` mg/dL among the other women.
+- **The other five characteristics:**
+  the smallest p-value is `r sprintf("%.2f", smallest_other_p)`.
+
+We ran six tests,
+so one small p-value could be a [false positive](@sds:def-false-positive).
+The statin p-value is also below the [Bonferroni](@sds:def-bonferroni) threshold,
+which is $0.05 / 6 \approx `r sprintf("%.4f", 0.05 / nrow(interaction_tests))`$.
+
+Hormone therapy lowers LDL cholesterol both with and without statins,
+so the interaction changes the size of the effect and not its direction.
+A report should still give the two effects separately.
+The [example on hormone therapy among statin users](#exm-hers-lincom) computes one of them from a single model.
+::::
