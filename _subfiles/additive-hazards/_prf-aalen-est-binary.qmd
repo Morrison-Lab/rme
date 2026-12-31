@@ -43,7 +43,7 @@ $$
 \\ &\quad \text{(definitions of } d_i \text{ and } r_i \text{)}
 \\ &= \frac{-r_{1i} d_{1i} - r_{1i} d_{0i} + r_{1i} d_{1i} + r_{0i} d_{1i}}{r_{1i} r_{0i}}
 \\ &\quad \text{(distribute)}
-\\ &= \frac{r_{1i} d_{1i} - r_{1i} d_{1i} + r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
+\\ &= \frac{-r_{1i} d_{1i} + r_{1i} d_{1i} + r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
 \\ &\quad \text{(reorder)}
 \\ &= \frac{r_{0i} d_{1i} - r_{1i} d_{0i}}{r_{1i} r_{0i}}
 \\ &\quad \text{(the first two terms add to 0)}
