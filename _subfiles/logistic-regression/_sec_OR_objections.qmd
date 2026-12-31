@@ -1,21 +1,42 @@
 @sackett1996down and @norton2024requiem object to the use of [odds ratios](#def-OR) as
 an effect measurement.
 
-As we saw in [the figure comparing risk differences, risk ratios, and odds ratios](binary-outcome-associations.qmd#fig-rd-rr-or),
-the odds ratio is not very closely correlated with the [risk difference](#def-RD),
-and the risk difference is typically the metric
-that ultimately matters for policy decisions.
+@norton2024requiem give three reasons:
+
+- **Interpretation**:
+  odds ratios confuse readers who are not researchers,
+  and researchers often misinterpret them.
+- **Comparison between models**:
+  odds ratios from models with different [covariates](#def-predictors) cannot be compared,
+  even in the same study.
+- **Comparison between studies**:
+  odds ratios from different studies cannot be compared either,
+  so they are of limited use in a meta-analysis.
+
+They make an exception for [case-control studies](@sds:def-case-control-study) with matched [samples](@sds:def-sample).
+
+A fourth reason is that the odds ratio does not determine the [risk difference](#def-RD).
+A decision about an intervention depends on how many [cases](@sds:def-case) it would prevent,
+and the risk difference tells us that number.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-same-or-many-rds.qmd >}}
+
+[The figure comparing risk differences, risk ratios, and odds ratios](#fig-rd-rr-or) shows all three as [functions](@mcs:def-function) of the two [risks](#def-risk-epi).
 
 {{< slidebreak >}}
 
 ::: notes
 
-Another objection is that odds ratios (and [risk ratios](#def-RR), and risk differences)
-depend on the set of covariates
+[Odds ratios](#def-OR) from models with different [covariates](#def-predictors) cannot be compared
+because the odds ratio depends on the set of covariates
 in a [logistic regression model](#def-logistic-regression),
 even when those covariates are [independent](@pds:def-indpt) of the exposure of interest
 and do not interact with that exposure.
-For example, consider the following model:
+The [risk difference](#def-RD) does not have this problem if we average it over the covariates,
+as the [Alternatives to Reporting Odds Ratios](odds-ratio-alternatives.qmd) chapter shows in @thm-collapsibility. <!-- check-forward-crossrefs: allow: a contrast with a result that the next chapter proves, which this section does not rely on -->
+To see why the odds ratio changes, consider the following model:
 
 :::
 

@@ -1,0 +1,23 @@
+:::{#fig-same-or-many-rds}
+
+```{r}
+#| label: plot-same-or-many-rds
+#| code-fold: true
+#| fig-alt: >
+#|   A curve of the risk difference against the risk in the unexposed group,
+#|   for an odds ratio of 2. The curve starts at 0, rises to about 0.17
+#|   near an unexposed risk of 0.4, and falls back to 0 at a risk of 1.
+rd_curve <- tibble::tibble(unexposed = seq(0, 0.999, by = 0.001)) |>
+  dplyr::mutate(risk_difference = exposed_risk(unexposed) - unexposed)
+ggplot2::ggplot(rd_curve) +
+  ggplot2::aes(x = unexposed, y = risk_difference) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = same_or) +
+  ggplot2::labs(x = "Risk in the unexposed group", y = "Risk difference")
+```
+
+The [risk difference](#def-RD) of an [exposure](@pds:def-exposure) whose [odds ratio](#def-OR) is 2,
+against the [risk](#def-risk-epi) in the unexposed group.
+The [points](@sds:def-scatterplot) are the four [populations](@sds:def-population) in @exm-same-or-many-rds.
+
+:::

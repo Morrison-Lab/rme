@@ -1,0 +1,61 @@
+:::::{#exm-same-or-many-rds}
+#### The same odds ratio can mean one additional case or over one hundred
+
+Suppose that an [exposure](@pds:def-exposure) doubles the [odds](#def-odds) of a disease,
+so its [odds ratio](#def-OR) is 2.
+We compute the [risk](#def-risk-epi) in the [exposed](@pds:def-exposure) group from the risk in the unexposed group,
+then the [risk ratio](#def-RR) and the [risk difference](#def-RD).
+@tbl-same-or-many-rds shows them for four [populations](@sds:def-population):
+
+::: {#tbl-same-or-many-rds}
+
+```{r}
+#| label: same-or-many-rds
+#| code-fold: show
+odds_ratio_fixed <- 2
+exposed_risk <- function(unexposed_risk) {
+  unexposed_odds <- unexposed_risk / (1 - unexposed_risk)
+  exposed_odds <- odds_ratio_fixed * unexposed_odds
+  exposed_odds / (1 + exposed_odds)
+}
+same_or <- tibble::tibble(unexposed = c(0.001, 0.01, 0.1, 0.5)) |>
+  dplyr::mutate(
+    exposed = exposed_risk(unexposed),
+    risk_ratio = exposed / unexposed,
+    risk_difference = exposed - unexposed,
+    cases_per_1000 = 1000 * risk_difference
+  )
+same_or |>
+  dplyr::rename(
+    `Risk, unexposed` = unexposed,
+    `Risk, exposed` = exposed,
+    `Risk ratio` = risk_ratio,
+    `Risk difference` = risk_difference,
+    `Cases per 1,000` = cases_per_1000
+  ) |>
+  knitr::kable(digits = 3)
+```
+
+[Risks](#def-risk-epi), [risk ratios](#def-RR), and [risk differences](#def-RD) when the [odds ratio](#def-OR) is 2.
+:::
+
+```{r}
+#| include: false
+additional_cases <- same_or$cases_per_1000
+stopifnot(
+  "the title says one additional case" = round(additional_cases[[1]]) == 1,
+  "the title says over one hundred cases" = additional_cases[[4]] > 100
+)
+```
+
+[Cases](@sds:def-case) per 1,000 is the [expected number](@sds:def-expected-count) of additional cases if 1,000 unexposed people become exposed,
+and the exposure causes the whole risk difference.
+It is `r round(additional_cases[[1]])` when the disease is rare,
+and `r round(additional_cases[[4]])` when half of the unexposed people get the disease.
+The odds ratio is 2 in both populations,
+so the odds ratio alone does not tell us how many cases an intervention would prevent.
+@fig-same-or-many-rds shows the risk difference for every risk in the unexposed group.
+
+{{< include _subfiles/logistic-regression/_fig-same-or-many-rds.qmd >}}
+
+:::::
