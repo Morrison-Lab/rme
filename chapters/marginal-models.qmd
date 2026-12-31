@@ -81,6 +81,14 @@ From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
 
 {{< include _subfiles/gee/_exm-exchangeable-correlation.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_def-working-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-working-covariance.qmd >}}
+
 # Generalized estimating equations {#sec-gee}
 
 {{< include _subfiles/gee/_def-gee.qmd >}}
@@ -96,6 +104,14 @@ From the [Multilevel Models](intro-multilevel-models.qmd) chapter:
 {{< slidebreak >}}
 
 {{< include _subfiles/gee/_exm-gee-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_thm-gee-independence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/gee/_exm-gee-independence.qmd >}}
 
 {{< slidebreak >}}
 

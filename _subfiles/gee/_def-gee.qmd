@@ -1,19 +1,18 @@
 :::{#def-gee}
 #### Generalized estimating equations
 
-Let cluster $i$ have $n_i$ [observations](@sds:def-observation),
+Let cluster $i$ have $\groupsize{i}$ [observations](@sds:def-observation),
 with [outcome vector](@sds:def-outcome-vector) $\vy_i$ and mean [vector](@lads:def-column-vector) $\vm_i$ from a [marginal model](#def-marginal-model) with $p$ [coefficients](#def-linear-predictor) $\vb$.
-Let $\matr{V}_i$ be the working [covariance matrix](@pds:def-cov-vec-x) of $\vy_i$,
-which combines the [variances](@pds:def-variance) from the [outcome](#def-outcome)'s [GLM](#def-glm) family with a [working correlation](#def-working-correlation).
-The **generalized estimating equations** (GEE) for $n$ clusters are the equations for $\vb$:
+Let $\matr{V}_i$ be the [working covariance matrix](#def-working-covariance) of $\vy_i$.
+The **generalized estimating equations** (GEE) for $\nobs$ clusters are the equations for $\vb$:
 
 $$
 \sumin
-\underbrace{\tp{\paren{\deriv{\tp{\vb}} \vm_i}}}_{p \times n_i}
-\underbrace{\inv{\matr{V}_i}}_{n_i \times n_i}
-\underbrace{(\vy_i - \vm_i)}_{n_i \times 1}
+\underbrace{\tp{\paren{\deriv{\tp{\vb}} \vm_i}}}_{p \times \groupsize{i}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+\underbrace{\inv{\matr{V}_i}}_{\groupsize{i} \times \groupsize{i}}
+\underbrace{\devof{\vy_i}{\vm_i}}_{\groupsize{i} \times 1}
 = \mathbf{0}_{p \times 1}
-$${#eq-gee}
+$$ {#eq-gee}
 
-[@gallis2020xtgeebcv].
+[@gallis2020xtgeebcv; @dobson4e, p. 258].
 :::

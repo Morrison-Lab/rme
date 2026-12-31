@@ -1,0 +1,28 @@
+:::{#exm-working-covariance}
+#### Two animals of one herd
+
+<!-- no-figure: the example computes a two by two matrix -->
+
+Take two animals of one herd in the cattle [data](@sds:def-data-set),
+one seen in period 1 and one seen in period 4.
+@exm-marginal-model gives their population-averaged [probabilities](@pds:def-probability) of a new case.
+We use the [exchangeable working correlation](#def-exchangeable-correlation) of 0.03 from @exm-exchangeable-correlation.
+
+```{r}
+#| label: working-covariance
+#| code-fold: show
+pair_prob <- cbpp_average[c(1, 4)]
+pair_sd <- sqrt(pair_prob * (1 - pair_prob))
+sd_matrix <- diag(pair_sd)
+correlation_matrix <- diag(2)
+correlation_matrix[1, 2] <- 0.03
+correlation_matrix[2, 1] <- 0.03
+working_covariance <- sd_matrix %*% correlation_matrix %*% sd_matrix
+working_covariance |> round(digits = 4)
+```
+
+The [variance](@pds:def-variance) of the [binary outcome](@sds:def-binary-var) is `r sprintf("%.4f", working_covariance[1, 1])` in period 1,
+and it is `r sprintf("%.4f", working_covariance[2, 2])` in period 4.
+The other two entries are the working [covariance](@pds:def-cov),
+which is 0.03 times the two [standard deviations](@pds:def-sd).
+:::
