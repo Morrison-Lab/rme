@@ -3,7 +3,7 @@
 
 The model in @exm-c-statistic gives men of the same age the same [predicted probability](@sds:def-predicted-probability).
 @fig-c-statistic-auc shows its [ROC curve](@lds:def-roc-curve),
-with one point for each age.
+with one [point](@sds:def-scatterplot) for each age.
 
 ::::{#fig-c-statistic-auc}
 
@@ -44,7 +44,7 @@ roc_points |>
   ggplot2::labs(x = "One minus specificity", y = "Sensitivity")
 ```
 
-ROC curve of a [logistic regression model](#def-logistic-regression) for coronary heart disease with age as its only [predictor](#def-predictors).
+[ROC curve](@lds:def-roc-curve) of a [logistic regression model](#def-logistic-regression) for coronary heart disease with age as its only [predictor](#def-predictors).
 The dashed line is the curve of a model that cannot tell the two groups apart.
 
 ::::
