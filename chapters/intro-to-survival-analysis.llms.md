@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -116,7 +116,7 @@ run_graphs <- TRUE
 This chapter introduces **survival analysis** (also known as *time-to-event analysis*):
 
 - Survival outcomes and censoring mechanisms
-- Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
+- Key distribution functions: [PDF](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf), [survival function](#def-surv-fn), [inverse survival (quantile) function](#def-inv-surv-fn), [hazard](#def-hazard), and [cumulative hazard](#def-cuhaz)
 - Parametric models for survival data ([exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential), [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull))
 
 The [Nonparametric Survival Analysis](../chapters/nonparametric-survival-analysis.llms.md) chapter covers:

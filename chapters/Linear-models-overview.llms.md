@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2726,7 +2726,7 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 >
 > Josh Starmer’s StatQuest video [*Linear Regression, Clearly Explained!!!*](https://www.youtube.com/watch?v=nk2CQITm_eo) explains fitting a line by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), $R^2$, and the $p$-value for $R^2$ [\[17\]](#ref-starmer-statquest).
 
-In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), we learned how to fit outcome-only models of the form $p(X=x|\theta)$ to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1,…,x_n)$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
+In EPI 203 and [our review of MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), we learned how to fit outcome-only models of the form ${{\mathbb{p}\mathopen{}\left(Y= y \mid\theta\right)\mathclose{}}}$ to [iid](https://morrison-lab.github.io/pds/independence.html#def-iid) [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathopen{}\left(y_1, \ldots, y_{n}\right)\mathclose{}$ using [maximum likelihood estimation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle).
 
 Now, we apply the same procedure to [linear regression models](#def-lm-general-form):
 
@@ -3419,8 +3419,6 @@ We can also find the [score function](https://morrison-lab.github.io/sds/intro-M
 >
 > The maximum likelihood estimate is 27184 g$^2$, which is the value of $\sigma^2$ in [Example 4.1](#exm-linreg-loglik). R’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is larger, 32621 g$^2$, because [`sigma()`](https://rdrr.io/r/stats/sigma.html) divides the residual sum of squares by $n- (p+1) = 20$ instead of by $n= 24$.
 
-------------------------------------------------------------------------
-
 ## 4.4 Residual Standard Deviation
 
 $\hat{\sigma}$ represents an *estimate* of the *Residual Standard Deviation* parameter, $\sigma$. We can extract $\hat{\sigma}$ from the fitted model, using the [`sigma()`](https://rdrr.io/r/stats/sigma.html) function:
@@ -3465,8 +3463,6 @@ summary(bw_lm2)
 ```
 
 However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io/r/stats/sigma.html)
-
-------------------------------------------------------------------------
 
 ## 4.5 Predicted and fitted values
 

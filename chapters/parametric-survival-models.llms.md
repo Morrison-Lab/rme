@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -873,7 +873,7 @@ The linked definition uses one symbol for $\lambda^p$.
 >
 > - $\Gamma(t) \stackrel{\text{def}}{=}\int_{u=0}^{\infty}u^{t-1}\text{e}^{-u}du$
 >
-> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer) $t$
+> - $\Gamma(t) = (t-1)!$ for [positive integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer) $t$
 >
 > - It is implemented by the [`gamma()`](https://rdrr.io/r/base/Special.html) function in R.
 >

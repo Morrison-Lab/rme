@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -522,7 +522,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > **Definition 4.2 (Breusch-Godfrey statistic)**
 >
-> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared) [\[7\]](#ref-wikipedia_breusch-godfrey), [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing), [\[11\]](#ref-wiktionary_statistic):
+> Let $R^2_{\text{BG}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [coefficient of determination](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) of the [Breusch-Godfrey regression](#def-breusch-godfrey-regression) of order $p$. The **Breusch-Godfrey statistic** is the [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) size times this [coefficient](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-r-squared) [\[7\]](#ref-wikipedia_breusch-godfrey), [\[9\]](#ref-breusch1978testing), [\[10\]](#ref-godfrey1978testing), [\[11\]](#ref-wiktionary_statistic):
 >
 > $$\text{BG} \stackrel{\text{def}}{=}nR^2_{\text{BG}}
 > \tag{4.2}$$

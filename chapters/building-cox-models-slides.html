@@ -944,10 +944,10 @@ Y_i \sim {\operatorname{N}\mathopen{}\left(\eta_i, \sigma^2\right)\mathclose{}}
 {\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}} = \int_{t=0}^{\infty} \mathop{\hat{\mathbb{S}}}\nolimits(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \, dt
 \tag{5}\]</span></span></p>
 <h3 id="wide-prediction-intervals">Wide prediction intervals</h3>
-<p>The nature of time-to-event data results in very wide <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-prediction-interval">prediction intervals</a>:</p>
+<p>The nature of time-to-event data results in very wide <a href="https://morrison-lab.github.io/sds/prediction-intervals.html#def-prediction-interval" class="cross-site-xref">prediction intervals</a>:</p>
 <ul>
-<li>Suppose a cancer patient is predicted to have a mean lifetime of 5 years after diagnosis and suppose the distribution is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential">exponential</a>.</li>
-<li>If we want a 95% interval for survival, the lower end is at the 0.025 <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">percentage point</a> of the exponential which is <code>qexp(.025, rate = 1/5)</code> = 0.126589 years, or 1/40 of the mean lifetime.</li>
+<li>Suppose a cancer patient is predicted to have a mean lifetime of 5 years after diagnosis and suppose the distribution is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential</a>.</li>
+<li>If we want a 95% interval for survival, the lower end is at the 0.025 <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">percentage point</a> of the exponential which is <code>qexp(.025, rate = 1/5)</code> = 0.126589 years, or 1/40 of the mean lifetime.</li>
 <li>The upper end is at the 0.975 point which is <code>qexp(.975, rate = 1/5)</code> = 18.444397 years, or 3.7 times the mean lifetime.</li>
 <li>Saying that the survival time is somewhere between 6 weeks and 18 years does not seem very useful, but it may be the best we can do.</li>
 <li>For survival analysis, something is like a residual if it is small when the model is accurate or if the accumulation of them is in some way minimized by the estimation algorithm, but there is no exact equivalence to linear regression residuals.</li>
@@ -1325,7 +1325,7 @@ Figure&nbsp;7: <a href="#/def-scaled-schoenfeld">Scaled Schoenfeld residuals</a>
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><aside class="notes"><p>We can test for such a trend with the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> between Schoenfeld residuals and a function of time. The default in <code>cox.zph()</code> uses the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">KM survival curve</a> as a transform, which handles censoring better than raw ranks. The <code>cox.zph()</code> function implements a score test proposed in <span class="citation" data-cites="grambsch1994proportional">Grambsch and Therneau <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+      }</style></aside></section><section class="slide level2"><aside class="notes"><p>We can test for such a trend with the <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between Schoenfeld residuals and a function of time. The default in <code>cox.zph()</code> uses the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">KM survival curve</a> as a transform, which handles censoring better than raw ranks. The <code>cox.zph()</code> function implements a score test proposed in <span class="citation" data-cites="grambsch1994proportional">Grambsch and Therneau <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1440,7 +1440,7 @@ Figure&nbsp;12: <a href="#/def-scaled-schoenfeld">Scaled Schoenfeld residuals</a
 </div>
 <h4 id="conclusions">Conclusions</h4>
 <ul>
-<li>By <code>cox.zph()</code>, the Karnofsky score and the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> of graft type with disease type show modest but <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">statistically significant</a> non-proportionality.</li>
+<li>By <code>cox.zph()</code>, the Karnofsky score and the <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> of graft type with disease type show modest but <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> non-proportionality.</li>
 <li>The sample size here is relatively small (26 events in 43 subjects). If the sample size is large, very small amounts of non-proportionality can induce a significant result.</li>
 <li>As time goes on, the <a href="#/def-schoenfeld-residual">residuals</a> trend upward for autologous grafts, and downward for the interaction of autologous graft with Hodgkin’s disease.</li>
 <li>Both the statistical tests and the plots are useful.</li>
@@ -1894,7 +1894,7 @@ Table&nbsp;4: Patients with the largest and the smallest <a href="#/def-martinga
 <dl>
 <dt>martingale</dt>
 <dd>
-<p>In probability, a <strong>martingale</strong> is a sequence of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a> such that the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of the next event at any time is the present observed value, and that no better predictor can be derived even with all past values of the series available. At least to a close approximation, the stock market is a martingale. Under the assumptions of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>, the martingale residuals ordered in time form a martingale.</p>
+<p>In probability, a <strong>martingale</strong> is a sequence of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> such that the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> of the next event at any time is the present observed value, and that no better predictor can be derived even with all past values of the series available. At least to a close approximation, the stock market is a martingale. Under the assumptions of the <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>, the martingale residuals ordered in time form a martingale.</p>
 </dd>
 </dl>
 </div>
@@ -1907,7 +1907,7 @@ Table&nbsp;4: Patients with the largest and the smallest <a href="#/def-martinga
 <li>We then plot these martingale residuals against the values of the variable.</li>
 <li>We can see curvature, or a possible suggestion that the variable can be discretized.</li>
 </ul>
-<p>Let’s use this to examine the <code>score</code> and <code>wtime</code> variables in the <code>hodg2</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>.</p>
+<p>Let’s use this to examine the <code>score</code> and <code>wtime</code> variables in the <code>hodg2</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
 <h4 class="unnumbered" id="karnofsky-score">Karnofsky score</h4>
 <p><a href="#/fig-martingale-score" class="quarto-xref">Figure&nbsp;15</a> plots the <a href="#/def-martingale-residual">martingale residuals</a> of the model without the Karnofsky score against that score:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>plot_martingale <span class="ot">&lt;-</span> <span class="cf">function</span>(data, covariate, x_label) {</span>
@@ -2111,7 +2111,7 @@ Table&nbsp;6: <a href="https://morrison-lab.github.io/sds/model-validation.html#
 </div>
 </figure>
 </div>
-<p>The new model has better (lower) <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a>.</p>
+<p>The new model has better (lower) <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a>.</p>
 </section><section class="slide level2"><div id="exm-wtime-form" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Martingale residuals before and after changing the form of waiting time)</strong></span> &nbsp;</p>
 <div class="cell">
@@ -2202,7 +2202,7 @@ r_i^D &amp;\stackrel{\text{def}}{=}{\operatorname{sign}\mathopen{}\left\{r_i^M\r
 <p><span id="eq-deviance-residual-cox-snell"><span class="math display">\[
 r_i^D = {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(r_i^{CS}\right)\mathclose{}}\right]\mathclose{}}
 \tag{37}\]</span></span></p>
-<aside class="notes"><p>Deviance residuals are roughly centered on 0 with approximate <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive <span class="math inline">\(r^D_i\)</span>) and unexpectedly long survival (large negative <span class="math inline">\(r^D_i\)</span>).</p>
+<aside class="notes"><p>Deviance residuals are roughly centered on 0 with approximate <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive <span class="math inline">\(r^D_i\)</span>) and unexpectedly long survival (large negative <span class="math inline">\(r^D_i\)</span>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2817,7 +2817,7 @@ Table&nbsp;8: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Line
 </div>
 </figure>
 </div>
-<p>For non-Hodgkin’s, the allogenic graft has the smaller <a href="../chapters/intro-to-survival-analysis.html#def-hazard">estimated hazard</a>, but this result is not <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">statistically significant</a> (<span class="math inline">\(p =\)</span> 0.26). For Hodgkin’s, the autologous graft has a much smaller estimated hazard.</p>
+<p>For non-Hodgkin’s, the allogenic graft has the smaller <a href="../chapters/intro-to-survival-analysis.html#def-hazard">estimated hazard</a>, but this result is not <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">statistically significant</a> (<span class="math inline">\(p =\)</span> 0.26). For Hodgkin’s, the autologous graft has a much smaller estimated hazard.</p>
 </section><section id="addressing-diagnostic-issues-through-model-modification" class="slide level2 scrollable" data-number="1.8"><h2>
 <span class="header-section-number">1.8</span> Addressing Diagnostic Issues Through Model Modification</h2>
 <aside class="notes"><p>The diagnostic tests and plots reveal two key concerns:</p>
@@ -3300,8 +3300,8 @@ Table&nbsp;10: <a href="https://morrison-lab.github.io/sds/inference.html#def-p-
 </div>
 </figure>
 </div>
-<aside class="notes"><p>We deliberately omit <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic">AIC</a> from this comparison: the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-partial-lik">partial likelihood</a> of a stratified model is computed within strata and excludes the between-stratum comparisons that <code>hodg_cox2</code>’s partial likelihood includes, so the AIC values of these models are not comparable.</p>
-<p>In <a href="#/tbl-model-compare" class="quarto-xref">Table&nbsp;10</a>, <code>cox.zph()</code> rejects <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards</a> for every model except <code>hodg_cox4</code>. The trade-off is that <code>hodg_cox4</code> gives no <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> for disease type or graft type, because their effects are absorbed into the four <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazards</a>. It also has only 26 deaths or relapses in four strata, so <code>cox.zph()</code> has little <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power">power</a> to detect non-proportionality that remains.</p>
+<aside class="notes"><p>We deliberately omit <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> and <a href="https://morrison-lab.github.io/sds/model-validation.html#def-aic" class="cross-site-xref">AIC</a> from this comparison: the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-partial-lik">partial likelihood</a> of a stratified model is computed within strata and excludes the between-stratum comparisons that <code>hodg_cox2</code>’s partial likelihood includes, so the AIC values of these models are not comparable.</p>
+<p>In <a href="#/tbl-model-compare" class="quarto-xref">Table&nbsp;10</a>, <code>cox.zph()</code> rejects <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards</a> for every model except <code>hodg_cox4</code>. The trade-off is that <code>hodg_cox4</code> gives no <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> for disease type or graft type, because their effects are absorbed into the four <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazards</a>. It also has only 26 deaths or relapses in four strata, so <code>cox.zph()</code> has little <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-power" class="cross-site-xref">power</a> to detect non-proportionality that remains.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3448,7 +3448,7 @@ Figure&nbsp;32: <a href="../chapters/nonparametric-survival-analysis.html#def-KM
 </div>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a> in <a href="#/fig-km-anderson" class="quarto-xref">Figure&nbsp;32</a> cross, which indicates a problem in the proportionality assumption by sex.</p>
 <h3 id="graph-the-nelson-aalen-cumulative-hazard">Graph the Nelson-Aalen cumulative hazard</h3>
-<p>We can also look at the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> on a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log">log</a> scale (the “cloglog” scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" --> The curves for the two sexes cross in <a href="#/fig-cuhaz-anderson" class="quarto-xref">Figure&nbsp;33</a>:</p>
+<p>We can also look at the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> on a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> scale (the “cloglog” scale). <!-- check-term-links: allow: a log axis, not the scale in "generalized additive model for location, scale, and shape" --> The curves for the two sexes cross in <a href="#/fig-cuhaz-anderson" class="quarto-xref">Figure&nbsp;33</a>:</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a>anderson_na_model <span class="ot">&lt;-</span> <span class="fu">survfit</span>(</span>
 <span id="cb79-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> sex,</span>
 <span id="cb79-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson,</span>
@@ -3484,7 +3484,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <ul>
 <li>In a <a href="#/def-stratified-cox">stratified Cox model</a>, each stratum, defined by one or more factors, has its own <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> <span class="math inline">\({{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\)</span>.</li>
 <li>But the coefficients for each variable not used in the strata definitions are assumed to be the same across strata.</li>
-<li>To check if this assumption is reasonable one can include interactions with strata and see if they are <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">significant</a> (this specification may generate a warning and NA lines, but these warnings and NA lines can be ignored).</li>
+<li>To check if this assumption is reasonable one can include interactions with strata and see if they are <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significant</a> (this specification may generate a warning and NA lines, but these warnings and NA lines can be ignored).</li>
 <li>Since the <code>sex</code> variable shows possible non-proportionality, we try stratifying on <code>sex</code>.</li>
 </ul>
 <div class="cell">
@@ -4086,7 +4086,7 @@ Figure&nbsp;35: Three <a href="#/def-time-dependent-covariate">time-dependent co
 <h3 id="analysis-in-r">Analysis in R</h3>
 <ul>
 <li>We form a variable <code>precovery</code> which is = 0 before platelet recovery and is = 1 after platelet recovery, if it occurs.</li>
-<li>For each subject where platelet recovery occurs, we set up multiple records (lines in the data frame). For example, one goes from t = 0 to the time of platelet recovery, and one goes from that time to relapse, death, or the end of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up">follow-up</a>.</li>
+<li>For each subject where platelet recovery occurs, we set up multiple records (lines in the data frame). For example, one goes from t = 0 to the time of platelet recovery, and one goes from that time to relapse, death, or the end of <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>.</li>
 <li>We do the same for acute GVHD and chronic GVHD.</li>
 <li>For each record, the covariates are constant.</li>
 </ul>
@@ -4488,7 +4488,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 <span id="cb106-41"><a aria-label="41"></a><span class="co">#&gt; Score (logrank) test = 47.2  on 9 df,   p=4e-07</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Platelet recovery is highly <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant">significant</a>.</p>
+<p>Platelet recovery is highly <a href="https://morrison-lab.github.io/sds/inference.html#def-statistically-significant" class="cross-site-xref">significant</a>.</p>
 <p>Neither acute GVHD (<code>agvhd</code>) nor chronic GVHD (<code>cgvhd</code>) has a statistically significant effect here, nor are they significant in models with the other one removed.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a aria-label="1"></a><span class="fu">update</span>(bmt_coxph_TV, . <span class="sc">~</span> . <span class="sc">-</span> agvhd) <span class="sc">|&gt;</span> <span class="fu">summary</span>()</span>
@@ -4680,7 +4680,7 @@ Figure&nbsp;37: <a href="../chapters/intro-to-survival-analysis.html#def-hazard-
 <li>Sometimes an appropriate analysis requires consideration of recurrent events.</li>
 <li>A patient with arthritis may have more than one flareup. The same is true of many recurring-remitting diseases.</li>
 <li>In this case, we have more than one line in the data frame, but each line may have an event.</li>
-<li>We have to use a “robust” <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator">estimator</a> to account for <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of time-to-events within a patient.</li>
+<li>We have to use a “robust” <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimator" class="cross-site-xref">estimator</a> to account for <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> of time-to-events within a patient.</li>
 </ul>
 <h3 id="bladder-cancer-data-set">Bladder Cancer Data Set</h3>
 <p>The bladder cancer dataset from <span class="citation" data-cites="kleinbaum2012survival">Kleinbaum and Klein <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> contains recurrent event outcome information for eighty-six cancer patients followed for the recurrence of bladder cancer tumor after transurethral surgical excision (Byar and Green 1980). The exposure of interest is the effect of the drug treatment of thiotepa. Control variables are the initial number and initial size of tumors. The data layout is suitable for a counting processes approach.</p>
@@ -4974,7 +4974,7 @@ Table&nbsp;14: <a href="../chapters/proportional-hazards-models.html#def-ph-mode
 <p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
-<p>The <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio</a> and score tests assume <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> of observations within a cluster. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test">Wald</a> and robust score tests do not.</p>
+<p>The <a href="../chapters/multiple-logistic-regression.html#def-lrt">likelihood ratio</a> and score tests assume <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> of observations within a cluster. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test" class="cross-site-xref">Wald</a> and robust score tests do not.</p>
 </div>
 </div>
 </div>

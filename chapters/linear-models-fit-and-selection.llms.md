@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3127,7 +3127,7 @@ For comparison, [Table 2.2](#tbl-LRT-bw-compare) shows the approximate [likelih
 >
 > Table 2.2: Approximate [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) of the parallel-slopes model (row 1) against the model with a sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction), for the birth weights of 24 babies. The first model has no [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests), so its last three cells are `NA`.
 
-Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the $F_{1, n-4}$ distribution, while the LRT uses the asymptotic $\chi^2_1$ distribution. For large $n$, these p-values converge.
+Compare the p-values from [`anova()`](https://rdrr.io/r/stats/anova.html) (exact F-test) and [`lmtest::lrtest()`](https://rdrr.io/pkg/lmtest/man/lrtest.html) (approximate LRT). They are similar but not identical: the F-test uses the [F-distribution with](https://morrison-lab.github.io/sds/inference.html#def-f-dist) $1$ and $n- 4$ degrees of freedom, while the LRT uses the asymptotic $\chi^{2}_1$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist). The two p-values get closer together as $n$ grows.
 
 ------------------------------------------------------------------------
 
@@ -3371,7 +3371,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > &= \frac{\hat{\beta}_j^2}{s^2 v_j}
 > && \text{(combine fractions)}
 > \\
-> &= \mathopen{}\left(\frac{\hat{\beta}_j}{s \sqrt{v_j}}\right)\mathclose{}^2
+> &= {\mathopen{}\left(\frac{\hat{\beta}_j}{s \sqrt{v_j}}\right)\mathclose{}}^{2}
 > && \text{(factor out the square)}
 > \\
 > &= T^2
@@ -3384,12 +3384,12 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > For the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value), let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = n- p_2$ df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $1$ and $\nu$ df ([sds example](https://morrison-lab.github.io/sds/inference.html#exm-f-dist)). Let $t$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $T$, and let $f \stackrel{\text{def}}{=}t^2$. Then:
 >
 > $$\begin{aligned}
-> \mathbb{P}(T_\nu^2 \ge f)
-> &= \mathbb{P}(T_\nu^2 \ge t^2)
-> && (f = t^2)
+> {\Pr\mathopen{}\left(T_\nu^2 \ge f\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(T_\nu^2 \ge t^2\right)\mathclose{}}
+> && \text{(definition of } f \text{)}
 > \\
-> &= \mathbb{P}(\mathopen{}\left|T_\nu\right|\mathclose{} \ge \mathopen{}\left|t\right|\mathclose{})
-> && \text{(square roots)}
+> &= {\Pr\mathopen{}\left(\mathopen{}\left|T_\nu\right|\mathclose{} \ge \mathopen{}\left|t\right|\mathclose{}\right)\mathclose{}}
+> && \text{(take square roots of both sides)}
 > \end{aligned}
 > \tag{2.63}$$
 >

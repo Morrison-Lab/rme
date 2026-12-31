@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 14:53:50 (UTC)
+Last modified: 2026-12-31: 15:42:10 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2301,21 +2301,22 @@ Large values of the statistic, and small [p-values](https://morrison-lab.github.
 
 If our [Gaussian linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) is correct, the [residuals](#def-resid-fitted) $\hat{\varepsilon}_i$ and [standardized residuals](#def-stred) ${\hat{\varepsilon}'{}}_i$ should have:
 
-- an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with:
-- a mean of 0
-- a nearly [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked): exactly $\sigma^2(1-h_{ii})$ for $\hat{\varepsilon}_i$ ([Equation 2.24](#eq-var-resid-leverage)), which is close to $\sigma^2$ when the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is small, and approximately 1 for ${\hat{\varepsilon}'{}}_i$
+- an approximately [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
+- a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of 0
+- a nearly [constant variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked):
+  - The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\varepsilon}_i$ is exactly $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$, as [Equation 2.24](#eq-var-resid-leverage) says. It is close to $\sigma^2$ when the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) is small.
+  - The variance of ${\hat{\varepsilon}'{}}_i$ is approximately 1.
 
-This mean and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) structure should be true **for every** value of $x$.
+The mean and variance should follow this pattern at *every* value of the [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
-------------------------------------------------------------------------
+For the covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathopen{}\left(x_1, \ldots, x_p\right)\mathclose{}$, the model’s [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) is:
 
-If we didn’t correctly guess the functional form of the linear component of the mean, for covariate vector $x = (x_1,\ldots,x_p)$, $${\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p$$
+$${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \beta_{0} + \sum_{j=1}^{p} \beta_{j} x_j
+\tag{3.13}$$
 
-Then the residuals might have nonzero mean.
+If this [formula](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) is wrong, the residuals might have a nonzero mean at some values of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
-Regardless of whether we guessed the [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) correctly, the variance of the residuals might differ between values of $x$.
-
-------------------------------------------------------------------------
+Whether or not the formula is right, the variance of the residuals might not be the same at every value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 
 #### Residuals versus fitted values
 
@@ -2333,11 +2334,11 @@ To look for these issues, we can plot the residuals $\hat{\varepsilon}_i$ agains
 >
 > Figure 3.12: `birthweight` [model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact): [residuals](#def-resid-fitted) versus [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value)
 
-If the model is correct, the blue line should stay flat and close to 0, and the cloud of dots should have the same vertical spread regardless of the fitted value.
+If the model is correct, the blue line should stay horizontal and close to 0, and the cloud of dots should have the same vertical spread at every [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value).
 
-If not, we probably need to change the functional form of the linear component of the mean, $${\mathbb{E}\mathopen{}\left[Y \mid X=x\right]\mathclose{}} = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p$$
+If the blue line is not horizontal, we probably need to change the [mean function](https://morrison-lab.github.io/sds/model-validation.html#def-mean-function) in [Equation 3.13](#eq-resid-mean-function).
 
-------------------------------------------------------------------------
+If the vertical spread changes with the fitted value, the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is probably not [constant](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked).
 
 #### Example: PLOS Medicine title length data
 
@@ -2681,8 +2682,6 @@ BIC(lm_PLOS_log)
 >
 > Figure 3.19: Linear, [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial), [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial), and [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) models for title length in the *PLOS Medicine* [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), extended to 60 authors
 
-------------------------------------------------------------------------
-
 #### Scale-location plot
 
 > **NOTE:**
@@ -2759,8 +2758,6 @@ If the line trends upward or downward, the residual variance $\sigma^2$ might no
 > >
 > > Figure 3.22: Scale-location plot for simulated data with non-constant variance
 
-------------------------------------------------------------------------
-
 #### Residuals versus leverage
 
 > **NOTE:**
@@ -2770,7 +2767,7 @@ If the line trends upward or downward, the residual variance $\sigma^2$ might no
 > A **residuals-versus-leverage plot** is a [scatterplot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) with one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation): the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii}$ on the horizontal axis and the [standardized residual](#def-stred) ${\hat{\varepsilon}'{}}_i$ on the vertical axis [\[8\]](#ref-wiktionary_plot):
 >
 > $$\mathopen{}\left(h_{ii}, {\hat{\varepsilon}'{}}_i\right)\mathclose{}, \quad i = 1, \ldots, n
-> \tag{3.13}$$
+> \tag{3.14}$$
 
 > **NOTE:**
 >
@@ -2818,8 +2815,6 @@ hers_cooks[hers_top]
 > [![Standardized residuals against leverage. Most points have leverage below 0.005 and standardized residuals between about -3 and 7. A few points reach leverages near 0.02. One of them, observation 1526, has a standardized residual near 3, and another, observation 778, has one near -2.2. The blue trend line starts near 0 and falls to about -0.7 at the right end.](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-46-1.png)](linear-model-diagnostics_files/figure-revealjs/unnamed-chunk-46-1.png "Figure 3.24: HERS interaction model: standardized residuals versus leverage")
 >
 > Figure 3.24: HERS [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model: [standardized residuals](#def-stred) versus [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage)
-
-------------------------------------------------------------------------
 
 ## 3.6 Comparing the residuals with simulated residuals
 
@@ -2927,7 +2922,7 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > \underbrace{\mathbf{X}}_{n\times p}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{p \times 1},
 > \sigma^2\underbrace{\mathbb{I}_{n}}_{n\times n}
 > \right)\mathclose{}
-> \tag{3.14}$$
+> \tag{3.15}$$
 >
 > where the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) $\sigma$ is positive, the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) $\mathbf{X}$ has $p < n$ [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), and every [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii}$ is less than 1.
 >
@@ -2958,11 +2953,11 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > \\ &= \sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
 > \\ &\quad \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
 > \end{aligned}
-> \tag{3.15}$$
+> \tag{3.16}$$
 >
-> The $i$th entry of each side of [Equation 3.15](#eq-resid-scaled-noise) gives:
+> The $i$th entry of each side of [Equation 3.16](#eq-resid-scaled-noise) gives:
 >
-> $$\hat{\varepsilon}_i = \sigma w_i \tag{3.16}$$
+> $$\hat{\varepsilon}_i = \sigma w_i \tag{3.17}$$
 >
 > The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) $\hat{\sigma}$ divides the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of squared residuals by $n- p$, the residual degrees of freedom, as R’s [`rstandard()`](https://rdrr.io/r/stats/influence.measures.html) and [`simulate()`](https://rdrr.io/r/stats/simulate.html) do:
 >
@@ -2981,7 +2976,7 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > \\ &= \sigma\sqrt{\frac{1}{n- p}\sum_{i=1}^nw_i^2}
 > && \text{(} \sqrt{\sigma^2} = \sigma\text{ because } \sigma> 0 \text{)}
 > \end{aligned}
-> \tag{3.17}$$
+> \tag{3.18}$$
 >
 > Therefore:
 >
@@ -2996,9 +2991,9 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > \\ &= \frac{w_i}{\sqrt{\frac{1}{n- p}\sum_{j=1}^n w_j^2}\sqrt{1 - h_{ii}}}
 > && \text{(divide top and bottom by } \sigma\text{)}
 > \end{aligned}
-> \tag{3.18}$$
+> \tag{3.19}$$
 >
-> The third line uses [Equation 3.17](#eq-sigma-hat-scaled-noise). The last line contains only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$, $n$, $p$, and the [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage). All of them are [measurable functions](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$, and the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ does not involve $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ or $\sigma$. Therefore the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of ${\hat{\varepsilon}'{}}_1, \ldots, {\hat{\varepsilon}'{}}_{n}$ given $\mathbf{X}$ is the same for every value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and $\sigma$.
+> The third line uses [Equation 3.18](#eq-sigma-hat-scaled-noise). The last line contains only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$, $n$, $p$, and the [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage). All of them are [measurable functions](https://morrison-lab.github.io/mds/measures-integrals.html#def-measurable-function) of $\mathbf{X}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$, and the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ does not involve $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ or $\sigma$. Therefore the [joint distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-distribution) of ${\hat{\varepsilon}'{}}_1, \ldots, {\hat{\varepsilon}'{}}_{n}$ given $\mathbf{X}$ is the same for every value of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and $\sigma$.
 
 > **NOTE:**
 >

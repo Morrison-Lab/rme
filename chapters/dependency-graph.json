@@ -312,16 +312,6 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation"
   },
   {
-   "id": "pds/variance-covariance#def-sd",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-sd",
-   "kind": "def",
-   "title": "sd",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-sd"
-  },
-  {
    "id": "rme/Intro-to-GLMs#def-causal-inference",
    "site": "rme",
    "page": "Intro-to-GLMs",
@@ -8872,46 +8862,6 @@
    "position": 9
   },
   {
-   "id": "sds/correlation-regression#def-r-squared",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-r-squared",
-   "kind": "def",
-   "title": "r squared",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"
-  },
-  {
-   "id": "sds/estimation#def-estimate",
-   "site": "sds",
-   "page": "estimation",
-   "div": "def-estimate",
-   "kind": "def",
-   "title": "estimate",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/estimation.html#def-estimate"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-observation",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-observation",
-   "kind": "def",
-   "title": "observation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation"
-  },
-  {
-   "id": "sds/exploratory-descriptive#def-sample",
-   "site": "sds",
-   "page": "exploratory-descriptive",
-   "div": "def-sample",
-   "kind": "def",
-   "title": "sample",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample"
-  },
-  {
    "id": "sds/exponential-families#def-glm-deviance",
    "site": "sds",
    "page": "exponential-families",
@@ -8920,46 +8870,6 @@
    "title": "glm deviance",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-deviance"
-  },
-  {
-   "id": "sds/exponential-families#def-glm-null-deviance",
-   "site": "sds",
-   "page": "exponential-families",
-   "div": "def-glm-null-deviance",
-   "kind": "def",
-   "title": "glm null deviance",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance"
-  },
-  {
-   "id": "sds/logistic-inference#def-covariate-pattern",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-covariate-pattern",
-   "kind": "def",
-   "title": "covariate pattern",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern"
-  },
-  {
-   "id": "sds/logistic-inference#def-replicates",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-replicates",
-   "kind": "def",
-   "title": "replicates",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates"
-  },
-  {
-   "id": "sds/model-validation#def-fitted-model",
-   "site": "sds",
-   "page": "model-validation",
-   "div": "def-fitted-model",
-   "kind": "def",
-   "title": "fitted model",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model"
   },
   {
    "id": "sds/model-validation#def-leverage",
@@ -12734,14 +12644,6 @@
    "rme/independence-diagnostics#def-breusch-godfrey-regression"
   ],
   [
-   "rme/independence-diagnostics#def-breusch-godfrey-diagnostic",
-   "sds/correlation-regression#def-r-squared"
-  ],
-  [
-   "rme/independence-diagnostics#def-breusch-godfrey-diagnostic",
-   "sds/exploratory-descriptive#def-sample"
-  ],
-  [
    "rme/independence-diagnostics#def-breusch-godfrey-regression",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -13615,23 +13517,7 @@
   ],
   [
    "rme/linear-model-diagnostics#def-external-stred",
-   "pds/variance-covariance#def-sd"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
    "rme/linear-model-diagnostics#def-resid-fitted"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/estimation#def-estimate"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-external-stred",
-   "sds/model-validation#def-fitted-model"
   ],
   [
    "rme/linear-model-diagnostics#def-fligner-killeen-test",
@@ -13970,10 +13856,6 @@
    "rme/linear-models-fit-and-selection#def-null-model"
   ],
   [
-   "rme/linear-models-fit-and-selection#def-null-deviance",
-   "sds/exponential-families#def-glm-null-deviance"
-  ],
-  [
    "rme/linear-models-fit-and-selection#def-null-model",
    "rme/Intro-to-GLMs#def-regression-model"
   ],
@@ -14000,18 +13882,6 @@
   [
    "rme/linear-models-fit-and-selection#def-reduced-model",
    "rme/Linear-models-overview#def-lm-general-form"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/exploratory-descriptive#def-observation"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/logistic-inference#def-covariate-pattern"
-  ],
-  [
-   "rme/linear-models-fit-and-selection#def-replicates",
-   "sds/logistic-inference#def-replicates"
   ],
   [
    "rme/linear-models-fit-and-selection#def-saturated-model",

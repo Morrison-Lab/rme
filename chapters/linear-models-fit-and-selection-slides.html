@@ -399,7 +399,7 @@ text-align: center;
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>include_reference_lines <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>This chapter measures how well a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model">fitted</a> <a href="../chapters/Linear-models-overview.html">Gaussian linear regression model</a> describes the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>, and compares competing models.</p>
+<p>This chapter measures how well a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> <a href="../chapters/Linear-models-overview.html">Gaussian linear regression model</a> describes the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, and compares competing models.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -559,7 +559,7 @@ Table&nbsp;2: Unique covariate combinations in the <code>birthweight</code> data
 </section><section class="slide level2"><div id="def-replicates" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Replicates)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: rme calls the observations of a pattern replicates only when there are two or more; sds's general definition counts every observation of a pattern -->
-<p>If a given <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern">covariate pattern</a> has more than one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation">observation</a> in a dataset, those observations are called <strong><a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates">replicates</a></strong> <span class="citation" data-cites="wiktionary_replicates"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p>If a given <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> has more than one <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> in a dataset, those observations are called <strong><a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates" class="cross-site-xref">replicates</a></strong> <span class="citation" data-cites="wiktionary_replicates"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-replicate-bw" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Replicates in the <code>birthweight</code> data)</strong></span> In the <code>birthweight</code> dataset, there are 2 <a href="#/def-replicates">replicates</a> of the combination “female, age 36” (<a href="#/tbl-bw-x-combos" class="quarto-xref">Table&nbsp;2</a>).</p>
@@ -1058,7 +1058,7 @@ D \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathope
 <p><span class="theorem-title"><strong>Definition 5 (Null deviance)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: restates the sds GLM null deviance in this chapter's notation, with the null model of @def-null-model (rme#1523) -->
 <!-- check-literal-math-letters: allow: D is the deviance, as in def-deviance -->
-<p>The <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance">null deviance</a></strong> <span class="math inline">\(D_0\)</span> is the <a href="#/def-deviance">deviance</a> of the <a href="#/def-null-model">null model</a>:</p>
+<p>The <strong><a href="https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance" class="cross-site-xref">null deviance</a></strong> <span class="math inline">\(D_0\)</span> is the <a href="#/def-deviance">deviance</a> of the <a href="#/def-null-model">null model</a>:</p>
 <p><span id="eq-null-deviance"><span class="math display">\[
 D_0 \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}
 \tag{12}\]</span></span></p>
@@ -3756,7 +3756,7 @@ Table&nbsp;9: Approximate <a href="https://morrison-lab.github.io/sds/intro-MLEs
 </div>
 </figure>
 </div>
-<aside class="notes"><p>Compare the p-values from <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> (exact F-test) and <code><a href="https://rdrr.io/pkg/lmtest/man/lrtest.html">lmtest::lrtest()</a></code> (approximate LRT). They are similar but not identical: the F-test uses the <span class="math inline">\(F_{1, n-4}\)</span> distribution, while the LRT uses the asymptotic <span class="math inline">\(\chi^2_1\)</span> distribution. For large <span class="math inline">\(n\)</span>, these p-values converge.</p>
+<aside class="notes"><p>Compare the p-values from <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> (exact F-test) and <code><a href="https://rdrr.io/pkg/lmtest/man/lrtest.html">lmtest::lrtest()</a></code> (approximate LRT). They are similar but not identical: the F-test uses the <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">F-distribution with <span class="math inline">\(1\)</span> and <span class="math inline">\(n- 4\)</span> degrees of freedom</a>, while the LRT uses the asymptotic <span class="math inline">\(\chi^{2}_1\)</span> <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">distribution</a>. The two p-values get closer together as <span class="math inline">\(n\)</span> grows.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -4051,7 +4051,7 @@ F
 &amp;= \frac{\hat{\beta}_j^2}{s^2 v_j}
 &amp;&amp; \text{(combine fractions)}
 \\
-&amp;= \mathopen{}\left(\frac{\hat{\beta}_j}{s \sqrt{v_j}}\right)\mathclose{}^2
+&amp;= {\mathopen{}\left(\frac{\hat{\beta}_j}{s \sqrt{v_j}}\right)\mathclose{}}^{2}
 &amp;&amp; \text{(factor out the square)}
 \\
 &amp;= T^2
@@ -4062,12 +4062,12 @@ F
 <p>For the <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-values</a>, let <span class="math inline">\(T_\nu\)</span> have the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">t-distribution</a> with <span class="math inline">\(\nu = n- p_2\)</span> df. Its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> has the <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">F-distribution</a> with <span class="math inline">\(1\)</span> and <span class="math inline">\(\nu\)</span> df (<a href="https://morrison-lab.github.io/sds/inference.html#exm-f-dist" class="cross-site-xref">sds example</a>). Let <span class="math inline">\(t\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(T\)</span>, and let <span class="math inline">\(f \stackrel{\text{def}}{=}t^2\)</span>. Then:</p>
 <p><span id="eq-partial-f-t-pvalue"><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(T_\nu^2 \ge f)
-&amp;= \mathbb{P}(T_\nu^2 \ge t^2)
-&amp;&amp; (f = t^2)
+{\Pr\mathopen{}\left(T_\nu^2 \ge f\right)\mathclose{}}
+&amp;= {\Pr\mathopen{}\left(T_\nu^2 \ge t^2\right)\mathclose{}}
+&amp;&amp; \text{(definition of } f \text{)}
 \\
-&amp;= \mathbb{P}(\mathopen{}\left|T_\nu\right|\mathclose{} \ge \mathopen{}\left|t\right|\mathclose{})
-&amp;&amp; \text{(square roots)}
+&amp;= {\Pr\mathopen{}\left(\mathopen{}\left|T_\nu\right|\mathclose{} \ge \mathopen{}\left|t\right|\mathclose{}\right)\mathclose{}}
+&amp;&amp; \text{(take square roots of both sides)}
 \end{aligned}
 \tag{106}\]</span></span></p>
 <p>The left side is the p-value of the F-test, and the right side is the p-value of the two-sided <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-coef-t-test" class="cross-site-xref">t-test</a>.</p>
