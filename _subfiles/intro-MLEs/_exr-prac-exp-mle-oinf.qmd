@@ -1,7 +1,10 @@
 :::{#exr-prac-exp-mle-oinf}
 #### Observed information for the exponential mean
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle, use the [second derivative](@mds:def-second-derivative) from @exr-prac-exp-mle-second-derivative to derive the [observed information](@sds:def-oinf)
-$I(\pmean; \vx) = -\hess(\pmean; \vx)$.
+Consider the setting of @exr-prac-exp-mle.
+
+Derive the [observed information](@sds:def-oinf) $\oinff{\pmean; \vx} = -\hess(\pmean; \vx)$,
+using the [second derivative](@mds:def-second-derivative) from @exr-prac-exp-mle-second-derivative.
 
 :::

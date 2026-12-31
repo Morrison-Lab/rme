@@ -1,11 +1,15 @@
 :::{#exr-prac-exp-mle-mle}
 #### Maximum likelihood estimate of the exponential mean
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle,
-use the [score](@sds:def-score) from @exr-prac-exp-mle-score to solve the [score equation](@sds:def-score-equation)
+Consider the setting of @exr-prac-exp-mle.
+
+The [score](@sds:def-score) from @exr-prac-exp-mle-score gives this [score equation](@sds:def-score-equation):
+
 $$
 \score(\pmean; \vx) = 0
-$$
-to show that $\hat\pmean_{ML} = \bar{x}$.
+$$ {#eq-prac-exp-mle-score-equation}
+
+Solve the score equation to show that $\emean_{\text{ML}} = \rvarbar$.
 
 :::

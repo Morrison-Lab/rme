@@ -1,6 +1,10 @@
 :::{#exr-prac-exp-mle-second-derivative}
 #### Second derivative of the exponential log-likelihood
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle, [differentiate](@mds:def-derivative) the [score](@sds:def-score) from @exr-prac-exp-mle-score to compute the [second derivative](@mds:def-second-derivative) of the [log-likelihood](@sds:def-loglik).
+Consider the setting of @exr-prac-exp-mle.
+
+Compute the [second derivative](@mds:def-second-derivative) of the [log-likelihood](@sds:def-loglik)
+by [differentiating](@mds:def-derivative) the [score](@sds:def-score) from @exr-prac-exp-mle-score.
 
 :::

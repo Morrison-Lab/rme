@@ -1,7 +1,10 @@
 :::{#exr-prac-exp-mle-maximum}
 #### Check the critical point is a maximum
+<!-- local-definition-ok: the practice exam gives this exercise on its own page -->
 
-In the setting of @exr-prac-exp-mle,
-use the [second derivative](@mds:def-second-derivative) from @exr-prac-exp-mle-second-derivative to verify that the [critical point](@sds:def-critical-point) $\hat\pmean_{ML}$ from @exr-prac-exp-mle-mle is a maximum.
+Consider the setting of @exr-prac-exp-mle.
+
+Verify that the [critical point](@sds:def-critical-point) $\emean_{\text{ML}}$ from @exr-prac-exp-mle-mle is a [maximum](@mds:def-maximum),
+using the [second derivative](@mds:def-second-derivative) from @exr-prac-exp-mle-second-derivative.
 
 :::
