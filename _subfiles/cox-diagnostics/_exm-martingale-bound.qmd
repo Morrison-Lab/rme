@@ -1,0 +1,35 @@
+:::{#exm-martingale-bound}
+#### The largest and the smallest martingale residual in the lymphoma data
+
+<!-- no-figure: the example compares two pairs of numbers, which its table shows -->
+
+::::{#tbl-martingale-bound}
+
+```{r}
+#| label: martingale-bound
+#| code-fold: true
+hodg_martingale <-
+  hodg2 |>
+  mutate(
+    failed = as.numeric(delta == "dead"),
+    martingale = residuals(hodg_cox1),
+    cox_snell = failed - martingale
+  ) |>
+  arrange(-martingale) |>
+  dplyr::select(time, delta, cox_snell, martingale)
+stopifnot(hodg_martingale$martingale <= 1)
+
+hodg_extremes <- hodg_martingale |> dplyr::slice(c(1, n()))
+extreme_names <- c("Days", "Status", "Cox-Snell", "Martingale")
+knitr::kable(hodg_extremes, digits = 2, col.names = extreme_names)
+```
+
+Patients with the largest and the smallest [martingale residual](#def-martingale-residual) in the lymphoma model `hodg_cox1`.
+
+::::
+
+In @tbl-martingale-bound, the largest [martingale residual](#def-martingale-residual) is `r round(hodg_extremes$martingale[1], 2)`,
+which is less than 1.
+The smallest is `r round(hodg_extremes$martingale[2], 2)`,
+which is farther from 0.
+:::

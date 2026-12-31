@@ -1,0 +1,10 @@
+:::{#rem-cox-snell-exponential}
+#### Cox-Snell residuals of an accurate model look like a censored exponential sample
+
+If the [estimated](@sds:def-estimate) [survival function](#def-surv-fn) $\esurv_i$ is accurate,
+then $r^{CS}_i$ is close to the true [cumulative hazard](#def-cuhaz) at $t_i$.
+According to @thm-cuhaz-exponential, the [Cox-Snell residuals](#def-CS-resid)
+should then look like a [censored](#def-right-censor) [sample](@sds:def-sample)
+from the [exponential distribution](@pds:def-exponential) with constant [hazard](#def-hazard) $\haz(t) = 1$
+[@klein2003survival, p. 355].
+:::
