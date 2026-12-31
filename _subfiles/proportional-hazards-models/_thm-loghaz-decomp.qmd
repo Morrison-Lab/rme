@@ -32,7 +32,7 @@ $$
 \\ &\quad \text{(definition of baseline log-hazard)}
 \\
 &= \condloghaz{t}{\vx}
-\\ &\quad \text{(cancel } \condloghaz{t}{\vzero}\text{)}
+\\ &\quad \text{(} \condloghaz{t}{\vzero} - \condloghaz{t}{\vzero} = 0 \text{)}
 \ea
 $$ {#eq-decomposition-of-log-hazard-1}
 

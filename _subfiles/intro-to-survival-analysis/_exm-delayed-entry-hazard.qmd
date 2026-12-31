@@ -17,7 +17,7 @@ $$
 \\ &= \frac{0.2 \cdot 0.6}{1 \cdot 0.6}
 \\ &\quad \text{(substitute)}
 \\ &= 0.2
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(divide top and bottom by 0.6)}
 \ea
 $$ {#eq-exm-delayed-entry-hazard}
 

@@ -25,7 +25,7 @@ $$
 \ba
 \haz(t) &= \frac{c^2 t \ef{-ct}}{(1 + ct) \ef{-ct}}
 \\ &= \frac{c^2 t}{1 + ct}
-\\ &\quad \text{(cancel the exponentials)}
+\\ &\quad \text{(divide top and bottom by } \ef{-ct} \text{)}
 \ea
 $$ {#eq-surv-dist-gamma-haz}
 

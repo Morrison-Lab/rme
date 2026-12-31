@@ -53,7 +53,7 @@ $$
 \\ &= \esurv_k(t_{i-1}) - \esurv_k(t_{i-1}) + \esurv_k(t_{i-1}) \cd \frac{d_{ki}}{\nobs_i}
 \\ &\quad \text{(distribute)}
 \\ &= \esurv_k(t_{i-1}) \cd \frac{d_{ki}}{\nobs_i}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-naive-km-drop}
 

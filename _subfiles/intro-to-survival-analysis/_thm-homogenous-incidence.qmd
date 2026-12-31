@@ -22,7 +22,7 @@ $$
 \\ &= \frac{1}{N} N \haz(t)
 && \text{(add } N \text{ identical terms)}
 \\ &= \haz(t)
-&& \text{(cancel } N \text{)}
+&& \text{(} N / N = 1 \text{)}
 \ea
 $$ {#eq-homogenous-incidence-proof}
 

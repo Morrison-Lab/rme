@@ -17,7 +17,7 @@ $$
 \ba
 \frac{\Likf{\vb, \tilde{\cuhaz}_0}}{\Likf{\vb, \basecuhaz}}
 &= \expf{\teal{0.05} \cd \red{1}} \cd \expf{\teal{0.05} \cd \red{2}} \cd \expf{\teal{0.05} \cd \red{3}}
-&& \text{(cancel the equal factors)}
+&& \text{(divide out the equal factors)}
 \\
 &= \expf{0.30}
 && \text{(add the exponents)}

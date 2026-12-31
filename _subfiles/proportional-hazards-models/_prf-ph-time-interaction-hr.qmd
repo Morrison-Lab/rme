@@ -8,7 +8,7 @@ $$
 \\ &= \frac{\basehazf{t} \cdot \expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}}{\basehazf{t} \cdot \expf{\tprod{(\vxs)}{\vb} + \gamma \cdot \predvar^*_j \cdot g(t)}}
 \\ &\quad \text{(model with a time interaction)}
 \\ &= \frac{\expf{\tprod{\vx}{\vb} + \gamma \cdot \predvar_j \cdot g(t)}}{\expf{\tprod{(\vxs)}{\vb} + \gamma \cdot \predvar^*_j \cdot g(t)}}
-\\ &\quad \text{(cancel the baseline hazard)}
+\\ &\quad \text{(divide top and bottom by the baseline hazard)}
 \\ &= \expf{\tprod{\vx}{\vb} - \tprod{(\vxs)}{\vb} + \gamma \cdot \predvar_j \cdot g(t) - \gamma \cdot \predvar^*_j \cdot g(t)}
 \\ &\quad \text{(quotient of exponentials)}
 \\ &= \expf{\tp{(\vx - \vxs)}\vb + \gamma \cdot (\predvar_j - \predvar^*_j) \cdot g(t)}

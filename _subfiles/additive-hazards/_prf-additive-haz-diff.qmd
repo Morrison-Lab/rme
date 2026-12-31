@@ -8,7 +8,7 @@ $$
 \\ &= \regcoef_0(t) + \tprod{\vx}{\vb}(t) - \regcoef_0(t) - \tprod{(\vxs)}{\vb}(t)
 \\ &\quad \text{(distribute the minus sign)}
 \\ &= \tprod{\vx}{\vb}(t) - \tprod{(\vxs)}{\vb}(t)
-\\ &\quad \text{(cancel } \regcoef_0(t) \text{)}
+\\ &\quad \text{(} \regcoef_0(t) - \regcoef_0(t) = 0 \text{)}
 \\ &= \paren{\tp{\vx} - \tp{(\vxs)}} \vb(t)
 \\ &\quad \text{(factor out the coefficients)}
 \\ &= \tp{(\vx - \vxs)} \vb(t)

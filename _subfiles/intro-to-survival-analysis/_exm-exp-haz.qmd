@@ -15,7 +15,7 @@ $$
 &= \frac{\rate  \ef{-\rate t}}{\ef{-\rate t}}
 && \text{(exponential density and survival function)}\\
 &= \rate
-&& \text{(cancel } \ef{-\rate t} \text{)}
+&& \text{(divide top and bottom by } \ef{-\rate t} \text{)}
 \ea
 $$ {#eq-exp-haz}
 

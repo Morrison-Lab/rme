@@ -20,7 +20,7 @@ $$
 \\ &\quad \text{(linear approximation at } \evb \text{)}
 \\
 &= \underbrace{\mat{V}_i(\evb)}_{p \times p} \dims{\devof{\vb(t_i)}{\evb}}{p \times 1}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(subtract the equal means)}
 \ea
 $$ {#eq-schoenfeld-mean-steps}
 
@@ -57,13 +57,13 @@ $$
 \\ &\quad \text{(nearly equal covariance matrices)}
 \\
 &= \evb + \inv{-\hess^*(\evb)} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
-\\ &\quad \text{(cancel } K \text{)}
+\\ &\quad \text{(} K \cdot 1 / K = 1 \text{)}
 \\
 &= \evb + \devof{\vb(t_i)}{\evb}
 \\ &\quad \text{(a matrix times its inverse)}
 \\
 &= \vb(t_i)
-\\ &\quad \text{(cancel } \evb \text{)}
+\\ &\quad \text{(} \evb - \evb = \vzero \text{)}
 \ea
 $$ {#eq-scaled-schoenfeld-steps}
 
