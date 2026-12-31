@@ -45,7 +45,8 @@ These criteria add a penalty for each additional variable [@vittinghoff2e, p. 39
 4. **Penalized regression**:
 Use a method that shrinks the [coefficients](#def-linear-predictor) toward zero.
 The [LASSO](#def-lasso) drops the least important variables <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
-and shrinks the less precisely [estimated coefficients](@sds:def-estimate) of the others [@vittinghoff2e, p. 419]
+and shrinks the less precisely [estimated coefficients](@sds:def-estimate) of the others [@vittinghoff2e, p. 419],
+so one fit does both the selection and the estimation
 (see [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 ## The role of subject-matter knowledge {#sec-pred-sel-subject-matter}
