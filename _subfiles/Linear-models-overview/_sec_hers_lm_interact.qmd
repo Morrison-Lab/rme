@@ -2,19 +2,23 @@
 
 $$
 \ba
-Y|A,B &\sciid N(\mu(A,B), \sigma^2)\\
-\mu(a,b) &= \beta_0 + \beta_A a + \beta_B b + \beta_{AB}(a \cdot b)
+\Outvar \given A, B &\sciid \dNf{\mean\paren{A, B}, \ss}
+\\
+\mean\paren{a, b} &= \coef{0} + \coef{A} a + \coef{B} b + \coef{AB} \paren{a \cd b}
 \ea
 $$ {#eq-hers-interact}
 
-The slope of mean LDL with respect to BMI now depends on age:
+The [slope of mean LDL](@mds:def-slope) with respect to BMI now depends on age.
+At age 0, it is $\coef{B}$:
 
 $$
 \ba
-\deriv{b}\mu(A=\red{0}, B=b) &= \beta_B + \beta_{AB} \cdot \red{0} = \beta_B \\
-\deriv{b}\mu(A=\red{a}, B=b) &= \beta_B + \beta_{AB} \red{a}
+\deriv{b} \mean\paren{\red{a}, b} &= \coef{B} + \coef{AB} \cd \red{a}
+\\
+\deriv{b} \mean\paren{\red{0}, b} &= \coef{B} + \coef{AB} \cd \red{0}
+\\ &= \coef{B}
 \ea
-$$
+$$ {#eq-hers-bmi-slope}
 
 {{< include _subfiles/Linear-models-overview/_sec_hers_lm_interact_notes-2.qmd >}}
 

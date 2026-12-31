@@ -28,7 +28,7 @@ $$ {#eq-bw-interaction-question}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_coef_sampling_dist.qmd >}}
 
----
+{{< slidebreak >}}
 
 ### Estimated covariance matrix and standard errors
 

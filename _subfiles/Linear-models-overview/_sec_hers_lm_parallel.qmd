@@ -2,8 +2,9 @@
 
 $$
 \ba
-Y|A,B &\sciid N(\mu(A,B), \sigma^2)\\
-\mu(a,b) &= \beta_0 + \beta_A a + \beta_B b
+\Outvar \given A, B &\sciid \dNf{\mean\paren{A, B}, \ss}
+\\
+\mean\paren{a, b} &= \coef{0} + \coef{A} a + \coef{B} b
 \ea
 $$ {#eq-hers-parallel}
 
