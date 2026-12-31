@@ -47,7 +47,7 @@ The only thing that changes is the design matrix: each row $i$ of the design mat
 
 ## The general estimation recipe
 
-For a continuous response $\Outvar$ and a [basis expansion](#def-basis-expansion)
+For a [continuous](@sds:def-continuous-var) response $\Outvar$ and a [basis expansion](#def-basis-expansion)
 $b_1(\cdot), \ldots, b_K(\cdot)$:
 
 1. **Build the design matrix.**
@@ -70,7 +70,7 @@ $b_1(\cdot), \ldots, b_K(\cdot)$:
 
 3. **Plot the fitted curve.**
    For a dense grid of $\predvar$ values, compute $\ey(\predvar) = \eb_0 + \sumto{k}{K} \eb_k b_k(\predvar)$ and plot.
-   Standard errors and pointwise [confidence bands](@sds:def-confidence-interval) come from the usual linear model [formulas](@mcs:def-expression) applied to $\matr{B}$.
+   Standard errors and pointwise [confidence bands](@sds:def-confidence-interval) come from the usual [linear model](#def-lm-general-form) [formulas](@mcs:def-expression) applied to $\matr{B}$.
 
 The remaining design decision is **which basis functions to use** ---
 and that choice is what distinguishes regression splines from
