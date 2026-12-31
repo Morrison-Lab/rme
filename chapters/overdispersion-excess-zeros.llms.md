@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1396,7 +1396,7 @@ where $$\begin{aligned}
 > \end{aligned}
 > \tag{2.18}$$
 >
-> A Poisson distribution with the same mean, $1.4$, has variance $1.4$ and $\Pr(Y= 0) = {\operatorname{exp}\mathopen{}\left\{-1.4\right\}\mathclose{}} \approx 0.247$. The zero-inflated model has both more zeros ($0.395$ versus $0.247$) and a larger variance ($2.24$ versus $1.4$), so it is [overdispersed](#def-overdispersion) relative to that Poisson model.
+> A Poisson distribution with the same mean, $1.4$, has variance $1.4$ and ${\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-1.4\right\}\mathclose{}} \approx 0.247$. The zero-inflated model has both more zeros ($0.395$ versus $0.247$) and a larger variance ($2.24$ versus $1.4$), so it is [overdispersed](#def-overdispersion) relative to that Poisson model.
 
 ## 2.2 Zero-inflated models for needle-sharing
 

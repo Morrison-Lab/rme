@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -619,9 +619,9 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 >
 > **Definition 1.6 (Causal marginal risk, counterfactual risk, potential probability, potential marginal risk)**
 >
-> The **causal marginal risk**, also called the **counterfactual risk**, **potential probability**, or **potential marginal risk**, at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr(Y^{a} = 1)$ that the [potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes) $Y^{a}$ of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1 [\[3, Sec. 1.2\]](#ref-hernan2020causal). It is denoted $\pi_{a}$:
+> The **causal marginal risk**, also called the **counterfactual risk**, **potential probability**, or **potential marginal risk**, at level $a$ of an [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}$ that the [potential outcome](../chapters/causal-inference.llms.md#def-potential-outcomes) $Y^{a}$ of a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-var) equals 1 [\[3, Sec. 1.2\]](#ref-hernan2020causal). It is denoted $\pi_{a}$:
 >
-> $$\pi_{a} \stackrel{\text{def}}{=}\Pr(Y^{a} = 1)
+> $$\pi_{a} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
 > \tag{1.20}$$
 
 > **NOTE:**
@@ -653,11 +653,14 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 > &= {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 > \\ &\quad \text{(definition of the potential mean)}
 > \\
-> &= 1 \cdot \Pr(Y^{a} = 1) + 0 \cdot \Pr(Y^{a} = 0)
+> &= 1 \cdot {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}} + 0 \cdot {\Pr\mathopen{}\left(Y^{a} = 0\right)\mathclose{}}
 > \\ &\quad \text{(expectation of a binary variable)}
 > \\
-> &= \Pr(Y^{a} = 1)
-> \\ &\quad \text{(simplify)}
+> &= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}} + 0
+> \\ &\quad \text{(multiply by 1 and by 0)}
+> \\
+> &= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
+> \\ &\quad \text{(add 0)}
 > \\
 > &= \pi_{a}
 > \\ &\quad \text{(definition of the causal marginal risk)}
@@ -2755,7 +2758,7 @@ $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 
 $$\begin{aligned}
 \pi_{a}
-&= \Pr(Y^{a} = 1)
+&= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
 \\
 &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 # 1 Introduction
 
@@ -736,7 +736,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > - “The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of the outcome” refers to the [event](#def-outcome-event), because a risk is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that something happens.
 > - “The [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the outcome” refers to the variable, because only a numeric variable has a mean.
 >
-> If an [outcome variable](#def-outcome) $Y$ is a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), coded 1 for people who have the event during the study and 0 for everyone else, the two phrases describe the same number. The [mean of the variable is the risk of the event](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean) over the time that the study covers: ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \Pr(Y= 1)$.
+> If an [outcome variable](#def-outcome) $Y$ is a [binary variable](https://morrison-lab.github.io/sds/data.html#def-binary-var), coded 1 for people who have the event during the study and 0 for everyone else, the two phrases describe the same number. The [mean of the variable is the risk of the event](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean) over the time that the study covers: ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = {\Pr\mathopen{}\left(Y= 1\right)\mathclose{}}$.
 >
 > When you read “outcome” alone, use the sentence around it to decide which one it refers to: a “rare outcome” is an event, and an “outcome of 2,500 grams” is a value of a variable. In probability, the word has a third meaning: [one way that a random procedure can end](https://morrison-lab.github.io/pds/probability-basics.html#def-experiment-outcome).
 

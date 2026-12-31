@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -644,7 +644,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the modified data, outcome $i$ is $u$ and so is its fitted value:
 >
-> $$u = \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} u
+> $$u = \sum_{j \ne i} h_{ij} y_j + h_{ii} u
 > \tag{3.18}$$
 >
 > In the original data, the fitted value is:
@@ -653,7 +653,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \hat{y}_i
 > &= \sum_{j=1}^{n} h_{ij} y_j
 > \\ &\quad \text{(row } i \text{ of the hat matrix)}
-> \\ &= \sum_{j=1,\, j \ne i}^{n} h_{ij} y_j + h_{ii} y_i
+> \\ &= \sum_{j \ne i} h_{ij} y_j + h_{ii} y_i
 > \\ &\quad \text{(separate the term with } j = i \text{)}
 > \\ &= u - h_{ii} u + h_{ii} y_i
 > \\ &\quad \text{(solve the modified-data equation for the sum)}
@@ -767,11 +767,13 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > *Remark 3.2* (Two scales for Mallows’s $C_p$). Many books and programs report
 >
-> $$C_p^* \stackrel{\text{def}}{=}\frac{\text{RSS}}{\hat{\sigma}^2} - n + 2(p + 1) \tag{3.21}$$
+> $$C_p^* \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{\hat{\sigma}^2} - n+ 2 \mathopen{}\left(p + 1\right)\mathclose{} \tag{3.21}$$
 >
-> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where RSS is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = n C_p / \hat{\sigma}^2 - n + 2$. Since $n$ and $\hat{\sigma}^2$ are the same for every candidate model, both versions put the models in the same order.
+> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where $\operatorname{RSS}$ is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = nC_p / \hat{\sigma}^2 - n+ 2$. The candidate models share the same $n$ and $\hat{\sigma}^2$, so both versions put the models in the same order.
+
+> **NOTE:**
 >
-> If a model leaves out no predictor that affects the mean [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), its residual sum of squares is $n - p - 1$ times the residual variance on average, so $C_p^*$ is close to $(n - p - 1) - n + 2(p + 1) = p + 1$.
+> *Remark 3.3* ($C_p^*$ is close to $p + 1$ for a model that leaves out nothing that matters). If a model leaves out no predictor that affects the mean [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) is $n- p - 1$ times the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) on average, so $C_p^*$ is close to $\mathopen{}\left(n- p - 1\right)\mathclose{} - n+ 2 \mathopen{}\left(p + 1\right)\mathclose{} = p + 1$.
 
 ## 3.5 Comparing models for LDL
 
@@ -1169,7 +1171,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >
 > **Example 4.2 (The penalty that removes every predictor of LDL)**
 >
-> [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
+> [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [standardizes](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) each [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) before it fits the [LASSO](#def-lasso). Let $x_{ij}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [standardized value](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-standardization) of predictor $j$ for woman $i$. For a [Gaussian linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) the penalized average ([`glmnet` vignette](https://cran.r-project.org/web/packages/glmnet/vignettes/glmnet.pdf))
 >
 > $$-\frac{1}{2 n} \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\bar{y}}- \sum_{j=1}^{p} x_{ij} \beta_j\right)\mathclose{}}^{2} - \lambda\sum_{j=1}^{p} \mathopen{}\left|\beta_j\right|\mathclose{}
 > \tag{4.10}$$
@@ -1217,7 +1219,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > >
 > > Table 4.2: [Partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the first part of [Equation 4.10](#eq-lasso-glmnet) at zero [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), for LDL in HERS.
 >
-> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://glmnet.stanford.edu/reference/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
+> The largest [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is 8.05, for `statins`. According to [Theorem 4.2](#thm-lasso-all-zero), all seven [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are zero at a penalty of 8.05 or more. [`glmnet()`](https://rdrr.io/pkg/glmnet/man/glmnet.html) starts at the same penalty: `max(lasso_fit$lambda)` is 8.05.
 
 ## 4.4 Leave-one-out error of a penalized fit
 
@@ -1248,7 +1250,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 > $$\begin{aligned}
 > \hat{y}_i - u
 > &= \sum_{j=1}^{n} s_{ij} y_j
-> - \mathopen{}\left(\sum_{j=1,\, j \ne i}^{n} s_{ij} y_j + s_{ii} u\right)\mathclose{}
+> - \mathopen{}\left(\sum_{j \ne i} s_{ij} y_j + s_{ii} u\right)\mathclose{}
 > \\ &\quad \text{(row } i \text{ of the smoother matrix, for each data set)}
 > \\ &= s_{ii} y_{i}- s_{ii} u
 > \\ &\quad \text{(subtract the equal terms with } j \ne i \text{)}

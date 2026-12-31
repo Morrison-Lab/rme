@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 # 1 Epi 202: Probability
 
@@ -181,9 +181,9 @@ $$\hat{\text{ϙ}}_{\omega}= \frac{ad}{bc}
 
 These association-measure results are covered in [Measures of Association for Binary Outcomes](../chapters/binary-outcome-associations.llms.md).
 
-**[Odds](../chapters/binary-outcome-associations.llms.md#def-odds)** $$\omega= \frac{\Pr(A)}{\Pr(\neg A)} \tag{4.3}$$
+**[Odds](../chapters/binary-outcome-associations.llms.md#def-odds)** $$\omega= \frac{{\Pr\mathopen{}\left(A\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}}} \tag{4.3}$$
 
-**[Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds)** $$\omega(A \mid B) = \frac{\Pr(A \mid B)}{\Pr(\neg A \mid B)} \tag{4.4}$$
+**[Conditional odds](../chapters/binary-outcome-associations.llms.md#def-c-odds)** $$\omega(A \mid B) = \frac{{{\Pr\mathopen{}\left(A \mid B\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A \mid B\right)\mathclose{}}}} \tag{4.4}$$
 
 **[Odds function](../chapters/binary-outcome-associations.llms.md#def-odds-fn)** $${\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} = \frac{\pi}{1-\pi} \tag{4.5}$$
 
@@ -629,7 +629,7 @@ $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 
 $$\begin{aligned}
 \pi_{a}
-&= \Pr(Y^{a} = 1)
+&= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
 \\
 &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}

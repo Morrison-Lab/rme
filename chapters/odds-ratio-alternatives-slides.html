@@ -938,9 +938,9 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 </section><section class="slide level2"><div id="def-causal-marginal-risk" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Causal marginal risk, counterfactual risk, potential probability, potential marginal risk)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Causal marginal risk, counterfactual risk, potential probability, potential marginal risk -->
-<p>The <strong>causal marginal risk</strong>, also called the <strong>counterfactual risk</strong>, <strong>potential probability</strong>, or <strong>potential marginal risk</strong>, at level <span class="math inline">\(a\)</span> of an <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\Pr(Y^{a} = 1)\)</span> that the <a href="../chapters/causal-inference.html#def-potential-outcomes">potential outcome</a> <span class="math inline">\(Y^{a}\)</span> <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term --> of a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> equals 1 <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">Sec. 1.2</span>]</a></span>. It is denoted <span class="math inline">\(\pi_{a}\)</span>:</p>
+<p>The <strong>causal marginal risk</strong>, also called the <strong>counterfactual risk</strong>, <strong>potential probability</strong>, or <strong>potential marginal risk</strong>, at level <span class="math inline">\(a\)</span> of an <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure" class="cross-site-xref">exposure</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}\)</span> that the <a href="../chapters/causal-inference.html#def-potential-outcomes">potential outcome</a> <span class="math inline">\(Y^{a}\)</span> <!-- check-forward-crossrefs: allow: the causal inference chapter defines this term --> of a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> equals 1 <span class="citation" data-cites="hernan2020causal"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">Sec. 1.2</span>]</a></span>. It is denoted <span class="math inline">\(\pi_{a}\)</span>:</p>
 <p><span id="eq-def-causal-marginal-risk"><span class="math display">\[
-\pi_{a} \stackrel{\text{def}}{=}\Pr(Y^{a} = 1)
+\pi_{a} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
 \tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="rem-causal-marginal-risk-name" class="proof remark">
@@ -968,11 +968,14 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 &amp;= {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
 \\ &amp;\quad \text{(definition of the potential mean)}
 \\
-&amp;= 1 \cdot \Pr(Y^{a} = 1) + 0 \cdot \Pr(Y^{a} = 0)
+&amp;= 1 \cdot {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}} + 0 \cdot {\Pr\mathopen{}\left(Y^{a} = 0\right)\mathclose{}}
 \\ &amp;\quad \text{(expectation of a binary variable)}
 \\
-&amp;= \Pr(Y^{a} = 1)
-\\ &amp;\quad \text{(simplify)}
+&amp;= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}} + 0
+\\ &amp;\quad \text{(multiply by 1 and by 0)}
+\\
+&amp;= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
+\\ &amp;\quad \text{(add 0)}
 \\
 &amp;= \pi_{a}
 \\ &amp;\quad \text{(definition of the causal marginal risk)}
@@ -3123,7 +3126,7 @@ Figure&nbsp;20: <a href="../chapters/binary-outcome-associations.html#def-RR">Ri
 <p><span id="eq-summary-causal-risk"><span class="math display">\[
 \begin{aligned}
 \pi_{a}
-&amp;= \Pr(Y^{a} = 1)
+&amp;= {\Pr\mathopen{}\left(Y^{a} = 1\right)\mathclose{}}
 \\
 &amp;= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}

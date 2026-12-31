@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2065,7 +2065,7 @@ For linear regression [residuals](#def-resid-fitted), five common tests are:
 >
 > Let ${{\bar{u}}_{g}}$ be the [mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) score in group $g$, and let ${\bar{u}}$ and $s_u^2$ be the mean and [sample variance](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-variance) of all $n$ scores. The **Fligner–Killeen test** for equal [residual variances](https://morrison-lab.github.io/sds/model-validation.html#def-irreducible-error) uses the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) [\[15\]](#ref-conover1981comparative):
 >
-> $$\text{FK} \stackrel{\text{def}}{=}\frac{1}{s_u^2} \sum_{g=1}^{G} n_g \mathopen{}\left({{\bar{u}}_{g}} - {\bar{u}}\right)\mathclose{}^2
+> $$\text{FK} \stackrel{\text{def}}{=}\frac{1}{s_u^2} \sum_{g=1}^{G} n_g {\mathopen{}\left({{\bar{u}}_{g}} - {\bar{u}}\right)\mathclose{}}^2
 > \tag{3.8}$$
 
 > **NOTE:**

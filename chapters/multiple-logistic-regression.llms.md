@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1703,7 +1703,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 >
 > The **Hosmer-Lemeshow statistic** compares the observed and expected numbers of both the events and the non-events [\[9\]](#ref-wiktionary_statistic):
 >
-> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.5}$$
+> $$X^2 \stackrel{\text{def}}{=}\sum_{c=1}^{g} \mathopen{}\left[\frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[\mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}\right]\mathclose{}^2}{n_c - \hat{s}_c}\right]\mathclose{} \tag{2.5}$$
 >
 > In Dobson and Barnett [\[6, Sec. 7.8, p. 169\]](#ref-dobson4e), the observed frequencies are $o$ and the expected frequencies are $e$.
 
@@ -1722,12 +1722,12 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > In each group of the [Hosmer-Lemeshow statistic](#def-hosmer-lemeshow-stat), the events and the non-events miss their expected numbers by the same amount, in opposite directions:
 >
 > $$\begin{aligned}
-> (n_c - s_c) - (n_c - \hat{s}_c)
+> \mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}
 > &= n_c - s_c - n_c + \hat{s}_c
 > && \text{(distribute)}
 > \\ &= -s_c + \hat{s}_c
 > && \text{(} n_c - n_c = 0 \text{)}
-> \\ &= -(s_c - \hat{s}_c)
+> \\ &= -{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
 > \tag{2.7}$$
@@ -1735,25 +1735,27 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > So we can combine the two terms for group $c$ in [Equation 2.5](#eq-hosmer-lemeshow):
 >
 > $$\begin{aligned}
-> &\frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[(n_c - s_c) - (n_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
-> \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{\mathopen{}\left[-(s_c - \hat{s}_c)\right]\mathclose{}^2}{n_c - \hat{s}_c}
+> &\frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[\mathopen{}\left(n_c - s_c\right)\mathclose{} - \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}\right]\mathclose{}^2}{n_c - \hat{s}_c}
+> \\ &= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{\mathopen{}\left[-{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}\right]\mathclose{}^2}{n_c - \hat{s}_c}
 > && \text{(substitute)}
-> \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c} + \frac{(s_c - \hat{s}_c)^2}{n_c - \hat{s}_c}
-> && \text{(square)}
-> \\ &\quad = (s_c - \hat{s}_c)^2 \mathopen{}\left(\frac{1}{\hat{s}_c} + \frac{1}{n_c - \hat{s}_c}\right)\mathclose{}
+> \\ &= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c} + \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{n_c - \hat{s}_c}
+> && \text{(square of a negative)}
+> \\ &= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \mathopen{}\left(\frac{1}{\hat{s}_c} + \frac{1}{n_c - \hat{s}_c}\right)\mathclose{}
 > && \text{(factor)}
-> \\ &\quad = (s_c - \hat{s}_c)^2 \mathopen{}\left(\frac{n_c - \hat{s}_c}{\hat{s}_c (n_c - \hat{s}_c)} + \frac{\hat{s}_c}{\hat{s}_c (n_c - \hat{s}_c)}\right)\mathclose{}
+> \\ &= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \mathopen{}\left(\frac{n_c - \hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}} + \frac{\hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}\right)\mathclose{}
 > && \text{(common denominator)}
-> \\ &\quad = (s_c - \hat{s}_c)^2 \cdot \frac{n_c}{\hat{s}_c (n_c - \hat{s}_c)}
-> && \text{(add)}
-> \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (n_c - \hat{s}_c) / n_c}
-> && \text{(rearrange)}
-> \\ &\quad = \frac{(s_c - \hat{s}_c)^2}{\hat{s}_c (1 - \hat{s}_c / n_c)}
-> && \text{(divide by } n_c \text{)}
+> \\ &= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \cdot\frac{n_c - \hat{s}_c + \hat{s}_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}
+> && \text{(add the fractions)}
+> \\ &= {\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 \cdot\frac{n_c}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{}}
+> && \text{(} -\hat{s}_c + \hat{s}_c = 0 \text{)}
+> \\ &= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c \mathopen{}\left(n_c - \hat{s}_c\right)\mathclose{} / n_c}
+> && \text{(divide top and bottom by } n_c \text{)}
+> \\ &= \frac{{\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2}{\hat{s}_c \mathopen{}\left(1 - \hat{s}_c / n_c\right)\mathclose{}}
+> && \text{(divide each term by } n_c \text{)}
 > \end{aligned}
 > \tag{2.8}$$
 >
-> Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group. The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is smaller than $\hat{s}_c$, so adding up $(s_c - \hat{s}_c)^2 / \hat{s}_c$ without the non-events gives a smaller number than the statistic unless $s_c = \hat{s}_c$ in every group.
+> Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group. The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) is smaller than $\hat{s}_c$, so adding up ${\mathopen{}\left(s_c - \hat{s}_c\right)\mathclose{}}^2 / \hat{s}_c$ without the non-events gives a smaller number than the statistic unless $s_c = \hat{s}_c$ in every group.
 
 > **NOTE:**
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2229,7 +2229,10 @@ In [Figure 2.10](#fig-hers-dm-no-intcpt), the red line connects the three [esti
 > $$\begin{aligned}
 > \hat{\beta}_{0} + \hat{\beta}_{2}
 > &\approx 139.0 + 28.5
-> \\ &\approx 167.5 \text{ mg/dL}
+> && \text{(substitute the estimates)}
+> \\
+> &\approx 167.5 \text{ mg/dL}
+> && \text{(add)}
 > \end{aligned}
 > \tag{2.56}$$
 >

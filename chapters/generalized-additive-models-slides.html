@@ -589,9 +589,9 @@ Figure&nbsp;1: The three <a href="#/def-bin-indicator">bin indicators</a> for th
 <p><span id="eq-prf-bin-indicator-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{k=1}^{K+1} C_k(X)
-&amp;= C_j(X) + \sum_{k=1,\, k \ne j}^{K+1} C_k(X)
+&amp;= C_j(X) + \sum_{k \ne j} C_k(X)
 \\ &amp;\quad \text{(separate the term for bin } j \text{)}
-\\ &amp;= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
+\\ &amp;= 1 + \sum_{k \ne j} 0
 \\ &amp;\quad \text{(substitute the value of each indicator)}
 \\ &amp;= 1
 \\ &amp;\quad \text{(add)}
@@ -3764,10 +3764,15 @@ title-only slide. -->
 <p><span id="eq-smoothing-penalty-training-rss"><span class="math display">\[
 \begin{aligned}
 \operatorname{RSS}
-&amp;= \sum_{i=1}^n(y_i - \hat{g}(x_i))^2
-\\ &amp;\quad \text{(definition of the training residual sum of squares)} \\
+&amp;= \sum_{i=1}^n{\mathopen{}\left(y_i - \hat{g}\mathopen{}\left(x_i\right)\mathclose{}\right)\mathclose{}}^{2}
+\\ &amp;\quad \text{(definition of the training residual sum of squares)}
+\\
 &amp;= \sum_{i=1}^n0^2
-\\ &amp;\quad \text{(each residual is zero under interpolation)} \\
+\\ &amp;\quad \text{(each residual is zero under interpolation)}
+\\
+&amp;= \sum_{i=1}^n0
+\\ &amp;\quad \text{(square of zero)}
+\\
 &amp;= 0
 \\ &amp;\quad \text{(a sum of zeros is zero)}
 \end{aligned}

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 16:45:40 (UTC)
+Last modified: 2026-12-31: 17:35:35 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -291,9 +291,9 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > $$\begin{aligned}
 > \sum_{k=1}^{K+1} C_k(X)
-> &= C_j(X) + \sum_{k=1,\, k \ne j}^{K+1} C_k(X)
+> &= C_j(X) + \sum_{k \ne j} C_k(X)
 > \\ &\quad \text{(separate the term for bin } j \text{)}
-> \\ &= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
+> \\ &= 1 + \sum_{k \ne j} 0
 > \\ &\quad \text{(substitute the value of each indicator)}
 > \\ &= 1
 > \\ &\quad \text{(add)}
@@ -3216,10 +3216,15 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 >
 > $$\begin{aligned}
 > \operatorname{RSS}
-> &= \sum_{i=1}^n(y_i - \hat{g}(x_i))^2
-> \\ &\quad \text{(definition of the training residual sum of squares)} \\
+> &= \sum_{i=1}^n{\mathopen{}\left(y_i - \hat{g}\mathopen{}\left(x_i\right)\mathclose{}\right)\mathclose{}}^{2}
+> \\ &\quad \text{(definition of the training residual sum of squares)}
+> \\
 > &= \sum_{i=1}^n0^2
-> \\ &\quad \text{(each residual is zero under interpolation)} \\
+> \\ &\quad \text{(each residual is zero under interpolation)}
+> \\
+> &= \sum_{i=1}^n0
+> \\ &\quad \text{(square of zero)}
+> \\
 > &= 0
 > \\ &\quad \text{(a sum of zeros is zero)}
 > \end{aligned}
