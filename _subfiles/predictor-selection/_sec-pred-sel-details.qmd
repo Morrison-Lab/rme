@@ -1,24 +1,31 @@
-A widely used rule of thumb specifies a minimum number of
-observations (or events) per predictor:
+A common guideline sets a [minimum](@mds:def-minimum) amount of information for each [predictor](#def-predictors) [@vittinghoff2e, p. 422]:
 
-- **Linear models**: at least 10 observations per predictor.
-- **Logistic and Cox models**: at least 10 events per predictor (EPV).
+- **Linear models**: at least 10 [observations](@sds:def-observation) per predictor.
+- **Logistic and Cox models**: at least 10 [events](#def-outcome-event) per predictor (EPV).
 
-This EPV guideline exists because with too many parameters
-relative to information in the data,
-coefficient estimates become imprecise and logistic/Cox models
-can behave poorly (e.g., converge to extreme estimates).
+The guideline has two purposes [@vittinghoff2e, p. 422].
+It keeps the [coefficient estimates](@sds:def-estimate) adequately [precise](@pds:def-precision),
+and it keeps logistic and Cox models from converging to extreme estimates, <!-- check-term-links: allow: "converging" is about a fitting algorithm here, not a limit of a sequence -->
+which can happen
+when a model has too few events.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-epv.qmd >}}
 
-The rule is best used as a **warning flag**:
-if the EPV falls below 10,
-check whether the [standard errors](@sds:def-SE) are unusually large,
-and whether [Wald](@sds:def-wald-test) and [likelihood ratio test](#def-lrt) [p-values](@sds:def-p-value)
-give consistent results.
-If problems are detected, tighten the backward selection criterion
-(e.g., to $p < 0.15$ or $p < 0.10$)
-and verify that a more parsimonious model gives consistent results.
+The guideline is best used as a warning flag.
+If a model has fewer than 10 [events](#def-outcome-event) per [predictor](#def-predictors),
+ask three questions [@vittinghoff2e, p. 423]:
+
+- Are the [standard errors](@sds:def-SE) much larger than in a model with fewer predictors?
+- Do the [Wald](@sds:def-wald-test) and [likelihood ratio test](#def-lrt) [p-values](@sds:def-p-value) agree?
+- Does a model with fewer predictors lead to the same conclusions?
+
+If the answers show problems,
+make the criterion for staying in the model stricter,
+such as $p < 0.15$ or $p < 0.10$ in [backward selection](@lds:def-backward-selection) [@vittinghoff2e, p. 423].
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-events-per-predictor.qmd >}}
 
 ## Alternatives to backward selection {#sec-pred-sel-alts}
 
@@ -35,14 +42,16 @@ The main alternatives to backward selection are:
   (sets where no member appears important unless all are included),
   as in @exm-negative-confounding-forward.
 
-- **Stepwise selection**: augments forward selection by
+- **[Stepwise selection](@lds:def-mixed-selection)**: augments [forward selection](@lds:def-forward-selection) by
   also allowing previously added variables to be removed.
-  Better than pure forward but still misses some models
-  that backward selection would find.
+  Like forward selection,
+  it finds a [negatively confounded](#def-negative-confounding) set
+  only if at least one member meets the inclusion criterion without the others [@vittinghoff2e, p. 424].
 
 - **Bivariate screening**: evaluates each candidate predictor
   individually before multivariable modeling.
-  Convenient but shares the limitation of forward selection.
+  It finds a negatively confounded set
+  only if every member meets the screening criterion alone [@vittinghoff2e, p. 425].
 
 {{< slidebreak >}}
 
