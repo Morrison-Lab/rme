@@ -1,5 +1,5 @@
 ::::{#exm-gam-smoothness-selection}
-#### The default method gives a wigglier curve than REML
+#### In the WCGS data, the default method gives a wigglier curve than REML
 
 The [GAM](#def-gam) `m` was [fitted](@sds:def-fitted-model) with [REML](@lds:def-reml).
 We fit the same model with ML and with the default method,

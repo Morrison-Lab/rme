@@ -54,8 +54,8 @@ optimizing one of:
 - **ML** ([marginal likelihood](@sds:def-marginal-likelihood)).
   Integrates out only the penalized coefficients,
   and [maximizes](@mds:def-maximum) over the others.
-  [Maximum likelihood](@sds:def-mle) tends to underestimate variances like the variance of the prior [@wood2017generalized, p. 83], <!-- check-term-links: allow: "tends to" means "usually does" here, not convergence to a limit -->
-  so ML usually gives smoother curves than REML.
+  [Maximum likelihood](@sds:def-mle) tends to underestimate variances like the variance of the prior, <!-- check-term-links: allow: "tends to" means "usually does" here, not convergence to a limit -->
+  so ML usually gives smoother curves than REML [@wood2017generalized, p. 264].
 - **`GCV.Cp`**.
   The default.
   It stands for two criteria [@wood2017generalized, p. 185]:
@@ -69,8 +69,11 @@ optimizing one of:
 
 GCV and REML have opposite strengths [@wood2017generalized, p. 266]:
 
-- In finite samples, GCV is more likely than REML to select a much wigglier smooth than the [data](@sds:def-data-set) justify. <!-- check-term-links: allow: "finite samples" is the ordinary phrase for real data sets, not a finite set -->
-- As the [sample size](@sds:def-sample) grows, GCV reaches a smaller [mean squared error](@sds:def-mse) than REML.
+- In finite samples, <!-- check-term-links: allow: "finite samples" is the ordinary phrase for real data sets, not a finite set -->
+  GCV is more likely than REML to select a much wigglier smooth
+  than the [data](@sds:def-data-set) justify.
+- As the [sample size](@sds:def-sample) grows,
+  GCV reaches a smaller [mean squared error](@sds:def-mse) than REML.
 
 {{< slidebreak >}}
 
