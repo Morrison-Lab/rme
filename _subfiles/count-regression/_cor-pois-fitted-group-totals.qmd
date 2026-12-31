@@ -42,7 +42,7 @@ $$
 \ea
 $$ {#eq-prf-fitted-group-observed}
 
-The same argument, with $\emean_\iobs$ in place of $\outvar_\iobs$, gives:
+Next, we put $\emean_\iobs$ in place of $\outvar_\iobs$ in @eq-prf-fitted-group-observed:
 
 $$
 \sumover{\iobs:\, d_\iobs = 1} \emean_\iobs
