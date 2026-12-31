@@ -25,11 +25,12 @@ knitr::kable(hodg_extremes, digits = 2, col.names = extreme_names)
 ```
 
 Patients with the largest and the smallest [martingale residual](#def-martingale-residual) in the lymphoma model `hodg_cox1`.
+The status "dead" stands for a death or a relapse.
 
 ::::
 
-In @tbl-martingale-bound, the largest [martingale residual](#def-martingale-residual) is `r round(hodg_extremes$martingale[1], 2)`,
+In @tbl-martingale-bound, the largest [martingale residual](#def-martingale-residual) is `r sprintf("%.2f", hodg_extremes$martingale[1])`,
 which is less than 1.
-The smallest is `r round(hodg_extremes$martingale[2], 2)`,
+The smallest is `r sprintf("%.2f", hodg_extremes$martingale[2])`,
 which is farther from 0.
 :::
