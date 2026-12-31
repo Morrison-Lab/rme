@@ -279,7 +279,8 @@ The [Canonical Links](canonical-links.qmd) chapter shows which one, and why.
 # The model fitting process {#sec-glm-fitting}
 
 The four steps in this section are adapted from @dobson4e [Chapter 2], <!-- check-term-links: allow: "steps" means stages of a procedure here -->
-and @sec-choosing-glm is adapted from the same book.
+and @sec-choosing-glm is adapted from its Table 1.1 [@dobson4e, p. 4]
+and its Section 2.3.2 [@dobson4e, p. 36].
 
 {{< include _subfiles/glms/_sec_model_fitting_process.qmd >}}
 
