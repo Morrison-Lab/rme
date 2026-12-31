@@ -29,7 +29,7 @@ V_1
 \\ &\quad \text{(substitute both sums of squares)}
 \\
 &= \sum_{j=p_1+1}^{\nobs} Z_j^2 - \sum_{j=p_2+1}^{\nobs} Z_j^2
-\\ &\quad \text{(multiply each term by } 1 / \ss \text{)}
+\\ &\quad \text{(distribute } 1 / \ss \text{ over the difference)}
 \\
 &= \sum_{j=p_1+1}^{p_2} Z_j^2
 \\ &\quad \text{(subtract the terms with } j > p_2 \text{)}
