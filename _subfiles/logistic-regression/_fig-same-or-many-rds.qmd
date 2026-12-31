@@ -7,7 +7,8 @@
 #|   A curve of the risk difference against the risk in the unexposed group,
 #|   for an odds ratio of 2. The curve starts at 0, rises to about 0.17
 #|   near an unexposed risk of 0.4, and falls back to 0 at a risk of 1.
-rd_curve <- tibble::tibble(unexposed = seq(0, 0.999, by = 0.001)) |>
+risk_grid <- seq(0, 0.999, by = 0.001)
+rd_curve <- tibble::tibble(unexposed = risk_grid) |>
   dplyr::mutate(risk_difference = exposed_risk(unexposed) - unexposed)
 ggplot2::ggplot(rd_curve) +
   ggplot2::aes(x = unexposed, y = risk_difference) +

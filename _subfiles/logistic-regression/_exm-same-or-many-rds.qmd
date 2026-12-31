@@ -18,7 +18,8 @@ exposed_risk <- function(unexposed_risk) {
   exposed_odds <- odds_ratio_fixed * unexposed_odds
   exposed_odds / (1 + exposed_odds)
 }
-same_or <- tibble::tibble(unexposed = c(0.001, 0.01, 0.1, 0.5)) |>
+unexposed_risks <- c(0.001, 0.01, 0.1, 0.5)
+same_or <- tibble::tibble(unexposed = unexposed_risks) |>
   dplyr::mutate(
     exposed = exposed_risk(unexposed),
     risk_ratio = exposed / unexposed,
