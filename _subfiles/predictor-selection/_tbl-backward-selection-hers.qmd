@@ -18,6 +18,7 @@ selection_headings <- c(
   "Standard error (mg/dL)",
   "AIC"
 )
+selection_digits <- c(0, 2, 3, 1)
 selection_aic <- purrr::map_dbl(selection_fits, AIC)
 selection_rows <- selection_fits |>
   purrr::map(broom::tidy) |>
@@ -31,7 +32,7 @@ se_range <- range(se_after_ldl)
 stopifnot(diff(se_range) < 0.01)
 
 selection_rows |>
-  knitr::kable(digits = c(0, 2, 3, 1), col.names = selection_headings)
+  knitr::kable(digits = selection_digits, col.names = selection_headings)
 ```
 
 [Estimated](@sds:def-estimate) [difference in](@mds:def-signed-difference) mean LDL cholesterol after one year between the hormone therapy and placebo groups,

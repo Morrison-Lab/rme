@@ -21,9 +21,10 @@ all_covariates_fit <- lm(
   LDL1 ~ HT + LDL + age + BMI + diabetes + smoking + statins + SBP,
   data = hers_followup
 )
+keep_treatment <- list(lower = ~HT)
 selected_fit <- MASS::stepAIC(
   all_covariates_fit,
-  scope = list(lower = ~HT),
+  scope = keep_treatment,
   direction = "backward",
   trace = FALSE
 )
