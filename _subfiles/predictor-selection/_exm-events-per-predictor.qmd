@@ -1,0 +1,16 @@
+::: {#exm-events-per-predictor}
+#### A model with few events per predictor can still be stable
+<!-- no-figure: the example is one published count, with no data to plot -->
+
+A [time-to-event analysis](#def-time-to-event) of the HERS cohort studied blood clots in the deep veins and lungs [@vittinghoff2e, p. 423]. <!-- check-forward-crossrefs: allow: names the kind of analysis, whose details are not needed here -->
+There were 47 [events](#def-outcome-event), and the final model had 11 [predictors](#def-predictors):
+
+$$\frac{47 \text{ events}}{11 \text{ predictors}} \approx 4.3 \text{ events per predictor}$$ {#eq-events-per-predictor}
+
+That number is less than half of the 10 that the guideline asks for.
+The model was still stable:
+
+- The largest [correlation](@pds:def-correlation) between two of the predictors was 0.16.
+- Models with 5 predictors gave similar [estimates](@sds:def-estimate).
+- The [Wald](@sds:def-wald-test) and [likelihood ratio test](#def-lrt) [p-values](@sds:def-p-value) agreed.
+:::
