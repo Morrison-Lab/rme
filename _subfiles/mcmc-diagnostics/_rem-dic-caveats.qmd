@@ -5,8 +5,8 @@ The [deviance information criterion](#def-dic) is a guide, not a rule [@dobson4e
 
 - **Several [minima](@mds:def-minimum):** if the [Bayesian deviance](#def-bayes-deviance) has more than one minimum,
   the [posterior](@sds:def-posterior) mean can be far from all of them,
-  so its [deviance](#def-bayes-deviance) does not measure the best fit.
-- **Informative [priors](@sds:def-prior):** a [prior](@sds:def-prior) that restricts the [parameters](@sds:def-population-parameter) changes the criterion.
+  so its [deviance](#def-bayes-deviance) does not describe the best fit.
+- **[Informative priors](@sds:def-informative-prior):** a [prior](@sds:def-prior) that restricts the [parameters](@sds:def-population-parameter) changes the criterion.
 - **Small gaps:** a gap of less than about 5 is small, and one above 10 is large.
 
 :::

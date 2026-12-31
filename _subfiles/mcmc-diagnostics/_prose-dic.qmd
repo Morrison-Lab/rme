@@ -1,4 +1,4 @@
-The [deviance](#def-bayes-deviance) at the [posterior](@sds:def-posterior) mean measures fit,
+The [deviance](#def-bayes-deviance) at the [posterior](@sds:def-posterior) mean describes the fit,
 and the [effective number of parameters](#def-effective-parameters) is a penalty for complexity.
 The model with the smaller criterion is preferred [@dobson4e, chap. 13, p. 306].
 Only a comparison between models of the same [data](@sds:def-data-set) has a meaning.

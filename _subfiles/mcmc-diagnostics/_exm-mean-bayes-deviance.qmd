@@ -99,5 +99,5 @@ and the dashed line marks the mean deviance.
 
 :::
 
-The estimate is `r sprintf("%.1f", logit_summary$mean_deviance)`.
+The [estimate](@sds:def-estimate) is `r sprintf("%.1f", logit_summary$mean_deviance)`.
 :::

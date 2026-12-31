@@ -4,6 +4,6 @@
 <!-- no-figure: the example adds two numbers -->
 For the [logit](#def-logit-fn) model of @exm-dic-beetles, @prp-dic-mean-deviance adds the [posterior mean deviance](#def-mean-bayes-deviance), `r sprintf("%.3f", dic_table$mean_deviance[1])`,
 and the [effective number of parameters](#def-effective-parameters), `r sprintf("%.3f", dic_table$effective_parameters[1])`.
-The sum is `r sprintf("%.3f", dic_table$mean_deviance[1] + dic_table$effective_parameters[1])`.
+The [sum](@mds:def-summation) is `r sprintf("%.3f", dic_table$mean_deviance[1] + dic_table$effective_parameters[1])`.
 The [deviance information criterion](#def-dic) from its definition is `r sprintf("%.3f", dic_table$dic[1])` too.
 :::

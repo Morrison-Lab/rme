@@ -6,7 +6,7 @@ so $\eR$ is close to 1.
 If the chains are in different regions, their [means](@lads:def-mean) [differ](@mds:def-signed-difference),
 so $B$ is large and $\eR$ is well above 1.
 
-A value near 1 does not prove convergence:
+A value near 1 does not prove [convergence](#def-mcmc):
 chains that are all stuck in the same wrong region also agree.
 So the starting values should be spread more widely than the posterior [@brooks1998general, {p. 436}].
 

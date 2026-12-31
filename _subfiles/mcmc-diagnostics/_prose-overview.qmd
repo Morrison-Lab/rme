@@ -1,4 +1,4 @@
 An inference from the draws of a [Markov chain Monte Carlo (MCMC)](#def-mcmc) method is valid only when its chains have [converged](#def-mcmc) to the [posterior](@sds:def-posterior) [@dobson4e, chap. 13, p. 302].
 We check several chains against each other and repair a sampler that fails the check.
-Then we use its draws to estimate and compare models.
+Then we use its draws to [estimate](@sds:def-estimate) and compare models.
 One [data set](@sds:def-data-set) serves throughout: deaths of beetles after five hours of [exposure](@pds:def-exposure) to a gas.
