@@ -74,7 +74,7 @@ ggplot2::ggplot(subgroup_effects) +
 
 [Estimated](@sds:def-estimate) effect of hormone therapy on LDL cholesterol after one year in subgroups of `r nrow(hers_followup)` HERS participants,
 with 95% [confidence intervals](@sds:def-confidence-interval).
-Each estimate comes from its own [linear model](#def-lm-general-form),
+Each effect comes from its own [linear model](#def-lm-general-form),
 which also contains the LDL value measured before [treatment](@pds:def-exposure) started.
 "Yes" and "No" say whether the women have the characteristic at the left.
 The dashed line marks no effect.
