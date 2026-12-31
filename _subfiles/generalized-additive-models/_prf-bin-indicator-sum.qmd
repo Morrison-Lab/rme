@@ -12,11 +12,11 @@ $$
 \ba
 \sumto{k}{K+1} C_k(\Predvar)
 &= C_j(\Predvar) + \sum_{k=1,\, k \ne j}^{K+1} C_k(\Predvar)
-&& \text{(separate the term for bin } j \text{)}
+\\ &\quad \text{(separate the term for bin } j \text{)}
 \\ &= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
-&& \text{(substitute the value of each indicator)}
+\\ &\quad \text{(substitute the value of each indicator)}
 \\ &= 1
-&& \text{(add)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-prf-bin-indicator-sum}
 :::

@@ -20,14 +20,14 @@ $$
 \begin{aligned}
 f_2^{\prime}(\Predvar)
 &= f_1^{\prime}(\Predvar) + \b_4 \cdot 3 (\Predvar-\xi)^2
-&& \text{(power rule applied to } (\Predvar-\xi)^3 \text{)} \\
+\\ &\quad \text{(power rule applied to } (\Predvar-\xi)^3 \text{)} \\
 f_2^{\prime}(\xi) - f_1^{\prime}(\xi)
 &= 3 \b_4 (\xi-\xi)^2
-&& \text{(subtract } f_1^{\prime}(\xi) \text{ and set } \Predvar = \xi \text{)} \\
+\\ &\quad \text{(subtract } f_1^{\prime}(\xi) \text{ and set } \Predvar = \xi \text{)} \\
 &= 3 \b_4 \cdot 0^2
-&& \text{(} \xi - \xi = 0 \text{)} \\
+\\ &\quad \text{(} \xi - \xi = 0 \text{)} \\
 &= 0
-&& \text{(} 0^2 = 0 \text{)}
+\\ &\quad \text{(} 0^2 = 0 \text{)}
 \end{aligned}
 $$ {#eq-spline-continuity-first-derivative-diff}
 

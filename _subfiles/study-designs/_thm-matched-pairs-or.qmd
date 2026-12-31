@@ -26,11 +26,14 @@ the [logarithm](@mds:def-natural-log) of the [conditional likelihood](#def-match
 $$
 \ba
 \llikf{\regcoef}
-&= a \logf{\frac{\expf{\regcoef}}{\expf{\regcoef} + 1}} + b \logf{\frac{1}{\expf{\regcoef} + 1}} + c && \text{(sum over pairs)}
+&= a \logf{\frac{\expf{\regcoef}}{\expf{\regcoef} + 1}} + b \logf{\frac{1}{\expf{\regcoef} + 1}} + c
+\\ &\quad \text{(sum over pairs)}
 \\
-&= a \regcoef - a \logf{\expf{\regcoef} + 1} - b \logf{\expf{\regcoef} + 1} + c && \text{(log of a quotient)}
+&= a \regcoef - a \logf{\expf{\regcoef} + 1} - b \logf{\expf{\regcoef} + 1} + c
+\\ &\quad \text{(log of a quotient)}
 \\
-&= a \regcoef - (a + b) \logf{\expf{\regcoef} + 1} + c && \text{(collect terms)}
+&= a \regcoef - (a + b) \logf{\expf{\regcoef} + 1} + c
+\\ &\quad \text{(collect terms)}
 \ea
 $$ {#eq-matched-pairs-llik}
 

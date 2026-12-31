@@ -23,16 +23,16 @@ $$
 \ba
 \int_0^t \subdisthazf{k}{u} \, du
 &= -\int_0^t \dif{}{u} \logf{1 - \cumincf{k}{u}} \, du
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= -\sb{\logf{1 - \cumincf{k}{t}} - \logf{1 - \cumincf{k}{0}}}
-&& \text{(fundamental theorem)}
+\\ &\quad \text{(fundamental theorem)}
 \\
 &= -\sb{\logf{1 - \cumincf{k}{t}} - \logf{1}}
-&& (\cumincf{k}{0} = 0)
+\\ &\quad (\cumincf{k}{0} = 0)
 \\
 &= -\logf{1 - \cumincf{k}{t}}
-&& (\logf{1} = 0)
+\\ &\quad (\logf{1} = 0)
 \ea
 $$ {#eq-subdist-integral}
 

@@ -29,19 +29,19 @@ $$
 \ba
 \Varf{\ecuhaz_{NA}(t)}
 &= \Varf{\sum_{t_i \le t} \frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(definition of the estimator)}
+\\ &\quad \text{(definition of the estimator)}
 \\
 &= \sum_{t_i \le t} \Varf{\frac{d_i}{r_i}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(independence)}
+\\ &\quad \text{(independence)}
 \\
 &= \sum_{t_i \le t} \frac{1}{r_i^2} \Varf{d_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(variance of a constant times a variable)}
+\\ &\quad \text{(variance of a constant times a variable)}
 \\
 &= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i \haz_i (1-\haz_i)
-&& \text{(binomial variance)}
+\\ &\quad \text{(binomial variance)}
 \\
 &= \sum_{t_i \le t} \frac{\haz_i (1-\haz_i)}{r_i}
-&& \text{(} r_i / r_i^2 = 1 / r_i \text{)}
+\\ &\quad \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \ea
 $$ {#eq-var-NA-proof}
 

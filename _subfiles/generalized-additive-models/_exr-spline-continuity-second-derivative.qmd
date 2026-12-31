@@ -20,16 +20,16 @@ $$
 \begin{aligned}
 f_2^{\prime\prime}(\Predvar)
 &= f_1^{\prime\prime}(\Predvar) + 3 \b_4 \cdot 2 (\Predvar-\xi)
-&& \text{(power rule applied to } (\Predvar-\xi)^2 \text{)} \\
+\\ &\quad \text{(power rule applied to } (\Predvar-\xi)^2 \text{)} \\
 &= f_1^{\prime\prime}(\Predvar) + 6 \b_4 (\Predvar-\xi)
-&& \text{(} 3 \cdot 2 = 6 \text{)} \\
+\\ &\quad \text{(} 3 \cdot 2 = 6 \text{)} \\
 f_2^{\prime\prime}(\xi) - f_1^{\prime\prime}(\xi)
 &= 6 \b_4 (\xi-\xi)
-&& \text{(subtract } f_1^{\prime\prime}(\xi) \text{ and set } \Predvar = \xi \text{)} \\
+\\ &\quad \text{(subtract } f_1^{\prime\prime}(\xi) \text{ and set } \Predvar = \xi \text{)} \\
 &= 6 \b_4 \cdot 0
-&& \text{(} \xi - \xi = 0 \text{)} \\
+\\ &\quad \text{(} \xi - \xi = 0 \text{)} \\
 &= 0
-&& \text{(anything times zero is zero)}
+\\ &\quad \text{(anything times zero is zero)}
 \end{aligned}
 $$ {#eq-spline-continuity-second-derivative-diff}
 

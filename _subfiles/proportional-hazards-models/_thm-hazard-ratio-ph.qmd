@@ -23,19 +23,19 @@ $$
 \ba
 \hrf{t \given \vx : \vxs}
 &\eqdef \frac{\condhaz{t}{\vx}}{\condhaz{t}{\vxs}}
-&& \text{(definition of the hazard ratio)}
+\\ &\quad \text{(definition of the hazard ratio)}
 \\
 &= \expf{\condloghaz{t}{\vx} - \condloghaz{t}{\vxs}}
-&& \text{(ratio from log-hazards)}
+\\ &\quad \text{(ratio from log-hazards)}
 \\
 &\eqdef \expf{\conddiffloghaz{t}{\vx : \vxs}}
-&& \text{(definition of the difference)}
+\\ &\quad \text{(definition of the difference)}
 \\
 &= \expf{\dprod{(\vx - \vxs)}{\vb}}
-&& \text{(difference in log-hazards)}
+\\ &\quad \text{(difference in log-hazards)}
 \\
 &\eqdef \expf{\dprod{\diffvx}{\vb}}
-&& \text{(definition of } \diffvx\text{)}
+\\ &\quad \text{(definition of } \diffvx\text{)}
 \ea
 $$ {#eq-hazard-ratio-under-proportional-hazards-2}
 

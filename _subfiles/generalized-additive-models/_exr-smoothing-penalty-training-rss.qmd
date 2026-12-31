@@ -20,11 +20,11 @@ $$
 \begin{aligned}
 \RSS
 &= \sumin (\outvar_i - \est{g}(\predvar_i))^2
-&& \text{(definition of the training residual sum of squares)} \\
+\\ &\quad \text{(definition of the training residual sum of squares)} \\
 &= \sumin 0^2
-&& \text{(each residual is zero under interpolation)} \\
+\\ &\quad \text{(each residual is zero under interpolation)} \\
 &= 0
-&& \text{(a sum of zeros is zero)}
+\\ &\quad \text{(a sum of zeros is zero)}
 \end{aligned}
 $$ {#eq-smoothing-penalty-training-rss}
 

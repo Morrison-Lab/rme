@@ -54,13 +54,13 @@ $$
 \ba
 \frac{\esurv(t)}{\surv(t)}
 &= \prodover{t_i \le t} \frac{\est{\cs}_i}{\cs_i}
-&& \text{(ratio of the two products)}
+\\ &\quad \text{(ratio of the two products)}
 \\
 &= \prodover{t_i \le t} \paren{1+\frac{\est{\cs}_i-\cs_i}{\cs_i}}
-&& \text{(the estimate is } \cs_i \text{ plus its deviation from } \cs_i \text{)}
+\\ &\quad \text{(the estimate is } \cs_i \text{ plus its deviation from } \cs_i \text{)}
 \\
 &\approx 1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}
-&& \text{(drop products of two or more deviations)}
+\\ &\quad \text{(drop products of two or more deviations)}
 \ea
 $$ {#eq-km-ratio-approx}
 
@@ -101,13 +101,13 @@ $$
 \ba
 \Varf{\esurv(t)}
 &= \Varf{\surv(t)\, \frac{\esurv(t)}{\surv(t)}}
-&& \text{(multiply and divide by } \surv(t) \text{)}
+\\ &\quad \text{(multiply and divide by } \surv(t) \text{)}
 \\
 &= \surv(t)^2\, \Varf{\frac{\esurv(t)}{\surv(t)}}
-&& \text{(variance of a constant times a variable)}
+\\ &\quad \text{(variance of a constant times a variable)}
 \\
 &\approx \surv(t)^2 \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
-&& \text{(variance of the ratio)}
+\\ &\quad \text{(variance of the ratio)}
 \ea
 $$ {#eq-var-km-approx}
 
