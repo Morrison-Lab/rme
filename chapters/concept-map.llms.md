@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 17:35:35 (UTC)
+Last modified: 2026-12-31: 18:49:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 852 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2125 direct dependency links in all.
+There are 854 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2130 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,17 +313,17 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 139 | 568 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 27 | 464 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 123 | 438 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 139 | 570 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 27 | 466 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 124 | 440 |
 > | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 136 | 279 |
 > | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 25 | 154 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 50 | 113 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 41 | 112 |
 > | [Right censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) | Definition | rme | 16 | 99 |
-> | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 12 | 98 |
+> | [Predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) | Definition | rme | 12 | 99 |
 > | [Survival function, survivor function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) | Definition | rme | 48 | 92 |
-> | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 36 | 91 |
+> | [Fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) | Definition | rme | 36 | 92 |
 > | [Conditional hazard function, conditional hazard](../chapters/proportional-hazards-models.llms.md#def-cond-hazard) | Definition | rme | 8 | 91 |
 > | [Baseline hazard, base hazard, reference hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) | Definition | rme | 17 | 79 |
 > | [Conditional log-hazard function, conditional log-hazard](../chapters/proportional-hazards-models.llms.md#def-cond-loghaz) | Definition | rme | 5 | 79 |
@@ -410,6 +410,7 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 > | [Chain rule applied to the score component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-score-comp) | Lemma | rme | 1 | 8 |
 > | [The log partial likelihood is a sum over the event times](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-loglik) | Theorem | rme | 2 | 8 |
 > | [Basis expansion](../chapters/generalized-additive-models.llms.md#def-basis-expansion) | Definition | rme | 2 | 8 |
+> | [Knot](../chapters/generalized-additive-models.llms.md#def-knot) | Definition | rme | 5 | 8 |
 > | [Interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) | Definition | rme | 4 | 8 |
 > | [Pearson residual](../chapters/Intro-to-GLMs.llms.md#def-pearson-residual-glm) | Definition | rme | 2 | 8 |
 > | [Kaplan-Meier estimator, product-limit estimator](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) | Definition | rme | 7 | 8 |
@@ -421,7 +422,7 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 > | [Population least squares slope](../chapters/causal-inference.llms.md#def-population-slope) | Definition | rme | 6 | 7 |
 > | [An observation’s score component is its covariate vector times its error](../chapters/fitting-logistic-regression-models.llms.md#thm-logistic-score-comp) | Theorem | rme | 2 | 7 |
 > | [First-order interval failure probability](../chapters/fitting-proportional-hazards-models.llms.md#def-first-order-interval-fail-prob) | Definition | rme | 2 | 7 |
-> | [Knot](../chapters/generalized-additive-models.llms.md#def-knot) | Definition | rme | 3 | 7 |
+> | [Piecewise polynomial](../chapters/generalized-additive-models.llms.md#def-piecewise-polynomial) | Definition | rme | 2 | 7 |
 > | [Multiple imputation](../chapters/incomplete-data.llms.md#def-multiple-imputation) | Definition | rme | 3 | 7 |
 > | [Derivative of expit](../chapters/logistic-regression.llms.md#cor-deriv-expit) | Corollary | rme | 3 | 7 |
 > | [Nelson-Aalen estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) | Definition | rme | 5 | 7 |
@@ -429,7 +430,7 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 > | [Accelerated failure time model, AFT model](../chapters/parametric-survival-models.llms.md#def-aft) | Definition | rme | 5 | 7 |
 > | [Score function decomposes over observations](../chapters/fitting-logistic-regression-models.llms.md#lem-score-logistic) | Lemma | rme | 2 | 6 |
 > | [Penalized residual sum of squares](../chapters/generalized-additive-models.llms.md#def-penalized-rss) | Definition | rme | 1 | 6 |
-> | [Piecewise polynomial](../chapters/generalized-additive-models.llms.md#def-piecewise-polynomial) | Definition | rme | 2 | 6 |
+> | [Spline](../chapters/generalized-additive-models.llms.md#def-spline) | Definition | rme | 5 | 6 |
 > | [Missing at random, MAR](../chapters/incomplete-data.llms.md#def-mar) | Definition | rme | 5 | 6 |
 > | [Two-level nested random-effects model](../chapters/intro-multilevel-models.llms.md#def-nested-re) | Definition | rme | 6 | 6 |
 > | [Inverse survival function (survival quantile function)](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) | Definition | rme | 4 | 6 |
@@ -450,7 +451,6 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 > | [The first-order probability is a shared baseline factor times a hazard ratio](../chapters/fitting-proportional-hazards-models.llms.md#cor-ph-first-order-interval-fail-prob) | Corollary | rme | 1 | 5 |
 > | [Risk-set covariate covariance matrix](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-cov) | Definition | rme | 2 | 5 |
 > | [The first-order probability approximates the interval failure probability](../chapters/fitting-proportional-hazards-models.llms.md#lem-first-order-interval-fail-approx) | Lemma | rme | 1 | 5 |
-> | [Spline](../chapters/generalized-additive-models.llms.md#def-spline) | Definition | rme | 4 | 5 |
 > | [Penalized least squares has a closed-form solution](../chapters/generalized-additive-models.llms.md#thm-penalized-least-squares) | Theorem | rme | 3 | 5 |
 > | [Complete case](../chapters/incomplete-data.llms.md#def-complete-case) | Definition | rme | 4 | 5 |
 > | [Nested random effects](../chapters/intro-multilevel-models.llms.md#def-nested-effects) | Definition | rme | 1 | 5 |
@@ -665,6 +665,7 @@ There are 852 labeled definitions and results in the notes. They use 10 prerequi
 > | [Effective degrees of freedom](../chapters/generalized-additive-models.llms.md#def-effective-degrees-of-freedom) | Definition | rme | 1 | 1 |
 > | [Local regression estimate at](../chapters/generalized-additive-models.llms.md#def-local-regression) $x_0$ | Definition | rme | 1 | 1 |
 > | [Smoothing spline with an infinite penalty is the least-squares line](../chapters/generalized-additive-models.llms.md#thm-smoothing-spline-large-penalty) | Theorem | rme | 1 | 1 |
+> | [A truncated power function is a spline](../chapters/generalized-additive-models.llms.md#thm-truncated-power-spline) | Theorem | rme | 1 | 1 |
 > | [The confidence interval for each mean is the same after an invertible change of the covariates](../chapters/hers-linear-models.llms.md#cor-ci-invertible-change) | Corollary | rme | 1 | 1 |
 > | [Estimated marginal mean, least-squares mean](../chapters/hers-linear-models.llms.md#def-emmean) | Definition | rme | 1 | 1 |
 > | [Delta adjustment](../chapters/incomplete-data.llms.md#def-delta-adjustment) | Definition | rme | 1 | 1 |

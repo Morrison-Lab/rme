@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 17:35:35 (UTC)
+Last modified: 2026-12-31: 18:49:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -111,35 +111,75 @@ run_graphs <- TRUE
 
 Adapted from James et al. [\[1, Sec. 7\]](#ref-james2021islr2e) and Wood [\[2, Sec. 1\]](#ref-wood2017generalized).
 
-So far the regression models in this book have assumed that each continuous predictor enters the linear predictor through a single coefficient:
+So far, most [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in this book have assumed that each [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) enters the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) through a single [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
 
-$$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_p x_p$$
+$${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_p x_p \tag{1.1}$$
 
-This linearity forces the effect of every predictor to be **monotone**: if $\beta_j > 0$, raising $x_j$ always increases the predicted response on the link scale; if $\beta_j < 0$, it always decreases it. Many real epidemiologic exposures don’t behave that way.
+In such a model, the effect of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is monotone, that is, it has the same direction at all of its values:
 
-> **NOTE:**
->
-> **Example 1.1 (Age and all-cause mortality)** All-cause mortality is **U-shaped** in age: high in infancy, low through young adulthood, then rising steeply in old age [\[3\]](#ref-me4). A linear model in $\text{age}$ would average those regimes into a single slope, badly misrepresenting risk at both ends.
+- **If** $\beta_j > 0$, raising $x_j$ always increases the linear predictor.
+- **If** $\beta_j < 0$, raising $x_j$ always decreases the linear predictor.
+- **If** $\beta_j = 0$, $x_j$ has no effect.
 
-> **NOTE:**
->
-> **Example 1.2 (BMI and mortality)** BMI–mortality curves are **J-** or **U-shaped**: very low and very high BMI both carry excess risk, with the minimum somewhere in the 22–25 kg/m² range [\[4\]](#ref-aune2016bmi). A linear or even quadratic fit misses the asymmetry between the underweight and obese tails.
+Many epidemiologic [exposures](https://morrison-lab.github.io/pds/distributions.html#def-exposure) don’t behave that way.
 
 > **NOTE:**
 >
-> **Example 1.3 (Outdoor temperature and daily mortality)** Time-series studies of mortality and daily temperature consistently show a **smooth nonlinear “bathtub”** relationship: both very cold and very hot days raise short-term mortality risk, with a location-specific optimum in between [\[5\]](#ref-gasparrini2015mortality). The optimum and the steepness of the cold/heat slopes vary by city, season, and population — features that no single linear term can capture.
+> **Example 1.1 (Age and all-cause mortality)** All-cause mortality is U-shaped in age [\[3\]](#ref-me4). [Figure 1.1](#fig-age-mortality) draws the [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) for US females in 2004. They fall from birth to about age 10, stay below 1 death per 1,000 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) until the mid-30s, and then rise steeply through old age.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > us_females <- survival::survexp.us[, "female", "2004"]
+> > us_mortality <- tibble::tibble(
+> >   age = 0:109,
+> >   deaths_per_1000 = us_females * 365.25 * 1000
+> > )
+> > us_mortality |>
+> >   dplyr::filter(age <= 100) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = deaths_per_1000) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::scale_y_log10() +
+> >   ggplot2::labs(
+> >     x = "Age (years)",
+> >     y = "Deaths per 1,000 person-years"
+> >   )
+> > ```
+> >
+> > [![One curve of yearly deaths per 1,000 people against age, on a log scale. It falls from about 6 at age 0 to about 0.1 at age 10, climbs back to about 6 near age 57, and passes 100 before age 90.](generalized-additive-models_files/figure-revealjs/age-mortality-plot-1.png)](generalized-additive-models_files/figure-revealjs/age-mortality-plot-1.png "Figure 1.1: All-cause mortality rates by age for US females in 2004, with a logarithmic vertical axis, from the survexp.us table in the survival package.")
+> >
+> > Figure 1.1: All-cause mortality [rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) by age for US females in 2004, with a [logarithmic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) vertical axis, from the `survexp.us` table in the `survival` package.
+>
+> A model that is linear in age gives the falling part and the rising part the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), so it misrepresents the mortality rate at both ends.
+
+> **NOTE:**
+>
+> **Example 1.2 (BMI and mortality)**
+>
+> Curves of mortality against body mass index (BMI) are J-shaped or U-shaped: very low and very high BMI both carry excess [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi). In a meta-analysis of cohort studies, the lowest risk was at a BMI of 23 to 24 kg/m$^2$ among people who never smoked, and at 20 to 22 kg/m$^2$ in the studies of never smokers that followed them for at least 20 years [\[4\]](#ref-aune2016bmi).
+>
+> A straight line cannot fall and then rise. A [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) can, but it is equally steep on both sides of its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum), so it misses that a J-shaped curve is steeper on one side.
+
+> **NOTE:**
+>
+> **Example 1.3 (Outdoor temperature and daily mortality)**
+>
+> Studies of daily deaths and daily temperature show a smooth nonlinear relationship: both very cold and very hot days raise mortality in the short term, with an optimum temperature in between. In a study of 384 locations in 13 countries, the optimum was near the 60th percentile of the local temperatures in tropical areas and near the 80th to 90th percentile in temperate areas [\[5\]](#ref-gasparrini2015mortality). No single linear term can describe such a curve.
 
 The pattern in [Example 1.1](#exm-age-mortality), [Example 1.2](#exm-bmi-mortality), and [Example 1.3](#exm-temperature-mortality) is general: many epidemiologic exposures have an effect on outcome that is **smooth but not monotone**. We need a regression framework that lets the response depend on a continuous predictor through an arbitrary smooth function, while keeping the GLM machinery (link function, likelihood, inference) we have already built up.
 
-**Generalized additive models** (GAMs) provide exactly this. A GAM replaces the linear predictor
+**Generalized additive models** (GAMs) provide exactly this. A GAM starts from the linear predictor in [Equation 1.1](#eq-gam-motivation-glm), which is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of one term per predictor:
 
-$$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = \beta_0 + \sum_{j=1}^p \beta_j x_j$$
+$${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + \sum_{j=1}^{p} \beta_j x_j \tag{1.2}$$
 
-with an **additive** sum of smooth functions
+It replaces each term $\beta_j x_j$ with a smooth function $f_j$ of that predictor:
 
-$$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = \beta_0 + \sum_{j=1}^p f_j(x_j),$$
+$${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + \sum_{j=1}^{p} f_j(x_j) \tag{1.3}$$
 
-where each $f_j$ is estimated nonparametrically from the data. The linear predictor remains additive across predictors (so each predictor’s contribution is still interpretable on its own), but the shape of each $f_j$ is no longer constrained to be linear.
+Each $f_j$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) nonparametrically from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The linear predictor remains additive across predictors (so each predictor’s contribution is still interpretable on its own), but the shape of each $f_j$ is no longer constrained to be linear.
 
 The rest of this chapter builds up to GAMs in stages:
 
@@ -155,27 +195,47 @@ We’ll fit GAMs in R using the `mgcv` package [\[2\]](#ref-wood2017generalized)
 
 Adapted from James et al. [\[1, Sec. 7.1\]](#ref-james2021islr2e).
 
-The simplest way to allow a nonlinear effect of $X$ is to extend the linear regression model by including powers of $X$ as additional predictors:
+The simplest way to allow a nonlinear effect of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ is to extend the [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) by including [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $X$ as additional predictors.
 
 > **NOTE:**
 >
-> **Definition 2.1 (Polynomial regression)** For a continuous predictor $X$ and degree $d \ge 1$, the **polynomial regression model** is
+> **Definition 2.1 (Polynomial regression)**
 >
-> $$y_i = \beta_0 + \beta_1 x_i + \beta_2 x_i^2 + \cdots + \beta_d x_i^d + \varepsilon_i$$
+> For a [continuous predictor](https://morrison-lab.github.io/sds/data.html#def-continuous-var) $X$ and an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $d \ge 1$, the **polynomial regression model** of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d$ is a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) whose [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) are the first $d$ [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $X$ [\[1, Sec. 7.1\]](#ref-james2021islr2e), [\[6\]](#ref-wikipedia_polynomial_regression):
 >
-> with $\varepsilon_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$.
+> $$y_{i}= \beta_0 + \beta_1 x_{i}+ \beta_2 x_{i}^2 + \cdots + \beta_d x_{i}^d + \varepsilon_i \tag{2.1}$$
+>
+> The [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) terms are $\varepsilon_i \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 2.1 (Quadratic fit to a U-shaped exposure)** For BMI–mortality, a degree-2 polynomial
+> **Example 2.1 (Quadratic fit to a U-shaped exposure)**
 >
-> $${\operatorname{logit}\mathopen{}\left\{\Pr(Y = 1 \mid \text{BMI} = b)\right\}\mathclose{}} = \beta_0 + \beta_1 b + \beta_2 b^2$$
+> Let $X$ be body mass index (BMI), and let $Y= 1$ if a person dies. A model for the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logit-fn) of death can use a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 2:
 >
-> can capture a single-minimum U-shape, with the minimum-risk BMI at $-\beta_1 / (2 \beta_2)$ (assuming $\beta_2 > 0$, i.e., the parabola opens upward). A quadratic is the lowest-degree polynomial that admits a turning point, so it’s a natural first step beyond a linear fit.
+> $${\operatorname{logit}\mathopen{}\left\{{{\Pr\mathopen{}\left(Y= 1 \mid X= x\right)\mathclose{}}}\right\}\mathclose{}} = \beta_0 + \beta_1 x+ \beta_2 x^2 \tag{2.2}$$
+>
+> If $\beta_2 > 0$, this curve is a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) that opens upward, which is a U-shape. The curve is lowest where the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero:
+>
+> $$\begin{aligned}
+> \beta_1 + 2 \beta_2 x&= 0
+> && \text{(set the derivative to zero)}
+> \\
+> 2 \beta_2 x&= -\beta_1
+> && \text{(subtract } \beta_1 \text{ from both sides)}
+> \\
+> x&= -\frac{\beta_1}{2 \beta_2}
+> && \text{(divide both sides by } 2 \beta_2 \text{)}
+> \end{aligned}
+> \tag{2.3}$$
+>
+> So the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) of death is lowest at a BMI of $-\beta_1 / (2 \beta_2)$.
+>
+> A [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) is the lowest-degree polynomial that can fall and then rise, so it is a natural model to try after a straight line.
 
 > **NOTE:**
 >
-> *Remark 2.1* (Polynomial regression is linear in the coefficients). This model is still a *linear* regression model in the coefficients $\beta_0, \ldots, \beta_d$ — the nonlinearity lives in the deterministic transformations $x_i^k$ of the predictor, not in the relationship between coefficients and response. So everything we know about linear-regression estimation, inference, and prediction (least squares, standard errors, confidence intervals) applies directly.
+> *Remark 2.1* (Polynomial regression is linear in the coefficients). [Polynomial regression](#def-polynomial-regression) is still a [*linear* regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) in the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0, \ldots, \beta_d$. The nonlinearity is in the transformations $x_{i}^k$ of the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), which we choose ahead of time, not in the relationship between the coefficients and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome). So everything we know about [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimate), inference, and [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) for [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) applies directly, including [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error), and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 
 ## 2.1 Limitations of polynomial regression
 
@@ -234,7 +294,7 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 >
 > **Definition 3.1 (Cutpoint)**
 >
-> A **cutpoint** is a value $c$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ at which the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) $X$ is cut into separate [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) [\[6\]](#ref-wiktionary_cutpoint).
+> A **cutpoint** is a value $c$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ at which the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) $X$ is cut into separate [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) [\[7\]](#ref-wiktionary_cutpoint).
 
 > **NOTE:**
 >
@@ -390,9 +450,11 @@ Polynomial regression and step-function regression look very different, but they
 
 > **NOTE:**
 >
-> **Example 4.1 (Polynomial regression as a basis expansion)** For polynomial regression of degree $d$ ([Definition 2.1](#def-polynomial-regression)), the basis functions are the monomials
+> **Example 4.1 (Polynomial regression as a basis expansion)**
 >
-> $$b_k(X) = X^k, \quad k = 1, \ldots, d.$$
+> [Polynomial regression](#def-polynomial-regression) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d$ uses the first $d$ [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) as its [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function):
+>
+> $$b_k(X) \stackrel{\text{def}}{=}X^k, \quad k \in {\mathopen{}\left\{1, \ldots, d\right\}\mathclose{}} \tag{4.2}$$
 
 > **NOTE:**
 >
@@ -400,7 +462,7 @@ Polynomial regression and step-function regression look very different, but they
 >
 > A **basis-expansion regression model** is a [linear regression model](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) that replaces a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ with the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in a [basis expansion](#def-basis-expansion) of $X$ [\[1, Sec. 7.3\]](#ref-james2021islr2e):
 >
-> $$y_{i}= \beta_0 + \beta_1 b_1(x_{i}) + \beta_2 b_2(x_{i}) + \cdots + \beta_K b_K(x_{i}) + \varepsilon_i \tag{4.2}$$
+> $$y_{i}= \beta_0 + \beta_1 b_1(x_{i}) + \beta_2 b_2(x_{i}) + \cdots + \beta_K b_K(x_{i}) + \varepsilon_i \tag{4.3}$$
 
 > **NOTE:**
 >
@@ -408,7 +470,7 @@ Polynomial regression and step-function regression look very different, but they
 >
 > Suppose that $X$ is age in years and $Y$ is cholesterol in mg/dL. Suppose also that the [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) are those of [Example 4.1](#exm-basis-polynomial) with $d = 2$: $b_1(X) = X$ and $b_2(X) = X^2$. The [basis-expansion regression model](#def-basis-expansion-model) is
 >
-> $$y_{i}= \beta_0 + \beta_1 x_{i}+ \beta_2 x_{i}^2 + \varepsilon_i \tag{4.3}$$
+> $$y_{i}= \beta_0 + \beta_1 x_{i}+ \beta_2 x_{i}^2 + \varepsilon_i \tag{4.4}$$
 >
 > The mean of this model is a curve in age, but it is still linear in the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_0$, $\beta_1$, and $\beta_2$.
 
@@ -422,7 +484,7 @@ Polynomial regression and step-function regression look very different, but they
 >
 > For step-function regression with cutpoints $c_1 < \cdots < c_K$ ([Definition 3.3](#def-step-function-regression)), the basis functions are the bin indicators
 >
-> $$b_k(X) = {\mathbb{1}\mathopen{}\left(X\in (c_k, c_{k+1}]\right)\mathclose{}}, \quad k = 1, \ldots, K, \tag{4.4}$$
+> $$b_k(X) = {\mathbb{1}\mathopen{}\left(X\in (c_k, c_{k+1}]\right)\mathclose{}}, \quad k = 1, \ldots, K, \tag{4.5}$$
 >
 > where $c_{K+1} = \infty$, so $b_k$ is the [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) $C_{k+1}$ of [Definition 3.2](#def-bin-indicator). The first bin is the [reference category](https://morrison-lab.github.io/sds/data.html#def-reference-level), so it has no basis function. If it had one, the $K + 1$ indicators would [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1 for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), which would duplicate the [column of the design matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for the [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept).
 
@@ -430,7 +492,7 @@ Polynomial regression and step-function regression look very different, but they
 
 Once we see polynomial and step-function regression as instances of the same template, we can ask: *which other basis functions might be worth trying?* Two answers turn out to be especially useful:
 
-- **[Truncated power basis functions](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis)** — $b_k(X) = (X - \xi_k)_+^d$ for chosen knots $\xi_k$. These give the **regression spline** family, which enforces piecewise-polynomial structure with continuity and smoothness constraints at the knots (developed in the next section).
+- **[Truncated power basis functions](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis)** — $b_k(X) = {{\mathopen{}\left(X- \xi_k\right)\mathclose{}}_{+}}^d$ for chosen [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_k$. These give the **regression spline** family, which enforces piecewise-polynomial structure with continuity and smoothness constraints at the knots (developed in the next section).
 - **[B-spline basis functions](#def-b-spline-basis)** — a numerically well-conditioned alternative basis that spans the same space of piecewise polynomials as the truncated power basis, but with locally supported basis functions (each $b_k$ is nonzero only on a small region of the $x$-axis).
 
 Both of these are still **linear** in the coefficients, so all of the GLM machinery — likelihood, standard errors, Wald tests, AIC, etc. — applies unchanged. The only thing that changes is the design matrix: each row $i$ of the design matrix has entries $1, b_1(x_i), \ldots, b_K(x_i)$ instead of $1, x_i$.
@@ -447,7 +509,7 @@ For a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-v
     \vdots & \vdots & \ddots & \vdots \\
     1 & b_1(x_{n}) & \cdots & b_K(x_{n})
     \end{bmatrix}
-    \tag{4.5}$$
+    \tag{4.6}$$
 
 2.  **Fit by least squares (or MLE for a GLM).** The [OLS estimator](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B}\right)\mathclose{}}^{-1} {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ minimizes the residual sum of squares — exactly the linear regression machinery from earlier chapters, just with a different design matrix.
 
@@ -467,7 +529,7 @@ A [regression spline](https://morrison-lab.github.io/lds/chapters/splines.html#d
 >
 > **Definition 5.1 (Knot)**
 >
-> A **knot** is a value $\xi$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ at which the form of a [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) regression function is allowed to change [\[7\]](#ref-wiktionary_knot).
+> A **knot** is a value $\xi$ in the [support](https://morrison-lab.github.io/mds/indicator-functions.html#def-support) of a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$ at which the form of a [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) regression function is allowed to change [\[8\]](#ref-wiktionary_knot).
 
 > **NOTE:**
 >
@@ -491,7 +553,7 @@ Splines limit the flexibility of piecewise polynomials by imposing **smoothness 
 >
 > **Definition 5.3 (Spline)**
 >
-> A **spline of degree** $d$ with [knots](#def-knot) $\xi_1, \ldots, \xi_K$ is a [piecewise polynomial of degree](#def-piecewise-polynomial) $d$ that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and whose first $d - 1$ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) are also continuous [\[8\]](#ref-wikipedia_spline_mathematics).
+> A **spline of degree** $d$ with [knots](#def-knot) $\xi_1, \ldots, \xi_K$ is a [piecewise polynomial of degree](#def-piecewise-polynomial) $d$ that is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) and whose first $d - 1$ [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) are also continuous [\[9\]](#ref-wikipedia_spline_mathematics).
 
 > **NOTE:**
 >
@@ -503,51 +565,83 @@ The most common choice in practice is $d = 3$ — the [cubic spline](https://mor
 
 One concrete way to construct a degree-$d$ spline with knots $\xi_1, \ldots, \xi_K$ is the [truncated power basis](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis):
 
-$$\beta_0 + \beta_1 X + \beta_2 X^2 + \cdots + \beta_d X^d
-+ \sum_{k=1}^K \beta_{d+k} (X - \xi_k)_+^d,$$
+$$\beta_0 + \beta_1 X+ \beta_2 X^2 + \cdots + \beta_d X^d
++ \sum_{k=1}^{K} \beta_{d+k} {{\mathopen{}\left(X- \xi_k\right)\mathclose{}}_{+}}^d \tag{5.1}$$
 
-where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each truncated-power term $(X - \xi_k)_+^d$ adds a “kink” of order $d$ that turns on at knot $\xi_k$. The basis has $K + d + 1$ columns — one for the intercept, $d$ for the global polynomial, and $K$ for the knot-activated terms — matching the $K + 4$ effective parameters of a cubic spline (when $d = 3$).
-
-> **NOTE:**
->
-> **Theorem 5.1 (Truncated power functions are splines)** Let $d \ge 1$ be an integer and $\xi$ a knot. The truncated power function $h(x) \stackrel{\text{def}}{=}(x - \xi)_+^d$ is a spline of degree $d$ with knot $\xi$ ([Definition 5.3](#def-spline)): its derivatives of orders $0, 1, \ldots, d-1$ are continuous at $\xi$. Its $d$-th derivative jumps from $0$ to $d!$ at $\xi$.
->
-> Consequently, every function of the form
->
-> $$\beta_0 + \beta_1 x + \cdots + \beta_d x^d + \sum_{k=1}^K \beta_{d+k} (x - \xi_k)_+^d$$
->
-> is a spline of degree $d$ with knots $\xi_1, \ldots, \xi_K$ [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[2, Sec. 4.2\]](#ref-wood2017generalized).
+Here ${{\mathopen{}\left(u\right)\mathclose{}}_{+}}$ is the larger of $u$ and 0. The first $d+1$ terms are a global [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial). Each truncated-power term ${{\mathopen{}\left(X- \xi_k\right)\mathclose{}}_{+}}^d$ adds a “kink” of order $d$ that turns on at knot $\xi_k$. The basis has $K + d + 1$ columns — one for the intercept, $d$ for the global polynomial, and $K$ for the knot-activated terms — matching the $K + 4$ effective parameters of a cubic spline (when $d = 3$).
 
 > **NOTE:**
 >
-> *Proof*. For $x < \xi$, $h(x) = 0$, so every [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $h$ is 0 there. For $x > \xi$, $h(x) = (x - \xi)^d$, a polynomial, so its $j$-th derivative, for $0 \le j \le d$, is
+> **Theorem 5.1 (A truncated power function is a spline)**
+>
+> Let $d$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), and let $\xi$ be a [knot](#def-knot). The [truncated power function](https://morrison-lab.github.io/lds/chapters/splines.html#def-truncated-power-basis) in [Equation 5.2](#eq-truncated-power-function) is a [spline of degree](#def-spline) $d$ with knot $\xi$ [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[2, Sec. 4.2\]](#ref-wood2017generalized):
+>
+> $$h(x) \stackrel{\text{def}}{=}{{\mathopen{}\left(x- \xi\right)\mathclose{}}_{+}}^d \tag{5.2}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we find the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $h$ away from the [knot](#def-knot). Left of the knot, $h(x) = 0$, so every derivative is 0. Right of the knot, $h(x) = (x- \xi)^d$. Its [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) order $j$, for $j \in {\mathopen{}\left\{0, \ldots, d\right\}\mathclose{}}$, is:
 >
 > $$\begin{aligned}
 > h^{(j)}(x)
-> &= d (d-1) \cdots (d - j + 1) (x - \xi)^{d - j}
-> && \text{(power rule, applied } j \text{ times)}
-> \\ &= \frac{d!}{(d - j)!} (x - \xi)^{d - j}
-> && \text{(write the product as a ratio of factorials)}
-> \end{aligned}$$
+> &= d (d-1) \cdots (d - j + 1) (x- \xi)^{d - j}
+> \\ &\quad \text{(power rule, applied } j \text{ times)}
+> \\
+> &= \frac{{{d}!}}{{{(d - j)}!}} (x- \xi)^{d - j}
+> \\ &\quad \text{(write the product as a ratio of factorials)}
+> \end{aligned}
+> \tag{5.3}$$
 >
-> Now compare the one-sided limits at $\xi$.
+> Next, we show by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) that $h^{(j)}(\xi) = 0$ for every $j \in {\mathopen{}\left\{0, \ldots, d - 1\right\}\mathclose{}}$. For $j = 0$, $h(\xi) = 0$. Suppose that $h^{(j)}(\xi) = 0$ for some $j \le d - 2$. The [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) of $h^{(j)}$ from $\xi$ to $\xi + t$ is 0 for $t < 0$. For $t > 0$, it is:
 >
-> - For $0 \le j \le d - 1$, the exponent $d - j$ is at least 1, so the right-hand limit is $\lim_{x \downarrow \xi} \frac{d!}{(d - j)!} (x - \xi)^{d - j} = 0$, which equals the left-hand limit 0. So $h^{(j)}$ is continuous at $\xi$.
-> - For $j = d$, the exponent $d - j$ is 0, so $h^{(d)}(x) = d!$ for every $x > \xi$, while $h^{(d)}(x) = 0$ for every $x < \xi$: the $d$-th derivative jumps by $d!$.
+> $$\begin{aligned}
+> \frac{h^{(j)}(\xi + t) - h^{(j)}(\xi)}{t}
+> &= \frac{h^{(j)}(\xi + t)}{t}
+> \\ &\quad \text{(substitute } h^{(j)}(\xi) = 0 \text{)}
+> \\
+> &= \frac{1}{t} \cdot \frac{{{d}!}}{{{(d - j)}!}} t^{d - j}
+> \\ &\quad \text{(substitute the derivative right of the knot)}
+> \\
+> &= \frac{{{d}!}}{{{(d - j)}!}} t^{d - j - 1}
+> \\ &\quad \text{(subtract the exponents)}
+> \end{aligned}
+> \tag{5.4}$$
 >
-> On each side of $\xi$, $h$ is a polynomial of degree at most $d$, so $h$ is a piecewise polynomial of degree $d$ ([Definition 5.2](#def-piecewise-polynomial)) with continuous derivatives through order $d - 1$: a spline of degree $d$.
+> The [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $d - j - 1$ is at least 1, so this [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) goes to 0 as $t$ goes to 0. Both [one-sided limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit) are 0, so the derivative of order $j + 1$ at the knot is 0 too:
 >
-> For the second claim, the global polynomial $\beta_0 + \beta_1 x + \cdots + \beta_d x^d$ has continuous derivatives of every order, and each term $\beta_{d+k} (x - \xi_k)_+^d$ is a spline with knot $\xi_k$ by the first claim. A sum of functions whose derivatives through order $d - 1$ are continuous also has continuous derivatives through order $d - 1$, and it is a polynomial of degree at most $d$ between consecutive knots, so the sum is a spline of degree $d$ with knots $\xi_1, \ldots, \xi_K$.
+> $$h^{(j + 1)}(\xi) = 0 \tag{5.5}$$
+>
+> Finally, we compare each derivative of order $j \le d - 1$ on the two sides of the knot. Left of the knot, it is 0. Right of the knot, the exponent $d - j$ in [Equation 5.3](#eq-truncated-power-derivative-right) is at least 1, so the derivative goes to 0 as $x$ goes to $\xi$. Both [limits](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) equal $h^{(j)}(\xi) = 0$, so $h^{(j)}$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) $\xi$.
+>
+> On each side of $\xi$, $h$ is a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) at most $d$. So $h$ is a [piecewise polynomial of degree](#def-piecewise-polynomial) $d$ whose derivatives through order $d - 1$ are [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous). Such a function is a [spline of degree](#def-spline) $d$.
+>
+> The derivative of order $d$ is not continuous at the knot. Left of the knot, it is 0. Right of the knot, [Equation 5.3](#eq-truncated-power-derivative-right) with $j = d$ gives a constant:
+>
+> $$h^{(d)}(x) = {{d}!} \tag{5.6}$$
+>
+> So the derivative of order $d$ jumps from 0 to ${{d}!}$ at $\xi$.
+
+> **NOTE:**
+>
+> **Corollary 5.1 (A polynomial plus truncated power functions is a spline)** Let $d$ be a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), and let $\xi_1, \ldots, \xi_K$ be [knots](#def-knot). According to [Theorem 5.1](#thm-truncated-power-spline), every [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the form in [Equation 5.7](#eq-truncated-power-sum) is a [spline of degree](#def-spline) $d$ with those knots [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[2, Sec. 4.2\]](#ref-wood2017generalized):
+>
+> $$s(x) \stackrel{\text{def}}{=}\beta_0 + \beta_1 x+ \cdots + \beta_d x^d + \sum_{k=1}^{K} \beta_{d+k} {{\mathopen{}\left(x- \xi_k\right)\mathclose{}}_{+}}^d \tag{5.7}$$
+
+> **NOTE:**
+>
+> *Proof*. The [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) $\beta_0 + \beta_1 x+ \cdots + \beta_d x^d$ has [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of every order. According to [Theorem 5.1](#thm-truncated-power-spline), each term $\beta_{d+k} {{\mathopen{}\left(x- \xi_k\right)\mathclose{}}_{+}}^d$ has continuous derivatives through order $d - 1$. A [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) whose derivatives through order $d - 1$ are continuous also has continuous derivatives through that order.
+>
+> Between consecutive [knots](#def-knot), every term is a polynomial of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) at most $d$, and so is their sum. So $s$ is a [piecewise polynomial of degree](#def-piecewise-polynomial) $d$ whose derivatives through order $d - 1$ are continuous. Such a function is a [spline of degree](#def-spline) $d$.
 
 > **NOTE:**
 >
 > **Example 5.4 (A cubic spline with one knot)** Take [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 3, one [knot](#def-knot) at $\xi = 2$, and
 >
-> $$s(x) \stackrel{\text{def}}{=}1 + x+ 0.5 {{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3. \tag{5.1}$$
+> $$s(x) \stackrel{\text{def}}{=}1 + x+ 0.5 {{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3. \tag{5.8}$$
 >
-> [Theorem 5.1](#thm-truncated-power-spline) shows that $s$ is a [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline). [Table 5.1](#tbl-truncated-power-spline) gives each [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the truncated term $0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3$ on each side of the knot, and [Figure 5.1](#fig-truncated-power-spline) draws $s$. Right of the knot, the derivative of order $j$ is:
+> [Corollary 5.1](#cor-truncated-power-sum) shows that $s$ is a [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline). [Table 5.1](#tbl-truncated-power-spline) gives each [derivative of](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the truncated term $0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3$ on each side of the knot, and [Figure 5.1](#fig-truncated-power-spline) draws $s$. Right of the knot, the derivative of order $j$ is:
 >
-> $$\frac{0.5 \cdot {{3}!}}{{{(3 - j)}!}} (x- 2)^{3 - j} \tag{5.2}$$
+> $$\frac{0.5 \cdot {{3}!}}{{{(3 - j)}!}} (x- 2)^{3 - j} \tag{5.9}$$
 >
 > > **NOTE:**
 > >
@@ -580,7 +674,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 > >
 > > Figure 5.1: The [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline) $s(x) = 1 + x+ 0.5{{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^3$ (solid), which leaves the line $1 + x$ (dashed) at its [knot](#def-knot) (dotted).
 >
-> The function and its first two derivatives agree on both sides of the knot, but the third derivative jumps by $0.5 \cdot {{3}!} = 3$. At $x= 3$:
+> The function and its first two derivatives agree on both sides of the knot, but the third derivative jumps from 0 to $0.5 \cdot {{3}!} = 3$. At $x= 3$:
 >
 > $$\begin{aligned}
 > s(3) &= 1 + 3 + 0.5 {{\mathopen{}\left(3 - 2\right)\mathclose{}}_{+}}^3
@@ -592,7 +686,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 > \\ &= 4.5
 > && \text{(add)}
 > \end{aligned}
-> \tag{5.3}$$
+> \tag{5.10}$$
 >
 > At $x= 1$ the truncated term is 0, so $s(1) = 2$.
 
@@ -600,7 +694,7 @@ where $(u)_+ = \max(u, 0)$. The first $d+1$ terms are a global polynomial; each 
 >
 > **Example 5.5 (A truncated square breaks smoothness (counterexample))** Replacing the truncated cubic in [Example 5.4](#exm-truncated-power-spline) with a truncated square gives
 >
-> $$u(x) \stackrel{\text{def}}{=}1 + x+ 0.5 {{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^2. \tag{5.4}$$
+> $$u(x) \stackrel{\text{def}}{=}1 + x+ 0.5 {{\mathopen{}\left(x- 2\right)\mathclose{}}_{+}}^2. \tag{5.11}$$
 >
 > The function $u$ is [piecewise cubic](#def-piecewise-polynomial), since each piece has [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) at most 3, but it is not a [cubic spline](https://morrison-lab.github.io/lds/chapters/splines.html#def-cubic-spline). Its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is zero to the left of the [knot](#def-knot) and one to the right, so the second derivative jumps at the knot, as [Figure 5.2](#fig-truncated-power-not-spline) shows. [Definition 5.3](#def-spline) requires the [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a cubic spline to be [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) through order 2.
 >
@@ -636,14 +730,14 @@ The truncated power basis is conceptually clean — every basis function has an 
 
 > **NOTE:**
 >
-> **Definition 5.4 (B-spline basis)** Take a [spline](#def-spline) whose [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is $d$. List its [knots](#def-knot) in increasing order, with $d + 1$ copies of each boundary knot at the ends, and call the list $t_1, t_2, \ldots$. The **B-spline basis** of degree $d$ is the set of [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) $B_{k,d}$ that this recursion builds [\[9\]](#ref-wikipedia_b_spline):
+> **Definition 5.4 (B-spline basis)** Take a [spline](#def-spline) whose [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) is $d$. List its [knots](#def-knot) in increasing order, with $d + 1$ copies of each boundary knot at the ends, and call the list $t_1, t_2, \ldots$. The **B-spline basis** of degree $d$ is the set of [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function) $B_{k,d}$ that this recursion builds [\[10\]](#ref-wikipedia_b_spline):
 >
 > $$\begin{aligned}
 > B_{k,d}(x)
 > &\stackrel{\text{def}}{=}\frac{x- t_k}{t_{k+d} - t_k} B_{k,d-1}(x)
 > \\ &\quad + \frac{t_{k+d+1} - x}{t_{k+d+1} - t_{k+1}} B_{k+1,d-1}(x)
 > \end{aligned}
-> \tag{5.5}$$
+> \tag{5.12}$$
 >
 > The recursion starts from $B_{k,0}(x)$, which is 1 for $x\in [t_k, t_{k+1})$ and 0 elsewhere. If the recursion divides by 0, take that [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) to be 0.
 
@@ -748,9 +842,9 @@ Cubic splines often **misbehave at the boundary**: with no data beyond the outer
 >
 > **Definition 5.5 (Natural cubic spline)**
 >
-> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[10\]](#ref-wikipedia_natural_cubic_spline):
+> A **[natural cubic spline](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-natural-spline)** with [knots](https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot) $\xi_1, \ldots, \xi_K$ is a [cubic spline](#def-spline) that is a straight line below $\xi_1$ and a straight line above $\xi_K$, so its [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is 0 there [\[1, Sec. 7.4\]](#ref-james2021islr2e), [\[11\]](#ref-wikipedia_natural_cubic_spline):
 >
-> $$f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{5.6}$$
+> $$f''(x) = 0 \quad \text{for } x\notin [\xi_1, \xi_K] \tag{5.13}$$
 
 > **NOTE:**
 >
@@ -856,7 +950,7 @@ Regression splines force the modeler to make several choices — basis type, num
 >
 > **Definition 6.1 (Smoothing spline)**
 >
-> A **smoothing spline** with smoothing parameter $\lambda\in [0, \infty)$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$, among those that have a [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative), that minimizes a penalized [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) [\[1, Sec. 7.5.1\]](#ref-james2021islr2e), [\[11\]](#ref-wikipedia_smoothing_spline):
+> A **smoothing spline** with smoothing parameter $\lambda\in [0, \infty)$ is the [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $g$, among those that have a [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative), that minimizes a penalized [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) [\[1, Sec. 7.5.1\]](#ref-james2021islr2e), [\[12\]](#ref-wikipedia_smoothing_spline):
 >
 > $$\hat{g}_\lambda\stackrel{\text{def}}{=}\arg \min_g \mathopen{}\left\{
 > \underbrace{\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2}_{\text{fit to data}}
@@ -905,7 +999,7 @@ Regression splines force the modeler to make several choices — basis type, num
 
 > **NOTE:**
 >
-> **Theorem 6.1 (Penalized least squares has a closed-form solution)** Suppose that the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). Then exactly one [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the [penalized residual sum of squares](#def-penalized-rss) [\[2, p. 168\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e):
+> **Theorem 6.1 (Penalized least squares has a closed-form solution)** Suppose that the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). Then exactly one [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the [penalized residual sum of squares](#def-penalized-rss) [\[2, p. 168\]](#ref-wood2017generalized), [\[13, Sec. 5.4\]](#ref-hastie2009esl2e):
 >
 > $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda}_{q \times 1}
 > = \underbrace{{\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}}^{-1}}_{q \times q} \;
@@ -1130,7 +1224,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 >
 > **Definition 6.4 (Effective degrees of freedom)**
 >
-> The **effective degrees of freedom** of a [smoothing spline](#def-smoothing-spline) with smoothing parameter $\lambda$ are the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) of the [smoother matrix](#def-smoother-matrix) $\mathbf{S}_\lambda$ of the fit [\[1, Sec. 7.5.2\]](#ref-james2021islr2e), [\[13\]](#ref-wikipedia_degrees_of_freedom):
+> The **effective degrees of freedom** of a [smoothing spline](#def-smoothing-spline) with smoothing parameter $\lambda$ are the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) of the [smoother matrix](#def-smoother-matrix) $\mathbf{S}_\lambda$ of the fit [\[1, Sec. 7.5.2\]](#ref-james2021islr2e), [\[14\]](#ref-wikipedia_degrees_of_freedom):
 >
 > $$\text{EDF}(\lambda) \stackrel{\text{def}}{=}{\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}} \tag{6.18}$$
 
@@ -1340,7 +1434,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 >
 > **Definition 7.1 (Tricube kernel)**
 >
-> The **tricube kernel** is the function that gives weight 1 to $u = 0$, less weight to a $u$ with a larger [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|u\right|\mathclose{}$, and weight 0 once $\mathopen{}\left|u\right|\mathclose{}$ reaches 1 [\[14\]](#ref-wikipedia_local_regression):
+> The **tricube kernel** is the function that gives weight 1 to $u = 0$, less weight to a $u$ with a larger [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) $\mathopen{}\left|u\right|\mathclose{}$, and weight 0 once $\mathopen{}\left|u\right|\mathclose{}$ reaches 1 [\[15\]](#ref-wikipedia_local_regression):
 >
 > $$K(u) \stackrel{\text{def}}{=}(1 - \mathopen{}\left|u\right|\mathclose{}^3)^3 {\mathbb{1}\mathopen{}\left(\mathopen{}\left|u\right|\mathclose{} \le 1\right)\mathclose{}} \tag{7.1}$$
 
@@ -1397,7 +1491,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 > 2.  Weight each observation, with higher weight for values closer to $x_0$ and zero weight for values outside the neighborhood. The standard choice is the [tricube kernel](#def-tricube-kernel) $K$, which gives the weight $w_i = K\mathopen{}\left((x_{i}- x_0)/h\right)\mathclose{}$.
 > 3.  Fit a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of low [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d$ (constant, linear, or [quadratic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial)) by weighted [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), using those weights.
 >
-> The **local regression estimate** at $x_0$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) there, which is the constant term $\hat{a}_0$ of that polynomial [\[14\]](#ref-wikipedia_local_regression):
+> The **local regression estimate** at $x_0$ is the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) there, which is the constant term $\hat{a}_0$ of that polynomial [\[15\]](#ref-wikipedia_local_regression):
 >
 > $$\hat{f}(x_0) \stackrel{\text{def}}{=}\hat{a}_0,
 > \qquad
@@ -1463,7 +1557,7 @@ Adapted from James et al. [\[1, Sec. 7.6\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** Suppose that the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in [Definition 7.2](#def-local-regression) is a constant $a$, of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 0. Let $w_i$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ at the value $x_0$, and suppose that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights is positive ($\sum_{i=1}^nw_i> 0$). The [local regression estimate at](#def-local-regression) $x_0$, $\hat{f}(x_0)$, is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[12, Sec. 6.1\]](#ref-hastie2009esl2e):
+> **Theorem 7.1 (A local constant fit is a kernel-weighted average)** Suppose that the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in [Definition 7.2](#def-local-regression) is a constant $a$, of [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) 0. Let $w_i$ be the [tricube kernel](#def-tricube-kernel) weight of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ at the value $x_0$, and suppose that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the weights is positive ($\sum_{i=1}^nw_i> 0$). The [local regression estimate at](#def-local-regression) $x_0$, $\hat{f}(x_0)$, is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) [\[13, Sec. 6.1\]](#ref-hastie2009esl2e):
 >
 > $$\hat{f}(x_0) = \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
 > \tag{7.4}$$
@@ -1691,7 +1785,7 @@ bands$method <- factor(bands$method, levels = names(fits))
 
 To put a number on each fit, we use the [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) (RMSE) over $m = 400$ equally spaced values $x_1, \ldots, x_m$ from the smallest to the largest [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $x$:
 
-$$\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{8.2}$$
+$$\operatorname{RMSE}= \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{8.2}$$
 
 Here the RMSE compares each fit with the true curve, which we know because we simulated the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). [Table 8.1](#tbl-method-comparison) reports it, with the share of those values at which the band contains the true curve.
 
@@ -1747,7 +1841,7 @@ We’re now ready to assemble the **generalized additive model**. The idea is to
 >
 > **Definition 9.1 (Generalized additive model)**
 >
-> Let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) whose [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) comes from an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) ([Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), etc.), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_p)$ be [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **generalized additive model** (GAM) specifies [\[15\]](#ref-wikipedia_generalized_additive_model):
+> Let $Y$ be an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) whose [conditional distribution](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution) comes from an [exponential family](https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family) ([Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [binomial](https://morrison-lab.github.io/pds/distributions.html#def-binomial), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), etc.), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_p)$ be [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **generalized additive model** (GAM) specifies [\[16\]](#ref-wikipedia_generalized_additive_model):
 >
 > $${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p) \tag{9.1}$$
 >
@@ -1757,28 +1851,33 @@ We’re now ready to assemble the **generalized additive model**. The idea is to
 
 > **NOTE:**
 >
-> **Example 9.1 (GAM for CHD risk)** For the WCGS data with continuous predictors age, systolic blood pressure, and cholesterol, a GAM for CHD on the logit scale is
+> **Example 9.1 (GAM for CHD risk)**
 >
-> $${\operatorname{logit}\mathopen{}\left\{\Pr(\text{chd69} = 1 \mid \text{age}, \text{sbp}, \text{chol})\right\}\mathclose{}}
-> = \beta_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol}),$$
+> Take three [continuous predictors](https://morrison-lab.github.io/sds/data.html#def-continuous-var) of coronary heart disease (CHD) from the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): age, systolic blood pressure, and cholesterol. A [GAM](#def-gam) for CHD with a [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-fn) is:
 >
-> where each $f_j$ is a smoothing spline estimated by REML. The three partial-effect curves can be plotted separately, revealing, for example, whether CHD risk rises linearly with age or accelerates nonlinearly.
+> $$\begin{aligned}
+> &{\operatorname{logit}\mathopen{}\left\{{{\Pr\mathopen{}\left(\text{chd69} = 1 \mid\text{age}, \text{sbp}, \text{chol}\right)\mathclose{}}}\right\}\mathclose{}}
+> \\ &= \beta_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol})
+> \end{aligned}
+> \tag{9.2}$$
+>
+> Each $f_j$ is a [smoothing spline](#def-smoothing-spline) whose [smoothing parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) is chosen by [REML](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml). We can plot the three curves separately. The first curve, for example, shows whether the [log-odds](../chapters/binary-outcome-associations.llms.md#def-logit-fn) of CHD rise linearly with age.
 
 > **NOTE:**
 >
 > *Remark 9.1* (What counts as a smooth function). A “smooth function” in practice means a regression spline, [smoothing spline](#def-smoothing-spline), or other smoother — anything that is a [basis expansion](#def-basis-expansion) in one [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors), with the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\beta_{jk}$ [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) jointly across all predictors:
 >
-> $$f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{9.2}$$
+> $$f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{9.3}$$
 
 The model class includes ordinary linear regression as a special case (every $f_j$ is just $\beta_j x_j$) and ordinary GLMs as another special case (same — every $f_j$ linear, with the right link function). The point of the GAM extension is to let *some* $f_j$ be nonlinear while keeping the predictor contributions additive.
 
 ## 9.2 What the additive structure gives you
 
-The additive structure makes GAMs strictly less flexible than fully nonparametric models like
+The additive structure makes [GAMs](#def-gam) less flexible than a fully nonparametric model, which allows arbitrary [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) among [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors):
 
-$$g({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}) = f(x_1, x_2, \ldots, x_p),$$
+$${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = f(x_1, x_2, \ldots, x_p) \tag{9.4}$$
 
-which allow arbitrary interactions among predictors. In return, GAMs gain:
+In return, GAMs gain:
 
 - **Interpretability per predictor.** Each $f_j$ can be plotted on its own axis as the predicted shift in the linear predictor as $X_j$ varies, holding the other predictors fixed. The same partial-effect intuition that makes linear-model coefficients useful carries over.
 - **Avoidance of the curse of dimensionality.** If $m$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) cover the values of one predictor well enough to fit a smooth, then covering the combinations of $p$ predictors as densely takes about $m^p$ observations. Additivity is a structural assumption that makes the problem tractable even with several predictors.
@@ -1801,7 +1900,7 @@ The strict-additivity restriction can be relaxed when needed. The two standard e
   #> chol ~ dibpat + s(age, by = dibpat)
   #> 
   #> Estimated degrees of freedom:
-  #> 1.00 1.01  total = 4.01 
+  #> 1.02 1.03  total = 4.05 
   #> 
   #> REML score: 16231.9
   ```
@@ -1820,9 +1919,9 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 >
 > **Definition 9.2 (Distributional regression model, GAMLSS)** Let the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$, given the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with $K$ parameters, $\theta_1, \ldots, \theta_K$. A **distributional regression model** gives each parameter $\theta_k$ its own [link function](../chapters/Intro-to-GLMs.llms.md#def-link-function) $g_k$, its own [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) $\beta_{0k}$, and its own [smooth function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function) $f_{jk}$ of each predictor $x_j$:
 >
-> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{9.3}$$
+> $$g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{9.5}$$
 >
-> The model is also called a **generalized additive model for location, scale, and shape** (GAMLSS) [\[16\]](#ref-rigby2005gamlss).
+> The model is also called a **generalized additive model for location, scale, and shape** (GAMLSS) [\[17\]](#ref-rigby2005gamlss).
 
 > **NOTE:**
 >
@@ -1949,7 +2048,7 @@ A GAM describes how the mean of the [outcome](../chapters/Intro-to-GLMs.llms.md#
 > gamlss2(sbp ~ s(age) | s(age), data = wcgs, family = Normal)
 > ```
 >
-> As of December 2026, the package is not on CRAN. Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it. Merder et al. [\[17\]](#ref-merder2026gamlss) review the methods.
+> As of December 2026, the package is not on CRAN. Its [website](https://gamlss-dev.github.io/gamlss2/#installation) explains how to install it. Merder et al. [\[18\]](#ref-merder2026gamlss) review the methods.
 
 # 10 Fitting GAMs in R
 
@@ -2019,9 +2118,9 @@ gam.check(m)
 #> 
 #> Method: REML   Optimizer: outer newton
 #> full convergence after 7 iterations.
-#> Gradient range [-0.000358419,-2.1343e-05]
+#> Gradient range [-0.000404069,-1.352e-05]
 #> (score 821.975 & scale 1).
-#> Hessian positive definite, eigenvalue range [3.16164e-05,0.220195].
+#> Hessian positive definite, eigenvalue range [1.35192e-05,0.220195].
 #> Model rank =  29 / 29 
 #> 
 #> Basis dimension (k) checking results. Low p-value (k-index<1) may
@@ -2096,9 +2195,9 @@ m_inf <- gam(chd ~ dibpat + s(age) + s(bmi),
              family = binomial(), data = wcgs, method = "REML")
 sm_inf <- summary(m_inf)
 sm_inf$p.table  # parametric coefficients
-#>              Estimate Std. Error   z value     Pr(>|z|)
-#> (Intercept)  -2.97147   0.117513 -25.28619 4.53227e-141
-#> dibpatType A  0.78173   0.141714   5.51627  3.46277e-08
+#>               Estimate Std. Error   z value     Pr(>|z|)
+#> (Intercept)  -2.971461   0.117513 -25.28618 4.53331e-141
+#> dibpatType A  0.781729   0.141714   5.51626  3.46292e-08
 ```
 
 Read these exactly as you would GLM coefficients.
@@ -2109,9 +2208,9 @@ Show R code
 
 ``` downlit
 sm_inf$s.table  # smooth terms
-#>            edf  Ref.df  Chi.sq   p-value
-#> s(age) 1.00107 1.00214 36.4005 0.0000000
-#> s(bmi) 1.29959 1.54968 10.8386 0.0064354
+#>            edf  Ref.df  Chi.sq    p-value
+#> s(age) 1.00156 1.00312 36.3980 0.00000000
+#> s(bmi) 1.29791 1.54685 10.8353 0.00641275
 ```
 
 Each column reports:
@@ -2119,13 +2218,13 @@ Each column reports:
 - **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 6.4](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
 - **`Ref.df`** — a reference degrees of freedom used in constructing the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 - **`Chi.sq`** — the test statistic for “is this smooth different from zero?”.
-- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[18\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
+- **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[19\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
 
 ### 11.1.3 Adjusted $R^2$ and deviance explained
 
 > **NOTE:**
 >
-> **Definition 11.1 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[19\]](#ref-wiktionary_deviance), [\[20\]](#ref-wiktionary_explained):
+> **Definition 11.1 (Deviance explained)** Let $D$ be the [residual deviance](../chapters/linear-models-fit-and-selection.llms.md#def-deviance) of a model, and let $D_0$ be the [null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The **deviance explained** by the model is the share of the null deviance that the model removes [\[20\]](#ref-wiktionary_deviance), [\[21\]](#ref-wiktionary_explained):
 >
 > $$\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{11.1}$$
 
@@ -2241,7 +2340,7 @@ A reasonable workflow:
 
 # 12 Worked example
 
-We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[21\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
+We’ll fit a logistic GAM to the Western Collaborative Group Study (WCGS) data [\[22\]](#ref-rosenman1975coronary), the coronary-heart-disease cohort introduced in the [logistic regression chapter](../chapters/logistic-regression.llms.md). The outcome is incident coronary heart disease (`chd69`); the continuous risk factors we smooth are age (`age`), body mass index (`bmi`), serum cholesterol (`chol`), and systolic blood pressure (`sbp`) — predictors whose effect on CHD risk need not be linear on the log-odds scale.
 
 ## Setup
 
@@ -2327,10 +2426,10 @@ summary(m_gam)
 #> 
 #> Approximate significance of smooth terms:
 #>          edf Ref.df Chi.sq p-value    
-#> s(age)  1.00   1.00  26.55 1.1e-06 ***
+#> s(age)  1.00   1.00  26.55 5.8e-07 ***
 #> s(bmi)  1.00   1.00   2.18    0.14    
 #> s(chol) 1.61   2.02  56.48 < 2e-16 ***
-#> s(sbp)  1.00   1.00  22.83 1.4e-06 ***
+#> s(sbp)  1.00   1.00  22.83 1.7e-06 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -2461,7 +2560,7 @@ Pair this with a table giving each smooth’s EDF and approximate p-value, plus 
 
 ## Setup
 
-Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[22, Sec. 7.8\]](#ref-james2023islp).
+Lab adapted from James et al. [\[1, Sec. 7.8\]](#ref-james2021islr2e) and James et al. [\[23, Sec. 7.8\]](#ref-james2023islp).
 
 ## R
 
@@ -3028,7 +3127,7 @@ plt.tight_layout(); plt.show()
 
 ## 14.1 Conceptual exercises
 
-Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
+Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[13, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.1.1 Piecewise polynomial continuity (ISLRv2 Conceptual 1)
 
@@ -3184,7 +3283,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 >
 > **Exercise 14.6** The [smoothing spline](#def-smoothing-spline) minimizes the penalized [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss):
 >
-> $$\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{14.8}$$
+> $$\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2 + \lambda\int_{t=-\infty}^{\infty} {\mathopen{}\left(g^{\prime\prime}(t)\right)\mathclose{}}^{2} \, dt\right\}\mathclose{} \tag{14.8}$$
 >
 > Here $\lambda\ge 0$ is the penalty weight, and $g^{\prime\prime}$ is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of $g$.
 >
@@ -3313,7 +3412,7 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 
 ## 14.2 Applied exercises
 
-Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[12, Sec. 9.1\]](#ref-hastie2009esl2e).
+Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and Hastie et al. [\[13, Sec. 9.1\]](#ref-hastie2009esl2e).
 
 ### 14.2.1 Polynomial regression and step functions (ISLRv2 Applied 6)
 
@@ -3539,7 +3638,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 
 > **NOTE:**
 >
-> **Exercise 14.12** The **backfitting algorithm** [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
+> **Exercise 14.12** The **backfitting algorithm** [\[13, Sec. 9.1.1\]](#ref-hastie2009esl2e) fits an additive model by iteratively smoothing partial residuals:
 >
 > $$Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{14.13}$$
 >
@@ -3655,7 +3754,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 > print(f"OLS:         b1={b_ols[1]:.4f}, b2={b_ols[2]:.4f}")
 > ```
 >
-> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[12, Sec. 9.1.1\]](#ref-hastie2009esl2e).
+> The coefficients agree, confirming backfitting converges to OLS when all component smoothers are linear [\[13, Sec. 9.1.1\]](#ref-hastie2009esl2e).
 
 Back to top
 
@@ -3683,68 +3782,72 @@ A. Gasparrini *et al.*, “Mortality risk attributable to high and low ambient t
 
 \[6\]
 
-Wiktionary contributors, “Cutpoint — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cutpoint>
+Wikipedia contributors, “Polynomial regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Polynomial_regression>
 
 \[7\]
 
-Wiktionary contributors, “Knot — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/knot>
+Wiktionary contributors, “Cutpoint — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cutpoint>
 
 \[8\]
 
-Wikipedia contributors, “Spline (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Spline_(mathematics)>
+Wiktionary contributors, “Knot — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/knot>
 
 \[9\]
 
-Wikipedia contributors, “B-spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/B-spline>
+Wikipedia contributors, “Spline (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Spline_(mathematics)>
 
 \[10\]
 
-Wikipedia contributors, “Natural cubic spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_cubic_spline>
+Wikipedia contributors, “B-spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/B-spline>
 
 \[11\]
 
-Wikipedia contributors, “Smoothing spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothing_spline>
+Wikipedia contributors, “Natural cubic spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Natural_cubic_spline>
 
 \[12\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+Wikipedia contributors, “Smoothing spline — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Smoothing_spline>
 
 \[13\]
 
-Wikipedia contributors, “Degrees of freedom (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)>
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 
 \[14\]
 
-Wikipedia contributors, “Local regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Local_regression>
+Wikipedia contributors, “Degrees of freedom (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Degrees_of_freedom_(statistics)>
 
 \[15\]
 
-Wikipedia contributors, “Generalized additive model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_additive_model>
+Wikipedia contributors, “Local regression — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Local_regression>
 
 \[16\]
 
-R. A. Rigby and D. M. Stasinopoulos, “Generalized additive models for location, scale and shape,” *Journal of the Royal Statistical Society Series C: Applied Statistics*, vol. 54, no. 3, pp. 507–554, 2005, doi: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
+Wikipedia contributors, “Generalized additive model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_additive_model>
 
 \[17\]
 
-J. Merder *et al.*, “Distributional regression using generalized additive models for location, scale and shape,” *Nature Reviews Methods Primers*, vol. 6, no. 1, 2026, doi: [10.1038/s43586-026-00498-z](https://doi.org/10.1038/s43586-026-00498-z).
+R. A. Rigby and D. M. Stasinopoulos, “Generalized additive models for location, scale and shape,” *Journal of the Royal Statistical Society Series C: Applied Statistics*, vol. 54, no. 3, pp. 507–554, 2005, doi: [10.1111/j.1467-9876.2005.00510.x](https://doi.org/10.1111/j.1467-9876.2005.00510.x).
 
 \[18\]
 
-S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
+J. Merder *et al.*, “Distributional regression using generalized additive models for location, scale and shape,” *Nature Reviews Methods Primers*, vol. 6, no. 1, 2026, doi: [10.1038/s43586-026-00498-z](https://doi.org/10.1038/s43586-026-00498-z).
 
 \[19\]
 
-Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+S. N. Wood, “On p-values for smooth components of an extended generalized additive model,” *Biometrika*, vol. 100, no. 1, pp. 221–228, 2013, doi: [10.1093/biomet/ass048](https://doi.org/10.1093/biomet/ass048).
 
 \[20\]
 
-Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[21\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wiktionary contributors, “Explained — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/explained>
 
 \[22\]
+
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+
+\[23\]
 
 G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor, *An introduction to statistical learning: With applications in Python*. New York: Springer, 2023. Available: <https://www.statlearning.com>

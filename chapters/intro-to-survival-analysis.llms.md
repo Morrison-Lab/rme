@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 17:35:35 (UTC)
+Last modified: 2026-12-31: 18:49:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2264,7 +2264,7 @@ Terminology varies across textbooks: some authors call condition 1 *independent 
 >
 > $$\begin{aligned}
 > \mathcal{L}(3, 0)
-> &= \mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = 3, C > 3\right)\mathclose{}}\right]\mathclose{}^0 \cdot\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}\right]\mathclose{}^1
+> &= {\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T = 3, C > 3\right)\mathclose{}}\right]\mathclose{}}^0 \cdot{\mathopen{}\left[{\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}\right]\mathclose{}}^1
 > \\ &\quad \text{(one factor for an event, one for censoring)}
 > \\
 > &= {\mathbb{p}\mathopen{}\left(T > 3, C = 3\right)\mathclose{}}

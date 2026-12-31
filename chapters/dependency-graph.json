@@ -230,6 +230,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "cie/causal-diagrams#def-blocked-path",
@@ -3369,7 +3370,17 @@
    "kind": "cor",
    "title": "The fitted values of penalized least squares are the smoother matrix times the outcomes",
    "external": false,
-   "position": 17
+   "position": 18
+  },
+  {
+   "id": "rme/generalized-additive-models#cor-truncated-power-sum",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "cor-truncated-power-sum",
+   "kind": "cor",
+   "title": "A polynomial plus truncated power functions is a spline",
+   "external": false,
+   "position": 11
   },
   {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
@@ -3379,7 +3390,7 @@
    "kind": "def",
    "title": "B-spline basis",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/generalized-additive-models#def-basis-expansion",
@@ -3429,7 +3440,7 @@
    "kind": "def",
    "title": "Deviance explained",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/generalized-additive-models#def-distributional-regression",
@@ -3439,7 +3450,7 @@
    "kind": "def",
    "title": "Distributional regression model, GAMLSS",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/generalized-additive-models#def-effective-degrees-of-freedom",
@@ -3449,7 +3460,7 @@
    "kind": "def",
    "title": "Effective degrees of freedom",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/generalized-additive-models#def-gam",
@@ -3459,7 +3470,7 @@
    "kind": "def",
    "title": "Generalized additive model",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/generalized-additive-models#def-knot",
@@ -3479,7 +3490,7 @@
    "kind": "def",
    "title": "Local regression estimate at $\\predvar_0$",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/generalized-additive-models#def-natural-cubic-spline",
@@ -3489,7 +3500,7 @@
    "kind": "def",
    "title": "Natural cubic spline",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/generalized-additive-models#def-penalized-rss",
@@ -3499,7 +3510,7 @@
    "kind": "def",
    "title": "Penalized residual sum of squares",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#def-piecewise-polynomial",
@@ -3529,7 +3540,7 @@
    "kind": "def",
    "title": "Smoother matrix",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/generalized-additive-models#def-smoothing-spline",
@@ -3539,7 +3550,7 @@
    "kind": "def",
    "title": "Smoothing spline",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#def-spline",
@@ -3569,7 +3580,7 @@
    "kind": "def",
    "title": "Tricube kernel",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/generalized-additive-models#thm-bin-indicator-sum",
@@ -3589,7 +3600,7 @@
    "kind": "thm",
    "title": "The effective degrees of freedom add up the partial derivatives of the fitted values",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/generalized-additive-models#thm-local-constant",
@@ -3599,7 +3610,7 @@
    "kind": "thm",
    "title": "A local constant fit is a kernel-weighted average",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -3609,7 +3620,7 @@
    "kind": "thm",
    "title": "Penalized least squares has a closed-form solution",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
@@ -3619,7 +3630,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3629,7 +3640,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -3637,7 +3648,7 @@
    "page": "generalized-additive-models",
    "div": "thm-truncated-power-spline",
    "kind": "thm",
-   "title": "Truncated power functions are splines",
+   "title": "A truncated power function is a spline",
    "external": false,
    "position": 10
   },
@@ -5139,7 +5150,7 @@
    "kind": "def",
    "title": "Cook's distance",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/linear-model-diagnostics#def-cooks-distance-plot",
@@ -5149,7 +5160,7 @@
    "kind": "def",
    "title": "Cook's distance plot",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/linear-model-diagnostics#def-deviation-subpop-mean",
@@ -5169,7 +5180,7 @@
    "kind": "def",
    "title": "Externally studentized residual",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/linear-model-diagnostics#def-fligner-killeen-test",
@@ -5199,7 +5210,7 @@
    "kind": "def",
    "title": "Outlier in a regression model",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-fitted",
@@ -5229,7 +5240,7 @@
    "kind": "def",
    "title": "Residuals-versus-leverage plot",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/linear-model-diagnostics#def-resid-vs-predictor-plot",
@@ -5249,7 +5260,7 @@
    "kind": "def",
    "title": "Lineup",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/linear-model-diagnostics#def-scale-location-plot",
@@ -5299,7 +5310,7 @@
    "kind": "lem",
    "title": "Leaving out one observation shifts the coefficient estimates by a multiple of its residual",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/linear-model-diagnostics#thm-breusch-pagan-null",
@@ -5319,7 +5330,7 @@
    "kind": "thm",
    "title": "Cook's distance combines the standardized residual and the leverage",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/linear-model-diagnostics#thm-gaussian-resid-deviation",
@@ -5330,6 +5341,16 @@
    "title": "An outcome is Gaussian exactly when its deviation is Gaussian",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "rme/linear-model-diagnostics#thm-mean-root-abs-gaussian",
+   "site": "rme",
+   "page": "linear-model-diagnostics",
+   "div": "thm-mean-root-abs-gaussian",
+   "kind": "thm",
+   "title": "The mean square root of the absolute value of a standard Gaussian variable has a closed form",
+   "external": false,
+   "position": 24
   },
   {
    "id": "rme/linear-model-diagnostics#thm-ols-resid-orthogonal",
@@ -5379,7 +5400,7 @@
    "kind": "thm",
    "title": "Standardized residuals do not depend on the parameters",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/linear-models-fit-and-selection#cor-gaussian-deviance-difference",
@@ -12140,6 +12161,22 @@
    "rme/generalized-additive-models#thm-penalized-least-squares"
   ],
   [
+   "rme/generalized-additive-models#cor-truncated-power-sum",
+   "rme/generalized-additive-models#def-knot"
+  ],
+  [
+   "rme/generalized-additive-models#cor-truncated-power-sum",
+   "rme/generalized-additive-models#def-piecewise-polynomial"
+  ],
+  [
+   "rme/generalized-additive-models#cor-truncated-power-sum",
+   "rme/generalized-additive-models#def-spline"
+  ],
+  [
+   "rme/generalized-additive-models#cor-truncated-power-sum",
+   "rme/generalized-additive-models#thm-truncated-power-spline"
+  ],
+  [
    "rme/generalized-additive-models#def-b-spline-basis",
    "rme/generalized-additive-models#def-knot"
   ],
@@ -12256,6 +12293,10 @@
    "rme/generalized-additive-models#def-knot"
   ],
   [
+   "rme/generalized-additive-models#def-polynomial-regression",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
    "rme/generalized-additive-models#def-smoother-matrix",
    "rme/generalized-additive-models#thm-penalized-least-squares"
   ],
@@ -12341,7 +12382,7 @@
   ],
   [
    "rme/generalized-additive-models#thm-truncated-power-spline",
-   "rme/generalized-additive-models#def-piecewise-polynomial"
+   "rme/generalized-additive-models#def-knot"
   ],
   [
    "rme/generalized-additive-models#thm-truncated-power-spline",

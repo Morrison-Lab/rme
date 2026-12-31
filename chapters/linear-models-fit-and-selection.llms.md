@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 17:35:35 (UTC)
+Last modified: 2026-12-31: 18:49:39 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -688,11 +688,14 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > $$\begin{aligned}
 > \operatorname{RSS}_{\mathrm{sat}}
-> &= (1-2)^2 + (3-2)^2 + (5-6)^2 + (7-6)^2 + (6-7)^2 + (8-7)^2
+> &= {\mathopen{}\left(1 - 2\right)\mathclose{}}^{2} + {\mathopen{}\left(3 - 2\right)\mathclose{}}^{2} + {\mathopen{}\left(5 - 6\right)\mathclose{}}^{2} + {\mathopen{}\left(7 - 6\right)\mathclose{}}^{2} + {\mathopen{}\left(6 - 7\right)\mathclose{}}^{2} + {\mathopen{}\left(8 - 7\right)\mathclose{}}^{2}
 > \\ &\quad \text{(add the squared residuals)}
 > \\
+> &= 1 + 1 + 1 + 1 + 1 + 1
+> \\ &\quad \text{(square each residual)}
+> \\
 > &= 6
-> \\ &\quad \text{(arithmetic)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{1.15}$$
 >
@@ -700,7 +703,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > $$\begin{aligned}
 > \hat{\beta}_1
-> &= \frac{\sum_{i=1}^n(x_i - {\bar{x}})(y_i - {\bar{y}})}{\sum_{i=1}^n(x_i - {\bar{x}})^2}
+> &= \frac{\sum_{i=1}^n{\mathopen{}\left(x_{i} - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_{i} - {\bar{y}}\right)\mathclose{}}}{\sum_{i=1}^n{\mathopen{}\left(x_{i} - {\bar{x}}\right)\mathclose{}}^2}
 > \\ &\quad \text{(least-squares slope)}
 > \\
 > &= \frac{(-1)(-4) + (-1)(-2) + 0 + 0 + (1)(1) + (1)(3)}{1 + 1 + 0 + 0 + 1 + 1}
@@ -731,29 +734,35 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > $$\begin{aligned}
 > \operatorname{RSS}
-> &= (1-2.5)^2 + (3-2.5)^2 + (5-5)^2 + (7-5)^2 + (6-7.5)^2 + (8-7.5)^2
+> &= {\mathopen{}\left(1 - 2.5\right)\mathclose{}}^{2} + {\mathopen{}\left(3 - 2.5\right)\mathclose{}}^{2} + {\mathopen{}\left(5 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(7 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(6 - 7.5\right)\mathclose{}}^{2} + {\mathopen{}\left(8 - 7.5\right)\mathclose{}}^{2}
 > \\ &\quad \text{(add the squared residuals)}
 > \\
+> &= 2.25 + 0.25 + 0 + 4 + 2.25 + 0.25
+> \\ &\quad \text{(square each residual)}
+> \\
 > &= 9
-> \\ &\quad \text{(arithmetic)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{1.18}$$
 >
-> By [Equation 1.14](#eq-exm-deviance-rss), the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
+> According to [Equation 1.14](#eq-exm-deviance-rss), the [residual deviance](#def-deviance) is $(9 - 6)/1$, which is 3.
 >
 > **Null model:** the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) is ${\bar{y}}= 5$ for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation):
 >
 > $$\begin{aligned}
 > \operatorname{RSS}_0
-> &= (1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (6-5)^2 + (8-5)^2
+> &= {\mathopen{}\left(1 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(3 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(5 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(7 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(6 - 5\right)\mathclose{}}^{2} + {\mathopen{}\left(8 - 5\right)\mathclose{}}^{2}
 > \\ &\quad \text{(add the squared residuals)}
 > \\
+> &= 16 + 4 + 0 + 4 + 1 + 9
+> \\ &\quad \text{(square each residual)}
+> \\
 > &= 34
-> \\ &\quad \text{(arithmetic)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{1.19}$$
 >
-> By [Equation 1.14](#eq-exm-deviance-rss), the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
+> According to [Equation 1.14](#eq-exm-deviance-rss), the [null deviance](#def-null-deviance) is $(34 - 6)/1$, which is 28.
 >
 > The straight line’s [residual deviance](#def-deviance) (3) is much smaller than the [null deviance](#def-null-deviance) (28): the straight line captures most of the variation in pattern [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) that the [null model](#def-null-model) misses.
 
@@ -3379,7 +3388,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > \end{aligned}
 > \tag{2.62}$$
 >
-> The fourth line uses [Lemma 2.3](#lem-rss-one-coef).
+> The fourth equality uses [Lemma 2.3](#lem-rss-one-coef).
 >
 > For the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value), let $T_\nu$ have the [t-distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with $\nu = n- p_2$ df. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) has the [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist) with $1$ and $\nu$ df ([sds example](https://morrison-lab.github.io/sds/inference.html#exm-f-dist)). Let $t$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $T$, and let $f \stackrel{\text{def}}{=}t^2$. Then:
 >
