@@ -48,3 +48,6 @@ jobs:
       run-attempt: ${{ github.event.workflow_run.run_attempt }}
       head-sha: ${{ github.event.workflow_run.head_sha || inputs.head-sha }}
       all-runs: true
+      # Only the last gate of a burst does the work (gha#1313). This caller
+      # triggers on every workflow, which the input requires.
+      defer-while-running: true
