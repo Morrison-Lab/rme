@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 0:32:16 (UTC)
+Last modified: 2026-12-31: 1:08:41 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2451,7 +2451,136 @@ cat("95% Percentile CI: (",
 
 > **NOTE:**
 >
-> *Remark 1.11* (Some sources allow any weights in the definition of collapsibility). [Definition 1.16](#def-collapsibility) weights the [strata](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) by the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z$ in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Hernán and Robins call an effect measure [collapsible](#def-collapsibility) if any [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of its stratum values equals its population value [\[3, Sec. 4.6\]](#ref-hernan2020causal). The [causal marginal risk ratio](#def-causal-marginal-rr) is collapsible in that sense, by [Theorem 1.9](#thm-causal-rr-weighted-average). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is collapsible in neither sense.
+> **Theorem 1.10 (A covariance is what separates the marginal odds ratio from a constant conditional one)**
+>
+> Make the assumptions of [Theorem 1.4](#thm-causal-marginal-risk). Suppose that each [conditional risk](#def-cond-predicted-risk) is greater than 0 and less than 1, and that the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) has the same value $r$ in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum). Let $r_{\text{M}}$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares the two [causal marginal risks](#def-causal-marginal-risk) $\pi_{1}$ and $\pi_{0}$. The odds ratio $r_{\text{M}}$ is $r$ minus a multiple of the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}}, {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right)\mathclose{}}$ of the two conditional risks:
+>
+> $$r_{\text{M}} = r - \frac{\mathopen{}\left(r - 1\right)\mathclose{} {\operatorname{Cov}\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}}, {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right)\mathclose{}}}{\pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{1.87}$$
+
+> **NOTE:**
+>
+> *Proof*. An [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) compares the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at the two [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var). Multiply both sides of its definition by the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), at any value $z$ of $Z$:
+>
+> $${\pi\mathopen{}\left(1, z\right)\mathclose{}} \mathopen{}\left(1 - {\pi\mathopen{}\left(0, z\right)\mathclose{}}\right)\mathclose{} = r {\pi\mathopen{}\left(0, z\right)\mathclose{}} \mathopen{}\left(1 - {\pi\mathopen{}\left(1, z\right)\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{1.88}$$
+>
+> Take the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) each side over $Z$. Let $C$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov). The left side is:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(1, Z\right)\mathclose{}} \mathopen{}\left(1 - {\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(1, Z\right)\mathclose{}} - {\pi\mathopen{}\left(1, Z\right)\mathclose{}} {\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(distribute)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(1, Z\right)\mathclose{}} {\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= \pi_{1} - {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(1, Z\right)\mathclose{}} {\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(causal marginal risk theorem)}
+> \\ &= \pi_{1} - \mathopen{}\left(\pi_{1} \pi_{0} + C\right)\mathclose{}
+> \\ &\quad \text{(expectation of a product)}
+> \\ &= \pi_{1} - \pi_{1} \pi_{0} - C
+> \\ &\quad \text{(distribute the minus sign)}
+> \\ &= \pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(factor out } \pi_{1} \text{)}
+> \end{aligned}
+> \tag{1.89}$$
+>
+> The fourth line uses the [other formula for a covariance](https://morrison-lab.github.io/pds/covariance.html#thm-alt-cov). With the two exposure levels exchanged, [Equation 1.89](#eq-marginal-or-left) gives the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) on the right side:
+>
+> $${\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}} \mathopen{}\left(1 - {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}} = \pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \tag{1.90}$$
+>
+> The two sides of [Equation 1.88](#eq-marginal-or-cross) have equal expectations:
+>
+> $$\begin{aligned}
+> \pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{} - C &= r \mathopen{}\left\{\pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} - C\right\}\mathclose{} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(equal expectations)}
+> \\ \pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{} - C &= r \pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} - r C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(distribute } r \text{)}
+> \\ \pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{} &= r \pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} - r C + C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(add } C \text{)}
+> \\ \pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{} &= r \pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} - \mathopen{}\left(r - 1\right)\mathclose{} C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(factor out } -C \text{)}
+> \\ \frac{\pi_{1} \mathopen{}\left(1 - \pi_{0}\right)\mathclose{}}{\pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{}} &= r - \frac{\mathopen{}\left(r - 1\right)\mathclose{} C}{\pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \\ &\quad \text{(divide by } \pi_{0} \mathopen{}\left(1 - \pi_{1}\right)\mathclose{} \text{)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> \end{aligned}
+> \tag{1.91}$$
+>
+> The left side of the last line is $r_{\text{M}}$.
+
+> **NOTE:**
+>
+> **Corollary 1.4 (The marginal odds ratio is closer to 1 than a constant conditional odds ratio)** In the setting of [Theorem 1.10](#thm-marginal-or-covariance), suppose that the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $r$ is greater than 1, and that the [conditional risk](#def-cond-predicted-risk) ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ has a positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right)\mathclose{}}$. Then the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) $r_{\text{M}}$ of the [causal marginal risks](#def-causal-marginal-risk) is greater than 1, and it is less than $r$:
+>
+> $$r_{\text{M}} < r
+> \tag{1.92}$$
+
+> **NOTE:**
+>
+> *Proof*. In each [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum), the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) at [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) 1 are $r$ times the odds at level 0. Odds rise with the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), which has two consequences:
+>
+> - **At one value of** $Z$: ${\pi\mathopen{}\left(1, Z\right)\mathclose{}}$ is greater than ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$, because $r$ is greater than 1.
+> - **Between two values of** $Z$: the value with the larger ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ also has the larger ${\pi\mathopen{}\left(1, Z\right)\mathclose{}}$.
+>
+> According to the first consequence, the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\pi_{1}$ is greater than $\pi_{0}$. Its odds are greater too, so $r_{\text{M}}$ is greater than 1.
+>
+> For the other part, let $u$ be the risk whose odds are $r$ times the odds of $\pi_{0}$. According to the second consequence, ${\pi\mathopen{}\left(1, Z\right)\mathclose{}}$ is greater than $u$ where ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ is greater than $\pi_{0}$, and it is less than $u$ where ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ is less than $\pi_{0}$. So the product of ${\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}$ and ${\pi\mathopen{}\left(1, Z\right)\mathclose{}} - u$ is positive where ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ [differs from](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $\pi_{0}$, and it is 0 elsewhere. Its expectation is positive, because a positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) means that ${\pi\mathopen{}\left(0, Z\right)\mathclose{}}$ differs from its expectation $\pi_{0}$ with positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). That expectation is the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov):
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right)\mathclose{} \mathopen{}\left({\pi\mathopen{}\left(1, Z\right)\mathclose{}} - u\right)\mathclose{}\right]\mathclose{}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right)\mathclose{} {\pi\mathopen{}\left(1, Z\right)\mathclose{}} - u \mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right)\mathclose{}\right]\mathclose{}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+> \\ &\quad \text{(distribute)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right)\mathclose{} {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right]\mathclose{}} - u {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right]\mathclose{}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}} - \pi_{0}\right)\mathclose{} {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+> \\ &\quad \text{(the second expectation is 0)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}} {\pi\mathopen{}\left(1, Z\right)\mathclose{}} - \pi_{0} {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right]\mathclose{}}
+> \\ &\quad \text{(distribute)}
+> \\ &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}} {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right]\mathclose{}} - \pi_{0} \pi_{1}
+> \\ &\quad \text{(linearity of expectation)}
+> \\ &= {\operatorname{Cov}\mathopen{}\left({\pi\mathopen{}\left(0, Z\right)\mathclose{}}, {\pi\mathopen{}\left(1, Z\right)\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(other formula for a covariance)}
+> \end{aligned}
+> \tag{1.93}$$
+>
+> The [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) in [Equation 1.87](#eq-marginal-or-covariance) is positive too, because each [causal marginal risk](#def-causal-marginal-risk) is greater than 0 and less than 1. So [Theorem 1.10](#thm-marginal-or-covariance) subtracts a positive number from $r$.
+
+> **NOTE:**
+>
+> **Example 1.28 (The marginal odds ratio for the two strata of men and women)**
+>
+> In [Example 1.27](#exm-or-noncollapsible), the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is 6 among men and among women. The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) of the two [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) over the two equally common [strata](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) is:
+>
+> Show R code
+>
+> ``` downlit
+> risk_0 <- population$unexposed
+> risk_1 <- population$exposed
+> risk_products <- sex_strata$unexposed * sex_strata$exposed
+> risk_cov <- mean(risk_products) - risk_0 * risk_1
+> risk_cov
+> #> [1] 0.01
+> ```
+>
+> According to [Theorem 1.10](#thm-marginal-or-covariance), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population) is:
+>
+> Show R code
+>
+> ``` downlit
+> marginal_or <- 6 - (6 - 1) * risk_cov / (risk_0 * (1 - risk_1))
+> stopifnot(abs(marginal_or - or_table$OR[3]) < 1e-8)
+> marginal_or
+> #> [1] 5.44444
+> ```
+>
+> This value is the population’s odds ratio in [Table 1.6](#tbl-or-noncollapsible). As [Corollary 1.4](#cor-marginal-or-closer) says, it is greater than 1 and less than 6.
+
+> **NOTE:**
+>
+> *Remark 1.11* (The marginal odds ratio is also closer to 1 for a protective exposure). If the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is less than 1, exchange the two [exposure](https://morrison-lab.github.io/pds/distributions.html#def-exposure) [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var). Each [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) then becomes its [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal), and [Corollary 1.4](#cor-marginal-or-closer) applies to the reciprocals. So the odds ratio of the [causal marginal risks](#def-causal-marginal-risk) is less than 1, and it is greater than the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR).
+
+> **NOTE:**
+>
+> *Remark 1.12* (Some sources allow any weights in the definition of collapsibility). [Definition 1.16](#def-collapsibility) weights the [strata](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum) by the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $Z$ in the [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population). Hernán and Robins call an effect measure [collapsible](#def-collapsibility) if any [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of its stratum values equals its population value [\[3, Sec. 4.6\]](#ref-hernan2020causal). The [causal marginal risk ratio](#def-causal-marginal-rr) is collapsible in that sense, by [Theorem 1.9](#thm-causal-rr-weighted-average). The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is collapsible in neither sense.
 
 #### Important considerations when computing marginal effects
 
@@ -2461,11 +2590,11 @@ cat("95% Percentile CI: (",
 
     - The [risk difference](../chapters/binary-outcome-associations.llms.md#def-RD) is [collapsible](#def-collapsibility). [Theorem 1.7](#thm-collapsibility) says that the [causal marginal risk difference](#def-causal-marginal-rd) is the average of the [conditional risk differences](#def-cond-rd), so averaging over a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) causes no [collapsibility bias](#def-collapsibility-bias).
     - The [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is not collapsible in general. [Corollary 1.3](#cor-constant-rr-collapsible) says that it has no collapsibility bias if the [conditional risk ratio](#def-cond-rrr) is the same in every [stratum](https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum).
-    - The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is not collapsible, even if the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same in every stratum. The marginal odds ratio is then usually closer to 1, as in [Example 1.27](#exm-or-noncollapsible).
+    - The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is not collapsible, even if the [conditional odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same in every stratum. The marginal odds ratio is then closer to 1, if the [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between the strata. [Corollary 1.4](#cor-marginal-or-closer) proves this direction, and [Example 1.27](#exm-or-noncollapsible) has an example [\[3, Sec. 4.6\]](#ref-hernan2020causal), [\[14\]](#ref-greenland1999confounding), [\[15\]](#ref-greenland1986identifiability).
 
     Non-collapsibility is not the same as [effect-measure modification](../chapters/causal-inference.llms.md#def-effect-measure-modification).
 
-3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[13, Ch. 6\]](#ref-efron1993introduction), [\[15, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
+3.  **Bootstrap sample size**: A [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) needs more bootstrap resamples than a [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE), because it depends on the tails of the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution) rather than just its spread [\[13, Ch. 6\]](#ref-efron1993introduction), [\[16, Ch. 2\]](#ref-davison1997bootstrap). As a conservative rule of thumb, use at least 1000 iterations for standard errors and at least 2000 for confidence intervals. More iterations give more stable estimates but take longer to compute.
 
 4.  **Alternative methods**: The multivariate delta method can also be used to compute standard errors analytically, but the formulas are complex. The [`margins`](https://cran.r-project.org/package=margins) package in R provides implementations of the delta method for marginal effects.
 
@@ -2493,10 +2622,10 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> **Theorem 1.10 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
+> **Theorem 1.11 (In a logistic model, the risk ratio depends on the reference risk)** Let $\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ be the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) at [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression), let $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be the reference pattern, and let $\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ be the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that compares them. Then the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is:
 >
 > $$\text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> \tag{1.87}$$
+> \tag{1.94}$$
 
 > **NOTE:**
 >
@@ -2516,7 +2645,7 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(multiply by } \tfrac{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})} \text{)}
 > \end{aligned}
-> \tag{1.88}$$
+> \tag{1.95}$$
 >
 > Dividing by $\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})$ gives the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR):
 >
@@ -2531,11 +2660,11 @@ Counterparts in the lab’s other notes:
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
 > && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
 > \end{aligned}
-> \tag{1.89}$$
+> \tag{1.96}$$
 
 > **NOTE:**
 >
-> **Example 1.28 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 1.20](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
+> **Example 1.29 (One odds ratio, many risk ratios)** Suppose that an exposure has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) of 3 at every age. In [Figure 1.20](#fig-logistic-rr-reference-risk), its [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) is 2.94 where the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is 1%, 2.5 where it is 10%, and 1.5 where it is 50%.
 >
 > > **NOTE:**
 > >
@@ -2571,11 +2700,11 @@ Counterparts in the lab’s other notes:
 
 > **NOTE:**
 >
-> *Remark 1.12* (No single coefficient of a logistic model is the log risk ratio). In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with one exposure coded 0 or 1, ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is ${\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. By [Theorem 1.10](#thm-logistic-rr-reference-risk), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) needs both $\beta_0$ and $\beta_1$. With more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.
+> *Remark 1.13* (No single coefficient of a logistic model is the log risk ratio). In a [logistic regression model](../chapters/logistic-regression.llms.md#def-logistic-regression) with one exposure coded 0 or 1, ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR), and the reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) is ${\operatorname{expit}\mathopen{}\left\{\beta_0\right\}\mathclose{}}$. By [Theorem 1.11](#thm-logistic-rr-reference-risk), the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) needs both $\beta_0$ and $\beta_1$. With more [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors), it needs all of their values too. So two groups that share an odds ratio have different risk ratios if their reference risks differ, unless the odds ratio is 1.
 
 > **NOTE:**
 >
-> *Remark 1.13* (The link chooses which ratio stays constant). In a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same at every reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) changes. A model with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) reverses the two: the risk ratio ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> *Remark 1.14* (The link chooses which ratio stays constant). In a [logistic model](../chapters/logistic-regression.llms.md#def-logistic-regression), the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is the same at every reference [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi), and the [risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR) changes. A model with a [log link](../chapters/Intro-to-GLMs.llms.md#def-link-function) reverses the two: the risk ratio ${\operatorname{exp}\mathopen{}\left\{\beta_1\right\}\mathclose{}}$ is the same at every reference risk, and the odds ratio changes. Neither assumption follows from the definitions, so compare the fit of both models to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
 The [Other Link Functions for Binary Outcomes](../chapters/binary-outcome-link-functions.llms.md) chapter fits models whose [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) or [risk differences](../chapters/binary-outcome-associations.llms.md#def-RD).
 
@@ -2583,20 +2712,20 @@ The [Other Link Functions for Binary Outcomes](../chapters/binary-outcome-link-f
 
 ## Comparing probabilities
 
-**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $$\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{1.90}$$
+**[Risk difference](../chapters/binary-outcome-associations.llms.md#def-RD)** $$\delta(\pi_1,\pi_2) = \pi_1 - \pi_2 \tag{1.97}$$
 
-**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{1.91}$$
+**[Risk ratio](../chapters/binary-outcome-associations.llms.md#def-RR)** $$\rho(\pi_1,\pi_2) = \frac{\pi_1}{\pi_2} \tag{1.98}$$
 
-**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $$\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{1.92}$$
+**[Relative risk difference](../chapters/binary-outcome-associations.llms.md#def-RRD)** $$\xi(\pi_1,\pi_2) = \frac{\delta(\pi_1,\pi_2)}{\pi_2} \tag{1.99}$$
 
-[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{1.93}$$
+[Relative risk difference from the risk ratio](../chapters/binary-outcome-associations.llms.md#thm-rrd-vs-rr) $$\xi(\pi_1,\pi_2) = \rho(\pi_1,\pi_2) - 1 \tag{1.100}$$
 
 ## Marginal risks from logistic regression
 
 **[Conditional risk](#def-cond-predicted-risk)**
 
 $${\pi\mathopen{}\left(a, z\right)\mathclose{}} = {{\Pr\mathopen{}\left(Y= 1 \mid A= a, Z = z\right)\mathclose{}}}
-\tag{1.94}$$
+\tag{1.101}$$
 
 **[Conditional risk difference](#def-cond-rd)** and **[conditional risk ratio](#def-cond-rrr)**
 
@@ -2605,7 +2734,7 @@ $$\begin{aligned}
 \\
 \operatorname{RR}\mathopen{}\left(z\right)\mathclose{} &= \frac{{\pi\mathopen{}\left(1, z\right)\mathclose{}}}{{\pi\mathopen{}\left(0, z\right)\mathclose{}}}
 \end{aligned}
-\tag{1.95}$$
+\tag{1.102}$$
 
 **[Observed marginal risk](#def-observed-marginal-risk)** (the second form is [Theorem 1.2](#thm-observed-marginal-risk))
 
@@ -2615,12 +2744,12 @@ $$\begin{aligned}
 \\
 &= {{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}} \mid A= a\right]\mathclose{}}}
 \end{aligned}
-\tag{1.96}$$
+\tag{1.103}$$
 
 **[Potential mean](#def-potential-mean)**
 
 $$\mu_{a} = {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
-\tag{1.97}$$
+\tag{1.104}$$
 
 **[Causal marginal risk](#def-causal-marginal-risk)** (the second form is [Theorem 1.4](#thm-causal-marginal-risk))
 
@@ -2630,12 +2759,12 @@ $$\begin{aligned}
 \\
 &= {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(a, Z\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\tag{1.98}$$
+\tag{1.105}$$
 
 **No confounding: observed = causal** ([cor](#cor-observed-equals-causal); the two [estimands](https://morrison-lab.github.io/sds/estimation.html#def-estimand) are contrasted in [rem](#rem-observed-vs-causal-marginal-risk))
 
 $$\mathopen{}\left(Z \perp\!\!\!\perp A\right)\mathclose{} \implies \mathopen{}\left({\pi\mathopen{}\left(a\right)\mathclose{}} = \pi_{a}\right)\mathclose{}
-\tag{1.99}$$
+\tag{1.106}$$
 
 **[G-computation](#def-g-computation)** [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) ([consistent](https://morrison-lab.github.io/sds/estimator-properties.html#def-consistent) for $\pi_{a}$ by [Theorem 1.5](#thm-g-computation-consistency))
 
@@ -2644,12 +2773,12 @@ $$\begin{aligned}
 \\
 \hat{\pi}_{a, i} &= {\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}}
 \end{aligned}
-\tag{1.100}$$
+\tag{1.107}$$
 
 **[Predictive margin](#def-predictive-margins)** over a set $S$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)
 
 $${\widehat{\operatorname{PM}}\mathopen{}\left(a\mid S\right)\mathclose{}} = \frac{1}{\mathopen{}\left|S\right|\mathclose{}}\sum_{i\in S} \hat{\pi}_{a, i}
-\tag{1.101}$$
+\tag{1.108}$$
 
 **[Full-sample predictive margin](#def-full-sample-predictive-margin)** (consistent for $\pi_{a}$ by [Corollary 1.2](#cor-full-sample-pm))
 
@@ -2659,7 +2788,7 @@ $$\begin{aligned}
 \\
 &= \hat{\pi}_{a}
 \end{aligned}
-\tag{1.102}$$
+\tag{1.109}$$
 
 **[Exposed-subgroup predictive margin](#def-subgroup-predictive-margin)** (consistent for ${\pi\mathopen{}\left(a\right)\mathclose{}}$ by [Theorem 1.6](#thm-subgroup-pm); exactly ${{\bar{Y}}_{a}}$ by [Lemma 1.1](#lem-subgroup-pm-proportion))
 
@@ -2669,7 +2798,7 @@ $$\begin{aligned}
 \\
 &= {{\bar{Y}}_{a}}
 \end{aligned}
-\tag{1.103}$$
+\tag{1.110}$$
 
 **[Observed marginal risk difference](#def-observed-marginal-rd)** and **[observed marginal risk ratio](#def-observed-marginal-rr)**
 
@@ -2678,7 +2807,7 @@ $$\begin{aligned}
 \\
 \operatorname{OMRR}&= \frac{{\pi\mathopen{}\left(1\right)\mathclose{}}}{{\pi\mathopen{}\left(0\right)\mathclose{}}}
 \end{aligned}
-\tag{1.104}$$
+\tag{1.111}$$
 
 **[Causal marginal risk difference](#def-causal-marginal-rd)** and **[causal marginal risk ratio](#def-causal-marginal-rr)**
 
@@ -2687,12 +2816,12 @@ $$\begin{aligned}
 \\
 \operatorname{CMRR}&= \frac{\pi_{1}}{\pi_{0}}
 \end{aligned}
-\tag{1.105}$$
+\tag{1.112}$$
 
 **Bootstrap SE and CI for marginal contrasts** ([def](#def-bootstrap-marginal-rd); see [Bootstrap Confidence Intervals](https://morrison-lab.github.io/sds/bootstrap.html#sec-bootstrap-ci) and [exm](#exm-wcgs-marginal-rd)): resample the data with replacement $B$ times; refit the logistic model and recompute the marginal contrast on each resample; the bootstrap SE is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the $B$ estimates, and a 95% percentile CI uses their 2.5th and 97.5th percentiles.
 
 **Collapsibility** ([def](#def-collapsibility)): an [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) $\theta$ is [collapsible](#def-collapsibility) over $Z$ if $$\theta= {\mathbb{E}\mathopen{}\left[\theta(Z)\right]\mathclose{}}
-\tag{1.106}$$
+\tag{1.113}$$
 
 [Risk differences](../chapters/binary-outcome-associations.llms.md#def-RD) are collapsible; [risk ratios](../chapters/binary-outcome-associations.llms.md#def-RR) and [odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) are not collapsible in general ([thm](#thm-collapsibility); counterexample in [exm](#exm-collapsibility)).
 
@@ -2755,6 +2884,10 @@ B. Efron and R. J. Tibshirani, *An introduction to the bootstrap*. in Monographs
 S. Greenland, J. M. Robins, and J. Pearl, “Confounding and collapsibility in causal inference,” *Statistical Science*, vol. 14, no. 1, pp. 29–46, 1999, Available: <https://doi.org/10.1214/ss/1009211805>
 
 \[15\]
+
+S. Greenland and J. M. Robins, “Identifiability, exchangeability, and epidemiological confounding,” *International Journal of Epidemiology*, vol. 15, no. 3, pp. 413–419, 1986, Available: <https://doi.org/10.1093/ije/15.3.413>
+
+\[16\]
 
 A. C. Davison and D. V. Hinkley, *Bootstrap methods and their application*. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. Available: <https://doi.org/10.1017/CBO9780511802843>
 

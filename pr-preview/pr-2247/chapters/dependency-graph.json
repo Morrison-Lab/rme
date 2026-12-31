@@ -6902,6 +6902,16 @@
    "position": 15
   },
   {
+   "id": "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "cor-marginal-or-closer",
+   "kind": "cor",
+   "title": "The marginal odds ratio is closer to 1 than a constant conditional odds ratio",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -7158,6 +7168,16 @@
    "div": "thm-logistic-rr-reference-risk",
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
+   "external": false,
+   "position": 32
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-marginal-or-covariance",
+   "kind": "thm",
+   "title": "A covariance is what separates the marginal odds ratio from a constant conditional one",
    "external": false,
    "position": 30
   },
@@ -15406,6 +15426,30 @@
    "rme/odds-ratio-alternatives#thm-g-computation-consistency"
   ],
   [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance"
+  ],
+  [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -15804,6 +15848,26 @@
   [
    "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",
