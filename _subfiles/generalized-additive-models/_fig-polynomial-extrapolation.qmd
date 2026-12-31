@@ -1,0 +1,51 @@
+@fig-polynomial-extrapolation shows the six curves.
+
+::: {#fig-polynomial-extrapolation}
+
+```{r}
+#| label: polynomial-extrapolation-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Six curves of mean cholesterol against age, with the range of the data, 39 to 59 years, shaded.
+#|   Inside the shaded range all six curves stay between about 215 and 237 mg/dL, and degree 10 has the most bends.
+#|   After age 59 they separate: degree 1 keeps rising, degree 2 stays level, degrees 3 and 4 fall,
+#|   and degrees 6 and 10 leave the top of the plot before age 62.
+age_values <- seq(39, 65, length.out = 261)
+age_grid <- data.frame(age = age_values)
+curve_of_degree <- function(fit, degree) {
+  age_grid |>
+    dplyr::mutate(chol = predict(fit, age_grid), degree = factor(degree))
+}
+polynomial_curves <- purrr::map2(
+  polynomial_fits,
+  polynomial_degrees,
+  curve_of_degree
+) |>
+  purrr::list_rbind()
+chol_limits <- c(200, 300)
+ggplot(polynomial_curves) +
+  aes(x = age, y = chol, color = degree, linetype = degree) +
+  annotate(
+    "rect",
+    xmin = 39,
+    xmax = 59,
+    ymin = -Inf,
+    ymax = Inf,
+    alpha = 0.15
+  ) +
+  geom_line(linewidth = 1) +
+  coord_cartesian(ylim = chol_limits) +
+  labs(
+    x = "Age (years)",
+    y = "Mean cholesterol (mg/dL)",
+    color = "Degree",
+    linetype = "Degree"
+  )
+```
+
+[Estimated](@sds:def-estimate) [mean](@pds:def-expectation) serum cholesterol against age,
+for [polynomials](@mds:def-polynomial) of six [degrees](@mds:def-polynomial-degree).
+The shaded region holds every age in the [data](@sds:def-data-set).
+
+:::

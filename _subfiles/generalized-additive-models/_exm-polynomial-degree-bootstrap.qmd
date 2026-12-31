@@ -1,0 +1,46 @@
+::::{#exm-polynomial-degree-bootstrap}
+#### AIC chooses many different degrees across bootstrap samples
+
+<!-- no-figure: the example counts how often each degree is chosen -->
+
+We draw 200 [bootstrap samples](@sds:def-bootstrap-sample) of the WCGS [data](@sds:def-data-set).
+In each one, we fit [polynomials](@mds:def-polynomial) of [degree](@mds:def-polynomial-degree) 1 to 8 to serum cholesterol against age,
+and choose the degree with the smallest [AIC](@sds:def-aic):
+
+```{r}
+#| label: polynomial-degree-bootstrap
+#| code-fold: show
+n_bootstrap <- 200
+candidate_degrees <- 1:8
+n_men <- nrow(wcgs)
+best_degree <- function(sample_index) {
+  chosen_rows <- sample.int(n_men, replace = TRUE)
+  bootstrap_data <- wcgs[chosen_rows, ]
+  aic_of_degree <- function(degree) {
+    lm(chol ~ poly(age, degree), data = bootstrap_data) |> AIC()
+  }
+  candidate_degrees |>
+    purrr::map_dbl(aic_of_degree) |>
+    which.min()
+}
+set.seed(204)
+chosen_degrees <- seq_len(n_bootstrap) |>
+  purrr::map_int(best_degree) |>
+  factor(levels = candidate_degrees)
+table(chosen_degrees)
+```
+
+```{r}
+#| include: false
+degree_counts <- table(chosen_degrees)
+stopifnot(
+  "the text says that every degree is chosen at least once" =
+    degree_counts > 0,
+  "the text says that no degree is chosen in half of the samples" =
+    degree_counts < n_bootstrap / 2
+)
+```
+
+Every degree is chosen at least once,
+and no degree is chosen in half of the bootstrap samples.
+::::
