@@ -17,7 +17,7 @@ is the product of the fractions $\est{\cs}_i$ over the event times up to $t$
 [@klein2003survival, p. 92; @wikipedia_kaplan_meier]:
 
 $$
-\eskmf{t} \eqdef \prod_{\set{i:\ t_i \le t}} \est{\cs}_i
+\eskmf{t} \eqdef \prodover{\set{i:\ t_i \le t}} \est{\cs}_i
 $$ {#eq-km-estimator}
 
 :::

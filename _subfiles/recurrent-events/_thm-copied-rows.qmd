@@ -25,21 +25,21 @@ which is the [logarithm](@mds:def-natural-log) of [Breslow's partial likelihood]
 $$
 \ba
 \llik^{(m)}(\vb)
-&= \logf{\prodto{i}{K} \frac{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
+&= \logf{\prodto{i}{K} \frac{{\paren{\prodover{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
 \\ &\quad \text{(copied failures and totals)}
-\\ &= \sumto{i}{K} \logf{\frac{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
+\\ &= \sumto{i}{K} \logf{\frac{{\paren{\prodover{j \in D_i} \hazfactorf{\vx_j}}}^m}{{\paren{m S_i}}^{m d_i}}}
 \\ &\quad \text{(log of a product)}
-\\ &= \sumtof{i}{K}{\logf{{\paren{\prod_{j \in D_i} \hazfactorf{\vx_j}}}^m} - \logf{{\paren{m S_i}}^{m d_i}}}
+\\ &= \sumtof{i}{K}{\logf{{\paren{\prodover{j \in D_i} \hazfactorf{\vx_j}}}^m} - \logf{{\paren{m S_i}}^{m d_i}}}
 \\ &\quad \text{(log of a fraction)}
-\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{m S_i}}
+\\ &= \sumtof{i}{K}{m \logf{\prodover{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{m S_i}}
 \\ &\quad \text{(log of a power)}
-\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \paren{\logf{S_i} + \logf{m}}}
+\\ &= \sumtof{i}{K}{m \logf{\prodover{j \in D_i} \hazfactorf{\vx_j}} - m d_i \paren{\logf{S_i} + \logf{m}}}
 \\ &\quad \text{(log of a product)}
-\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i} - m d_i \logf{m}}
+\\ &= \sumtof{i}{K}{m \logf{\prodover{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i} - m d_i \logf{m}}
 \\ &\quad \text{(distribute)}
-\\ &= \sumtof{i}{K}{m \logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i}} - \sumto{i}{K} m d_i \logf{m}
+\\ &= \sumtof{i}{K}{m \logf{\prodover{j \in D_i} \hazfactorf{\vx_j}} - m d_i \logf{S_i}} - \sumto{i}{K} m d_i \logf{m}
 \\ &\quad \text{(split the sum)}
-\\ &= m \sumtof{i}{K}{\logf{\prod_{j \in D_i} \hazfactorf{\vx_j}} - d_i \logf{S_i}} - m \logf{m} \sumto{i}{K} d_i
+\\ &= m \sumtof{i}{K}{\logf{\prodover{j \in D_i} \hazfactorf{\vx_j}} - d_i \logf{S_i}} - m \logf{m} \sumto{i}{K} d_i
 \\ &\quad \text{(factor out constants)}
 \\ &= m \, \llik^{(1)}(\vb) - m \logf{m} \sumto{i}{K} d_i
 \\ &\quad \text{(the case } m = 1 \text{)}

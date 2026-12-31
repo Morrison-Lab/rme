@@ -1,5 +1,15 @@
-$$\hat{\haz}_i = \frac{d_i}{r_i}$$
+$$\ehaz_i = \frac{d_i}{r_i}$$ {#eq-summary-km-hazard}
 
-$$\hat{\cs}_i = 1 - \hat{\haz}_i = \frac{r_i - d_i}{r_i}$$
+$$
+\ba
+\est{\cs}_i
+&= 1 - \ehaz_i
+&& \text{(one minus the estimated hazard)}
+\\ &= 1 - \frac{d_i}{r_i} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&& \text{(substitute the estimated hazard)}
+\\ &= \frac{r_i - d_i}{r_i}
+&& \text{(use the common denominator } r_i \text{)}
+\ea
+$$ {#eq-summary-km-conditional-survival}
 
-$$\eskmf{t} \eqdef \prod_{\set{i:\ t_i \le t}} \hat{\cs}_i$$
+$$\eskmf{t} = \prodover{t_i \le t} \est{\cs}_i$$ {#eq-summary-km-estimate}

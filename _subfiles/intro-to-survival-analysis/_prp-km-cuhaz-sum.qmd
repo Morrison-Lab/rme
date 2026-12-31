@@ -19,7 +19,7 @@ $$
 &= -\logf{\eskmf{t}}
 && \text{(definition)}
 \\
-&= -\logf{\prod_{t_i \le t}\paren{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+&= -\logf{\prodover{t_i \le t}\paren{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(definition of } \eskmf{t} \text{)}
 \\
 &= -\sumoverf{t_i \le t}{\logf{1 - \frac{d_i}{r_i}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
