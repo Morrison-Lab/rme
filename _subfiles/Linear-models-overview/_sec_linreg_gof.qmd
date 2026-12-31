@@ -60,12 +60,13 @@ Together, they balance **goodness of fit** against **parsimony**.
 
 {{< include _subfiles/Linear-models-overview/_tbl-aic-bic.qmd >}}
 
-The BIC penalty exceeds the AIC penalty whenever $\log(n) > 2$,
-i.e., when $n > e^2 \approx 7.4$.
+The [BIC](@sds:def-bic) penalty exceeds the [AIC](@sds:def-aic) penalty whenever $\logf{\nobs} > 2$,
+i.e., when $\nobs > \e{2} \approx 7.4$.
 In practice, BIC almost always penalizes additional [parameters](@sds:def-population-parameter) more
-heavily than AIC
-and therefore usually selects simpler (more parsimonious)
-models [@vittinghoff2e, p. 398].
+heavily than AIC [@vittinghoff2e, p. 398].
+With at least 8 [observations](@sds:def-observation),
+BIC never chooses a [larger model](@sds:def-nested-regression-models) than AIC does,
+according to @thm-bic-aic-size. <!-- check-forward-crossrefs: allow: a later page proves this result -->
 
 ---
 
@@ -103,7 +104,9 @@ BIC(bw_lm2)
     of the lower-criterion model.
 
 -   BIC tends to favor simpler models than AIC,
-    especially when the sample size is large.
+    especially when the [sample size](@sds:def-sample) is large:
+    for each added [parameter](@sds:def-population-parameter),
+    the BIC penalty is larger than the AIC penalty by $\logf{\nobs} - 2$.
 
 ## (Residual) Deviance
 
