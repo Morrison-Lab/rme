@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:03:54 (UTC)
+Last modified: 2026-12-31: 12:53:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 852 labeled definitions and results in the notes. They use 61 prerequisites from other sites, and there are 2194 direct dependency links in all.
+There are 852 labeled definitions and results in the notes. They use 56 prerequisites from other sites, and there are 2188 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -415,7 +415,6 @@ There are 852 labeled definitions and results in the notes. They use 61 prerequi
 > | [Response residual](../chapters/multiple-logistic-regression.llms.md#def-response-residual-logistic) | Definition | rme | 2 | 9 |
 > | [Interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) | Definition | rme | 4 | 9 |
 > | [standardization](https://morrison-lab.github.io/cie/competing-events.html#def-standardization) | Definition | cie | 2 | 8 |
-> | [summation](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) | Definition | mds | 2 | 8 |
 > | [Chain rule applied to the score component](../chapters/fitting-logistic-regression-models.llms.md#lem-logistic-score-comp) | Lemma | rme | 1 | 8 |
 > | [The log partial likelihood is a sum over the event times](../chapters/fitting-proportional-hazards-models.llms.md#thm-ph-partial-loglik) | Theorem | rme | 2 | 8 |
 > | [Basis expansion](../chapters/generalized-additive-models.llms.md#def-basis-expansion) | Definition | rme | 2 | 8 |
@@ -476,7 +475,6 @@ There are 852 labeled definitions and results in the notes. They use 61 prerequi
 > | [Variance inflation factor, VIF](../chapters/predictor-selection.llms.md#def-vif) | Definition | rme | 3 | 5 |
 > | [The population hazard is a mean over the people still at risk](../chapters/proportional-hazards-models.llms.md#thm-population-hazard) | Theorem | rme | 3 | 5 |
 > | [Logistic model for matched sets](../chapters/study-designs.llms.md#def-set-logistic) | Definition | rme | 3 | 5 |
-> | [hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) | Definition | sds | 1 | 5 |
 > | [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) | Definition | sds | 1 | 5 |
 > | [Cumulative coefficient](../chapters/additive-hazards-models.llms.md#def-cumulative-coef) | Definition | rme | 2 | 4 |
 > | [The expit function is the inverse of the logit function](../chapters/binary-outcome-associations.llms.md#thm-logit-expit) | Theorem | rme | 1 | 4 |
@@ -512,7 +510,6 @@ There are 852 labeled definitions and results in the notes. They use 61 prerequi
 > | [The Weibull survival function is the exponential of a negative power of time](../chapters/parametric-survival-models.llms.md#thm-weibull-survfn) | Theorem | rme | 2 | 4 |
 > | [Log-hazard function, log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) | Definition | rme | 2 | 4 |
 > | [Given one case per set, the case probabilities don’t depend on the set intercept term](../chapters/study-designs.llms.md#thm-matched-set-prob) | Theorem | rme | 2 | 4 |
-> | [slr covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) | Definition | sds | 1 | 4 |
 > | [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) | Definition | sds | 3 | 4 |
 > | [blocked path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-blocked-path) | Definition | cie | 1 | 3 |
 > | [dag](https://morrison-lab.github.io/cie/causal-diagrams.html#def-dag) | Definition | cie | 3 | 3 |
@@ -648,10 +645,8 @@ There are 852 labeled definitions and results in the notes. They use 61 prerequi
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
 > | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
-> | [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) | Definition | lads | 1 | 1 |
 > | [reciprocal](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) | Definition | mds | 1 | 1 |
 > | [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) | Definition | mds | 1 | 1 |
-> | [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) | Definition | mds | 1 | 1 |
 > | [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) | Definition | mds | 1 | 1 |
 > | [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) | Definition | mds | 1 | 1 |
 > | [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) | Definition | mds | 1 | 1 |

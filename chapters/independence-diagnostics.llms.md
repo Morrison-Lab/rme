@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-31: 12:03:54 (UTC)
+Last modified: 2026-12-31: 12:53:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ For data with a natural ordering (for example, time, spatial location, or clinic
 >
 > Let $\hat{\varepsilon}_t$ be the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $t$ in a [linear regression model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept). The **lag-1 residual autocorrelation** describes how strongly each residual resembles the one before it [\[3\]](#ref-wiktionary_residual), [\[4\]](#ref-wiktionary_autocorrelation):
 >
-> $$r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^n\hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
+> $$r_1 \stackrel{\text{def}}{=}\frac{\sum_{t=2}^{n} \hat{\varepsilon}_t \hat{\varepsilon}_{t-1}}{\sum_{t=1}^n \hat{\varepsilon}_t^2}
 > \tag{1.2}$$
 
 # 2 The Durbin-Watson test

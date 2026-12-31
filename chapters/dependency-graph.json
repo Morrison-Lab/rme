@@ -292,16 +292,6 @@
    "url": "https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path"
   },
   {
-   "id": "lads/linear-algebra-vectors#def-linear-combination",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-linear-combination",
-   "kind": "def",
-   "title": "linear combination",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
    "id": "mds/algebra-basics#def-reciprocal",
    "site": "mds",
    "page": "algebra-basics",
@@ -320,16 +310,6 @@
    "title": "square root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
-  },
-  {
-   "id": "mds/algebra-convexity#def-concave",
-   "site": "mds",
-   "page": "algebra-convexity",
-   "div": "def-concave",
-   "kind": "def",
-   "title": "concave",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave"
   },
   {
    "id": "mds/algebra-exponentials#def-logarithm",
@@ -390,16 +370,6 @@
    "title": "ratio",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
-  },
-  {
-   "id": "mds/algebra-sums#def-summation",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-summation",
-   "kind": "def",
-   "title": "summation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
   {
    "id": "mds/calculus-derivatives#def-derivative",
@@ -9182,16 +9152,6 @@
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-rss"
   },
   {
-   "id": "sds/correlation-regression#def-slr-covariate-vector",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-slr-covariate-vector",
-   "kind": "def",
-   "title": "slr covariate vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector"
-  },
-  {
    "id": "sds/data#def-indicator-variable",
    "site": "sds",
    "page": "data",
@@ -9300,16 +9260,6 @@
    "title": "null hypothesis",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis"
-  },
-  {
-   "id": "sds/intro-MLEs#def-hessian",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-hessian",
-   "kind": "def",
-   "title": "hessian",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian"
   },
   {
    "id": "sds/intro-MLEs#def-mle",
@@ -12375,14 +12325,6 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
-   "lads/linear-algebra-vectors#def-linear-combination"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
-   "mds/algebra-convexity#def-concave"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian"
   ],
   [
@@ -12719,19 +12661,11 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-cov"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
    "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
-   "sds/intro-MLEs#def-hessian"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -12747,19 +12681,11 @@
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
    "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean"
   ],
   [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
    "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik"
-  ],
-  [
-   "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
-   "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
    "rme/generalized-additive-models#cor-penalized-fitted-values",

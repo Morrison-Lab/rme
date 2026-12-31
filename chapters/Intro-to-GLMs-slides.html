@@ -2630,7 +2630,25 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 </section><section class="slide level2"><div id="exm-chronic-inference" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Comparing town and country women)</strong></span> &nbsp;</p>
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
-<p>In <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;26</a>, the fitted means sum to <span class="math inline">\(\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37\)</span> for the town women and <span class="math inline">\(\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21\)</span> for the country women. Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;27</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a> is</p>
+<p>In <a href="#/exm-chronic-mle" class="quarto-xref">Example&nbsp;26</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of each woman is the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of her group. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> in a group therefore add up to the number of conditions in the group:</p>
+<p><span id="eq-chronic-fitted-totals"><span class="math display">\[
+\begin{aligned}
+\sum_{i:\, x_i = 0} \hat{\mu}_i
+&amp;= n_{\text{town}} {\bar{y}}_{\text{town}}
+&amp;&amp; \text{(add equal estimated means)}
+\\
+&amp;= 37
+&amp;&amp; \text{(conditions among the town women)}
+\\
+\sum_{i:\, x_i = 1} \hat{\mu}_i
+&amp;= n_{\text{country}} {\bar{y}}_{\text{country}}
+&amp;&amp; \text{(add equal estimated means)}
+\\
+&amp;= 21
+&amp;&amp; \text{(conditions among the country women)}
+\end{aligned}
+\tag{49}\]</span></span></p>
+<p>Substituting into the Hessian from <a href="#/exm-chronic-concavity" class="quarto-xref">Example&nbsp;27</a>, the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf">observed information matrix</a> is</p>
 <p><span id="eq-chronic-observed-information"><span class="math display">\[
 \begin{aligned}
 \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -2646,7 +2664,7 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 &amp;= \underbrace{\begin{pmatrix}58 &amp; 21 \\ 21 &amp; 21\end{pmatrix}}_{2 \times 2}
 &amp;&amp; \text{(} 37 + 21 = 58 \text{)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant">determinant</a> is <span class="math inline">\(58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777\)</span>, so its inverse is</p>
 <p><span id="eqn-414436e3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -2673,7 +2691,7 @@ Figure&nbsp;22: Pearson residuals from the Poisson model for the chronic medical
 &amp;\approx 0.0746
 &amp;&amp; \text{(arithmetic)}
 \end{aligned}
-\tag{50}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>so <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732\)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>se_b1 <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">21</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">37</span>)</span>

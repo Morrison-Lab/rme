@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:03:54 (UTC)
+Last modified: 2026-12-31: 12:53:51 (UTC)
 
 # 1 Introduction
 
@@ -2113,7 +2113,26 @@ The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobso
 >
 > **Example 9.6 (Comparing town and country women)**
 >
-> In [Example 9.3](#exm-chronic-mle), the fitted means sum to $\sum_{i:\, x_i = 0} \hat{\mu}_i = n_{\text{town}} {\bar{y}}_{\text{town}} = 37$ for the town women and $\sum_{i:\, x_i = 1} \hat{\mu}_i = n_{\text{country}} {\bar{y}}_{\text{country}} = 21$ for the country women. Substituting into the Hessian from [Example 9.4](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
+> In [Example 9.3](#exm-chronic-mle), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of each woman is the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of her group. The [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) in a group therefore add up to the number of conditions in the group:
+>
+> $$\begin{aligned}
+> \sum_{i:\, x_i = 0} \hat{\mu}_i
+> &= n_{\text{town}} {\bar{y}}_{\text{town}}
+> && \text{(add equal estimated means)}
+> \\
+> &= 37
+> && \text{(conditions among the town women)}
+> \\
+> \sum_{i:\, x_i = 1} \hat{\mu}_i
+> &= n_{\text{country}} {\bar{y}}_{\text{country}}
+> && \text{(add equal estimated means)}
+> \\
+> &= 21
+> && \text{(conditions among the country women)}
+> \end{aligned}
+> \tag{9.15}$$
+>
+> Substituting into the Hessian from [Example 9.4](#exm-chronic-concavity), the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is
 >
 > $$\begin{aligned}
 > \underbrace{-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}}_{2 \times 2}
@@ -2129,7 +2148,7 @@ The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobso
 > &= \underbrace{\begin{pmatrix}58 & 21 \\ 21 & 21\end{pmatrix}}_{2 \times 2}
 > && \text{(} 37 + 21 = 58 \text{)}
 > \end{aligned}
-> \tag{9.15}$$
+> \tag{9.16}$$
 >
 > Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
@@ -2157,7 +2176,7 @@ The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobso
 > &\approx 0.0746
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{9.16}$$
+> \tag{9.17}$$
 >
 > so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx \sqrt{0.0746} \approx 0.2732$.
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:03:54 (UTC)
+Last modified: 2026-12-31: 12:53:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -701,29 +701,29 @@ The term “full model” has a second use: in model selection, it often means t
 > $$\begin{aligned}
 > \hat{\beta}_1
 > &= \frac{\sum_{i=1}^n(x_i - {\bar{x}})(y_i - {\bar{y}})}{\sum_{i=1}^n(x_i - {\bar{x}})^2}
-> && \text{(least-squares slope)}
+> \\ &\quad \text{(least-squares slope)}
 > \\
 > &= \frac{(-1)(-4) + (-1)(-2) + 0 + 0 + (1)(1) + (1)(3)}{1 + 1 + 0 + 0 + 1 + 1}
-> && \text{(substitute the data)}
+> \\ &\quad \text{(substitute the data)}
 > \\
 > &= \frac{10}{4}
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \\
 > &= 2.5
-> && \text{(divide)}
+> \\ &\quad \text{(divide)}
 > \end{aligned}
 > \tag{1.16}$$
 >
 > $$\begin{aligned}
 > \hat{\beta}_0
 > &= {\bar{y}}- \hat{\beta}_1 {\bar{x}}
-> && \text{(least-squares intercept)}
+> \\ &\quad \text{(least-squares intercept)}
 > \\
 > &= 5 - 2.5 \cdot 1
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= 2.5
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.17}$$
 >
@@ -1309,7 +1309,7 @@ Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), 
 When covariate pattern $k$ has $n_k$ replicates with sample mean $\bar{y}_k$, the saturated model fits $\hat\mu_k = \bar{y}_k$ for each pattern $k$, so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$\operatorname{RSS}_{\mathrm{sat}}
-= \sum_{k=1}^{q} \sum_{i: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
+= \sum_{k=1}^{q} \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
 \tag{1.38}$$
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. This within-group [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the part that [Theorem 1.2](#thm-gaussian-deviance) subtracts from the model’s own [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss).
@@ -2490,7 +2490,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 >
 > where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise), with positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Then there is an [orthogonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix) $\mathbf{U}$, which depends only on $\mathbf{X}_1$, such that both [residual sums of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) are [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\stackrel{\text{def}}{=}\frac{1}{\sigma}{\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$. For either model, with $r$ [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ($p_1$ or $p_2$ of them):
 >
-> $$\operatorname{RSS}= \sigma^2\sum_{j = r + 1}^{n} Z_j^2
+> $$\operatorname{RSS}= \sigma^2\sum_{j=r+1}^{n} Z_j^2
 > \tag{2.20}$$
 
 > **NOTE:**
@@ -3155,8 +3155,8 @@ To understand the computation, we can compute the [F-statistic](#def-partial-F-s
 >
 > tibble::tribble(
 >   ~Quantity, ~Value,
->   "$\\text{RSS}_0$", rss0,
->   "$\\text{RSS}_1$", rss1,
+>   "$\\RSS_0$", rss0,
+>   "$\\RSS_1$", rss1,
 >   "$q$", q,
 >   "$s^2$", s2,
 >   "$F$", F_stat,
@@ -3165,14 +3165,14 @@ To understand the computation, we can compute the [F-statistic](#def-partial-F-s
 >   knitr::kable(digits = 3)
 > ```
 >
-> | Quantity       |      Value |
-> |:---------------|-----------:|
-> | $\text{RSS}_0$ | 658770.747 |
-> | $\text{RSS}_1$ | 652424.522 |
-> | $q$            |      1.000 |
-> | $s^2$          |  32621.226 |
-> | $F$            |      0.195 |
-> | p-value        |      0.664 |
+> | Quantity               |      Value |
+> |:-----------------------|-----------:|
+> | $\operatorname{RSS}_0$ | 658770.747 |
+> | $\operatorname{RSS}_1$ | 652424.522 |
+> | $q$                    |      1.000 |
+> | $s^2$                  |  32621.226 |
+> | $F$                    |      0.195 |
+> | p-value                |      0.664 |
 >
 > Table 2.3: Parts of the [partial F-statistic](#def-partial-F-statistic), computed by hand, for the sex-by-age [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) in the birth weights of 24 babies.
 

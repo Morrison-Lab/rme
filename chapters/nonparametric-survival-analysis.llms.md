@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:03:54 (UTC)
+Last modified: 2026-12-31: 12:53:51 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1920,8 +1920,8 @@ Suppose we are comparing $G \ge 2$ groups, indexed by $g = 1, \ldots, G$. Pool t
 > |----|----|
 > | $d_{gi}$ | number of failures in group $g$ at time $t_i$ |
 > | $r_{gi}$ | [number at risk](#def-number-at-risk) in group $g$ just before time $t_i$ |
-> | $d_i = \sum_{g=1}^{G} d_{gi}$ | total failures at $t_i$ (pooled across groups) |
-> | $r_i = \sum_{g=1}^{G} r_{gi}$ | total at risk at $t_i$ (pooled across groups) |
+> | $d_i = \sum_{g=1}^{G} d_{gi}$ | [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) failures at $t_i$ (pooled across groups) |
+> | $r_i = \sum_{g=1}^{G} r_{gi}$ | total [at risk](#def-number-at-risk) at $t_i$ (pooled across groups) |
 >
 > Table 3.1: [Counts](https://morrison-lab.github.io/sds/data.html#def-count) at each ordered failure time $t_i$, by group and in total.
 

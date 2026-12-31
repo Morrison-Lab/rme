@@ -1158,29 +1158,29 @@ D
 \begin{aligned}
 \hat{\beta}_1
 &amp;= \frac{\sum_{i=1}^n(x_i - {\bar{x}})(y_i - {\bar{y}})}{\sum_{i=1}^n(x_i - {\bar{x}})^2}
-&amp;&amp; \text{(least-squares slope)}
+\\ &amp;\quad \text{(least-squares slope)}
 \\
 &amp;= \frac{(-1)(-4) + (-1)(-2) + 0 + 0 + (1)(1) + (1)(3)}{1 + 1 + 0 + 0 + 1 + 1}
-&amp;&amp; \text{(substitute the data)}
+\\ &amp;\quad \text{(substitute the data)}
 \\
 &amp;= \frac{10}{4}
-&amp;&amp; \text{(add)}
+\\ &amp;\quad \text{(add)}
 \\
 &amp;= 2.5
-&amp;&amp; \text{(divide)}
+\\ &amp;\quad \text{(divide)}
 \end{aligned}
 \tag{16}\]</span></span></p>
 <p><span id="eq-exm-deviance-intercept"><span class="math display">\[
 \begin{aligned}
 \hat{\beta}_0
 &amp;= {\bar{y}}- \hat{\beta}_1 {\bar{x}}
-&amp;&amp; \text{(least-squares intercept)}
+\\ &amp;\quad \text{(least-squares intercept)}
 \\
 &amp;= 5 - 2.5 \cdot 1
-&amp;&amp; \text{(substitute)}
+\\ &amp;\quad \text{(substitute)}
 \\
 &amp;= 2.5
-&amp;&amp; \text{(subtract)}
+\\ &amp;\quad \text{(subtract)}
 \end{aligned}
 \tag{17}\]</span></span></p>
 <p>The <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> are <span class="math inline">\(2.5\)</span>, <span class="math inline">\(5\)</span>, and <span class="math inline">\(7.5\)</span> at <span class="math inline">\(x= 0, 1, 2\)</span>:</p>
@@ -1829,7 +1829,7 @@ Table&nbsp;5: Kleinbaum and Klein use the name “saturated model” for the mod
 <p>When covariate pattern <span class="math inline">\(k\)</span> has <span class="math inline">\(n_k\)</span> replicates with sample mean <span class="math inline">\(\bar{y}_k\)</span>, the saturated model fits <span class="math inline">\(\hat\mu_k = \bar{y}_k\)</span> for each pattern <span class="math inline">\(k\)</span>, so its residual sum of squares equals the <strong>within-group (pure error) SS</strong>:</p>
 <p><span id="eq-within-pattern-rss"><span class="math display">\[
 \operatorname{RSS}_{\mathrm{sat}}
-= \sum_{k=1}^{q} \sum_{i: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
+= \sum_{k=1}^{q} \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
 \tag{38}\]</span></span></p>
 <p>This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with different response values. This within-group <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is the part that <a href="#/thm-gaussian-deviance" class="quarto-xref">Theorem&nbsp;2</a> subtracts from the model’s own <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>.</p>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -3078,7 +3078,7 @@ Figure&nbsp;17: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chap
 \tag{62}\]</span></span></p>
 <p>where <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of <a href="https://morrison-lab.github.io/sds/model-validation.html#def-noise" class="cross-site-xref">errors</a>, with positive <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>. Then there is an <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix" class="cross-site-xref">orthogonal matrix</a> <span class="math inline">\(\mathbf{U}\)</span>, which depends only on <span class="math inline">\(\mathbf{X}_1\)</span>, such that both <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sums of squares</a> are <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of entries of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\stackrel{\text{def}}{=}\frac{1}{\sigma}{\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\)</span>. For either model, with <span class="math inline">\(r\)</span> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> (<span class="math inline">\(p_1\)</span> or <span class="math inline">\(p_2\)</span> of them):</p>
 <p><span id="eq-rss-rotated"><span class="math display">\[
-\operatorname{RSS}= \sigma^2\sum_{j = r + 1}^{n} Z_j^2
+\operatorname{RSS}= \sigma^2\sum_{j=r+1}^{n} Z_j^2
 \tag{63}\]</span></span></p>
 </div>
 <div class="proof">
@@ -3767,8 +3767,8 @@ Table&nbsp;9: Approximate <a href="https://morrison-lab.github.io/sds/intro-MLEs
 <span id="cb71-11"><a aria-label="11"></a></span>
 <span id="cb71-12"><a aria-label="12"></a>tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb71-13"><a aria-label="13"></a>  <span class="sc">~</span>Quantity, <span class="sc">~</span>Value,</span>
-<span id="cb71-14"><a aria-label="14"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">text{RSS}_0$"</span>, rss0,</span>
-<span id="cb71-15"><a aria-label="15"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">text{RSS}_1$"</span>, rss1,</span>
+<span id="cb71-14"><a aria-label="14"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">RSS_0$"</span>, rss0,</span>
+<span id="cb71-15"><a aria-label="15"></a>  <span class="st">"$</span><span class="sc">\\</span><span class="st">RSS_1$"</span>, rss1,</span>
 <span id="cb71-16"><a aria-label="16"></a>  <span class="st">"$q$"</span>, q,</span>
 <span id="cb71-17"><a aria-label="17"></a>  <span class="st">"$s^2$"</span>, s2,</span>
 <span id="cb71-18"><a aria-label="18"></a>  <span class="st">"$F$"</span>, F_stat,</span>
@@ -3788,11 +3788,11 @@ Table&nbsp;10: Parts of the <a href="#/def-partial-F-statistic">partial F-statis
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\text{RSS}_0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{RSS}_0\)</span></td>
 <td style="text-align: right;">658770.747</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\text{RSS}_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{RSS}_1\)</span></td>
 <td style="text-align: right;">652424.522</td>
 </tr>
 <tr class="odd">
