@@ -22,8 +22,9 @@ in @tbl-logrank-hand.
 [Numbers at risk](#def-number-at-risk) and [numbers of failures](@sds:def-count) for four participants in two groups.
 :::
 
-Group 1 had two failures, so $O_1 = 2$.
-Its [expected number of failures](#def-logrank-expected) adds up @eq-logrank-expected-share:
+Group 1 had two failures,
+so $O_1 = 2$.
+Its [expected number of failures](#def-logrank-expected), according to @eq-logrank-expected-share, is:
 
 $$
 \ba

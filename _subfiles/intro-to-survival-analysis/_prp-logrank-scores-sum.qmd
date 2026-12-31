@@ -3,8 +3,7 @@
 
 <!-- check-literal-math-letters: ignore-file: e with subscripts is the textbook's letter for an expected number of failures, not Euler's number -->
 
-Suppose that there are at least two groups ($G \ge 2$).
-The [sum](@mds:def-summation) of the [observed minus expected scores](#def-logrank-score) is zero:
+The [sum](@mds:def-summation) of the [observed minus expected scores](#def-logrank-score) of all $G$ groups is zero:
 
 $$
 \sumto{g}{G} \paren{O_g - E_g} = 0 % <!-- check-macro-expansions: allow: a gap between two counts -->
