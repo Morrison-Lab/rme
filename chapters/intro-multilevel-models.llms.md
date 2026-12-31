@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 4:37:28 (UTC)
+Last modified: 2026-12-31: 5:43:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2673,12 +2673,33 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > aic_rise <- diff(radon_slope_lrt$AIC)
 > bic_rise <- diff(radon_slope_lrt$BIC)
 > stopifnot(radon_slope_df == 2, aic_rise > 0, bic_rise > 0)
-> c(p = radon_slope_p, aic_rise = aic_rise, bic_rise = bic_rise)
-> #>         p  aic_rise  bic_rise 
-> #>  0.263933  1.335881 10.982453
+>
+> # p-value that allows for the boundary
+> radon_slope_statistic <- radon_slope_lrt[["Chisq"]][[2]]
+> tail_one <- pchisq(radon_slope_statistic, df = 1, lower.tail = FALSE)
+> tail_two <- pchisq(radon_slope_statistic, df = 2, lower.tail = FALSE)
+> radon_slope_half_p <- (tail_one + tail_two) / 2
+> stopifnot(radon_slope_half_p < radon_slope_p, radon_slope_half_p > 0.05)
+>
+> c(
+>   statistic = radon_slope_statistic,
+>   usual_p = radon_slope_p,
+>   boundary_p = radon_slope_half_p,
+>   aic_rise = aic_rise,
+>   bic_rise = bic_rise
+> )
+> #>  statistic    usual_p boundary_p   aic_rise   bic_rise 
+> #>   2.664119   0.263933   0.183284   1.335881  10.982453
 > ```
 >
-> The [varying-intercept, varying-slope model](#def-varying-slope) adds two [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter): the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and their [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) with the [intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The likelihood ratio test gives $p \approx 0.26$. The null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space), so this $p$-value is conservative [\[1\]](#ref-rocke2021epi204). [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
+> The [varying-intercept, varying-slope model](#def-varying-slope) adds two [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter): the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and their [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) with the [intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept). The $\chi^2$ distribution with 2 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) gives the usual [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value), 0.26. The null value of the slope variance, zero, is on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space), which makes the usual p-value too large [\[1\]](#ref-rocke2021epi204).
+>
+> According to [Remark 2.2](#rem-boundary-lrt-large-sample), if the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is true, the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) $\Lambda$ follows the $\chi^2$ distributions with 1 and 2 degrees of freedom, each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$. Let $Q_1$ and $Q_2$ have these two distributions. The p-value for an [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $c$ of the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of their two tail probabilities:
+>
+> $$\frac{1}{2} {\Pr\mathopen{}\left(Q_1 > c\right)\mathclose{}} + \frac{1}{2} {\Pr\mathopen{}\left(Q_2 > c\right)\mathclose{}}
+> \tag{4.4}$$
+>
+> The value here is 2.66, and the average is 0.18. It is smaller than the usual p-value, but it is still too large to reject the null hypothesis at the 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level). [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
 
 > **NOTE:**
 >
@@ -2687,7 +2708,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 > A **group-level predictor** is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that has the same value, $u_j$, for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$ [\[18, Ch. 12\]](#ref-gelman2006data):
 >
 > $$x_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
-> \tag{4.4}$$
+> \tag{4.5}$$
 
 > **NOTE:**
 >

@@ -545,6 +545,60 @@ Figure&nbsp;2: Two ways to compare the <a href="../chapters/intro-to-survival-an
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="prp-additive-two-group" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (Any two hazard functions follow an additive hazards model)</strong></span> Let <span class="math inline">\(x= 1\)</span> in one group of people and <span class="math inline">\(x= 0\)</span> in another, and let the two groups have any <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> <span class="math inline">\({\mathbb{h}}(t \mid 1)\)</span> and <span class="math inline">\({\mathbb{h}}(t \mid 0)\)</span>. Then the hazards follow an <a href="#/def-additive-haz">additive hazards model</a> whose <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> of <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference between</a> the two hazards:</p>
+<p><span id="eq-additive-two-group"><span class="math display">\[
+{\mathbb{h}}(t \mid x) = {\mathbb{h}}(t \mid 0) + x\cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+\tag{5}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>We check the two groups separately.</p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(x= 0\)</span>:</strong> the right side of <a href="#/eq-additive-two-group" class="quarto-xref">Equation&nbsp;5</a> is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of that group:</li>
+</ul>
+<p><span id="eq-additive-two-group-zero"><span class="math display">\[
+\begin{aligned}
+{\mathbb{h}}(t \mid 0) + 0 \cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+&amp;= {\mathbb{h}}(t \mid 0) + 0
+&amp;&amp; \text{(multiply by 0)}
+\\
+&amp;= {\mathbb{h}}(t \mid 0)
+&amp;&amp; \text{(add 0)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(x= 1\)</span>:</strong> the right side of <a href="#/eq-additive-two-group" class="quarto-xref">Equation&nbsp;5</a> is the hazard of that group:</li>
+</ul>
+<p><span id="eq-additive-two-group-one"><span class="math display">\[
+\begin{aligned}
+{\mathbb{h}}(t \mid 0) + 1 \cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+&amp;= {\mathbb{h}}(t \mid 0) + {\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)
+\\ &amp;\quad \text{(multiply by 1)}
+\\
+&amp;= {\mathbb{h}}(t \mid 1) + {\mathbb{h}}(t \mid 0) - {\mathbb{h}}(t \mid 0)
+\\ &amp;\quad \text{(reorder)}
+\\
+&amp;= {\mathbb{h}}(t \mid 1)
+\\ &amp;\quad \text{(the last two add to 0)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+<p><a href="#/eq-additive-two-group" class="quarto-xref">Equation&nbsp;5</a> is <a href="#/eq-additive-haz" class="quarto-xref">Equation&nbsp;1</a> with <span class="math inline">\(\beta_0(t) = {\mathbb{h}}(t \mid 0)\)</span> and <span class="math inline">\(\beta_1(t) = {\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-additive-two-group" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Two hazards that cross)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two pairs of numbers, which its text shows -->
+<p>Suppose that a surgery group has the constant <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\(0.10\)</span>, and that an untreated group has the hazard <span class="math inline">\(0.05 \cdot t\)</span>, with time <span class="math inline">\(t\)</span> in years. Let <span class="math inline">\(x= 1\)</span> for surgery. According to <a href="#/prp-additive-two-group" class="quarto-xref">Proposition&nbsp;1</a>, the <a href="#/def-additive-haz">additive hazards model</a> for these hazards is:</p>
+<p><span id="eq-additive-two-group-exm"><span class="math display">\[
+{\mathbb{h}}(t \mid x) = 0.05 \cdot t + x\cdot\mathopen{}\left(0.10 - 0.05 \cdot t\right)\mathclose{}
+\tag{8}\]</span></span></p>
+<ul>
+<li>At year 1, the hazards are <span class="math inline">\(0.10\)</span> and <span class="math inline">\(0.05\)</span>: surgery adds <span class="math inline">\(0.05\)</span>.</li>
+<li>At year 4, the hazards are <span class="math inline">\(0.10\)</span> and <span class="math inline">\(0.20\)</span>: surgery subtracts <span class="math inline">\(0.10\)</span>.</li>
+</ul>
+<p>No <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> with <span class="math inline">\(x\)</span> as its only <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> gives these hazards, because its <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is the same at every time. Here the hazard ratio is <span class="math inline">\(0.10 / 0.05 = 2\)</span> at year 1 and <span class="math inline">\(0.10 / 0.20 = 0.5\)</span> at year 4.</p>
+</div>
 </section></section><section><section id="cumulative-coefficients" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Cumulative coefficients</h1>
 
@@ -552,13 +606,13 @@ Figure&nbsp;2: Two ways to compare the <a href="../chapters/intro-to-survival-an
 <p><span class="theorem-title"><strong>Definition 2 (Cumulative coefficient)</strong></span> In an <a href="#/def-additive-haz">additive hazards model</a>, the <strong>cumulative <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">coefficient</a></strong> <span class="math inline">\(B_j(t)\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral">integral</a> of the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination">coefficient</a> <span class="math inline">\(\beta_j\)</span> from time 0 to time <span class="math inline">\(t\)</span> <span class="citation" data-cites="lu2022additive wiktionary_cumulative wiktionary_coefficient"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
 <p><span id="eq-cumulative-coef"><span class="math display">\[
 B_j(t) \stackrel{\text{def}}{=}\int_0^t \beta_j(u) \, du
-\tag{5}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cumulative-coef" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Reading a cumulative coefficient from its slope)</strong></span> At time <span class="math inline">\(t\)</span>, the curve <span class="math inline">\(B_j(t)\)</span> has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta_j(t)\)</span>. In <a href="#/exm-additive-haz" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> of exposure is constant, and its <a href="#/def-cumulative-coef">cumulative coefficient</a> is a straight line:</p>
+<p><span class="theorem-title"><strong>Example 4 (Reading a cumulative coefficient from its slope)</strong></span> At time <span class="math inline">\(t\)</span>, the curve <span class="math inline">\(B_j(t)\)</span> has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta_j(t)\)</span>. In <a href="#/exm-additive-haz" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> of exposure is constant, and its <a href="#/def-cumulative-coef">cumulative coefficient</a> is a straight line:</p>
 <p><span id="eq-cumulative-coef-exm"><span class="math display">\[
 B_1(t) = \int_0^t 0.05 \, du = 0.05 \cdot t
-\tag{6}\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p><a href="#/fig-cumulative-coef" class="quarto-xref">Figure&nbsp;3</a> compares this line with the cumulative coefficient of a second exposure, which adds 0.05 to the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for two years and adds nothing in later years. The second curve is horizontal after year 2.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">data.frame</span>(</span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="at">year =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">5</span>),</span>
@@ -597,7 +651,7 @@ Figure&nbsp;3: <a href="#/def-cumulative-coef">Cumulative coefficients</a> of tw
 <p><span class="theorem-title"><strong>Theorem 2 (The cumulative hazard is linear in the covariates)</strong></span> Suppose an <a href="#/def-additive-haz">additive hazards model</a> holds, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}(t)\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of the <a href="#/def-cumulative-coef">cumulative coefficients</a> <span class="math inline">\(B_1(t), \ldots, B_p(t)\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> adds the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>’ cumulative contributions together:</p>
 <p><span id="eq-additive-cuhaz"><span class="math display">\[
 {\mathbb{H}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = B_0(t) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}(t)
-\tag{7}\]</span></span></p>
+\tag{11}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-additive-cuhaz-steps"><span class="math display">\[
@@ -614,10 +668,10 @@ Figure&nbsp;3: <a href="#/def-cumulative-coef">Cumulative coefficients</a> of tw
 \\ &amp;= B_0(t) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{B}}\vphantom{B}}(t)
 \\ &amp;\quad \text{(definition of the cumulative coefficients)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-additive-cuhaz" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Computing survival from cumulative coefficients)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Computing survival from cumulative coefficients)</strong></span> &nbsp;</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>cum_base <span class="ot">&lt;-</span> base_haz_slope <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">4</span><span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb7-2"><a aria-label="2"></a>cum_added <span class="ot">&lt;-</span> added_haz <span class="sc">*</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -629,7 +683,7 @@ Figure&nbsp;3: <a href="#/def-cumulative-coef">Cumulative coefficients</a> of tw
 {\mathbb{H}}(4 \mid x= 0) &amp;= 0.16 + 0 \cdot 0.20 = 0.16
 \\ {\mathbb{H}}(4 \mid x= 1) &amp;= 0.16 + 1 \cdot 0.20 = 0.36
 \end{aligned}
-\tag{9}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">probabilities</a> of surviving to year 4 are <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-0.16\right\}\mathclose{}} \approx 0.85\)</span> for unexposed people and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-0.36\right\}\mathclose{}} \approx 0.70\)</span> for exposed people (<a href="#/fig-additive-cuhaz" class="quarto-xref">Figure&nbsp;4</a>).</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">expand.grid</span>(<span class="at">year =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.1</span>), <span class="at">exposed =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
@@ -679,7 +733,7 @@ Figure&nbsp;4: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
 \underbrace{{\mathbf{X}_i}^{\top}}_{(p+1) \times r_i}
 \; \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{r_i \times 1}
-\tag{10}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>For the <span class="math inline">\(i\)</span>-th distinct event time, <span class="math inline">\(t_i\)</span>: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <ul>
 <li>
@@ -692,7 +746,7 @@ Figure&nbsp;4: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-est" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The first event time in the leukemia data)</strong></span> In the <code>anderson</code> leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, all 42 patients are <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at week 1, and two of them relapse in that week, both men. The <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function computes the first term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> sex:</p>
+<p><span class="theorem-title"><strong>Example 6 (The first event time in the leukemia data)</strong></span> In the <code>anderson</code> leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, all 42 patients are <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at week 1, and two of them relapse in that week, both men. The <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> function computes the first term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;14</a> for the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> sex:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>anderson_week1 <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(survt <span class="sc">&gt;=</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
@@ -739,32 +793,32 @@ Figure&nbsp;5: Relapse in week 1 by sex in the leukemia <a href="https://morriso
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-aalen-est-rank" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Omitting a regression that has no unique solution). </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> is defined only if the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns of</a> <span class="math inline">\(\mathbf{X}_i\)</span> are <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a>. When it is not defined, that term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is set to 0 <span class="citation" data-cites="lu2022additive"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 3]</a></span>. For example, <!-- check-inline-examples: allow: one sentence that says where the rule applies in this section --> only men are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> in week 23 of the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, so the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> for that week cannot separate the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> for sex from the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Omitting a regression that has no unique solution). </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;14</a> is defined only if the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns of</a> <span class="math inline">\(\mathbf{X}_i\)</span> are <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a>. When it is not defined, that term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is set to 0 <span class="citation" data-cites="lu2022additive"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 3]</a></span>. For example, <!-- check-inline-examples: allow: one sentence that says where the rule applies in this section --> only men are still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> in week 23 of the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, so the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> for that week cannot separate the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> for sex from the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept" class="cross-site-xref">intercept term</a>.</p>
 </div>
 </section><section class="slide level2"><div id="prp-aalen-no-covariates" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 1 (With no covariates, the Aalen estimator is the Nelson-Aalen estimator)</strong></span> Let an <a href="#/def-additive-haz">additive hazards model</a> have no <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>. Its only <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> is <span class="math inline">\(\beta_0(t)\)</span>. Let <span class="math inline">\(\hat{{\mathbb{H}}}(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimate</a> from everyone in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Then the <a href="#/def-aalen-est">Aalen estimate</a> of <span class="math inline">\(B_0(t)\)</span> equals the Nelson-Aalen estimate:</p>
+<p><span class="theorem-title"><strong>Proposition 2 (With no covariates, the Aalen estimator is the Nelson-Aalen estimator)</strong></span> Let an <a href="#/def-additive-haz">additive hazards model</a> have no <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>. Its only <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> is <span class="math inline">\(\beta_0(t)\)</span>. Let <span class="math inline">\(\hat{{\mathbb{H}}}(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimate</a> from everyone in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Then the <a href="#/def-aalen-est">Aalen estimate</a> of <span class="math inline">\(B_0(t)\)</span> equals the Nelson-Aalen estimate:</p>
 <p><span id="eq-aalen-no-covariates"><span class="math display">\[
 \hat{B}_0(t) = \hat{{\mathbb{H}}}(t)
-\tag{11}\]</span></span></p>
+\tag{15}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(d_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> at time <span class="math inline">\(t_i\)</span>. With no <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a>, the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> <span class="math inline">\(\mathbf{X}_i\)</span> is one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of 1s</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}\)</span>, with <span class="math inline">\(r_i\)</span> entries.</p>
-<p>First, we find the two products in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a>:</p>
+<p>First, we find the two products in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;14</a>:</p>
 <ul>
 <li>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of this <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> with itself adds up <span class="math inline">\(r_i\)</span> ones:</p>
 <p><span id="eq-aalen-no-covariates-ones"><span class="math display">\[
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}} = r_i
-\tag{12}\]</span></span></p>
+\tag{16}\]</span></span></p>
 </li>
 <li>
 <p>The dot product of this column with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span> adds up the event indicators, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> which counts the events: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-aalen-no-covariates-events"><span class="math display">\[
 {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{1}}\vphantom{1}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i = d_i
-\tag{13}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </li>
 </ul>
-<p>Next, we substitute <a href="#/eq-aalen-no-covariates-ones" class="quarto-xref">Equation&nbsp;12</a> and <a href="#/eq-aalen-no-covariates-events" class="quarto-xref">Equation&nbsp;13</a> into <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a>:</p>
+<p>Next, we substitute <a href="#/eq-aalen-no-covariates-ones" class="quarto-xref">Equation&nbsp;16</a> and <a href="#/eq-aalen-no-covariates-events" class="quarto-xref">Equation&nbsp;17</a> into <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;14</a>:</p>
 <p><span id="eq-aalen-no-covariates-sum"><span class="math display">\[
 \begin{aligned}
 \hat{B}_0(t)
@@ -779,10 +833,10 @@ Figure&nbsp;5: Relapse in week 1 by sex in the leukemia <a href="https://morriso
 \\ &amp;= \hat{{\mathbb{H}}}(t)
 \\ &amp;\quad \text{(Nelson-Aalen estimator)}
 \end{aligned}
-\tag{14}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-no-covariates" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (The leukemia data without covariates)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (The leukemia data without covariates)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares four pairs of numbers, which its table shows -->
 <p><a href="#/tbl-aalen-no-covariates" class="quarto-xref">Table&nbsp;1</a> fits a <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression" class="cross-site-xref">regression</a> with only an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> in each of the first four weeks with a relapse, to everyone in the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> who is still <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>anderson_km <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">survfit</span>(</span>
@@ -876,13 +930,13 @@ Table&nbsp;1: <a href="https://morrison-lab.github.io/mds/algebra-polynomials.ht
 </div>
 </figure>
 </div>
-<p>In week 1, the intercept term is 2 / 42, or 0.048. As <a href="#/prp-aalen-no-covariates" class="quarto-xref">Proposition&nbsp;1</a> says, the intercept terms add up to the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> from <code>survfit()</code>.</p>
+<p>In week 1, the intercept term is 2 / 42, or 0.048. As <a href="#/prp-aalen-no-covariates" class="quarto-xref">Proposition&nbsp;2</a> says, the intercept terms add up to the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> from <code>survfit()</code>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-aalen-est-binary" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates)</strong></span> Suppose that the only <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> is an <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> <span class="math inline">\(x\)</span> for group 1 versus group 0, and that both groups have someone <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> at every event time up to time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Let <span class="math inline">\(\hat{{\mathbb{H}}}_1(t)\)</span> and <span class="math inline">\(\hat{{\mathbb{H}}}_0(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-na-cuhaz-est">Nelson-Aalen estimates</a> in the two groups. Then the <a href="#/def-aalen-est">Aalen estimate</a> for <span class="math inline">\(x\)</span> is their difference: <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --></p>
 <p><span id="eq-aalen-est-binary"><span class="math display">\[
 \hat{B}_1(t) = \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
-\tag{15}\]</span></span></p>
+\tag{19}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>At event time <span class="math inline">\(t_i\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> let <span class="math inline">\(r_{1i}\)</span> and <span class="math inline">\(r_{0i}\)</span> be the numbers <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">at risk</a> in groups 1 and 0, and let <span class="math inline">\(d_{1i}\)</span> and <span class="math inline">\(d_{0i}\)</span> be their numbers of events. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then <span class="math inline">\(r_i = r_{1i} + r_{0i}\)</span>, and let <span class="math inline">\(d_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> <span class="math inline">\(d_{1i} + d_{0i}\)</span>. The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix" class="cross-site-xref">design matrix</a> has a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column of 1s</a> and a <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> for <span class="math inline">\(x\)</span>, so its cross-products are</p>
@@ -890,7 +944,7 @@ Table&nbsp;1: <a href="https://morrison-lab.github.io/mds/algebra-polynomials.ht
 \underbrace{{\mathbf{X}_i}^{\top} \mathbf{X}_i}_{2 \times 2} = \begin{pmatrix} r_i &amp; r_{1i} \\ r_{1i} &amp; r_{1i} \end{pmatrix},
 \qquad
 \underbrace{{\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i}_{2 \times 1} = \begin{pmatrix} d_i \\ d_{1i} \end{pmatrix}
-\tag{16}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant" class="cross-site-xref">determinant</a> of <span class="math inline">\({\mathbf{X}_i}^{\top} \mathbf{X}_i\)</span> is</p>
 <p><span id="eq-aalen-binary-determinant"><span class="math display">\[
 \begin{aligned}
@@ -900,12 +954,12 @@ r_i r_{1i} - r_{1i} r_{1i}
 \\ &amp;= r_{1i} r_{0i}
 \\ &amp;\quad \text{(definition of } r_i \text{)}
 \end{aligned}
-\tag{17}\]</span></span></p>
+\tag{21}\]</span></span></p>
 <p>The determinant is not 0, because both groups have someone at risk. The <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> of a <span class="math inline">\(2 \times 2\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> is therefore</p>
 <p><span id="eq-aalen-binary-inverse"><span class="math display">\[
 \underbrace{{\mathopen{}\left({\mathbf{X}_i}^{\top} \mathbf{X}_i\right)\mathclose{}}^{-1}}_{2 \times 2} = \frac{1}{r_{1i} r_{0i}} \begin{pmatrix} r_{1i} &amp; -r_{1i} \\ -r_{1i} &amp; r_i \end{pmatrix}
-\tag{18}\]</span></span></p>
-<p>The second entry of the <span class="math inline">\(i\)</span>-th term in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;10</a> is the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> this <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> times <span class="math inline">\({\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span>:</p>
+\tag{22}\]</span></span></p>
+<p>The second entry of the <span class="math inline">\(i\)</span>-th term in <a href="#/eq-aalen-est" class="quarto-xref">Equation&nbsp;14</a> is the second <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row of</a> this <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverse</a> times <span class="math inline">\({\mathbf{X}_i}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}_i\)</span>:</p>
 <p><span id="eq-aalen-binary-term"><span class="math display">\[
 \begin{aligned}
 \frac{-r_{1i} d_i + r_i d_{1i}}{r_{1i} r_{0i}}
@@ -924,7 +978,7 @@ r_i r_{1i} - r_{1i} r_{1i}
 \\ &amp;= \frac{d_{1i}}{r_{1i}} - \frac{d_{0i}}{r_{0i}}
 \\ &amp;\quad \text{(divide by } r_{1i} \text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>Adding these terms over the event times up to <span class="math inline">\(t\)</span> gives <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-aalen-binary-sum"><span class="math display">\[
 \begin{aligned}
@@ -936,10 +990,10 @@ r_i r_{1i} - r_{1i} r_{1i}
 \\ &amp;= \hat{{\mathbb{H}}}_1(t) - \hat{{\mathbb{H}}}_0(t)
 \\ &amp;\quad \text{(Nelson-Aalen estimator)}
 \end{aligned}
-\tag{20}\]</span></span></p>
+\tag{24}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-est-sex" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Sex and leukemia relapse)</strong></span> In the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the <a href="../chapters/building-cox-models.html#fig-cuhaz-anderson">cumulative hazard curves</a> for the two sexes cross, and a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> cannot describe that pattern with one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>. The <code>aareg()</code> function in the <code>survival</code> package fits an <a href="#/def-additive-haz">additive hazards model</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (Sex and leukemia relapse)</strong></span> In the <code>anderson</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, the <a href="../chapters/building-cox-models.html#fig-cuhaz-anderson">cumulative hazard curves</a> for the two sexes cross, and a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> cannot describe that pattern with one <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>. The <code>aareg()</code> function in the <code>survival</code> package fits an <a href="#/def-additive-haz">additive hazards model</a>:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>anderson_aareg_sex <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
 <span id="cb13-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> sex,</span>
@@ -999,7 +1053,7 @@ Figure&nbsp;6: <a href="#/def-aalen-est">Aalen estimate</a> of the <a href="#/de
 <p>For sex, <code>aareg()</code> gives a <a href="https://morrison-lab.github.io/sds/inference.html#def-p-value" class="cross-site-xref">p-value</a> of 0.51. The p-value comes from <a href="https://search.r-project.org/CRAN/refmans/survival/html/aareg.html">an average of the coefficient over time</a>, and here the early and late differences have opposite signs, <!-- check-term-links: allow: "difference" here is subtraction of two numbers, not a set difference --> which makes them partly cancel.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aalen-est-leukemia" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Treatment, sex, and white blood cell count)</strong></span> We now fit an <a href="#/def-additive-haz">additive hazards model</a> with the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> as the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <code>anderson_cox1</code> in the <a href="../chapters/building-cox-models.html">Building Cox Models</a> chapter:</p>
+<p><span class="theorem-title"><strong>Example 9 (Treatment, sex, and white blood cell count)</strong></span> We now fit an <a href="#/def-additive-haz">additive hazards model</a> with the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariates</a> as the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> <code>anderson_cox1</code> in the <a href="../chapters/building-cox-models.html">Building Cox Models</a> chapter:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>anderson_aareg <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">aareg</span>(</span>
 <span id="cb16-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> rx <span class="sc">+</span> sex <span class="sc">+</span> logwbc,</span>

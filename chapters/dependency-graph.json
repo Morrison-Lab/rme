@@ -969,7 +969,7 @@
    "kind": "def",
    "title": "Aalen estimator",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/additive-hazards-models#def-additive-haz",
@@ -989,7 +989,7 @@
    "kind": "def",
    "title": "Cumulative coefficient",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/additive-hazards-models#prp-aalen-no-covariates",
@@ -999,7 +999,17 @@
    "kind": "prp",
    "title": "With no covariates, the Aalen estimator is the Nelson-Aalen estimator",
    "external": false,
-   "position": 5
+   "position": 6
+  },
+  {
+   "id": "rme/additive-hazards-models#prp-additive-two-group",
+   "site": "rme",
+   "page": "additive-hazards-models",
+   "div": "prp-additive-two-group",
+   "kind": "prp",
+   "title": "Any two hazard functions follow an additive hazards model",
+   "external": false,
+   "position": 2
   },
   {
    "id": "rme/additive-hazards-models#thm-aalen-est-binary",
@@ -1009,7 +1019,7 @@
    "kind": "thm",
    "title": "With one binary covariate, the Aalen estimator is a difference between two Nelson-Aalen estimates",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/additive-hazards-models#thm-additive-cuhaz",
@@ -1019,7 +1029,7 @@
    "kind": "thm",
    "title": "The cumulative hazard is linear in the covariates",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/additive-hazards-models#thm-additive-haz-diff",
@@ -1709,7 +1719,7 @@
    "kind": "cor",
    "title": "A Fine-Gray model's hazard ratio gives the direction of the change in cumulative incidence",
    "external": false,
-   "position": 34
+   "position": 37
   },
   {
    "id": "rme/building-cox-models#cor-stratified-cox-within",
@@ -1739,7 +1749,7 @@
    "kind": "def",
    "title": "Cause-Specific Hazard Function",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/building-cox-models#def-competing-risks",
@@ -1749,7 +1759,7 @@
    "kind": "def",
    "title": "Competing Risks Data",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/building-cox-models#def-cox-time-dependent",
@@ -1769,7 +1779,7 @@
    "kind": "def",
    "title": "Cumulative Incidence Function",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "rme/building-cox-models#def-deviance-residual",
@@ -1799,7 +1809,7 @@
    "kind": "def",
    "title": "Event type indicator",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/building-cox-models#def-fine-gray",
@@ -1809,7 +1819,7 @@
    "kind": "def",
    "title": "Fine-Gray model, proportional subdistribution hazards model",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "rme/building-cox-models#def-martingale-residual",
@@ -1879,7 +1889,7 @@
    "kind": "def",
    "title": "Subdistribution hazard",
    "external": false,
-   "position": 30
+   "position": 33
   },
   {
    "id": "rme/building-cox-models#def-time-dependent-covariate",
@@ -1912,6 +1922,16 @@
    "position": 5
   },
   {
+   "id": "rme/building-cox-models#prp-cause-share",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "prp-cause-share",
+   "kind": "prp",
+   "title": "Each type's share of the hazard is its probability for an event at that time",
+   "external": false,
+   "position": 28
+  },
+  {
    "id": "rme/building-cox-models#prp-martingale-bound",
    "site": "rme",
    "page": "building-cox-models",
@@ -1922,6 +1942,16 @@
    "position": 10
   },
   {
+   "id": "rme/building-cox-models#thm-cause-hazard-sum",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-cause-hazard-sum",
+   "kind": "thm",
+   "title": "The hazard is the sum of the cause-specific hazards",
+   "external": false,
+   "position": 27
+  },
+  {
    "id": "rme/building-cox-models#thm-cif-sum",
    "site": "rme",
    "page": "building-cox-models",
@@ -1929,7 +1959,17 @@
    "kind": "thm",
    "title": "Cumulative incidences add up to the probability of any event",
    "external": false,
-   "position": 27
+   "position": 30
+  },
+  {
+   "id": "rme/building-cox-models#thm-copied-rows",
+   "site": "rme",
+   "page": "building-cox-models",
+   "div": "thm-copied-rows",
+   "kind": "thm",
+   "title": "Copying every row makes the standard errors too small by a factor of the square root of the number of copies",
+   "external": false,
+   "position": 23
   },
   {
    "id": "rme/building-cox-models#thm-cox-time-dependent-hr",
@@ -1979,7 +2019,7 @@
    "kind": "thm",
    "title": "The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence",
    "external": false,
-   "position": 29
+   "position": 32
   },
   {
    "id": "rme/building-cox-models#thm-naive-km-cif",
@@ -1989,7 +2029,7 @@
    "kind": "thm",
    "title": "The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/building-cox-models#thm-ph-time-interaction-hr",
@@ -2039,7 +2079,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "rme/building-cox-models#thm-subdist-cif",
@@ -2049,7 +2089,7 @@
    "kind": "thm",
    "title": "The subdistribution hazard determines the cumulative incidence",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "rme/canonical-links#cor-canonical-resid-sum",
@@ -6709,7 +6749,7 @@
    "kind": "cor",
    "title": "With independent truncation, the people under observation have the population's hazard",
    "external": false,
-   "position": 25
+   "position": 30
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
@@ -6722,6 +6762,16 @@
    "position": 6
   },
   {
+   "id": "rme/nonparametric-survival-analysis#def-approx-logrank",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-approx-logrank",
+   "kind": "def",
+   "title": "Approximate log-rank statistic",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -6729,7 +6779,7 @@
    "kind": "def",
    "title": "Risk set with delayed entry",
    "external": false,
-   "position": 22
+   "position": 27
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -6739,7 +6789,7 @@
    "kind": "def",
    "title": "Empirical inverse survival function (empirical survival quantile function)",
    "external": false,
-   "position": 17
+   "position": 22
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
@@ -6759,7 +6809,7 @@
    "kind": "def",
    "title": "Independent truncation",
    "external": false,
-   "position": 23
+   "position": 28
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -6769,7 +6819,7 @@
    "kind": "def",
    "title": "Interval censoring",
    "external": false,
-   "position": 18
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -6782,6 +6832,16 @@
    "position": 4
   },
   {
+   "id": "rme/nonparametric-survival-analysis#def-km-cuhaz-est",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-km-cuhaz-est",
+   "kind": "def",
+   "title": "Kaplan-Meier estimator of the cumulative hazard",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#def-left-truncation",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -6789,7 +6849,7 @@
    "kind": "def",
    "title": "Left truncation",
    "external": false,
-   "position": 19
+   "position": 24
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-logrank-test",
@@ -6809,7 +6869,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-na-surv-est",
@@ -6819,7 +6879,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator of the survival function",
    "external": false,
-   "position": 15
+   "position": 17
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-number-at-risk",
@@ -6839,7 +6899,7 @@
    "kind": "def",
    "title": "Right truncation",
    "external": false,
-   "position": 21
+   "position": 26
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
@@ -6859,7 +6919,7 @@
    "kind": "def",
    "title": "Staggered entry",
    "external": false,
-   "position": 20
+   "position": 25
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -6872,6 +6932,16 @@
    "position": 0
   },
   {
+   "id": "rme/nonparametric-survival-analysis#prp-km-cuhaz-sum",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "prp-km-cuhaz-sum",
+   "kind": "prp",
+   "title": "The Kaplan-Meier cumulative hazard estimate is a sum over the event times",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#thm-KM-est-no-cens",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -6882,6 +6952,16 @@
    "position": 9
   },
   {
+   "id": "rme/nonparametric-survival-analysis#thm-approx-logrank",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-approx-logrank",
+   "kind": "thm",
+   "title": "With two groups, the approximate log-rank statistic is at most the log-rank statistic",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -6889,7 +6969,7 @@
    "kind": "thm",
    "title": "With independent truncation, the people under observation have the population's chance of an event",
    "external": false,
-   "position": 24
+   "position": 29
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
@@ -6919,7 +6999,7 @@
    "kind": "thm",
    "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
    "external": false,
-   "position": 26
+   "position": 31
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -6942,6 +7022,16 @@
    "position": 11
   },
   {
+   "id": "rme/nonparametric-survival-analysis#thm-na-above-km",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "thm-na-above-km",
+   "kind": "thm",
+   "title": "The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "rme/nonparametric-survival-analysis#thm-na-surv-product",
    "site": "rme",
    "page": "nonparametric-survival-analysis",
@@ -6949,7 +7039,7 @@
    "kind": "thm",
    "title": "The Nelson-Aalen survival estimate is a product over the event times",
    "external": false,
-   "position": 16
+   "position": 18
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-surv-product",
@@ -6969,7 +7059,7 @@
    "kind": "thm",
    "title": "Variance of Nelson-Aalen estimator",
    "external": false,
-   "position": 14
+   "position": 16
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
@@ -9594,6 +9684,14 @@
    "rme/nonparametric-survival-analysis#def-na-cuhaz-est"
   ],
   [
+   "rme/additive-hazards-models#prp-additive-two-group",
+   "rme/additive-hazards-models#def-additive-haz"
+  ],
+  [
+   "rme/additive-hazards-models#prp-additive-two-group",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
    "rme/additive-hazards-models#thm-aalen-est-binary",
    "rme/additive-hazards-models#def-aalen-est"
   ],
@@ -10334,6 +10432,18 @@
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
+   "rme/building-cox-models#prp-cause-share",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/building-cox-models#prp-cause-share",
+   "rme/building-cox-models#def-cause-specific-hazard"
+  ],
+  [
+   "rme/building-cox-models#prp-cause-share",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
    "rme/building-cox-models#prp-martingale-bound",
    "rme/building-cox-models#def-CS-resid"
   ],
@@ -10346,12 +10456,36 @@
    "rme/intro-to-survival-analysis#def-cuhaz"
   ],
   [
+   "rme/building-cox-models#thm-cause-hazard-sum",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/building-cox-models#thm-cause-hazard-sum",
+   "rme/building-cox-models#def-cause-specific-hazard"
+  ],
+  [
+   "rme/building-cox-models#thm-cause-hazard-sum",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
    "rme/building-cox-models#thm-cif-sum",
    "rme/Intro-to-GLMs#def-outcome-event"
   ],
   [
    "rme/building-cox-models#thm-cif-sum",
    "rme/building-cox-models#def-cumulative-incidence"
+  ],
+  [
+   "rme/building-cox-models#thm-copied-rows",
+   "rme/fitting-proportional-hazards-models#def-breslow-ties"
+  ],
+  [
+   "rme/building-cox-models#thm-copied-rows",
+   "rme/fitting-proportional-hazards-models#def-ph-risk-set-score"
+  ],
+  [
+   "rme/building-cox-models#thm-copied-rows",
+   "rme/proportional-hazards-models#def-ph-model"
   ],
   [
    "rme/building-cox-models#thm-cox-time-dependent-hr",
@@ -10460,6 +10594,10 @@
   [
    "rme/building-cox-models#thm-naive-cause-risk",
    "rme/building-cox-models#def-cumulative-incidence"
+  ],
+  [
+   "rme/building-cox-models#thm-naive-cause-risk",
+   "rme/building-cox-models#thm-cause-hazard-sum"
   ],
   [
    "rme/building-cox-models#thm-naive-cause-risk",
@@ -15515,6 +15653,10 @@
   ],
   [
    "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
+   "rme/intro-to-survival-analysis#def-inv-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
   [
@@ -15528,6 +15670,18 @@
   [
    "rme/nonparametric-survival-analysis#def-interval-fail-prob",
    "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-km-cuhaz-est",
+   "rme/intro-to-survival-analysis#def-cuhaz"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-km-cuhaz-est",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-km-cuhaz-est",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
   ],
   [
    "rme/nonparametric-survival-analysis#def-logrank-test",
@@ -15576,6 +15730,30 @@
   [
    "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
    "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#prp-km-cuhaz-sum",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#prp-km-cuhaz-sum",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#prp-km-cuhaz-sum",
+   "rme/nonparametric-survival-analysis#def-km-cuhaz-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-approx-logrank",
+   "rme/nonparametric-survival-analysis#def-approx-logrank"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-approx-logrank",
+   "rme/nonparametric-survival-analysis#def-logrank-test"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-approx-logrank",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
@@ -15636,6 +15814,22 @@
   [
    "rme/nonparametric-survival-analysis#thm-logrank-two-group",
    "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-above-km",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-above-km",
+   "rme/nonparametric-survival-analysis#def-KM-estimator"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-above-km",
+   "rme/nonparametric-survival-analysis#def-na-surv-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#thm-na-above-km",
+   "rme/nonparametric-survival-analysis#thm-na-surv-product"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-na-surv-product",

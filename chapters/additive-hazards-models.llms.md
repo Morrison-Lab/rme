@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-31: 4:37:28 (UTC)
+Last modified: 2026-12-31: 5:43:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -246,6 +246,60 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 > > [![Two panels against years. The difference between the hazards is a horizontal line at 0.05. The hazard ratio falls from 6 at half a year to 1.5 at year 5.](additive-hazards-models_files/figure-revealjs/additive-haz-diff-plot-1.png)](additive-hazards-models_files/figure-revealjs/additive-haz-diff-plot-1.png "Figure 1.2: Two ways to compare the hazards in Equation 1.2: by subtraction and by division.")
 > >
 > > Figure 1.2: Two ways to compare the [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) in [Equation 1.2](#eq-additive-haz-exm): by subtraction and by division.
+
+> **NOTE:**
+>
+> **Proposition 1.1 (Any two hazard functions follow an additive hazards model)** Let $x= 1$ in one group of people and $x= 0$ in another, and let the two groups have any [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}(t \mid 1)$ and ${\mathbb{h}}(t \mid 0)$. Then the hazards follow an [additive hazards model](#def-additive-haz) whose [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of $x$ is the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) the two hazards:
+>
+> $${\mathbb{h}}(t \mid x) = {\mathbb{h}}(t \mid 0) + x\cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+> \tag{1.5}$$
+
+> **NOTE:**
+>
+> *Proof*. We check the two groups separately.
+>
+> - **If** $x= 0$: the right side of [Equation 1.5](#eq-additive-two-group) is the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of that group:
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t \mid 0) + 0 \cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+> &= {\mathbb{h}}(t \mid 0) + 0
+> && \text{(multiply by 0)}
+> \\
+> &= {\mathbb{h}}(t \mid 0)
+> && \text{(add 0)}
+> \end{aligned}
+> \tag{1.6}$$
+>
+> - **If** $x= 1$: the right side of [Equation 1.5](#eq-additive-two-group) is the hazard of that group:
+>
+> $$\begin{aligned}
+> {\mathbb{h}}(t \mid 0) + 1 \cdot\mathopen{}\left({\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)\right)\mathclose{}
+> &= {\mathbb{h}}(t \mid 0) + {\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)
+> \\ &\quad \text{(multiply by 1)}
+> \\
+> &= {\mathbb{h}}(t \mid 1) + {\mathbb{h}}(t \mid 0) - {\mathbb{h}}(t \mid 0)
+> \\ &\quad \text{(reorder)}
+> \\
+> &= {\mathbb{h}}(t \mid 1)
+> \\ &\quad \text{(the last two add to 0)}
+> \end{aligned}
+> \tag{1.7}$$
+>
+> [Equation 1.5](#eq-additive-two-group) is [Equation 1.1](#eq-additive-haz) with $\beta_0(t) = {\mathbb{h}}(t \mid 0)$ and $\beta_1(t) = {\mathbb{h}}(t \mid 1) - {\mathbb{h}}(t \mid 0)$.
+
+> **NOTE:**
+>
+> **Example 1.3 (Two hazards that cross)**
+>
+> Suppose that a surgery group has the constant [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $0.10$, and that an untreated group has the hazard $0.05 \cdot t$, with time $t$ in years. Let $x= 1$ for surgery. According to [Proposition 1.1](#prp-additive-two-group), the [additive hazards model](#def-additive-haz) for these hazards is:
+>
+> $${\mathbb{h}}(t \mid x) = 0.05 \cdot t + x\cdot\mathopen{}\left(0.10 - 0.05 \cdot t\right)\mathclose{}
+> \tag{1.8}$$
+>
+> - At year 1, the hazards are $0.10$ and $0.05$: surgery adds $0.05$.
+> - At year 4, the hazards are $0.10$ and $0.20$: surgery subtracts $0.10$.
+>
+> No [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with $x$ as its only [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) gives these hazards, because its [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is the same at every time. Here the hazard ratio is $0.10 / 0.05 = 2$ at year 1 and $0.10 / 0.20 = 0.5$ at year 4.
 
 # 2 Cumulative coefficients
 

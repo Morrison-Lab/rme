@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 4:37:28 (UTC)
+Last modified: 2026-12-31: 5:43:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3984,9 +3984,144 @@ This drug is still a possible choice for some patients. Another therapeutic choi
 
 #### Different intervals for the same patient are correlated.
 
-- Is the effective sample size 47 or 112? This difference might narrow [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) by as much as a factor of $\sqrt{112/47}=1.54$
+How much do the 112 recurrences of 47 patients tell us? If the later recurrences of a patient told us nothing new, the effective [number of events](https://morrison-lab.github.io/sds/data.html#def-count) would be 47 rather than 112. [Confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) that treat all 112 as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) would then be too narrow, by a factor of about $\sqrt{112/47} \approx 1.54$.
 
-- What happens if I have 5 treatment and 5 control values and want to do a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#sec-two-sample-t-test) and I then duplicate the 10 values as if the sample size was 20? This falsely narrows confidence intervals by a factor of $\sqrt{2}=1.41$.
+> **NOTE:**
+>
+> **Theorem 1.9 (Copying every row makes the standard errors too small by a factor of the square root of the number of copies)** Suppose that we fit a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) by [Breslow’s partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-ties). Let a second [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) hold $m$ copies of every row, and suppose that we fit the same model to it as if all its rows were [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then the [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ do not change. Let $s_j$ and $s_j^{(m)}$ be the [estimated standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\hat{\beta}_j$ in the two fits, computed from the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf). The second one is smaller by a factor of $\sqrt{m}$:
+>
+> $$s_j^{(m)} = \frac{s_j}{\sqrt{m}}
+> \tag{1.61}$$
+
+> **NOTE:**
+>
+> *Proof*. At each failure time $t_i$, the copied [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has $m d_i$ failures and the [risk-set score total](../chapters/fitting-proportional-hazards-models.llms.md#def-ph-risk-set-score) $m S_i$. Each subject in the set of failures $D_i$ appears $m$ times.
+>
+> First, we write the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the copied data set, which is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [Breslow’s partial likelihood](../chapters/fitting-proportional-hazards-models.llms.md#def-breslow-ties):
+>
+> $$\begin{aligned}
+> \ell^{(m)}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^{K} \frac{{\mathopen{}\left(\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right)\mathclose{}}^m}{{\mathopen{}\left(m S_i\right)\mathclose{}}^{m d_i}}\right\}\mathclose{}}
+> \\ &\quad \text{(copied failures and totals)}
+> \\ &= \sum_{i=1}^{K} {\operatorname{log}\mathopen{}\left\{\frac{{\mathopen{}\left(\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right)\mathclose{}}^m}{{\mathopen{}\left(m S_i\right)\mathclose{}}^{m d_i}}\right\}\mathclose{}}
+> \\ &\quad \text{(log of a product)}
+> \\ &= {\sum_{i=1}^{K} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{\mathopen{}\left(\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right)\mathclose{}}^m\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{\mathopen{}\left(m S_i\right)\mathclose{}}^{m d_i}\right\}\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(log of a fraction)}
+> \\ &= {\sum_{i=1}^{K} \mathopen{}\left(m {\operatorname{log}\mathopen{}\left\{\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - m d_i {\operatorname{log}\mathopen{}\left\{m S_i\right\}\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(log of a power)}
+> \\ &= {\sum_{i=1}^{K} \mathopen{}\left(m {\operatorname{log}\mathopen{}\left\{\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - m d_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{S_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}}\right)\mathclose{}\right)\mathclose{}}
+> \\ &\quad \text{(log of a product)}
+> \\ &= {\sum_{i=1}^{K} \mathopen{}\left(m {\operatorname{log}\mathopen{}\left\{\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - m d_i {\operatorname{log}\mathopen{}\left\{S_i\right\}\mathclose{}} - m d_i {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}}\right)\mathclose{}}
+> \\ &\quad \text{(distribute)}
+> \\ &= {\sum_{i=1}^{K} \mathopen{}\left(m {\operatorname{log}\mathopen{}\left\{\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - m d_i {\operatorname{log}\mathopen{}\left\{S_i\right\}\mathclose{}}\right)\mathclose{}} - \sum_{i=1}^{K} m d_i {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}}
+> \\ &\quad \text{(split the sum)}
+> \\ &= m {\sum_{i=1}^{K} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{\prod_{j \in D_i} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - d_i {\operatorname{log}\mathopen{}\left\{S_i\right\}\mathclose{}}\right)\mathclose{}} - m {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}} \sum_{i=1}^{K} d_i
+> \\ &\quad \text{(factor out constants)}
+> \\ &= m \, \ell^{(1)}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - m {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}} \sum_{i=1}^{K} d_i
+> \\ &\quad \text{(the case } m = 1 \text{)}
+> \end{aligned}
+> \tag{1.62}$$
+>
+> The last term does not contain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and $m$ is positive. Both log-likelihoods are therefore largest at the same $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$.
+>
+> Next, we take minus the [second derivatives](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of [Equation 1.62](#eq-copied-rows-loglik) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. They give the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) of the copied data set:
+>
+> $$I^{(m)} = m \, I^{(1)}
+> \tag{1.63}$$
+>
+> Finally, we [invert](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) both sides:
+>
+> $${\mathopen{}\left(I^{(m)}\right)\mathclose{}}^{-1} = \frac{1}{m} {\mathopen{}\left(I^{(1)}\right)\mathclose{}}^{-1}
+> \tag{1.64}$$
+>
+> The [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) are the [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) of these [inverses](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse):
+>
+> $${\mathopen{}\left(s_j^{(m)}\right)\mathclose{}}^2 = \frac{s_j^2}{m}
+> \tag{1.65}$$
+>
+> Taking [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) gives [Equation 1.61](#eq-copied-rows).
+
+> **NOTE:**
+>
+> **Example 1.23 (Entering every leukemia patient twice)**
+>
+> [Table 1.14](#tbl-copied-rows) shows two fits of a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) to the `anderson` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set): one with a single row for each patient, and one with every row entered twice.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > once <- dplyr::mutate(anderson, patient = dplyr::row_number())
+> > twice <- dplyr::bind_rows(once, once)
+> >
+> > fit_rows <- function(data) {
+> >   fit <- survival::coxph(
+> >     survival::Surv(survt, status == "relapse") ~ rx,
+> >     data = data,
+> >     cluster = patient,
+> >     ties = "breslow"
+> >   )
+> >   stopifnot(fit$iter < survival::coxph.control()$iter.max)
+> >   broom::tidy(fit)
+> > }
+> >
+> > copied_rows <- list(Once = once, Twice = twice) |>
+> >   purrr::map(fit_rows) |>
+> >   dplyr::bind_rows(.id = "rows") |>
+> >   dplyr::select(rows, estimate, std.error, robust.se)
+> >
+> > usual_ratio <- copied_rows$std.error[1] / copied_rows$std.error[2]
+> > robust_ratio <- copied_rows$robust.se[1] / copied_rows$robust.se[2]
+> > stopifnot(abs(usual_ratio - sqrt(2)) < 1e-6)
+> > stopifnot(abs(robust_ratio - 1) < 1e-6)
+> >
+> > copied_names <- c(
+> >   "Rows entered", "Coefficient", "Usual standard error",
+> >   "Robust standard error"
+> > )
+> > three_places <- list(nsmall = 3)
+> > copied_rows |>
+> >   knitr::kable(col.names = copied_names, digits = 3, format.args = three_places)
+> > ```
+> >
+> > | Rows entered | Coefficient | Usual standard error | Robust standard error |
+> > |:-------------|------------:|---------------------:|----------------------:|
+> > | Once         |      -1.509 |                0.410 |                 0.367 |
+> > | Twice        |      -1.509 |                0.290 |                 0.367 |
+> >
+> > Table 1.14: [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with every row entered once or twice.
+>
+> As [Theorem 1.9](#thm-copied-rows) says, the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) is the same in both fits, and the usual [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) in the second fit is smaller by a factor of $\sqrt{2} \approx 1.41$. The [robust standard error](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) groups the rows of each patient, and the copies do not change it.
+
+> **NOTE:**
+>
+> **Exercise 1.1 (Copying the values of a t-test)** A study has 5 [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) values and 5 [control](../chapters/binary-outcome-associations.llms.md#def-control-group) values. Someone enters each of the 10 values twice, and does a [pooled two-sample t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-pooled-t-test) as if the [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) were 20.
+>
+> Find the factor by which the copies shrink the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of the [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean).
+
+> **NOTE:**
+>
+> *Solution 1.1* (Copying the values of a t-test).
+>
+> Copying the values does not change the two [means](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean). Let $\operatorname{RSS}$ be the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of the 10 values. The 20 values have $2 \operatorname{RSS}$, with $20 - 2 = 18$ [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) in place of $10 - 2 = 8$. The [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is:
+>
+> $$\begin{aligned}
+> \frac{\frac{\operatorname{RSS}}{8} \mathopen{}\left(\frac{1}{5} + \frac{1}{5}\right)\mathclose{}}{\frac{2 \operatorname{RSS}}{18} \mathopen{}\left(\frac{1}{10} + \frac{1}{10}\right)\mathclose{}}
+> &= \frac{\frac{\operatorname{RSS}}{8} \cdot \frac{2}{5}}{\frac{2 \operatorname{RSS}}{18} \cdot \frac{1}{5}}
+> \\ &\quad \text{(add the fractions)}
+> \\ &= \frac{\frac{2}{8}}{\frac{2}{18}}
+> \\ &\quad \text{(divide by } \operatorname{RSS}/ 5 \text{)}
+> \\ &= \frac{\frac{1}{8}}{\frac{1}{18}}
+> \\ &\quad \text{(divide by 2)}
+> \\ &= \frac{18}{8}
+> \\ &\quad \text{(multiply by 18)}
+> \end{aligned}
+> \tag{1.66}$$
+>
+> The standard error is smaller by a factor of $\sqrt{18 / 8} = 1.5$. This factor is larger than $\sqrt{2} \approx 1.41$, because the copies also add 10 degrees of freedom that the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) do not have. The [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) shrinks even more, because the [t distribution](https://morrison-lab.github.io/sds/inference.html#def-t-dist) with 18 degrees of freedom has a smaller [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) than the one with 8.
+
+#### Fitting the model to the bladder cancer data
 
 The code reads the copy of the bladder cancer [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) that comes with the [`rme` package](https://github.com/Morrison-Lab/rme).
 
@@ -4269,11 +4404,81 @@ We record two variables for each participant: the time when [follow-up](https://
 >
 > It is the short-term [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) at which participants experience the onset of the $k$-th event among those who have not yet experienced the event of interest or a competing event prior to time $t$.
 
+> **NOTE:**
+>
+> **Theorem 2.1 (The hazard is the sum of the cause-specific hazards)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let ${\mathbb{h}}(t)$ be the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of the time $T$ of the first event of any type. At every time $t$, the hazard is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [cause-specific hazards](#def-cause-specific-hazard) ${\mathbb{h}}_k(t)$:
+>
+> $${\mathbb{h}}(t) = \sum_{k=1}^{K} {\mathbb{h}}_k(t)
+> \tag{2.3}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \sum_{k=1}^{K} {\mathbb{h}}_k(t)
+> &= \sum_{k=1}^{K} {{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k \mid T \ge t\right)\mathclose{}}}
+> \\ &\quad \text{(definition of the cause-specific hazard)}
+> \\ &= {{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}
+> \\ &\quad \text{(each event has exactly one type)}
+> \\ &= {\mathbb{h}}(t)
+> \\ &\quad \text{(definition of the hazard)}
+> \end{aligned}
+> \tag{2.4}$$
+
+> **NOTE:**
+>
+> **Example 2.2 (Rates of fracture and death in the MrOS study)**
+>
+> The [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of the Osteoporotic Fractures in Men (MrOS) study record how long each man was followed, and whether a fracture or death without a fracture ended that time [\[12, p. 240\]](#ref-vittinghoff2e). The men were followed for 30,483 [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) in all. In that time, 531 men had a fracture, and 657 men died without a fracture. If each [cause-specific hazard](#def-cause-specific-hazard) is constant, then its [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) divided by the person-years:
+>
+> - $\hat{{\mathbb{h}}}_1 = 17.4$ fractures per 1,000 person-years;
+> - $\hat{{\mathbb{h}}}_2 = 21.6$ deaths per 1,000 person-years.
+>
+> According to [Theorem 2.1](#thm-cause-hazard-sum), the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of either one is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), 39.0 per 1,000 person-years.
+
+> **NOTE:**
+>
+> **Proposition 2.1 (Each type’s share of the hazard is its probability for an event at that time)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let $T$ be the time of the first event of any type, with [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}(t)$. At a time $t$ when that hazard is positive (${\mathbb{h}}(t) > 0$), the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) that an event at time $t$ has type $k$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the [cause-specific hazard](#def-cause-specific-hazard) to the hazard:
+>
+> $${{\Pr\mathopen{}\left(\text{the event has type } k \mid T = t\right)\mathclose{}}} = \frac{{\mathbb{h}}_k(t)}{{\mathbb{h}}(t)}
+> \tag{2.5}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(\text{the event has type } k \mid T = t\right)\mathclose{}}}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= \frac{{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k\right)\mathclose{}} / {\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}{{\mathbb{p}\mathopen{}\left(T = t\right)\mathclose{}} / {\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
+> \\ &\quad \text{(divide both parts by the same number)}
+> \\ &= \frac{{{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k \mid T \ge t\right)\mathclose{}}}}{{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t\right)\mathclose{}}}}
+> \\ &\quad \text{(} T = t \text{ gives } T \ge t \text{)}
+> \\ &= \frac{{\mathbb{h}}_k(t)}{{\mathbb{h}}(t)}
+> \\ &\quad \text{(definitions of the two hazards)}
+> \end{aligned}
+> \tag{2.6}$$
+
+> **NOTE:**
+>
+> **Example 2.3 (The share of fractures among the events in the MrOS study)**
+>
+> In [Example 2.2](#exm-cause-hazard-sum), both [cause-specific hazards](#def-cause-specific-hazard) are constant. The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) is a fracture is then the same at every time:
+>
+> $$\begin{aligned}
+> \frac{\hat{{\mathbb{h}}}_1}{\hat{{\mathbb{h}}}}
+> &= \frac{17.4}{39.0}
+> && \text{(substitute the estimates)}
+> \\ &\approx 0.45
+> && \text{(divide)}
+> \end{aligned}
+> \tag{2.7}$$
+>
+> It is also the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of fractures among the events of the study, because the [person-years](https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years) divide out: 531 of 1,188.
+
 **Key properties:**
 
 - The numerator counts only events of type $k$
 - The denominator includes all participants who could have developed the event by time $t$
-- Reduces to the ordinary [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) when there is only one failure type
+- Reduces to the ordinary [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) when there is only one failure type, as [Theorem 2.1](#thm-cause-hazard-sum) shows with $K = 1$
 
 **Estimation:**
 
@@ -4293,7 +4498,7 @@ You can then examine [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictor
 >
 > Let $T$ be the time of a participant’s first event of any type. The **cumulative incidence function** (CIF) for event type $k$, denoted ${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}$, is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the first event happens by time $t$ and has type $k$ [\[4, p. 52\]](#ref-klein2003survival):
 >
-> $${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{2.3}$$
+> $${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{2.8}$$
 
 The cumulative incidence function:
 
@@ -4314,7 +4519,7 @@ In the MrOS study, at 5 years of follow-up:
 The cumulative incidence at time $t$ is calculated as:
 
 $${{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}} = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \cdot\frac{d_{ki}}{n_i}
-\tag{2.4}$$
+\tag{2.9}$$
 
 where:
 
@@ -4372,10 +4577,10 @@ In [Figure 2.1](#fig-mros-cif), the [estimates](https://morrison-lab.github.io/
 
 > **NOTE:**
 >
-> **Theorem 2.1 (Cumulative incidences add up to the probability of any event)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let $\mathbb{S}(t)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a participant is still event-free after time $t$. The [cumulative incidences](#def-cumulative-incidence) of all the types add up to the probability of an event of any type by time $t$:
+> **Theorem 2.2 (Cumulative incidences add up to the probability of any event)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let $\mathbb{S}(t)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a participant is still event-free after time $t$. The [cumulative incidences](#def-cumulative-incidence) of all the types add up to the probability of an event of any type by time $t$:
 >
 > $$\sum_{k=1}^{K} {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)
-> \tag{2.5}$$
+> \tag{2.10}$$
 
 > **NOTE:**
 >
@@ -4395,13 +4600,13 @@ In [Figure 2.1](#fig-mros-cif), the [estimates](https://morrison-lab.github.io/
 > &= 1 - \mathbb{S}(t)
 > && \text{(definition of } \mathbb{S}\text{)}
 > \end{aligned}
-> \tag{2.6}$$
+> \tag{2.11}$$
 
 > **NOTE:**
 >
-> **Example 2.2 (Fractures and deaths in the MrOS study)**
+> **Example 2.4 (Fractures and deaths in the MrOS study)**
 >
-> At 5 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) is 8% for fracture and 9.3% for death without fracture. [Theorem 2.1](#thm-cif-sum) says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of either one by 5 years is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), estimated here as 17.3%. The other 82.7% of men are estimated to be alive without a fracture at 5 years.
+> At 5 years of [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) is 8% for fracture and 9.3% for death without fracture. [Theorem 2.2](#thm-cif-sum) says that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of either one by 5 years is their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), estimated here as 17.3%. The other 82.7% of men are estimated to be alive without a fracture at 5 years.
 
 ### 2.4.2 Naive vs. Proper Cumulative Incidence
 
@@ -4409,12 +4614,12 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 
 > **NOTE:**
 >
-> **Theorem 2.2 (The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has exactly one type. Let $t_1, t_2, \dots$ be the times of the events of any type, in increasing order. Several events, of the same type or of different types, can share a time. At each time $t_i$, let $n_i$ be the [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk), let $d_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) of any type, and let $d_{ki}$ be the number of events of type $k$. Let $\mathop{\hat{\mathbb{S}}}\nolimits_k(t)$ be the [Kaplan-Meier estimate](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) that treats every event of another type as [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
+> **Theorem 2.3 (The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) in the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) has exactly one type. Let $t_1, t_2, \dots$ be the times of the events of any type, in increasing order. Several events, of the same type or of different types, can share a time. At each time $t_i$, let $n_i$ be the [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk), let $d_i$ be the [number of events](https://morrison-lab.github.io/sds/data.html#def-count) of any type, and let $d_{ki}$ be the number of events of type $k$. Let $\mathop{\hat{\mathbb{S}}}\nolimits_k(t)$ be the [Kaplan-Meier estimate](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) that treats every event of another type as [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
 >
-> At every time $t$, the naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t)$ is at least as large as the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) ${{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}$ in [Equation 2.4](#eq-cumulative-incidence-est):
+> At every time $t$, the naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t)$ is at least as large as the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) ${{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}$ in [Equation 2.9](#eq-cumulative-incidence-est):
 >
 > $$1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t) \ge {{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}
-> \tag{2.7}$$
+> \tag{2.12}$$
 
 > **NOTE:**
 >
@@ -4431,7 +4636,7 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > &= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}
 > && \text{(every type counts)}
 > \end{aligned}
-> \tag{2.8}$$
+> \tag{2.13}$$
 >
 > *The drop at one time.* Let $t_0 = 0$, where both estimates are 1. From $t_{i-1}$ to $t_i$, the estimate $\mathop{\hat{\mathbb{S}}}\nolimits_k$ decreases by:
 >
@@ -4444,7 +4649,7 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > \\ &= \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) \cdot\frac{d_{ki}}{n_i}
 > \\ &\quad \text{(cancel)}
 > \end{aligned}
-> \tag{2.9}$$
+> \tag{2.14}$$
 >
 > *The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the drops.* Adding the drops up to time $t$ gives the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) decrease from 1:
 >
@@ -4462,11 +4667,11 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > &= {{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}
 > && \text{(estimated cumulative incidence)}
 > \end{aligned}
-> \tag{2.10}$$
+> \tag{2.15}$$
 
 > **NOTE:**
 >
-> **Example 2.3 (The naive estimate of fracture risk in the MrOS study)** [Figure 2.2](#fig-mros-cif-vs-naive) compares the naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for fracture, which treats deaths as [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence).
+> **Example 2.5 (The naive estimate of fracture risk in the MrOS study)** [Figure 2.2](#fig-mros-cif-vs-naive) compares the naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for fracture, which treats deaths as [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), with the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence).
 >
 > > **NOTE:**
 > >
@@ -4506,20 +4711,20 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > >
 > > Figure 2.2: The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence). Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
-> At 5 years, the naive estimate is 8.4%, and the estimated cumulative incidence is 8.0%. The naive estimate is the larger one, as [Theorem 2.2](#thm-naive-km-cif) states.
+> At 5 years, the naive estimate is 8.4%, and the estimated cumulative incidence is 8.0%. The naive estimate is the larger one, as [Theorem 2.3](#thm-naive-km-cif) states.
 
 > **NOTE:**
 >
-> **Theorem 2.3 (The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let the time $T$ of the first event be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Let ${\mathbb{H}}_k(t)$ be the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [cause-specific hazard](#def-cause-specific-hazard) ${\mathbb{h}}_k(u)$ from time 0 to time $t$.
+> **Theorem 2.4 (The risk computed from one cause-specific hazard alone is at least as large as the cumulative incidence)** Suppose that each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one of the types $1$ to $K$. Let the time $T$ of the first event be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Let ${\mathbb{H}}_k(t)$ be the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [cause-specific hazard](#def-cause-specific-hazard) ${\mathbb{h}}_k(u)$ from time 0 to time $t$.
 >
 > At every time $t$, the [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) $1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}}$ is at least as large as the [cumulative incidence](#def-cumulative-incidence) ${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}$:
 >
 > $$1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}} \ge {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}
-> \tag{2.11}$$
+> \tag{2.16}$$
 
 > **NOTE:**
 >
-> *Proof*. Since each [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) has exactly one type, the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of an event of any type is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [cause-specific hazards](#def-cause-specific-hazard). None of them is negative, so the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(u)$ of an event of any type is at least ${\mathbb{H}}_k(u)$. The [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) then has an upper limit:
+> *Proof*. According to [Theorem 2.1](#thm-cause-hazard-sum), the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of an event of any type is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [cause-specific hazards](#def-cause-specific-hazard). None of them is negative, so the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(u)$ of an event of any type is at least ${\mathbb{H}}_k(u)$. The [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) then has an upper limit:
 >
 > $$\begin{aligned}
 > \mathbb{S}(u)
@@ -4529,7 +4734,7 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > &\le {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(u)\right\}\mathclose{}}
 > && \text{(} {\mathbb{H}}(u) \ge {\mathbb{H}}_k(u) \text{)}
 > \end{aligned}
-> \tag{2.12}$$
+> \tag{2.17}$$
 >
 > A first event of type $k$ at time $u$ needs event-free [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) up to $u$, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathbb{S}(u)$. [Equation 2.2](#eq-cause-specific-hazard) gives the [rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) of type-$k$ events among the people who are still event-free then. The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of a first event of type $k$ at time $u$ is therefore ${\mathbb{h}}_k(u) \cdot\mathbb{S}(u)$:
 >
@@ -4547,11 +4752,11 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > &= 1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}}
 > && \text{(} {\mathbb{H}}_k(0) = 0 \text{)}
 > \end{aligned}
-> \tag{2.13}$$
+> \tag{2.18}$$
 
 > **NOTE:**
 >
-> **Example 2.4 (Two constant cause-specific hazards)**
+> **Example 2.6 (Two constant cause-specific hazards)**
 >
 > Suppose that the [cause-specific hazards](#def-cause-specific-hazard) are constant: 0.02 per year for fracture and 0.05 per year for death without fracture. The 10-year [cumulative incidence](#def-cumulative-incidence) of fracture is:
 >
@@ -4564,9 +4769,9 @@ A naive approach treats competing events as censored and uses the standard [Kapl
 > \\ &\approx 0.144
 > \\ &\quad \text{(evaluate)}
 > \end{aligned}
-> \tag{2.14}$$
+> \tag{2.19}$$
 >
-> The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) from the fracture [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) alone is $1 - {\operatorname{exp}\mathopen{}\left\{-0.2\right\}\mathclose{}} \approx 0.181$. It is larger, as [Theorem 2.3](#thm-naive-cause-risk) states: it includes fractures that would have come after a death.
+> The [risk](../chapters/binary-outcome-associations.llms.md#def-risk-epi) from the fracture [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) alone is $1 - {\operatorname{exp}\mathopen{}\left\{-0.2\right\}\mathclose{}} \approx 0.181$. It is larger, as [Theorem 2.4](#thm-naive-cause-risk) states: it includes fractures that would have come after a death.
 
 In [Figure 2.2](#fig-mros-cif-vs-naive), the naive KM curve overestimates the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of fracture because it imagines a hypothetical world without competing mortality. The proper CIF curve represents the actual clinical probability of experiencing a fracture.
 
@@ -4600,13 +4805,13 @@ An alternative approach directly models the [cumulative incidence function](#def
 > Let $T$ be the time of a participant’s first event of any type. Let $T_k^*$ equal $T$ if that event has type $k$, and $\infty$ if it has any other type. The **subdistribution hazard** for event type $k$, denoted ${{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}$, is the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $T_k^*$ [\[15\]](#ref-fine1999proportional), [\[16\]](#ref-wiktionary_subdistribution), [\[17\]](#ref-wiktionary_hazard):
 >
 > $${{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
-> \tag{2.15}$$
+> \tag{2.20}$$
 >
 > Its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) includes the participants who haven’t had an event before time $t$, and also those who have already had a [competing event](#def-competing-risks).
 
 > **NOTE:**
 >
-> **Example 2.5 (Two hazards of fracture among 10 men)**
+> **Example 2.7 (Two hazards of fracture among 10 men)**
 >
 > Show R code
 >
@@ -4624,10 +4829,10 @@ An alternative approach directly models the [cumulative incidence function](#def
 
 > **NOTE:**
 >
-> **Theorem 2.4 (The subdistribution hazard determines the cumulative incidence)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Then at every time $t$ when some people haven’t had an event of type $k$ (${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} < 1$), the [cumulative incidence](#def-cumulative-incidence) of event type $k$ depends only on the [subdistribution hazard](#def-subdist-hazard) for type $k$ [\[15\]](#ref-fine1999proportional):
+> **Theorem 2.5 (The subdistribution hazard determines the cumulative incidence)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) and positive. Then at every time $t$ when some people haven’t had an event of type $k$ (${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} < 1$), the [cumulative incidence](#def-cumulative-incidence) of event type $k$ depends only on the [subdistribution hazard](#def-subdist-hazard) for type $k$ [\[15\]](#ref-fine1999proportional):
 >
 > $${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
-> \tag{2.16}$$
+> \tag{2.21}$$
 
 > **NOTE:**
 >
@@ -4641,7 +4846,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -\frac{d }{d u} {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}\right\}\mathclose{}}
 > && \text{(chain rule)}
 > \end{aligned}
-> \tag{2.17}$$
+> \tag{2.22}$$
 >
 > Now [integrate](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) from 0 to $t$:
 >
@@ -4659,7 +4864,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= -{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
 > && ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
 > \end{aligned}
-> \tag{2.18}$$
+> \tag{2.23}$$
 >
 > Finally, solve for ${{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}$:
 >
@@ -4673,11 +4878,11 @@ An alternative approach directly models the [cumulative incidence function](#def
 > {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
 > && \text{(rearrange)}
 > \end{aligned}
-> \tag{2.19}$$
+> \tag{2.24}$$
 
 > **NOTE:**
 >
-> **Example 2.6 (The average subdistribution hazard of fracture in the MrOS study)**
+> **Example 2.8 (The average subdistribution hazard of fracture in the MrOS study)**
 >
 > Show R code
 >
@@ -4686,16 +4891,16 @@ An alternative approach directly models the [cumulative incidence function](#def
 > average_subdist <- -log(1 - fracture_pct / 100) / 5
 > ```
 >
-> At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of fracture is 8%. By [Theorem 2.4](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
+> At 5 years, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative incidence](#def-cumulative-incidence) of fracture is 8%. By [Theorem 2.5](#thm-subdist-cif), the average [subdistribution hazard](#def-subdist-hazard) over those 5 years is $-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167$ per year.
 >
-> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 2.16](#eq-subdist-cif) would give the naive curve in [Figure 2.2](#fig-mros-cif-vs-naive), which is too high.
+> Putting the [cause-specific hazard](#def-cause-specific-hazard) in place of the subdistribution hazard in [Equation 2.21](#eq-subdist-cif) would give the naive curve in [Figure 2.2](#fig-mros-cif-vs-naive), which is too high.
 
 > **NOTE:**
 >
-> **Theorem 2.5 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), with [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$. At every time $t$ when some people are still event-free ($\mathbb{S}(t) > 0$), the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by:
+> **Theorem 2.6 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)** Let the first event time $T$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), with [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$. At every time $t$ when some people are still event-free ($\mathbb{S}(t) > 0$), the [subdistribution hazard](#def-subdist-hazard) and the [cause-specific hazard](#def-cause-specific-hazard) for event type $k$ are related by:
 >
 > $${{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} = {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
-> \tag{2.20}$$
+> \tag{2.25}$$
 >
 > The [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is the share who are event-free, among everyone who hasn’t had an event of type $k$. It is at most 1.
 
@@ -4720,9 +4925,9 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot\mathbb{S}(t)
 > && (T \text{ is continuous})
 > \end{aligned}
-> \tag{2.21}$$
+> \tag{2.26}$$
 >
-> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 2.17](#eq-subdist-log-deriv):
+> Then divide by the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of $T_k^*$, as in [Equation 2.22](#eq-subdist-log-deriv):
 >
 > $$\begin{aligned}
 > {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}
@@ -4735,15 +4940,15 @@ An alternative approach directly models the [cumulative incidence function](#def
 > &= {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
 > && \text{(regroup)}
 > \end{aligned}
-> \tag{2.22}$$
+> \tag{2.27}$$
 >
 > The people who are event-free are among those who haven’t had an event of type $k$. So the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) of the last [fraction](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) is at most its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator), and the fraction is at most 1.
 
 > **NOTE:**
 >
-> **Example 2.7 (The 10 men again)**
+> **Example 2.9 (The 10 men again)**
 >
-> In [Example 2.5](#exm-subdist-hazard), 8 of the 10 men are event-free at the start of year 2, and nobody has had a fracture yet. Treat each year’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) as constant. The share changes a little during the year, so use its value at the start. The share in [Theorem 2.5](#thm-subdist-cause) is $8/10 = 0.8$. The [cause-specific hazard](#def-cause-specific-hazard) times this share is the [subdistribution hazard](#def-subdist-hazard): $0.125 \times 0.8 = 0.1$ per year.
+> In [Example 2.7](#exm-subdist-hazard), 8 of the 10 men are event-free at the start of year 2, and nobody has had a fracture yet. Treat each year’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) as constant. The share changes a little during the year, so use its value at the start. The share in [Theorem 2.6](#thm-subdist-cause) is $8/10 = 0.8$. The [cause-specific hazard](#def-cause-specific-hazard) times this share is the [subdistribution hazard](#def-subdist-hazard): $0.125 \times 0.8 = 0.1$ per year.
 
 > **NOTE:**
 >
@@ -4752,7 +4957,7 @@ An alternative approach directly models the [cumulative incidence function](#def
 > The **Fine-Gray model**, also called the **proportional subdistribution hazards model**, for event type $k$ is a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the [subdistribution hazard](#def-subdist-hazard) [\[15\]](#ref-fine1999proportional), [\[16\]](#ref-wiktionary_subdistribution), [\[18\]](#ref-wiktionary_model), [\[19\]](#ref-wiktionary_proportional), [\[20\]](#ref-wiktionary_hazards):
 >
 > $${{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> \tag{2.23}$$
+> \tag{2.28}$$
 >
 > Here ${{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}}$ is the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) subdistribution hazard. As in a Cox model, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of two people’s subdistribution hazards doesn’t change over time.
 
@@ -4764,7 +4969,7 @@ The Fine-Gray model:
 
 > **NOTE:**
 >
-> **Example 2.8 (Low bone density, fracture, and death in the MrOS study)**
+> **Example 2.10 (Low bone density, fracture, and death in the MrOS study)**
 >
 > Show R code
 >
@@ -4861,16 +5066,16 @@ The Fine-Gray model:
 
 > **NOTE:**
 >
-> **Corollary 2.1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)** This result follows from [Theorem 2.4](#thm-subdist-cif), and needs the same conditions. In the [Fine-Gray model](#def-fine-gray), let ${{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then for every [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> **Corollary 2.1 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)** This result follows from [Theorem 2.5](#thm-subdist-cif), and needs the same conditions. In the [Fine-Gray model](#def-fine-gray), let ${{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$ be the [cumulative incidence](#def-cumulative-incidence) for someone with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then for every [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 1 - \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-> \tag{2.24}$$
+> \tag{2.29}$$
 >
 > Someone whose [subdistribution hazard](#def-subdist-hazard) is above the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard) has a cumulative incidence of at least ${{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$ at every time, and someone whose subdistribution hazard is below it has one of at most ${{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 2.4](#thm-subdist-cif) to people with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> *Proof*. Apply [Theorem 2.5](#thm-subdist-cif) to people with [covariate vector](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $$\begin{aligned}
 > 1 - {{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -4889,13 +5094,13 @@ The Fine-Gray model:
 > &= \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 > \\ &\quad \text{(the same theorem, for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 > \end{aligned}
-> \tag{2.25}$$
+> \tag{2.30}$$
 >
-> Subtract both sides from 1 to get [Equation 2.24](#eq-fine-gray-cif). Because $1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes ${{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ no smaller. A power below 1 does the opposite.
+> Subtract both sides from 1 to get [Equation 2.29](#eq-fine-gray-cif). Because $1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}$ is at most 1, raising it to a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) above 1 makes it no larger, and so makes ${{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ no smaller. A power below 1 does the opposite.
 
 > **NOTE:**
 >
-> **Example 2.9 (The model’s 5-year fracture incidence for men with low bone density)**
+> **Example 2.11 (The model’s 5-year fracture incidence for men with low bone density)**
 >
 > Show R code
 >
@@ -4910,7 +5115,7 @@ The Fine-Gray model:
 > stopifnot(low_cif / base_cif < fracture_ratio)
 > ```
 >
-> In [Example 2.8](#exm-fine-gray-mros), the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of fracture of 0.055, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [subdistribution hazards](#def-subdist-hazard) is 2.53. By [Corollary 2.1](#cor-fine-gray-cif), the men with low bone density have
+> In [Example 2.10](#exm-fine-gray-mros), the [Fine-Gray model](#def-fine-gray) gives the other men a 5-year [cumulative incidence](#def-cumulative-incidence) of fracture of 0.055, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [subdistribution hazards](#def-subdist-hazard) is 2.53. By [Corollary 2.1](#cor-fine-gray-cif), the men with low bone density have
 >
 > $$\begin{aligned}
 > {{\mathbb{F}_{1}}\mathopen{}\left(5\right)\mathclose{}}
@@ -4926,13 +5131,13 @@ The Fine-Gray model:
 > &= 0.133
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.31}$$
 >
 > The [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio) at 5 years is then 2.42, which is a little below the ratio of subdistribution hazards.
 
 > **NOTE:**
 >
-> **Example 2.10 (Fractures pull the subdistribution ratio for death toward 1)**
+> **Example 2.12 (Fractures pull the subdistribution ratio for death toward 1)**
 >
 > Show R code
 >
@@ -4952,7 +5157,7 @@ The Fine-Gray model:
 > share_other <- shares$share[shares$group == bmd_names[1]]
 > ```
 >
-> In [Example 2.8](#exm-fine-gray-mros), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for death without fracture is closer to 1 for the [subdistribution hazard](#def-subdist-hazard) than for the [cause-specific hazard](#def-cause-specific-hazard). [Theorem 2.5](#thm-subdist-cause) shows why. The subdistribution hazard of death is the cause-specific hazard times a share: the event-free men, among all the men who haven’t died without a fracture. At 5 years, this share is:
+> In [Example 2.10](#exm-fine-gray-mros), the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) for death without fracture is closer to 1 for the [subdistribution hazard](#def-subdist-hazard) than for the [cause-specific hazard](#def-cause-specific-hazard). [Theorem 2.6](#thm-subdist-cause) shows why. The subdistribution hazard of death is the cause-specific hazard times a share: the event-free men, among all the men who haven’t died without a fracture. At 5 years, this share is:
 >
 > - 0.855 for the men with low bone density;
 > - 0.938 for the other men.
@@ -4966,7 +5171,7 @@ The Fine-Gray model:
 > - *To study causes, model the [cause-specific hazards](#def-cause-specific-hazard).* They describe the people who can still have the event, and may suit questions of etiology better [\[21\]](#ref-austin2016introduction).
 > - *To predict, or to describe who will have the event, model the [cumulative incidence](#def-cumulative-incidence).* The [Fine-Gray model](#def-fine-gray) is recommended for these questions [\[21\]](#ref-austin2016introduction).
 > - *Don’t read a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of [subdistribution hazards](#def-subdist-hazard) as a [risk ratio](https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio).* By [Corollary 2.1](#cor-fine-gray-cif), it gives the direction of the change in cumulative incidence. The size of that change also depends on the [baseline](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
-> - *If one kind of [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is constant over time, the other usually isn’t.* By [Theorem 2.5](#thm-subdist-cause), the two [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) differ by a share that changes over time, and usually by different amounts in different groups.
+> - *If one kind of [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is constant over time, the other usually isn’t.* By [Theorem 2.6](#thm-subdist-cause), the two [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) differ by a share that changes over time, and usually by different amounts in different groups.
 >
 > In either case, fit a model for each event type. A [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) can change one cumulative incidence through its effect on the other event, so explaining a change takes a cause-specific model for every event type. A second Fine-Gray model shows what happens to the incidence of the other event.
 

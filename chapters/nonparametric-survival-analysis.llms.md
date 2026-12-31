@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 4:37:28 (UTC)
+Last modified: 2026-12-31: 5:43:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2124,13 +2124,143 @@ In practice we don’t compute this by hand — every standard survival package 
 
 ## 3.5 Approximate (Pearson-style) statistic
 
-When only $(O_g, E_g)$ are available — e.g., from a printed summary — the variance–covariance matrix can be replaced by the diagonal $E_g$ entries to yield the classic Pearson-style approximation:
+Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary. Then the [variance–covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) can be replaced by a [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with the numbers $E_g$ on its diagonal, which gives the classic Pearson-style approximation.
 
-$$X^2 \;\approx\; \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}.$$
+> **NOTE:**
+>
+> **Definition 3.2 (Approximate log-rank statistic)**
+>
+> Let $O_g$ and $E_g$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [numbers of failures](https://morrison-lab.github.io/sds/data.html#def-count) in each of $G$ groups, as in [Section 3.1](#sec-logrank-notation). The **approximate log-rank statistic** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the groups of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) gap between $O_g$ and $E_g$, divided by $E_g$ [\[5, p. 71\]](#ref-kleinbaum2012survival):
+>
+> $$\chi^2_{\text{approx}} \stackrel{\text{def}}{=}\sum_{g=1}^{G} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \tag{3.11}$$
 
-This approximate statistic is what some textbooks call “the log-rank test”; it is approximately equal to the exact statistic.
+> **NOTE:**
+>
+> **Theorem 3.2 (With two groups, the approximate log-rank statistic is at most the log-rank statistic)** Suppose that there are two groups, and that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}$ of [Equation 3.3](#eq-logrank-var-2grp) is positive. Then the [approximate log-rank statistic](#def-approx-logrank) $\chi^2_{\text{approx}}$ is at most the [log-rank statistic](#def-logrank-test) $\chi^2_{\text{LR}}$:
+>
+> $$\chi^2_{\text{approx}} \le \chi^2_{\text{LR}}
+> \tag{3.12}$$
 
-[\[5, p. 70\]](#ref-kleinbaum2012survival) (approximate formula)
+> **NOTE:**
+>
+> *Proof*. Let $q_i \stackrel{\text{def}}{=}r_{1i}/r_i$ be the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the people [at risk](#def-number-at-risk) at time $t_i$ who are in group 1, and let $d \stackrel{\text{def}}{=}\sum_{i=1}^{k} d_i$ be the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [number of failures](https://morrison-lab.github.io/sds/data.html#def-count). According to [Equation 3.1](#eq-logrank-expected), $E_1 = \sum_{i=1}^{k} d_i q_i$. The two [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) numbers add up to $d$, so $E_2 = d - E_1$.
+>
+> First, we find an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). At a failure time with at least two people at risk, its term is:
+>
+> $$\begin{aligned}
+> \frac{r_{1i}\, r_{2i}\, d_i \mathopen{}\left(r_i - d_i\right)\mathclose{}}{r_i^2 \mathopen{}\left(r_i - 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> &= d_i \cdot\frac{r_{1i}}{r_i} \cdot\frac{r_{2i}}{r_i} \cdot\frac{r_i - d_i}{r_i - 1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(split the fraction)}
+> \\
+> &= d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} \cdot\frac{r_i - d_i}{r_i - 1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(definition of } q_i \text{)}
+> \\
+> &\le d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(} d_i \ge 1 \text{)}
+> \end{aligned}
+> \tag{3.13}$$
+>
+> At a failure time with one person at risk, $q_i$ is 0 or 1, so $d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{}$ is 0. We [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [Equation 3.13](#eq-approx-logrank-term) over the failure times:
+>
+> $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}} \le \sum_{i=1}^{k} d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \tag{3.14}$$
+>
+> Next, we use the fact that a sum of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is not negative:
+>
+> $$\begin{aligned}
+> 0
+> &\le \sum_{i=1}^{k} d_i {\mathopen{}\left(q_i - \frac{E_1}{d}\right)\mathclose{}}^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(no term is negative)}
+> \\
+> &= \sum_{i=1}^{k} d_i \mathopen{}\left(q_i^2 - 2 q_i \frac{E_1}{d} + \frac{E_1^2}{d^2}\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(expand the square)}
+> \\
+> &= \sum_{i=1}^{k} d_i q_i^2 - 2 \frac{E_1}{d} \sum_{i=1}^{k} d_i q_i + \frac{E_1^2}{d^2} \sum_{i=1}^{k} d_i % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(split the sum)}
+> \\
+> &= \sum_{i=1}^{k} d_i q_i^2 - 2 \frac{E_1^2}{d} + \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(substitute } E_1 \text{ and } d \text{)}
+> \\
+> &= \sum_{i=1}^{k} d_i q_i^2 - \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(add the last two terms)}
+> \end{aligned}
+> \tag{3.15}$$
+>
+> According to [Equation 3.15](#eq-approx-logrank-squares), $\sum_{i=1}^{k} d_i q_i^2$ is at least $E_1^2/d$. This fact gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for the right side of [Equation 3.14](#eq-approx-logrank-var-bound):
+>
+> $$\begin{aligned}
+> \sum_{i=1}^{k} d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> &= \sum_{i=1}^{k} d_i q_i - \sum_{i=1}^{k} d_i q_i^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(distribute)}
+> \\
+> &= E_1 - \sum_{i=1}^{k} d_i q_i^2 % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(substitute } E_1 \text{)}
+> \\
+> &\le E_1 - \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(result of the last display)}
+> \\
+> &= \frac{\mathopen{}\left(d - E_1\right)\mathclose{} E_1}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+> \\ &\quad \text{(factor out } E_1/d \text{)}
+> \\
+> &= \frac{E_1 E_2}{d}
+> \\ &\quad \text{(substitute } E_2 \text{)}
+> \end{aligned}
+> \tag{3.16}$$
+>
+> Finally, we compare the two [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic). The gaps in the two groups have the same square, because $O_2 - E_2 = -\mathopen{}\left(O_1 - E_1\right)\mathclose{}$. The variance estimate is positive, so $E_1 E_2$ is positive too:
+>
+> $$\begin{aligned}
+> \chi^2_{\text{approx}}
+> &= \frac{\mathopen{}\left(O_1 - E_1\right)\mathclose{}^2}{E_1} + \frac{\mathopen{}\left(O_1 - E_1\right)\mathclose{}^2}{E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \\ &\quad \text{(the gaps have the same square)}
+> \\
+> &= \mathopen{}\left(O_1 - E_1\right)\mathclose{}^2 \cdot\frac{E_2 + E_1}{E_1 E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \\ &\quad \text{(common denominator)}
+> \\
+> &= \mathopen{}\left(O_1 - E_1\right)\mathclose{}^2 \cdot\frac{d}{E_1 E_2} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \\ &\quad \text{(} E_1 + E_2 = d \text{)}
+> \\
+> &\le \frac{\mathopen{}\left(O_1 - E_1\right)\mathclose{}^2}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \\ &\quad \text{(the variance bounds)}
+> \\
+> &= \chi^2_{\text{LR}}
+> \\ &\quad \text{(log-rank statistic)}
+> \end{aligned}
+> \tag{3.17}$$
+
+> **NOTE:**
+>
+> **Example 3.2 (The approximate statistic for four participants)**
+>
+> [Example 3.1](#exm-logrank-test) has 3 failures and gives two of the three numbers that we need:
+>
+> - $O_1 - E_1 = 7/6$;
+> - $E_1 = 5/6$.
+>
+> The two [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) numbers add up to 3, so $E_2 = 13/6$. The [approximate log-rank statistic](#def-approx-logrank) is:
+>
+> $$\begin{aligned}
+> \chi^2_{\text{approx}}
+> &= \frac{(7/6)^2}{5/6} + \frac{(7/6)^2}{13/6}
+> && \text{(one term for each group)}
+> \\
+> &= \frac{49}{30} + \frac{49}{78}
+> && \text{(simplify each fraction)}
+> \\
+> &\approx 1.63 + 0.63
+> && \text{(divide)}
+> \\
+> &= 2.26
+> && \text{(add)}
+> \end{aligned}
+> \tag{3.18}$$
+>
+> The [log-rank statistic](#def-logrank-test) in [Example 3.1](#exm-logrank-test) is larger, about $2.88$, as [Theorem 3.2](#thm-approx-logrank) says.
+
+> **NOTE:**
+>
+> *Remark 3.2* (The approximate log-rank statistic rejects less often). A smaller [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) has a larger [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value). So with two groups, the [approximate log-rank statistic](#def-approx-logrank) never rejects the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) when the [log-rank test](#def-logrank-test) does not. Peto and Pike [\[8\]](#ref-peto1973conservatism) proved that the approximation is conservative in this sense.
 
 ## 3.6 The `survdiff` function
 
@@ -2142,7 +2272,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 3.2 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)**
+> **Example 3.3 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)**
 >
 > Now we are going to compare the placebo and 6-MP data. We need to reshape the data to make it usable with the standard `survival` workflow:
 >
@@ -2269,9 +2399,9 @@ Show R code
 > >
 > > Table 3.4: Sums of observed and expected events for the 6-MP data.
 >
-> Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The Pearson-style approximation to [Equation 3.2](#eq-logrank-stat-2grp) is
+> Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The [approximate log-rank statistic](#def-approx-logrank) is
 >
-> $$X^2 \approx \sum_{g=1}^{2} \frac{{\mathopen{}\left(O_g - E_g\right)\mathclose{}}^2}{E_g}, \tag{3.11}$$
+> $$\chi^2_{\text{approx}} = \sum_{g=1}^{2} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g}, \tag{3.19}$$
 >
 > which [Table 3.5](#tbl-logrank-pearson) computes from [Table 3.4](#tbl-sum-obs-exp):
 >
@@ -2294,7 +2424,7 @@ Show R code
 > > |:-----:|:-------:|:-----:|
 > > | 5.458 |  9.775  | 15.23 |
 > >
-> > Table 3.5: Each group’s term in [Equation 3.11](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 3.5: Each group’s term in [Equation 3.19](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > R gives us both the exact and approximate results:
 >
@@ -2339,7 +2469,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 3.3 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[8\]](#ref-copelan1991treatment)
+> **Example 3.4 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[9\]](#ref-copelan1991treatment)
 >
 > [Figure 3.2](#fig-bmt-mst) shows the states that a patient can pass through.
 >
@@ -2458,7 +2588,7 @@ Show R code
 >
 > ##### Cumulative Hazard Curves for Bone-Marrow Transplant (`bmt`) data
 >
-> The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$ is defined in the [introductory survival chapter](../chapters/intro-to-survival-analysis.llms.md), and the Kaplan-Meier (product-limit) estimator $\hat{\mathbb{H}}(t) = -{\operatorname{log}\mathopen{}\left\{\mathop{\hat{\mathbb{S}}}\nolimits(t)\right\}\mathclose{}}$ is discussed in [Chapter 4](#sec-nelson-aalen) alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
+> The [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$ is defined in the [introductory survival chapter](../chapters/intro-to-survival-analysis.llms.md), and the [Kaplan-Meier (product-limit) estimator](#def-KM-estimator) gives the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{{\mathbb{H}}}_{KM}(t) = -{\operatorname{log}\mathopen{}\left\{{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}$, which is discussed in [Chapter 4](#sec-nelson-aalen) alongside the [Nelson-Aalen estimator](#def-na-cuhaz-est).
 >
 > [Figure 3.4](#fig-cuhaz-bmt-km) draws one curve for each group.
 >
@@ -2485,7 +2615,7 @@ Show R code
 
 > **TIP:**
 >
-> David Rocke’s Epi 204 lecture [*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf)) covers [Greenwood’s variance](#thm-greenwood) for the [Kaplan-Meier estimator](#def-KM-estimator), the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), and the [Nelson-Aalen estimator](#def-na-cuhaz-est), using the `bmt` data [\[9\]](#ref-rocke2021epi204).
+> David Rocke’s Epi 204 lecture [*Survival Regression with the Cox Model I*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-05-04.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/Lecture10ProportionalHazardsModel.pdf)) covers [Greenwood’s variance](#thm-greenwood) for the [Kaplan-Meier estimator](#def-KM-estimator), the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), and the [Nelson-Aalen estimator](#def-na-cuhaz-est), using the `bmt` data [\[10\]](#ref-rocke2021epi204).
 
 ## 4.1 The Nelson-Aalen estimator and its variance
 
@@ -2497,7 +2627,7 @@ Show R code
 > - $r_i$ is the [number at risk](#def-number-at-risk) at $t_i$;
 > - $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$ is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [discrete-time hazard](../chapters/intro-to-survival-analysis.llms.md#def-discrete-haz-risk) at $t_i$.
 >
-> The **Nelson-Aalen estimator** of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the estimates $\hat{{\mathbb{h}}}_i$ over the event times up to $t$ [\[3, p. 94\]](#ref-klein2003survival), [\[10\]](#ref-wikipedia_nelson_aalen):
+> The **Nelson-Aalen estimator** of the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the estimates $\hat{{\mathbb{h}}}_i$ over the event times up to $t$ [\[3, p. 94\]](#ref-klein2003survival), [\[11\]](#ref-wikipedia_nelson_aalen):
 >
 > $$\hat{{\mathbb{H}}}_{NA}(t) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{i:\ t_i \le t\right\}\mathclose{}}}\hat{{\mathbb{h}}}_i \tag{4.1}$$
 
@@ -2755,16 +2885,103 @@ Show R code
 >
 > *Remark 4.1* (The Nelson-Aalen and Kaplan-Meier estimates use different factors). At each [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) time $t_i$, the [Nelson-Aalen estimate of the survival function](#def-na-surv-est) has the factor $\hat{\kappa}^{NA}_i = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}}$. The [Kaplan-Meier estimate](#def-KM-estimator) has the factor $\hat{\kappa}^{KM}_i = 1 - \hat{{\mathbb{h}}}_i$ there. The two factors are close when few of the people [at risk](#def-number-at-risk) have the event at $t_i$. In that case $\hat{{\mathbb{h}}}_i$ is near 0, and $1 - \hat{{\mathbb{h}}}_i$ is the [linear approximation](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation) of ${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}}$ at 0.
 
-------------------------------------------------------------------------
+> **NOTE:**
+>
+> **Theorem 4.3 (The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate)** In every [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and at every time $t$, the [Nelson-Aalen estimate of the survival function](#def-na-surv-est) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$ is at least as large as the [Kaplan-Meier estimate](#def-KM-estimator) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$:
+>
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}
+> \tag{4.11}$$
 
-Compare these with the corresponding Kaplan-Meier estimates:
+> **NOTE:**
+>
+> *Proof*. At each [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $t_i$, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{{\mathbb{h}}}_i = d_i/r_i$ is at least 0 and at most 1.
+>
+> First, we compare the two factors at $t_i$. According to [Theorem 7 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-exp-above-tangent), applied at $-\hat{{\mathbb{h}}}_i$:
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} \ge 1 - \hat{{\mathbb{h}}}_i
+> \tag{4.12}$$
+>
+> Next, we multiply these [inequalities](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality) over the event times up to $t$. No factor is negative, because $\hat{{\mathbb{h}}}_i \le 1$, so the product keeps the direction of the inequality:
+>
+> $$\prod_{t_i \le t}{\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}_i\right\}\mathclose{}} \ge \prod_{t_i \le t}\mathopen{}\left(1 - \hat{{\mathbb{h}}}_i\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \tag{4.13}$$
+>
+> The left side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Theorem 4.2](#thm-na-surv-product). The right side is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$, according to [Equation 1.10](#eq-km-estimator).
 
-$$\begin{aligned}
-\hat{{\mathbb{H}}}_{KM}(t) &= -\sum_{t_i \le t}{\operatorname{log}\mathopen{}\left\{1-\frac{d_i}{r_i}\right\}\mathclose{}}\\
-{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} &= \prod_{t_i \le t}\mathopen{}\left[1-\frac{d_i}{r_i}\right]\mathclose{}
-\end{aligned}$$
+> **NOTE:**
+>
+> **Example 4.5 (The two estimates for the 6-MP patients at week 7)**
+>
+> In [Example 4.4](#exm-na-surv-product), the [Nelson-Aalen estimate](#def-na-surv-est) at week 7 is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(7\right)\mathclose{}} \approx 0.817$. The [Kaplan-Meier estimate](#def-KM-estimator) uses the same two [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event):
+>
+> $$\begin{aligned}
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(7\right)\mathclose{}}
+> &= \mathopen{}\left(1 - \frac{3}{21}\right)\mathclose{} \cdot\mathopen{}\left(1 - \frac{1}{17}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> && \text{(one factor for each event time)}
+> \\
+> &= \frac{18}{21} \cdot\frac{16}{17}
+> && \text{(subtract)}
+> \\
+> &\approx 0.807
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{4.14}$$
+>
+> The Nelson-Aalen estimate is larger by 0.01, as [Theorem 4.3](#thm-na-above-km) says.
 
-The product limit estimate and the Nelson-Aalen estimate often do not differ by much. The latter is considered more accurate in small samples and also directly estimates the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted. We can also estimate the cumulative hazard as the negative log of the KM survival function estimate.
+> **NOTE:**
+>
+> **Definition 4.3 (Kaplan-Meier estimator of the cumulative hazard)**
+>
+> Let ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ be the [Kaplan-Meier estimator](#def-KM-estimator) of a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) with [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) ${\mathbb{H}}(t)$, and let $t$ be a time at which ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The **Kaplan-Meier estimator of the cumulative hazard** is an [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) of ${\mathbb{H}}(t)$. It is minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ [\[3, p. 93\]](#ref-klein2003survival):
+>
+> $$\hat{{\mathbb{H}}}_{KM}(t) \stackrel{\text{def}}{=}-{\operatorname{log}\mathopen{}\left\{{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+> \tag{4.15}$$
+
+> **NOTE:**
+>
+> **Proposition 4.1 (The Kaplan-Meier cumulative hazard estimate is a sum over the event times)** Let $t$ be a time at which the [Kaplan-Meier estimate](#def-KM-estimator) ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ is positive. The [Kaplan-Meier estimator of the cumulative hazard](#def-km-cuhaz-est) $\hat{{\mathbb{H}}}_{KM}(t)$ is minus a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one term, ${\operatorname{log}\mathopen{}\left\{1 - d_i/r_i\right\}\mathclose{}}$, for each of the [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) up to $t$:
+>
+> $$\hat{{\mathbb{H}}}_{KM}(t) = -{\sum_{t_i \le t} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{1 - \frac{d_i}{r_i}\right\}\mathclose{}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \tag{4.16}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \hat{{\mathbb{H}}}_{KM}(t)
+> &= -{\operatorname{log}\mathopen{}\left\{{\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+> && \text{(definition)}
+> \\
+> &= -{\operatorname{log}\mathopen{}\left\{\prod_{t_i \le t}\mathopen{}\left(1 - \frac{d_i}{r_i}\right)\mathclose{}\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> && \text{(definition of } {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} \text{)}
+> \\
+> &= -{\sum_{t_i \le t} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{1 - \frac{d_i}{r_i}\right\}\mathclose{}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> && \text{(log of a product)}
+> \end{aligned}
+> \tag{4.17}$$
+
+> **NOTE:**
+>
+> **Example 4.6 (Two cumulative hazard estimates for the 6-MP patients)**
+>
+> At week 7, [Proposition 4.1](#prp-km-cuhaz-sum) gives:
+>
+> $$\begin{aligned}
+> \hat{{\mathbb{H}}}_{KM}(7)
+> &= -{\operatorname{log}\mathopen{}\left\{\frac{18}{21}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\frac{16}{17}\right\}\mathclose{}}
+> && \text{(two event times)}
+> \\
+> &\approx 0.154 + 0.061
+> && \text{(evaluate the logs)}
+> \\
+> &= 0.215
+> && \text{(add)}
+> \end{aligned}
+> \tag{4.18}$$
+>
+> The [Nelson-Aalen estimate](#def-na-cuhaz-est) in [Example 4.1](#exm-na-cuhaz-est) is smaller, at $\hat{{\mathbb{H}}}_{NA}(7) \approx 0.202$. The order is the reverse of the order of the [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), because minus the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of a larger number is smaller.
+
+The [product-limit estimate](#def-KM-estimator) and the [Nelson-Aalen estimate](#def-na-surv-est) often do not [differ by](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) much. For the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz), the [Nelson-Aalen estimator](#def-na-cuhaz-est) performs better in small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) than the [estimator](#def-km-cuhaz-est) based on the product-limit estimate [\[3, pp. 93–94\]](#ref-klein2003survival). It also directly [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the cumulative hazard. The `"fleming-harrington"` method for [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) reduces to Nelson-Aalen when the data are unweighted.
 
 ## 4.2 Application to `bmt` dataset
 
@@ -2857,7 +3074,7 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 >
 > **Step 4: add up the values of** $\hat{{\mathbb{h}}}(y)$. Let $\hat{{\mathbb{H}}}_{NA}(y) \stackrel{\text{def}}{=}\sum_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} \hat{{\mathbb{h}}}(y_j)$ be the [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est). It starts at 0: let $y_0 \stackrel{\text{def}}{=}0$ and $\hat{{\mathbb{H}}}_{NA}(y_0) \stackrel{\text{def}}{=}0$. At each exit time $y_k$, add the new value of $\hat{{\mathbb{h}}}$ to the previous result:
 >
-> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{4.11}$$
+> $$\hat{{\mathbb{H}}}_{NA}(y_k) = \hat{{\mathbb{H}}}_{NA}(y_{k-1}) + \hat{{\mathbb{h}}}(y_k) \tag{4.19}$$
 >
 > [Table 4.1](#tbl-na-cuhaz) adds this quantity. The code keeps every digit and rounds only what it prints, so the last printed digit can be off by 1, as it is at $y = 10$.
 >
@@ -2883,11 +3100,11 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 >
 > **Step 5: convert the result.** The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) is:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{4.12}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(y)\right\}\mathclose{}} \tag{4.20}$$
 >
 > The [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is the [product of the exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#cor-exp-sum), so this [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is also a product over the exit times up to $y$:
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{4.13}$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(y\right)\mathclose{}} = \prod_{{\mathopen{}\left\{j:\ y_j \le y\right\}\mathclose{}}} {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{h}}}(y_j)\right\}\mathclose{}} \tag{4.21}$$
 >
 > [Table 4.2](#tbl-na-curve) adds this quantity, and leaves out ${{\color{red}{d(y)}}}$ and ${{\color{teal}{r(y)}}}$.
 >
@@ -3005,27 +3222,32 @@ In [Figure 4.4](#fig-km-na-bmt), the [Kaplan-Meier](#def-KM-estimator) and [Nel
 
 > **NOTE:**
 >
-> *Solution 4.6*. The curves are very similar for this data set, with the KM curve returning slightly lower estimates of survival.
+> *Solution 4.6*. The two curves are very similar for this [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [Kaplan-Meier curve](#def-KM-estimator) gives slightly smaller [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn), as it does in every data set, according to [Theorem 4.3](#thm-na-above-km).
 
 # 5 Empirical Inverse Survival Function
 
 > **NOTE:**
 >
-> **Definition 5.1 (Empirical inverse survival function (empirical survival quantile function))** Given a time-to-event dataset, the **empirical inverse survival function** (empirical ISF), also called the **empirical survival quantile function** (empirical SQF), $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ replaces the population [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$ with an estimated survival function $\mathop{\hat{\mathbb{S}}}\nolimits(t)$:
+> **Definition 5.1 (Empirical inverse survival function (empirical survival quantile function))**
 >
-> $$\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le p\right\}\mathclose{}, \quad 0 < p < 1.$$
+> Let $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ be an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}(t)$, and let $p$ be a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that is neither 0 nor 1. The **empirical inverse survival function** (empirical ISF) at $p$, also called the **empirical survival quantile function** (empirical SQF), is the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [inverse survival function](../chapters/intro-to-survival-analysis.llms.md#def-inv-surv-fn) that uses $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ in place of $\mathbb{S}(t)$:
+>
+> $$\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t \ge 0 : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le p\right\}\mathclose{} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+> \tag{5.1}$$
 
 Since $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a non-increasing step function, $\mathop{\hat{\mathbb{S}}}\nolimits^{-1}(p)$ equals the smallest observed event time at which the estimated survival probability has dropped to or below $p$.
 
-**From the Kaplan-Meier estimator.** Substituting ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$ from [Definition 1.5](#def-KM-estimator):
+- **If** $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is the [Kaplan-Meier estimate](#def-KM-estimator): we substitute the product ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$:
 
 $$\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}^{-1}(p)
-= \inf\mathopen{}\left\{t \ge 0 : \prod_{t_i \le t}\mathopen{}\left[1 - \frac{d_i}{r_i}\right]\mathclose{} \le p\right\}\mathclose{}.$$
+= \inf\mathopen{}\left\{t \ge 0 : \prod_{t_i \le t}\mathopen{}\left(1 - \frac{d_i}{r_i}\right)\mathclose{} \le p\right\}\mathclose{} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+\tag{5.2}$$
 
-**From the Nelson-Aalen estimator.** Substituting ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(t)\right\}\mathclose{}}$ from [Definition 4.1](#def-na-cuhaz-est):
+- **If** $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is the [Nelson-Aalen estimate](#def-na-surv-est): we substitute ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}_{NA}(t)\right\}\mathclose{}}$:
 
 $$\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}^{-1}(p)
-= \inf\mathopen{}\left\{t \ge 0 : {\operatorname{exp}\mathopen{}\left\{-\sum_{t_i \le t}\frac{d_i}{r_i}\right\}\mathclose{}} \le p\right\}\mathclose{}.$$
+= \inf\mathopen{}\left\{t \ge 0 : {\operatorname{exp}\mathopen{}\left\{-\sum_{t_i \le t}\frac{d_i}{r_i}\right\}\mathclose{}} \le p\right\}\mathclose{} % <!-- check-macro-expansions: allow: this is an inverse function, not a reciprocal -->
+\tag{5.3}$$
 
 In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/survival/man/survfit.html) object using [`quantile()`](https://rdrr.io/r/stats/quantile.html).
 
@@ -3213,7 +3435,7 @@ In R, both estimators are computed from a [`survfit()`](https://rdrr.io/pkg/surv
 
 # 6 Interval Censoring
 
-This section is adapted from [\[11, Ch. 6\]](#ref-vittinghoff2e).
+This section is adapted from [\[12, Ch. 6\]](#ref-vittinghoff2e).
 
 Standard survival analysis assumes that the time of events occurring during the study is known more or less exactly. This situation is almost always the case for well-documented events like:
 
@@ -3229,7 +3451,7 @@ However, the timing of many events is not observed with this level of precision.
 >
 > **Definition 6.1 (Interval censoring)**
 >
-> **Interval censoring** happens when the exact time $T$ of an event is not known, but we know that $T$ is after one time $t_1$ of the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and no later than another time $t_2$ [\[3, p. 71\]](#ref-klein2003survival), [\[12\]](#ref-wikipedia_censoring_statistics):
+> **Interval censoring** happens when the exact time $T$ of an event is not known, but we know that $T$ is after one time $t_1$ of the person’s [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) and no later than another time $t_2$ [\[3, p. 71\]](#ref-klein2003survival), [\[13\]](#ref-wikipedia_censoring_statistics):
 >
 > $$T \in (t_1, t_2] \tag{6.1}$$
 
@@ -3243,7 +3465,7 @@ However, the timing of many events is not observed with this level of precision.
 
 **When intervals are regularly spaced:**
 
-- Pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) [\[11, Sec. 5.5.2\]](#ref-vittinghoff2e) can handle [interval censoring](#def-interval-censoring) when intervals arise from a regular study follow-up schedule
+- Pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) [\[12, Sec. 5.5.2\]](#ref-vittinghoff2e) can handle [interval censoring](#def-interval-censoring) when intervals arise from a regular study follow-up schedule
 
 **When intervals are irregular:**
 
@@ -3253,7 +3475,7 @@ However, the timing of many events is not observed with this level of precision.
 
 ## 6.4 Numerical Example: MIRA HSV-2 Study
 
-The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[13\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
+The `mira_hsv` dataset from the `rmb` package contains data from the MIRA [randomized trial](../chapters/causal-inference.llms.md#sec-causal-rct) evaluating HIV prevention [\[14\]](#ref-debruyn2011mira). Participants were tested for HSV-2 antibodies every 3 months.
 
 The data have a **panel structure**: one row per participant per visit, with the HSV-2 test result at each visit.
 
@@ -3313,11 +3535,11 @@ For participants who seroconverted, the exact time of infection is unknown, but 
 >
 > Table 6.2: [Intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contain the time of HSV-2 infection for the three participants of [Table 6.1](#tbl-mira-hsv-example).
 
-Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) to handle the interval censoring, as described in [\[11, Sec. 5.5.2\]](#ref-vittinghoff2e).
+Since visits occur every 3 months, the infection time is known to within a 3-month window. This regular spacing allows pooled [logistic regression](../chapters/logistic-regression.llms.md#def-logistic-regression) to handle the interval censoring, as described in [\[12, Sec. 5.5.2\]](#ref-vittinghoff2e).
 
 # 7 Left-Truncation
 
-This section is adapted from [\[11, Ch. 6\]](#ref-vittinghoff2e).
+This section is adapted from [\[12, Ch. 6\]](#ref-vittinghoff2e).
 
 ## 7.1 Choosing the Time Origin
 
@@ -3327,7 +3549,7 @@ Survival times are measured from some initial time, with more than one possible 
 >
 > **Example 7.1 (Time origin choice in the PBC study)**
 >
-> In the Dickson et al. [\[14\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
+> In the Dickson et al. [\[15\]](#ref-dickson1989prognosis) Primary Biliary Cholangitis (PBC) study, survival time could be measured from:
 >
 > - **Cohort enrollment**: time from when the patient entered the study
 > - **Diagnosis**: time from PBC diagnosis (more biologically meaningful)
@@ -3630,7 +3852,7 @@ Survival times are measured from some initial time, with more than one possible 
 
 > **NOTE:**
 >
-> **Example 7.9 (Survival by age in the PBC study)** The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[14\]](#ref-dickson1989prognosis). If time is the patient’s age, the ages at death are [left-truncated](#def-left-truncation), because each patient is only observed from the age at enrollment. We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores it:
+> **Example 7.9 (Survival by age in the PBC study)** The `pbc` dataset from the `rmb` package contains data from a clinical trial of D-penicillamine treatment in primary biliary cholangitis (PBC) [\[15\]](#ref-dickson1989prognosis). If time is the patient’s age, the ages at death are [left-truncated](#def-left-truncation), because each patient is only observed from the age at enrollment. We compute the [Kaplan-Meier estimate](#def-KM-estimator) with delayed entry at that age, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that ignores it:
 >
 > Show R code
 >
@@ -3738,29 +3960,33 @@ Wikipedia contributors, “Logrank test — Wikipedia, the free encyclopedia.”
 
 \[8\]
 
-E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
+R. Peto and M. C. Pike, “Conservatism of the approximation $\Sigma (O - E)^2 / E$ in the logrank test for survival data or tumor incidence data,” *Biometrics*, vol. 29, no. 3, pp. 579–584, 1973, doi: [10.2307/2529177](https://doi.org/10.2307/2529177).
 
 \[9\]
 
-D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+E. A. Copelan *et al.*, “Treatment for acute myelocytic leukemia with allogeneic bone marrow transplantation following preparation with BuCy2,” 1991, doi: [10.1182/blood.V78.3.838.838](https://doi.org/10.1182/blood.V78.3.838.838).
 
 \[10\]
 
-Wikipedia contributors, “Nelson–Aalen estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Nelson%E2%80%93Aalen_estimator>
+D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
 
 \[11\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
+Wikipedia contributors, “Nelson–Aalen estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Nelson%E2%80%93Aalen_estimator>
 
 \[12\]
 
-Wikipedia contributors, “Censoring (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Censoring_(statistics)>
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. Available: <https://doi.org/10.1007/978-1-4614-1353-0>
 
 \[13\]
 
-G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+Wikipedia contributors, “Censoring (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Censoring_(statistics)>
 
 \[14\]
+
+G. de Bruyn *et al.*, “Safety and effectiveness of the diaphragm used with lubricant gel for prevention of HIV acquisition in southern african women: A randomised controlled trial,” *Sexually Transmitted Infections*, vol. 87, no. 4, pp. 309–315, 2011, doi: [10.1136/sti.2010.044990](https://doi.org/10.1136/sti.2010.044990).
+
+\[15\]
 
 E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, “Prognosis in primary biliary cirrhosis: Model for decision making,” *Hepatology*, vol. 10, no. 1, pp. 1–7, 1989, doi: [10.1002/hep.1840100102](https://doi.org/10.1002/hep.1840100102).
 

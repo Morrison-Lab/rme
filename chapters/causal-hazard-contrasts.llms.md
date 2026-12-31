@@ -16,7 +16,7 @@ When a hazard ratio describes what a treatment does
 
 Published
 
-Last modified: 2026-12-31: 4:37:28 (UTC)
+Last modified: 2026-12-31: 5:43:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -860,7 +860,7 @@ A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio
 >
 > - *The balance is between two different groups of people.* [Theorem 4.1](#thm-additive-balance) compares the treated people who are still [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) with the untreated people who are. They needn’t be the same kind of people in ways that $Z$ leaves out [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
 > - *The conditions of [Theorem 4.2](#thm-causal-haz-diff) are strong.* They ask for a $Z$ that explains everything that the two [potential](../chapters/causal-inference.llms.md#def-potential-outcomes) event times share, and for [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) that are additive given that $Z$. If both hold in a [randomized experiment](../chapters/causal-inference.llms.md#sec-causal-rct) with [consistency](../chapters/causal-inference.llms.md#def-consistency), the hazard difference in [Corollary 4.1](#cor-additive-collapse) is also the always-survivors’ difference, even when nobody measured $Z$. The authors say that additive hazards are often unlikely for such a rich $Z$ [\[1, Sec. 3.5\]](#ref-martinussen2020subtleties).
-> - *A good fit doesn’t show that the hazards are additive given* $Z$. With only $A$ in the model, $\psi(t)$ can be any function, so an [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz) fits every two-group trial. In [Example 3.2](#exm-hr-becomes-one), the two groups’ hazards are equal after year 4, although the treatment still protects people with the same [frailty](#def-frailty). In that example, the frailty multiplies the hazards, so the treatment’s effect on the hazard depends on the frailty, and the hazards aren’t additive given it.
+> - *A good fit doesn’t show that the hazards are additive given* $Z$. With only $A$ in the model, $\psi(t)$ can be any function, so an [additive hazards model](../chapters/additive-hazards-models.llms.md#def-additive-haz) fits every two-group trial, according to [Proposition: Any two hazard functions follow an additive hazards model](../chapters/additive-hazards-models.llms.md#prp-additive-two-group). In [Example 3.2](#exm-hr-becomes-one), the two groups’ hazards are equal after year 4, although the treatment still protects people with the same [frailty](#def-frailty). In that example, the frailty multiplies the hazards, so the treatment’s effect on the hazard depends on the frailty, and the hazards aren’t additive given it.
 >
 > The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) has no balance result like [Theorem 4.1](#thm-additive-balance), as the second treatment in [Example 4.1](#exm-additive-balance) shows. Aalen et al. [\[6\]](#ref-aalen2015does) describe this problem for randomized trials that are analyzed with a Cox model: when the treatment has an effect and the Cox model leaves out causes of the event, later [risk sets](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) can lose the balance that randomization gave, even without [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor).
 
