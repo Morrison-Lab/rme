@@ -99,7 +99,7 @@ $$
 \\ &= \frac{1 - u + u - \prob_j u}{1 - \prob_j}
 && \text{(distribute } u \text{)}
 \\ &= \frac{1 - \prob_j u}{1 - \prob_j}
-&& \text{(cancel } u \text{)}
+&& \text{(} {-u} + u = 0 \text{)}
 \ea
 $$ {#eq-prf-three-ratios-flip}
 

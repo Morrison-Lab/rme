@@ -17,7 +17,7 @@ $$
 &= \frac{`r 1 / p_controls` \cd \odds(D \given E)}{`r 1 / p_controls` \cd \odds(D \given \neg E)}
 \\ &\quad \text{(odds in a sample)}
 \\ &= \frac{\odds(D \given E)}{\odds(D \given \neg E)}
-\\ &\quad \text{(cancel the common factor)}
+\\ &\quad \text{(divide top and bottom by the shared factor)}
 \\ &= \frac{`r type_a$cases` / `r type_a$noncases`}{`r type_b$cases` / `r type_b$noncases`}
 \\ &\quad \text{(counts from the table)}
 \\ &\approx `r round(wcgs_or, 2)`

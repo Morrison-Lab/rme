@@ -53,7 +53,7 @@ $$
 \\ &= \frac{\frac{1}{\varpar} \sumin w_i \Outvar_i}{\frac{1}{\varpar} \sumin w_i}
 \\ &\quad \text{(the inverse of a number is its reciprocal)}
 \\ &= \frac{\sumin w_i \Outvar_i}{\sumin w_i}
-\\ &\quad \text{(cancel } 1 / \varpar \text{)}
+\\ &\quad \text{(multiply top and bottom by } \varpar \text{)}
 \ea
 $$ {#eq-prf-gls-weighted-mean}
 

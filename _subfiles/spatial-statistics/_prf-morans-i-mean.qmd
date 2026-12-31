@@ -40,11 +40,13 @@ $$
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \frac{\sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij}}{\sumto{k}{\nobs} \sqf{\deviation_k}} \cdot \paren{-\frac{\sumto{k}{\nobs} \sqf{\deviation_k}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(factor out the constant)}
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sum_{j=1,\, j \ne i}^{\nobs} w_{ij}}{\nobs(\nobs-1)}}
-\\ &\quad \text{(cancel the sum of squares)}
+\\ &\quad \text{(divide by the sum of squares)}
 \\ &= \frac{\nobs}{\sumin \sumjn w_{ij}} \cdot \paren{-\frac{\sumin \sumjn w_{ij}}{\nobs(\nobs-1)}}
 \\ &\quad \text{(} w_{ii} = 0 \text{)}
+\\ &= -\frac{\nobs}{\nobs(\nobs-1)}
+\\ &\quad \text{(divide top and bottom by the sum of the weights)}
 \\ &= -\frac{1}{\nobs-1}
-\\ &\quad \text{(cancel the weights and } \nobs \text{)}
+\\ &\quad \text{(divide top and bottom by } \nobs \text{)}
 \ea
 $$ {#eq-morans-i-mean-steps}
 
