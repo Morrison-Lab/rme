@@ -24,7 +24,7 @@ $$ {#eq-logrank-stat-multigroup}
 In practice we don't compute this by hand --- every standard survival
 package (`survival::survdiff` in R, `sts test` in Stata, `LIFETEST` in
 SAS) returns the exact log-rank statistic.
-Kleinbaum and Klein give the [matrix](@lads:def-matrix) [formula](@mcs:def-formula) in the appendix to their Chapter 2 [@kleinbaum2012survival, p. 71].
+Kleinbaum and Klein give the [matrix](@lads:def-matrix) [formula](@mcs:def-expression) in the appendix to their Chapter 2 [@kleinbaum2012survival, p. 71].
 :::
 
 {{< slidebreak >}}
