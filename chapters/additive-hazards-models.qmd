@@ -92,6 +92,14 @@ until relapse.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/additive-hazards/_prp-aalen-no-covariates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/additive-hazards/_exm-aalen-no-covariates.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/additive-hazards/_thm-aalen-est-binary.qmd >}}
 
 {{< include _subfiles/additive-hazards/_prf-aalen-est-binary.qmd >}}

@@ -1,0 +1,46 @@
+:::{#tbl-aalen-no-covariates}
+
+```{r}
+#| label: aalen-no-covariates
+#| code-fold: true
+anderson_km <- survival::survfit(
+  Surv(survt, status == "relapse") ~ 1,
+  data = anderson
+)
+
+# intercept term of the regression at one event time
+week_intercept <- function(week) {
+  still_at_risk <- dplyr::filter(anderson, survt >= week)
+  relapse_now <- with(still_at_risk, survt == week & status == "relapse")
+  fit <- lm(relapse_now ~ 1)
+  coef(fit)[["(Intercept)"]]
+}
+
+aalen_none <- tibble::tibble(
+  week = anderson_km$time,
+  at_risk = anderson_km$n.risk,
+  relapses = anderson_km$n.event,
+  nelson_aalen = anderson_km$cumhaz
+) |>
+  dplyr::filter(relapses > 0) |>
+  dplyr::slice(1:4) |>
+  dplyr::mutate(
+    intercept = purrr::map_dbl(week, week_intercept),
+    aalen = cumsum(intercept)
+  )
+largest_gap <- with(aalen_none, abs(aalen - nelson_aalen)) |> max()
+stopifnot(largest_gap < 1e-10)
+
+none_names <- c(
+  "Week", "At risk", "Relapses",
+  "Intercept term", "Sum so far", "Nelson-Aalen"
+)
+none_digits <- c(0, 0, 0, 3, 3, 3)
+aalen_none |>
+  dplyr::select(week, at_risk, relapses, intercept, aalen, nelson_aalen) |>
+  knitr::kable(col.names = none_names, digits = none_digits)
+```
+
+[Intercept terms](@mds:def-intercept-term) of the weekly [regressions](@sds:def-linear-regression) without [covariates](@sds:def-covariate), their [sums](@mds:def-summation), and the [Nelson-Aalen estimates](#def-na-cuhaz-est).
+
+:::
