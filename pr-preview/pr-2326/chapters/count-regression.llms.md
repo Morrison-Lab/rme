@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 20:08:14 (UTC)
+Last modified: 2026-12-31: 21:37:07 (UTC)
 
 # Acknowledgements
 
@@ -990,7 +990,7 @@ The other [estimated ratios](https://morrison-lab.github.io/sds/estimation.html#
 
 > **WARNING:**
 >
-> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) model for this example.
+> These [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) are highly [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) — the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) far exceeds the mean — so the model-based [Poisson](#def-poisson-reg) [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) are too small, and the bands in [Figure 3.4](#fig-needles-pois) are too narrow. Vittinghoff et al. [\[2, Sec. 8.3.1\]](#ref-vittinghoff2e) recommends [robust standard errors](../chapters/overdispersion-excess-zeros.llms.md#def-robust-se) or a [negative-binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) model for this example.
 
 # 4 Inference for count regression models
 

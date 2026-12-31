@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 20:08:14 (UTC)
+Last modified: 2026-12-31: 21:37:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1395,7 +1395,7 @@ Compare with [Table 1.7](#tbl-model-corner-point).
 
 > **NOTE:**
 >
-> **Theorem 1.5 (The coefficients of the corner-point and stratified parametrizations determine each other)** Let $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [corner-point parametrization](../chapters/Linear-models-overview.llms.md#def-corner-point-parametrization) ([Equation 1.1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific [intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let $\delta_B$ and $\delta_A$ be the stratum-specific age [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), of the stratified parametrization of the same [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ([Equation 1.24](#eq-wcgs-model-strat)).
+> **Theorem 1.5 (The coefficients of the corner-point and stratified parametrizations determine each other)** Let $\beta_0$, $\beta_P$, $\beta_A$, and $\beta_{PA}$ be the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the [corner-point parametrization](../chapters/linear-models-categorical-covariates.llms.md#def-corner-point-parametrization) ([Equation 1.1](#eq-wcgs-model-1)). Let $\gamma_B$ and $\gamma_A$ be the stratum-specific [intercept terms](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let $\delta_B$ and $\delta_A$ be the stratum-specific age [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), of the stratified parametrization of the same [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ([Equation 1.24](#eq-wcgs-model-strat)).
 >
 > Each Type B coefficient of the stratified parametrization is a corner-point coefficient, and each Type A coefficient is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of two corner-point coefficients:
 >

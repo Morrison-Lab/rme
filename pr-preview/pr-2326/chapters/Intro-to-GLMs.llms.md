@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 20:08:14 (UTC)
+Last modified: 2026-12-31: 21:37:07 (UTC)
 
 # 1 Introduction
 
@@ -817,7 +817,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > - [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 > - [Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
 > - [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma)
-> - [Negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb), when its [overdispersion parameter](https://morrison-lab.github.io/pds/distributions.html#def-nb) is known
+> - [Negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb), when its [overdispersion parameter](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) is known
 >
 > 2.  The **linear component** (a.k.a. the *[linear predictor](#def-linear-predictor)* or *linear functional form*) describing how the [covariates](#def-predictors) combine to define [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
@@ -1680,7 +1680,7 @@ Each [outcome distribution](#def-outcome-distribution) also singles out one [lin
 
 # 9 The model fitting process
 
-The four steps in this section are adapted from Dobson and Barnett [\[20, Ch. 2\]](#ref-dobson4e), and [Chapter 10](#sec-choosing-glm) is adapted from the same book.
+The four steps in this section are adapted from Dobson and Barnett [\[20, Ch. 2\]](#ref-dobson4e), and [Chapter 10](#sec-choosing-glm) is adapted from its Table 1.1 [\[20, p. 4\]](#ref-dobson4e) and its Section 2.3.2 [\[20, p. 36\]](#ref-dobson4e).
 
 Dobson and Barnett [\[20, Sec. 2.1\]](#ref-dobson4e) describes the model fitting process as follows:
 
@@ -2360,7 +2360,7 @@ The choice of statistical model depends on several considerations, primary among
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) than assumed under the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) than assumed under the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, we can use [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 
