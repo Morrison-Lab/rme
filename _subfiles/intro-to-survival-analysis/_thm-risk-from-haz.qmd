@@ -1,102 +1,64 @@
-While anyone is still event-free,
-the risk can be recovered from the hazards,
-and @thm-risk-from-haz shows why it can never decrease.
-
-{{< slidebreak >}}
-
 :::{#thm-risk-from-haz}
-#### Risk in terms of discrete-time hazards
+#### The discrete-time risk is a function of the hazards
 
-Under @def-discrete-risk and @def-discrete-haz-risk,
-for each $k$ with $\Pr(T \ge k) > 0$,
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
 
-$$
-\risk(k) = 1 - \prod_{j=1}^{k} (1 - \haz_j).
-$$ {#eq-risk-from-haz}
+Suppose that the [event time](#def-time-to-event) $T$ takes values in the [positive integers](@mcs:def-integers),
+and that some people are still event-free at the start of interval $k$, $\Prf{T \ge k} > 0$. <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term -->
+Then the [risk](#def-discrete-risk) $\risk(k)$ by $k$ is one minus the product of the terms $1 - \haz_j$ for $j$ up to $k$,
+where $\haz_j$ is the [discrete-time hazard](#def-discrete-haz-risk) at $j$:
 
-Since each factor $1 - \haz_j$ lies in $[0, 1]$,
-the product can only shrink as $k$ grows,
-so $\risk(k)$ never decreases as $k$ grows.
+$$\risk(k) = 1 - \prodto{j}{k} \paren{1 - \haz_j}$$ {#eq-risk-from-haz} <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+
 :::
-
-{{< slidebreak >}}
 
 ::: proof
 
-This proof uses
-[the definition of conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob)
-and the [subset property](https://morrison-lab.github.io/pds/probability-basics.html#thm-prob-subset).
-Because $T$ takes integer values, $\{T > j - 1\} = \{T \ge j\}$.
-For each $j \le k$,
-$\Pr(T \ge j) \ge \Pr(T \ge k) > 0$
-by the subset property,
-since $\{T \ge k\} \subseteq \{T \ge j\}$;
-so $\haz_j$ is defined
-and conditioning on $T > j - 1$ is allowed.
-For each such $j$:
+First, we check that each [discrete-time hazard](#def-discrete-haz-risk) $\haz_j$ with $j \le k$ is defined.
+Whenever $T \ge k$,
+also $T \ge j$.
+According to the [subset property](@pds:thm-prob-subset),
+$\Prf{T \ge k}$ equals $\Prf{T \ge k,\ T \ge j}$.
+$\Prf{T \ge j}$ is at least that positive value,
+so conditioning on $T \ge j$ is allowed.
+
+Next, we express the [probability](@pds:def-probability) $\Prf{T > j}$ in terms of $\Prf{T > j - 1}$.
+$T$ takes [integer](@mcs:def-integers) values,
+so $T > j - 1$ and $T \ge j$ are the same [event](@pds:def-event).
+The next display uses the [definition of](@mcs:def-definition) a [conditional probability](@pds:def-conditional-prob):
 
 $$
 \ba
-\Pr(T > j)
-&= \Pr(T > j,\ T > j - 1)
-&& \text{(}\{T > j\} \subseteq \{T > j - 1\}\text{)}
-\\
-&= \Pr(T > j \mid T > j - 1)\Pr(T > j - 1)
-&& \text{(definition of conditional probability)}
-\\
-&= \Pr(T > j \mid T \ge j)\Pr(T > j - 1)
-&& \text{(}T \text{ is integer-valued)}
-\\
-&= \sb{1 - \Pr(T = j \mid T \ge j)}\Pr(T > j - 1)
-&& \text{(complement rule, given } T \ge j\text{)}
-\\
-&= (1 - \haz_j)\Pr(T > j - 1)
-&& \text{(definition of } \haz_j\text{)}
+\Prf{T > j}
+&= \Prf{T > j,\ T > j - 1}
+\\ &\quad \text{(} T > j \text{ implies } T > j - 1\text{)}
+\\ &= \condPr{T > j}{T > j - 1} \Prf{T > j - 1}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \condPr{T > j}{T \ge j} \Prf{T > j - 1}
+\\ &\quad \text{(the same event)}
+\\ &= \paren{1 - \condPr{T \le j}{T \ge j}} \Prf{T > j - 1} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(complement rule)}
+\\ &= \paren{1 - \condPr{T = j}{T \ge j}} \Prf{T > j - 1} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(of the values from } j \text{ on, only } j \text{ is at most } j\text{)}
+\\ &= \paren{1 - \haz_j} \Prf{T > j - 1} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(definition of the discrete-time hazard)}
 \ea
 $$ {#eq-surv-recursion-haz}
 
-Applying @eq-surv-recursion-haz for $j = k, k - 1, \ldots, 1$,
-and using $\Pr(T > 0) = 1$:
+Finally, we use @eq-surv-recursion-haz for $j = k$, then for $j = k - 1$, and so on down to $j = 1$:
 
 $$
 \ba
 \risk(k)
-&= 1 - \Pr(T > k)
-&& \text{(complement of } \risk(k) = \Pr(T \le k)\text{)}
-\\
-&= 1 - \prod_{j=1}^{k}(1 - \haz_j)\Pr(T > 0)
-&& \text{(apply the identity } k \text{ times)}
-\\
-&= 1 - \prod_{j=1}^{k}(1 - \haz_j)
-&& \text{(}\Pr(T > 0) = 1\text{)}
+&= \Prf{T \le k}
+\\ &\quad \text{(definition of the risk)}
+\\ &= 1 - \Prf{T > k}
+\\ &\quad \text{(complement rule)}
+\\ &= 1 - \sb{\prodto{j}{k} \paren{1 - \haz_j}} \Prf{T > 0} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(use the recursion } k \text{ times)}
+\\ &= 1 - \prodto{j}{k} \paren{1 - \haz_j} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(} T \text{ is at least 1, so } \Prf{T > 0} = 1\text{)}
 \ea
 $$ {#eq-risk-from-haz-proof}
-:::
 
-{{< slidebreak >}}
-
-:::{#exm-risk-from-haz}
-#### Recovering the risk from the hazards
-
-Using the hazards from @exm-haz-vs-risk,
-@thm-risk-from-haz gives the four-year risk:
-
-$$
-\ba
-\risk(4)
-&= 1 - (1 - 0.100)\paren{1 - \tfrac{50}{900}}\paren{1 - \tfrac{40}{850}}\paren{1 - \tfrac{60}{810}}
-&& \text{(substitute the hazards)}
-\\
-&= 1 - \tfrac{900}{1000} \cdot \tfrac{850}{900} \cdot \tfrac{810}{850} \cdot \tfrac{750}{810}
-&& \text{(subtract each hazard from 1)}
-\\
-&= 1 - \tfrac{750}{1000}
-&& \text{(cancel the telescoping terms)}
-\\
-&= 0.25
-&& \text{(arithmetic)}
-\ea
-$$ {#eq-risk-from-haz-example}
-
-which matches the 250 events out of 1000 people in @exm-haz-vs-risk.
 :::
