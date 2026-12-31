@@ -1,0 +1,37 @@
+::: {#sol-bikeshare-mean}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| code-fold: show
+# The sample mean of the hourly counts, from the data loaded above.
+bikers_mean <- mean(bikeshare$bikers)
+round(bikers_mean, 2)
+```
+
+##### Python
+
+```{python}
+#| code-fold: show
+#| eval: false
+#| python.reticulate: false
+# Not run: the rme render has no Python environment.
+# The sample mean of the hourly counts, from the data loaded above.
+bikers_mean = bikeshare["bikers"].mean()
+bikers_mean.round(2)
+```
+
+:::
+
+```{r}
+#| include: false
+bikers_mean_round <- round(bikers_mean, 1)
+```
+
+The [sample mean](@sds:def-sample-mean) of `bikers` is `r bikers_mean_round` bikes per hour.
+A [Poisson regression model](#def-poisson-reg) with no [covariates](@sds:def-covariate) would [estimate](@sds:def-estimate) the [expected](@pds:def-expectation) hourly [count](@sds:def-count) by this sample mean.
+
+:::

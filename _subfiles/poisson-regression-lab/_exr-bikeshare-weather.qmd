@@ -1,0 +1,21 @@
+::: {#exr-bikeshare-weather}
+
+#### The weather with the most rentals
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#711) -->
+
+The [`Bikeshare` data](#sec-bikeshare-lab) record the weather of each hour as `weathersit`,
+and the number of bikes rented in that hour as `bikers`.
+A [covariate](@sds:def-covariate) whose groups have very different [sample means](@sds:def-sample-mean) of the [outcome](#def-outcome) is a promising one for a [regression model](#def-regression-model).
+
+::: {.callout-tip}
+
+#### Hint
+
+`dplyr::group_by()` and `dplyr::summarise()` in R, `tapply()` in R without the tidyverse, and the `.groupby()` method of a pandas data frame in Python, compute a [sample mean](@sds:def-sample-mean) within each group.
+
+:::
+
+Which value of `weathersit` has the largest [sample mean](@sds:def-sample-mean) of `bikers`?
+
+:::

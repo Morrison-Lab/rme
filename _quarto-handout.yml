@@ -20,6 +20,7 @@ project:
     - "chapters/odds-ratio-alternatives.qmd"
     - "chapters/binary-outcome-link-functions.qmd"
     - "chapters/count-regression.qmd"
+    - "chapters/poisson-regression-lab.qmd"
     - "chapters/overdispersion-excess-zeros.qmd"
     - "chapters/intro-multilevel-models.qmd"
     - "chapters/marginal-models.qmd"
