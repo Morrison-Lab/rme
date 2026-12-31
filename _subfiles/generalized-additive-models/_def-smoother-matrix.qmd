@@ -1,0 +1,16 @@
+::::{#def-smoother-matrix}
+#### Smoother matrix
+
+<!-- wiktionary-link: no-entry: smoother matrix -->
+<!-- check-example-placement: allow: the example after the next corollary uses this definition -->
+The **smoother matrix** of a [penalized least squares](#thm-penalized-least-squares) fit
+is this [product](@lads:def-matrix-mult) of [matrices](@lads:def-matrix)
+[@wood2017generalized, p. 168]:
+
+$$
+\dims{\matr{S}_\l}{\nobs \times \nobs}
+\eqdef \dims{\matr{B}}{\nobs \times q} \;
+\dims{\inv{\gram{\matr{B}} + \l \matr{P}}}{q \times q} \;
+\dims{\tp{\matr{B}}}{q \times \nobs} % <!-- check-macro-expansions: allow: this row shows the dimensions of each factor -->
+$$ {#eq-smoother-matrix}
+::::

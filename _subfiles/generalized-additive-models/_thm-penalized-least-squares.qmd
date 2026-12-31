@@ -1,34 +1,14 @@
 ::::{#thm-penalized-least-squares}
 #### Penalized least squares has a closed-form solution
 
-Let $\mat{B}$ be an $n \times q$ basis matrix (built as in @def-basis-expansion),
-$\vy$ an $n \times 1$ outcome vector,
-$\mat{P}$ a symmetric, positive semidefinite $q \times q$ penalty matrix,
-and $\l \ge 0$,
-and suppose that $\tp{\mat{B}}\mat{B} + \l \mat{P}$ is invertible.
-Then the unique minimizer of the penalized residual sum of squares
+Suppose that the [matrix](@lads:def-matrix) $\gram{\matr{B}} + \l \matr{P}$ has an [inverse](@lads:def-matrix-inverse).
+Then exactly one [coefficient vector](#def-linear-predictor) $\evb_\l$ [minimizes](@mds:def-minimum) the [penalized residual sum of squares](#def-penalized-rss)
+[@wood2017generalized, p. 168; @hastie2009esl2e, §5.4]:
 
 $$
-\text{PRSS}_\l(\vb)
-\eqdef \tp{(\vy - \mat{B}\vb)} (\vy - \mat{B}\vb) + \l \tp{\vb} \mat{P} \vb
-$$
-
-is
-
-$$
-\ub{\evb_\l}_{q \times 1}
-= \ub{\paren{\tp{\mat{B}}\mat{B} + \l \mat{P}}^{-1}}_{q \times q}
-\ub{\tp{\mat{B}}}_{q \times n} \ub{\vy}_{n \times 1},
-$$
-
-and the fitted values are $\est{\vy} = \mat{S}_\l \vy$, with smoother matrix
-
-$$
-\ub{\mat{S}_\l}_{n \times n}
-\eqdef \ub{\mat{B}}_{n \times q}
-\ub{\paren{\tp{\mat{B}}\mat{B} + \l \mat{P}}^{-1}}_{q \times q}
-\ub{\tp{\mat{B}}}_{q \times n}
-$$
-
-[@wood2017generalized, §4.2; @hastie2009esl2e, §5.4].
+\dims{\evb_\l}{q \times 1}
+= \dims{\inv{\gram{\matr{B}} + \l \matr{P}}}{q \times q} \;
+\dims{\tp{\matr{B}}}{q \times \nobs} \; % <!-- check-macro-expansions: allow: this row shows the dimensions of each factor -->
+\dims{\vy}{\nobs \times 1}
+$$ {#eq-penalized-least-squares}
 ::::

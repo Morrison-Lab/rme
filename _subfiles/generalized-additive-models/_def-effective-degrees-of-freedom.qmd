@@ -3,8 +3,7 @@
 
 <!-- local-definition-ok: this chapter's EDF example, theorem, and remarks use this notation -->
 The **effective degrees of freedom** of a [smoothing spline](#def-smoothing-spline) with smoothing parameter $\l$
-are the [trace](@lads:def-trace) of the smoother [matrix](@lads:def-matrix) $\matr{S}_\l$
-that @thm-penalized-least-squares gives for the fit
+are the [trace](@lads:def-trace) of the [smoother matrix](#def-smoother-matrix) $\matr{S}_\l$ of the fit
 [@james2021islr2e, Section 7.5.2; @wikipedia_degrees_of_freedom]:
 
 $$\text{EDF}(\l) \eqdef \trf{\matr{S}_\l}$$ {#eq-effective-degrees-of-freedom}
