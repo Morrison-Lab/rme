@@ -30,6 +30,7 @@ _freeze/
 ^\.github$
 ^README\.Rmd$
 ^data-raw$
+^data/sources\.csv$
 ^\.positai$
 ^\.claude$
 ^rsconnect$

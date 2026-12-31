@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: M is the number of draws in the definition that this file links to, and c is introduced here -->
+
+As the number of draws $M$ grows,
+a [Monte Carlo estimate](#def-monte-carlo-estimate) [converges](@mds:def-convergent-sequence) to the [posterior](@sds:def-posterior) [expectation](@pds:def-expectation) that it [estimates](@sds:def-estimate),
+by the [law of large numbers](@pds:thm-wlln)
+[@dobson4e, {in Chapter 13, p. 288}].
+Different [functions](@mcs:def-function) $\genfn$ give different summaries of the posterior:
+
+- **Posterior mean:** take $\genfnf{\param} = \param$,
+  so that the average of the draws is the estimate.
+- **[Posterior probability](@sds:def-posterior) of a value at most $c$:** take the [indicator](@mds:def-indicator-function) $\genfnf{\param} = \indicf{\param \le c}$,
+  so that the share of the draws that are at most $c$ is the estimate.
+
+A posterior [quantile](@pds:def-quantile-function) is not an expectation.
+The same [quantile of the draws](@sds:def-sample-quantile) estimates it.
+The ends of a [credible interval](@sds:def-credible-interval) are posterior quantiles,
+so this rule covers them too.

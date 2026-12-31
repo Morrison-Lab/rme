@@ -32,6 +32,7 @@ project:
     - "chapters/additive-hazards-models.qmd"
     - "chapters/causal-hazard-contrasts.qmd"
     - "chapters/parametric-survival-models.qmd"
+    - "chapters/mcmc.qmd"
     - "chapters/top-ten-concepts.qmd"
     - "chapters/appendices-are-prereqs.qmd"
     - "chapters/common-mistakes.qmd"

@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces t where it uses it -->
+
+::: {#def-stationary-distribution}
+#### Stationary distribution
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712); pds covers chains with finitely many values, and this one covers any distribution -->
+
+A **stationary distribution** of a [Markov chain](#def-markov-chain) is a [distribution](@pds:def-distribution) $\stationary$ that does not change from one draw of the chain to the next.
+For every $t$, it satisfies
+
+$$
+\paren{\iterpoint{\vparam}{t} \sim \stationary} \implies \paren{\iterpoint{\vparam}{t+1} \sim \stationary}.
+$$ {#eq-stationary-distribution}
+
+Sources: @wiktionary_stationary_distribution and @wikipedia_stationary_distribution.
+:::
