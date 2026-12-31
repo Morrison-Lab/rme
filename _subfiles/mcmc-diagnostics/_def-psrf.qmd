@@ -3,6 +3,8 @@
 ::: {#def-psrf}
 #### Potential scale reduction factor
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Suppose that $m$ chains each give $n$ draws of a [parameter](@sds:def-population-parameter) $\param$ after [burn-in](#def-burnin).
 Let chain $j$ have [sample mean](@sds:def-sample-mean) $\samplemean{\param}{j}$ and [sample variance](@sds:def-sample-variance) $s_j^2$,
 and let $\smean{\param}$ be the mean of all the draws.

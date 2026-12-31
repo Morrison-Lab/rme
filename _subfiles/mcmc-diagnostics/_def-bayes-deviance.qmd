@@ -3,6 +3,8 @@
 ::: {#def-bayes-deviance}
 #### Bayesian deviance
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 The **Bayesian deviance** of a value $\vparam$ of the [parameters](@sds:def-population-parameter) is $-2$ times its [log-likelihood](@sds:def-loglik) for the [data](@sds:def-data-set) $\vy$ [@spiegelhalter2002bayesian]:
 
 $$

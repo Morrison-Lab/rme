@@ -3,6 +3,8 @@
 ::: {#exm-mcmc-vs-mle}
 #### Posterior and maximum likelihood estimates for the beetle data
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 @fig-mcmc-vs-mle compares the draws of the [slope](@mds:def-slope) in @exm-centered-dose with the fit of `glm()` to the same model.
 
 ::: {#fig-mcmc-vs-mle}

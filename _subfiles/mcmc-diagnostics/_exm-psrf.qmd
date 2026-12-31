@@ -3,6 +3,8 @@
 ::: {#exm-psrf}
 #### Potential scale reduction factor for the beetle chains
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 Take the two chains of @exm-beetle-chains.
 We discard the first 1,000 iterations as [burn-in](#def-burnin).
 The code computes the four quantities of @eq-psrf for the [slope](@mds:def-slope).
