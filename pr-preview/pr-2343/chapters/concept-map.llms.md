@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 22:45:40 (UTC)
+Last modified: 2026-12-31: 23:28:55 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 865 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2145 direct dependency links in all.
+There are 873 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2154 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -492,6 +492,7 @@ There are 865 labeled definitions and results in the notes. They use 10 prerequi
 > | [Residuals have mean zero when the linear predictor is correct](../chapters/linear-model-diagnostics.llms.md#thm-resid-unbiased) | Theorem | rme | 2 | 4 |
 > | [The deviance of a Gaussian linear model is its residual sum of squares in excess of the saturated model’s, divided by the variance](../chapters/linear-models-fit-and-selection.llms.md#thm-gaussian-deviance) | Theorem | rme | 2 | 4 |
 > | [Derivative of log-odds by probability](../chapters/logistic-regression.llms.md#thm-d_logodds-d_prob) | Theorem | rme | 1 | 4 |
+> | [Markov chain Monte Carlo](../chapters/mcmc.llms.md#def-mcmc) | Definition | rme | 4 | 4 |
 > | [Leverage for a GLM](../chapters/multiple-logistic-regression.llms.md#def-leverage-glm) | Definition | rme | 4 | 4 |
 > | [Nested regression models](../chapters/multiple-logistic-regression.llms.md#def-nested-regression) | Definition | rme | 1 | 4 |
 > | [Full-sample predictive margin](../chapters/odds-ratio-alternatives.llms.md#def-full-sample-predictive-margin) | Definition | rme | 2 | 4 |
@@ -533,6 +534,7 @@ There are 865 labeled definitions and results in the notes. They use 10 prerequi
 > | [Derivative of logit function](../chapters/logistic-regression.llms.md#cor-deriv-logit) | Corollary | rme | 1 | 3 |
 > | [Marginal model, population-averaged model](../chapters/marginal-models.llms.md#def-marginal-model) | Definition | rme | 3 | 3 |
 > | [Working covariance matrix](../chapters/marginal-models.llms.md#def-working-covariance) | Definition | rme | 2 | 3 |
+> | [Proposal distribution](../chapters/mcmc.llms.md#def-proposal-distribution) | Definition | rme | 3 | 3 |
 > | [Deviance residual](../chapters/multiple-logistic-regression.llms.md#def-deviance-residual-logistic) | Definition | rme | 3 | 3 |
 > | [Likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic) | Definition | rme | 3 | 3 |
 > | [Left truncation](../chapters/nonparametric-survival-analysis.llms.md#def-left-truncation) | Definition | rme | 1 | 3 |
@@ -719,7 +721,9 @@ There are 865 labeled definitions and results in the notes. They use 10 prerequi
 > | [Derivative of odds function](../chapters/logistic-regression.llms.md#thm-deriv-odds) | Theorem | rme | 1 | 1 |
 > | [The odds ratio is the exponential of](../chapters/logistic-regression.llms.md#thm-logistic-OR) $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ | Theorem | rme | 1 | 1 |
 > | [The population-averaged log odds ratio is closer to zero than the cluster-specific one](../chapters/marginal-models.llms.md#thm-averaged-odds-ratio) | Theorem | rme | 1 | 1 |
+> | [Acceptance ratio](../chapters/mcmc.llms.md#def-acceptance-ratio) | Definition | rme | 1 | 1 |
 > | [First-order autoregressive chain](../chapters/mcmc.llms.md#def-ar1-chain) | Definition | rme | 1 | 1 |
+> | [Full conditional distribution](../chapters/mcmc.llms.md#def-full-conditional) | Definition | rme | 1 | 1 |
 > | [Stationary distribution](../chapters/mcmc.llms.md#def-stationary-distribution) | Definition | rme | 1 | 1 |
 > | [Binned residual](../chapters/multiple-logistic-regression.llms.md#def-binned-residual) | Definition | rme | 1 | 1 |
 > | [Hosmer-Lemeshow statistic](../chapters/multiple-logistic-regression.llms.md#def-hosmer-lemeshow-stat) | Definition | rme | 1 | 1 |
