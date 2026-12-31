@@ -4245,7 +4245,7 @@
    "kind": "def",
    "title": "Complete pooling",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/intro-multilevel-models#def-crossed-effects",
@@ -4275,7 +4275,7 @@
    "kind": "def",
    "title": "Exchangeable working correlation",
    "external": false,
-   "position": 40
+   "position": 41
   },
   {
    "id": "rme/intro-multilevel-models#def-fixed-effect",
@@ -4295,7 +4295,7 @@
    "kind": "def",
    "title": "Generalized estimating equations",
    "external": false,
-   "position": 41
+   "position": 42
   },
   {
    "id": "rme/intro-multilevel-models#def-glmm",
@@ -4305,7 +4305,7 @@
    "kind": "def",
    "title": "Generalized linear mixed model, GLMM",
    "external": false,
-   "position": 37
+   "position": 38
   },
   {
    "id": "rme/intro-multilevel-models#def-group-level-predictor",
@@ -4315,7 +4315,7 @@
    "kind": "def",
    "title": "Group-level predictor",
    "external": false,
-   "position": 36
+   "position": 37
   },
   {
    "id": "rme/intro-multilevel-models#def-icc",
@@ -4335,7 +4335,7 @@
    "kind": "def",
    "title": "Marginal model, population-averaged model",
    "external": false,
-   "position": 38
+   "position": 39
   },
   {
    "id": "rme/intro-multilevel-models#def-mixed-model",
@@ -4395,7 +4395,7 @@
    "kind": "def",
    "title": "No pooling",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/intro-multilevel-models#def-one-way-mean-squares",
@@ -4425,7 +4425,7 @@
    "kind": "def",
    "title": "Partial pooling",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/intro-multilevel-models#def-random-effect",
@@ -4445,7 +4445,7 @@
    "kind": "def",
    "title": "Shrinkage, shrunk estimate",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/intro-multilevel-models#def-variance-components",
@@ -4465,7 +4465,7 @@
    "kind": "def",
    "title": "Varying-intercept model",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "rme/intro-multilevel-models#def-varying-slope",
@@ -4475,7 +4475,7 @@
    "kind": "def",
    "title": "Varying-intercept, varying-slope model",
    "external": false,
-   "position": 35
+   "position": 36
   },
   {
    "id": "rme/intro-multilevel-models#def-working-correlation",
@@ -4485,7 +4485,7 @@
    "kind": "def",
    "title": "Working correlation",
    "external": false,
-   "position": 39
+   "position": 40
   },
   {
    "id": "rme/intro-multilevel-models#lem-partial-pooling-blp",
@@ -4495,7 +4495,7 @@
    "kind": "lem",
    "title": "The partial-pooling weight minimizes the mean squared error",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/intro-multilevel-models#prp-pooling-weight-size",
@@ -4505,7 +4505,7 @@
    "kind": "prp",
    "title": "The partial-pooling weight is larger for a larger group",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/intro-multilevel-models#prp-re-indpt",
@@ -4526,6 +4526,16 @@
    "title": "Every observation has the same mean in the one-way random-effects model",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "rme/intro-multilevel-models#thm-boundary-lrt",
+   "site": "rme",
+   "page": "intro-multilevel-models",
+   "div": "thm-boundary-lrt",
+   "kind": "thm",
+   "title": "Under a null hypothesis on the boundary, the likelihood ratio statistic is 0 half of the time",
+   "external": false,
+   "position": 27
   },
   {
    "id": "rme/intro-multilevel-models#thm-cluster-pair-variance",
@@ -4605,7 +4615,7 @@
    "kind": "thm",
    "title": "The generalized estimating equations have mean zero under any working correlation",
    "external": false,
-   "position": 42
+   "position": 43
   },
   {
    "id": "rme/intro-multilevel-models#thm-nested-re-cov",
@@ -4625,7 +4635,7 @@
    "kind": "thm",
    "title": "The partial-pooling estimate of a group mean is a weighted average",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "rme/intro-multilevel-models#thm-re-cov",
@@ -8368,6 +8378,16 @@
    "position": 4
   },
   {
+   "id": "rme/spatial-statistics#thm-gls-cov",
+   "site": "rme",
+   "page": "spatial-statistics",
+   "div": "thm-gls-cov",
+   "kind": "thm",
+   "title": "The covariance matrix of generalized least squares uses the inverse of the error covariance matrix",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "rme/spatial-statistics#thm-gls-weighted-mean",
    "site": "rme",
    "page": "spatial-statistics",
@@ -8398,6 +8418,16 @@
    "position": 4
   },
   {
+   "id": "rme/study-designs#cor-prevalence-odds-ratio",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "cor-prevalence-odds-ratio",
+   "kind": "cor",
+   "title": "The prevalence odds ratio is the rate ratio times the ratio of the mean durations",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "rme/study-designs#def-case-cohort",
    "site": "rme",
    "page": "study-designs",
@@ -8425,7 +8455,7 @@
    "kind": "def",
    "title": "Conditional logistic regression",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/study-designs#def-incidence-density-sampling",
@@ -8445,7 +8475,7 @@
    "kind": "def",
    "title": "Conditional likelihood for matched sets",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/study-designs#def-matched-set",
@@ -8455,7 +8485,7 @@
    "kind": "def",
    "title": "Matched set",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/study-designs#def-prevalence-ratio",
@@ -8465,7 +8495,7 @@
    "kind": "def",
    "title": "Prevalence ratio",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/study-designs#def-set-logistic",
@@ -8475,7 +8505,7 @@
    "kind": "def",
    "title": "Logistic model for matched sets",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/study-designs#def-swimmer-plot",
@@ -8525,7 +8555,7 @@
    "kind": "thm",
    "title": "The conditional odds ratio for matched pairs is a ratio of discordant pairs",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/study-designs#thm-matched-set-prob",
@@ -8535,7 +8565,7 @@
    "kind": "thm",
    "title": "Given one case per set, the case probabilities don't depend on the set intercept term",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/study-designs#thm-or-sampled",
@@ -8555,7 +8585,7 @@
    "kind": "thm",
    "title": "Prevalence odds are the rate of new cases times the mean duration",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/study-designs#thm-set-indicator-or",
@@ -8565,7 +8595,17 @@
    "kind": "thm",
    "title": "With one intercept term per pair, the estimated odds ratio is the square of the conditional estimate",
    "external": false,
-   "position": 15
+   "position": 16
+  },
+  {
+   "id": "rme/study-designs#thm-three-ratios-order",
+   "site": "rme",
+   "page": "study-designs",
+   "div": "thm-three-ratios-order",
+   "kind": "thm",
+   "title": "The rate ratio lies between the risk ratio and the odds ratio",
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/categorical-tests#def-odds-ratio",
@@ -16802,6 +16842,14 @@
    "rme/spatial-statistics#def-exponential-correlation"
   ],
   [
+   "rme/spatial-statistics#thm-gls-cov",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/spatial-statistics#thm-gls-cov",
+   "rme/spatial-statistics#def-gls"
+  ],
+  [
    "rme/spatial-statistics#thm-gls-weighted-mean",
    "rme/Intro-to-GLMs#def-outcome"
   ],
@@ -16824,6 +16872,14 @@
   [
    "rme/study-designs#cor-or-outcome-sampling",
    "rme/study-designs#thm-or-sampled"
+  ],
+  [
+   "rme/study-designs#cor-prevalence-odds-ratio",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/study-designs#cor-prevalence-odds-ratio",
+   "rme/study-designs#thm-prevalence-odds"
   ],
   [
    "rme/study-designs#def-conditional-logistic",
@@ -16972,6 +17028,22 @@
   [
    "rme/study-designs#thm-set-indicator-or",
    "rme/study-designs#thm-matched-pairs-or"
+  ],
+  [
+   "rme/study-designs#thm-three-ratios-order",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/study-designs#thm-three-ratios-order",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/study-designs#thm-three-ratios-order",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/study-designs#thm-three-ratios-order",
+   "rme/binary-outcome-associations#def-risk-epi"
   ]
  ],
  "cycles": [],

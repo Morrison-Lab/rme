@@ -16,7 +16,7 @@ When nearby observations are alike
 
 Published
 
-Last modified: 2026-12-30: 22:20:07 (UTC)
+Last modified: 2026-12-30: 23:07:59 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -944,6 +944,119 @@ One way to handle [spatial autocorrelation](#def-spatial-autocorrelation) is to 
 > The model for [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) in [Example 4.3](#exm-gls-radon) takes the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a county’s value to be [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to 1 divided by its number of houses. The weight $w_i$ in [Theorem 4.1](#thm-gls-weighted-mean) is therefore the number of houses in county $i$. [Table 4.2](#tbl-gls-weighted-mean) shows that this [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) equals the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from `gls()`.
 >
 > Weighting by houses turns the county [averages](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) back into the average over all 919 houses. The house values are [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) from a [linear regression](https://morrison-lab.github.io/sds/correlation-regression.html#def-linear-regression) with an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so their average is 0 by [Corollary: With an intercept term, the residuals sum to zero](../chapters/linear-model-diagnostics.llms.md#cor-ols-resid-sum-zero). Without weights, the average is 0.15, because a county with few houses then has the same weight as a county with many.
+
+> **NOTE:**
+>
+> **Theorem 4.2 (The covariance matrix of generalized least squares uses the inverse of the error covariance matrix)** Suppose that the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) $\Sigma$ of the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ in [Definition 4.3](#def-gls) is known. Then the [generalized least squares](#def-gls) [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}$ has the covariance matrix:
+>
+> $${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}\right)\mathclose{}}
+> = \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}\right)\mathclose{}}^{-1}}_{(p+1) \times (p+1)}
+> \tag{4.8}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathbf{M}$ and $\mathbf{A}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) from [Equation 4.3](#eq-gls):
+>
+> $$\begin{aligned}
+> \underbrace{\mathbf{M}}_{(p+1) \times (p+1)} &\stackrel{\text{def}}{=}{\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}
+> \\ \underbrace{\mathbf{A}}_{(p+1) \times n} &\stackrel{\text{def}}{=}{\mathbf{M}^{-1}} {\mathbf{X}}^{\top} {\Sigma^{-1}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> \end{aligned}
+> \tag{4.9}$$
+>
+> The [estimator](https://morrison-lab.github.io/sds/estimation.html#def-estimator) is then $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}} = \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$. The matrix $\Sigma$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric) is symmetric. The matrix $\mathbf{M}$ is therefore symmetric too, and so is ${\mathbf{M}^{-1}}$. The [transpose](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose) of $\mathbf{A}$ is:
+>
+> $$\begin{aligned}
+> \underbrace{{\mathbf{A}}^{\top}}_{n\times (p+1)} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> &= {\mathopen{}\left({\mathbf{M}^{-1}} {\mathbf{X}}^{\top} {\Sigma^{-1}}\right)\mathclose{}}^{\top} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(definition of } \mathbf{A} \text{)}
+> \\ &= {\mathopen{}\left({\Sigma^{-1}}\right)\mathclose{}}^{\top} {\mathopen{}\left({\mathbf{X}}^{\top}\right)\mathclose{}}^{\top} {\mathopen{}\left({\mathbf{M}^{-1}}\right)\mathclose{}}^{\top}
+> && \text{(transpose of a product)}
+> \\ &= {\Sigma^{-1}} \, {\mathopen{}\left({\mathbf{X}}^{\top}\right)\mathclose{}}^{\top} {\mathbf{M}^{-1}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(symmetric matrices)}
+> \\ &= {\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}}
+> && \text{(transpose twice)}
+> \end{aligned}
+> \tag{4.10}$$
+>
+> The [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ have the same [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) as the [errors](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$, because their mean $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is constant. When a constant matrix $\mathbf{A}$ multiplies a [random vector](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), the covariance matrix gains the factor $\mathbf{A}$ on the left and the factor ${\mathbf{A}}^{\top}$ on the right:
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{\text{GLS}}\right)\mathclose{}}
+> &= \mathbf{A} \Sigma{\mathbf{A}}^{\top}
+> && \text{(constant matrix)}
+> \\ &= \mathopen{}\left({\mathbf{M}^{-1}} {\mathbf{X}}^{\top} {\Sigma^{-1}}\right)\mathclose{} \Sigma\mathopen{}\left({\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}}\right)\mathclose{} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(substitute)}
+> \\ &= {\mathbf{M}^{-1}} {\mathbf{X}}^{\top} \mathopen{}\left({\Sigma^{-1}} \Sigma\right)\mathclose{} {\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(regroup)}
+> \\ &= {\mathbf{M}^{-1}} {\mathbf{X}}^{\top} \mathbb{I}_{n} {\Sigma^{-1}} \mathbf{X}{\mathbf{M}^{-1}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(inverse times matrix)}
+> \\ &= {\mathbf{M}^{-1}} \mathopen{}\left({\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}\right)\mathclose{} {\mathbf{M}^{-1}} % <!-- check-macro-expansions: allow: this row shows the separate factors -->
+> && \text{(identity matrix)}
+> \\ &= {\mathbf{M}^{-1}} \mathbf{M} {\mathbf{M}^{-1}}
+> && \text{(definition of } \mathbf{M} \text{)}
+> \\ &= \mathbb{I}_{p+1} {\mathbf{M}^{-1}}
+> && \text{(inverse times matrix)}
+> \\ &= {\mathbf{M}^{-1}}
+> && \text{(identity matrix)}
+> \end{aligned}
+> \tag{4.11}$$
+
+> **NOTE:**
+>
+> **Example 4.5 (Computing the standard errors of the mean radon)**
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > n_counties <- nrow(counties)
+> > error_covariance <- function(fit, correlation) {
+> >   error_sd <- fit$sigma / sqrt(counties$houses)
+> >   correlation * outer(error_sd, error_sd)
+> > }
+> > theorem_se <- function(covariance) {
+> >   inverse_covariance <- solve(covariance)
+> >   variance <- 1 / sum(inverse_covariance)
+> >   sqrt(variance * n_counties / (n_counties - 1))
+> > }
+> > gls_se <- function(fit) {
+> >   covariance <- vcov(fit)
+> >   sqrt(covariance[1, 1])
+> > }
+> > no_correlation <- diag(n_counties)
+> > range_km <- fitted_range(mean_correlated)
+> > correlation_by_distance <- exponential_correlation(county_distance, range_km)
+> > covariance_uncorrelated <- error_covariance(mean_uncorrelated, no_correlation)
+> > covariance_correlated <- error_covariance(
+> >   mean_correlated, correlation_by_distance
+> > )
+> > theorem_uncorrelated <- theorem_se(covariance_uncorrelated)
+> > theorem_correlated <- theorem_se(covariance_correlated)
+> > gls_uncorrelated <- gls_se(mean_uncorrelated)
+> > gls_correlated <- gls_se(mean_correlated)
+> > stopifnot(
+> >   abs(theorem_uncorrelated - gls_uncorrelated) < 1e-6,
+> >   abs(theorem_correlated - gls_correlated) < 1e-6
+> > )
+> > tibble::tribble(
+> >   ~Errors, ~`Theorem SE`, ~`gls() SE`,
+> >   "uncorrelated", theorem_uncorrelated, gls_uncorrelated,
+> >   "exponential", theorem_correlated, gls_correlated
+> > ) |>
+> >   knitr::kable(digits = 4)
+> > ```
+> >
+> > | Errors       | Theorem SE | gls() SE |
+> > |:-------------|-----------:|---------:|
+> > | uncorrelated |     0.0413 |   0.0413 |
+> > | exponential  |     0.0649 |   0.0649 |
+> >
+> > Table 4.3: [Standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) (SE) of the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) mean county radon value, from [Theorem 4.2](#thm-gls-cov) and from `gls()`.
+>
+> The models in [Example 4.3](#exm-gls-radon) have only an [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept), so $\mathbf{X}$ is one [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) ones. The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{X}}^{\top} {\Sigma^{-1}} \mathbf{X}$ in [Theorem 4.2](#thm-gls-cov) is then a single number, the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of every entry of ${\Sigma^{-1}}$. For a known $\Sigma$, the [standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) is 1 divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of that sum.
+>
+> [Theorem 4.2](#thm-gls-cov) takes $\Sigma$ as known, but `gls()` [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) it. When it uses [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), `gls()` also multiplies the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) by $n/ (n- 1)$ when the model has one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor). The standard errors in [Table 4.3](#tbl-gls-cov) include that factor for the 85 counties, and they equal the ones from `gls()`.
 
 # 5 Explaining the pattern
 

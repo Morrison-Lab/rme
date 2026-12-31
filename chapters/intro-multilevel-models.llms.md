@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30: 22:20:07 (UTC)
+Last modified: 2026-12-30: 23:07:59 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1273,8 +1273,6 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 >
 > Measurements from the same laboratory are highly correlated even when they come from batches analyzed a month apart.
 
-Testing whether a variance component is zero is harder than testing a [fixed effect](#def-fixed-effect), because a value such as $\sigma_L^2 = 0$ lies on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space): a variance cannot be negative, so the usual large-sample distribution of the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) does not apply [\[1\]](#ref-rocke2021epi204).
-
 ## 2.4 Crossed random effects
 
 > **NOTE:**
@@ -1428,6 +1426,128 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 > - the same solution on two plates: $3.731 / 4.75 \approx 0.79$;
 > - different solutions on different plates: $0$.
 
+## 2.5 Testing a variance component
+
+Testing whether a [variance component](#def-variance-components) is zero is harder than testing a [fixed effect](#def-fixed-effect), because a value such as $\sigma_L^2 = 0$ lies on the boundary of the [parameter space](https://morrison-lab.github.io/sds/bayesian-inference.html#def-parameter-space): a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) cannot be negative, so the usual large-sample [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) does not apply [\[1\]](#ref-rocke2021epi204). One [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) shows what happens instead.
+
+> **NOTE:**
+>
+> **Theorem 2.9 (Under a null hypothesis on the boundary, the likelihood ratio statistic is 0 half of the time)** Suppose that a [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) $\theta$ cannot be negative. Suppose that we [observe](https://morrison-lab.github.io/pds/random-variables.html#def-realization) one [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $U$ with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) ${\operatorname{N}\mathopen{}\left(\theta, \tau^2\right)\mathclose{}}$, where the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\tau^2$ is known and positive. The [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that $\theta= 0$. Let $\Lambda$ be the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) for this hypothesis, and let $Q$ have the $\chi^2$ distribution with 1 [degree of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), $\chi^{2}_1$. If the null hypothesis is true, then $\Lambda$ is 0 with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, and it exceeds a positive number $c$ half as often as $Q$ does:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(\Lambda= 0\right)\mathclose{}} &= \frac{1}{2}
+> \\
+> {\Pr\mathopen{}\left(\Lambda> c\right)\mathclose{}} &= \frac{1}{2} {\Pr\mathopen{}\left(Q > c\right)\mathclose{}}
+> \end{aligned}
+> \tag{2.44}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $u$ be the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of $U$. The [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) at $u$:
+>
+> $${\ell\mathopen{}\left(\theta\right)\mathclose{}} = -\frac{1}{2} {\operatorname{log}\mathopen{}\left\{2 \pi \tau^2\right\}\mathclose{}} - \frac{1}{2 \tau^2} {\mathopen{}\left(u - \theta\right)\mathclose{}}^{2}
+> \tag{2.45}$$
+>
+> It is largest where $\theta$ is closest to $u$. Among the values that are not negative, the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) $\hat{\theta}$ is therefore $u$ if $u > 0$, and 0 if $u \le 0$.
+>
+> If the observed value is not positive, the two log-likelihoods in the [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) are the same, which makes the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) 0. If the observed value is positive, the statistic is:
+>
+> $$\begin{aligned}
+> \Lambda
+> &= 2 \mathopen{}\left({\ell\mathopen{}\left(u\right)\mathclose{}} - {\ell\mathopen{}\left(0\right)\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two log-likelihoods, neither a fixed reference -->
+> && \text{(definition)}
+> \\
+> &= 2 \mathopen{}\left(-\frac{1}{2 \tau^2} {\mathopen{}\left(u - u\right)\mathclose{}}^{2} + \frac{1}{2 \tau^2} {\mathopen{}\left(u - 0\right)\mathclose{}}^{2}\right)\mathclose{}
+> && \text{(cancel the logarithms)}
+> \\
+> &= 2 \cdot \frac{u^2}{2 \tau^2}
+> && \text{(subtract)}
+> \\
+> &= \frac{u^2}{\tau^2}
+> && \text{(cancel 2)}
+> \end{aligned}
+> \tag{2.46}$$
+>
+> Suppose now that $\theta= 0$, and let $Z \stackrel{\text{def}}{=}U / \tau$, which has the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$. The statistic is 0 exactly when $Z \le 0$, which has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$, because ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$ is symmetric around 0. For $c > 0$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(\Lambda> c\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(Z > 0, Z^2 > c\right)\mathclose{}}
+> && \text{(the two cases)}
+> \\
+> &= {\Pr\mathopen{}\left(Z > \sqrt{c}\right)\mathclose{}}
+> && \text{(take square roots)}
+> \\
+> &= \frac{1}{2} \mathopen{}\left({\Pr\mathopen{}\left(Z > \sqrt{c}\right)\mathclose{}} + {\Pr\mathopen{}\left(Z < -\sqrt{c}\right)\mathclose{}}\right)\mathclose{}
+> && \text{(symmetry around 0)}
+> \\
+> &= \frac{1}{2} {\Pr\mathopen{}\left(Z^2 > c\right)\mathclose{}}
+> && \text{(combine the events)}
+> \\
+> &= \frac{1}{2} {\Pr\mathopen{}\left(Q > c\right)\mathclose{}}
+> && (Z^2 \sim \chi^{2}_1)
+> \end{aligned}
+> \tag{2.47}$$
+
+> **NOTE:**
+>
+> **Example 2.20 (Testing whether the yield of dyestuff varies between batches)** The `Dyestuff` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in the `lme4` package [\[7\]](#ref-bates2015lme4) give the yield of five [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) from each of six batches. The [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) between batches is $\sigma_\alpha^2 = 0$. We fit the [one-way random-effects model](#def-one-way-re) and the model without batches by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle):
+>
+> Show R code
+>
+> ``` downlit
+> batch_fit <- lmer(Yield ~ 1 + (1 | Batch), data = Dyestuff, REML = FALSE)
+> no_batch_fit <- lm(Yield ~ 1, data = Dyestuff)
+> batch_loglik <- logLik(batch_fit) |>
+>   as.numeric()
+> no_batch_loglik <- logLik(no_batch_fit) |>
+>   as.numeric()
+> loglik_gain <- batch_loglik - no_batch_loglik
+> batch_lrt <- 2 * loglik_gain
+> batch_usual_p <- pchisq(batch_lrt, df = 1, lower.tail = FALSE)
+> c(statistic = batch_lrt, usual_p = batch_usual_p, half_p = batch_usual_p / 2)
+> #> statistic   usual_p    half_p 
+> #> 5.4028261 0.0201042 0.0100521
+> ```
+>
+> The [likelihood ratio statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) is $\Lambda= 5.40$. The $\chi^2$ distribution with 1 [degree of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) gives the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) 0.020. [Theorem 2.9](#thm-boundary-lrt) says to take half of it, which is 0.010. [Figure 2.3](#fig-boundary-lrt) shows the two p-values for other values of the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic).
+>
+> Both p-values rely on a large sample, and six batches are few. The [one-way analysis of variance](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-one-way-anova) does not need a large sample, and its [F-test](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-partial-f-test) gives the p-value 0.004. Half of the usual p-value is closer to it than the usual p-value is.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > usual_label <- "Usual"
+> > boundary_label <- "Allows for the boundary"
+> > statistic_grid <- seq(0.02, 8, by = 0.02)
+> > tibble::tibble(statistic = statistic_grid) |>
+> >   dplyr::mutate(
+> >     usual = pchisq(statistic, df = 1, lower.tail = FALSE),
+> >     boundary = usual / 2
+> >   ) |>
+> >   tidyr::pivot_longer(-statistic, names_to = "method", values_to = "p") |>
+> >   dplyr::mutate(
+> >     method = ifelse(method == "usual", usual_label, boundary_label)
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = statistic, y = p, colour = method, linetype = method) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = batch_lrt, linetype = "dashed") +
+> >   ggplot2::labs(
+> >     x = "Likelihood ratio statistic", y = "p-value", colour = "", linetype = ""
+> >   )
+> > ```
+> >
+> > [![P-value against the likelihood ratio statistic, from 0 to 8. Both curves fall toward 0. The curve that allows for the boundary is half as high as the usual curve everywhere. A dashed vertical line marks the dyestuff statistic, near 5.4.](intro-multilevel-models_files/figure-revealjs/unnamed-chunk-6-1.png)](intro-multilevel-models_files/figure-revealjs/unnamed-chunk-6-1.png "Figure 2.3: The p-value for a variance of 0, by the usual method and allowing for the boundary. The vertical line marks the statistic for the dyestuff data.")
+> >
+> > Figure 2.3: The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of 0, by the usual method and allowing for the boundary. The vertical line marks the [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) for the dyestuff [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+
+> **NOTE:**
+>
+> *Remark 2.2* (Extending the theorem to variance components). [Theorem 2.9](#thm-boundary-lrt) is about one [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate). Self and Liang [\[14\]](#ref-self1987asymptotic) prove that [likelihood ratio statistics](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) from large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) behave in the same way, and Stram and Lee [\[15\]](#ref-stram1994variance) apply this [result](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) to [mixed models](#def-mixed-model) with many [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) groups. The [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) in [Example 4.3](#exm-radon-slope-lrt) adds [varying slopes](#def-varying-slope) to a [varying-intercept model](#def-varying-intercept), which adds a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation). Its [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) follows the $\chi^2$ distributions with 1 and 2 [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist), each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1/2$ [\[15\]](#ref-stram1994variance).
+
 # 3 Multilevel models: complete, no, and partial pooling
 
 > **TIP:**
@@ -1436,13 +1556,13 @@ Testing whether a variance component is zero is harder than testing a [fixed eff
 
 > **TIP:**
 >
-> Richard McElreath’s [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and [partial pooling](#def-partial-pooling). The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm). The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), as this chapter does with `lmer()` [\[14\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01) introduces multilevel models and [partial pooling](#def-partial-pooling). The lecture fits these models using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm). The same model structures can also be fit by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle), as this chapter does with `lmer()` [\[16\]](#ref-mcelreath2026rethinking).
 
-A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[15, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.6](#def-nested-re) are the simplest multilevel models.
+A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#def-hierarchical-model) is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) whose coefficients are allowed to vary by group, with the group-level coefficients themselves given a model [\[17, Ch. 12\]](#ref-gelman2006data). The [random-effects](#def-random-effect) models in [Definition 2.1](#def-one-way-re) and [Definition 2.6](#def-nested-re) are the simplest multilevel models.
 
 > **NOTE:**
 >
-> **Example 3.1 (Radon in Minnesota homes)** Gelman and Hill [\[15, Ch. 12\]](#ref-gelman2006data) analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the `rstanarm` R package [\[16\]](#ref-goodrich2024rstanarm):
+> **Example 3.1 (Radon in Minnesota homes)** Gelman and Hill [\[17, Ch. 12\]](#ref-gelman2006data) analyze measurements of indoor radon, a radioactive gas that can cause lung cancer, from 919 houses in 85 Minnesota counties. We use the copy of these data distributed with the `rstanarm` R package [\[18\]](#ref-goodrich2024rstanarm):
 >
 > - `log_radon`: [natural log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the radon measurement in the house;
 > - `floor`: `0` if the measurement was taken in the basement, `1` if on the first floor;
@@ -1478,11 +1598,11 @@ A [multilevel model](https://morrison-lab.github.io/sds/bayesian-inference.html#
 
 Substituting the second line of [Equation 3.1](#eq-multilevel-radon) into the first gives the [one-way random-effects model](#def-one-way-re), with the indices swapped and with group sizes that can differ. Here $j$ is the group (the county) and $i$ is the [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) (the house), in the opposite order from [Definition 2.1](#def-one-way-re). County $j$ has ${n_{j}}$ houses, instead of the same number $m$ in every group.
 
-Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the true mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in county $j$. There are three ways to estimate it [\[15, Ch. 12\]](#ref-gelman2006data): [complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
+Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the true mean [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) radon level in county $j$. There are three ways to estimate it [\[17, Ch. 12\]](#ref-gelman2006data): [complete pooling](#def-complete-pooling), [no pooling](#def-no-pooling), and [partial pooling](#def-partial-pooling).
 
 > **NOTE:**
 >
-> **Definition 3.1 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[17\]](#ref-wiktionary_complete), [\[18\]](#ref-wiktionary_pooling):
+> **Definition 3.1 (Complete pooling)** Suppose that there are $G$ groups, that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$, and that all the groups together have $n$. **Complete pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) every group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of all $n$ outcomes [\[19\]](#ref-wiktionary_complete), [\[20\]](#ref-wiktionary_pooling):
 >
 > $$\hat{\mu}_j^{\text{complete}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{G} \sum_{i=1}^{n_j} y_{ij}
 > \tag{3.2}$$
@@ -1521,7 +1641,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.
 
 > **NOTE:**
 >
-> **Definition 3.2 (No pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$. **No pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$ of that group’s own outcomes [\[18\]](#ref-wiktionary_pooling), [\[19\]](#ref-wiktionary_no):
+> **Definition 3.2 (No pooling)** Suppose that group $j$ has $n_j$ [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $y_{1j}, \ldots, y_{n_j j}$. **No pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) $\bar{y}_j$ of that group’s own outcomes [\[20\]](#ref-wiktionary_pooling), [\[21\]](#ref-wiktionary_no):
 >
 > $$\hat{\mu}_j^{\text{none}} \stackrel{\text{def}}{=}\bar{y}_j
 > \tag{3.3}$$
@@ -1569,7 +1689,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.
 
 > **NOTE:**
 >
-> **Definition 3.3 (Partial pooling)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of all the groups follow a [random-intercept model](#def-one-way-re), in which group $j$ has mean $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ ([Definition 2.1](#def-one-way-re)). **Partial pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), given all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[18\]](#ref-wiktionary_pooling), [\[20\]](#ref-wiktionary_partial):
+> **Definition 3.3 (Partial pooling)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) of all the groups follow a [random-intercept model](#def-one-way-re), in which group $j$ has mean $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ ([Definition 2.1](#def-one-way-re)). **Partial pooling** [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) each group’s mean by its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) in the [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model), given all the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[20\]](#ref-wiktionary_pooling), [\[22\]](#ref-wiktionary_partial):
 >
 > $$\hat{\mu}_j^{\text{partial}} \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\mu+ \alpha_j \mid\text{data}\right]\mathclose{}}}
 > \tag{3.4}$$
@@ -1664,7 +1784,7 @@ Let $\mu_j \stackrel{\text{def}}{=}\mu+ \alpha_j$ [denote](https://morrison-lab.
 > $$w_j \stackrel{\text{def}}{=}\frac{{n_{j}} / \sigma^2}{{n_{j}} / \sigma^2+ 1 / \sigma_\alpha^2}
 > \tag{3.5}$$
 >
-> Then the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mu}_j$ of the mean of group $j$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group’s sample mean and the overall mean, with weights $w_j$ and $1 - w_j$ [\[15, Ch. 12\]](#ref-gelman2006data):
+> Then the [partial-pooling](#def-partial-pooling) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mu}_j$ of the mean of group $j$ is a [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the group’s sample mean and the overall mean, with weights $w_j$ and $1 - w_j$ [\[17, Ch. 12\]](#ref-gelman2006data):
 >
 > $$\begin{aligned}
 > \hat{\mu}_j
@@ -1860,7 +1980,7 @@ Large groups keep estimates close to their own [sample means](https://morrison-l
 >
 > **Definition 3.4 (Shrinkage, shrunk estimate)**
 >
-> A group’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is **shrunk** when a method moves it from the group’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) toward a value shared by all the groups. This movement is called **shrinkage** [\[1\]](#ref-rocke2021epi204), [\[21\]](#ref-wiktionary_shrinkage).
+> A group’s [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is **shrunk** when a method moves it from the group’s own [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) toward a value shared by all the groups. This movement is called **shrinkage** [\[1\]](#ref-rocke2021epi204), [\[23\]](#ref-wiktionary_shrinkage).
 
 > **NOTE:**
 >
@@ -2147,15 +2267,15 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 
 > **TIP:**
 >
-> Richard McElreath’s [*Multilevel Model Expansion*](https://www.youtube.com/watch?v=Nv2rm1s9q6I) (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) [\[14\]](#ref-mcelreath2026rethinking).
+> Richard McElreath’s [*Multilevel Model Expansion*](https://www.youtube.com/watch?v=Nv2rm1s9q6I) (Statistical Rethinking 2026, Lecture B02) continues Lecture B01’s treatment of multilevel models, again using [Bayesian inference](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) [\[16\]](#ref-mcelreath2026rethinking).
 
-[Covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) enter a multilevel model as [fixed effects](#def-fixed-effect), and their coefficients can also vary by group [\[15, Ch. 12\]](#ref-gelman2006data).
+[Covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) enter a multilevel model as [fixed effects](#def-fixed-effect), and their coefficients can also vary by group [\[17, Ch. 12\]](#ref-gelman2006data).
 
 > **NOTE:**
 >
 > **Definition 4.1 (Varying-intercept model)**
 >
-> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and gives all groups the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1}$ [\[15, Ch. 12\]](#ref-gelman2006data):
+> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and gives all groups the same [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1}$ [\[17, Ch. 12\]](#ref-gelman2006data):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \beta_{1} x_{ij} + \epsilon_{ij}
 > \tag{4.1}$$
@@ -2241,7 +2361,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 4.2 (Varying-intercept, varying-slope model)**
 >
-> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept, varying-slope model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and its own [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1} + \gamma_j$ [\[15, Ch. 13\]](#ref-gelman2006data):
+> Let $Y_{ij}$ be the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$, and let $x_{ij}$ be the value of its [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors). A **varying-intercept, varying-slope model** gives each group its own [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), $\beta_{0} + \alpha_j$, and its own [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope), $\beta_{1} + \gamma_j$ [\[17, Ch. 13\]](#ref-gelman2006data):
 >
 > $$Y_{ij} \stackrel{\text{def}}{=}\beta_{0} + \alpha_j + \mathopen{}\left(\beta_{1} + \gamma_j\right)\mathclose{} x_{ij} + \epsilon_{ij}
 > \tag{4.3}$$
@@ -2313,7 +2433,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 4.3 (Group-level predictor)**
 >
-> A **group-level predictor** is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that has the same value, $u_j$, for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$ [\[15, Ch. 12\]](#ref-gelman2006data):
+> A **group-level predictor** is a [covariate](../chapters/Intro-to-GLMs.llms.md#def-predictors) that has the same value, $u_j$, for every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ in group $j$ [\[17, Ch. 12\]](#ref-gelman2006data):
 >
 > $$x_{ij} = u_j \quad \text{for every observation } i \text{ in group } j
 > \tag{4.4}$$
@@ -2396,7 +2516,7 @@ The weight $w_j$ is not arbitrary: even without the normality assumptions, it is
 >
 > **Definition 5.1 (Generalized linear mixed model, GLMM)**
 >
-> A **generalized linear mixed model** (**GLMM**) is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with [random effects](#def-random-effect) added to its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[2, Ch. 11\]](#ref-dobson4e), [\[15, Ch. 14\]](#ref-gelman2006data), [\[22\]](#ref-wikipedia_generalized_linear_mixed_model), [\[23\]](#ref-wikipedia_glmm).
+> A **generalized linear mixed model** (**GLMM**) is a [generalized linear model](../chapters/Intro-to-GLMs.llms.md#def-glm) with [random effects](#def-random-effect) added to its [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) [\[2, Ch. 11\]](#ref-dobson4e), [\[17, Ch. 14\]](#ref-gelman2006data), [\[24\]](#ref-wikipedia_generalized_linear_mixed_model), [\[25\]](#ref-wikipedia_glmm).
 
 For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary) with [random intercept terms](#def-one-way-re), the [GLMM](#def-glmm) is
 
@@ -2405,7 +2525,7 @@ $${\operatorname{log}\mathopen{}\left\{\frac{\pi_{ij}}{1 - \pi_{ij}}\right\}\mat
 \alpha_j \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(0, \sigma_\alpha^2\right)\mathclose{}}
 \tag{5.1}$$
 
-[\[2, Ch. 11\]](#ref-dobson4e), [\[15, Ch. 14\]](#ref-gelman2006data). Each group’s [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are multiplied by ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$, so about 95% of groups have odds within a factor of ${\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}$ of the odds for a typical group [\[1\]](#ref-rocke2021epi204).
+[\[2, Ch. 11\]](#ref-dobson4e), [\[17, Ch. 14\]](#ref-gelman2006data). Each group’s [odds](../chapters/binary-outcome-associations.llms.md#def-odds) are multiplied by ${\operatorname{exp}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}$, so about 95% of groups have odds within a factor of ${\operatorname{exp}\mathopen{}\left\{\pm 2\sigma_\alpha\right\}\mathclose{}}$ of the odds for a typical group [\[1\]](#ref-rocke2021epi204).
 
 > **NOTE:**
 >
@@ -2444,7 +2564,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > $$g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y_{ij} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}\right]\mathclose{}}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{ij}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{6.1}$$
 >
-> [\[24\]](#ref-gallis2020xtgeebcv).
+> [\[26\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2506,7 +2626,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Definition 6.2 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[24\]](#ref-gallis2020xtgeebcv).
+> **Definition 6.2 (Working correlation)** A **working [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation)** is an assumed [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong [\[26\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2556,7 +2676,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 >
 > $${\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{6.2}$$
 >
-> [\[24\]](#ref-gallis2020xtgeebcv).
+> [\[26\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
@@ -2590,11 +2710,11 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{6.3}$$
 >
-> [\[24\]](#ref-gallis2020xtgeebcv).
+> [\[26\]](#ref-gallis2020xtgeebcv).
 
 > **NOTE:**
 >
-> **Example 6.4 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[25\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
+> **Example 6.4 (Period effects averaged over herds)** We fit a [marginal model](#def-marginal-model) to the `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with `geeglm()` from the `geepack` package [\[27\]](#ref-halekoh2006geepack). The [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) is between animals, so the data need one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per animal. We therefore first expand the herd [counts](https://morrison-lab.github.io/sds/data.html#def-count) into 842 rows. Each row is one animal in one period.
 >
 > Show R code
 >
@@ -2685,7 +2805,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > = \mathbf{0}_{p \times 1}
 > \tag{6.5}$$
 >
-> [\[4, p. 281\]](#ref-vittinghoff2e), [\[26\]](#ref-liang1986longitudinal).
+> [\[4, p. 281\]](#ref-vittinghoff2e), [\[28\]](#ref-liang1986longitudinal).
 
 > **NOTE:**
 >
@@ -2758,7 +2878,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> *Remark 6.1* (Robust standard errors need many clusters). GEE software reports a robust (“sandwich”) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default, which uses the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each cluster instead of trusting the [working correlation](#def-working-correlation). If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other, the model for the mean is correct, and there are many clusters, then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid even if the [working correlation](#def-working-correlation) is wrong [\[24\]](#ref-gallis2020xtgeebcv). With fewer than 30 to 40 clusters, the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small, so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) are rejected too often [\[24\]](#ref-gallis2020xtgeebcv). The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds, so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in [Figure 6.4](#fig-gee) are probably too narrow.
+> *Remark 6.1* (Robust standard errors need many clusters). GEE software reports a robust (“sandwich”) [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) by default, which uses the spread of the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) in each cluster instead of trusting the [working correlation](#def-working-correlation). If the clusters are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of each other, the model for the mean is correct, and there are many clusters, then the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) and the robust standard errors remain valid even if the [working correlation](#def-working-correlation) is wrong [\[26\]](#ref-gallis2020xtgeebcv). With fewer than 30 to 40 clusters, the robust [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) estimate tends to be too small, so true [null hypotheses](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) are rejected too often [\[26\]](#ref-gallis2020xtgeebcv). The `cbpp` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have only 15 herds, so the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [marginal model](#def-marginal-model) in [Figure 6.4](#fig-gee) are probably too narrow.
 
 > **NOTE:**
 >
@@ -2839,25 +2959,25 @@ For more, see:
 - Books:
   - Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 11, on clustered and longitudinal data
   - Vittinghoff et al. [\[4\]](#ref-vittinghoff2e) [Chapter 7](https://link.springer.com/chapter/10.1007/978-1-4614-1353-0_7)
-  - Gelman and Hill [\[15\]](#ref-gelman2006data)
-  - Jiang and Nguyen [\[27\]](#ref-jiming2021)
+  - Gelman and Hill [\[17\]](#ref-gelman2006data)
+  - Jiang and Nguyen [\[29\]](#ref-jiming2021)
     - by UC Davis Statistics Professor and GGE faculty member [Jiming Jiang](https://www.stat.ucdavis.edu/~jiang/)
-  - Faraway [\[28\]](#ref-faraway2016extending)
-  - McCulloch et al. [\[29\]](#ref-mcculloch2008generalized)
-  - Hedeker and Gibbons [\[30\]](#ref-hedeker2006)
-  - Wakefield [\[31\]](#ref-wakefield2013)
-  - Zuur [\[32\]](#ref-zuur2009)
-  - Diggle et al. [\[33\]](#ref-DigglePeter2013AoLD)
-  - Fitzmaurice et al. [\[34\]](#ref-fitzmaurice2012)
+  - Faraway [\[30\]](#ref-faraway2016extending)
+  - McCulloch et al. [\[31\]](#ref-mcculloch2008generalized)
+  - Hedeker and Gibbons [\[32\]](#ref-hedeker2006)
+  - Wakefield [\[33\]](#ref-wakefield2013)
+  - Zuur [\[34\]](#ref-zuur2009)
+  - Diggle et al. [\[35\]](#ref-DigglePeter2013AoLD)
+  - Fitzmaurice et al. [\[36\]](#ref-fitzmaurice2012)
     - The [book’s website](https://content.sph.harvard.edu/fitzmaur/ala2e/) has the datasets, lecture slides, and example programs in SAS, Stata, and R.
-  - Fitzmaurice et al. [\[35\]](#ref-fitzmaurice2009)
-  - Gałecki and Burzykowski [\[36\]](#ref-galecki2013)
-  - Congdon [\[37\]](#ref-congdon2020)
-  - Molenberghs and Verbeke [\[38\]](#ref-molenberghs2005)
-  - Verbeke and Molenberghs [\[39\]](#ref-VerbekeGeert2000LMMf)
-  - Alday et al. [\[40\]](#ref-alday_embrace_uncertainty)
+  - Fitzmaurice et al. [\[37\]](#ref-fitzmaurice2009)
+  - Gałecki and Burzykowski [\[38\]](#ref-galecki2013)
+  - Congdon [\[39\]](#ref-congdon2020)
+  - Molenberghs and Verbeke [\[40\]](#ref-molenberghs2005)
+  - Verbeke and Molenberghs [\[41\]](#ref-VerbekeGeert2000LMMf)
+  - Alday et al. [\[42\]](#ref-alday_embrace_uncertainty)
     - This free online book fits [mixed models](#def-mixed-model) in Julia, with the `MixedModels.jl` package. One of its authors, Douglas Bates, is also an author of `lme4`.
-  - Jewell and Hubbard [\[41\]](#ref-jewell2016analysis)
+  - Jewell and Hubbard [\[43\]](#ref-jewell2016analysis)
     - by UC Berkeley professors
 
 # References
@@ -2916,113 +3036,121 @@ Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. 
 
 \[14\]
 
-R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
+S. G. Self and K.-Y. Liang, “Asymptotic properties of maximum likelihood estimators and likelihood ratio tests under nonstandard conditions,” *Journal of the American Statistical Association*, vol. 82, no. 398, pp. 605–610, 1987, doi: [10.1080/01621459.1987.10478472](https://doi.org/10.1080/01621459.1987.10478472).
 
 \[15\]
 
-A. Gelman and J. Hill, *Data analysis using regression and multilevel/hierarchical models*. in Analytical methods for social research. Cambridge, MA: Cambridge University Press, 2007.
+D. O. Stram and J. W. Lee, “Variance components testing in the longitudinal mixed effects model,” *Biometrics*, vol. 50, no. 4, pp. 1171–1177, 1994, doi: [10.2307/2533455](https://doi.org/10.2307/2533455).
 
 \[16\]
 
-B. Goodrich, J. Gabry, I. Ali, and S. Brilleman, *rstanarm: Bayesian applied regression modeling via Stan*. 2024. Available: <https://mc-stan.org/rstanarm/>
+R. McElreath, “Statistical rethinking 2026.” Lecture videos, YouTube, 2026. Available: <https://github.com/rmcelreath/stat_rethinking_2026>
 
 \[17\]
 
-Wiktionary contributors, “Complete — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complete>
+A. Gelman and J. Hill, *Data analysis using regression and multilevel/hierarchical models*. in Analytical methods for social research. Cambridge, MA: Cambridge University Press, 2007.
 
 \[18\]
 
-Wiktionary contributors, “Pooling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/pooling>
+B. Goodrich, J. Gabry, I. Ali, and S. Brilleman, *rstanarm: Bayesian applied regression modeling via Stan*. 2024. Available: <https://mc-stan.org/rstanarm/>
 
 \[19\]
 
-Wiktionary contributors, “No — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/no>
+Wiktionary contributors, “Complete — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/complete>
 
 \[20\]
 
-Wiktionary contributors, “Partial — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/partial>
+Wiktionary contributors, “Pooling — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/pooling>
 
 \[21\]
 
-Wiktionary contributors, “Shrinkage — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/shrinkage>
+Wiktionary contributors, “No — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/no>
 
 \[22\]
 
-Wikipedia contributors, “Generalized linear mixed model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_mixed_model>
+Wiktionary contributors, “Partial — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/partial>
 
 \[23\]
 
-Wikipedia contributors, “GLMM — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/GLMM>
+Wiktionary contributors, “Shrinkage — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/shrinkage>
 
 \[24\]
 
-J. A. Gallis, F. Li, and E. L. Turner, “Xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials,” *The Stata Journal*, vol. 20, no. 2, pp. 363–381, 2020, doi: [10.1177/1536867X20931001](https://doi.org/10.1177/1536867X20931001).
+Wikipedia contributors, “Generalized linear mixed model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_mixed_model>
 
 \[25\]
 
-U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
+Wikipedia contributors, “GLMM — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/GLMM>
 
 \[26\]
 
-K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
+J. A. Gallis, F. Li, and E. L. Turner, “Xtgeebcv: A command for bias-corrected sandwich variance estimation for GEE analyses of cluster randomized trials,” *The Stata Journal*, vol. 20, no. 2, pp. 363–381, 2020, doi: [10.1177/1536867X20931001](https://doi.org/10.1177/1536867X20931001).
 
 \[27\]
 
-J. Jiang and T. Nguyen, *Linear and generalized linear mixed models and their applications*, Second edition. in Springer series in statistics. New York, NY: Springer, 2021. doi: [10.1007/978-1-0716-1282-8](https://doi.org/10.1007/978-1-0716-1282-8).
+U. Halekoh, S. Højsgaard, and J. Yan, “The R package geepack for generalized estimating equations,” *Journal of Statistical Software*, vol. 15, no. 2, pp. 1–11, 2006, doi: [10.18637/jss.v015.i02](https://doi.org/10.18637/jss.v015.i02).
 
 \[28\]
 
-J. J. Faraway, *Extending the linear model with r: Generalized linear, mixed effects and nonparametric regression models*, 2nd ed. Chapman; Hall/CRC, 2016. doi: [10.1201/9781315382722](https://doi.org/10.1201/9781315382722).
+K.-Y. Liang and S. L. Zeger, “Longitudinal data analysis using generalized linear models,” *Biometrika*, vol. 73, no. 1, pp. 13–22, 1986, doi: [10.1093/biomet/73.1.13](https://doi.org/10.1093/biomet/73.1.13).
 
 \[29\]
 
-C. E. McCulloch, Searle Shayle R, and J. M. Neuhaus, *Generalized, linear, and mixed models*, 2nd ed., vol. 651. John Wiley & Sons, 2008.
+J. Jiang and T. Nguyen, *Linear and generalized linear mixed models and their applications*, Second edition. in Springer series in statistics. New York, NY: Springer, 2021. doi: [10.1007/978-1-0716-1282-8](https://doi.org/10.1007/978-1-0716-1282-8).
 
 \[30\]
 
-D. R. Hedeker and R. D. Gibbons, *Longitudinal data analysis*. in Wiley series in probability and statistics. Hoboken, N.J: Wiley-Interscience, 2006.
+J. J. Faraway, *Extending the linear model with r: Generalized linear, mixed effects and nonparametric regression models*, 2nd ed. Chapman; Hall/CRC, 2016. doi: [10.1201/9781315382722](https://doi.org/10.1201/9781315382722).
 
 \[31\]
 
-Jon. Wakefield, *Bayesian and frequentist regression methods*, 1st ed. 2013. in Springer series in statistics. New York, NY: Springer New York, 2013.
+C. E. McCulloch, Searle Shayle R, and J. M. Neuhaus, *Generalized, linear, and mixed models*, 2nd ed., vol. 651. John Wiley & Sons, 2008.
 
 \[32\]
 
-A. F. Zuur, *Mixed effects models and extensions in ecology with r*. in Statistics for biology and health. New York ; Springer, 2009.
+D. R. Hedeker and R. D. Gibbons, *Longitudinal data analysis*. in Wiley series in probability and statistics. Hoboken, N.J: Wiley-Interscience, 2006.
 
 \[33\]
 
-P. Diggle, S. Zeger, P. Heagerty, and K.-Y. Liang, *Analysis of longitudinal data*, Second edition., vol. 25. in Oxford statistical science series, vol. 25. United Kingdom: Oxford University Press, 2013, pp. xv–xv.
+Jon. Wakefield, *Bayesian and frequentist regression methods*, 1st ed. 2013. in Springer series in statistics. New York, NY: Springer New York, 2013.
 
 \[34\]
 
-G. M. Fitzmaurice, N. M. Laird, and J. H. Ware, *Applied longitudinal analysis*, 2nd ed., vol. 998. in Wiley series in probability and statistics, vol. 998. Chicester: Wiley, 2012. doi: [10.1002/9781119513469](https://doi.org/10.1002/9781119513469).
+A. F. Zuur, *Mixed effects models and extensions in ecology with r*. in Statistics for biology and health. New York ; Springer, 2009.
 
 \[35\]
 
-G. M. Fitzmaurice, M. Davidian, G. Verbeke, and G. Molenberghs, *Longitudinal data analysis*. in Chapman & hall/CRC handbooks of modern statistical methods. Boca Raton: CRC Press, 2009. doi: [10.1201/9781420011579](https://doi.org/10.1201/9781420011579).
+P. Diggle, S. Zeger, P. Heagerty, and K.-Y. Liang, *Analysis of longitudinal data*, Second edition., vol. 25. in Oxford statistical science series, vol. 25. United Kingdom: Oxford University Press, 2013, pp. xv–xv.
 
 \[36\]
 
-A. T. Gałecki and Tomasz. Burzykowski, *Linear mixed-effects models using R : A step-by-step approach*. in Springer texts in statistics. New York, NY: Springer, 2013. doi: [10.1007/978-1-4614-3900-4](https://doi.org/10.1007/978-1-4614-3900-4).
+G. M. Fitzmaurice, N. M. Laird, and J. H. Ware, *Applied longitudinal analysis*, 2nd ed., vol. 998. in Wiley series in probability and statistics, vol. 998. Chicester: Wiley, 2012. doi: [10.1002/9781119513469](https://doi.org/10.1002/9781119513469).
 
 \[37\]
 
-P. D. Congdon, *Bayesian hierarchical models: With applications using R, second edition*, 2nd edition. Milton: CRC Press, 2020.
+G. M. Fitzmaurice, M. Davidian, G. Verbeke, and G. Molenberghs, *Longitudinal data analysis*. in Chapman & hall/CRC handbooks of modern statistical methods. Boca Raton: CRC Press, 2009. doi: [10.1201/9781420011579](https://doi.org/10.1201/9781420011579).
 
 \[38\]
 
-Geert. Molenberghs and Geert. Verbeke, *Models for discrete longitudinal data*. in Springer series in statistics. New York: Springer Science+Business Media, Inc., 2005. doi: [10.1007/0-387-28980-1](https://doi.org/10.1007/0-387-28980-1).
+A. T. Gałecki and Tomasz. Burzykowski, *Linear mixed-effects models using R : A step-by-step approach*. in Springer texts in statistics. New York, NY: Springer, 2013. doi: [10.1007/978-1-4614-3900-4](https://doi.org/10.1007/978-1-4614-3900-4).
 
 \[39\]
 
-G. Verbeke and G. Molenberghs, *Linear mixed models for longitudinal data*, 1st ed. in Springer series in statistics. New York, NY: SpringerLink (Online service); Springer, 2000. doi: [10.1007/978-1-4419-0300-6](https://doi.org/10.1007/978-1-4419-0300-6).
+P. D. Congdon, *Bayesian hierarchical models: With applications using R, second edition*, 2nd edition. Milton: CRC Press, 2020.
 
 \[40\]
 
-P. Alday, R. Kliegl, and D. Bates, “Embrace uncertainty: Mixed-effects models with Julia.” Available: <https://embraceuncertaintybook.com/>
+Geert. Molenberghs and Geert. Verbeke, *Models for discrete longitudinal data*. in Springer series in statistics. New York: Springer Science+Business Media, Inc., 2005. doi: [10.1007/0-387-28980-1](https://doi.org/10.1007/0-387-28980-1).
 
 \[41\]
+
+G. Verbeke and G. Molenberghs, *Linear mixed models for longitudinal data*, 1st ed. in Springer series in statistics. New York, NY: SpringerLink (Online service); Springer, 2000. doi: [10.1007/978-1-4419-0300-6](https://doi.org/10.1007/978-1-4419-0300-6).
+
+\[42\]
+
+P. Alday, R. Kliegl, and D. Bates, “Embrace uncertainty: Mixed-effects models with Julia.” Available: <https://embraceuncertaintybook.com/>
+
+\[43\]
 
 N. P. Jewell and A. E. Hubbard, *Analysis of longitudinal studies in epidemiology*. in Chapman & hall/CRC texts in statistical science. Taylor & Francis, 2016. Available: <https://books.google.com/books?id=-LoLPQAACAAJ>
 
