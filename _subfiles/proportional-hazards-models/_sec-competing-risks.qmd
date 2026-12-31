@@ -159,7 +159,7 @@ at 5 years of follow-up:
 The cumulative incidence at time $t$ is calculated as:
 
 $$
-\ecumincf{k}{t} = \sum_{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
+\ecumincf{k}{t} = \sumover{t_i \le t} \eskmf{t_{i-1}} \cd \frac{d_{ki}}{\nobs_i}
 $$ {#eq-cumulative-incidence-est}
 
 where:

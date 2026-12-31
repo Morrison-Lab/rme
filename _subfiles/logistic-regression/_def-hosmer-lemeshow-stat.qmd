@@ -15,7 +15,7 @@ For each group $c$, let:
 - $\nevents_c$ be the observed [number of events](@sds:def-count),
   so that $\nobs_c - \nevents_c$ is the observed number of non-events
 - $\est{\nevents}_c$ be the [expected](@pds:def-expectation) number of events,
-  which is the [sum](@mds:def-summation) of the [fitted values](#def-fitted-value) $\est{\pi}_i$
+  which is the [sum](@mds:def-summation) of the [fitted values](#def-fitted-value) $\eprob_i$
   for the observations in the group,
   so that $\nobs_c - \est{\nevents}_c$ is the expected number of non-events
 
@@ -24,7 +24,7 @@ the observed and expected numbers of both the events and the non-events <!-- che
 [@wiktionary_statistic]:
 
 <!-- check-literal-math-letters: allow: X^2 names the statistic, and o and e are the symbols of the cited textbook -->
-$$X^2 \eqdef \sumto{c}{g} \sb{\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}}$$ {#eq-hosmer-lemeshow}
+$$X^2 \eqdef \sumto{c}{g} \sb{\frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c} + \frac{\sb{\paren{\nobs_c - \nevents_c} - \paren{\nobs_c - \est{\nevents}_c}}^2}{\nobs_c - \est{\nevents}_c}}$$ {#eq-hosmer-lemeshow}
 
 <!-- check-literal-math-letters: allow: X^2 names the statistic, and o and e are the symbols of the cited textbook -->
 In @dobson4e [Section 7.8, p. 169], the observed frequencies are $o$ and the expected frequencies are $e$.

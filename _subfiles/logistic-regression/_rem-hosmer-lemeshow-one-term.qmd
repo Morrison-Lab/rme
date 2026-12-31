@@ -10,12 +10,12 @@ in opposite directions:
 
 $$
 \ba
-(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)
+\paren{\nobs_c - \nevents_c} - \paren{\nobs_c - \est{\nevents}_c}
 &= \nobs_c - \nevents_c - \nobs_c + \est{\nevents}_c
 && \text{(distribute)}
 \\ &= -\nevents_c + \est{\nevents}_c
 && \text{(} \nobs_c - \nobs_c = 0 \text{)}
-\\ &= -(\nevents_c - \est{\nevents}_c)
+\\ &= -\devof{\nevents_c}{\est{\nevents}_c}
 && \text{(factor out } -1 \text{)}
 \ea
 $$ {#eq-hosmer-lemeshow-nonevent-diff}
@@ -24,27 +24,29 @@ So we can combine the two terms for group $c$ in @eq-hosmer-lemeshow:
 
 $$
 \ba
-&\frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{(\nobs_c - \nevents_c) - (\nobs_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}
-\\ &\quad = \frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{\sb{-(\nevents_c - \est{\nevents}_c)}^2}{\nobs_c - \est{\nevents}_c}
+&\frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c} + \frac{\sb{\paren{\nobs_c - \nevents_c} - \paren{\nobs_c - \est{\nevents}_c}}^2}{\nobs_c - \est{\nevents}_c}
+\\ &= \frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c} + \frac{\sb{-\devof{\nevents_c}{\est{\nevents}_c}}^2}{\nobs_c - \est{\nevents}_c}
 && \text{(substitute)}
-\\ &\quad = \frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c} + \frac{(\nevents_c - \est{\nevents}_c)^2}{\nobs_c - \est{\nevents}_c}
-&& \text{(square)}
-\\ &\quad = (\nevents_c - \est{\nevents}_c)^2 \paren{\frac{1}{\est{\nevents}_c} + \frac{1}{\nobs_c - \est{\nevents}_c}}
+\\ &= \frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c} + \frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\nobs_c - \est{\nevents}_c}
+&& \text{(square of a negative)}
+\\ &= \devof{\nevents_c}{\est{\nevents}_c}^2 \paren{\frac{1}{\est{\nevents}_c} + \frac{1}{\nobs_c - \est{\nevents}_c}}
 && \text{(factor)}
-\\ &\quad = (\nevents_c - \est{\nevents}_c)^2 \paren{\frac{\nobs_c - \est{\nevents}_c}{\est{\nevents}_c (\nobs_c - \est{\nevents}_c)} + \frac{\est{\nevents}_c}{\est{\nevents}_c (\nobs_c - \est{\nevents}_c)}}
+\\ &= \devof{\nevents_c}{\est{\nevents}_c}^2 \paren{\frac{\nobs_c - \est{\nevents}_c}{\est{\nevents}_c \paren{\nobs_c - \est{\nevents}_c}} + \frac{\est{\nevents}_c}{\est{\nevents}_c \paren{\nobs_c - \est{\nevents}_c}}}
 && \text{(common denominator)}
-\\ &\quad = (\nevents_c - \est{\nevents}_c)^2 \cdot \frac{\nobs_c}{\est{\nevents}_c (\nobs_c - \est{\nevents}_c)}
-&& \text{(add)}
-\\ &\quad = \frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c (\nobs_c - \est{\nevents}_c) / \nobs_c}
-&& \text{(rearrange)}
-\\ &\quad = \frac{(\nevents_c - \est{\nevents}_c)^2}{\est{\nevents}_c (1 - \est{\nevents}_c / \nobs_c)}
-&& \text{(divide by } \nobs_c \text{)}
+\\ &= \devof{\nevents_c}{\est{\nevents}_c}^2 \cd \frac{\nobs_c - \est{\nevents}_c + \est{\nevents}_c}{\est{\nevents}_c \paren{\nobs_c - \est{\nevents}_c}}
+&& \text{(add the fractions)}
+\\ &= \devof{\nevents_c}{\est{\nevents}_c}^2 \cd \frac{\nobs_c}{\est{\nevents}_c \paren{\nobs_c - \est{\nevents}_c}}
+&& \text{(} -\est{\nevents}_c + \est{\nevents}_c = 0 \text{)}
+\\ &= \frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c \paren{\nobs_c - \est{\nevents}_c} / \nobs_c}
+&& \text{(divide top and bottom by } \nobs_c \text{)}
+\\ &= \frac{\devof{\nevents_c}{\est{\nevents}_c}^2}{\est{\nevents}_c \paren{1 - \est{\nevents}_c / \nobs_c}}
+&& \text{(divide each term by } \nobs_c \text{)}
 \ea
 $$ {#eq-hosmer-lemeshow-one-term}
 
 Some books and software give the [statistic](#def-hosmer-lemeshow-stat) with this single term per group.
 The [denominator](@mds:def-denominator) is smaller than $\est{\nevents}_c$,
-so adding up $(\nevents_c - \est{\nevents}_c)^2 / \est{\nevents}_c$ without the non-events
+so adding up $\devof{\nevents_c}{\est{\nevents}_c}^2 / \est{\nevents}_c$ without the non-events
 gives a smaller number than the statistic
 unless $\nevents_c = \est{\nevents}_c$ in every group.
 

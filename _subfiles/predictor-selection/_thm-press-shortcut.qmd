@@ -31,7 +31,7 @@ These multipliers depend only on the [covariates](@sds:def-covariate), so they a
 In the modified data, outcome $i$ is $u$ and so is its fitted value:
 
 $$
-u = \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} u
+u = \sumover{j \ne i} \leverage{ij} \outvar_j + \leverage{ii} u
 $$ {#eq-press-shortcut-modified}
 
 In the original data, the fitted value is:
@@ -41,7 +41,7 @@ $$
 \ey_i
 &= \sumto{j}{\nobs} \leverage{ij} \outvar_j
 \\ &\quad \text{(row } i \text{ of the hat matrix)}
-\\ &= \sum_{j=1,\, j \ne i}^{\nobs} \leverage{ij} \outvar_j + \leverage{ii} \outvar_i
+\\ &= \sumover{j \ne i} \leverage{ij} \outvar_j + \leverage{ii} \outvar_i
 \\ &\quad \text{(separate the term with } j = i \text{)}
 \\ &= u - \leverage{ii} u + \leverage{ii} \outvar_i
 \\ &\quad \text{(solve the modified-data equation for the sum)}

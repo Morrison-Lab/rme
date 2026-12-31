@@ -203,6 +203,10 @@ it [ranks linear models in the same order as AIC](@sds:rem-criteria-training-err
 
 {{< include _subfiles/predictor-selection/_rem-mallows-cp-scales.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_rem-mallows-cp-target.qmd >}}
+
 ## Comparing models for LDL
 
 Every criterion in @tbl-model-comparison compares fits to the same [outcomes](@pds:def-outcome),
