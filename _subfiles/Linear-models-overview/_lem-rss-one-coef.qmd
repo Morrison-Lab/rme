@@ -80,7 +80,9 @@ $$ {#eq-rss-one-coef-bound}
 The third line uses the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz)
 for the [inner product induced by](@lads:def-matrix-induced-inner-product) $\matr{A}$.
 We apply it to $\invn{\matr{A}}\vec{u}_j$ and $\vec{d}$.
-Dividing @eq-rss-one-coef-bound by $v_j$, which is positive, gives a [lower bound](@mds:def-lower-bound) for $\qform{\matr{A}}{\vec{d}}$:
+The number $v_j$ is positive,
+because $\invn{\matr{A}}$ [is positive definite](@lads:thm-pd-inverse) and $\vec{u}_j$ is not the [zero vector](@lads:def-zero-vector).
+Dividing @eq-rss-one-coef-bound by $v_j$ gives a [lower bound](@mds:def-lower-bound) for $\qform{\matr{A}}{\vec{d}}$:
 
 $$
 \qform{\matr{A}}{\vec{d}} \ge \frac{{\paren{c - \eb_j}}^2}{v_j}
@@ -95,6 +97,29 @@ so the multiple with $j$th entry $c - \eb_j$ is:
 $$
 \vec{d} = \frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j
 $$ {#eq-rss-one-coef-minimizer}
+
+We substitute this choice of $\vec{d}$ into $\qform{\matr{A}}{\vec{d}}$:
+
+$$
+\ba
+\qform{\matr{A}}{\vec{d}} &= \tp{\paren{\frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j}} \matr{A} \paren{\frac{c - \eb_j}{v_j} \, \invn{\matr{A}} \vec{u}_j}
+\\ &\quad \text{(substitute for } \vec{d} \text{)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tp{\paren{\invn{\matr{A}} \vec{u}_j}} \matr{A} \invn{\matr{A}} \vec{u}_j
+\\ &\quad \text{(move the two equal numbers to the front)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tp{\paren{\invn{\matr{A}} \vec{u}_j}} \vec{u}_j
+\\ &\quad \text{(} \matr{A} \invn{\matr{A}} \text{ is the identity matrix)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \tprod{\vec{u}_j}{\tp{\paren{\invn{\matr{A}}}} \vec{u}_j}
+\\ &\quad \text{(transpose of a product)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, \qform{\invn{\matr{A}}}{\vec{u}_j}
+\\ &\quad \text{(} \invn{\matr{A}} \text{ is symmetric)}
+\\ &= {\paren{\frac{c - \eb_j}{v_j}}}^2 \, v_j
+\\ &\quad \text{(definition of } v_j \text{)}
+\\ &= \frac{{\paren{c - \eb_j}}^2}{v_j^2} \, v_j
+\\ &\quad \text{(square of a fraction)}
+\\ &= \frac{{\paren{c - \eb_j}}^2}{v_j}
+\\ &\quad \text{(divide top and bottom by } v_j \text{)}
+\ea
+$$ {#eq-rss-one-coef-attained}
 
 The smallest value of $\qform{\matr{A}}{\vec{d}}$ is therefore the right side of @eq-rss-one-coef-lower.
 Because ${\paren{c - \eb_j}}^2 = {\paren{\eb_j - c}}^2$,
