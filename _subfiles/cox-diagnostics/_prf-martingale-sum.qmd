@@ -3,10 +3,16 @@ Let $\Outvar_j$ be the [follow-up](@mds:def-follow-up) time of subject $j$,
 let $\delta_j$ be 1 if the subject fails and 0 if not,
 let $d_i$ be the number of failures at the $i$th of the $K$ failure times,
 and let $\ehazfactorf{\vx_j}$ be the [estimated risk score](#def-estimated-risk-score) of subject $j$.
-Let $\est{S}_i \eqdef \sum_{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}$ be the [risk-set score total](#def-ph-risk-set-score) at $t_i$.
+Let $\est{S}_i$ [denote](@mcs:def-denotes) the [risk-set score total](#def-ph-risk-set-score) at $t_i$:
+
+$$
+\est{S}_i = \sumover{j \in \risksetf{t_i}} \ehazfactorf{\vx_j}
+$$ {#eq-martingale-sum-score-total}
+
+First, we add up the [Cox-Snell residuals](#def-CS-resid).
 Subject $j$ is in the [risk set](#def-risk-set) at $t_i$
 exactly when $t_i \le \Outvar_j$,
-so the [Cox-Snell residuals](#def-CS-resid) add up to
+which lets us change the order of the [sums](@mds:def-summation):
 
 $$
 \ba
@@ -17,26 +23,31 @@ $$
 &= \sumto{j}{\nobs} \ebasecuhazf{\Outvar_j} \, \ehazfactorf{\vx_j}
 \\ &\quad \text{(proportional hazards)}
 \\
-&= \sumto{j}{\nobs} \sum_{i : t_i \le \Outvar_j} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+&= \sumto{j}{\nobs} \sumover{i:\, t_i \le \Outvar_j} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
 \\ &\quad \text{(Breslow estimator)}
 \\
-&= \sumto{i}{K} \sum_{j \in \risksetf{t_i}} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+&= \sumto{i}{K} \sumover{j \in \risksetf{t_i}} d_i \cdot \frac{1}{\est{S}_i} \, \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
 \\ &\quad \text{(change the order of the sums)}
 \\
-&= \sumto{i}{K} d_i \cdot \frac{1}{\est{S}_i} \sum_{j \in \risksetf{t_i}} \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
-\\ &\quad \text{(factor out)}
+&= \sumto{i}{K} d_i \cdot \frac{1}{\est{S}_i} \sumover{j \in \risksetf{t_i}} \ehazfactorf{\vx_j} % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
+\\ &\quad \text{(factor out what does not depend on } j \text{)}
 \\
 &= \sumto{i}{K} d_i \cdot \frac{1}{\est{S}_i} \, \est{S}_i % <!-- check-macro-expansions: allow: d_i counts failures here, not a gene -->
 \\ &\quad \text{(definition of } \est{S}_i \text{)}
 \\
 &= \sumto{i}{K} d_i
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} \est{S}_i \text{ times its reciprocal is 1)}
 \ea
 $$ {#eq-cox-snell-sum}
 
-This [sum](@mds:def-summation) is the number of failures,
-which is also $\sumto{j}{\nobs} \delta_j$.
-So
+This sum is the number of failures.
+The sum of the failure [indicators](@sds:def-indicator-variable) $\delta_j$ is also the number of failures:
+
+$$
+\sumto{j}{\nobs} \delta_j = \sumto{i}{K} d_i
+$$ {#eq-martingale-sum-failures}
+
+Finally, we add up the [martingale residuals](#def-martingale-residual):
 
 $$
 \ba
@@ -48,10 +59,10 @@ $$
 && \text{(split the sum)}
 \\
 &= \sumto{i}{K} d_i - \sumto{i}{K} d_i
-&& \text{(both totals)}
+&& \text{(both are the number of failures)}
 \\
 &= 0
-&& \text{(cancel)}
+&& \text{(subtract equal numbers)}
 \ea
 $$ {#eq-martingale-sum-steps}
 
