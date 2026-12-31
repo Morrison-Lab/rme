@@ -1,11 +1,11 @@
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_mle_est.qmd >}}
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_residual_sd.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Predicted and fitted values {#sec-fitted-values}
 
