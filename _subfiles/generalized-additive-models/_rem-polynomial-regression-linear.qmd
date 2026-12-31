@@ -1,0 +1,9 @@
+::::{#rem-polynomial-regression-linear}
+#### Polynomial regression is linear in the coefficients
+
+[Polynomial regression](#def-polynomial-regression) is still a [*linear* regression model](@sds:def-linear-regression) in the [coefficients](#def-linear-predictor) $\b_0, \ldots, \b_d$.
+The nonlinearity is in the transformations $\predvari^k$ of the [predictor](#def-predictors), which we choose ahead of time,
+not in the relationship between the coefficients and the [outcome](#def-outcome).
+So everything we know about [estimation](@sds:def-estimate), inference, and [prediction](@pds:def-prediction) for [linear regression](@sds:def-linear-regression) applies directly,
+including [least squares](@sds:def-ols), [standard errors](@sds:def-standard-error), and [confidence intervals](@sds:def-confidence-interval).
+::::

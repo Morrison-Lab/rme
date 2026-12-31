@@ -1,45 +1,66 @@
+<!-- check-literal-math-letters: ignore-file: h is the truncated power function of the theorem, and t is a step away from the knot -->
 ::: proof
-For $x < \xi$, $h(x) = 0$,
-so every [derivative](@mds:def-derivative) of $h$ is 0 there.
-For $x > \xi$, $h(x) = (x - \xi)^d$, a polynomial,
-so its $j$-th derivative, for $0 \le j \le d$, is
+First, we find the [derivatives](@mds:def-derivative) of $h$ away from the [knot](#def-knot).
+Left of the knot, $h(\predvar) = 0$, so every derivative is 0.
+Right of the knot, $h(\predvar) = (\predvar - \xi)^d$.
+Its [derivative of](@mds:def-derivative) order $j$, for $j \in \set{0, \ldots, d}$, is:
 
 $$
 \ba
-h^{(j)}(x)
-&= d (d-1) \cdots (d - j + 1) (x - \xi)^{d - j}
-&& \text{(power rule, applied } j \text{ times)}
-\\ &= \frac{d!}{(d - j)!} (x - \xi)^{d - j}
-&& \text{(write the product as a ratio of factorials)}
+h^{(j)}(\predvar)
+&= d (d-1) \cdots (d - j + 1) (\predvar - \xi)^{d - j}
+\\ &\quad \text{(power rule, applied } j \text{ times)}
+\\
+&= \frac{\factorial{d}}{\factorial{(d - j)}} (\predvar - \xi)^{d - j}
+\\ &\quad \text{(write the product as a ratio of factorials)}
 \ea
-$$
+$$ {#eq-truncated-power-derivative-right}
 
 {{< slidebreak >}}
 
-Now compare the one-sided limits at $\xi$.
+Next, we show by [induction](@mcs:def-proof-by-induction) that $h^{(j)}(\xi) = 0$ for every $j \in \set{0, \ldots, d - 1}$.
+For $j = 0$, $h(\xi) = 0$.
+Suppose that $h^{(j)}(\xi) = 0$ for some $j \le d - 2$.
+The [difference quotient](@mds:def-difference-quotient) of $h^{(j)}$ at $\xi$ is 0 for a step $t < 0$.
+For a step $t > 0$, it is:
 
-- For $0 \le j \le d - 1$, the exponent $d - j$ is at least 1,
-  so the right-hand limit is
-  $\lim_{x \downarrow \xi} \frac{d!}{(d - j)!} (x - \xi)^{d - j} = 0$,
-  which equals the left-hand limit 0.
-  So $h^{(j)}$ is continuous at $\xi$.
-- For $j = d$, the exponent $d - j$ is 0,
-  so $h^{(d)}(x) = d!$ for every $x > \xi$,
-  while $h^{(d)}(x) = 0$ for every $x < \xi$:
-  the $d$-th derivative jumps by $d!$.
+$$
+\ba
+\frac{h^{(j)}(\xi + t) - h^{(j)}(\xi)}{t}
+&= \frac{h^{(j)}(\xi + t)}{t}
+\\ &\quad \text{(substitute } h^{(j)}(\xi) = 0 \text{)}
+\\
+&= \frac{1}{t} \cdot \frac{\factorial{d}}{\factorial{(d - j)}} t^{d - j}
+\\ &\quad \text{(substitute the derivative right of the knot)}
+\\
+&= \frac{\factorial{d}}{\factorial{(d - j)}} t^{d - j - 1}
+\\ &\quad \text{(subtract the exponents)}
+\ea
+$$ {#eq-truncated-power-difference-quotient}
 
-On each side of $\xi$, $h$ is a polynomial of degree at most $d$,
-so $h$ is a piecewise polynomial of degree $d$ (@def-piecewise-polynomial)
-with continuous derivatives through order $d - 1$:
-a spline of degree $d$.
+The [exponent](@mds:def-power-exponent) $d - j - 1$ is at least 1, so this [difference quotient](@mds:def-difference-quotient) goes to 0 as $t$ goes to 0.
+Both [one-sided limits](@mds:def-one-sided-limit) are 0, so the derivative of order $j + 1$ at the knot is 0 too:
 
-For the second claim,
-the global polynomial $\b_0 + \b_1 x + \cdots + \b_d x^d$
-has continuous derivatives of every order,
-and each term $\b_{d+k} (x - \xi_k)_+^d$
-is a spline with knot $\xi_k$ by the first claim.
-A sum of functions whose derivatives through order $d - 1$ are continuous
-also has continuous derivatives through order $d - 1$,
-and it is a polynomial of degree at most $d$ between consecutive knots,
-so the sum is a spline of degree $d$ with knots $\xi_1, \ldots, \xi_K$.
+$$h^{(j + 1)}(\xi) = 0$$ {#eq-truncated-power-derivative-at-knot}
+
+{{< slidebreak >}}
+
+Finally, we compare each derivative of order $j \le d - 1$ on the two sides of the knot.
+Left of the knot, it is 0.
+Right of the knot, the exponent $d - j$ in @eq-truncated-power-derivative-right is at least 1,
+so the derivative goes to 0 as $\predvar$ goes to $\xi$.
+Both [limits](@mds:def-limit) equal $h^{(j)}(\xi) = 0$,
+so $h^{(j)}$ is [continuous at](@mds:def-continuous) $\xi$.
+
+On each side of $\xi$, $h$ is a [polynomial](@mds:def-polynomial) of [degree](@mds:def-polynomial-degree) at most $d$.
+So $h$ is a [piecewise polynomial of degree $d$](#def-piecewise-polynomial) whose derivatives through order $d - 1$ are [continuous](@mds:def-continuous).
+Such a function is a [spline of degree $d$](#def-spline).
+
+The derivative of order $d$ is not continuous at the knot.
+Left of the knot, it is 0.
+Right of the knot, @eq-truncated-power-derivative-right with $j = d$ gives a constant:
+
+$$h^{(d)}(\predvar) = \factorial{d}$$ {#eq-truncated-power-top-derivative}
+
+So the derivative of order $d$ jumps from 0 to $\factorial{d}$ at $\xi$.
 :::

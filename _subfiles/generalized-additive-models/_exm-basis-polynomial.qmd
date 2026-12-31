@@ -1,8 +1,11 @@
 ::::{#exm-basis-polynomial}
 #### Polynomial regression as a basis expansion
 
-For polynomial regression of degree $d$ (@def-polynomial-regression),
-the basis functions are the monomials
+<!-- no-figure: the example lists formulas and has no data or fitted model -->
 
-$$b_k(X) = X^k, \quad k = 1, \ldots, d.$$
+[Polynomial regression](#def-polynomial-regression) of [degree](@mds:def-polynomial-degree) $d$
+uses the first $d$ [powers](@mds:def-power) of the [predictor](#def-predictors) as its [basis functions](@lds:def-basis-function):
+
+<!-- check-literal-math-letters: allow: b is this chapter's letter for the basis functions -->
+$$b_k(\Predvar) \eqdef \Predvar^k, \quad k \in \set{1, \ldots, d}$$ {#eq-basis-polynomial}
 ::::

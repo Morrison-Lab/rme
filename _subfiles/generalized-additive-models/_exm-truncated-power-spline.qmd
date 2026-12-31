@@ -5,7 +5,7 @@ Take [degree](@mds:def-polynomial-degree) 3, one [knot](#def-knot) at $\xi = 2$,
 
 $$s(\predvar) \eqdef 1 + \predvar + 0.5 \pospart{\predvar - 2}^3.$$ {#eq-truncated-power-spline-example}
 
-@thm-truncated-power-spline shows that $s$ is a [cubic spline](@lds:def-cubic-spline).
+@cor-truncated-power-sum shows that $s$ is a [cubic spline](@lds:def-cubic-spline).
 @tbl-truncated-power-spline gives each [derivative of](@mds:def-derivative) the truncated term $0.5\pospart{\predvar - 2}^3$
 on each side of the knot,
 and @fig-truncated-power-spline draws $s$.
@@ -55,7 +55,7 @@ which leaves the line $1 + \predvar$ (dashed) at its [knot](#def-knot) (dotted).
 :::
 
 The function and its first two derivatives agree on both sides of the knot,
-but the third derivative jumps by $0.5 \cdot \factorial{3} = 3$.
+but the third derivative jumps from 0 to $0.5 \cdot \factorial{3} = 3$.
 At $\predvar = 3$:
 
 $$
