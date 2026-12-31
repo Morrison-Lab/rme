@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 20:18:46 (UTC)
+Last modified: 2026-12-31: 21:36:50 (UTC)
 
 # 1 Introduction
 
@@ -799,7 +799,7 @@ The curve that this section adds in [Figure 6.9](#fig-beetles4b) follows the S 
 > - [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson)
 > - [Exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
 > - [Gamma](https://morrison-lab.github.io/pds/distributions.html#def-gamma)
-> - [Negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb)
+> - [Negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb)
 >
 > 2.  The **linear component** (a.k.a. the *[linear predictor](#def-linear-predictor)* or *linear functional form*) describing how the [covariates](#def-predictors) combine to define [subpopulations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population):
 >
@@ -2334,7 +2334,7 @@ The choice of statistical model depends on several considerations, primary among
 
 - If the outcome is a [count](https://morrison-lab.github.io/sds/data.html#def-count), we can use [Poisson regression](../chapters/count-regression.llms.md).
 
-- If count data exhibit greater [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) than assumed under the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, we can use [negative binomial](https://morrison-lab.github.io/pds/distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
+- If count data exhibit greater [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) than assumed under the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, we can use [negative binomial](https://morrison-lab.github.io/pds/mixture-distributions.html#def-nb) regression or [overdispersed](../chapters/overdispersion-excess-zeros.llms.md#def-overdispersion) Poisson models.
 
 - Other outcome structures correspond to other families within the [generalized linear model](#def-glm) framework.
 

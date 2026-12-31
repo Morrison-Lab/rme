@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 20:18:46 (UTC)
+Last modified: 2026-12-31: 21:36:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 855 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2133 direct dependency links in all.
+There are 858 labeled definitions and results in the notes. They use 10 prerequisites from other sites, and there are 2139 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -313,10 +313,10 @@ There are 855 labeled definitions and results in the notes. They use 10 prerequi
 >
 > | Result | Type | Site | Direct descendants | Total descendants |
 > |:---|:---|:---|---:|---:|
-> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 140 | 571 |
-> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 27 | 467 |
-> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 124 | 441 |
-> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 137 | 280 |
+> | [Outcome (response variable, regressand, predicted variable, explained variable, experimental variable, output variable, dependent variable, endogenous variable, target, label)](../chapters/Intro-to-GLMs.llms.md#def-outcome) | Definition | rme | 141 | 574 |
+> | [Regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) | Definition | rme | 28 | 470 |
+> | [Predictors (regressors, covariates, independent variables, explanatory variables, risk factors, exposure variables, input variables, exogenous variables, candidate variables, carriers, manipulated variables, features)](../chapters/Intro-to-GLMs.llms.md#def-predictors) | Definition | rme | 124 | 444 |
+> | [Linear predictor (linear component)](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) | Definition | rme | 139 | 283 |
 > | [Time-to-event variable](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) | Definition | rme | 25 | 154 |
 > | [Odds](../chapters/binary-outcome-associations.llms.md#def-odds) | Definition | rme | 50 | 113 |
 > | [Hazard function, hazard rate, hazard rate function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) | Definition | rme | 41 | 112 |
@@ -586,6 +586,7 @@ There are 855 labeled definitions and results in the notes. They use 10 prerequi
 > | [The estimated hazard of an exponential distribution is events divided by follow-up time](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp) | Theorem | rme | 2 | 2 |
 > | [Cook’s distance](../chapters/linear-model-diagnostics.llms.md#def-cooks-distance) | Definition | rme | 2 | 2 |
 > | [Levene’s test](../chapters/linear-model-diagnostics.llms.md#def-levene-test) | Definition | rme | 2 | 2 |
+> | [Sum-to-zero parametrization](../chapters/linear-models-categorical-covariates-slides.llms.md#def-sum-to-zero-parametrization) | Definition | rme | 1 | 2 |
 > | [The difference of two Gaussian deviances is the difference of the residual sums of squares divided by the variance](../chapters/linear-models-fit-and-selection.llms.md#cor-gaussian-deviance-difference) | Corollary | rme | 1 | 2 |
 > | [Null model](../chapters/linear-models-fit-and-selection.llms.md#def-null-model) | Definition | rme | 1 | 2 |
 > | [The deviance of ungrouped binary data is minus twice the log-likelihood](../chapters/linear-models-fit-and-selection.llms.md#thm-ungrouped-binary-deviance) | Theorem | rme | 2 | 2 |
@@ -691,6 +692,9 @@ There are 855 labeled definitions and results in the notes. They use 10 prerequi
 > | [Auxiliary regression](../chapters/linear-model-diagnostics.llms.md#def-auxiliary-regression) | Definition | rme | 1 | 1 |
 > | [Deviation of an observation from its subpopulation mean](../chapters/linear-model-diagnostics.llms.md#def-deviation-subpop-mean) | Definition | rme | 1 | 1 |
 > | [Leaving out one observation shifts the coefficient estimates by a multiple of its residual](../chapters/linear-model-diagnostics.llms.md#lem-loo-coef-change) | Lemma | rme | 1 | 1 |
+> | [Cell means parametrization](../chapters/linear-models-categorical-covariates-slides.llms.md#def-cell-means-parametrization) | Definition | rme | 1 | 1 |
+> | [Corner-point parametrization](../chapters/linear-models-categorical-covariates-slides.llms.md#def-corner-point-parametrization) | Definition | rme | 1 | 1 |
+> | [The intercept term in the sum-to-zero parametrization is the average of the level means](../chapters/linear-models-categorical-covariates-slides.llms.md#thm-sum-to-zero-intercept) | Theorem | rme | 1 | 1 |
 > | [Without replicates, the deviance of a Gaussian linear model is its residual sum of squares divided by the variance](../chapters/linear-models-fit-and-selection.llms.md#cor-gaussian-deviance-no-replicates) | Corollary | rme | 1 | 1 |
 > | [Null deviance](../chapters/linear-models-fit-and-selection.llms.md#def-null-deviance) | Definition | rme | 1 | 1 |
 > | [Replicates](../chapters/linear-models-fit-and-selection.llms.md#def-replicates) | Definition | rme | 1 | 1 |
@@ -704,9 +708,7 @@ There are 855 labeled definitions and results in the notes. They use 10 prerequi
 > | [In simple linear regression, the estimated standard error of the estimated mean grows with the distance from the average covariate value](../chapters/linear-models-inference.llms.md#prp-se-fitted-slr) | Proposition | rme | 1 | 1 |
 > | [The Fisher information for](../chapters/linear-models-inference.llms.md#thm-lm-fisher-info) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is proportional to ${\mathbf{X}}^{\top} \mathbf{X}$ | Theorem | rme | 1 | 1 |
 > | [Prediction interval: with probability](../chapters/linear-models-inference.llms.md#thm-prediction-interval) $1 - \alpha$, a new observation differs from its predicted value by at most a $t$ quantile times the estimated standard error of the prediction error | Theorem | rme | 1 | 1 |
-> | [Cell means parametrization](../chapters/Linear-models-overview.llms.md#def-cell-means-parametrization) | Definition | rme | 1 | 1 |
 > | [General procedure for interpreting a regression coefficient](../chapters/Linear-models-overview.llms.md#def-coef-interp-procedure) | Definition | rme | 1 | 1 |
-> | [Corner-point parametrization](../chapters/Linear-models-overview.llms.md#def-corner-point-parametrization) | Definition | rme | 1 | 1 |
 > | [The sum of squared errors is a quadratic polynomial in the coefficients](../chapters/Linear-models-overview.llms.md#lem-linreg-ssd-expanded) | Lemma | rme | 1 | 1 |
 > | [The log-likelihood of one observation is a constant minus its squared error, divided by twice the residual variance](../chapters/Linear-models-overview.llms.md#prp-linreg-loglik-i) | Proposition | rme | 1 | 1 |
 > | [The maximum likelihood estimate of the linear regression coefficients solves the normal equations](../chapters/Linear-models-overview.llms.md#thm-linreg-beta-mle) | Theorem | rme | 1 | 1 |

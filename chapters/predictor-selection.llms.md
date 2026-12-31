@@ -16,7 +16,7 @@ Choosing which variables to include in a regression model
 
 Published
 
-Last modified: 2026-12-31: 20:18:46 (UTC)
+Last modified: 2026-12-31: 21:36:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1781,9 +1781,104 @@ retained_covars <- current_covars
 
 ## 4.5 Interactions with the primary predictor
 
-A useful check on the validity of the selected model is to test for **interactions** between the primary predictor and key covariates. Particularly for novel findings, showing that the association is consistent across subgroups strengthens credibility.
+A useful check on the selected model is to assess [interactions](../chapters/Intro-to-GLMs.llms.md#def-interaction) between the primary [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) and important [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), in particular the biologically plausible ones [\[1, p. 409\]](#ref-vittinghoff2e). Particularly for novel or controversial findings, showing that the association is similar across subgroups adds credibility.
 
-If a substantial and biologically plausible interaction is found, the analysis must account for it. However, exploratory interaction tests are susceptible to false-positive findings, and unexpected interactions should be interpreted cautiously.
+Compare the subgroups with a [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the interaction, not with one test per subgroup [\[1, p. 108\]](#ref-vittinghoff2e):
+
+- **[Significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) in one subgroup only:** this pattern is no reason for concern when the subgroup [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are similar.
+- **Significant interaction:** this pattern suggests that the subgroup effects themselves differ.
+
+If a substantial and credible [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) is found, the analysis must account for it, particularly when the direction of the association differs across subgroups [\[1, p. 409\]](#ref-vittinghoff2e). However, exploratory interaction tests are susceptible to [false-positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive) findings, and unexpected interactions should be interpreted cautiously.
+
+> **NOTE:**
+>
+> **Example 4.4 (The effect of hormone therapy on LDL cholesterol in twelve subgroups of HERS)** [Figure 4.2](#fig-subgroup-effects-hers) splits the HERS participants of [Example 4.3](#exm-backward-selection-hers) in two, once for each of six characteristics measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) started. In each subgroup it shows the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on LDL cholesterol after one year, with adjustment for the first LDL value.
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > subgroup_rows <- hers_followup |>
+> >   dplyr::transmute(
+> >     HT,
+> >     LDL,
+> >     LDL1,
+> >     "Statin use" = as.character(statins),
+> >     "Diabetes" = as.character(diabetes),
+> >     "Current smoker" = as.character(smoking),
+> >     "Regular exercise" = dplyr::if_else(exercise == 1, "Yes", "No"),
+> >     "Age 65 or older" = dplyr::if_else(age >= 65, "Yes", "No"),
+> >     "BMI 30 or higher" = dplyr::if_else(BMI >= 30, "Yes", "No")
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = !HT & !LDL & !LDL1,
+> >     names_to = "characteristic",
+> >     values_to = "level"
+> >   )
+> > fit_subgroup <- function(rows) {
+> >   lm(LDL1 ~ HT + LDL, data = rows) |>
+> >     broom::tidy(conf.int = TRUE) |>
+> >     dplyr::filter(term == "HTHT")
+> > }
+> > fit_interaction <- function(rows) {
+> >   lm(LDL1 ~ HT * level + LDL, data = rows) |>
+> >     broom::tidy() |>
+> >     dplyr::filter(term == "HTHT:levelYes")
+> > }
+> > subgroup_effects <- subgroup_rows |>
+> >   tidyr::nest(.by = !HT & !LDL & !LDL1) |>
+> >   dplyr::mutate(effect = purrr::map(data, fit_subgroup)) |>
+> >   tidyr::unnest(effect)
+> > interaction_tests <- subgroup_rows |>
+> >   tidyr::nest(.by = characteristic) |>
+> >   dplyr::mutate(test = purrr::map(data, fit_interaction)) |>
+> >   tidyr::unnest(test)
+> >
+> > statin_test <- interaction_tests |>
+> >   dplyr::filter(characteristic == "Statin use")
+> > other_tests <- interaction_tests |>
+> >   dplyr::filter(characteristic != "Statin use")
+> > smallest_other_p <- min(other_tests$p.value)
+> > statin_effects <- subgroup_effects |>
+> >   dplyr::filter(characteristic == "Statin use") |>
+> >   dplyr::select(level, estimate) |>
+> >   tibble::deframe()
+> > stopifnot(
+> >   "the text says that every subgroup interval lies below 0" =
+> >     subgroup_effects$conf.high < 0
+> > )
+> >
+> > horizontal_text <- ggplot2::element_text(angle = 0)
+> > ggplot2::ggplot(subgroup_effects) +
+> >   ggplot2::aes(x = estimate, y = level, xmin = conf.low, xmax = conf.high) +
+> >   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+> >   ggplot2::geom_pointrange() +
+> >   ggplot2::facet_grid(rows = ggplot2::vars(characteristic), switch = "y") +
+> >   ggplot2::theme(
+> >     strip.placement = "outside",
+> >     strip.text.y.left = horizontal_text
+> >   ) +
+> >   ggplot2::labs(
+> >     x = "Difference in mean LDL cholesterol, hormone therapy minus placebo (mg/dL)",
+> >     y = NULL
+> >   )
+> > ```
+> >
+> > [![Twelve points with horizontal confidence intervals, in six pairs. Every interval lies to the left of zero. The two statin intervals are the farthest apart: the effect is about 11 mg/dL among statin users and about 18 mg/dL among the other women.](predictor-selection_files/figure-revealjs/subgroup-effects-hers-1.png)](predictor-selection_files/figure-revealjs/subgroup-effects-hers-1.png "Figure 4.2: Estimated effect of hormone therapy on LDL cholesterol after one year in subgroups of 2593 HERS participants, with 95% confidence intervals. Each effect comes from its own linear model, which also contains the LDL value measured before treatment started. “Yes” and “No” say whether the women have the characteristic at the left. The dashed line marks no effect. Each confidence interval describes one subgroup, and a test of the interaction compares the “Yes” and “No” subgroups.")
+> >
+> > Figure 4.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) effect of hormone therapy on LDL cholesterol after one year in subgroups of 2593 HERS participants, with 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Each effect comes from its own [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form), which also contains the LDL value measured before [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) started. “Yes” and “No” say whether the women have the characteristic at the left. The dashed line marks no effect. Each confidence interval describes one subgroup, and a [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) compares the “Yes” and “No” subgroups.
+>
+> The estimated effect is negative in all twelve subgroups, and every [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) leaves out 0. The main finding, that hormone therapy reduces LDL cholesterol, therefore holds for each of these kinds of participant.
+>
+> For each characteristic, we also fit a model with an [interaction term](../chapters/Intro-to-GLMs.llms.md#def-interaction-term) between hormone therapy and that characteristic:
+>
+> - **Statin use:** the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of this [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) has a [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) of 0.002. Hormone therapy reduces mean LDL cholesterol by an estimated 10.7 mg/dL among statin users and by 18.4 mg/dL among the other women.
+> - **The other five characteristics:** the smallest p-value is 0.17.
+>
+> We ran six tests, so one small p-value could be a [false positive](https://morrison-lab.github.io/sds/classification.html#def-false-positive). The statin p-value is also below the [Bonferroni](https://morrison-lab.github.io/sds/multiple-testing.html#def-bonferroni) threshold, which is $0.05 / 6 \approx 0.0083$.
+>
+> Hormone therapy reduces LDL cholesterol both with and without statins, so the interaction changes the size of the effect and not its direction. A report should still give the two effects separately. The [example on hormone therapy among statin users](../chapters/hers-linear-models.llms.md#exm-hers-lincom) computes one of them from a single model.
 
 ## 4.6 Randomized experiments
 
@@ -1814,7 +1909,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Example 4.4 (Treatment assignment in HERS)**
+> **Example 4.5 (Treatment assignment in HERS)**
 >
 > In HERS, some women in the hormone therapy group stopped taking the treatment [\[22\]](#ref-HulleyStephen1998RToE). Suppose that the exposure is *taking* hormone therapy, rather than being assigned to it.
 >
@@ -1834,7 +1929,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 
 > **NOTE:**
 >
-> **Example 4.5 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4.4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
+> **Example 4.6 (Choosing covariates for Type A behavior in WCGS)** We apply [Definition 4.4](#def-modified-disjunctive-cause) to the [causal diagram for WCGS](../chapters/causal-inference.llms.md#fig-wcgs-dag), where the exposure is Type A behavior and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is CHD.
 >
 > > **NOTE:**
 > >
@@ -1850,7 +1945,7 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 >
 > In the diagram, smoking is a [mediator](../chapters/causal-inference.llms.md#def-mediator). Adjusting for it would remove part of the effect that we want to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate).
 >
-> [Figure 4.2](#fig-wcgs-disjunctive) compares three [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the men with a cholesterol measurement.
+> [Figure 4.3](#fig-wcgs-disjunctive) compares three [logistic regression models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the men with a cholesterol measurement.
 >
 > > **NOTE:**
 > >
@@ -1893,9 +1988,9 @@ A causal diagram needs an arrow or a missing arrow between every pair of variabl
 > >   )
 > > ```
 > >
-> > [![Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1.](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png)](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png "Figure 4.2: Odds ratios for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets")
+> > [![Three estimated odds ratios with 95% confidence intervals, one above another. The unadjusted odds ratio is the largest, at about 2.4. The two adjusted odds ratios are both close to 2. All three intervals overlap and lie to the right of a dashed line at 1.](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png)](predictor-selection_files/figure-revealjs/wcgs-disjunctive-1.png "Figure 4.3: Odds ratios for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets")
 > >
-> > Figure 4.2: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
+> > Figure 4.3: [Odds ratios](../chapters/binary-outcome-associations.llms.md#def-OR) for CHD in WCGS, comparing Type A with Type B behavior, under three adjustment sets
 >
 > Adjusting for the four [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the criterion includes moves the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) from 2.37 to 2.06. Also adjusting for smoking moves it to 2.01.
 
@@ -2565,15 +2660,17 @@ If the answers show problems, make the criterion for staying in the model strict
 
 ## 6.5 Alternatives to backward selection
 
-The main alternatives to backward selection are:
+The main alternatives to [backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) are [\[1, pp. 424–425\]](#ref-vittinghoff2e):
 
-- **Best subsets**: screens all possible subsets of candidate predictors and selects the model minimizing a summary measure (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure). Computationally intensive for large sets of predictors.
+- **[Best subsets](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-best-subset-selection)**: screens all possible [subsets](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset) of [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) and selects the model that [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) or [maximizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) a summary measure (adjusted $R^2$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), or a cross-validated PE measure). Computationally intensive for large sets of predictors.
 
-- **Forward selection**: starts with an empty model and adds the predictor providing the greatest improvement at each step. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.10](#exm-negative-confounding-forward).
+- **[Forward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-forward-selection)**: starts with the model that has only the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and adds predictors one at a time, each time the one that improves the model most. More prone to missing [negatively confounded](#def-negative-confounding) sets of variables (sets where no member appears important unless all are included), as in [Example 6.10](#exm-negative-confounding-forward).
 
-- **[Stepwise selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-mixed-selection)**: augments [forward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-forward-selection) by also allowing previously added variables to be removed. Like forward selection, it finds a [negatively confounded](#def-negative-confounding) set only if at least one member meets the inclusion criterion without the others [\[1, p. 424\]](#ref-vittinghoff2e).
+- **[Stepwise selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-mixed-selection)**: augments forward selection by also allowing previously added variables to be removed. Like forward selection, it finds a negatively confounded set only if at least one member meets the inclusion criterion without the others.
 
-- **Bivariate screening**: evaluates each candidate predictor individually before multivariable modeling. It finds a negatively confounded set only if every member meets the screening criterion alone [\[1, p. 425\]](#ref-vittinghoff2e).
+- **Bivariate screening**: evaluates each candidate predictor in its own model. Either every predictor that meets the screening criterion goes into the final model, or the screening only shortens the list for one of the other methods. It finds a negatively confounded set only if every member meets the screening criterion alone.
+
+Backward, forward, and stepwise selection each fit one [sequence](https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence) of models, so they can miss a good model that is not in that sequence. Best subsets is less vulnerable to this problem. After any of the three, examine other plausible models too, and check whether another method leads to the same conclusions.
 
 > **NOTE:**
 >
@@ -2825,13 +2922,116 @@ The main alternatives to backward selection are:
 >
 > Backward selection begins with the full set of candidates, so it is **less likely to miss [negatively confounded](#def-negative-confounding) sets** of variables — groups of variables that appear unimportant individually but are jointly important. Forward and stepwise selection will only include such sets if at least one member passes the inclusion criterion on its own [\[1, p. 424\]](#ref-vittinghoff2e).
 
-## 6.6 Model selection complicates inference
+## 6.6 Missing values in automated selection
+
+Automated selection uses only the participants with a value for every [candidate predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[1, p. 424\]](#ref-vittinghoff2e). These [complete cases](../chapters/incomplete-data.llms.md#def-complete-case) can be far fewer than the participants the final model could use, and they can [differ](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) from the others.
+
+> **NOTE:**
+>
+> **Example 6.11 (Cholesterol and triglycerides, which selection drops, cost a third of the patients in the PBC study)**
+>
+> A study of primary biliary cholangitis (PBC) recorded when its patients died [\[33\]](#ref-dickson1989prognosis), and the `survival` package has its [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[15\]](#ref-therneau2026survival). We select [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) for a [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) of the time to death, starting from nine candidates. The cholesterol and triglyceride values were measured only in the patients who joined the study’s randomized trial:
+>
+> Show R code
+>
+> ``` downlit
+> pbc_patients <- survival::pbc |>
+>   dplyr::mutate(died = as.integer(status == 2))
+> pbc_complete <- pbc_patients |>
+>   tidyr::drop_na(
+>     age, sex, edema, bili, albumin, protime, chol, trig, platelet
+>   )
+> n_all <- nrow(pbc_patients)
+> n_complete <- nrow(pbc_complete)
+> c(all = n_all, complete = n_complete)
+> #>      all complete 
+> #>      418      278
+>
+> candidates_fit <- survival::coxph(
+>   survival::Surv(time, died) ~ age + sex + edema + log(bili) +
+>     albumin + log(protime) + chol + trig + platelet,
+>   data = pbc_complete
+> )
+> first_selection <- MASS::stepAIC(
+>   candidates_fit,
+>   direction = "backward",
+>   trace = FALSE
+> )
+> first_selection$formula
+> #> survival::Surv(time, died) ~ age + sex + edema + log(bili) + 
+> #>     albumin + log(protime)
+> ```
+>
+> [Backward selection](https://morrison-lab.github.io/lds/chapters/subset-selection.html#def-backward-selection) by [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) drops cholesterol, triglycerides, and platelets. The selected model does not use the variables with most of the missing values, so we can refit it with many more patients, and then repeat the selection:
+>
+> Show R code
+>
+> ``` downlit
+> pbc_usable <- pbc_patients |>
+>   tidyr::drop_na(age, sex, edema, bili, albumin, protime)
+> refit <- update(first_selection, data = pbc_usable)
+> second_selection <- MASS::stepAIC(
+>   refit,
+>   direction = "backward",
+>   trace = FALSE
+> )
+> second_selection$formula
+> #> survival::Surv(time, died) ~ age + edema + log(bili) + albumin + 
+> #>     log(protime)
+> ```
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > pbc_fits <- list(
+> >   "First selection" = first_selection,
+> >   "Same model, refitted" = refit
+> > )
+> > pbc_sizes <- pbc_fits |>
+> >   purrr::map(broom::glance) |>
+> >   dplyr::bind_rows(.id = "model") |>
+> >   dplyr::select(model, n, nevent)
+> > pbc_sex <- pbc_fits |>
+> >   purrr::map(broom::tidy) |>
+> >   dplyr::bind_rows(.id = "model") |>
+> >   dplyr::filter(term == "sexf") |>
+> >   dplyr::select(model, estimate, std.error)
+> > sex_ratio <- pbc_sex$estimate[[2]] / pbc_sex$estimate[[1]]
+> > stopifnot(nrow(pbc_sex) == 2, sex_ratio > 0.45, sex_ratio < 0.6)
+> >
+> > missing_headings <- c(
+> >   "Model",
+> >   "Patients",
+> >   "Deaths",
+> >   "Coefficient of female sex",
+> >   "Standard error"
+> > )
+> > missing_digits <- c(0, 0, 0, 2, 2)
+> > pbc_sizes |>
+> >   dplyr::left_join(pbc_sex, by = "model") |>
+> >   knitr::kable(digits = missing_digits, col.names = missing_headings)
+> > ```
+> >
+> > | Model | Patients | Deaths | Coefficient of female sex | Standard error |
+> > |:---|---:|---:|---:|---:|
+> > | First selection | 278 | 112 | -0.41 | 0.27 |
+> > | Same model, refitted | 416 | 160 | -0.22 | 0.23 |
+> >
+> > Table 6.6: [Coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of female sex in two fits of the selected [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the PBC study. The first selection used the patients with a value for every one of the nine [candidate predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors). The refitted model used the patients with a value for the six [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) that the first selection kept.
+>
+> [Table 6.6](#tbl-selection-missing-values) shows what the missing values changed. With the extra patients, the [estimated coefficient](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of female sex is about half as large, and the second selection drops it, although the first selection kept it.
+
+## 6.7 Model selection complicates inference
 
 When predictors are selected from the data, the [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) computed as if the model were pre-specified are no longer valid.
 
-Specific problems include:
+Specific problems include [\[1, pp. 425–426\]](#ref-vittinghoff2e):
 
 - **Inflated type-I error**: searching over many models greatly increases the chance of at least one spurious finding (the [family-wise error rate](https://morrison-lab.github.io/sds/multiple-testing.html#def-fwer)).
+- **Omitted and unneeded predictors**: in a small [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), selection often leaves out important predictors. In a large one, it often keeps unimportant ones.
+- **Unstable choices**: a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can change which predictors are selected, especially when the predictors are highly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), as in [Example: Backward selection gives different models in different bootstrap samples](../chapters/automated-predictor-selection.llms.md#exm-backward-selection-instability).
 - **[Testimation bias](#def-testimation-bias)**: selected predictors tend to have overstated estimated effects, because we select those that appear large by chance. The [definition of](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-definition) this [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) and a proof of its direction come next.
 - **Biased CIs**: confidence intervals are too narrow because they do not account for model uncertainty.
 
@@ -2848,7 +3048,7 @@ Specific problems include:
 
 > **NOTE:**
 >
-> **Example 6.11 (A coefficient that is one standard error above 0)**
+> **Example 6.12 (A coefficient that is one standard error above 0)**
 >
 > Suppose that the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of a [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\beta}_{x}$ has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). Suppose also that the true value $\beta_{x}$ is [one standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) above 0. In units of the [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
 >
@@ -2910,9 +3110,9 @@ Specific problems include:
 
 > **NOTE:**
 >
-> **Example 6.12 (Testimation bias for weak and strong predictors)**
+> **Example 6.13 (Testimation bias for weak and strong predictors)**
 >
-> [Table 6.6](#tbl-testimation-bias-size) repeats [Example 6.11](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
+> [Table 6.7](#tbl-testimation-bias-size) repeats [Example 6.12](#exm-testimation-bias) for four true values of the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor).
 >
 > > **NOTE:**
 > >
@@ -2944,7 +3144,7 @@ Specific problems include:
 > > |          3 |                   0.851 |             3.27 | 0.27 |              1.09 |
 > > |          4 |                   0.979 |             4.05 | 0.05 |              1.01 |
 > >
-> > Table 6.6: [Testimation bias](#def-testimation-bias) of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The estimate is reported only if it is greater than 1.96 [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). All values except the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are in standard errors.
+> > Table 6.7: [Testimation bias](#def-testimation-bias) of an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The estimate is reported only if it is greater than 1.96 [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE). All values except the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) are in standard errors.
 >
 > The [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) of the reported [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is greater than the true value in every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), as [Theorem 6.5](#thm-testimation-bias) says.
 >
@@ -2952,7 +3152,7 @@ Specific problems include:
 >
 > A strong predictor nearly always passes, so the test changes the mean of its reported estimates very little.
 
-How much these issues matter depends on the inferential goal:
+How much these issues matter depends on the inferential goal [\[1, p. 426\]](#ref-vittinghoff2e):
 
 - **Prediction** (Goal 1): [Cross-validation](#def-kfold) of a PE measure protects against [overfitting](#def-overfitting) without relying on p-values, so inference is least affected.
 
@@ -3144,5 +3344,9 @@ G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistic
 \[32\]
 
 M. A. Hernán and J. M. Robins, *Causal inference: What if*. Chapman & Hall/CRC, 2020. Available: <https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/>
+
+\[33\]
+
+E. R. Dickson, P. M. Grambsch, T. R. Fleming, L. D. Fisher, and A. Langworthy, “Prognosis in primary biliary cirrhosis: Model for decision making,” *Hepatology*, vol. 10, no. 1, pp. 1–7, 1989, doi: [10.1002/hep.1840100102](https://doi.org/10.1002/hep.1840100102).
 
 Back to top
