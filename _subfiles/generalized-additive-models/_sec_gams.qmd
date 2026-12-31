@@ -74,10 +74,12 @@ The strict-additivity restriction can be relaxed in these ways:
   We recommend `te()` for predictors with different units,
   such as age in years and BMI in $\text{kg}/\text{m}^2$.
 - **Isotropic smooths.**
-  The term `s(age, bmi)` also fits a surface, but with one penalty for both predictors.
+  The term `s(age, bmi)` also fits a surface,
+  but with one penalty for both predictors.
   It "tries to achieve the same smoothness per unit change" in both of them [@wood2017generalized, p. 238],
   so the fit depends on their units, as @exm-tensor-smooth-units shows.
-  Isotropic smooths are often used for spatial data [@wood2017generalized, p. 237], where both predictors have the same units.
+  Isotropic smooths are often used for spatial data [@wood2017generalized, p. 237].
+  We recommend them only when both predictors have the same units.
 
 We recommend starting with the additive model,
 and adding a tensor-product smooth
