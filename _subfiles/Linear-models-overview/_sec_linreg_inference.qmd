@@ -3,11 +3,26 @@
 
 Research question: is there really an [interaction](#def-interaction) between sex and age?
 
-$H_0: \beta_{AM} = 0$
+Let $\coef{AM}$ [denote](@mcs:def-denotes) the [interaction coefficient](#def-interaction-coefficient).
+We compare the [null hypothesis](@sds:def-null-hypothesis) $H_0$ with the [alternative hypothesis](@sds:def-alternative-hypothesis) $H_A$:
 
-$H_A: \beta_{AM} \neq 0$
+$$
+\ba
+H_0 &: \coef{AM} = 0
+\\
+H_A &: \coef{AM} \ne 0
+\ea
+$$ {#eq-bw-interaction-hypotheses}
 
-$P(|\hat\beta_{AM}| > |`r coef(bw_lm2)["sexmale:age"]`| \mid H_0)$ = ?
+The [estimate](@sds:def-estimate) is $\ecoef{AM} = `r coef(bw_lm2)["sexmale:age"] |> round(2)`$.
+If $H_0$ were true,
+how [probable](@pds:def-probability) would an estimate at least this far from 0 be?
+
+$$
+\condPr{\abs{\ecoef{AM}} \ge `r coef(bw_lm2)["sexmale:age"] |> abs() |> round(2)`}{H_0} = \, ?
+$$ {#eq-bw-interaction-question}
+
+@exm-bw-wald-p-value answers this question.
 
 ## Inference for individual predictor coefficients
 
