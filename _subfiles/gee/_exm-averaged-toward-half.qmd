@@ -1,0 +1,44 @@
+:::{#exm-averaged-toward-half}
+#### Averaged and typical probabilities for the cattle data
+
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+
+The [mixed model](#def-mixed-model) from @exm-cbpp has [Gaussian](@pds:def-normal) [random effects](#def-random-effect) with mean 0.
+@tbl-averaged-toward-half compares the [probability](@pds:def-probability) of a new [case](@sds:def-case) in a typical herd
+with the averaged probability,
+both from @exm-marginal-model.
+
+::::{#tbl-averaged-toward-half}
+
+```{r}
+#| label: averaged-toward-half
+#| code-fold: true
+toward_half <- tibble::tibble(
+  period = 1:4,
+  typical = unname(cbpp_typical),
+  averaged = unname(cbpp_average)
+) |>
+  dplyr::mutate(
+    typical_logit = qlogis(typical),
+    averaged_logit = qlogis(averaged)
+  )
+stopifnot(toward_half$averaged > toward_half$typical)
+stopifnot(toward_half$averaged < 0.5)
+toward_half_columns <- c(
+  "Period", "Typical herd", "Averaged",
+  "Logit, typical herd", "Logit, averaged"
+)
+knitr::kable(toward_half, digits = 3, col.names = toward_half_columns)
+```
+
+[Estimated](@sds:def-estimate) [probabilities](@pds:def-probability) of a new [case](@sds:def-case) by period,
+in a typical herd and averaged over herds,
+with their [logits](#def-logit-fn).
+
+::::
+
+Every probability for a typical herd is less than one half.
+As @thm-averaged-toward-half says,
+the averaged probability is larger in every period,
+and it is still less than one half.
+:::

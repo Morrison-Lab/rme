@@ -1,0 +1,84 @@
+:::{#thm-averaged-toward-half}
+#### The averaged probability is closer to one half than the probability in a typical cluster
+
+In the setting of @lem-averaged-logit-slope,
+suppose that $-\alpha_j$ has the same [distribution](@pds:def-distribution) as $\alpha_j$.
+A [Gaussian distribution](@pds:def-normal) with mean 0 has this property.
+A typical cluster has the [random effect](#def-random-effect) 0,
+so its [probability](@pds:def-probability) is $\expitf{\lincomp}$.
+If this probability is not one half,
+then the averaged probability $\bar{\prob}(\lincomp)$ is on the same side of one half,
+and it is closer to one half on the [logit](#def-logit-fn) scale:
+
+$$\abs{\logitf{\bar{\prob}(\lincomp)}} < \abs{\lincomp}$$ {#eq-averaged-toward-half}
+
+If the probability in a typical cluster is one half,
+then the averaged probability is one half too.
+:::
+
+::: proof
+
+**Part 1: a typical probability of one half.**
+The [linear component](#def-linear-predictor) $\lincomp$ is then 0.
+For every value $a$ of the random effect,
+changing its sign exchanges the probabilities of the [outcome](#def-outcome) and of its [complement](@pds:def-complement):
+
+$$
+\ba
+\expitf{-a}
+&= \frac{1}{1 + \expf{a}}
+&& \text{(expit of } -a \text{)}
+\\
+&= \frac{1 + \expf{a} - \expf{a}}{1 + \expf{a}}
+&& \text{(} \expf{a} - \expf{a} \text{ is 0)}
+\\
+&= 1 - \frac{\expf{a}}{1 + \expf{a}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(two fractions)}
+\\
+&= 1 - \expitf{a} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(expit of } a \text{)}
+\ea
+$$ {#eq-expit-sign-change}
+
+The first line uses @thm-expit-expressions.
+The averaged probability at 0 is therefore one minus itself:
+
+$$
+\ba
+\bar{\prob}(0)
+&= \E{\expitf{\alpha_j}}
+&& \text{(the average)}
+\\
+&= \E{\expitf{-\alpha_j}}
+&& \text{(same distribution)}
+\\
+&= \E{1 - \expitf{\alpha_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(change the sign)}
+\\
+&= 1 - \E{\expitf{\alpha_j}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(the mean is linear)}
+\\
+&= 1 - \bar{\prob}(0) % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+&& \text{(the average)}
+\ea
+$$ {#eq-averaged-at-zero}
+
+One half is the only number that equals one minus itself,
+so $\bar{\prob}(0) = 1/2$,
+and $\logitf{\bar{\prob}(0)} = 0$.
+
+**Part 2: a typical probability that is not one half.**
+Compare the linear components $\lincomp$ and 0 with @thm-averaged-odds-ratio:
+
+- **If $\lincomp$ is positive:**
+  the [difference](@mds:def-signed-difference) $\logitf{\bar{\prob}(\lincomp)} - \logitf{\bar{\prob}(0)}$ is positive and less than $\lincomp - 0$.
+  So $\logitf{\bar{\prob}(\lincomp)}$ is positive and less than $\lincomp$.
+- **If $\lincomp$ is negative:**
+  the difference $\logitf{\bar{\prob}(0)} - \logitf{\bar{\prob}(\lincomp)}$ is positive and less than $0 - \lincomp$.
+  So $\logitf{\bar{\prob}(\lincomp)}$ is negative and greater than $\lincomp$.
+
+In both cases the two logits have the same sign,
+which puts the two probabilities on the same side of one half,
+and @eq-averaged-toward-half holds.
+
+:::
