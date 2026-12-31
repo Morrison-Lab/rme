@@ -12,7 +12,7 @@ $$
 \logitf{\prob_i} = \b_0 + \b_1 \paren{x_i - \bar{x}}.
 $$ {#eq-senility-logistic}
 
-As in @exm-centered-dose, subtracting the average makes the sampler more efficient.
+As in @exm-centered-dose, subtracting the average helps the sampler: its draws depend less on each other.
 Each [coefficient](@lads:def-lincom-coefficient) has a [Gaussian prior](@pds:def-normal) with mean 0 and [standard deviation](@pds:def-sd) 10.
 JAGS takes the [precision](@pds:def-precision) $1/10^2 = 0.01$ in place of the standard deviation.
 The JAGS model also computes the [odds ratio](#def-OR) $\expf{\b_1}$ for a score higher by 1.
@@ -133,7 +133,7 @@ logistic_summary |>
   knitr::kable(digits = 2)
 ```
 
-[Bayesian](@sds:def-bayesian-paradigm) and [maximum likelihood](@sds:def-mle) fits of @eq-senility-logistic to the senility [data](@sds:def-data-set).
+[Bayesian](@sds:def-bayesian-paradigm) and [maximum likelihood fits](@sds:def-mle) of @eq-senility-logistic to the senility [data](@sds:def-data-set).
 
 :::
 

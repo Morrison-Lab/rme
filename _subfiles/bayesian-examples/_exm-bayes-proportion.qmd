@@ -19,7 +19,7 @@ The [prior](@sds:def-prior) for the success [probability](@pds:def-probability) 
 That prior is a $\dBetaf{1, 1}$ [distribution](@pds:def-beta-dist).
 The [posterior](@sds:def-posterior) is then a $\dBetaf{`r proportion_data$successes + 1`, `r proportion_data$trials - proportion_data$successes + 1`}$ distribution.
 Here is the same model in JAGS.
-Each chain gets its own seed, so the output is reproducible.
+Each chain gets its own [seed](@sds:def-random-seed), so the output is reproducible.
 
 ```{r}
 #| label: jags-proportion
@@ -63,7 +63,7 @@ coda::gelman.diag(proportion_draws)
 ```
 
 The [potential scale reduction factor](#def-psrf) is close to 1, so the two chains agree.
-@fig-bayes-proportion compares the draws with the exact posterior.
+@fig-bayes-proportion compares the draws with the posterior.
 
 ::: {#fig-bayes-proportion}
 
@@ -123,13 +123,13 @@ limit_gaps <- abs(drawn_limits - exact_limits)
 stopifnot(mean_gap < 0.005, limit_gaps < 0.005)
 ```
 
-A [histogram](@sds:def-histogram) of 20,000 JAGS draws and the exact [Beta density](@pds:def-beta-dist).
+A [histogram](@sds:def-histogram) of 20,000 JAGS draws and the [Beta density](@pds:def-beta-dist) of the [posterior](@sds:def-posterior).
 It has 40 bars, rather than the default 30, so that each bar is narrow compared with the peak.
 
 :::
 
-- **Mean:** the draws give `r sprintf("%.3f", drawn_mean)`, and the exact value is `r sprintf("%.3f", exact_mean)`.
+- **Mean:** the draws give `r sprintf("%.3f", drawn_mean)`, and the value found by hand is `r sprintf("%.3f", exact_mean)`.
 - **95% [credible interval](@sds:def-credible-interval):** the draws give `r sprintf("%.3f", drawn_limits[1])` to `r sprintf("%.3f", drawn_limits[2])`.
-  The exact values are `r sprintf("%.3f", exact_limits[1])` to `r sprintf("%.3f", exact_limits[2])`.
+  The values found by hand are `r sprintf("%.3f", exact_limits[1])` to `r sprintf("%.3f", exact_limits[2])`.
 
 :::

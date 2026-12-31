@@ -19,7 +19,7 @@ model {
 }
 ```
 
-The last block states the same [prior](@sds:def-prior) and the same [likelihood](@sds:def-lik) as the JAGS model.
+The last part of the program states the same [prior](@sds:def-prior) and the same [likelihood](@sds:def-lik) as the JAGS model.
 The programs are not the same in two ways:
 
 - **Declarations:** Stan needs the type and the allowed values of every variable.

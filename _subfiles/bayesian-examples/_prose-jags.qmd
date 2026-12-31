@@ -2,8 +2,8 @@
 JAGS ("Just Another [Gibbs Sampler](#def-gibbs-sampler)") builds an [MCMC](#def-mcmc) sampler from a text description of a model
 [@plummer2003jags; @dobson4e, chap. 13].
 The `rjags` package runs it from R.
-We begin with a model whose exact [posterior](@sds:def-posterior) is known, so that we can check the output.
-Every later example repeats its five steps:
+We begin with a model whose [posterior](@sds:def-posterior) we can work out by hand, so that we can check the output.
+Every later example has the same five parts:
 
 1. Describe the model as text.
 2. Give JAGS the [data](@sds:def-data-set).

@@ -169,7 +169,7 @@ The dashed line marks a hazard ratio of 1: no effect.
 
 - **[Bayesian](@sds:def-bayesian-paradigm) [estimate](@sds:def-estimate):** the [posterior](@sds:def-posterior) mean is `r sprintf("%.2f", ratio_mean)`,
   with a 95% [credible interval](@sds:def-credible-interval) from `r sprintf("%.2f", ratio_limits[1])` to `r sprintf("%.2f", ratio_limits[2])`.
-- **[Maximum likelihood estimate](@sds:def-mle):** @thm-mle-exp divides the number of relapses by the sum of the weeks.
+- **[Maximum likelihood estimate](@sds:def-mle):** @thm-mle-exp divides the number of relapses by the [sum](@mds:def-summation) of the weeks.
   The hazard is `r drug_arm$relapses`/`r drug_arm$total_weeks` with the drug and `r placebo_arm$relapses`/`r placebo_arm$total_weeks` with the placebo.
   The first divided by the second is `r sprintf("%.2f", ratio_estimate)`.
 

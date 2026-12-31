@@ -8,4 +8,4 @@ This page fits four models by [Bayesian inference](@sds:def-bayesian-paradigm) w
 Chapter 14 of @dobson4e has more examples of the same kind.
 The page uses [priors](@sds:def-prior) and [posteriors](@sds:def-posterior),
 the samplers of the [Markov Chain Monte Carlo](mcmc.qmd) page
-and the convergence checks of the [Checking MCMC Output](mcmc-diagnostics.qmd) page.
+and the [convergence](#def-mcmc) checks of the [Checking MCMC Output](mcmc-diagnostics.qmd) page.
