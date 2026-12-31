@@ -1,0 +1,77 @@
+::: {#thm-marginal-or-covariance}
+#### A covariance is what separates the marginal odds ratio from a constant conditional one
+
+<!-- check-example-placement: allow: the example after the next corollary uses this theorem -->
+
+Make the assumptions of @thm-causal-marginal-risk.
+Suppose that each [conditional risk](#def-cond-predicted-risk) is greater than 0 and less than 1,
+and that the [conditional odds ratio](#def-OR) has the same value $r$ in every [stratum](@sds:def-stratum).
+Let $r_{\text{M}}$ be the [odds ratio](#def-OR) that compares the two [causal marginal risks](#def-causal-marginal-risk) $\potprob{1}$ and $\potprob{0}$.
+The odds ratio $r_{\text{M}}$ is $r$
+minus a multiple of the [covariance](@pds:def-cov) $\Covs{\probf{0, Z}}{\probf{1, Z}}$ of the two conditional risks:
+
+$$
+r_{\text{M}} = r - \frac{\paren{r - 1} \Covs{\probf{0, Z}}{\probf{1, Z}}}{\potprob{0} \paren{1 - \potprob{1}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-marginal-or-covariance}
+
+:::
+
+::: proof
+
+An [odds ratio](#def-OR) compares the [odds](#def-odds) at the two [exposure](@pds:def-exposure) [levels](@sds:def-categorical-var).
+Multiply both sides of its definition by the [denominators](@mds:def-denominator),
+at any value $z$ of $Z$:
+
+$$
+\probf{1, z} \paren{1 - \probf{0, z}} = r \probf{0, z} \paren{1 - \probf{1, z}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-marginal-or-cross}
+
+Take the [expectation of](@pds:def-expectation) each side over $Z$.
+Let $C$ [denote](@mcs:def-denotes) the [covariance](@pds:def-cov).
+The left side is:
+
+$$
+\ba
+&\E{\probf{1, Z} \paren{1 - \probf{0, Z}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &= \E{\probf{1, Z} - \probf{1, Z} \probf{0, Z}}
+\\ &\quad \text{(distribute)}
+\\ &= \E{\probf{1, Z}} - \E{\probf{1, Z} \probf{0, Z}}
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \potprob{1} - \E{\probf{1, Z} \probf{0, Z}}
+\\ &\quad \text{(causal marginal risk theorem)}
+\\ &= \potprob{1} - \paren{\potprob{1} \potprob{0} + C}
+\\ &\quad \text{(expectation of a product)}
+\\ &= \potprob{1} - \potprob{1} \potprob{0} - C
+\\ &\quad \text{(distribute the minus sign)}
+\\ &= \potprob{1} \paren{1 - \potprob{0}} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(factor out } \potprob{1} \text{)}
+\ea
+$$ {#eq-marginal-or-left}
+
+The fourth line uses the [other formula for a covariance](@pds:thm-alt-cov).
+With the two exposure levels exchanged, @eq-marginal-or-left gives the [expectation](@pds:def-expectation) on the right side:
+
+$$
+\E{\probf{0, Z} \paren{1 - \probf{1, Z}}} = \potprob{0} \paren{1 - \potprob{1}} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+$$ {#eq-marginal-or-right}
+
+The two sides of @eq-marginal-or-cross have equal expectations:
+
+$$
+\ba
+\potprob{1} \paren{1 - \potprob{0}} - C &= r \cb{\potprob{0} \paren{1 - \potprob{1}} - C} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(equal expectations)}
+\\ \potprob{1} \paren{1 - \potprob{0}} - C &= r \potprob{0} \paren{1 - \potprob{1}} - r C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(distribute } r \text{)}
+\\ \potprob{1} \paren{1 - \potprob{0}} &= r \potprob{0} \paren{1 - \potprob{1}} - r C + C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(add } C \text{)}
+\\ \potprob{1} \paren{1 - \potprob{0}} &= r \potprob{0} \paren{1 - \potprob{1}} - \paren{r - 1} C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(factor out } -C \text{)}
+\\ \frac{\potprob{1} \paren{1 - \potprob{0}}}{\potprob{0} \paren{1 - \potprob{1}}} &= r - \frac{\paren{r - 1} C}{\potprob{0} \paren{1 - \potprob{1}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\\ &\quad \text{(divide by } \potprob{0} \paren{1 - \potprob{1}} \text{)} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+\ea
+$$ {#eq-marginal-or-solve}
+
+The left side of the last line is $r_{\text{M}}$.
+
+:::

@@ -1,0 +1,66 @@
+::: {#cor-marginal-or-closer}
+#### The marginal odds ratio is closer to 1 than a constant conditional odds ratio
+
+In the setting of @thm-marginal-or-covariance,
+suppose that the [conditional odds ratio](#def-OR) $r$ is greater than 1,
+and that the [conditional risk](#def-cond-predicted-risk) $\probf{0, Z}$ has a positive [variance](@pds:def-variance) $\Varf{\probf{0, Z}}$.
+Then the [odds ratio](#def-OR) $r_{\text{M}}$ of the [causal marginal risks](#def-causal-marginal-risk) is greater than 1,
+and it is less than $r$:
+
+$$
+r_{\text{M}} < r
+$$ {#eq-marginal-or-closer}
+
+:::
+
+::: proof
+
+In each [stratum](@sds:def-stratum), the [odds](#def-odds) at [exposure](@pds:def-exposure) [level](@sds:def-categorical-var) 1 are $r$ times the odds at level 0.
+Odds rise with the [risk](#def-risk-epi), which has two consequences:
+
+- **At one value of $Z$:**
+  $\probf{1, Z}$ is greater than $\probf{0, Z}$,
+  because $r$ is greater than 1.
+- **Between two values of $Z$:**
+  the value with the larger $\probf{0, Z}$ also has the larger $\probf{1, Z}$.
+
+According to the first consequence,
+the [expectation](@pds:def-expectation) $\potprob{1}$ is greater than $\potprob{0}$.
+Its odds are greater too,
+so $r_{\text{M}}$ is greater than 1.
+
+For the other part,
+let $u$ be the risk whose odds are $r$ times the odds of $\potprob{0}$.
+According to the second consequence,
+$\probf{1, Z}$ is greater than $u$ where $\probf{0, Z}$ is greater than $\potprob{0}$,
+and it is less than $u$ where $\probf{0, Z}$ is less than $\potprob{0}$.
+So the product of $\probf{0, Z} - \potprob{0}$ and $\probf{1, Z} - u$ is positive where $\probf{0, Z}$ [differs from](@mds:def-signed-difference) $\potprob{0}$,
+and it is 0 elsewhere.
+Its expectation is positive,
+because a positive [variance](@pds:def-variance) means that $\probf{0, Z}$ <!-- check-term-links: allow: "means" is a verb here -->
+differs from its expectation $\potprob{0}$ with positive [probability](@pds:def-probability).
+That expectation is the [covariance](@pds:def-cov):
+
+$$
+\ba
+&\E{\paren{\probf{0, Z} - \potprob{0}} \paren{\probf{1, Z} - u}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+\\ &= \E{\paren{\probf{0, Z} - \potprob{0}} \probf{1, Z} - u \paren{\probf{0, Z} - \potprob{0}}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+\\ &\quad \text{(distribute)}
+\\ &= \E{\paren{\probf{0, Z} - \potprob{0}} \probf{1, Z}} - u \E{\probf{0, Z} - \potprob{0}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \E{\paren{\probf{0, Z} - \potprob{0}} \probf{1, Z}} % <!-- check-macro-expansions: allow: a difference of two terms, not a deviation -->
+\\ &\quad \text{(the second expectation is 0)}
+\\ &= \E{\probf{0, Z} \probf{1, Z} - \potprob{0} \probf{1, Z}}
+\\ &\quad \text{(distribute)}
+\\ &= \E{\probf{0, Z} \probf{1, Z}} - \potprob{0} \potprob{1}
+\\ &\quad \text{(linearity of expectation)}
+\\ &= \Covs{\probf{0, Z}}{\probf{1, Z}}
+\\ &\quad \text{(other formula for a covariance)}
+\ea
+$$ {#eq-marginal-or-cov-positive}
+
+The [denominator](@mds:def-denominator) in @eq-marginal-or-covariance is positive too,
+because each [causal marginal risk](#def-causal-marginal-risk) is greater than 0 and less than 1.
+So @thm-marginal-or-covariance subtracts a positive number from $r$.
+
+:::
