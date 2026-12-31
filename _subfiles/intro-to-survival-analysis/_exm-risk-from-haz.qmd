@@ -15,7 +15,7 @@ $$
 \\ &= 1 - \frac{900}{1000} \cdot \frac{850}{900} \cdot \frac{810}{850} \cdot \frac{750}{810}
 \\ &\quad \text{(subtract each hazard from 1)}
 \\ &= 1 - \frac{750}{1000}
-\\ &\quad \text{(divide top and bottom by 900, 850 and 810)}
+\\ &\quad \text{(divide top and bottom by 900, 850, and 810)}
 \\ &= 0.25
 \\ &\quad \text{(do the arithmetic)}
 \ea
