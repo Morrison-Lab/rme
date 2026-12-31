@@ -36,7 +36,7 @@ ggplot(bind_rows(naive_df, proper_df)) +
   theme(legend.position = "bottom")
 ```
 
-The naive [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of fracture [risk](https://morrison-lab.github.io/sds/categorical-tests.html#def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence).
-Bands show pointwise 95% [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
+The naive [estimate](@sds:def-estimate) of fracture [risk](@sds:def-outcome-risk) in the MrOS study rises above the [cumulative incidence](#def-cumulative-incidence).
+Bands show pointwise 95% [confidence intervals](@sds:def-confidence-interval).
 
 :::

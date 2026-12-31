@@ -2,7 +2,7 @@
 #### Hazard ratio
 
 Let $\condhaz{t}{\vx}$ be the [hazard](#def-hazard) at time $t$
-among people with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\vx$,
+among people with [covariate pattern](@sds:def-covariate-pattern) $\vx$,
 and suppose that $\condhaz{t}{\vxs} > 0$.
 The **hazard ratio** at time $t$,
 comparing covariate pattern $\vx$ to covariate pattern $\vxs$,

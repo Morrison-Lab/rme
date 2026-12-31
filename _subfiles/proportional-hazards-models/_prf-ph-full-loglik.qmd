@@ -1,6 +1,6 @@
 :::{.proof}
 
-Take the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [censored-data likelihood](#lem-censored-lik):
+Take the [logarithm](@mds:def-natural-log) of the [censored-data likelihood](#lem-censored-lik):
 
 $$
 \ba

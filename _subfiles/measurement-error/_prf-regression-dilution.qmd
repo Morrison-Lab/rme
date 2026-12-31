@@ -1,5 +1,5 @@
 ::: proof
-Adding $U$ to $\Predvar$ does not change the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) with $\Outvar$:
+Adding $U$ to $\Predvar$ does not change the [covariance](@pds:def-cov) with $\Outvar$:
 
 $$
 \ba
@@ -11,8 +11,8 @@ $$
 \ea
 $${#eq-regression-dilution-cov}
 
-Adding $U$ to $\Predvar$ does change the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
-which is the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) of the [slope](#def-population-slope):
+Adding $U$ to $\Predvar$ does change the [variance](@pds:def-variance),
+which is the [denominator](@mds:def-denominator) of the [slope](#def-population-slope):
 
 $$
 \ba
