@@ -18,7 +18,8 @@ smooth_edf <- function(fit) {
   fit_summary$s.table[, "edf"]
 }
 fits <- list(REML = m, ML = m_ml, "GCV.Cp" = m_default)
-edf_by_method <- vapply(fits, smooth_edf, numeric(3))
+three_edfs <- numeric(3)
+edf_by_method <- vapply(fits, smooth_edf, three_edfs)
 t(edf_by_method) |> round(2)
 ```
 

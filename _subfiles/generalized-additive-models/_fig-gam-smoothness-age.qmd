@@ -11,13 +11,9 @@
 #|   With REML, it is a straight line from about -0.47 to about 0.82.
 ages <- seq(39, 59, by = 0.25)
 # The smooth of age is the same whatever the other predictors are
-one_man <- wcgs[1, ]
-age_grid <- data.frame(
-  age = ages,
-  bmi = one_man$bmi,
-  chol = one_man$chol,
-  dibpat = one_man$dibpat
-)
+other_predictors <- c("bmi", "chol", "dibpat")
+one_man <- wcgs[1, other_predictors]
+age_grid <- tidyr::expand_grid(age = ages, one_man)
 age_smooth <- function(fit, method) {
   smooth <- predict(
     fit,
