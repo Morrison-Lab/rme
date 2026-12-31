@@ -49,6 +49,7 @@ which makes the usual p-value too large
 [@rocke2021epi204].
 
 According to @rem-boundary-lrt-large-sample,
+if the [null hypothesis](@sds:def-null-hypothesis) is true,
 the [statistic](@sds:def-statistic) follows the $\chi^2$ distributions with 1 and 2 degrees of freedom,
 each with [probability](@pds:def-probability) $1/2$.
 Let $Q_1$ and $Q_2$ have these two distributions.
@@ -61,6 +62,6 @@ $$ {#eq-radon-slope-boundary-p}
 For the observed statistic, `r sprintf("%.2f", radon_slope_statistic)`,
 the average is `r sprintf("%.2f", radon_slope_half_p)`.
 It is smaller than the usual p-value,
-but it is still too large to reject the [null hypothesis](@sds:def-null-hypothesis) at the 5% [level](@sds:def-significance-level).
+but it is still too large to reject the null hypothesis at the 5% [level](@sds:def-significance-level).
 [AIC](@sds:def-aic) and [BIC](@sds:def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
 :::
