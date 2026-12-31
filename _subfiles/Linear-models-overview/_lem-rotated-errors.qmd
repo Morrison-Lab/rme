@@ -20,8 +20,8 @@ $$
 &= \s \mat{U} \cdot \frac{1}{\s} \tprod{\mat{U}}{\vnoise}
 && \text{(definition of } \vZ \text{)}
 \\
-&= \mat{U} \tprod{\mat{U}}{\vnoise} % <!-- check-macro-expansions: allow: this step only cancels the scalar -->
-&& \text{(cancel } \s \text{)}
+&= \mat{U} \tprod{\mat{U}}{\vnoise} % <!-- check-macro-expansions: allow: this step only simplifies the scalar -->
+&& \text{(} \s \cdot 1 / \s = 1 \text{)}
 \\
 &= \mat{I}_{\nobs \times \nobs}\, \vnoise
 && \text{(} \mat{U} \text{ is orthogonal)}
@@ -83,7 +83,7 @@ $$
 \\ &\quad \text{(move } \s \text{ out of the squared length)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\mat{U}\vz}}{2}} \cdot \s^{\nobs}
-\\ &\quad \text{(cancel } \ss \text{)}
+\\ &\quad \text{(} \ss/\ss = 1 \text{)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
 \\ &\quad \text{(orthogonal matrices preserve length)}
@@ -92,7 +92,7 @@ $$
 \\ &\quad \text{(split the power)}
 \\
 &= (2\pi)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}}
-\\ &\quad \text{(cancel } \s^{\nobs} \text{)}
+\\ &\quad \text{(} \s^{-\nobs} \cdot \s^{\nobs} = 1 \text{)}
 \\
 &= \prodto{j}{\nobs} (2\pi)^{-1/2} \expf{-\frac{z_j^2}{2}}
 \\ &\quad \text{(split the sum of squares into factors)}

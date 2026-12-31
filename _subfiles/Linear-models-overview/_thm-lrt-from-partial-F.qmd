@@ -21,16 +21,16 @@ $$
 \ba
 1 + \frac{q}{\nobs - p_2} F
 &= 1 + \frac{q}{\nobs - p_2} \cd \frac{(\RSS_0 - \RSS_1)/q}{\RSS_1/(\nobs - p_2)}
-&& \text{(definition of } F \text{)}
+\\ &\quad \text{(definition of } F \text{)}
 \\
 &= 1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}
-&& \text{(cancel } q \text{ and } \nobs - p_2 \text{)}
+\\ &\quad \text{(divide out } q \text{ and } \nobs - p_2 \text{)}
 \\
 &= \frac{\RSS_1 + \RSS_0 - \RSS_1}{\RSS_1}
-&& \text{(add the fractions)}
+\\ &\quad \text{(add the fractions)}
 \\
 &= \frac{\RSS_0}{\RSS_1}
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-rss-ratio-from-partial-F}
 

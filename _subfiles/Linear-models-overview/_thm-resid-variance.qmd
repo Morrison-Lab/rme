@@ -36,7 +36,7 @@ $$
 \\ &= \idmat_{\nobs} - \hatmat - \hatmat + \hatmat
 && \text{(} \hatmat \text{ is idempotent)}
 \\ &= \idmat_{\nobs} - \hatmat
-&& \text{(cancel)}
+&& \text{(} {-\hatmat} + \hatmat = \mathbf{0}_{\nobs \times \nobs} \text{)}
 \\ &= \matr{M}
 && \text{(definition of } \matr{M} \text{)}
 \ea

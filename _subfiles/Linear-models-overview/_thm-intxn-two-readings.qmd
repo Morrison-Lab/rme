@@ -42,14 +42,14 @@ $$
 &= \paren{\b_0 + \b_A a + \b_M \cdot 1 + \b_{AM} (a \cdot 1)}
 \\
 &\quad - \paren{\b_0 + \b_A a + \b_M \cdot 0 + \b_{AM} (a \cdot 0)}
-&& \text{(the model)}
+\\ &\quad \text{(the model)}
 \\
 &= \paren{\b_0 + \b_A a + \b_M + \b_{AM} a}
 - \paren{\b_0 + \b_A a}
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\
 &= \b_M + \b_{AM} a
-&& \text{(cancel)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-intxn-gap}
 

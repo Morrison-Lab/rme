@@ -74,7 +74,7 @@ $$
 && \text{(definition of correlation)}
 \\
 &= \rho_1^k
-&& \text{(cancel } \ss \text{)}
+&& \text{(divide top and bottom by } \sdpar \cdot \sdpar = \ss \text{)}
 \ea
 $$ {#eq-ar1-correlation-step}
 :::

@@ -26,7 +26,7 @@ D - 2\satllik
 \\ &= 2\satllik - 2\llikf{\evb} - 2\satllik
 && \text{(distribute the 2)}
 \\ &= -2\llikf{\evb}
-&& \text{(cancel } 2\satllik \text{)}
+&& \text{(} 2\satllik - 2\satllik = 0 \text{)}
 \ea
 $$ {#eq-ungrouped-deviance-excess-proof}
 

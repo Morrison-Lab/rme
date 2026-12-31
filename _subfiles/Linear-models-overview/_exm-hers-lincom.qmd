@@ -22,7 +22,7 @@ $$
 && \text{(use the model)}
 \\
 &= \regcoef_H + \regcoef_{HV}
-&& \text{(cancel)}
+&& \text{(subtract the equal terms)}
 \ea
 $$ {#eq-hers-lincom}
 

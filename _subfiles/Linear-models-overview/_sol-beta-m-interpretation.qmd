@@ -54,7 +54,7 @@ $$
 \\ &\quad \text{(substitute both means)}
 \\
 &= \red{\regcoef_M}
-\\ &\quad \text{(cancel } \regcoef_0 \text{ and } \regcoef_A \cdot a \text{)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-lm-parallel-sex-diff}
 
