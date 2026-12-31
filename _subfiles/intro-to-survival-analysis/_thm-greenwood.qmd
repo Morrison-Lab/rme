@@ -90,7 +90,7 @@ $$
 \\ &\quad \text{(variance of } \est{\cs}_i \text{)}
 \\
 &= \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
-\\ &\quad \text{(cancel } \cs_i \text{)}
+\\ &\quad \text{(divide top and bottom by } \cs_i \text{)}
 \ea
 $$ {#eq-var-km-ratio}
 
