@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2026-12-31: 21:58:54 (UTC)
+Last modified: 2026-12-31: 22:41:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -138,14 +138,15 @@ Testing-based selection methods use statistical tests (such as [F-tests](../chap
 
 > **WARNING:**
 >
-> Stepwise regression has well-known problems:
+> Selecting [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) by their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) causes several problems. They arise when software does the selection, and also when a person does it by hand [\[1, pp. 425–426\]](#ref-vittinghoff2e):
 >
-> - It tends to select too many variables ([overfitting](../chapters/predictor-selection.llms.md#def-overfitting)).
-> - [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are [biased](https://morrison-lab.github.io/sds/estimation.html#def-bias) after selection.
-> - It ignores model uncertainty.
-> - Results can be unstable across different samples.
+> - **[False positives](https://morrison-lab.github.io/sds/classification.html#def-false-positive):** the chance of at least one false positive can be much larger than the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) of each [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests).
+> - **Overconfident inference:** the p-values are too small and the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are too narrow, because their [formulas](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) assume that the predictors were chosen before anyone saw the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> - **[Testimation bias](../chapters/predictor-selection.llms.md#def-testimation-bias):** the [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can be too far from zero.
+> - **Wrong predictors:** small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) often lead to a model that omits important predictors, and large ones to a model that includes unimportant predictors.
+> - **Instability:** adding or deleting a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can change which predictors are selected.
 >
-> Consider using subject-matter knowledge ([DAGs](../chapters/causal-inference.llms.md#sec-pred-sel-dag)), [cross-validation](../chapters/predictor-selection.llms.md#def-kfold), or penalized methods (such as [LASSO](#sec-pred-sel-lasso)) instead. See Heinze et al. [\[2\]](#ref-heinze2018variable) for a thorough review.
+> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](#sec-pred-sel-lasso)) instead. See Harrell [\[4\]](#ref-rms2e) and Heinze et al. [\[2\]](#ref-heinze2018variable) for more discussion.
 
 The basic idea of stepwise selection:
 
@@ -302,7 +303,7 @@ When comparing non-nested models, we can use information criteria:
 
 Here ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ is the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), $p^{*}$ is the number of [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and $n$ is the [number of observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation).
 
-Lower values of AIC or BIC indicate a better model. With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is greater than 2, so BIC adds more per [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) than AIC does [\[4, p. 234\]](#ref-james2021islr2e). The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2$ grows with $n$.
+Lower values of AIC or BIC indicate a better model. With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is greater than 2, so BIC adds more per [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) than AIC does [\[5, p. 234\]](#ref-james2021islr2e). The [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2$ grows with $n$.
 
 > **NOTE:**
 >
@@ -711,7 +712,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > $$\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3.16}$$
 >
-> A smaller PRESS is better [\[5\]](#ref-allen1974relationship).
+> A smaller PRESS is better [\[6\]](#ref-allen1974relationship).
 
 > **NOTE:**
 >
@@ -723,7 +724,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > $$\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{3.17}$$
 >
-> The right side of [Equation 3.17](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[4, Sec. 5.1.2\]](#ref-james2021islr2e).
+> The right side of [Equation 3.17](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[5, Sec. 5.1.2\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -858,7 +859,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > $$C_p^* \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{\hat{\sigma}^2} - n+ 2 \mathopen{}\left(p + 1\right)\mathclose{} \tag{3.21}$$
 >
-> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where $\operatorname{RSS}$ is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[6\]](#ref-mallows1973some). The two versions are related by $C_p^* = nC_p / \hat{\sigma}^2 - n+ 2$. The candidate models share the same $n$ and $\hat{\sigma}^2$, so both versions put the models in the same order.
+> for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where $\operatorname{RSS}$ is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[7\]](#ref-mallows1973some). The two versions are related by $C_p^* = nC_p / \hat{\sigma}^2 - n+ 2$. The candidate models share the same $n$ and $\hat{\sigma}^2$, so both versions put the models in the same order.
 
 > **NOTE:**
 >
@@ -1041,7 +1042,7 @@ model_comparison <- tibble::tibble(
 - A single [validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set) is the simplest check: fit each model to one part of the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and compare their errors on the other part. The answer depends on how the data happened to be split.
 - $k$-fold cross-validation uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for both jobs, but it fits each model $k$ times. It works for any kind of model, not only for [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols).
 - [Nested cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-nested-cv) is for estimating the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of a model that was itself chosen by cross-validation.
-- The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement, and compares its [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) with the observations that each sample left out [\[7, Sec. 7.11\]](#ref-hastie2009esl2e).
+- The [bootstrap](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-sample) refits the model to [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) drawn with replacement, and compares its [predictions](../chapters/Linear-models-overview.llms.md#def-predicted-value) with the observations that each sample left out [\[8, Sec. 7.11\]](#ref-hastie2009esl2e).
 
 # 4 Penalized regression
 
@@ -1326,7 +1327,7 @@ The [LASSO](#def-lasso) needs a new fit for every [fold](https://morrison-lab.gi
 >
 > $$y_{i}- {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}} = \frac{y_{i}- \hat{y}_i}{1 - (\mathbf{S}_{\lambda})_{ii}} \tag{4.13}$$
 >
-> [\[8, pp. 256–257\]](#ref-wood2017generalized).
+> [\[9, pp. 256–257\]](#ref-wood2017generalized).
 
 > **NOTE:**
 >
@@ -1494,21 +1495,25 @@ D. M. Rocke, “Epi 204 lecture notes, Spring 2021.” University of California,
 
 \[4\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
 
 \[5\]
 
-D. M. Allen, “The relationship between variable selection and data agumentation and a method for prediction,” *Technometrics*, vol. 16, no. 1, pp. 125–127, 1974, doi: [10.1080/00401706.1974.10489157](https://doi.org/10.1080/00401706.1974.10489157).
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[6\]
 
-C. L. Mallows, “Some comments on $C_p$,” *Technometrics*, vol. 15, no. 4, pp. 661–675, 1973, doi: [10.1080/00401706.1973.10489103](https://doi.org/10.1080/00401706.1973.10489103).
+D. M. Allen, “The relationship between variable selection and data agumentation and a method for prediction,” *Technometrics*, vol. 16, no. 1, pp. 125–127, 1974, doi: [10.1080/00401706.1974.10489157](https://doi.org/10.1080/00401706.1974.10489157).
 
 \[7\]
 
-T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+C. L. Mallows, “Some comments on $C_p$,” *Technometrics*, vol. 15, no. 4, pp. 661–675, 1973, doi: [10.1080/00401706.1973.10489103](https://doi.org/10.1080/00401706.1973.10489103).
 
 \[8\]
+
+T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
+
+\[9\]
 
 S. N. Wood, *Generalized additive models: An introduction with r*, 2nd ed. Chapman; Hall/CRC, 2017.
 

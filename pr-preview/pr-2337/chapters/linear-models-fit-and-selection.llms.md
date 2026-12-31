@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 21:58:54 (UTC)
+Last modified: 2026-12-31: 22:41:07 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1936,14 +1936,15 @@ hers_best_subset$metrics |>
 
 > **WARNING:**
 >
-> [Stepwise regression](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise) has several known problems:
+> Selecting [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) by their [p-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) causes several problems. They arise when software does the selection, and also when a person does it by hand [\[1, pp. 425–426\]](#ref-vittinghoff2e):
 >
-> - It tends to select too many variables ([overfitting](../chapters/predictor-selection.llms.md#def-overfitting))
-> - [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) and [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are biased after selection
-> - It ignores model uncertainty
-> - Results can be unstable across different samples
+> - **[False positives](https://morrison-lab.github.io/sds/classification.html#def-false-positive):** the chance of at least one false positive can be much larger than the [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level) of each [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests).
+> - **Overconfident inference:** the p-values are too small and the [confidence intervals](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) are too narrow, because their [formulas](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) assume that the predictors were chosen before anyone saw the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> - **[Testimation bias](../chapters/predictor-selection.llms.md#def-testimation-bias):** the [estimated coefficients](https://morrison-lab.github.io/sds/estimation.html#def-estimate) can be too far from zero.
+> - **Wrong predictors:** small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) often lead to a model that omits important predictors, and large ones to a model that includes unimportant predictors.
+> - **Instability:** adding or deleting a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can change which predictors are selected.
 >
-> Consider using [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), [penalized methods](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso) (like [Lasso](../chapters/automated-predictor-selection.llms.md#def-lasso)), or subject-matter knowledge instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
+> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 

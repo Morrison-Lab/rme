@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 21:58:54 (UTC)
+Last modified: 2026-12-31: 22:41:07 (UTC)
 
 # 1 Introduction
 
@@ -1541,6 +1541,100 @@ A GLM specifies model structure only: its coefficients $\mathord{\smash[b]{\unde
 > >
 > > Figure 7.10: Mean of the [outcome](#def-outcome) against $x$ for each value of $z$
 
+> **NOTE:**
+>
+> **Theorem 7.2 (With an interaction term, the slope of one covariate is a linear function of the other)** Let $\eta(x_j, x_k)$ be a [linear predictor](#def-linear-predictor) with two [covariates](#def-predictors) and their [interaction term](#def-interaction-term):
+>
+> $$\eta(x_j, x_k) = \beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k
+> \tag{7.28}$$
+>
+> The [difference in](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) $\eta$ per unit difference in $x_j$, at the same value of $x_k$, is:
+>
+> $$\eta(x_j + 1, x_k) - \eta(x_j, x_k)
+> = \beta_j + \beta_{jk} x_k
+> \tag{7.29}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> &\eta(x_j + 1, x_k) - \eta(x_j, x_k)
+> \\
+> &= \mathopen{}\left[\beta_0 + \beta_j (x_j + 1) + \beta_k x_k + \beta_{jk} (x_j + 1) x_k\right]\mathclose{}
+> \\ &\quad - \mathopen{}\left[\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k\right]\mathclose{}
+> \\ &\quad \text{(substitute into } \eta\text{)}
+> \\
+> &= \mathopen{}\left[\beta_0 + \beta_j x_j + \beta_j + \beta_k x_k + \beta_{jk} x_j x_k + \beta_{jk} x_k\right]\mathclose{}
+> \\ &\quad - \mathopen{}\left[\beta_0 + \beta_j x_j + \beta_k x_k + \beta_{jk} x_j x_k\right]\mathclose{}
+> \\ &\quad \text{(distribute)}
+> \\
+> &= \beta_j + \beta_{jk} x_k
+> \\ &\quad \text{(subtract the equal terms)}
+> \end{aligned}
+> \tag{7.30}$$
+
+> **NOTE:**
+>
+> **Example 7.19 (In the WCGS data, the slope of blood pressure on BMI is smaller for men who smoke more)** We [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) a [regression model](#def-regression-model) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), using the men of the [Western Collaborative Group Study](#exm-outcome-event-wcgs). The [outcome](#def-outcome) is systolic blood pressure, in mmHg. The model has two numeric [covariates](#def-predictors) and their [interaction term](#def-interaction-term):
+>
+> - $x_b$: body mass index (BMI), in kg/m²
+> - $x_c$: cigarettes smoked per day
+>
+> Show R code
+>
+> ``` downlit
+> bp_model <- lm(sbp ~ bmi + ncigs + bmi:ncigs, data = wcgs_events)
+> bp_coefs <- coef(bp_model)
+> bp_coefs
+> #> (Intercept)         bmi       ncigs   bmi:ncigs 
+> #>  78.5578701   2.0082942   0.6326986  -0.0231951
+> ```
+>
+> According to [Theorem 7.2](#thm-interaction-slope), the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [slope of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) blood pressure with respect to BMI is:
+>
+> $$\hat{\beta}_b + \hat{\beta}_{bc} x_c = 2.01 - 0.0232 x_c
+> \tag{7.31}$$
+>
+> [Figure 7.11](#fig-interaction-numeric-wcgs) shows the line for each of three values of $x_c$:
+>
+> - **For men who do not smoke** ($x_c = 0$): the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is 2.01 mmHg per kg/m².
+> - **For men who smoke 20 cigarettes per day:** the slope is 1.54 mmHg per kg/m².
+> - **For men who smoke 40 cigarettes per day:** the slope is 1.08 mmHg per kg/m².
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > bp_lines <- tidyr::expand_grid(bmi = 18:35, ncigs = 20 * 0:2)
+> >
+> > bp_lines |>
+> >   dplyr::mutate(
+> >     sbp = predict(bp_model, bp_lines),
+> >     ncigs = factor(ncigs)
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = bmi, y = sbp, colour = ncigs, linetype = ncigs) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(
+> >     x = "Body mass index (kg/m\u00b2)",
+> >     y = "Estimated mean systolic\nblood pressure (mmHg)",
+> >     colour = "Cigarettes\nper day",
+> >     linetype = "Cigarettes\nper day"
+> >   )
+> > ```
+> >
+> > [![Three rising straight lines of estimated mean systolic blood pressure against body mass index from 18 to 35. The line for 0 cigarettes per day is the steepest and the line for 40 is the flattest. The lines cross near a body mass index of 27.](Intro-to-GLMs_files/figure-html/interaction-numeric-wcgs-plot-1.png)](Intro-to-GLMs_files/figure-html/interaction-numeric-wcgs-plot-1.png "Figure 7.11: Estimated mean blood pressure against BMI, for men who smoke 0, 20, and 40 cigarettes per day")
+> >
+> > Figure 7.11: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) blood pressure against BMI, for men who smoke 0, 20, and 40 cigarettes per day
+
+> **NOTE:**
+>
+> *Remark 7.4* (In a model with an interaction term, a covariate’s own coefficient is its slope where the other covariate is 0). [Theorem 7.2](#thm-interaction-slope) shows that a [covariate](#def-predictors)’s own [coefficient](#def-linear-predictor) is its [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) where the other covariate is 0. That value may be impossible. In [Example 7.19](#exm-interaction-numeric-wcgs), the coefficient of cigarettes per day is 0.63, which is the slope for men with a BMI of 0. Subtracting the [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) from each covariate helps only in part: each coefficient is then the slope where “the value of other [predictor](#def-predictors) is at its sample mean” [\[3, p. 108\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> *Remark 7.5* (An interaction term between numeric covariates assumes a linear change in slope). When $x_k$ is numeric, each of its values defines a subgroup with its own [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) for $x_j$. There are as many subgroups as distinct values of $x_k$, and most of the subgroups contain few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) or none. So we have to assume a shape for how the slope changes with $x_k$. The [interaction term](#def-interaction-term) $\beta_{jk} x_j x_k$ assumes a straight line, as [Equation 7.29](#eq-interaction-slope) shows. Vittinghoff et al. advise checking that assumption, and checking whether the model needs higher-order [interactions](#def-interaction) [\[3, p. 108\]](#ref-vittinghoff2e).
+
 # 8 Why link functions?
 
 So far, we have seen models for Gaussian distributions that vary across subpopulations, and distributions for single populations. A [GLM](#def-glm) combines the two: it describes how a non-Gaussian distribution varies across subpopulations. The [link function](#def-link-function) is the piece that makes this work.
@@ -2101,7 +2195,7 @@ If the model is adequate and the fitted means are not too small, $X^2$ is approx
 > >   labs(x = "Residence", y = "Pearson residual")
 > > ```
 > >
-> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-8-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-8-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
+> > [![Dot plot of Pearson residuals for town women and country women, with a dashed line at 0. The residuals fall on a few levels, one for each number of conditions. The town levels run from about -1.2 to 2.2, and the country levels from about -1.0 to 2.2. Each group has a single residual above 2.](Intro-to-GLMs_files/figure-html/unnamed-chunk-9-1.png)](Intro-to-GLMs_files/figure-html/unnamed-chunk-9-1.png "Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence")
 > >
 > > Figure 9.3: Pearson residuals from the Poisson model for the chronic medical conditions data, by residence
 
