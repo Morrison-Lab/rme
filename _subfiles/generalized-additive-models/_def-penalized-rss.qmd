@@ -1,0 +1,18 @@
+::::{#def-penalized-rss}
+#### Penalized residual sum of squares
+
+<!-- wiktionary-link: no-entry: penalized residual sum of squares -->
+<!-- check-example-placement: allow: the example after the next theorem uses this definition -->
+<!-- no-graph: the input is a coefficient vector, and the next example gives its value at the minimum -->
+The **penalized residual sum of squares** (**PRSS**) of a [coefficient vector](#def-linear-predictor) $\vb$
+is the [residual sum of squares](@sds:def-rss) of a [basis expansion](#def-basis-expansion)
+plus $\l$ times a [quadratic form](@lads:def-quadratic-form) in $\vb$
+[@wood2017generalized, p. 168]:
+
+$$\text{PRSS}_\l(\vb) \eqdef \normsq{\vy - \matr{B}\vb} + \l \, \qform{\matr{P}}{\vb}$$ {#eq-penalized-rss}
+
+- $\vy$ is the $\nobs \times 1$ [outcome vector](@sds:def-outcome-vector).
+- $\matr{B}$ is the $\nobs \times q$ [matrix](@lads:def-matrix) whose [row](@lads:def-matrix-row) for each [observation](@sds:def-observation) holds the values of the $q$ [basis functions](@lds:def-basis-function).
+- $\matr{P}$ is a $q \times q$ penalty matrix that [is positive semidefinite](@lads:def-positive-semidefinite).
+- $\l \in [0, \infty)$ is the smoothing [parameter](@sds:def-tuning-parameter).
+::::

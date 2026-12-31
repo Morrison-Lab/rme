@@ -31,7 +31,11 @@ title-only slide. -->
 
 ## The penalized least-squares solution
 
-<!-- No slidebreak here: the heading shares its slide with the thm-penalized-least-squares div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-penalized-rss div. -->
+
+{{< include _subfiles/generalized-additive-models/_def-penalized-rss.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/generalized-additive-models/_thm-penalized-least-squares.qmd >}}
 
@@ -41,9 +45,26 @@ title-only slide. -->
 
 {{< include _subfiles/generalized-additive-models/_exm-penalized-least-squares.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_rem-penalized-smoothing-spline.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_def-smoother-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_cor-penalized-fitted-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-smoother-matrix.qmd >}}
+
 ## Effective degrees of freedom
 
-By @thm-penalized-least-squares, the smoothing spline fit can be written as $\est{\vy} = \mat{S}_\l \vy$ for a smoother matrix $\mat{S}_\l$ that depends on $\l$ and the $x_i$ values.
+According to @cor-penalized-fitted-values, the [smoothing spline](#def-smoothing-spline) fit is $\est{\vy} = \matr{S}_\l \vy$.
+The [smoother matrix](#def-smoother-matrix) $\matr{S}_\l$ depends on $\l$ and the values $\predvari$.
 Because the function is penalized rather than projected onto a low-dimensional subspace, the usual "number of parameters" count doesn't apply.
 
 The standard replacement is the **effective degrees of freedom**

@@ -1,0 +1,34 @@
+::::{#exm-smoother-matrix}
+#### Smoother matrix of the three-point fit
+
+<!-- no-figure: the example computes a three by three matrix -->
+In @exm-penalized-least-squares with $\l = 2$,
+the [smoother matrix](#def-smoother-matrix) is:
+
+$$
+\ba
+\matr{S}_2
+&= \sbmat{1 & -1 \\ 1 & 0 \\ 1 & 1} \sbmat{1/3 & 0 \\ 0 & 1/4} \sbmat{1 & 1 & 1 \\ -1 & 0 & 1}
+\\ &\quad \text{(substitute into the definition)}
+\\
+&= \frac{1}{12} \sbmat{7 & 4 & 1 \\ 4 & 4 & 4 \\ 1 & 4 & 7}
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-exm-smoother-matrix}
+
+According to @cor-penalized-fitted-values, the [fitted values](#def-fitted-value) are:
+
+$$
+\ba
+\est{\vy}
+&= \frac{1}{12} \sbmat{7 & 4 & 1 \\ 4 & 4 & 4 \\ 1 & 4 & 7} \sbmat{1 \\ 0 \\ 2}
+\\ &\quad \text{(substitute the outcomes)}
+\\
+&= \sbmat{0.75 \\ 1 \\ 1.25}
+\\ &\quad \text{(multiply)}
+\ea
+$$ {#eq-exm-smoother-fitted-values}
+
+They lie on the line $1 + \predvar / 4$,
+which has the [intercept](@mds:def-intercept) and [slope](@mds:def-slope) that @exm-penalized-least-squares found.
+::::

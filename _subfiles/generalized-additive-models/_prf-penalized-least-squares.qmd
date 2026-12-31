@@ -1,85 +1,91 @@
 ::: proof
-Expand the penalized residual sum of squares:
+First, we [expand](@mds:def-expand-product) the [penalized residual sum of squares](#def-penalized-rss):
 
 $$
 \ba
 \text{PRSS}_\l(\vb)
-&= \tp{\vy}\vy - \tp{\vy}\mat{B}\vb - \tp{\vb}\tp{\mat{B}}\vy
-+ \tp{\vb}\tp{\mat{B}}\mat{B}\vb + \l \tp{\vb}\mat{P}\vb
-&& \text{(distribute the product)}
-\\ &= \tp{\vy}\vy - 2\tp{\vb}\tp{\mat{B}}\vy
-+ \tp{\vb}\tp{\mat{B}}\mat{B}\vb + \l \tp{\vb}\mat{P}\vb
-&& \text{(a scalar equals its transpose)}
-\\ &= \tp{\vy}\vy - 2\tp{\vb}\tp{\mat{B}}\vy
-+ \tp{\vb}\paren{\tp{\mat{B}}\mat{B} + \l\mat{P}}\vb
-&& \text{(collect the quadratic terms)}
+&= \stprod{\paren{\vy - \matr{B}\vb}} + \l \, \qform{\matr{P}}{\vb}
+\\ &\quad \text{(a squared length is a dot product)}
+\\
+&= \stprod{\vy} - \tprod{\vy}{\matr{B}\vb} - \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\gram{\matr{B}}}{\vb} + \l \, \qform{\matr{P}}{\vb}
+\\ &\quad \text{(distribute the product)}
+\\
+&= \stprod{\vy} - 2 \, \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\gram{\matr{B}}}{\vb} + \l \, \qform{\matr{P}}{\vb}
+\\ &\quad \text{(a scalar equals its transpose)}
+\\
+&= \stprod{\vy} - 2 \, \tp{\vb}\tprod{\matr{B}}{\vy} + \qform{\paren{\gram{\matr{B}} + \l\matr{P}}}{\vb}
+\\ &\quad \text{(factor the quadratic terms)}
 \ea
-$$
+$$ {#eq-penalized-rss-expanded}
 
-Write $\mat{A} \eqdef \tp{\mat{B}}\mat{B} + \l\mat{P}$,
-a symmetric $q \times q$ matrix.
-The gradient with respect to $\vb$ is
+Let $\matr{A} = \gram{\matr{B}} + \l\matr{P}$,
+which is a $q \times q$ [symmetric matrix](@lads:def-symmetric-matrix).
+Next, we find the [gradient](@vcods:def-vector-derivative) from two [theorems](@mcs:def-theorem):
+@vcods:cor-deriv-lincom-tp for the [linear](@mds:def-linear-function) term
+and @vcods:cor-quadratic-form-symmetric for the [quadratic form](@lads:def-quadratic-form).
 
 $$
 \ba
-\ub{\deriv{\vb}\text{PRSS}_\l(\vb)}_{q \times 1}
-&= \deriv{\vb}\paren{-2\tp{\vb}\tp{\mat{B}}\vy} + \deriv{\vb}\paren{\tp{\vb}\mat{A}\vb}
-&& \text{(} \tp{\vy}\vy \text{ does not depend on } \vb\text{)}
-\\ &= -2\tp{\mat{B}}\vy + \deriv{\vb}\paren{\tp{\vb}\mat{A}\vb}
-&& \text{(gradient of a linear form: } \deriv{\vb}\tp{\vb}\vec{c} = \vec{c}\text{)}
-\\ &= -2\tp{\mat{B}}\vy + 2\mat{A}\vb
-&& \text{(gradient of a symmetric quadratic form)}
+\dims{\deriv{\vb} \text{PRSS}_\l(\vb)}{q \times 1}
+&= \deriv{\vb} \paren{-2 \, \tp{\vb}\tprod{\matr{B}}{\vy}} + \deriv{\vb} \paren{\qform{\matr{A}}{\vb}}
+\\ &\quad \text{(} \stprod{\vy} \text{ does not depend on } \vb \text{)}
+\\
+&= -2 \, \tprod{\matr{B}}{\vy} + \deriv{\vb} \paren{\qform{\matr{A}}{\vb}}
+\\ &\quad \text{(gradient of a linear term)}
+\\
+&= -2 \, \tprod{\matr{B}}{\vy} + 2 \matr{A}\vb
+\\ &\quad \text{(gradient of a symmetric quadratic form)}
 \ea
-$$
-
-Setting the gradient to $\mat{0}_{q \times 1}$ gives the penalized normal equations:
-
-$$
-\ba
--2\tp{\mat{B}}\vy + 2\mat{A}\vb &= \mat{0}_{q \times 1}
-&& \text{(set the gradient to zero)}
-\\ 2\mat{A}\vb &= 2\tp{\mat{B}}\vy
-&& \text{(add } 2\tp{\mat{B}}\vy \text{ to both sides)}
-\\ \mat{A}\vb &= \tp{\mat{B}}\vy
-&& \text{(divide by 2)}
-\\ \vb &= \mat{A}^{-1}\tp{\mat{B}}\vy
-&& \text{(multiply on the left by } \mat{A}^{-1}\text{)}
-\ea
-$$
+$$ {#eq-penalized-rss-gradient}
 
 {{< slidebreak >}}
 
-This stationary point is the unique minimizer
-because the Hessian $2\mat{A}$ is positive definite:
-for any $\vec{v} \ne \mat{0}_{q \times 1}$,
-$\tp{\vec{v}}\mat{A}\vec{v}
-= \tp{(\mat{B}\vec{v})}(\mat{B}\vec{v}) + \l \tp{\vec{v}}\mat{P}\vec{v} \ge 0$,
-since both terms are nonnegative.
-If equality held, then $\mat{A}\vec{v} = \mat{0}_{q \times 1}$,
-because $\tp{\vec{v}}\mat{A}\vec{v} = 0$ implies $\mat{A}\vec{v} = \mat{0}_{q \times 1}$
-for a positive semidefinite matrix $\mat{A}$;
-that would contradict the invertibility of $\mat{A}$.
-So $\tp{\vec{v}}\mat{A}\vec{v} > 0$.
-
-Finally, the fitted values are
+A [stationary point](@vcods:def-stationary-point) makes this gradient zero:
 
 $$
 \ba
-\est{\vy}
-&= \mat{B}\evb_\l
-&& \text{(fitted values of a basis expansion)}
-\\ &= \mat{B}\mat{A}^{-1}\tp{\mat{B}}\vy
-&& \text{(substitute } \evb_\l\text{)}
-\\ &= \mat{S}_\l \vy
-&& \text{(definition of } \mat{S}_\l\text{)}
+-2 \, \tprod{\matr{B}}{\vy} + 2 \matr{A}\vb &= \mathbf{0}_{q \times 1}
+\\ &\quad \text{(set the gradient to zero)}
+\\
+2 \matr{A}\vb &= 2 \, \tprod{\matr{B}}{\vy}
+\\ &\quad \text{(add } 2 \, \tprod{\matr{B}}{\vy} \text{ to both sides)}
+\\
+\matr{A}\vb &= \tprod{\matr{B}}{\vy}
+\\ &\quad \text{(divide both sides by 2)}
+\\
+\vb &= \invn{\matr{A}} \tprod{\matr{B}}{\vy}
+\\ &\quad \text{(multiply both sides on the left by } \invn{\matr{A}} \text{)}
 \ea
-$$
-:::
+$$ {#eq-penalized-normal-equations}
 
-::: notes
-The smoothing spline of @def-smoothing-spline is a special case.
-By @rem-smoothing-spline-natural-cubic, its minimizer is a natural cubic spline,
-so it has the form $g(\predvar) = \sumto{k}{q} \b_k b_k(\predvar)$ in a natural cubic spline [basis](@lads:def-basis),
-and its penalty is $\int_{t=-\infty}^{\infty} g''(t)^2\,dt = \qform{\mat{P}}{\vb}$
-with $P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t)\, b_k''(t)\,dt$.
+So the only stationary point is $\evb_\l$ in @eq-penalized-least-squares.
+
+{{< slidebreak >}}
+
+Finally, we show that $\evb_\l$ is the only [minimizer](@mds:def-minimum).
+The [Hessian matrix](@vcods:def-hessian) is the [derivative of](@vcods:def-row-vector-derivative) the gradient in @eq-penalized-rss-gradient,
+which is $2 \matr{A}$ at every $\vb$.
+For every $q \times 1$ [vector](@lads:def-column-vector) $\vec{v}$:
+
+$$
+\ba
+\qform{\paren{2 \matr{A}}}{\vec{v}}
+&= 2 \, \qform{\paren{\gram{\matr{B}} + \l\matr{P}}}{\vec{v}}
+\\ &\quad \text{(definition of } \matr{A} \text{)}
+\\
+&= 2 \, \qform{\gram{\matr{B}}}{\vec{v}} + 2 \l \, \qform{\matr{P}}{\vec{v}}
+\\ &\quad \text{(distribute the product)}
+\\
+&= 2 \normsq{\matr{B}\vec{v}} + 2 \l \, \qform{\matr{P}}{\vec{v}}
+\\ &\quad \text{(a dot product with itself is a squared length)}
+\\
+&\ge 0
+\\ &\quad \text{(} \matr{P} \text{ is positive semidefinite and } \l \ge 0 \text{)}
+\ea
+$$ {#eq-penalized-rss-hessian}
+
+According to @vcods:thm-convex-hessian, the penalized residual sum of squares is therefore a [convex function](@mds:def-convex-function) of $\vb$.
+According to @vcods:cor-convex-stationary, $\evb_\l$ is a minimizer.
+According to @vcods:thm-first-order-condition, every minimizer is a stationary point.
+Because $\evb_\l$ is the only stationary point, it is the only minimizer.
 :::

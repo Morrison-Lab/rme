@@ -4,7 +4,7 @@
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 
 In @exm-penalized-least-squares,
-the smoother matrix has entries
+the [smoother matrix](#def-smoother-matrix) has entries
 
 $$
 \ba
