@@ -46,13 +46,14 @@ parabola_edfs
 ```{r}
 #| include: false
 median_edf <- parabola_edfs$median
+edf_growth <- diff(median_edf)
 stopifnot(
   "the text says that the median EDF grows with the sample size" =
-    all(diff(median_edf) > 1),
+    edf_growth > 1,
   "the text says that some smooths are straight lines at n = 50" =
     parabola_edfs$lowest[1] < 1.01,
   "the text says that no smooth is a straight line at larger n" =
-    all(parabola_edfs$lowest[2:3] > 1.5),
+    parabola_edfs$lowest[2:3] > 1.5,
   "the text says that the first smooth at n = 50 is a straight line" =
     parabola_fits$edf[1] < 1.1
 )

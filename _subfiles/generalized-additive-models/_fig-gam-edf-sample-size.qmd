@@ -22,7 +22,8 @@ fitted_curves <- purrr::map2(first_fits$fit, first_fits$n, curve_of_fit) |>
   purrr::list_rbind()
 true_curve <- x_grid |>
   dplyr::mutate(y = (x - 0.5)^2, curve = "True mean")
-curve_names <- c(paste("Fitted, n =", sample_sizes), "True mean")
+fitted_names <- paste("Fitted, n =", sample_sizes)
+curve_names <- c(fitted_names, "True mean")
 dplyr::bind_rows(fitted_curves, true_curve) |>
   dplyr::mutate(curve = factor(curve, levels = curve_names)) |>
   ggplot() +
