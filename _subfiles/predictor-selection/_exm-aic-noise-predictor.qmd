@@ -7,7 +7,7 @@ We start from a model of LDL cholesterol with age and BMI in the [HERS data](@sd
 Then we add a [predictor](#def-predictors) that we [simulate](@sds:def-simulation-study)
 from the [standard Gaussian distribution](@pds:def-std-normal) without using LDL,
 and compute the change in [AIC](@sds:def-aic).
-We repeat this step 1,000 times: <!-- check-hardcoded-values: allow: the number of repetitions is set in the next chunk -->
+We repeat this [step](@pds:def-step) 1,000 times: <!-- check-hardcoded-values: allow: the number of repetitions is set in the next chunk -->
 
 ```{r}
 #| label: aic-noise-predictor
