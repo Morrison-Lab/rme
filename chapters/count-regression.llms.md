@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 6:58:37 (UTC)
+Last modified: 2026-12-31: 7:55:54 (UTC)
 
 # Acknowledgements
 
@@ -1352,14 +1352,14 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 
 > **NOTE:**
 >
-> **Theorem 4.3 (Standard error of a two-group log rate ratio)** Under the conditions of [Theorem 4.1](#thm-pois-two-group-mle), the standard error of $\hat{\beta}_1$ estimated from the inverse of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is
+> **Theorem 4.3 (The standard error of a two-group log rate ratio depends only on the event counts)** Under the conditions of [Theorem 4.1](#thm-pois-two-group-mle), let ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_1$ from the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the two [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [counts](https://morrison-lab.github.io/sds/data.html#def-count):
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} = \sqrt{\frac{1}{D_0} + \frac{1}{D_1}}
 > \tag{4.22}$$
 
 > **NOTE:**
 >
-> *Proof*. The observed information matrix is the negative Hessian of $\ell$, so by [Equation 4.11](#eq-pois-two-group-hessian), evaluated at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$:
+> *Proof*. First, we find the [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf), which is the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) in [Equation 4.11](#eq-pois-two-group-hessian) with the opposite sign. At $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, it is:
 >
 > $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
 > = \underbrace{\begin{bmatrix}
@@ -1368,20 +1368,24 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{bmatrix}}_{2 \times 2}
 > \tag{4.23}$$
 >
-> where $\hat{\mu}_{\cdot k} \stackrel{\text{def}}{=}\sum_{i: x_i= k} t_i\hat{{\lambda}}(k)$ is group $k$’s total fitted count. By [Theorem 4.1](#thm-pois-two-group-mle), each group’s total fitted count equals its observed count:
+> Here $\hat{\mu}_{\cdot k}$ is the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) [count](https://morrison-lab.github.io/sds/data.html#def-count) of group $k$. It equals the group’s [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) count $D_k$, because the fitted [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is the crude rate $D_k / T_k$ according to [Theorem 4.1](#thm-pois-two-group-mle):
 >
 > $$\begin{aligned}
 > \hat{\mu}_{\cdot k}
-> &= \hat{{\lambda}}(k) \sum_{i: x_i= k} t_i
+> &= \sum_{i:\, x_i= k} t_i\hat{{\lambda}}(k)
+> && \text{(add the fitted counts)} \\
+> &= \hat{{\lambda}}(k) \sum_{i:\, x_i= k} t_i
 > && \text{(factor out the common rate)} \\
+> &= \hat{{\lambda}}(k) \cdot T_k
+> && \text{(definition of } T_k \text{)} \\
 > &= \frac{D_k}{T_k} \cdot T_k
-> && \text{(fitted rate equals crude rate; definition of } T_k \text{)} \\
+> && \text{(fitted rate equals crude rate)} \\
 > &= D_k
-> && \text{(cancel } T_k \text{)}
+> && \text{(simplify the fraction)}
 > \end{aligned}
 > \tag{4.24}$$
 >
-> so
+> The [observed information matrix](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) in terms of the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) counts is:
 >
 > $$\underbrace{{I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}}_{2 \times 2}
 > = \underbrace{\begin{bmatrix}
@@ -1390,21 +1394,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{bmatrix}}_{2 \times 2}
 > \tag{4.25}$$
 >
-> Its determinant is
->
-> $$\begin{aligned}
-> \det {I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> &= (D_0 + D_1) D_1 - D_1^2
-> && \text{(} 2 \times 2 \text{ determinant formula)} \\
-> &= D_0 D_1 + D_1^2 - D_1^2
-> && \text{(distribute)} \\
-> &= D_0 D_1
-> && \text{(cancel)}
-> \end{aligned}
-> \tag{4.26}$$
->
-> and the $2 \times 2$ inverse formula ${\mathopen{}\left(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\right)\mathclose{}}^{-1}
-> = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$ gives
+> Next, we show that its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is:
 >
 > $$\underbrace{{\mathopen{}\left({I\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}^{-1}}_{2 \times 2}
 > = \frac{1}{D_0 D_1}
@@ -1412,22 +1402,62 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > D_1 & -D_1 \\
 > -D_1 & D_0 + D_1
 > \end{bmatrix}}_{2 \times 2}
+> \tag{4.26}$$
+>
+> The [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of the two [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix):
+>
+> $$\begin{aligned}
+> &\begin{bmatrix}
+> D_0 + D_1 & D_1 \\
+> D_1 & D_1
+> \end{bmatrix}
+> \cdot \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_1 & -D_1 \\
+> -D_1 & D_0 + D_1
+> \end{bmatrix}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> (D_0 + D_1) D_1 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+> D_1^2 - D_1^2 & -D_1^2 + D_1 (D_0 + D_1)
+> \end{bmatrix}
+> \\ &\quad \text{(multiply the matrices)}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_0 D_1 + D_1^2 - D_1^2 & -(D_0 + D_1) D_1 + D_1 (D_0 + D_1) \\
+> D_1^2 - D_1^2 & -D_1^2 + D_1 D_0 + D_1^2
+> \end{bmatrix}
+> \\ &\quad \text{(distribute on the diagonal)}
+> \\ &= \frac{1}{D_0 D_1}
+> \begin{bmatrix}
+> D_0 D_1 & 0 \\
+> 0 & D_0 D_1
+> \end{bmatrix}
+> \\ &\quad \text{(subtract equal terms)}
+> \\ &= \begin{bmatrix}
+> 1 & 0 \\
+> 0 & 1
+> \end{bmatrix}
+> \\ &\quad \text{(divide each entry by } D_0 D_1 > 0 \text{)}
+> \end{aligned}
 > \tag{4.27}$$
 >
-> The estimated variance of $\hat{\beta}_1$ is the lower-right entry:
+> Finally, the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $\hat{\beta}_1$ is the lower-right entry of the inverse:
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}^2
 > &= \frac{D_0 + D_1}{D_0 D_1}
-> && \text{(lower-right entry of the inverse)} \\
+> && \text{(lower-right entry)} \\
 > &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
-> && \text{(distribute the division over the sum in the numerator)} \\
+> && \text{(split the fraction)} \\
 > &= \frac{1}{D_1} + \frac{1}{D_0}
-> && \text{(cancel)}
+> && \text{(simplify each fraction)} \\
+> &= \frac{1}{D_0} + \frac{1}{D_1}
+> && \text{(swap the two terms)}
 > \end{aligned}
 > \tag{4.28}$$
 >
-> Taking the square root gives [Equation 4.22](#eq-pois-two-group-se).
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of this variance is [Equation 4.22](#eq-pois-two-group-se).
 
 > **NOTE:**
 >
@@ -1937,59 +1967,58 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Solution 5.2*. Let $\mu_0 \stackrel{\text{def}}{=}{\lambda}_0 T_0$ and $\mu_1 \stackrel{\text{def}}{=}{\lambda}_1 T_1$ be the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the two [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$. First, we find the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is $m$:
+> *Solution 5.2*. Let $\mu_0$ and $\mu_1$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\lambda}_0 T_0$ and ${\lambda}_1 T_1$ of the two [counts](https://morrison-lab.github.io/sds/data.html#def-count). First, we find the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the counts is $m$. [The sum of two independent Poisson random variables has a Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#thm-sum-pois), and its mean is $\mu_0 + \mu_1$:
 >
-> $$\begin{aligned}
-> \Pr(D_0 + D_1 = m)
-> &= \sum_{d=0}^{m} \Pr(D_0 = m - d, D_1 = d)
-> \\ &\quad \text{(add over the ways to reach } m \text{)}
-> \\ &= \sum_{d=0}^{m} \Pr(D_0 = m - d) \Pr(D_1 = d)
-> \\ &\quad \text{(independence)}
-> \\ &= \sum_{d=0}^{m} \frac{\mu_0^{m-d} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{(m-d)}!}} \cdot \frac{\mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-\mu_1\right\}\mathclose{}}}{{{d}!}}
-> \\ &\quad \text{(Poisson probabilities)}
-> \\ &= {\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}} \sum_{d=0}^{m} \frac{\mu_0^{m-d} \mu_1^{d}}{{{(m-d)}!} \, {{d}!}}
-> \\ &\quad \text{(factor out the exponentials)}
-> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}}}{{{m}!}} \sum_{d=0}^{m} \frac{{{m}!}}{{{(m-d)}!} \, {{d}!}} \mu_0^{m-d} \mu_1^{d}
-> \\ &\quad \text{(multiply and divide by } {{m}!} \text{)}
-> \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}} \mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m}{{{m}!}}
-> \\ &\quad \text{(binomial theorem)}
-> \end{aligned}
+> $${\Pr\mathopen{}\left(D_0 + D_1 = m\right)\mathclose{}}
+> = \frac{\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}\right\}\mathclose{}}}{{{m}!}}
 > \tag{5.5}$$
 >
-> Then we divide the [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of the two counts by [Equation 5.5](#eq-sol-pois-total):
+> Next, we find the [joint probability](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pmf) of $D_1 = d$ and $D_0 + D_1 = m$:
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(D_1 = d \mid D_0 + D_1 = m\right)\mathclose{}}}
-> &= \frac{\Pr(D_1 = d, D_0 + D_1 = m)}{\Pr(D_0 + D_1 = m)}
-> \\ &\quad \text{(definition of conditional probability)}
-> \\ &= \frac{\Pr(D_0 = m - d, D_1 = d)}{\Pr(D_0 + D_1 = m)}
+> &{\Pr\mathopen{}\left(D_1 = d, D_0 + D_1 = m\right)\mathclose{}}
+> \\ &= {\Pr\mathopen{}\left(D_0 = m - d, D_1 = d\right)\mathclose{}}
 > \\ &\quad \text{(the same event: } D_0 \text{ is the rest of } m \text{)}
-> \\ &= \frac{\Pr(D_0 = m - d) \Pr(D_1 = d)}{\Pr(D_0 + D_1 = m)}
+> \\ &= {\Pr\mathopen{}\left(D_0 = m - d\right)\mathclose{}} {\Pr\mathopen{}\left(D_1 = d\right)\mathclose{}}
 > \\ &\quad \text{(independence)}
-> \\ &= \frac{1}{\Pr(D_0 + D_1 = m)} \cdot \frac{\mu_0^{m-d} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{(m-d)}!}} \cdot \frac{\mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-\mu_1\right\}\mathclose{}}}{{{d}!}}
+> \\ &= \frac{\mu_0^{m-d} {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{{{(m-d)}!}} \cdot \frac{\mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-\mu_1\right\}\mathclose{}}}{{{d}!}}
 > \\ &\quad \text{(Poisson probabilities)}
-> \\ &= \frac{1}{\Pr(D_0 + D_1 = m)} \cdot \frac{\mu_0^{m-d} \mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}}}{{{(m-d)}!} \, {{d}!}}
+> \\ &= \frac{\mu_0^{m-d} \mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}\right\}\mathclose{}}}{{{(m-d)}!} \, {{d}!}}
 > \\ &\quad \text{(combine the exponentials)}
-> \\ &= \frac{{{m}!}}{{\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}} \mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m} \cdot \frac{\mu_0^{m-d} \mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-(\mu_0 + \mu_1)\right\}\mathclose{}}}{{{(m-d)}!} \, {{d}!}}
-> \\ &\quad \text{(substitute the probability of the sum)}
-> \\ &= \frac{{{m}!}}{{{d}!} \, {{(m-d)}!}} \cdot \frac{\mu_0^{m-d} \mu_1^{d}}{\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m}
-> \\ &\quad \text{(cancel the exponentials)}
-> \\ &= \frac{{{m}!}}{{{d}!} \, {{(m-d)}!}} \mathopen{}\left(\frac{\mu_1}{\mu_0 + \mu_1}\right)\mathclose{}^{d} \mathopen{}\left(\frac{\mu_0}{\mu_0 + \mu_1}\right)\mathclose{}^{m-d}
-> \\ &\quad \text{(split the power } m = d + (m - d) \text{)}
 > \end{aligned}
 > \tag{5.6}$$
 >
-> The probabilities in [Equation 5.6](#eq-sol-pois-conditional) are those of a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials. Its success probability is
+> Then we divide the joint probability by the probability of the sum:
+>
+> $$\begin{aligned}
+> &{{\Pr\mathopen{}\left(D_1 = d \mid D_0 + D_1 = m\right)\mathclose{}}}
+> \\ &= \frac{{\Pr\mathopen{}\left(D_1 = d, D_0 + D_1 = m\right)\mathclose{}}}{{\Pr\mathopen{}\left(D_0 + D_1 = m\right)\mathclose{}}}
+> \\ &\quad \text{(definition of conditional probability)}
+> \\ &= \frac{\mu_0^{m-d} \mu_1^{d} {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}\right\}\mathclose{}}}{{{(m-d)}!} \, {{d}!}}
+> \cdot \frac{{{m}!}}{\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}\right\}\mathclose{}}}
+> \\ &\quad \text{(substitute both probabilities)}
+> \\ &= \frac{\mu_0^{m-d} \mu_1^{d}}{{{(m-d)}!} \, {{d}!}}
+> \cdot \frac{{{m}!}}{\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m}
+> \\ &\quad \text{(divide top and bottom by } {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}\right\}\mathclose{}} \text{)}
+> \\ &= \frac{{{m}!}}{{{d}!} \, {{(m-d)}!}} \cdot \frac{\mu_0^{m-d} \mu_1^{d}}{\mathopen{}\left(\mu_0 + \mu_1\right)\mathclose{}^m}
+> \\ &\quad \text{(reorder the factors)}
+> \\ &= \frac{{{m}!}}{{{d}!} \, {{(m-d)}!}} {\mathopen{}\left(\frac{\mu_1}{\mu_0 + \mu_1}\right)\mathclose{}}^{d} {\mathopen{}\left(\frac{\mu_0}{\mu_0 + \mu_1}\right)\mathclose{}}^{m-d}
+> \\ &\quad \text{(split the power } m = d + (m - d) \text{)}
+> \end{aligned}
+> \tag{5.7}$$
+>
+> The probabilities in [Equation 5.7](#eq-sol-pois-conditional) are those of a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials. Finally, we write its success probability $\pi$ with the [rate ratio](#def-rate-ratio-patterns) $\text{ϙ}_{{\lambda}}= {\lambda}_1 / {\lambda}_0$:
 >
 > $$\begin{aligned}
 > \pi
 > &= \frac{\mu_1}{\mu_0 + \mu_1}
+> && \text{(success probability)}
 > \\ &= \frac{{\lambda}_1 T_1}{{\lambda}_0 T_0 + {\lambda}_1 T_1}
-> \\ &\quad \text{(substitute the two means)}
+> && \text{(substitute the two means)}
 > \\ &= \frac{\text{ϙ}_{{\lambda}}T_1}{T_0 + \text{ϙ}_{{\lambda}}T_1}
-> \\ &\quad \text{(divide top and bottom by } {\lambda}_0 \text{, with } \text{ϙ}_{{\lambda}}\stackrel{\text{def}}{=}{\lambda}_1 / {\lambda}_0 \text{)}
+> && \text{(divide top and bottom by } {\lambda}_0 \text{)}
 > \end{aligned}
-> \tag{5.7}$$
+> \tag{5.8}$$
 
 > **NOTE:**
 >
@@ -2000,7 +2029,7 @@ $$\begin{aligned}
 > $$D_1 \mid(D_0 + D_1 = m) \sim \operatorname{Bin}(m, \pi),
 > \qquad
 > \pi= \frac{\text{ϙ}_{{\lambda}}T_1}{T_0 + \text{ϙ}_{{\lambda}}T_1}
-> \tag{5.8}$$
+> \tag{5.9}$$
 
 > **NOTE:**
 >
@@ -2017,7 +2046,7 @@ $$\begin{aligned}
 > Let $d_0$ and $d_1$ be the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $D_0$ and $D_1$ in [Theorem 5.2](#thm-pois-conditional-binomial), and let $m$ be their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) $d_0 + d_1$. Let $q(d)$ be the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of $d$ successes in a [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) with $m$ trials and success probability $T_1 / (T_0 + T_1)$. The **exact test for two rates** is the [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $\text{ϙ}_{{\lambda}}= 1$ with this [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$, the sum of the probabilities of all counts that are no more probable than $d_1$ [\[10\]](#ref-wikipedia_binomial_test):
 >
 > $$p \stackrel{\text{def}}{=}\sum_{d \in \mathopen{}\left\{0, \ldots, m\right\}\mathclose{} \,:\, q(d) \le q(d_1)} q(d)
-> \tag{5.9}$$
+> \tag{5.10}$$
 
 > **NOTE:**
 >
@@ -2067,7 +2096,7 @@ $$\begin{aligned}
 > >
 > > Figure 5.4: [Probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of each number of smokers’ deaths, if both groups have the same [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate)
 >
-> The same [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) gives a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the rate ratio. The [`poisson.test()`](https://rdrr.io/r/stats/poisson.test.html) function finds the Clopper-Pearson [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for $\pi$, which keeps every value that neither of two one-sided tests at the 2.5% level rejects, and solves [Equation 5.8](#eq-thm-pois-conditional-binomial) for $\text{ϙ}_{{\lambda}}$ at both ends. We compare it with the [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci):
+> The same [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) gives a [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the rate ratio. The [`poisson.test()`](https://rdrr.io/r/stats/poisson.test.html) function finds the Clopper-Pearson [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for $\pi$, which keeps every value that neither of two one-sided tests at the 2.5% level rejects, and solves [Equation 5.9](#eq-thm-pois-conditional-binomial) for $\text{ϙ}_{{\lambda}}$ at both ends. We compare it with the [Wald interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci):
 >
 > Show R code
 >

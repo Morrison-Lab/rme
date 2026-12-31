@@ -2997,7 +2997,7 @@
    "page": "count-regression",
    "div": "thm-pois-two-group-se",
    "kind": "thm",
-   "title": "Standard error of a two-group log rate ratio",
+   "title": "The standard error of a two-group log rate ratio depends only on the event counts",
    "external": false,
    "position": 6
   },
@@ -11906,10 +11906,6 @@
   [
    "rme/count-regression#thm-pois-two-group-se",
    "rme/count-regression#thm-pois-two-group-mle"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-se",
-   "sds/intro-MLEs#def-oinf"
   ],
   [
    "rme/count-regression#thm-poisson-rate-ratio",

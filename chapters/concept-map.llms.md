@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 6:58:37 (UTC)
+Last modified: 2026-12-31: 7:55:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ type_palette <- c(
 type_palette[[other_site]] <- "#666666"
 ```
 
-There are 847 labeled definitions and results in the notes. They use 63 prerequisites from other sites, and there are 2178 direct dependency links in all.
+There are 847 labeled definitions and results in the notes. They use 63 prerequisites from other sites, and there are 2177 direct dependency links in all.
 
 # 1 Dependency diagram
 
@@ -643,7 +643,6 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [The odds in a sample are the population odds times a ratio of sampling probabilities](../chapters/study-designs.llms.md#prp-odds-sampled) | Proposition | rme | 1 | 2 |
 > | [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) | Definition | sds | 2 | 2 |
 > | [glm null deviance](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-null-deviance) | Definition | sds | 1 | 2 |
-> | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 2 | 2 |
 > | [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) | Definition | sds | 1 | 2 |
 > | [causal path](https://morrison-lab.github.io/cie/causal-diagrams.html#def-causal-path) | Definition | cie | 1 | 1 |
 > | [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) | Definition | lads | 1 | 1 |
@@ -815,6 +814,7 @@ There are 847 labeled definitions and results in the notes. They use 63 prerequi
 > | [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) | Definition | sds | 1 | 1 |
 > | [loglik](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) | Definition | sds | 1 | 1 |
 > | [mle](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) | Definition | sds | 1 | 1 |
+> | [oinf](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) | Definition | sds | 1 | 1 |
 > | [score equation](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation) | Definition | sds | 1 | 1 |
 > | [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) | Definition | sds | 1 | 1 |
 > | [fitted model](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) | Definition | sds | 1 | 1 |

@@ -1818,7 +1818,11 @@ Table&nbsp;4: Patients with the largest and the smallest <a href="#/def-martinga
 \tag{30}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(Y_j\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time of subject <span class="math inline">\(j\)</span>, let <span class="math inline">\(\delta_j\)</span> be 1 if the subject fails and 0 if not, let <span class="math inline">\(d_i\)</span> be the number of failures at the <span class="math inline">\(i\)</span>th of the <span class="math inline">\(K\)</span> failure times, and let <span class="math inline">\({\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\)</span> be the <a href="#/def-estimated-risk-score">estimated risk score</a> of subject <span class="math inline">\(j\)</span>. Let <span class="math inline">\(\hat{S}_i \stackrel{\text{def}}{=}\sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\)</span> be the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-risk-set-score">risk-set score total</a> at <span class="math inline">\(t_i\)</span>. Subject <span class="math inline">\(j\)</span> is in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span> exactly when <span class="math inline">\(t_i \le Y_j\)</span>, so the <a href="#/def-CS-resid">Cox-Snell residuals</a> add up to</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(Y_j\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time of subject <span class="math inline">\(j\)</span>, let <span class="math inline">\(\delta_j\)</span> be 1 if the subject fails and 0 if not, let <span class="math inline">\(d_i\)</span> be the number of failures at the <span class="math inline">\(i\)</span>th of the <span class="math inline">\(K\)</span> failure times, and let <span class="math inline">\({\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\)</span> be the <a href="#/def-estimated-risk-score">estimated risk score</a> of subject <span class="math inline">\(j\)</span>. Let <span class="math inline">\(\hat{S}_i\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-risk-set-score">risk-set score total</a> at <span class="math inline">\(t_i\)</span>:</p>
+<p><span id="eq-martingale-sum-score-total"><span class="math display">\[
+\hat{S}_i = \sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
+\tag{31}\]</span></span></p>
+<p>First, we add up the <a href="#/def-CS-resid">Cox-Snell residuals</a>. Subject <span class="math inline">\(j\)</span> is in the <a href="../chapters/nonparametric-survival-analysis.html#def-risk-set">risk set</a> at <span class="math inline">\(t_i\)</span> exactly when <span class="math inline">\(t_i \le Y_j\)</span>, which lets us change the order of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a>:</p>
 <p><span id="eq-cox-snell-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{j=1}^{n} r^{CS}_j
@@ -1828,23 +1832,27 @@ Table&nbsp;4: Patients with the largest and the smallest <a href="#/def-martinga
 &amp;= \sum_{j=1}^{n} {{\hat{{\mathbb{H}}}_0}\mathopen{}\left(Y_j\right)\mathclose{}} \, {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
 \\ &amp;\quad \text{(proportional hazards)}
 \\
-&amp;= \sum_{j=1}^{n} \sum_{i : t_i \le Y_j} d_i \cdot \frac{1}{\hat{S}_i} \, {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here, not a gene --&gt;
+&amp;= \sum_{j=1}^{n} \sum_{i:\, t_i \le Y_j} d_i \cdot \frac{1}{\hat{S}_i} \, {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here, not a gene --&gt;
 \\ &amp;\quad \text{(Breslow estimator)}
 \\
 &amp;= \sum_{i=1}^{K} \sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} d_i \cdot \frac{1}{\hat{S}_i} \, {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here, not a gene --&gt;
 \\ &amp;\quad \text{(change the order of the sums)}
 \\
 &amp;= \sum_{i=1}^{K} d_i \cdot \frac{1}{\hat{S}_i} \sum_{j \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here, not a gene --&gt;
-\\ &amp;\quad \text{(factor out)}
+\\ &amp;\quad \text{(factor out what does not depend on } j \text{)}
 \\
 &amp;= \sum_{i=1}^{K} d_i \cdot \frac{1}{\hat{S}_i} \, \hat{S}_i % &lt;!-- check-macro-expansions: allow: d_i counts failures here, not a gene --&gt;
 \\ &amp;\quad \text{(definition of } \hat{S}_i \text{)}
 \\
 &amp;= \sum_{i=1}^{K} d_i
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(} \hat{S}_i \text{ times its reciprocal is 1)}
 \end{aligned}
-\tag{31}\]</span></span></p>
-<p>This <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is the number of failures, which is also <span class="math inline">\(\sum_{j=1}^{n} \delta_j\)</span>. So</p>
+\tag{32}\]</span></span></p>
+<p>This sum is the number of failures. The sum of the failure <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicators</a> <span class="math inline">\(\delta_j\)</span> is also the number of failures:</p>
+<p><span id="eq-martingale-sum-failures"><span class="math display">\[
+\sum_{j=1}^{n} \delta_j = \sum_{i=1}^{K} d_i
+\tag{33}\]</span></span></p>
+<p>Finally, we add up the <a href="#/def-martingale-residual">martingale residuals</a>:</p>
 <p><span id="eq-martingale-sum-steps"><span class="math display">\[
 \begin{aligned}
 \sum_{j=1}^{n} r^M_j
@@ -1855,12 +1863,12 @@ Table&nbsp;4: Patients with the largest and the smallest <a href="#/def-martinga
 &amp;&amp; \text{(split the sum)}
 \\
 &amp;= \sum_{i=1}^{K} d_i - \sum_{i=1}^{K} d_i
-&amp;&amp; \text{(both totals)}
+&amp;&amp; \text{(both are the number of failures)}
 \\
 &amp;= 0
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(subtract equal numbers)}
 \end{aligned}
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-martingale-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Expected and observed deaths and relapses in the lymphoma data)</strong></span> &nbsp;</p>
@@ -2183,17 +2191,17 @@ Figure&nbsp;17: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 \begin{aligned}
 r_i^D &amp;\stackrel{\text{def}}{=}{\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(\delta_i-r_i^M\right)\mathclose{}}\right]\mathclose{}}
 \end{aligned}
-\tag{33}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>where <span class="math inline">\({\operatorname{sign}\mathopen{}\left\{\cdot\right\}\mathclose{}}\)</span> is the sign function and <span class="math inline">\(r_i^M\)</span> is the <a href="#/def-martingale-residual">martingale residual</a>.</p>
 </div>
 <p>The <a href="#/def-martingale-residual">martingale residual</a> <span class="math inline">\(r_i^M\)</span> subtracts the <a href="#/def-CS-resid">Cox-Snell residual</a> <span class="math inline">\(r_i^{CS}\)</span> from <span class="math inline">\(\delta_i\)</span>, so subtracting <span class="math inline">\(r_i^M\)</span> from <span class="math inline">\(\delta_i\)</span> gives the Cox-Snell residual back:</p>
 <p><span id="eq-martingale-cox-snell"><span class="math display">\[
 \delta_i - r_i^M = r_i^{CS}
-\tag{34}\]</span></span></p>
-<p>Substituting <a href="#/eq-martingale-cox-snell" class="quarto-xref">Equation&nbsp;34</a> into <a href="#/eq-deviance-residual" class="quarto-xref">Equation&nbsp;33</a> writes the <a href="#/def-deviance-residual">deviance residual</a> with the Cox-Snell residual:</p>
+\tag{36}\]</span></span></p>
+<p>Substituting <a href="#/eq-martingale-cox-snell" class="quarto-xref">Equation&nbsp;36</a> into <a href="#/eq-deviance-residual" class="quarto-xref">Equation&nbsp;35</a> writes the <a href="#/def-deviance-residual">deviance residual</a> with the Cox-Snell residual:</p>
 <p><span id="eq-deviance-residual-cox-snell"><span class="math display">\[
 r_i^D = {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2\mathopen{}\left[r_i^M+\delta_i{\ln\mathopen{}\left(r_i^{CS}\right)\mathclose{}}\right]\mathclose{}}
-\tag{35}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <aside class="notes"><p>Deviance residuals are roughly centered on 0 with approximate <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> 1. By symmetrizing the skewed martingale residuals, they make it equally easy to identify unexpectedly early events (large positive <span class="math inline">\(r^D_i\)</span>) and unexpectedly long survival (large negative <span class="math inline">\(r^D_i\)</span>).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2225,20 +2233,20 @@ r_i^D = {\operatorname{sign}\mathopen{}\left\{r_i^M\right\}\mathclose{}}\sqrt{-2
 <span id="cb41-14"><a aria-label="14"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Put the values in <a href="#/tbl-martingale-four" class="quarto-xref">Table&nbsp;3</a> into <a href="#/eq-deviance-residual-cox-snell" class="quarto-xref">Equation&nbsp;35</a>. Subject A failed, with <a href="#/def-martingale-residual">martingale residual</a> 0.640 and <a href="#/def-CS-resid">Cox-Snell residual</a> 0.360:</p>
+<p>Put the values in <a href="#/tbl-martingale-four" class="quarto-xref">Table&nbsp;3</a> into <a href="#/eq-deviance-residual-cox-snell" class="quarto-xref">Equation&nbsp;37</a>. Subject A failed, with <a href="#/def-martingale-residual">martingale residual</a> 0.640 and <a href="#/def-CS-resid">Cox-Snell residual</a> 0.360:</p>
 <!-- check-tautological-equations: allow: the numbers come from inline R -->
 <p><span id="eq-cox-four-deviance-a"><span class="math display">\[
 r^D_A
 = +\sqrt{-2 \mathopen{}\left[0.640 + {\operatorname{log}\mathopen{}\left\{0.360\right\}\mathclose{}}\right]\mathclose{}}
 \approx 0.87
-\tag{36}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <p>Subject D was <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, so <span class="math inline">\(\delta_D = 0\)</span> removes the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> term:</p>
 <!-- check-tautological-equations: allow: the numbers come from inline R -->
 <p><span id="eq-cox-four-deviance-d"><span class="math display">\[
 r^D_D
 = -\sqrt{-2 \cdot (-0.640)}
 \approx -1.13
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <p>A and D have <a href="#/def-martingale-residual">martingale residuals</a> of the same size, but D has the larger <a href="#/def-deviance-residual">deviance residual</a>.</p>
 </div>
 <h3 id="computing-residuals">Computing residuals</h3>
@@ -2317,7 +2325,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1} \stackrel{\text{def}}{=}
 \delta_j \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i(j)}}\right)\mathclose{}}}_{p \times 1}
 - \sum_{i : t_i \le Y_j} \frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}}_{p \times 1}
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>Here</p>
 <ul>
 <li>
@@ -2346,7 +2354,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 <!-- check-tautological-equations: allow: the numbers come from inline R -->
 <p><span id="eq-cox-four-score-residual"><span class="math display">\[
 0.281 - 0.360 \cdot 0.281 \approx 0.18
-\tag{39}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>The software gives all four, which <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to 0:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a><span class="fu">residuals</span>(cox_four_fit, <span class="at">type =</span> <span class="st">"score"</span>)</span>
@@ -2361,7 +2369,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 <p><span id="eq-dfbeta-score"><span class="math display">\[
 \underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-j)}}_{p \times 1} \approx
 \underbrace{{\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}}_{p \times p} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j}_{p \times 1}
-\tag{40}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\({\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1}\)</span> is the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> that <code><a href="https://rdrr.io/r/stats/vcov.html">vcov()</a></code> returns, and <code>coxph()</code> reports the right side as the <a href="../chapters/multiple-logistic-regression.html#def-dfbeta">dfbeta</a>.</p>
 </div>
 <div class="proof">
@@ -2384,7 +2392,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 &amp;= -{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 \\ &amp;\quad \text{(factor out)}
 \end{aligned}
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>Divide by the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-risk-set-score">risk-set score total</a> without <span class="math inline">\(j\)</span>, and use the small share of subject <span class="math inline">\(j\)</span> in <span class="math inline">\(\hat{S}_i\)</span>:</p>
 <p><span id="eq-mean-change-without-j"><span class="math display">\[
 \begin{aligned}
@@ -2395,7 +2403,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 &amp;\approx -\frac{{\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}{\hat{S}_i} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}
 \\ &amp;\quad \text{(small share of the total)}
 \end{aligned}
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p>The <a href="../chapters/fitting-proportional-hazards-models.html#thm-ph-partial-score">partial score</a> without <span class="math inline">\(j\)</span> has no term for <span class="math inline">\(j\)</span>’s own failure, and it uses the risk-set covariate means without <span class="math inline">\(j\)</span> in the other terms. If <span class="math inline">\(j\)</span> fails, let <span class="math inline">\(t_{i(j)}\)</span> be that failure time. Each <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> runs over the failure times <span class="math inline">\(t_i\)</span> that meet the condition under its sum sign:</p>
 <p><span id="eq-score-without-j"><span class="math display">\[
 \begin{aligned}
@@ -2421,7 +2429,7 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 &amp;= -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 \\ &amp;\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ solves the score equation)}
 \end{aligned}
-\tag{43}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <p>One step of <a href="https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson" class="cross-site-xref">Newton’s method</a> from <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> toward the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> without <span class="math inline">\(j\)</span> is</p>
 <p><span id="eq-dfbeta-newton"><span class="math display">\[
 \begin{aligned}
@@ -2435,8 +2443,8 @@ Figure&nbsp;19: <a href="#/def-deviance-residual">Deviance residuals</a> of <cod
 &amp;\approx \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {\mathopen{}\left(-\ell''^*(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}^U_j
 \\ &amp;\quad \text{(substitute the score without } j \text{)}
 \end{aligned}
-\tag{44}\]</span></span></p>
-<p>Subtract both sides from <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> to get <a href="#/eq-dfbeta-score" class="quarto-xref">Equation&nbsp;40</a>.</p>
+\tag{46}\]</span></span></p>
+<p>Subtract both sides from <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> to get <a href="#/eq-dfbeta-score" class="quarto-xref">Equation&nbsp;42</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-dfbeta-refit" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Comparing dfbeta with models that leave one patient out)</strong></span> &nbsp;</p>
@@ -2890,7 +2898,7 @@ Figure&nbsp;26: <a href="#/def-scaled-schoenfeld">Scaled Schoenfeld residuals</a
 <p>A <strong>stratified Cox model</strong> (also called a <strong>stratified proportional hazards model</strong>) is a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> in which each <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a> <span class="math inline">\(z\)</span> has its own <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>, <span class="math inline">\({\mathbb{h}}_{0,z}(t)\)</span>, and all strata share the same <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 308]</a></span>:</p>
 <p><span id="eq-stratified-cox"><span class="math display">\[
 {\mathbb{h}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z) \stackrel{\text{def}}{=}{\mathbb{h}}_{0,z}(t) \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{45}\]</span></span></p>
+\tag{47}\]</span></span></p>
 <p>The model puts no restriction on how the baseline hazards of different strata relate to each other.</p>
 </div>
 </section><section class="slide level2"><div id="exm-stratified-cox" class="theorem example">
@@ -2996,7 +3004,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <p><span class="theorem-title"><strong>Theorem 6 (The hazard ratio between strata is the ratio of their baseline hazards times a constant)</strong></span> In a <a href="#/def-stratified-cox">stratified Cox model</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> between <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a> <span class="math inline">\(z\)</span> and covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> in stratum <span class="math inline">\(z^*\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazards</a> times a factor that does not depend on time:</p>
 <p><span id="eq-stratified-cox-hr"><span class="math display">\[
 \text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z^*) = \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z^*}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-stratified-cox-hr-steps"><span class="math display">\[
@@ -3013,7 +3021,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 \\ &amp;= \frac{{\mathbb{h}}_{0,z}(t)}{{\mathbb{h}}_{0,z^*}(t)} \cdot {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(factor out the coefficients)}
 \end{aligned}
-\tag{47}\]</span></span></p>
+\tag{49}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-stratified-cox-hr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (Hazard ratio between two diseases in two periods)</strong></span> &nbsp;</p>
@@ -3050,7 +3058,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 </div>
 </div>
 </div>
-<p>We compare two patients with the same <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> and different diseases. The second factor in <a href="#/eq-stratified-cox-hr" class="quarto-xref">Equation&nbsp;46</a> is then 1. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is therefore the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazards</a>.</p>
+<p>We compare two patients with the same <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> and different diseases. The second factor in <a href="#/eq-stratified-cox-hr" class="quarto-xref">Equation&nbsp;48</a> is then 1. The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is therefore the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazards</a>.</p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope of</a> each curve in <a href="#/fig-stratified-cox" class="quarto-xref">Figure&nbsp;27</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> in that <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a>. <a href="#/fig-stratified-cox-hr" class="quarto-xref">Figure&nbsp;28</a> shows its average over two periods. In the first 90 days, the Hodgkin’s hazard is 2.1 times the non-Hodgkin’s hazard. From then to day 365, it is only 0.8 times as large.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a>hodg_periods <span class="sc">|&gt;</span></span>
 <span id="cb66-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
@@ -3096,7 +3104,7 @@ Figure&nbsp;28: Average <a href="../chapters/intro-to-survival-analysis.html#def
 <p><span class="theorem-title"><strong>Corollary 1 (Hazards are proportional within a stratum)</strong></span> In a <a href="#/def-stratified-cox">stratified Cox model</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> between two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> in the same <a href="https://morrison-lab.github.io/sds/stratified-tables.html#def-stratum" class="cross-site-xref">stratum</a> does not depend on time or on the stratum. <a href="#/thm-stratified-cox-hr" class="quarto-xref">Theorem&nbsp;6</a> with <span class="math inline">\(z^* = z\)</span> gives:</p>
 <p><span id="eq-stratified-cox-within"><span class="math display">\[
 \text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, z : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, z) = {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{48}\]</span></span></p>
+\tag{50}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first step is <a href="#/thm-stratified-cox-hr" class="quarto-xref">Theorem&nbsp;6</a>.</p>
@@ -3108,7 +3116,7 @@ Figure&nbsp;28: Average <a href="../chapters/intro-to-survival-analysis.html#def
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(cancel the baseline hazard)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{51}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-stratified-cox-within" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Karnofsky score in the stratified lymphoma model)</strong></span> &nbsp;</p>
@@ -3124,7 +3132,7 @@ Figure&nbsp;28: Average <a href="../chapters/intro-to-survival-analysis.html#def
 <p>Compare two patients with the same disease, graft type, and waiting time, whose Karnofsky scores <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">differ by</a> 10. <a href="#/cor-stratified-cox-within" class="quarto-xref">Corollary&nbsp;1</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> for the higher score, <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> from the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>:</p>
 <p><span id="eq-stratified-cox-score-hr"><span class="math display">\[
 \hat{\text{ϙ}}_{{\mathbb{h}}}= {\operatorname{exp}\mathopen{}\left\{10 \cdot \mathopen{}\left(-0.0569\right)\mathclose{}\right\}\mathclose{}} \approx 0.57
-\tag{50}\]</span></span></p>
+\tag{52}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is the same on every day, for Hodgkin’s and for non-Hodgkin’s lymphoma.</p>
 </div>
 <h3 id="checking-the-stratified-model-cox.zph">Checking the stratified model: <code>cox.zph</code>
@@ -3695,13 +3703,13 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <p>A <strong>covariate-by-time interaction</strong> is a term in the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent" class="cross-site-xref">exponent</a> of a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a>. It multiplies a <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a>, <span class="math inline">\(x_j\)</span>, by a chosen function of time, <span class="math inline">\(g(t)\)</span>, and by its own <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a>, <span class="math inline">\(\gamma\)</span> <span class="citation" data-cites="therneau2026survival"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.5.1]</a></span>:</p>
 <p><span id="eq-ph-time-interaction"><span class="math display">\[
 {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \gamma \cdot x_j \cdot g(t)\right\}\mathclose{}}
-\tag{51}\]</span></span></p>
+\tag{53}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-ph-time-interaction-hr" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 7 (A covariate-by-time interaction makes the hazard ratio depend on time)</strong></span> Suppose a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> has an <a href="#/def-ph-time-interaction">interaction</a> between the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> <span class="math inline">\(x_j\)</span> and a function of time, <span class="math inline">\(g(t)\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> be two <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> that differ only in <span class="math inline">\(x_j\)</span>, with <span class="math inline">\(x_j = x^*_j + 1\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> between them depends on time through <span class="math inline">\(g(t)\)</span>:</p>
 <p><span id="eq-ph-time-interaction-hr"><span class="math display">\[
 \text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
-\tag{52}\]</span></span></p>
+\tag{54}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-ph-time-interaction-hr-steps"><span class="math display">\[
@@ -3720,7 +3728,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_j + \gamma \cdot g(t)\right\}\mathclose{}}
 \\ &amp;\quad \text{(the patterns differ by 1, in the covariate } x_j \text{ only)}
 \end{aligned}
-\tag{53}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-ph-time-interaction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 18 (Sex and leukemia relapse)</strong></span> &nbsp;</p>
@@ -3728,7 +3736,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a aria-label="1"></a>zph_before <span class="ot">&lt;-</span> survival<span class="sc">::</span><span class="fu">cox.zph</span>(anderson_cox1)<span class="sc">$</span>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>For the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <code>cox.zph(anderson_cox1)</code> flagged sex (<span class="math inline">\(p = 0.02\)</span>). The remedy tried here is an <a href="#/def-ph-time-interaction">interaction</a> between male sex and the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of time. In <a href="#/eq-ph-time-interaction" class="quarto-xref">Equation&nbsp;51</a>, this choice is <span class="math inline">\(g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span>.</p>
+<p>For the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, <code>cox.zph(anderson_cox1)</code> flagged sex (<span class="math inline">\(p = 0.02\)</span>). The remedy tried here is an <a href="#/def-ph-time-interaction">interaction</a> between male sex and the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of time. In <a href="#/eq-ph-time-interaction" class="quarto-xref">Equation&nbsp;53</a>, this choice is <span class="math inline">\(g(t) = {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\)</span>.</p>
 <p>The logarithm of time changes during <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a>, so we first split each patient’s follow-up at every relapse time. In the split data, <code>survt</code> is the end of a follow-up period, not the patient’s own relapse time:</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a aria-label="1"></a>anderson_split <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
@@ -3763,7 +3771,7 @@ Figure&nbsp;33: <a href="../chapters/nonparametric-survival-analysis.html#def-na
 <p>By <a href="#/thm-ph-time-interaction-hr" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> for male versus female patients at week <span class="math inline">\(t\)</span> is <!-- check-term-links: allow: the linked phrase is the Kaplan-Meier estimate, not this one --></p>
 <p><span id="eq-anderson-sex-hr"><span class="math display">\[
 \hat{\text{ϙ}}_{{\mathbb{h}}}(t) = {\operatorname{exp}\mathopen{}\left\{4.31 - 2.01 \cdot {\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}}\right\}\mathclose{}}
-\tag{54}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is about 18 at week 2 and 0.28 at week 16. It crosses 1 between weeks 8 and 9 (<a href="#/fig-anderson-sex-hr" class="quarto-xref">Figure&nbsp;34</a>). The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a> is wide, because only 30 patients relapsed.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a aria-label="1"></a>sex_terms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"sexmale"</span>, <span class="st">"male_log_week"</span>)</span>
@@ -3944,7 +3952,7 @@ Table&nbsp;11: <a href="https://morrison-lab.github.io/sds/inference.html#def-p-
 <p>The first patient’s platelets recovered on day 13. The patient’s platelet recovery <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> is then a <a href="#/def-time-dependent-covariate">time-dependent covariate</a>:</p>
 <p><span id="eq-tdc-patient"><span class="math display">\[
 x(t) = {\mathbb{1}\mathopen{}\left(t &gt; 13\right)\mathclose{}}
-\tag{55}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Acute GVHD started on day 67 and chronic GVHD on day 121. <a href="#/fig-time-dependent-covariate" class="quarto-xref">Figure&nbsp;35</a> shows all three indicators.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a aria-label="1"></a>tdc_last_day <span class="ot">&lt;-</span> <span class="dv">200</span></span>
 <span id="cb95-2"><a aria-label="2"></a>tdc_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
@@ -4173,7 +4181,7 @@ Figure&nbsp;35: Three <a href="#/def-time-dependent-covariate">time-dependent co
 \\ &amp;= 16
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{56}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a aria-label="1"></a><span class="fu">data</span>(bmt, <span class="at">package =</span> <span class="st">"KMsurv"</span>)</span>
 <span id="cb100-2"><a aria-label="2"></a>bmt_order_names <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
 <span id="cb100-3"><a aria-label="3"></a>  <span class="st">"None"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"P"</span>,</span>
@@ -4420,7 +4428,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 <p>A <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> with one or more <a href="#/def-time-dependent-covariate">time-dependent covariates</a> is called a <strong>Cox model with time-dependent covariates</strong>. Its <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> depends on the values of the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> at that time, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 296]</a></span>:</p>
 <p><span id="eq-cox-time-dependent"><span class="math display">\[
 {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right)\mathclose{}} \stackrel{\text{def}}{=}{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t))}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{57}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p>The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, do not change over time.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cox-time-dependent" class="theorem example">
@@ -4433,7 +4441,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}, &amp; t \le 13 \\
 {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot {\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}, &amp; t &gt; 13
 \end{cases}
-\tag{58}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is multiplied by <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}\)</span> after the day of recovery.</p>
 </div>
 </section><section class="slide level2"><div class="cell">
@@ -4591,7 +4599,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 <p><span class="theorem-title"><strong>Theorem 8 (The hazard ratio depends on the covariate values at that time)</strong></span> In a <a href="#/def-cox-time-dependent">Cox model with time-dependent covariates</a>, two people with <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> values <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\)</span> at time <span class="math inline">\(t\)</span> have a <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> that depends on time only through those values:</p>
 <p><span id="eq-cox-time-dependent-hr"><span class="math display">\[
 \text{ϙ}_{{\mathbb{h}}}(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) : \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)) = {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{59}\]</span></span></p>
+\tag{61}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-cox-time-dependent-hr-steps"><span class="math display">\[
@@ -4608,7 +4616,7 @@ Figure&nbsp;36: <a href="#/def-martingale-residual">Martingale residuals</a> of 
 \\ &amp;= {\operatorname{exp}\mathopen{}\left\{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}(t)\right)\mathclose{}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 \\ &amp;\quad \text{(factor out the coefficients)}
 \end{aligned}
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cox-time-dependent-hr" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Hazard ratio before and after platelet recovery)</strong></span> &nbsp;</p>
@@ -4745,7 +4753,7 @@ Table&nbsp;13: Variables in the <code>bladder</code> <a href="https://morrison-l
 <p><span class="theorem-title"><strong>Theorem 9 (Copying every row makes the standard errors too small by a factor of the square root of the number of copies)</strong></span> Suppose that we fit a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> by <a href="../chapters/fitting-proportional-hazards-models.html#def-breslow-ties">Breslow’s partial likelihood</a>. Let a second <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> hold <span class="math inline">\(m\)</span> copies of every row, <!-- check-term-links: allow: a row of a data set, not of a matrix --> and suppose that we fit the same model to it as if all its rows were <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>. <!-- check-term-links: allow: a row of a data set, not of a matrix --> Then the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated coefficients</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> do not change. Let <span class="math inline">\(s_j\)</span> and <span class="math inline">\(s_j^{(m)}\)</span> be the <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">estimated standard errors</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <span class="math inline">\(\hat{\beta}_j\)</span> in the two fits, computed from the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information</a>. The second one is smaller by a factor of <span class="math inline">\(\sqrt{m}\)</span>:</p>
 <p><span id="eq-copied-rows"><span class="math display">\[
 s_j^{(m)} = \frac{s_j}{\sqrt{m}}
-\tag{61}\]</span></span></p>
+\tag{63}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>At each failure time <span class="math inline">\(t_i\)</span>, the copied <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data set</a> has <span class="math inline">\(m d_i\)</span> failures and the <a href="../chapters/fitting-proportional-hazards-models.html#def-ph-risk-set-score">risk-set score total</a> <span class="math inline">\(m S_i\)</span>. Each subject in the set of failures <span class="math inline">\(D_i\)</span> appears <span class="math inline">\(m\)</span> times.</p>
@@ -4772,21 +4780,21 @@ s_j^{(m)} = \frac{s_j}{\sqrt{m}}
 \\ &amp;= m \, \ell^{(1)}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) - m {\operatorname{log}\mathopen{}\left\{m\right\}\mathclose{}} \sum_{i=1}^{K} d_i
 \\ &amp;\quad \text{(the case } m = 1 \text{)}
 \end{aligned}
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p>The last term does not contain <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, and <span class="math inline">\(m\)</span> is positive. Both log-likelihoods are therefore largest at the same <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>.</p>
-<p>Next, we take minus the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">second derivatives</a> of <a href="#/eq-copied-rows-loglik" class="quarto-xref">Equation&nbsp;62</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. They give the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information</a> of the copied data set:</p>
+<p>Next, we take minus the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian" class="cross-site-xref">second derivatives</a> of <a href="#/eq-copied-rows-loglik" class="quarto-xref">Equation&nbsp;64</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. They give the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf" class="cross-site-xref">observed information</a> of the copied data set:</p>
 <p><span id="eq-copied-rows-info"><span class="math display">\[
 I^{(m)} = m \, I^{(1)}
-\tag{63}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <p>Finally, we <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">invert</a> both sides:</p>
 <p><span id="eq-copied-rows-inverse"><span class="math display">\[
 {\mathopen{}\left(I^{(m)}\right)\mathclose{}}^{-1} = \frac{1}{m} {\mathopen{}\left(I^{(1)}\right)\mathclose{}}^{-1}
-\tag{64}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error" class="cross-site-xref">standard errors</a> are the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix" class="cross-site-xref">diagonal entries</a> of these <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse" class="cross-site-xref">inverses</a>:</p>
 <p><span id="eq-copied-rows-squared"><span class="math display">\[
 {\mathopen{}\left(s_j^{(m)}\right)\mathclose{}}^2 = \frac{s_j^2}{m}
-\tag{65}\]</span></span></p>
-<p>Taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> gives <a href="#/eq-copied-rows" class="quarto-xref">Equation&nbsp;61</a>.</p>
+\tag{67}\]</span></span></p>
+<p>Taking <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square roots</a> gives <a href="#/eq-copied-rows" class="quarto-xref">Equation&nbsp;63</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-copied-rows" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Entering every leukemia patient twice)</strong></span> &nbsp;</p>
@@ -4884,7 +4892,7 @@ Table&nbsp;14: <a href="../chapters/proportional-hazards-models.html#def-ph-mode
 \\ &amp;= \frac{18}{8}
 \\ &amp;\quad \text{(multiply by 18)}
 \end{aligned}
-\tag{66}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>The standard error is smaller by a factor of <span class="math inline">\(\sqrt{18 / 8} = 1.5\)</span>. This factor is larger than <span class="math inline">\(\sqrt{2} \approx 1.41\)</span>, because the copies also add 10 degrees of freedom that the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> do not have. The <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a> shrinks even more, because the <a href="https://morrison-lab.github.io/sds/inference.html#def-t-dist" class="cross-site-xref">t distribution</a> with 18 degrees of freedom has a smaller <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> than the one with 8.</p>
 </div>
 <h4 id="fitting-the-model-to-the-bladder-cancer-data">Fitting the model to the bladder cancer data</h4>
@@ -5110,7 +5118,7 @@ Table&nbsp;14: <a href="../chapters/proportional-hazards-models.html#def-ph-mode
 k &amp; \text{if an event of type } k \text{ happened, for } k = 1, \ldots, K \\
 0 &amp; \text{if the participant was censored}
 \end{cases}
-\tag{67}\]</span></span></p>
+\tag{69}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-event-type-indicator" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (Three men in the MrOS study)</strong></span> &nbsp;</p>
@@ -5174,14 +5182,14 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <!-- no-graph: the definition covers every event type, and no one formula fits them all -->
 <!-- wiktionary-link: no-entry: cause-specific -->
 <p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> The <strong>cause-specific hazard function</strong> for event type <span class="math inline">\(k\)</span>, denoted <span class="math inline">\({\mathbb{h}}_k(t)\)</span>, is the part of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> at time <span class="math inline">\(t\)</span> that comes from events of type <span class="math inline">\(k\)</span> <span class="citation" data-cites="wikipedia_hazard_function"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
-<p><span id="eq-cause-specific-hazard"><span class="math display">\[{\mathbb{h}}_k(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k \mid T \ge t\right)\mathclose{}}} \tag{68}\]</span></span></p>
+<p><span id="eq-cause-specific-hazard"><span class="math display">\[{\mathbb{h}}_k(t) \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t, \text{ the event has type } k \mid T \ge t\right)\mathclose{}}} \tag{70}\]</span></span></p>
 <p>It is the short-term <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> at which participants experience the onset of the <span class="math inline">\(k\)</span>-th event among those who have not yet experienced the event of interest or a competing event prior to time <span class="math inline">\(t\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-cause-hazard-sum" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 10 (The hazard is the sum of the cause-specific hazards)</strong></span> Suppose that each <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> has exactly one of the types <span class="math inline">\(1\)</span> to <span class="math inline">\(K\)</span>. Let <span class="math inline">\({\mathbb{h}}(t)\)</span> be the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of the time <span class="math inline">\(T\)</span> of the first event of any type. At every time <span class="math inline">\(t\)</span>, the hazard is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-cause-specific-hazard">cause-specific hazards</a> <span class="math inline">\({\mathbb{h}}_k(t)\)</span>:</p>
 <p><span id="eq-cause-hazard-sum"><span class="math display">\[
 {\mathbb{h}}(t) = \sum_{k=1}^{K} {\mathbb{h}}_k(t)
-\tag{69}\]</span></span></p>
+\tag{71}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-cause-hazard-sum"><span class="math display">\[
@@ -5194,7 +5202,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 \\ &amp;= {\mathbb{h}}(t)
 \\ &amp;\quad \text{(definition of the hazard)}
 \end{aligned}
-\tag{70}\]</span></span></p>
+\tag{72}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cause-hazard-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 25 (Rates of fracture and death in the MrOS study)</strong></span> &nbsp;</p>
@@ -5212,7 +5220,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <p><span class="theorem-title"><strong>Proposition 2 (Each type’s share of the hazard is its probability for an event at that time)</strong></span> Suppose that each <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> has exactly one of the types <span class="math inline">\(1\)</span> to <span class="math inline">\(K\)</span>. Let <span class="math inline">\(T\)</span> be the time of the first event of any type, with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> <span class="math inline">\({\mathbb{h}}(t)\)</span>. At a time <span class="math inline">\(t\)</span> when that hazard is positive (<span class="math inline">\({\mathbb{h}}(t) &gt; 0\)</span>), the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> that an event at time <span class="math inline">\(t\)</span> has type <span class="math inline">\(k\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> to the hazard: <!-- check-prose-symbols: allow: the equation in this proposition writes the probability --></p>
 <p><span id="eq-cause-share"><span class="math display">\[
 {{\Pr\mathopen{}\left(\text{the event has type } k \mid T = t\right)\mathclose{}}} = \frac{{\mathbb{h}}_k(t)}{{\mathbb{h}}(t)}
-\tag{71}\]</span></span></p>
+\tag{73}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-prf-cause-share"><span class="math display">\[
@@ -5227,7 +5235,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 \\ &amp;= \frac{{\mathbb{h}}_k(t)}{{\mathbb{h}}(t)}
 \\ &amp;\quad \text{(definitions of the two hazards)}
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{74}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cause-share" class="theorem example">
 <p><span class="theorem-title"><strong>Example 26 (The share of fractures among the events in the MrOS study)</strong></span> &nbsp;</p>
@@ -5241,7 +5249,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 \\ &amp;\approx 0.45
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{73}\]</span></span></p>
+\tag{75}\]</span></span></p>
 <p>It is also the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of fractures among the events of the study, because the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-person-years" class="cross-site-xref">person-years</a> divide out: 531 of 1,188.</p>
 </div>
 </section><section class="slide level2 scrollable"><p><strong>Key properties:</strong></p>
@@ -5268,7 +5276,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <!-- no-graph: the graph for the MrOS study comes later in this section -->
 <!-- wiktionary-link: no-entry: cumulative incidence function -->
 <p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> The <strong>cumulative incidence function</strong> (CIF) for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> denoted <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>, is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that the first event happens by time <span class="math inline">\(t\)</span> <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> <!-- check-prose-symbols: allow: the equation in this definition writes the probability --> and has type <span class="math inline">\(k\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[4, p. 52]</a></span>:</p>
-<p><span id="eq-cumulative-incidence"><span class="math display">\[{{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{74}\]</span></span></p>
+<p><span id="eq-cumulative-incidence"><span class="math display">\[{{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(T \le t, \text{ the event has type } k\right)\mathclose{}} \tag{76}\]</span></span></p>
 </div>
 <p>The cumulative incidence function:</p>
 <ul>
@@ -5288,7 +5296,7 @@ Table&nbsp;15: <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def
 <p>The cumulative incidence at time <span class="math inline">\(t\)</span> is calculated as:</p>
 <p><span id="eq-cumulative-incidence-est"><span class="math display">\[
 {{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}} = \sum_{t_i \le t} {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_{i-1}\right)\mathclose{}} \cdot\frac{d_{ki}}{n_i}
-\tag{75}\]</span></span></p>
+\tag{77}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -5359,7 +5367,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 <p><span class="theorem-title"><strong>Theorem 11 (Cumulative incidences add up to the probability of any event)</strong></span> Suppose that each <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> has exactly one of the types <span class="math inline">\(1\)</span> to <span class="math inline">\(K\)</span>. Let <span class="math inline">\(\mathbb{S}(t)\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that a participant is still event-free after time <span class="math inline">\(t\)</span>. The <a href="#/def-cumulative-incidence">cumulative incidences</a> of all the types add up to the probability of an event of any type by time <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-cif-sum"><span class="math display">\[
 \sum_{k=1}^{K} {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = 1 - \mathbb{S}(t)
-\tag{76}\]</span></span></p>
+\tag{78}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(T\)</span> be the time of the participant’s first <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a>.</p>
@@ -5378,7 +5386,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 &amp;= 1 - \mathbb{S}(t)
 &amp;&amp; \text{(definition of } \mathbb{S}\text{)}
 \end{aligned}
-\tag{77}\]</span></span></p>
+\tag{79}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cif-sum" class="theorem example">
 <p><span class="theorem-title"><strong>Example 27 (Fractures and deaths in the MrOS study)</strong></span> &nbsp;</p>
@@ -5389,10 +5397,10 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 <p>A naive approach treats competing events as censored and uses the standard <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier</a> method. The naive Kaplan-Meier approach overestimates the true <a href="#/def-cumulative-incidence">cumulative incidence</a> because it assumes censored individuals (including those who died) have the same risk as those still event-free.</p>
 </section><section class="slide level2"><div id="thm-naive-km-cif" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 12 (The naive Kaplan-Meier estimate is at least as large as the estimated cumulative incidence)</strong></span> Suppose that each <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> has exactly one type. Let <span class="math inline">\(t_1, t_2, \dots\)</span> be the times of the events of any type, in increasing order. Several events, of the same type or of different types, can share a time. At each time <span class="math inline">\(t_i\)</span>, let <span class="math inline">\(n_i\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk</a>, let <span class="math inline">\(d_i\)</span> be the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> of any type, and let <span class="math inline">\(d_{ki}\)</span> be the number of events of type <span class="math inline">\(k\)</span>. <!-- check-macro-expansions: allow: a number of events, not an entry of a matrix --> Let <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_k(t)\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimate</a> that treats every event of another type as <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>.</p>
-<p>At every time <span class="math inline">\(t\)</span>, the naive <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t)\)</span> is at least as large as the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a> <span class="math inline">\({{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span> in <a href="#/eq-cumulative-incidence-est" class="quarto-xref">Equation&nbsp;75</a>:</p>
+<p>At every time <span class="math inline">\(t\)</span>, the naive <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t)\)</span> is at least as large as the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a> <span class="math inline">\({{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span> in <a href="#/eq-cumulative-incidence-est" class="quarto-xref">Equation&nbsp;77</a>:</p>
 <p><span id="eq-naive-km-cif"><span class="math display">\[
 1 - \mathop{\hat{\mathbb{S}}}\nolimits_k(t) \ge {{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}
-\tag{78}\]</span></span></p>
+\tag{80}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><em>The two <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a>.</em> Let <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}\)</span> be the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimate</a> of event-free survival, which counts events of every type. <!-- check-term-links: allow: an event here is a survival outcome, not a set of outcomes --> At each time <span class="math inline">\(t_j\)</span>, the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> of type-<span class="math inline">\(k\)</span> <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">events</a> is at most the count of all events, which is at most the <a href="../chapters/nonparametric-survival-analysis.html#def-number-at-risk">number at risk</a>. Each factor of <span class="math inline">\({\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}\)</span> is therefore at most the matching factor of <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_k(t_i)\)</span>, and no factor is negative:</p>
@@ -5408,7 +5416,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 &amp;= {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t_i\right)\mathclose{}}
 &amp;&amp; \text{(every type counts)}
 \end{aligned}
-\tag{79}\]</span></span></p>
+\tag{81}\]</span></span></p>
 <p><em>The drop at one time.</em> Let <span class="math inline">\(t_0 = 0\)</span>, where both estimates are 1. From <span class="math inline">\(t_{i-1}\)</span> to <span class="math inline">\(t_i\)</span>, the estimate <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits_k\)</span> decreases by:</p>
 <p><span id="eq-naive-km-drop"><span class="math display">\[
 \begin{aligned}
@@ -5420,7 +5428,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 \\ &amp;= \mathop{\hat{\mathbb{S}}}\nolimits_k(t_{i-1}) \cdot\frac{d_{ki}}{n_i}
 \\ &amp;\quad \text{(cancel)}
 \end{aligned}
-\tag{80}\]</span></span></p>
+\tag{82}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the drops.</em> Adding the drops up to time <span class="math inline">\(t\)</span> gives the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">total</a> decrease from 1:</p>
 <p><span id="eq-prf-naive-km-cif"><span class="math display">\[
 \begin{aligned}
@@ -5437,7 +5445,7 @@ Figure&nbsp;38: Both <a href="#/def-cumulative-incidence">cumulative incidences<
 &amp;= {{\mathop{\hat{\mathbb{F}}}\nolimits_{k}}\mathopen{}\left(t\right)\mathclose{}}
 &amp;&amp; \text{(estimated cumulative incidence)}
 \end{aligned}
-\tag{81}\]</span></span></p>
+\tag{83}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-naive-km-cif-mros" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (The naive estimate of fracture risk in the MrOS study)</strong></span> <a href="#/fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;39</a> compares the naive <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> for fracture, which treats deaths as <a href="../chapters/intro-to-survival-analysis.html#def-right-censor">censored</a>, with the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a>.</p>
@@ -5490,7 +5498,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <p>At every time <span class="math inline">\(t\)</span>, the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> <span class="math inline">\(1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}}\)</span> is at least as large as the <a href="#/def-cumulative-incidence">cumulative incidence</a> <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-naive-cause-risk"><span class="math display">\[
 1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}} \ge {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}
-\tag{82}\]</span></span></p>
+\tag{84}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>According to <a href="#/thm-cause-hazard-sum" class="quarto-xref">Theorem&nbsp;10</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of an event of any type is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-cause-specific-hazard">cause-specific hazards</a>. None of them is negative, so the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> <span class="math inline">\({\mathbb{H}}(u)\)</span> of an event of any type is at least <span class="math inline">\({\mathbb{H}}_k(u)\)</span>. The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> then has an upper limit: <!-- check-term-links: allow: an upper limit here is an upper bound, not the limit of a sequence --></p>
@@ -5503,8 +5511,8 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;\le {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(u)\right\}\mathclose{}}
 &amp;&amp; \text{(} {\mathbb{H}}(u) \ge {\mathbb{H}}_k(u) \text{)}
 \end{aligned}
-\tag{83}\]</span></span></p>
-<p>A first event of type <span class="math inline">\(k\)</span> at time <span class="math inline">\(u\)</span> needs event-free <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> up to <span class="math inline">\(u\)</span>, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\mathbb{S}(u)\)</span>. <a href="#/eq-cause-specific-hazard" class="quarto-xref">Equation&nbsp;68</a> gives the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">rate</a> of type-<span class="math inline">\(k\)</span> events among the people who are still event-free then. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of a first event of type <span class="math inline">\(k\)</span> at time <span class="math inline">\(u\)</span> is therefore <span class="math inline">\({\mathbb{h}}_k(u) \cdot\mathbb{S}(u)\)</span>:</p>
+\tag{85}\]</span></span></p>
+<p>A first event of type <span class="math inline">\(k\)</span> at time <span class="math inline">\(u\)</span> needs event-free <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival</a> up to <span class="math inline">\(u\)</span>, which has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\mathbb{S}(u)\)</span>. <a href="#/eq-cause-specific-hazard" class="quarto-xref">Equation&nbsp;70</a> gives the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">rate</a> of type-<span class="math inline">\(k\)</span> events among the people who are still event-free then. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of a first event of type <span class="math inline">\(k\)</span> at time <span class="math inline">\(u\)</span> is therefore <span class="math inline">\({\mathbb{h}}_k(u) \cdot\mathbb{S}(u)\)</span>:</p>
 <p><span id="eq-prf-naive-cause-risk"><span class="math display">\[
 \begin{aligned}
 {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}
@@ -5520,7 +5528,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}_k(t)\right\}\mathclose{}}
 &amp;&amp; \text{(} {\mathbb{H}}_k(0) = 0 \text{)}
 \end{aligned}
-\tag{84}\]</span></span></p>
+\tag{86}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-naive-cause-risk" class="theorem example">
 <p><span class="theorem-title"><strong>Example 29 (Two constant cause-specific hazards)</strong></span> &nbsp;</p>
@@ -5536,7 +5544,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 \\ &amp;\approx 0.144
 \\ &amp;\quad \text{(evaluate)}
 \end{aligned}
-\tag{85}\]</span></span></p>
+\tag{87}\]</span></span></p>
 <p>The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> from the fracture <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> alone is <span class="math inline">\(1 - {\operatorname{exp}\mathopen{}\left\{-0.2\right\}\mathclose{}} \approx 0.181\)</span>. It is larger, as <a href="#/thm-naive-cause-risk" class="quarto-xref">Theorem&nbsp;13</a> states: it includes fractures that would have come after a death.</p>
 </div>
 </section><section class="slide level2"><p>In <a href="#/fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;39</a>, the naive KM curve overestimates the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of fracture because it imagines a hypothetical world without competing mortality. The proper CIF curve represents the actual clinical probability of experiencing a fracture.</p>
@@ -5565,7 +5573,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <p>Let <span class="math inline">\(T\)</span> be the time of a participant’s first event of any type. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Let <span class="math inline">\(T_k^*\)</span> equal <span class="math inline">\(T\)</span> if that event has type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and <span class="math inline">\(\infty\)</span> if it has any other type. The <strong>subdistribution hazard</strong> for event type <span class="math inline">\(k\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> denoted <span class="math inline">\({{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}\)</span>, is the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(T_k^*\)</span> <span class="citation" data-cites="fine1999proportional wiktionary_subdistribution wiktionary_hazard"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>:</p>
 <p><span id="eq-subdist-hazard"><span class="math display">\[
 {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T_k^* = t \mid T_k^* \ge t\right)\mathclose{}}}
-\tag{86}\]</span></span></p>
+\tag{88}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a> includes the participants who haven’t had an event before time <span class="math inline">\(t\)</span>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> and also those who have already had a <a href="#/def-competing-risks">competing event</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-subdist-hazard" class="theorem example">
@@ -5588,7 +5596,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <p><span class="theorem-title"><strong>Theorem 14 (The subdistribution hazard determines the cumulative incidence)</strong></span> Let the first event time <span class="math inline">\(T\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> and positive. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> Then at every time <span class="math inline">\(t\)</span> when some people haven’t had an event of type <span class="math inline">\(k\)</span> (<span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &lt; 1\)</span>), <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> the <a href="#/def-cumulative-incidence">cumulative incidence</a> of event type <span class="math inline">\(k\)</span> depends only on the <a href="#/def-subdist-hazard">subdistribution hazard</a> for type <span class="math inline">\(k\)</span> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <span class="citation" data-cites="fine1999proportional"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
 <p><span id="eq-subdist-cif"><span class="math display">\[
 {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
-\tag{87}\]</span></span></p>
+\tag{89}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The time <span class="math inline">\(T_k^*\)</span> in <a href="#/def-subdist-hazard" class="quarto-xref">Definition&nbsp;16</a> is at most <span class="math inline">\(t\)</span> exactly when an event of type <span class="math inline">\(k\)</span> comes first and happens by time <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> So the <a href="#/def-cumulative-incidence">cumulative incidence</a> is <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} = {\Pr\mathopen{}\left(T_k^* \le t\right)\mathclose{}}\)</span>. The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span> is therefore <span class="math inline">\(1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>. Let <span class="math inline">\(\mathbb{f}_k(t)\)</span> be the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative of</a> <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>. <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">The hazard is the density divided by the survival function</a>:</p>
@@ -5601,7 +5609,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;= -\frac{d }{d u} {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; \text{(chain rule)}
 \end{aligned}
-\tag{88}\]</span></span></p>
+\tag{90}\]</span></span></p>
 <p>Now <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral" class="cross-site-xref">integrate</a> from 0 to <span class="math inline">\(t\)</span>:</p>
 <p><span id="eq-subdist-integral"><span class="math display">\[
 \begin{aligned}
@@ -5618,7 +5626,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;= -{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
 &amp;&amp; ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
 \end{aligned}
-\tag{89}\]</span></span></p>
+\tag{91}\]</span></span></p>
 <p>Finally, solve for <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-subdist-solve"><span class="math display">\[
 \begin{aligned}
@@ -5631,7 +5639,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}} &amp;= 1 - {\operatorname{exp}\mathopen{}\left\{-\int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du\right\}\mathclose{}}
 &amp;&amp; \text{(rearrange)}
 \end{aligned}
-\tag{90}\]</span></span></p>
+\tag{92}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-subdist-cif" class="theorem example">
 <p><span class="theorem-title"><strong>Example 31 (The average subdistribution hazard of fracture in the MrOS study)</strong></span> &nbsp;</p>
@@ -5642,13 +5650,13 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 </details>
 </div>
 <p>At 5 years, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="#/def-cumulative-incidence">cumulative incidence</a> of fracture is 8%. By <a href="#/thm-subdist-cif" class="quarto-xref">Theorem&nbsp;14</a>, the average <a href="#/def-subdist-hazard">subdistribution hazard</a> over those 5 years is <span class="math inline">\(-{\operatorname{log}\mathopen{}\left\{1 - 0.08\right\}\mathclose{}} / 5 = 0.0167\)</span> per year.</p>
-<p>Putting the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> in place of the subdistribution hazard in <a href="#/eq-subdist-cif" class="quarto-xref">Equation&nbsp;87</a> would give the naive curve in <a href="#/fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;39</a>, which is too high.</p>
+<p>Putting the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> in place of the subdistribution hazard in <a href="#/eq-subdist-cif" class="quarto-xref">Equation&nbsp;89</a> would give the naive curve in <a href="#/fig-mros-cif-vs-naive" class="quarto-xref">Figure&nbsp;39</a>, which is too high.</p>
 </div>
 </section><section class="slide level2"><div id="thm-subdist-cause" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 15 (The subdistribution hazard is the cause-specific hazard, shrunk by the share who are event-free)</strong></span> Let the first event time <span class="math inline">\(T\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a>, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> with <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> <span class="math inline">\(\mathbb{S}(t)\)</span>. At every time <span class="math inline">\(t\)</span> when some people are still event-free (<span class="math inline">\(\mathbb{S}(t) &gt; 0\)</span>), the <a href="#/def-subdist-hazard">subdistribution hazard</a> and the <a href="#/def-cause-specific-hazard">cause-specific hazard</a> for event type <span class="math inline">\(k\)</span> are related by: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --></p>
 <p><span id="eq-subdist-cause"><span class="math display">\[
 {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}} = {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
-\tag{91}\]</span></span></p>
+\tag{93}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is the share who are event-free, among everyone who hasn’t had an event of type <span class="math inline">\(k\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> It is at most 1.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -5671,8 +5679,8 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;= {\mathbb{h}}_k(t) \cdot\mathbb{S}(t)
 &amp;&amp; (T \text{ is continuous})
 \end{aligned}
-\tag{92}\]</span></span></p>
-<p>Then divide by the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span>, as in <a href="#/eq-subdist-log-deriv" class="quarto-xref">Equation&nbsp;88</a>:</p>
+\tag{94}\]</span></span></p>
+<p>Then divide by the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(T_k^*\)</span>, as in <a href="#/eq-subdist-log-deriv" class="quarto-xref">Equation&nbsp;90</a>:</p>
 <p><span id="eq-subdist-cause-steps"><span class="math display">\[
 \begin{aligned}
 {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t\right)\mathclose{}}
@@ -5685,7 +5693,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 &amp;= {\mathbb{h}}_k(t) \cdot\frac{\mathbb{S}(t)}{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}}
 &amp;&amp; \text{(regroup)}
 \end{aligned}
-\tag{93}\]</span></span></p>
+\tag{95}\]</span></span></p>
 <p>The people who are event-free are among those who haven’t had an event of type <span class="math inline">\(k\)</span>. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> So the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator" class="cross-site-xref">numerator</a> of the last <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is at most its <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator" class="cross-site-xref">denominator</a>, and the fraction is at most 1.</p>
 </div>
 </section><section class="slide level2"><div id="exm-subdist-cause" class="theorem example">
@@ -5701,7 +5709,7 @@ Figure&nbsp;39: The naive <a href="https://morrison-lab.github.io/sds/estimation
 <p>The <strong>Fine-Gray model</strong>, also called the <strong>proportional subdistribution hazards model</strong>, for event type <span class="math inline">\(k\)</span> is a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> for the <a href="#/def-subdist-hazard">subdistribution hazard</a> <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes --> <span class="citation" data-cites="fine1999proportional wiktionary_model wiktionary_proportional wiktionary_subdistribution wiktionary_hazards"><a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[18]</a>, <a href="#/references" role="doc-biblioref" onclick="">[19]</a>, <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>:</p>
 <p><span id="eq-fine-gray"><span class="math display">\[
 {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-\tag{94}\]</span></span></p>
+\tag{96}\]</span></span></p>
 <p>Here <span class="math inline">\({{{{\mathbb{h}}_{k,0}^{*}}}\mathopen{}\left(t\right)\mathclose{}}\)</span> is the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> subdistribution hazard. As in a Cox model, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of two people’s subdistribution hazards doesn’t change over time.</p>
 </div>
 <p>The Fine-Gray model:</p>
@@ -5811,7 +5819,7 @@ Figure&nbsp;40: <a href="#/def-cumulative-incidence">Cumulative incidences</a> o
 <p><span class="theorem-title"><strong>Corollary 2 (A Fine-Gray model’s hazard ratio gives the direction of the change in cumulative incidence)</strong></span> This result follows from <a href="#/thm-subdist-cif" class="quarto-xref">Theorem&nbsp;14</a>, and needs the same conditions. In the <a href="#/def-fine-gray">Fine-Gray model</a>, let <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> be the <a href="#/def-cumulative-incidence">cumulative incidence</a> for someone with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Then for every <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-covariate-vector" class="cross-site-xref">covariate vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eq-fine-gray-cif"><span class="math display">\[
 {{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 1 - \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
-\tag{95}\]</span></span></p>
+\tag{97}\]</span></span></p>
 <p>Someone whose <a href="#/def-subdist-hazard">subdistribution hazard</a> is above the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline</a> has a cumulative incidence of at least <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> at every time, and someone whose subdistribution hazard is below it has one of at most <span class="math inline">\({{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
@@ -5834,8 +5842,8 @@ Figure&nbsp;40: <a href="#/def-cumulative-incidence">Cumulative incidences</a> o
 &amp;= \mathopen{}\left\{1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}^{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}
 \\ &amp;\quad \text{(the same theorem, for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})
 \end{aligned}
-\tag{96}\]</span></span></p>
-<p>Subtract both sides from 1 to get <a href="#/eq-fine-gray-cif" class="quarto-xref">Equation&nbsp;95</a>. Because <span class="math inline">\(1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most 1, raising it to a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> above 1 makes it no larger, and so makes <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> no smaller. A power below 1 does the opposite.</p>
+\tag{98}\]</span></span></p>
+<p>Subtract both sides from 1 to get <a href="#/eq-fine-gray-cif" class="quarto-xref">Equation&nbsp;97</a>. Because <span class="math inline">\(1 - {{\mathbb{F}_{k,0}}\mathopen{}\left(t\right)\mathclose{}}\)</span> is at most 1, raising it to a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> above 1 makes it no larger, and so makes <span class="math inline">\({{\mathbb{F}_{k}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span> no smaller. A power below 1 does the opposite.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fine-gray-cif" class="theorem example">
 <p><span class="theorem-title"><strong>Example 34 (The model’s 5-year fracture incidence for men with low bone density)</strong></span> &nbsp;</p>
@@ -5867,7 +5875,7 @@ Figure&nbsp;40: <a href="#/def-cumulative-incidence">Cumulative incidences</a> o
 &amp;= 0.133
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{97}\]</span></span></p>
+\tag{99}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-risk-ratio" class="cross-site-xref">risk ratio</a> at 5 years is then 2.42, which is a little below the ratio of subdistribution hazards.</p>
 </div>
 </section><section class="slide level2"><div id="exm-subdist-death-ratio" class="theorem example">
