@@ -49,7 +49,7 @@ $$
 $$ {#eq-marginal-or-left}
 
 The fourth line uses the [other formula for a covariance](@pds:thm-alt-cov).
-The same steps with the two exposure levels exchanged give the [expectation](@pds:def-expectation) on the right side:
+With the two exposure levels exchanged, @eq-marginal-or-left gives the [expectation](@pds:def-expectation) on the right side:
 
 $$
 \E{\probf{0, Z} \paren{1 - \probf{1, Z}}} = \potprob{0} \paren{1 - \potprob{1}} - C % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
