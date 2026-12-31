@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-gibbs-sampler}
+#### Gibbs sampler
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+<!-- def-prose-ok: the term names a procedure, which its steps define -->
+The **Gibbs sampler** is an [MCMC](#def-mcmc) method that updates one entry of $\vparam$ at a time.
+To make draw $t + 1$ from draw $t$, it goes through the entries $\param_1, \ldots, \param_K$ in order.
+It draws each entry from its [full conditional distribution](#def-full-conditional), given the most recent value of every other entry
+[@dobson4e, {in Chapter 13, p. 293}].
+
+Source: @wikipedia_gibbs_sampling.
+:::

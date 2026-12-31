@@ -1,0 +1,4 @@
+A chain that starts far from where the [posterior](@sds:def-posterior) puts its [probability](@pds:def-probability) takes some iterations to get there.
+The [burn-in](#def-burnin) removes those iterations.
+We choose its length from the [trace plots](#def-trace-plot) of chains that start at different values.
+It should end after the chains have stopped drifting and all move around in the same region.

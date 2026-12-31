@@ -1,0 +1,58 @@
+::: {#exm-burnin}
+#### Burn-in for the Bernoulli sampler
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Two chains in @exm-mh-bernoulli start at the extreme values 0.05 and 0.95.
+@fig-mh-burnin shows their first 200 iterations.
+
+::: {#fig-mh-burnin}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+```{r}
+#| label: mh-burnin
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two trace plots against the iteration number. One chain starts at 0.05
+#|   and the other at 0.95. Both reach about 0.6 within 50 iterations, and
+#|   then both move up and down between about 0.45 and 0.75.
+# Uses `mh_traces`, made in _exm-trace-plot.qmd.
+start_label <- "Starting value"
+# nolint start: object_usage_linter.
+extreme_traces <- mh_traces |>
+  dplyr::filter(iteration <= 200, start != 0.5) |>
+  dplyr::mutate(start = factor(start))
+# nolint end
+extreme_traces |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = iteration,
+    y = probability,
+    colour = start
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(
+    x = iteration_label,
+    y = success_label,
+    colour = start_label
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+```{r}
+#| include: false
+later_range <- mh_traces |>
+  dplyr::filter(iteration > 50, iteration <= 200) |>
+  dplyr::pull(probability) |>
+  range()
+stopifnot(later_range[1] > 0.4, later_range[2] < 0.8)
+```
+
+[Trace plots](#def-trace-plot) of the two chains that start at 0.05 and 0.95.
+
+:::
+
+After 50 iterations, both chains stay between 0.4 and 0.8.
+A [burn-in](#def-burnin) of 500 draws leaves a wide margin.
+:::

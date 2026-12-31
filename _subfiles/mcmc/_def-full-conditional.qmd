@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-full-conditional}
+#### Full conditional distribution
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Let $\vparam = (\param_1, \ldots, \param_K)$ be a [parameter](@sds:def-population-parameter) [vector](@lads:def-column-vector),
+and let $\vparam_{-k}$ be all of its entries except $\param_k$.
+The **full conditional distribution** of $\param_k$ is its [conditional distribution](@pds:def-cond-distribution) given the [data](@sds:def-data-set) and all the other entries. <!-- def-prose-ok: the conditional density is the whole formula -->
+Its [density](@pds:def-pdf) is $\condp{\param_k}{\vparam_{-k}, \vy}$.
+
+:::

@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-symmetric-proposal}
+#### The Gaussian proposal is symmetric
+
+<!-- no-figure: the example checks an algebraic identity between two values of one formula -->
+The [Gaussian](@pds:def-normal) proposal of @exm-proposal-distribution is a [symmetric proposal](#def-symmetric-proposal).
+Its [density](@pds:def-pdf) depends on the two values only through the [square](@mds:def-square) of one value minus the other.
+That square is the same in both directions:
+
+$$
+\sqf{\prob^* - \prob} = \sqf{\prob - \prob^*}.
+$$ {#eq-random-walk-symmetric}
+
+:::

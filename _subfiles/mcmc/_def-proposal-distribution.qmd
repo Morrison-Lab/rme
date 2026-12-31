@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-proposal-distribution}
+#### Proposal distribution
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+A **proposal distribution** is a [conditional distribution](@pds:def-cond-distribution) from which a sampler draws a candidate value for its next draw, given its current value.
+For a current value $\vparam$ and a candidate $\vparam^*$, its [density](@pds:def-pdf) is $q\paren{\vparam^* \given \vparam}$. <!-- def-prose-ok: a sampler may use any conditional distribution, so no equation defines the term -->
+
+:::

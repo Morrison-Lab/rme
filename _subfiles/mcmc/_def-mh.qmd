@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-mh}
+#### Metropolis--Hastings algorithm
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+<!-- def-prose-ok: the term names a procedure, which its steps define -->
+The **Metropolis--Hastings algorithm** is an [MCMC](#def-mcmc) method that draws a candidate from a [proposal distribution](#def-proposal-distribution) and then accepts or rejects it
+[@dobson4e, {in Chapter 13, p. 291}].
+From a starting value $\iterpoint{\vparam}{1}$, it repeats the following for $t = 1, 2, \ldots$:
+
+1. Draw a candidate $\vparam^*$ from the proposal distribution, given the current value $\iterpoint{\vparam}{t}$.
+2. Compute the [acceptance ratio](#def-acceptance-ratio) $\accept$.
+3. With [probability](@pds:def-probability) $\minf{1, \accept}$, accept the candidate:
+   set $\iterpoint{\vparam}{t+1} = \vparam^*$.
+   Otherwise reject it:
+   set $\iterpoint{\vparam}{t+1} = \iterpoint{\vparam}{t}$.
+
+Source: @wikipedia_metropolis_hastings_algorithm.
+:::

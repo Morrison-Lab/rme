@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#def-acceptance-ratio}
+#### Acceptance ratio
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Take a sampler whose target is the [posterior](@sds:def-posterior) $\condp{\vparam}{\vy}$ and whose [proposal distribution](#def-proposal-distribution) has [density](@pds:def-pdf) $q$. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable -->
+Let $\iterpoint{\vparam}{t}$ be its current value and $\vparam^*$ the candidate.
+The **acceptance ratio** is the [ratio](@mds:def-ratio) for the posterior times the ratio for the proposal:
+
+$$
+\accept \eqdef
+\frac{\condp{\vy}{\vparam^*} \, \pf{\vparam^*}}{\condp{\vy}{\iterpoint{\vparam}{t}} \, \pf{\iterpoint{\vparam}{t}}}
+\cd
+\frac{q\paren{\iterpoint{\vparam}{t} \given \vparam^*}}{q\paren{\vparam^* \given \iterpoint{\vparam}{t}}}.
+$$ {#eq-acceptance-ratio}
+
+:::

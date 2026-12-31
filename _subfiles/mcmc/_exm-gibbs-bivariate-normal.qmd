@@ -1,0 +1,117 @@
+<!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
+
+::: {#exm-gibbs-bivariate-normal}
+#### Gibbs sampling from a correlated Gaussian target
+
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
+Take the [bivariate Gaussian distribution](@pds:def-mvn) of @exm-full-conditional as the target. <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable -->
+The [Gibbs sampler](#def-gibbs-sampler) alternates between its two [full conditional distributions](#def-full-conditional).
+We run it with [correlation](@pds:def-correlation) $\corpar = 0$ and with $\corpar = 0.99$.
+
+```{r}
+#| label: gibbs-bivariate-normal
+#| code-fold: show
+set.seed(3)
+n_iterations <- 2000
+correlations <- c(0, 0.99)
+gibbs_runs <- list()
+for (run in seq_along(correlations)) {
+  correlation <- correlations[run]
+  conditional_sd <- sqrt(1 - correlation^2)
+  first <- numeric(n_iterations)
+  second <- numeric(n_iterations)
+  for (iteration in seq(2, n_iterations)) {
+    first[iteration] <- stats::rnorm(
+      n = 1,
+      mean = correlation * second[iteration - 1],
+      sd = conditional_sd
+    )
+    second[iteration] <- stats::rnorm(
+      n = 1,
+      mean = correlation * first[iteration],
+      sd = conditional_sd
+    )
+  }
+  gibbs_runs[[run]] <- tibble::tibble(
+    correlation,
+    first,
+    second
+  ) |>
+    dplyr::mutate(iteration = dplyr::row_number())
+}
+gibbs_draws <- dplyr::bind_rows(gibbs_runs)
+successive_draws <- gibbs_draws |>
+  dplyr::mutate(
+    previous = dplyr::lag(first),
+    .by = correlation
+  ) |>
+  dplyr::filter(iteration > 1)
+successive_draws |>
+  dplyr::summarize(
+    successive_correlation = stats::cor(
+      x = first,
+      y = previous
+    ),
+    .by = correlation
+  )
+```
+
+@fig-gibbs-paths shows the first 50 draws of each run.
+
+::: {#fig-gibbs-paths}
+
+```{r}
+#| label: gibbs-paths
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two panels of 50 points joined in order. With correlation 0, the path
+#|   jumps around the whole panel. With correlation 0.99, the points stay
+#|   in a short stretch of a narrow diagonal band.
+first_label <- "First entry"
+second_label <- "Second entry"
+gibbs_draws |>
+  dplyr::filter(iteration <= 50) |>
+  dplyr::mutate(panel = paste("Correlation", correlation)) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path(colour = "grey60") +
+  ggplot2::geom_point(size = 1) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = first_label,
+    y = second_label
+  )
+```
+
+```{r}
+#| include: false
+draw_correlations <- successive_draws |>
+  dplyr::summarize(
+    size = stats::cor(
+      x = first,
+      y = previous
+    ),
+    .by = correlation
+  )
+stopifnot(
+  abs(draw_correlations$size[1]) < 0.06,
+  draw_correlations$size[2] > 0.95
+)
+```
+
+The first 50 draws of the [Gibbs sampler](#def-gibbs-sampler) for two values of the [correlation](@pds:def-correlation).
+
+:::
+
+With $\corpar = 0$, successive draws of $\param_1$ have a [correlation](@pds:def-correlation) near 0 in this run.
+With $\corpar = 0.99$, each full conditional distribution has [standard deviation](@pds:def-sd) $\sqrt{1 - 0.99^2}$, about 0.14.
+Each update is then a short move along the narrow band where the target puts its [probability](@pds:def-probability). <!-- check-term-links: allow: the target of a sampler is a distribution, not an outcome variable -->
+The correlation of successive draws is close to 1,
+so 2,000 of them carry far less information than 2,000 [independent](@pds:def-indpt) draws would.
+:::

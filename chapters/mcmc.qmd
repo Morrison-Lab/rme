@@ -94,3 +94,87 @@ format:
 # Drawing from the posterior with a Markov chain {#sec-mcmc-target}
 
 {{< include _subfiles/mcmc/_prose-mcmc-target.qmd >}}
+
+{{< slidebreak >}}
+
+# Samplers {#sec-samplers}
+
+## The Metropolis--Hastings algorithm {#sec-metropolis-hastings}
+
+{{< include _subfiles/mcmc/_def-proposal-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-proposal-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-symmetric-proposal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-symmetric-proposal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-acceptance-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-acceptance-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-mh.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-mh-bernoulli.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_prose-mh.qmd >}}
+
+{{< slidebreak >}}
+
+## The Gibbs sampler {#the-gibbs-sampler}
+
+{{< include _subfiles/mcmc/_def-full-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-full-conditional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-gibbs-sampler.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-gibbs-bivariate-normal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_prose-gibbs.qmd >}}
+
+{{< slidebreak >}}
+
+# Trace plots and burn-in {#sec-burnin}
+
+{{< include _subfiles/mcmc/_def-trace-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-trace-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_def-burnin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_exm-burnin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/mcmc/_prose-burnin.qmd >}}
