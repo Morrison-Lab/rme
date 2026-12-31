@@ -31,7 +31,7 @@ $$
 \\ &= \E{0} + \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
 \\ &\quad \text{(conditional independence)}
 \\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condE{C}{\Predvar}}
-\\ &\quad \text{(add 0)}
+\\ &\quad \text{(the mean of 0 is 0)}
 \\ &= \Covs{\condE{\Outvar}{\Predvar}}{\condPr{C = 1}{\Predvar}}
 \\ &\quad \text{(mean of an indicator)}
 \ea
