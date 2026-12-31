@@ -1,5 +1,6 @@
 /* WCAG 2.1 AA fixes for Quarto's HTML output (Morrison-Lab/csci201#203).
- * Found by axe-core on the lab's notes sites, 2026-12-17. */
+ * Found by axe-core on the lab's notes sites, 2026-12-17,
+ * except where a rule says otherwise. */
 
 /* 1.4.1 Use of Color: a link inside running text needs a cue besides its
  * colour, since the lab's link colours are 2.4:1 or less against body text
@@ -7,6 +8,14 @@
  * Quarto's headings and of the div-anchors extension are no part of a sentence. */
 main.content :is(p, li, td, dd, figcaption) a:not(.btn):not(.nav-link):not(.anchorjs-link):not(.div-anchor) {
   text-decoration: underline;
+}
+
+/* 1.4.10 Reflow: Quarto wraps inline code in only a few places, such as a
+ * paragraph or a table cell, so long code in a list item or a caption runs past
+ * the edge of a phone screen. Wrap it everywhere but in a code block.
+ * Found by measuring pages at a width of 360px, 2026-12-30 (qwx#64). */
+main :not(pre) > code {
+  white-space: pre-wrap;
 }
 
 /* 1.4.3 Contrast: a link in a callout title sits on the callout's tinted
@@ -39,6 +48,19 @@ main.content :is(p, li, td, dd, figcaption) a:not(.btn):not(.nav-link):not(.anch
 div.csl-entry a {
   color: var(--bs-body-color);
   text-decoration: underline;
+}
+
+/* 1.4.10 Reflow: on a phone, Quarto's side-by-side `.columns` leave each
+ * column too narrow, which cuts code off and shrinks a figure to a thumbnail.
+ * Stack them, below Bootstrap's `sm` breakpoint. Quarto writes each column's
+ * width inline, hence `!important`. ifp had this rule in its own styles.css
+ * (Morrison-Lab/ifp#151); here it reaches every site (Morrison-Lab/qwx#66).
+ * A reveal.js slide keeps its columns: it has a fixed size that reveal scales
+ * to the window, so stacking would push it past the bottom. */
+@media (max-width: 575.98px) {
+  body:not(.reveal-viewport) div.columns > div.column {
+    width: 100% !important;
+  }
 }
 
 /* a11y.js moves aria-expanded and data-bs-toggle from a callout header that
