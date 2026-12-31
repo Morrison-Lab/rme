@@ -4,46 +4,48 @@ In regression modeling,
 we often have many potential predictors available,
 but including too many predictors can cause problems:
 
-- **[Overfitting](#def-overfitting)**: the model fits noise in the [training data](@sds:def-training-set) and
-predicts poorly for new data.
-- **[Multicollinearity](#def-collinearity)**: highly [correlated](@pds:def-correlation) predictors make
-coefficients unstable and hard to interpret.
-- **Loss of precision**: including unnecessary predictors increases
-[standard errors](@sds:def-SE).
+- **[Overfitting](#def-overfitting)**: the model fits [noise](@sds:def-noise) in the [training data](@sds:def-training-set)
+  and [predicts](@pds:def-prediction) poorly for new [data](@sds:def-data-set) [@vittinghoff2e, p. 397].
+- **[Multicollinearity](#def-collinearity)**: when two [predictors](#def-predictors) are highly [correlated](@pds:def-correlation),
+  their [estimated coefficients](@sds:def-estimate) can become quite imprecise [@vittinghoff2e, p. 421].
+- **Less [precision](@pds:def-precision)**: adding less important predictors can increase the [standard errors](@sds:def-SE)
+  without reducing [bias](@sds:def-bias) by a similar amount [@vittinghoff2e, p. 397]. <!-- check-redundant-citations: allow: the page supports this item and the first one -->
 
-On the other hand, excluding important predictors can lead to:
+Excluding important predictors can also cause problems:
 
 - **[Confounding](#def-confounding-obs) bias**: omitting a common cause of the exposure and
 outcome distorts the estimated association.
-- **Reduced power**: failing to adjust for strong predictors of the
-outcome can reduce statistical power.
+  Ruling out confounding is "the main problem" when we evaluate one predictor in observational data [@vittinghoff2e, p. 407].
+- **Less precision and [power](@sds:def-power)**: in an experiment with a [continuous](@sds:def-continuous-var) outcome,
+  adjusting for important predictors measured before [treatment](@pds:def-exposure) can make the [estimate](@sds:def-estimate) of the treatment effect less variable,
+  because it reduces the unexplained variation in the outcome [@vittinghoff2e, pp. 416-417].
 
 ## Strategies for predictor selection {#sec-pred-sel-strategies}
 
-@vittinghoff2e [Chapter 10] describes several general approaches to
-predictor selection:
+There are four main ways to select [predictors](#def-predictors):
 
 1. **Science-driven (purposeful) selection**:
 Use subject-matter knowledge and a [causal diagram (DAG)](causal-inference.qmd#sec-pred-sel-dag)
 to identify which variables to include.
-Science-driven selection is the preferred approach when the goal is causal inference.
+Vittinghoff et al. recommend specifying the hypothesized relationships in a DAG
+when the goal is to evaluate one predictor of primary interest [@vittinghoff2e, p. 427].
 
 2. **Testing-based selection**:
 Use statistical tests to decide which predictors to include.
 Examples include forward selection, backward elimination,
 and stepwise selection.
-These methods have well-known problems and should be used with caution
+These methods have several problems [@vittinghoff2e, pp. 425-426]
 (see [stepwise selection](automated-predictor-selection.qmd#sec-pred-sel-stepwise)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 3. **Criterion-based selection**:
 Compare models using information criteria such as [AIC](@sds:def-aic) or [BIC](@sds:def-bic).
-These criteria balance model fit against complexity
+These criteria add a penalty for each additional variable [@vittinghoff2e, p. 398]
 (see [AIC and BIC](automated-predictor-selection.qmd#sec-pred-sel-aic-bic)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 4. **Penalized regression**:
-Use regularization methods (such as the LASSO)
-that shrink coefficients toward zero,
-effectively performing selection and estimation simultaneously
+Use a method that shrinks the [coefficients](#def-linear-predictor) toward zero.
+The [LASSO](#def-lasso) drops the least important variables <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+and shrinks the less precisely [estimated coefficients](@sds:def-estimate) of the others [@vittinghoff2e, p. 419]
 (see [the LASSO](automated-predictor-selection.qmd#sec-pred-sel-lasso)). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 ## The role of subject-matter knowledge {#sec-pred-sel-subject-matter}
@@ -51,7 +53,7 @@ effectively performing selection and estimation simultaneously
 ::: notes
 
 Regardless of which selection strategy is used,
-subject-matter knowledge should guide model building.
+subject-matter knowledge should guide model building [@heinze2018variable, Section 2.2.5].
 
 :::
 

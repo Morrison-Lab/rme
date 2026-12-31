@@ -1,0 +1,19 @@
+::: {.callout-warning}
+## Caution about stepwise selection
+
+Selecting [predictors](#def-predictors) by their [p-values](@sds:def-p-value) causes several problems.
+They arise when software does the selection,
+and also when a person does it by hand [@vittinghoff2e, pp. 425-426]:
+
+- **[False positives](@sds:def-false-positive):** the chance of at least one false positive can be much larger than the [significance level](@sds:def-significance-level) of each [test](@sds:sec-hypothesis-tests).
+- **Overconfident inference:** the p-values are too small and the [confidence intervals](@sds:def-confidence-interval) are too narrow,
+  because their [formulas](@mcs:def-expression) assume that the predictors were chosen before anyone saw the [data](@sds:def-data-set).
+- **[Testimation bias](#def-testimation-bias):** the [estimated coefficients](@sds:def-estimate) can be too far from zero. <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference -->
+- **Wrong predictors:** small [samples](@sds:def-sample) often lead to a model that omits important predictors,
+  and large ones to a model that includes unimportant predictors.
+- **Instability:** adding or deleting a few [observations](@sds:def-observation) can change which predictors are selected.
+
+Consider using [subject-matter knowledge](#sec-pred-sel-dag), <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference -->
+[cross-validation](#sec-pred-sel-cv), or penalized methods (such as the [LASSO](#sec-pred-sel-lasso)) instead. <!-- check-forward-crossrefs: allow: points ahead to the chapters on selection and causal inference -->
+See @rms2e and @heinze2018variable for more discussion.
+:::

@@ -3,10 +3,13 @@
 
 When selection procedures are used:
 
-1. Report the **full candidate predictor list**.
-2. Report the **selection criterion and procedure** used.
+1. Report every one of the [candidate predictors](#def-predictors),
+   and the [coefficients](#def-linear-predictor) and [standard errors](@sds:def-SE) of the model that includes them all
+   [@heinze2018variable, Section 3.2].
+2. Report the selection criterion and procedure used.
+   Item 10b of the TRIPOD checklist asks for them [@collins2015tripod].
 3. Interpret **novel, weak, and borderline significant** findings
-   with explicit caution.
+   with explicit caution [@vittinghoff2e, p. 426].
 4. Examine **alternative models** with different predictor subsets
    and report consistency of key results.
 :::
