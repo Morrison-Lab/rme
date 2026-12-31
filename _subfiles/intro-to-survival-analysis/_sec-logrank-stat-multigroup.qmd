@@ -1,31 +1,30 @@
+For two or more groups, the [log-rank statistic](#def-logrank-test) uses the [vector](@lads:def-column-vector)
+of [observed minus expected scores](#def-logrank-score), which we [denote](@mcs:def-denotes) by $\vD$:
 
-For $G \ge 2$ groups, the log-rank statistic still uses the
-observed-minus-expected scores $O_g - E_g$, but the [variance--covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x)
-matrix of the vector
-$\mathbf{O} - \mathbf{E} \eqdef (O_1 - E_1, \ldots, O_G - E_G)'$
-is nontrivial because the scores are [linearly dependent](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-linearly-independent)
-($\sumto{g}{G} (O_g - E_g) = 0$).
-The statistic takes the matrix-quadratic
-form
+$$
+\vD = \tp{\paren{O_1 - E_1, \lds, O_G - E_G}} % <!-- check-macro-expansions: allow: a gap between two counts -->
+$$ {#eq-logrank-score-vector}
+
+According to @prp-logrank-scores-sum, the scores add up to zero,
+so they are not [linearly independent](@lads:def-linearly-independent).
+Let $\eSigma$ be the [estimated](@sds:def-estimate) [variance--covariance matrix](@pds:def-cov-vec-x) of $\vD$,
+and let $\eSigma^{-}$ be a [generalized inverse](@lads:def-generalized-inverse) of $\eSigma$,
+for which any $G - 1$ of its rows and columns are enough. <!-- check-term-links: allow: rows and columns of the matrix, already linked -->
+The [statistic](@sds:def-statistic) is a [quadratic form](@lads:def-quadratic-form),
+and approximately has a [chi-squared distribution](@sds:def-chi-square-dist) under $H_0$
+[@kleinbaum2012survival, pp. 71--72]:
 
 $$
 \chi^2_{\text{LR}}
-\;=\; (\mathbf{O} - \mathbf{E})'\,\widehat{\Sigma}^{-}\,(\mathbf{O} - \mathbf{E})
-\;\stackrel{H_0}{\sim}\; \chi^2_{G - 1}
-$$
-
-where $\widehat\Sigma$ is the estimated variance--covariance matrix of
-$\mathbf{O} - \mathbf{E}$ and $\widehat\Sigma^{-}$ is a generalized
-inverse (any $G - 1$ of the rows/columns suffice, since the scores sum
-to zero).
-
-[@kleinbaum2012survival, pp. 71--72 and Chapter 2 Appendix for the matrix
-formula]
+= \dims{\tp{\vD}}{1 \times G} \; \dims{\eSigma^{-}}{G \times G} \; \dims{\vD}{G \times 1}
+\stackrel{H_0}{\dsim} \chi^2_{G - 1}
+$$ {#eq-logrank-stat-multigroup}
 
 ::: notes
 In practice we don't compute this by hand --- every standard survival
 package (`survival::survdiff` in R, `sts test` in Stata, `LIFETEST` in
 SAS) returns the exact log-rank statistic.
+Kleinbaum and Klein give the [matrix](@lads:def-matrix) [formula](@mcs:def-expression) in the appendix to their Chapter 2 [@kleinbaum2012survival, p. 71].
 :::
 
 {{< slidebreak >}}

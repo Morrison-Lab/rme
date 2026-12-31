@@ -1,0 +1,48 @@
+:::{#exm-logrank-score}
+#### Observed and expected failures of four participants
+
+<!-- no-figure: the table lists the data for all four participants, and the rest is arithmetic -->
+
+Group 1 has two participants, with events at times 1 and 2.
+Group 2 has two participants, one with an event at time 3
+and one censored at time 4.
+The distinct failure times in the pooled data are
+$t_1 = 1$, $t_2 = 2$, and $t_3 = 3$,
+with the counts (@sec-logrank-notation)
+in @tbl-logrank-hand.
+
+:::{#tbl-logrank-hand}
+
+| $i$ | $t_i$ | $r_{1i}$ | $r_{2i}$ | $r_i$ | $d_{1i}$ | $d_i$ |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 2 | 2 | 4 | 1 | 1 |
+| 2 | 2 | 1 | 2 | 3 | 1 | 1 |
+| 3 | 3 | 0 | 2 | 2 | 0 | 1 |
+
+[Numbers at risk](#def-number-at-risk) and [numbers of failures](@sds:def-count) for four participants in two groups.
+:::
+
+Group 1 had two failures,
+so $O_1 = 2$.
+Its [expected number of failures](#def-logrank-expected), according to @eq-logrank-expected-share, is:
+
+$$
+\ba
+E_1
+&= \sumto{\iobs}{3} \frac{r_{1\iobs}}{r_\iobs} \cd d_\iobs
+&& \text{(sum of the expected counts over failure times)}
+\\
+&= \frac{2}{4} \cdot 1 + \frac{1}{3} \cdot 1 + \frac{0}{2} \cdot 1
+&& \text{(substitute the counts)}
+\\
+&= \frac{1}{2} + \frac{1}{3} + 0
+&& \text{(arithmetic)}
+\\
+&= \frac{5}{6}
+&& \text{(common denominator 6)}
+\ea
+$$ {#eq-logrank-hand-expected}
+
+The [observed minus expected score](#def-logrank-score) of group 1 is $2 - 5/6 = 7/6$:
+group 1 had more failures than [expected](@pds:def-expectation) under the [null hypothesis](@sds:def-null-hypothesis).
+:::

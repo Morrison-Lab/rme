@@ -1,0 +1,24 @@
+:::{#exm-logrank-scores-sum}
+#### The score of the second group
+
+<!-- no-figure: the example computes one number from two others -->
+
+In @exm-logrank-score, group 2 had one failure, at time 3.
+Its [expected number of failures](#def-logrank-expected) is:
+
+$$
+\ba
+E_2
+&= \frac{2}{4} \cd 1 + \frac{2}{3} \cd 1 + \frac{2}{2} \cd 1
+&& \text{(substitute the counts)}
+\\
+&= \frac{13}{6}
+&& \text{(common denominator 6)}
+\ea
+$$ {#eq-logrank-hand-expected-2}
+
+Its [observed minus expected score](#def-logrank-score) is $1 - 13/6 = -7/6$.
+The score of group 1 is $7/6$,
+and the two scores add up to zero,
+as @prp-logrank-scores-sum says.
+:::
