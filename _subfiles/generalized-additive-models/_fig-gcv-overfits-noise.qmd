@@ -8,13 +8,14 @@
 #|   The curve from GCV rises and falls many times.
 #|   The line from REML is nearly flat, close to the true horizontal line at zero.
 worst_set <- which.max(edf_gcv)
+estimated_curves <- c("GCV", "REML")
 worst_curves <- noise_sets[[worst_set]] |>
   dplyr::mutate(
     GCV = fitted(fits_gcv[[worst_set]]),
     REML = fitted(fits_reml[[worst_set]])
   ) |>
   tidyr::pivot_longer(
-    cols = c("GCV", "REML"),
+    cols = dplyr::all_of(estimated_curves),
     names_to = "method",
     values_to = "curve"
   )
@@ -39,8 +40,8 @@ ggplot2::ggplot(worst_curves) +
   )
 ```
 
-The simulated data set in which GCV chooses the largest EDF,
-with the curves from GCV and REML.
+The simulated [data set](@sds:def-data-set) in which [GCV](@lds:def-gcv) chooses the largest EDF,
+with the curves from GCV and [REML](@lds:def-reml).
 The dotted line is the true mean, 0.
 
 ::::

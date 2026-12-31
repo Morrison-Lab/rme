@@ -145,7 +145,7 @@ so the fit is close to that of a smoothing spline.
 This chapter calls both of them smoothing splines.
 
 For routine work, we recommend smoothing splines from `mgcv::s()`,
-with the smoothness chosen by REML.
+with the smoothness chosen by [REML](@lds:def-reml).
 Then we do not have to choose the number of knots,
 and the model summary reports the [effective degrees of freedom](#def-effective-degrees-of-freedom) of each smooth.
 

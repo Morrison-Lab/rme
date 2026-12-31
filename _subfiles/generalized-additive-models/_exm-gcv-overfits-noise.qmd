@@ -1,10 +1,10 @@
 :::::{#exm-gcv-overfits-noise}
 #### In simulated noise, GCV sometimes chooses a wiggly curve and REML rarely does
 
-We [simulate](@sds:def-simulation-study) 300 data sets of 100 [observations](@sds:def-observation) each,
+We [simulate](@sds:def-simulation-study) 300 [data sets](@sds:def-data-set) of 100 [observations](@sds:def-observation) each,
 where the [outcome](#def-outcome) does not depend on the [predictor](#def-predictors) $\predvar$ at all.
-We fit a smooth to each one with GCV and with REML,
-and compute the proportion of the fits with more than 4 [effective degrees of freedom](#def-effective-degrees-of-freedom) (EDF):
+We fit a smooth to each one with [GCV](@lds:def-gcv) and with [REML](@lds:def-reml),
+and compute the [proportion](@mds:def-proportion) of the fits with more than 4 [effective degrees of freedom](#def-effective-degrees-of-freedom) (EDF):
 
 ```{r}
 #| label: gcv-overfits-noise
@@ -12,10 +12,11 @@ and compute the proportion of the fits with more than 4 [effective degrees of fr
 n_noise_sets <- 300
 x_noise <- seq(0, 1, length.out = 100)
 set.seed(1)
-noise_sets <- purrr::map(
-  seq_len(n_noise_sets),
-  \(i) tibble::tibble(x = x_noise, y = rnorm(100))
-)
+simulate_noise <- function(set_number) {
+  y_noise <- rnorm(100)
+  tibble::tibble(x = x_noise, y = y_noise)
+}
+noise_sets <- purrr::map(1:n_noise_sets, simulate_noise)
 
 fit_noise <- function(noise_set, method) {
   mgcv::gam(y ~ s(x), data = noise_set, method = method)
@@ -28,9 +29,9 @@ fits_reml <- purrr::map(noise_sets, fit_noise, method = "REML")
 edf_gcv <- purrr::map_dbl(fits_gcv, smooth_edf_noise)
 edf_reml <- purrr::map_dbl(fits_reml, smooth_edf_noise)
 
-wiggly_gcv <- edf_gcv > 4
-wiggly_reml <- edf_reml > 4
-share_wiggly <- c(GCV = mean(wiggly_gcv), REML = mean(wiggly_reml))
+share_above_4 <- function(edf) mean(edf > 4)
+share_wiggly <- list(GCV = edf_gcv, REML = edf_reml) |>
+  purrr::map_dbl(share_above_4)
 round(share_wiggly, 3)
 ```
 
@@ -45,7 +46,7 @@ stopifnot(
 The true curve is a horizontal line, so an EDF of 1 or less is enough.
 GCV went above 4 in `r round(100 * share_wiggly[["GCV"]])`% of the data sets,
 and REML in `r round(100 * share_wiggly[["REML"]])`%.
-@fig-gcv-overfits-noise shows the data set in which GCV overfits most.
+@fig-gcv-overfits-noise shows the data set in which GCV [overfits](#def-overfitting) most.
 
 {{< include _subfiles/generalized-additive-models/_fig-gcv-overfits-noise.qmd >}}
 
