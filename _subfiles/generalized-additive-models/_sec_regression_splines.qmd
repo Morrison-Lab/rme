@@ -98,8 +98,8 @@ R's `splines::bs()` returns a [B-spline basis](#def-b-spline-basis).
 
 ## Natural cubic splines
 
-Splines "can have high variance" at very small or very large values of the [predictor](#def-predictors) [@james2021islr2e, p. 298].
-Past the last observation, no [data](@sds:def-data-set) hold the [cubic](@mds:def-cubic-polynomial) pieces in place.
+[Splines](#def-spline) "can have high [variance](@pds:def-variance)" at very small or very large values of the [predictor](#def-predictors) [@james2021islr2e, p. 298].
+Past the last [observation](@sds:def-observation), no [data](@sds:def-data-set) hold the [cubic](@mds:def-cubic-polynomial) pieces in place.
 We can reduce this variance by requiring straight lines in the tails.
 
 {{< slidebreak >}}
