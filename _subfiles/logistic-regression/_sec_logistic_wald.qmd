@@ -1,7 +1,7 @@
 By [the central limit theorem for MLEs](@sds:thm-dist-mle),
 the [maximum likelihood estimates](@sds:def-mle) $\eb_k$ are approximately Gaussian
 for large sample sizes;
-see also the [table of Gaussian vs. MLE-based tests](https://morrison-lab.github.io/sds/intro-MLEs.html#tbl-gaussian-vs-mle-tests).
+see also the [table of Gaussian vs. MLE-based tests](@sds:tbl-gaussian-vs-mle-tests).
 
 #### Wald test statistic
 

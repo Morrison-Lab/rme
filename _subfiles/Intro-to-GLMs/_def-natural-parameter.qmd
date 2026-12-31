@@ -4,7 +4,7 @@
 <!-- local-definition-ok: names theta within this chapter's exponential dispersion family form (rme#1523) -->
 
 In an exponential dispersion family (@def-exponential-dispersion-family),
-the parameter $\theta$ is the **[natural parameter](https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter)**
+the parameter $\theta$ is the **[natural parameter](@sds:def-natural-parameter)**
 [@dobson4e, Chapter 3;
 @dunn2018generalized, Chapter 5;
 @wikipedia_natural_parameter].

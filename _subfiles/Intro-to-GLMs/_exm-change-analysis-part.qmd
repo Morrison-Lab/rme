@@ -8,7 +8,7 @@ and change one part at a time.
 
 If the [link function](#def-link-function) is $g$,
 then the dose
-that kills a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) $p$ of the beetles
+that kills a [proportion](@mds:def-proportion) $p$ of the beetles
 is $10^\predvar$ mg/L,
 where $\predvar$ solves $g(p) = \b_0 + \b_1 \predvar$:
 
@@ -76,22 +76,22 @@ half_doses <- sprintf("%.2f", half_doses) |> setNames(names(half_doses))
 
 ::: {#tbl-change-analysis-part tbl-colwidths="[30,45,25]"}
 
-| Part that we change | New choice | [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) dose (mg/L) |
+| Part that we change | New choice | [Estimated](@sds:def-estimate) dose (mg/L) |
 |:--------------------|:-----------|----------------------:|
 | none | (the original analysis) | `r half_doses[["original"]]` |
-| numerical implementation | [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization | `r half_doses[["cholesky"]]` |
+| numerical implementation | [Cholesky](@lads:thm-cholesky) factorization | `r half_doses[["cholesky"]]` |
 | computation | general-purpose optimizer, `optim()` | `r half_doses[["optim"]]` |
-| [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) | `r half_doses[["ls"]]` |
+| [estimation](@sds:def-estimator) framework | [least squares](@sds:def-ols) | `r half_doses[["ls"]]` |
 | [probability model](@sds:def-distribution-model) | [complementary log-log link](#def-cloglog-link) (@tbl-glm-links) | `r half_doses[["cloglog"]]` <!-- check-forward-crossrefs: allow: a preview; the link leads to the full account --> |
-| [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) | dose that kills 90% of the beetles | `r half_doses[["dose_90"]]` |
+| [estimand](@sds:def-estimand) | dose that kills 90% of the beetles | `r half_doses[["dose_90"]]` |
 
-[Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) lethal dose for the beetles after changing one part of the analysis
+[Estimated](@sds:def-estimate) lethal dose for the beetles after changing one part of the analysis
 
 :::
 
 In @tbl-change-analysis-part,
-changing how we compute the [maximum likelihood estimate](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle)
+changing how we compute the [maximum likelihood estimate](@sds:def-mle)
 does not change its first two decimal places.
-Changing the [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework or the [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) does.
-Changing the [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) answers a different question.
+Changing the [estimation](@sds:def-estimator) framework or the [probability model](@sds:def-distribution-model) does.
+Changing the [estimand](@sds:def-estimand) answers a different question.
 :::

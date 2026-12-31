@@ -1,11 +1,11 @@
 ::::{#rem-gamlss2}
 #### More distributions with `gamlss2`
 
-A [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model has a mean and a [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd),
+A [normal](@pds:def-normal) model has a mean and a [standard deviation](@pds:def-sd),
 but no parameter for skewness.
-In the WCGS [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set),
+In the WCGS [data](@sds:def-data-set),
 blood pressures among men of the same age are skewed to the right,
-so a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) with a skewness parameter could fit them better.
+so a [distribution](@pds:def-distribution) with a skewness parameter could fit them better.
 
 The [`gamlss2`](https://gamlss-dev.github.io/gamlss2/) package fits [distributional regression models](#def-distributional-regression) with many families,
 and it accepts every smooth term from `mgcv`.

@@ -1,4 +1,4 @@
-We can visualize the [bootstrap distribution](https://morrison-lab.github.io/sds/bootstrap.html#def-bootstrap-distribution)
+We can visualize the [bootstrap distribution](@sds:def-bootstrap-distribution)
 to assess the [sampling distribution](@sds:def-sampling-distribution)
 of our [estimate](@sds:def-estimate) (@fig-bootstrap-dist):
 

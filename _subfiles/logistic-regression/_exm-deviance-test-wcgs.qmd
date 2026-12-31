@@ -91,7 +91,7 @@ and the model has $p = `r p_gof`$ parameters,
 so the deviance statistic
 $D = `r round(deviance_gof, 2)`$
 has $q - p = `r q_gof - p_gof`$ degrees of freedom.
-The corresponding [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is
+The corresponding [p-value](@sds:def-p-value) is
 $p(\chi^2(`r q_gof - p_gof`) > `r round(deviance_gof, 2)`) = `r round(pval_deviance_gof, 3)`$,
 so the deviance test finds no significant evidence of lack of fit
 for this model.
