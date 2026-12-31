@@ -28,7 +28,7 @@ $$
 \\ &= \frac{\Prf{D, E, S} / \Prf{E, S}}{\Prf{\neg D, E, S} / \Prf{E, S}}
 \\ &\quad \text{(definition of conditional probability)}
 \\ &= \frac{\Prf{D, E, S}}{\Prf{\neg D, E, S}}
-\\ &\quad \text{(cancel } \Prf{E, S} \text{)}
+\\ &\quad \text{(multiply top and bottom by } \Prf{E, S} \text{)}
 \\ &= \frac{\Prf{D, E} \cd \condPr{S}{D, E}}{\Prf{\neg D, E} \cd \condPr{S}{\neg D, E}}
 \\ &\quad \text{(multiplication rule)}
 \\ &= \frac{\Prf{D, E}}{\Prf{\neg D, E}} \cd \frac{\condPr{S}{D, E}}{\condPr{S}{\neg D, E}}

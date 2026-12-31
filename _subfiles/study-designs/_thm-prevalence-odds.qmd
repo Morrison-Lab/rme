@@ -44,7 +44,7 @@ $$
 \\ &= \frac{M / N}{(N - M) / N}
 && \text{(proportions of the population)}
 \\ &= \frac{M}{N - M}
-&& \text{(cancel } N \text{)}
+&& \text{(multiply top and bottom by } N \text{)}
 \\ &= \lambda m
 && \text{(by the balance equation)}
 \ea

@@ -22,7 +22,7 @@ $$
 \\ &= \frac{\nobs \varpar}{\nobs^2} \paren{1 + (\nobs - 1) \smean{r}}
 \\ &\quad \text{(factor out } \nobs \varpar \text{)}
 \\ &= \frac{\varpar}{\nobs} \paren{1 + (\nobs - 1) \smean{r}}
-\\ &\quad \text{(cancel } \nobs \text{)}
+\\ &\quad \text{(} \nobs / \nobs^2 = 1 / \nobs \text{)}
 \ea
 $$ {#eq-correlated-mean-steps}
 
