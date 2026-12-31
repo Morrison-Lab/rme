@@ -34,15 +34,15 @@ $$
 \ba
 \xi(\eprob(\neg OC), \eprob(OC))
 &= \invp{\xi(\eprob(OC), \eprob(\neg OC)) + 1} - 1
-&& \text{(switched reference)}
+\\ &\quad \text{(switched reference)}
 \\ &\approx \invp{`r round(rrd_OC, 3)` + 1} - 1
-&& \text{(first estimate)}
+\\ &\quad \text{(first estimate)}
 \\ &= \inv{`r round(ref_rr, 3)`} - 1
-&& \text{(add)}
+\\ &\quad \text{(add)}
 \\ &\approx `r round(ref_rr_switched, 3)` - 1
-&& \text{(reciprocal)}
+\\ &\quad \text{(reciprocal)}
 \\ &= `r round(ref_rrd_switched, 3)`
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-exm-ref-rrd-check}
 

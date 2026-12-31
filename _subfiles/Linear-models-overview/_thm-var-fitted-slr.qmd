@@ -23,16 +23,16 @@ $$
 \ba
 \condVar{\emean(a)}{\mX}
 &= \condVar{\tprod{\vx}{\evb}}{\mX}
-&& \text{(definition of } \emean(a) \text{)}
+\\ &\quad \text{(definition of } \emean(a) \text{)}
 \\
 &= \qform{\Cov{\evb \given \mX}}{\vx}
-&& \text{(variance of a linear combination)}
+\\ &\quad \text{(variance of a linear combination)}
 \\
 &= \qform{\paren{\ss\inv{\stprod{\mX}}}}{\vx}
-&& \text{(covariance matrix of } \evb \text{)}
+\\ &\quad \text{(covariance matrix of } \evb \text{)}
 \\
 &= \ss\,\dims{\tp{\vx}}{1 \times 2}\dims{\inv{\stprod{\mX}}}{2 \times 2}\dims{\vx}{2 \times 1}
-&& \text{(move the scalar } \ss \text{ to the front)}
+\\ &\quad \text{(move the scalar } \ss \text{ to the front)}
 \ea
 $$ {#eq-var-fitted-slr-qform}
 

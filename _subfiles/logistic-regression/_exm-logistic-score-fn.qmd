@@ -12,16 +12,16 @@ $$
 \ba
 \scorev(\vb)
 &= \tprod{\mX}{\vnoise}
-&& \text{(logistic-model score function)}
+\\ &\quad \text{(logistic-model score function)}
 \\
 &= \ubf{\pmat{1 & 1 \\ 2 & 3}}{2 \times 2} \ubf{\pmat{1/2 \\ -1/2}}{2 \times 1}
-&& \text{(substitute the covariate vectors and the errors)}
+\\ &\quad \text{(substitute the covariate vectors and the errors)}
 \\
 &= \ubf{\pmat{1/2 - 1/2 \\ 1 - 3/2}}{2 \times 1}
-&& \text{(matrix-vector multiplication)}
+\\ &\quad \text{(matrix-vector multiplication)}
 \\
 &= \ubf{\pmat{0 \\ -1/2}}{2 \times 1}
-&& \text{(subtraction)}
+\\ &\quad \text{(subtraction)}
 \ea
 $$ {#eq-logistic-score-fn-exm}
 

@@ -37,13 +37,13 @@ $$
 \ba
 \deriv{\regcoef_j}\llik
 &= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \deriv{\regcoef_j}\mean_i
-&& \text{(differentiate } \outvar_i \logf{\mean_i} - \mean_i \text{ with respect to } \mean_i \text{)}
+\\ &\quad \text{(differentiate } \outvar_i \logf{\mean_i} - \mean_i \text{ with respect to } \mean_i \text{)}
 \\
 &= \sumto{i}{\nobs} \sb{\frac{\outvar_i}{\mean_i} - 1} \mean_i \predvar_{ij}
-&& \text{(substitute the derivative of the mean)}
+\\ &\quad \text{(substitute the derivative of the mean)}
 \\
 &= \sumto{i}{\nobs} (\outvar_i - \mean_i) \predvar_{ij}
-&& \text{(distribute } \mean_i \text{ over the parenthesis)}
+\\ &\quad \text{(distribute } \mean_i \text{ over the parenthesis)}
 \ea
 $$ {#eq-prac-glm-score-derivative}
 

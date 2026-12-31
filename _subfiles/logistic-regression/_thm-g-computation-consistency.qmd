@@ -50,19 +50,19 @@ $$
 \ba
 \abs{\eprobf{\trtvar, z_i} - \teal{\probf{\trtvar, z_i}}}
 &= \abs{\expitf{\tprod{\vx_{\trtvar, i}}{\evb}} - \expitf{\tprod{\vx_{\trtvar, i}}{\vb^*}}}
-&& \text{(both as expits)}
+\\ &\quad \text{(both as expits)}
 \\
 &\le \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\evb} - \tprod{\vx_{\trtvar, i}}{\vb^*}}
-&& \text{(mean value theorem)}
+\\ &\quad \text{(mean value theorem)}
 \\
 &= \tfrac{1}{4} \abs{\tprod{\vx_{\trtvar, i}}{\devof{\evb}{\vb^*}}}
-&& \text{(factor out)}
+\\ &\quad \text{(factor out)}
 \\
 &\le \tfrac{1}{4} \norm{\vx_{\trtvar, i}} \norm{\evb - \vb^*}
-&& \text{(Cauchy-Schwarz)}
+\\ &\quad \text{(Cauchy-Schwarz)}
 \\
 &\le \tfrac{B}{4} \norm{\evb - \vb^*}
-&& \text{(bounded predictors)}
+\\ &\quad \text{(bounded predictors)}
 \ea
 $$ {#eq-g-computation-bound}
 

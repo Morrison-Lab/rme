@@ -13,23 +13,23 @@ $$
 \ba
 \text{observed: } \quad \obsprob{\trtvar}
 &= \condPr{\Outvar = 1}{\red{\Trtvar = \trtvar}}
-&& \text{(definition)}
+\\ &\quad \text{(definition)}
 \\
 &= \condE{\teal{\probf{\trtvar, Z}}}{\red{\Trtvar = \trtvar}}
-&& \text{(observed marginal risk theorem)}
+\\ &\quad \text{(observed marginal risk theorem)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\condp{z}{\trtvar}}\, dz
-&& \text{(expectation of a function of } Z \text{)}
+\\ &\quad \text{(expectation of a function of } Z \text{)}
 \\
 \text{causal: } \quad \potprob{\trtvar}
 &= \Prf{\red{\Outvar^{\trtvar}} = 1}
-&& \text{(definition)}
+\\ &\quad \text{(definition)}
 \\
 &= \E{\teal{\probf{\trtvar, Z}}}
-&& \text{(causal marginal risk theorem)}
+\\ &\quad \text{(causal marginal risk theorem)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\pf{z}}\, dz
-&& \text{(expectation of a function of } Z \text{)}
+\\ &\quad \text{(expectation of a function of } Z \text{)}
 \ea
 $$ {#eq-observed-vs-causal-marginal-risk}
 

@@ -22,16 +22,16 @@ and by @thm-pois-deviance-residual its deviance residual is
 $$
 \ba
 d_\iobs
-&= \signt(5 - 2.5) \sqrt{2\sb{5 \logf{\frac{5}{2.5}} - (5 - 2.5)}}
-&& \text{(deviance residual formula)} \\
+&= \signt(5 - 2.5) \sqrt{2\sb{5 \logf{\frac{5}{2.5}} - (5 - 2.5)}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+\\ &\quad \text{(deviance residual formula)} \\
 &= \sqrt{2\sb{5 \logf{2} - 2.5}}
-&& \text{(} \signt(2.5) = 1 \text{; simplify)} \\
+\\ &\quad \text{(the sign of a positive number is 1; simplify)} \\
 &\approx \sqrt{2\sb{3.466 - 2.5}}
-&& \text{(} 5 \logf{2} \approx 3.466 \text{)} \\
+\\ &\quad \text{(} 5 \logf{2} \approx 3.466 \text{)} \\
 &= \sqrt{1.931}
-&& \text{(subtract and double)} \\
+\\ &\quad \text{(subtract and double)} \\
 &\approx 1.390
-&& \text{(square root)}
+\\ &\quad \text{(square root)}
 \ea
 $$ {#eq-exm-pois-deviance-residual}
 
@@ -42,12 +42,12 @@ and deviance residual
 $$
 \ba
 d_\iobs
-&= \signt(0 - 2.5) \sqrt{2\sb{0 - (0 - 2.5)}}
-&& \text{(deviance residual formula with } \outvar_\iobs = 0 \text{)} \\
+&= \signt(0 - 2.5) \sqrt{2\sb{0 - (0 - 2.5)}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+\\ &\quad \text{(deviance residual formula with } \outvar_\iobs = 0 \text{)} \\
 &= -\sqrt{5}
-&& \text{(} \signt(-2.5) = -1 \text{; simplify)} \\
+\\ &\quad \text{(the sign of a negative number is } {-1} \text{; simplify)} \\
 &\approx -2.236
-&& \text{(square root)}
+\\ &\quad \text{(square root)}
 \ea
 $$ {#eq-exm-pois-deviance-residual-zero}
 

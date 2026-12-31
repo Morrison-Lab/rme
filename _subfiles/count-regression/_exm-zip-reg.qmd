@@ -11,13 +11,13 @@ $$
 \ba
 \condPr{\Outvar = 0}{\vX = \vx, T = t}
 &= \probs + (1 - \probs) \expf{-\mean_0}
-&& \text{(zero-inflated PMF at 0)} \\
+\\ &\quad \text{(zero-inflated PMF at 0)} \\
 &= 0.3 + 0.7 \expf{-2}
-&& \text{(substitute)} \\
+\\ &\quad \text{(substitute)} \\
 &\approx 0.3 + 0.7 \cdot 0.135
-&& \text{(} \expf{-2} \approx 0.135 \text{)} \\
+\\ &\quad \text{(} \expf{-2} \approx 0.135 \text{)} \\
 &\approx 0.395
-&& \text{(multiply and add)}
+\\ &\quad \text{(multiply and add)}
 \ea
 $$ {#eq-zip-reg-pmf-example}
 

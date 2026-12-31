@@ -87,13 +87,13 @@ $$
 \ba
 \lrstat
 &\eqdef 2\devof{\llik_{\text{full}}(\eth_{\text{full}})}{\llik_{\text{red}}(\eth_{\text{red}})}
-&& \text{(definition of the LRT statistic)}
+\\ &\quad \text{(definition of the LRT statistic)}
 \\ &= 2 \times (`r round(llik_full_chd, 2)` - (`r round(llik_red_chd, 2)`))
-&& \text{(substituting the two maximized log-likelihoods)}
+\\ &\quad \text{(substituting the two maximized log-likelihoods)}
 \\ &= 2 \times `r round(llik_full_chd - llik_red_chd, 2)`
-&& \text{(subtraction)}
+\\ &\quad \text{(subtraction)}
 \\ &= `r round(lambda_chd, 2)`
-&& \text{(multiplication)}
+\\ &\quad \text{(multiplication)}
 \ea
 $$ {#eq-lrt-wcgs}
 

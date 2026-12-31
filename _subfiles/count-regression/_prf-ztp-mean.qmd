@@ -7,11 +7,11 @@ $$
 \ba
 \Ef{W}
 &= \condE{W}{W > 0} \, \Prf{W > 0} + \condE{W}{W = 0} \, \Prf{W = 0}
-&& \text{(total expectation)} \\
+\\ &\quad \text{(total expectation)} \\
 &= \condE{W}{W > 0} \, \Prf{W > 0} + 0 \cdot \Prf{W = 0}
-&& \text{(} W = 0 \text{)} \\
+\\ &\quad \text{(} W = 0 \text{)} \\
 &= \condE{W}{W > 0} \, \Prf{W > 0}
-&& \text{(drop the zero)}
+\\ &\quad \text{(drop the zero)}
 \ea
 $$ {#eq-ztp-mean-proof-total}
 
