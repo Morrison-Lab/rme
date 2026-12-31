@@ -1,0 +1,35 @@
+:::{#tbl-finite-imputations}
+
+```{r}
+#| label: finite-imputations
+#| code-fold: true
+ldl_within <- mean(completed_ses^2)
+ldl_between <- var(completed_means)
+ldl_limit_se <- sqrt(ldl_within + ldl_between)
+finite_imputations <- tibble::tribble(
+  ~shown, ~imputations,
+  "2", 2,
+  "5", 5,
+  "20", 20,
+  "100", 100,
+  "infinitely many", Inf
+) |>
+  dplyr::mutate(
+    added = ldl_between / imputations,
+    se = sqrt(ldl_within + ldl_between + added),
+    excess = se / ldl_limit_se - 1
+  )
+twenty_se <- finite_imputations$se[finite_imputations$imputations == 20]
+stopifnot(abs(twenty_se - ldl_pooled[["se"]]) < 1e-8)
+extra_two <- finite_imputations$excess[finite_imputations$imputations == 2]
+extra_twenty <- finite_imputations$excess[finite_imputations$imputations == 20]
+finite_columns <- c("Imputations", "$B / M$", "Standard error")
+finite_imputations |>
+  dplyr::select(shown, added, se) |>
+  knitr::kable(digits = 3, col.names = finite_columns, align = "lrr")
+```
+
+Part of the [total variance](#def-pooled-total-variance) that comes from the number of [imputations](#def-imputation),
+and the [estimated standard error](@sds:def-estimated-standard-error) of mean year 1 LDL (mg/dL).
+
+:::
