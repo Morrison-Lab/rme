@@ -1,0 +1,13 @@
+:::{#rem-interaction-main-coefficient}
+#### In a model with an interaction term, a covariate's own coefficient is its slope where the other covariate is 0
+
+@thm-interaction-slope shows that a [covariate](#def-predictors)'s own [coefficient](#def-linear-predictor) is its [slope](@mds:def-slope) where the other covariate is 0.
+That value may be impossible.
+In @exm-interaction-numeric-wcgs,
+the coefficient of cigarettes per day is `r round(bp_coefs[["ncigs"]], 2)`,
+which is the slope for men with a BMI of 0.
+Subtracting the [sample mean](@sds:def-sample-mean) from each covariate helps only in part:
+each coefficient is then the slope where "the value of other [predictor](#def-predictors) is at its sample mean"
+[@vittinghoff2e, p. 108].
+
+:::

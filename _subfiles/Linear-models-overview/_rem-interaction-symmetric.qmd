@@ -1,0 +1,7 @@
+:::{#rem-interaction-symmetric}
+#### An interaction works in both directions
+
+If the [slope](@mds:def-slope) of birthweight with respect to age differs by sex,
+then the [difference in](@mds:def-signed-difference) [mean](@pds:def-expectation) birthweight between the sexes differs by age.
+In @fig-bw-interaction, the vertical gaps between the lines are narrower at some ages than at others.
+:::

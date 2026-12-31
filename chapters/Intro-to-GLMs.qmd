@@ -267,6 +267,22 @@ What is the general structure of a generalized linear model?
 
 {{< include _subfiles/Intro-to-GLMs/_exm-interaction-mean-scale.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_thm-interaction-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_exm-interaction-numeric-wcgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-interaction-main-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Intro-to-GLMs/_rem-interaction-product-shape.qmd >}}
+
 # Why link functions? {#sec-why-link}
 
 {{< include _subfiles/Intro-to-GLMs/_sec_link_motivation.qmd >}}
