@@ -143,9 +143,8 @@ $\dprod{\vd}{\vOutvar}$ and the generalized least squares estimator are [uncorre
 Finally, we compare the two [variances](@pds:def-variance).
 The vector $\vw$ is the [sum](@mds:def-summation) of $\va$ and $\vd$, by the definition of $\vd$.
 The outcomes have the same [covariance matrix](@pds:def-cov-vec-x) as the [errors](@pds:def-deviation-pop-mean).
-Two lines of the next display,
-the first line and the sixth line,
-use @pds:thm-var-lincom:
+Two lines of the next display use @pds:thm-var-lincom,
+as their reasons say:
 
 $$
 \ba
