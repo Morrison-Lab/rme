@@ -25,7 +25,8 @@ $$
 $$ {#eq-pois-two-group-oinf}
 
 Here $\emean_{\cdot k}$ is the [total](@mds:def-summation) [fitted](@sds:def-fitted-model) [count](@sds:def-count) of group $k$.
-It equals the group's [observed](@pds:def-realization) count $D_k$:
+It equals the group's [observed](@pds:def-realization) count $D_k$,
+because the fitted [rate](@mds:def-rate) is the crude rate $D_k / T_k$ according to @thm-pois-two-group-mle:
 
 $$
 \ba
@@ -43,7 +44,7 @@ $$
 \ea
 $$ {#eq-pois-two-group-fitted-count}
 
-The [information matrix](@sds:def-oinf) in terms of the [event](@pds:def-event) counts is:
+The [observed information matrix](@sds:def-oinf) in terms of the [event](@pds:def-event) counts is:
 
 $$
 \dims{\oinff{\evb}}{2 \times 2}
@@ -113,7 +114,9 @@ $$
 &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
 && \text{(split the fraction)} \\
 &= \frac{1}{D_1} + \frac{1}{D_0}
-&& \text{(simplify each fraction)}
+&& \text{(simplify each fraction)} \\
+&= \frac{1}{D_0} + \frac{1}{D_1}
+&& \text{(swap the two terms)}
 \ea
 $$ {#eq-pois-two-group-var}
 
