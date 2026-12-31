@@ -37,11 +37,11 @@ $$
 \ba
 \lincomp(1,a) - \lincomp(0,a)
 &= \paren{\b_0 + \b_M \cdot 1 + \b_A a} - \paren{\b_0 + \b_M \cdot 0 + \b_A a}
-&& \text{(the model)}
+\\ &\quad \text{(the model)}
 \\ &= \paren{\b_0 + \b_M + \b_A a} - \paren{\b_0 + \b_A a}
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\ &= \b_M
-&& \text{(subtract the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-exm-interp-sex}
 
