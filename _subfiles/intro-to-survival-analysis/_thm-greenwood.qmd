@@ -14,7 +14,7 @@ Then in large [samples](@sds:def-sample),
 the [variance](@pds:def-variance) of the [Kaplan-Meier estimator](#def-KM-estimator) $\esurv(t)$ is [estimated](@sds:def-estimate) by the squared [estimate](@sds:def-estimate) times a [sum](@mds:def-summation) over the event times up to $t$:
 
 $$
-\varhf{\esurv(t)} = \esurv(t)^2\sum_{t_i \le t}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
+\varhf{\esurv(t)} = \esurv(t)^2\sumover{t_i \le t}\frac{d_i}{r_i(r_i-d_i)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 $$ {#eq-var-est-surv}
 
 [@klein2003survival, Section 4.2, eq. (4.2.2)]
@@ -59,7 +59,7 @@ $$
 &= \prodover{t_i \le t} \paren{1+\frac{\est{\cs}_i-\cs_i}{\cs_i}}
 \\ &\quad \text{(the estimate is } \cs_i \text{ plus its deviation from } \cs_i \text{)}
 \\
-&\approx 1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}
+&\approx 1+\sumover{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}
 \\ &\quad \text{(drop products of two or more deviations)}
 \ea
 $$ {#eq-km-ratio-approx}
@@ -71,25 +71,25 @@ The [variance](@pds:def-variance) of the ratio, $\Varf{\esurv(t)/\surv(t)}$, is 
 $$
 \ba
 \Varf{\frac{\esurv(t)}{\surv(t)}}
-&\approx \Varf{1+\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
+&\approx \Varf{1+\sumover{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
 \\ &\quad \text{(approximation of the ratio)}
 \\
-&= \Varf{\sum_{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
+&= \Varf{\sumover{t_i \le t} \frac{\est{\cs}_i-\cs_i}{\cs_i}}
 \\ &\quad \text{(adding a constant does not change a variance)}
 \\
-&= \sum_{t_i \le t} \Varf{\frac{\est{\cs}_i-\cs_i}{\cs_i}}
+&= \sumover{t_i \le t} \Varf{\frac{\est{\cs}_i-\cs_i}{\cs_i}}
 \\ &\quad \text{(independence)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i-\cs_i}
+&= \sumover{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i-\cs_i}
 \\ &\quad \text{(variance of a constant times a variable)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i}
+&= \sumover{t_i \le t} \frac{1}{\cs_i^2}\Varf{\est{\cs}_i}
 \\ &\quad \text{(subtracting a constant does not change a variance)}
 \\
-&= \sum_{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
+&= \sumover{t_i \le t} \frac{1}{\cs_i^2}\frac{\cs_i(1-\cs_i)}{r_i}
 \\ &\quad \text{(variance of } \est{\cs}_i \text{)}
 \\
-&= \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+&= \sumover{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
 \\ &\quad \text{(divide top and bottom by } \cs_i \text{)}
 \ea
 $$ {#eq-var-km-ratio}
@@ -106,7 +106,7 @@ $$
 &= \surv(t)^2\, \Varf{\frac{\esurv(t)}{\surv(t)}}
 \\ &\quad \text{(variance of a constant times a variable)}
 \\
-&\approx \surv(t)^2 \sum_{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
+&\approx \surv(t)^2 \sumover{t_i \le t} \frac{1-\cs_i}{\cs_i r_i}
 \\ &\quad \text{(variance of the ratio)}
 \ea
 $$ {#eq-var-km-approx}

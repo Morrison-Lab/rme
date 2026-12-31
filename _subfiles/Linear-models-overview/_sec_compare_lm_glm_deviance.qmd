@@ -182,7 +182,7 @@ so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$
 \RSS_{\mathrm{sat}}
-= \sumto{k}{q} \sum_{i: \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
+= \sumto{k}{q} \sumover{i:\, \vx_i = \vx_k} \sqf{\outvar_i - \outbar_k}
 $$ {#eq-within-pattern-rss}
 
 This within-group residual sum of squares is nonzero whenever any covariate pattern has replicates with

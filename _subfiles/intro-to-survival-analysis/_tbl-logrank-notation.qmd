@@ -4,8 +4,8 @@
 |---|---|
 | $d_{gi}$ | number of failures in group $g$ at time $t_i$ |
 | $r_{gi}$ | [number at risk](#def-number-at-risk) in group $g$ just before time $t_i$ |
-| $d_i = \sum_{g=1}^{G} d_{gi}$ | total failures at $t_i$ (pooled across groups) |
-| $r_i = \sum_{g=1}^{G} r_{gi}$ | total at risk at $t_i$ (pooled across groups) |
+| $d_i = \sumto{g}{\ngroups} d_{gi}$ | [total](@mds:def-summation) failures at $t_i$ (pooled across groups) |
+| $r_i = \sumto{g}{\ngroups} r_{gi}$ | total [at risk](#def-number-at-risk) at $t_i$ (pooled across groups) |
 
 [Counts](@sds:def-count) at each ordered failure time $t_i$, by group and in total.
 

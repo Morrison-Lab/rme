@@ -50,19 +50,19 @@ Each [sum](@mds:def-summation) runs over the failure times $t_i$ that meet the c
 $$
 \ba
 \score^*_{(-j)}(\evb)
-&= \sum_{i : (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}^{(-j)}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+&= \sumover{i:\, (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}^{(-j)}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 \\ &\quad \text{(partial score without } j \text{)}
 \\
-&\approx \sum_{i : (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
-+ \sum_{i : (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
+&\approx \sumover{i:\, (i) \ne j} \devof{\vx_{(i)}}{\samplemean{\vx}{i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
++ \sumover{i:\, (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
 \\ &\quad \text{(change in the means)}
 \\
 &= \score^*(\evb) - \delta_j \devof{\vx_j}{\samplemean{\vx}{i(j)}}
-+ \sum_{i : (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
++ \sumover{i:\, (i) \ne j, \, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
 \\ &\quad \text{(the full score also has } j \text{'s own term)}
 \\
 &\approx \score^*(\evb) - \delta_j \devof{\vx_j}{\samplemean{\vx}{i(j)}}
-+ \sum_{i : t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
++ \sumover{i:\, t_i \le \Outvar_j} \frac{\ehazfactorf{\vx_j}}{\est{S}_i} \devof{\vx_j}{\samplemean{\vx}{i}}
 \\ &\quad \text{(one more term with a small share)}
 \\
 &= \score^*(\evb) - \vec{r}^U_j

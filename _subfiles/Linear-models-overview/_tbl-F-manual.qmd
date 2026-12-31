@@ -16,8 +16,8 @@ p_val  <- pf(F_stat, df1 = q, df2 = n - p2, lower.tail = FALSE)
 
 tibble::tribble(
   ~Quantity, ~Value,
-  "$\\text{RSS}_0$", rss0,
-  "$\\text{RSS}_1$", rss1,
+  "$\\RSS_0$", rss0,
+  "$\\RSS_1$", rss1,
   "$q$", q,
   "$s^2$", s2,
   "$F$", F_stat,
