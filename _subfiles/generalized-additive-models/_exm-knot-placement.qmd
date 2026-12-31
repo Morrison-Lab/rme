@@ -1,0 +1,47 @@
+::::{#exm-knot-placement}
+#### Quantile knots in the WCGS data follow the ages of the men
+
+<!-- no-figure: the table compares two ways to place the same three knots -->
+<!-- check-example-placement: allow: the example illustrates the list of choices before it, which is advice and not a definition -->
+
+A [natural cubic spline](#def-natural-cubic-spline) with `df = 4` has three inner [knots](#def-knot).
+We compare the knots that `ns()` chooses with three equally spaced ones,
+and [count](@sds:def-count) the men in each of the four pieces:
+
+```{r}
+#| label: knot-placement
+#| code-fold: show
+quantile_knots <- splines::ns(wcgs$age, df = 4) |>
+  attr("knots") |>
+  as.numeric()
+age_range <- range(wcgs$age)
+all_equal_knots <- seq(age_range[1], age_range[2], length.out = 5)
+equal_knots <- all_equal_knots[2:4]
+
+count_men_per_piece <- function(inner_knots) {
+  knots_passed <- findInterval(wcgs$age, inner_knots)
+  table(piece = knots_passed + 1)
+}
+quantile_knots
+count_men_per_piece(quantile_knots)
+equal_knots
+count_men_per_piece(equal_knots)
+```
+
+```{r}
+#| include: false
+men_quantile <- count_men_per_piece(quantile_knots)
+men_equal <- count_men_per_piece(equal_knots)
+quantile_range <- range(men_quantile)
+equal_range <- range(men_equal)
+quantile_imbalance <- quantile_range[2] / quantile_range[1]
+equal_imbalance <- equal_range[2] / equal_range[1]
+stopifnot(
+  "the text says that the counts are more even with quantile knots" =
+    quantile_imbalance < equal_imbalance
+)
+```
+
+- **[Quantile](@sds:def-sample-quantile) knots:** the largest piece has `r round(quantile_imbalance, 1)` times as many men as the smallest.
+- **Equally spaced knots:** the largest piece has `r round(equal_imbalance, 1)` times as many men as the smallest.
+::::
