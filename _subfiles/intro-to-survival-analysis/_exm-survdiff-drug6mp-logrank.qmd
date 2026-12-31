@@ -44,7 +44,7 @@ o_e <- data_v4 |>
 o_e
 
 ```
-Observed and [expected](#def-logrank-expected) [event counts](@sds:def-count) for the 6-MP [data](@sds:def-data-set), for the [log-rank test](#def-logrank-test).
+[Observed](@pds:def-realization) and [expected](#def-logrank-expected) [event counts](@sds:def-count) for the 6-MP [data](@sds:def-data-set), for the [log-rank test](#def-logrank-test).
 Each row is one exit time $t_i$ (`exit_time`). <!-- check-term-links: allow: a row of a data set, not of a matrix -->
 In group $g$, `n_at_risk_*` is the [number at risk](#def-number-at-risk) $r_{gi}$, and `n_events_*` is the [number of events](@sds:def-count) $d_{gi}$.
 Over both groups, `n_at_risk` is $r_i$, `n_events` is $d_i$, and `marginal_hazard` is the pooled [hazard](#def-hazard) $\ehaz_i = d_i / r_i$.
