@@ -48,9 +48,9 @@
     {
       "path": "anchor-landing.html",
       "source_path": "anchor-landing.html",
-      "commit": "4520162927a78dca41527432ab9559afb75bf2e8",
-      "sha256": "feea770a4864ff3bf477eb88200a0c95b318e841a817e6c9f94f3b944318a443",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4520162927a78dca41527432ab9559afb75bf2e8/anchor-landing.html",
+      "commit": "7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e",
+      "sha256": "b882508779c4ad2830cbd6abc27f559f87264db9743181dd22678a317842fe85",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7e0ac24b0ce8000f2b3c1b9fc0d8a720defd392e/anchor-landing.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
