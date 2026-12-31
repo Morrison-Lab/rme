@@ -19,7 +19,9 @@ mros_rates <- rmb::mros |>
   )
 ```
 
-The men in the Osteoporotic Fractures in Men (MrOS) study were followed for `r format(round(mros_rates$person_years), big.mark = ",")` [person-years](@mds:def-person-years) [@vittinghoff2e, p. 240].
+The data of the Osteoporotic Fractures in Men (MrOS) study record how long each man was followed,
+and whether a fracture or death without a fracture ended that time [@vittinghoff2e, p. 240].
+The men were followed for `r format(round(mros_rates$person_years), big.mark = ",")` [person-years](@mds:def-person-years) in all.
 In that time, `r mros_rates$n_fracture` men had a fracture,
 and `r mros_rates$n_death` men died without a fracture.
 If each [cause-specific hazard](#def-cause-specific-hazard) is constant,
