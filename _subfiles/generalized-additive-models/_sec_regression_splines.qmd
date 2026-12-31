@@ -43,10 +43,10 @@ so the knots are the only places where a constraint is needed.
 
 {{< include _subfiles/generalized-additive-models/_exm-spline.qmd >}}
 
-The most common choice in practice is $d = 3$ --- the
-[cubic spline](@lds:def-cubic-spline) --- because human eyes can't see discontinuities in third or
-higher derivatives, so a cubic spline already looks "smooth" to the
-viewer.
+The usual choice is $d = 3$, which gives a [cubic spline](@lds:def-cubic-spline).
+Cubic splines are popular
+because "most human eyes cannot detect the discontinuity at the knots" [@james2021islr2e, p. 297].
+That discontinuity is in the third [derivative](@mds:def-derivative).
 
 ## Truncated power basis
 
@@ -98,8 +98,9 @@ R's `splines::bs()` returns a [B-spline basis](#def-b-spline-basis).
 
 ## Natural cubic splines
 
-Cubic splines often **misbehave at the boundary**: with no data beyond the outermost knots, the cubic terms can swing wildly past the last observed $x$.
-Requiring straight lines in the tails prevents these swings.
+[Splines](#def-spline) "can have high [variance](@pds:def-variance)" at very small or very large values of the [predictor](#def-predictors) [@james2021islr2e, p. 298].
+Past the last [observation](@sds:def-observation), no [data](@sds:def-data-set) hold the [cubic](@mds:def-cubic-polynomial) pieces in place.
+We can reduce this variance by requiring straight lines in the tails.
 
 {{< slidebreak >}}
 
@@ -125,27 +126,34 @@ Between the outermost knots,
 the function is still a cubic spline.
 The constraints change the [least-squares](@sds:def-ols) fit there too,
 so the curve is not the same as the unconstrained one.
-Beyond the outermost knots,
-the straight line is almost always a better-behaved extrapolation than an unconstrained cubic.
+Because of the straight lines,
+"natural splines generally produce more stable [estimates](@sds:def-estimate) at the boundaries" [@james2021islr2e, p. 298],
+as @fig-natural-cubic-spline shows.
 
 R provides natural cubic splines via `splines::ns()`.
-For routine work, **natural cubic splines are the default recommendation** over unconstrained cubic splines.
+For routine work, we recommend natural cubic splines over unconstrained cubic splines,
+because of their smaller variance near the ends of the data.
 
 ## Knot placement
 
 A spline fit depends on three choices:
 
 1. **Number of knots** $K$.
-   More knots = more flexibility = more risk of overfitting.
-   Common practice: pick $K$ so that the resulting degrees of freedom is in the 4--8 range for most exposures, or tune $K$ by cross-validation.
+   More knots make the curve more flexible, and make [overfitting](#def-overfitting) more likely.
+   We can choose $K$ by [cross-validation](@sds:def-kfold) [@james2021islr2e, p. 299].
 2. **Location of knots** $\xi_1, \ldots, \xi_K$.
-   The standard recommendation is to place knots at **quantiles of the $X$ distribution** (e.g. for $K = 4$: at the 20th, 40th, 60th, 80th percentiles).
-   This quantile-based placement puts more knots where there's more data --- the exact opposite of what equally-spaced knots would do.
+   A common choice is to place the knots at equally spaced [sample quantiles](@sds:def-sample-quantile) [@james2021islr2e, p. 298].
+   For example, $K = 4$ knots go at the 20th, 40th, 60th, and 80th percentiles.
+   Then each piece holds about the same share of the [data](@sds:def-data-set).
+   Another option is to place more knots where the curve seems to change quickly.
 3. **Boundary handling** (cubic vs natural cubic).
 
-The `df` argument to `ns()` or `bs()` automates (1) and (2): R
-chooses knots at the appropriate sample quantiles to produce a basis
-of the requested dimension.
+By setting `df` in `ns()` or `bs()`, we choose the number of [basis functions](@lds:def-basis-function).
+R then computes the number of inner knots from it, and places them at [sample quantiles](@sds:def-sample-quantile).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-knot-placement.qmd >}}
 
 ## Regression splines in R
 
