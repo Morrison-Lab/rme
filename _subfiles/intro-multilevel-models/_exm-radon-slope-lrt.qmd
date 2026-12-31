@@ -1,7 +1,7 @@
 :::{#exm-radon-slope-lrt}
 #### The radon data do not show that the floor slopes vary by county
 
-<!-- no-figure: the example compares two fitted models by a test and two criteria, which are single numbers -->
+<!-- no-figure: the example compares two pairs of numbers, which its text shows -->
 
 To compare the models in @exm-radon-floor and @exm-varying-slope,
 `anova()` refits both by [maximum likelihood](@sds:def-mle)
@@ -22,15 +22,45 @@ radon_slope_df <- radon_slope_lrt[["Df"]][[2]]
 aic_rise <- diff(radon_slope_lrt$AIC)
 bic_rise <- diff(radon_slope_lrt$BIC)
 stopifnot(radon_slope_df == 2, aic_rise > 0, bic_rise > 0)
-c(p = radon_slope_p, aic_rise = aic_rise, bic_rise = bic_rise)
+
+# p-value that allows for the boundary
+radon_slope_statistic <- radon_slope_lrt[["Chisq"]][[2]]
+tail_one <- pchisq(radon_slope_statistic, df = 1, lower.tail = FALSE)
+tail_two <- pchisq(radon_slope_statistic, df = 2, lower.tail = FALSE)
+radon_slope_half_p <- (tail_one + tail_two) / 2
+stopifnot(radon_slope_half_p < radon_slope_p, radon_slope_half_p > 0.05)
+
+c(
+  statistic = radon_slope_statistic,
+  usual_p = radon_slope_p,
+  boundary_p = radon_slope_half_p,
+  aic_rise = aic_rise,
+  bic_rise = bic_rise
+)
 ```
 
 The [varying-intercept, varying-slope model](#def-varying-slope) adds two [parameters](@sds:def-population-parameter):
 the [variance](@pds:def-variance) of the [slopes](@mds:def-slope)
 and their [correlation](@pds:def-correlation) with the [intercept terms](@mds:def-intercept).
-The likelihood ratio test gives $p \approx `r sprintf("%.2f", radon_slope_p)`$.
+The [$\chi^2$ distribution](@sds:def-chi-square-dist) with 2 [degrees of freedom](@sds:def-chi-square-dist) gives the usual [p-value](@sds:def-p-value),
+`r sprintf("%.2f", radon_slope_p)`.
 The null value of the slope variance, zero, is on the boundary of the [parameter space](@sds:def-parameter-space),
-so this [$p$-value](@sds:def-p-value) is conservative <!-- check-term-links: allow: it describes a p-value that is too large, not a confidence interval -->
+which makes the usual p-value too large
 [@rocke2021epi204].
+
+According to @rem-boundary-lrt-large-sample,
+the [statistic](@sds:def-statistic) follows the $\chi^2$ distributions with 1 and 2 degrees of freedom,
+each with [probability](@pds:def-probability) $1/2$.
+Let $Q_1$ and $Q_2$ have these two distributions.
+The p-value for the [observed](@pds:def-realization) statistic $\lrstat$ is the [average](@lads:def-weighted-average) of their two tail probabilities:
+
+$$
+\frac{1}{2} \Prf{Q_1 > \lrstat} + \frac{1}{2} \Prf{Q_2 > \lrstat}
+$$ {#eq-radon-slope-boundary-p}
+
+For the observed statistic, `r sprintf("%.2f", radon_slope_statistic)`,
+the average is `r sprintf("%.2f", radon_slope_half_p)`.
+It is smaller than the usual p-value,
+but it is still too large to reject the [null hypothesis](@sds:def-null-hypothesis) at the 5% [level](@sds:def-significance-level).
 [AIC](@sds:def-aic) and [BIC](@sds:def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
 :::
