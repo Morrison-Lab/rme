@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 3:02:25 (UTC)
+Last modified: 2026-12-31: 3:49:38 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -182,7 +182,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **NOTE:**
 >
-> *Solution*. The number at risk $n_j$ is the number of subjects still under observation *just before* time $t_j$ — that is, everyone who has neither had the event nor been censored yet.
+> *Solution*. The [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) $n_j$ is the number of subjects still [under observation](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) *just before* time $t_j$ — that is, everyone who has neither had the event nor been censored yet.
 >
 > [Table 2.2](#tbl-midterm-2-risk-sets) tracks the cohort of 7.
 >
@@ -220,7 +220,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 > $$\hat{{\mathbb{H}}}(t) = \sum_{j: t_j \le t} \frac{d_j}{n_j} % <!-- check-macro-expansions: allow: d_j is a count of events, not a matrix entry -->
 > \tag{2.1}$$
 >
-> and then converts it to a survival estimate using $\mathbb{S}(t) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$:
+> and then converts it to a survival estimate using ${\mathbb{S}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t)\right\}\mathclose{}}$:
 >
 > $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}(t)\right\}\mathclose{}} \tag{2.2}$$
 >
@@ -232,9 +232,16 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > Contrast this with [Kaplan-Meier](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), which multiplies [conditional survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-kappa):
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{},
-> \qquad
-> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} = 1 - \tfrac{1}{7} = 0.857$$
+> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}} = \prod_{j: t_j \le t}\mathopen{}\left(1 - \frac{d_j}{n_j}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus an estimated hazard, not a deviation -->
+> \tag{2.4}$$
+>
+> At $t = 10$, the [Kaplan-Meier estimate](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) is:
+>
+> $$\begin{aligned}
+> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(10\right)\mathclose{}} &= 1 - \frac{1}{7}
+> \\ &= 0.857
+> \end{aligned}
+> \tag{2.5}$$
 >
 > The two [estimators](https://morrison-lab.github.io/sds/estimation.html#def-estimator) are close but **not** the same. For every $t$, ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(t\right)\mathclose{}} \ge {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(t\right)\mathclose{}}$. Reporting the same numbers for both, or reporting $\hat{{\mathbb{H}}}$ where $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}$ was asked for, loses credit.
 
@@ -244,15 +251,14 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **WARNING:**
 >
-> For $\hat S(17)$, looking at the row for $t = 18$ (the next event *after* 17), or interpolating between rows. Some answers gave only a verbal description (“it’s flat there”) without the numeric value.
+> For $\mathop{\hat{\mathbb{S}}}\nolimits(17)$, looking at the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for $t = 18$ (the next [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event) *after* 17), or interpolating between rows. Some answers gave only a verbal description (“it’s flat there”) without the numeric value.
 
 > **NOTE:**
 >
-> *Solution*. $\hat S(t)$ is a **right-continuous step function**: it only changes at observed event times and stays flat in between. To evaluate it at $t = 17$, find the **most recent event time at or before 17**, which is $t = 14$ (the subsequent $t = 15^+$ is a censoring, not an event, so the curve does not step there). So:
+> *Solution*. $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ is a right-continuous [step function](https://en.wikipedia.org/wiki/Step_function): it only changes at [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) and stays flat in between. To evaluate it at $t = 17$, find the **most recent event time at or before 17**, which is $t = 14$ (the subsequent $t = 15^+$ is a [censoring](../chapters/intro-to-survival-analysis.llms.md#def-right-censor), not an [event](../chapters/Intro-to-GLMs.llms.md#def-outcome-event), so the curve does not step there).
 >
-> $${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714,
-> \qquad
-> {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(17\right)\mathclose{}} = {\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734$$
+> - The [Kaplan-Meier estimate](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) at 17 months is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{KM}}\mathopen{}\left(14\right)\mathclose{}} = 0.714$.
+> - The [Nelson-Aalen estimate](../chapters/nonparametric-survival-analysis.llms.md#def-na-surv-est) at 17 months is ${\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}\mathopen{}\left(14\right)\mathclose{}} = 0.734$.
 >
 > Give the actual numbers, not just “it’s flat.”
 
@@ -262,13 +268,13 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **WARNING:**
 >
-> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat\lambda = \text{events} / \text{total follow-up}$, then ${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat\lambda$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
+> Estimating the median by fitting an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) model ($\hat{{\lambda}}= \text{events} / \text{total follow-up}$, then ${\mathop{\hat{\mathbb{E}}}\nolimits\mathopen{}\left[T\right]\mathclose{}} = 1/\hat{{\lambda}}$). That computes an exponential-model **mean**, not the nonparametric **median**, and answers a different question. A second error was reading the median off the wrong curve or the wrong row.
 
 > **NOTE:**
 >
 > *Solution*. The median survival time is the smallest $t$ at which the estimated survival curve drops to (or below) $0.5$:
 >
-> $$\hat t_{\text{median}} = \min\{t : \hat S(t) \le 0.5\}$$
+> $$\hat{t}_{\text{med}} = \min\mathopen{}\left\{t : \mathop{\hat{\mathbb{S}}}\nolimits(t) \le 0.5\right\}\mathclose{} \tag{2.6}$$
 >
 > Reading from [Table 2.1](#tbl-km-na):
 >
@@ -297,7 +303,7 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 
 > **NOTE:**
 >
-> *Solution*. A censored subject contributes to the **[risk-set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) denominators** ($n_j$) for every event time up to and including their censoring time, because we know they survived event-free until then. They **never** contribute to an event **numerator** ($d_j$), because no event was observed for them.
+> *Solution*. A [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) subject contributes to the [risk-set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) [**denominators**](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) ($n_j$) for every event time up to and including their censoring time, because we know they survived event-free until then. They **never** contribute to an event **numerator** ($d_j$), because no event was observed for them.
 >
 > In this example, subjects \#3 and \#4 (censored at $14^+$ and $15^+$) are counted in the number at risk at $t = 10$ and $t = 14$, which is why those denominators are 7 and 6. After their censoring times they drop out of all later risk sets. This mechanism is exactly what lets [Kaplan-Meier](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator) use partial information from censored subjects instead of discarding them.
 
@@ -319,13 +325,16 @@ Here is the full table that everyone was trying to reproduce; we will refer back
 >
 > Table 3.1: [Cox proportional hazards regression](../chapters/proportional-hazards-models.llms.md#def-ph-model) for the WCGS CHD [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the coefficient estimates (on the $\log(HR)$ scale). The relevant entries are:
+The exam also provided the estimated [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the coefficient [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), which are [logarithms](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of [hazard ratios](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio). Let $\text{ϙ}_{{\mathbb{h}}}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) a hazard ratio, and let $\hat{\text{ϙ}}_{{\mathbb{h}}}$ denote its estimate. The relevant entries are:
 
-$${\operatorname{Var}}(\hat\beta_L) = 0.024840,
-\quad
-{\operatorname{Var}}(\hat\beta_H) = 0.021905,
-\quad
-\operatorname{Cov}(\hat\beta_L, \hat\beta_H) = 0.010504$$
+$$\begin{aligned}
+{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{L}\right)\mathclose{}} &= 0.024840 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\\
+{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}\right)\mathclose{}} &= 0.021905 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\\
+\mathop{\widehat{\operatorname{Cov}}}\nolimits\mathopen{}\left(\hat{\beta}_{L}, \hat{\beta}_{H}\right)\mathclose{} &= 0.010504 % <!-- check-hardcoded-values: allow: the exam prints this value -->
+\end{aligned}
+\tag{3.1}$$
 
 ## 3.1 Writing the model: name every assumption and show where it is used
 
@@ -342,40 +351,101 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. A full-credit answer connects the likelihood to the linear predictor through a chain of named components and assumptions. Using $\tilde X = (L, H, A, P, B, C)$:
+> *Solution*. A full-credit answer connects the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) to the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) through a chain of named components and assumptions. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (L, H, A, P, B, C)$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate).
 >
-> **Joint likelihood of the data set:** $$\mathcal{L}\stackrel{\text{def}}{=}\mathbb{p}(\tilde Y = \tilde y, \tilde D = \tilde d \mid \mathbf X = \mathbf x)$$
+> **Likelihood of the [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set):**
 >
-> **Marginal likelihood contribution of observation** $i$: $$\mathcal{L}_i \stackrel{\text{def}}{=}\mathbb{p}(Y_i = y_i, D_i = d_i \mid \tilde X_i = \tilde x_i)$$
+> $$\mathcal{L}\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \mid\mathbf{X}= \mathbf{x}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+> \tag{3.2}$$
 >
-> ***[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)-observations assumption*** (used to factor the likelihood): $$\mathcal{L}= \prod_{i=1}^n \mathcal{L}_i$$
+> **[Likelihood factor](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-factor) of [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)** $i$:
 >
-> ***[Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) assumption*** (used so each contribution reduces to survival and hazard terms): $T_i \perp\!\!\!\perp C_i \mid \tilde X_i$, giving $$\mathcal{L}_i \propto \mathopen{}\left[\mathbb{f}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}
-> \mathopen{}\left[\mathbb{S}(y_i \mid \tilde x_i)\right]\mathclose{}^{1 - d_i}
-> = \mathbb{S}(y_i \mid \tilde x_i)\cdot\mathopen{}\left[{\mathbb{h}}(y_i \mid \tilde x_i)\right]\mathclose{}^{d_i}$$
+> $$\mathcal{L}_i \stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(Y_i = y_i, D_i = d_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+> \tag{3.3}$$
+>
+> ***[Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)-observations assumption*** (used to factor the likelihood):
+>
+> $$\mathcal{L}= \prod_{i=1}^{n} \mathcal{L}_i \tag{3.4}$$
+>
+> ***[Non-informative censoring](../chapters/intro-to-survival-analysis.llms.md#def-noninformative-censoring) assumption***, $T_i \perp\!\!\!\perp C_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i$ (used so each factor reduces to [survival](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) and [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) terms):
+>
+> $$\begin{aligned}
+> \mathcal{L}_i
+> &\propto \mathopen{}\left[{\mathbb{f}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right]\mathclose{}^{d_i} \cdot\mathopen{}\left[{{\mathbb{S}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}}\right]\mathclose{}^{1 - d_i}
+> \\ &\quad \text{(censored-data likelihood)}
+> \\
+> &= {{\mathbb{S}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}} \cdot\mathopen{}\left[{{\mathbb{h}}\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right]\mathclose{}^{d_i}
+> \\ &\quad \text{(the density is the hazard times the survival function)}
+> \end{aligned}
+> \tag{3.5}$$
 >
 > **Distribution functions** (define each one):
 >
-> $$\mathbb{S}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{P}(T > t \mid \tilde X = \tilde x) = {\operatorname{exp}\mathopen{}\left\{-{\mathbb{H}}(t \mid \tilde x)\right\}\mathclose{}}$$
+> - [Survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn):
 >
-> $$\mathbb{f}(t \mid \tilde x) \stackrel{\text{def}}{=}{\mathbb{h}}(t \mid \tilde x)\,\mathbb{S}(t \mid \tilde x)$$
+>   $$\begin{aligned}
+>   {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T > t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+>   \\
+>   &= {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
+>   \end{aligned}
+>   \tag{3.6}$$
 >
-> $${\mathbb{h}}(t \mid \tilde x) \stackrel{\text{def}}{=}\mathbb{p}(T = t \mid T \ge t, \tilde X = \tilde x) = \frac{\mathbb{f}(t \mid \tilde x)}{\mathbb{S}(t \mid \tilde x)}$$
+> - [Density function](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $${\mathbb{H}}(t \mid \tilde x) \stackrel{\text{def}}{=}\int_0^t {\mathbb{h}}(u \mid \tilde x)\,du = -\log\mathbb{S}(t \mid \tilde x)$$
+>   $$\begin{aligned}
+>   {\mathbb{f}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+>   \\
+>   &= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
+>   \end{aligned}
+>   \tag{3.7}$$
 >
-> $$\eta(t \mid \tilde x) \stackrel{\text{def}}{=}\log{\mathbb{h}}(t \mid \tilde x)$$
+> - [Hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
+>
+>   $$\begin{aligned}
+>   {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}{{\mathbb{p}\mathopen{}\left(T = t \mid T \ge t, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+>   \\
+>   &= \frac{{\mathbb{f}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
+>   \end{aligned}
+>   \tag{3.8}$$
+>
+> - [Cumulative hazard function](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz):
+>
+>   $$\begin{aligned}
+>   {{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &\stackrel{\text{def}}{=}\int_{u=0}^t {{\mathbb{h}}\mathopen{}\left(u \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\,du % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+>   \\
+>   &= -{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}
+>   \end{aligned}
+>   \tag{3.9}$$
+>
+> - [Log-hazard function](../chapters/proportional-hazards-models.llms.md#def-loghaz):
+>
+>   $${\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}} % <!-- check-informal-definitions: allow: this answer repeats a definition that the linked div gives -->
+>   \tag{3.10}$$
 >
 > ***[Proportional-hazards](../chapters/proportional-hazards-models.llms.md#def-pha) assumption*** (used to split the hazard into a baseline that depends only on time and a factor that depends only on covariates):
 >
-> $${{\mathbb{h}}\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}\cdot\theta(\tilde x) \tag{3.1}$$
+> $${{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \tag{3.11}$$
 >
 > where ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ is the **unspecified** [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard).
 >
-> ***Logarithmic-[link](../chapters/Intro-to-GLMs.llms.md#sec-why-link) assumption*** (used to make the covariate factor a function of a linear predictor): $${\eta\mathopen{}\left(t \mid\tilde x\right)\mathclose{}} = {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \Delta\eta(\tilde x), \qquad \theta(\tilde x) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\tilde x)\right\}\mathclose{}} \tag{3.2}$$
+> ***Logarithmic-[link](../chapters/Intro-to-GLMs.llms.md#def-link-function) assumption*** (used to make the covariate factor a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of a linear predictor):
 >
-> ***Linear functional-form assumption*** (used to write the covariate term as a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)): $$\Delta\eta(\tilde x) = \tilde x \cdot \tilde\beta
-> = \beta_L\, l + \beta_H\, h + \beta_A\, a + \beta_P\, p + \beta_B\, b + \beta_C\, c$$
+> $$\begin{aligned}
+> {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} + \Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+> \\
+> {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right\}\mathclose{}}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> ***Linear functional-form assumption*** (used to write the covariate term as a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)):
+>
+> $$\begin{aligned}
+> \Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\
+> &= \beta_{L} l + \beta_{H} h + \beta_{A} a + \beta_{P} p + \beta_{B} b + \beta_{C} c
+> \end{aligned}
+> \tag{3.13}$$
 >
 > Notice that the baseline hazard ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}$ is carried along symbolically the whole time — we never assume a shape for it.
 
@@ -394,9 +464,9 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > *Solution*. A complete interpretation has four parts: magnitude, [reference group](https://morrison-lab.github.io/sds/data.html#def-reference-level), adjustment, and significance. For the smoking effect in [Table 3.1](#tbl-midterm-2-cox):
 >
-> > Adjusting for age, behavior pattern, overweight, and cholesterol, **light smokers** had an estimated hazard of incident CHD about **43% higher** than **nonsmokers** ($\widehat{HR} = 1.43$); this hazard ratio is statistically significant at the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
+> > Adjusting for age, behavior pattern, overweight, and cholesterol, **light smokers** had an estimated hazard of incident CHD about **43% higher** than **nonsmokers** ($\hat{\text{ϙ}}_{{\mathbb{h}}}= 1.43$) ; this hazard ratio is statistically significant at the 0.05 level, since the 95% CI $(1.05, 1.95)$ excludes 1 ($p = 0.023$).
 > >
-> > **Heavy smokers** had an estimated hazard about **118% higher** (roughly double; $\widehat{HR} = 2.18$) than nonsmokers, also adjusting for the other covariates; this hazard ratio is highly significant ($p < 0.001$, CI $(1.63, 2.91)$).
+> > **Heavy smokers** had an estimated hazard about **118% higher** (roughly double; $\hat{\text{ϙ}}_{{\mathbb{h}}}= 2.18$) than nonsmokers, also adjusting for the other covariates; this hazard ratio is highly significant ($p < 0.001$, CI $(1.63, 2.91)$).
 >
 > Note “43% higher” comes from $1.43 - 1 = 0.43$, and “118% higher” from $2.18 - 1 = 1.18$. Interpret each smoking level **separately** against the reference, rather than lumping them together.
 
@@ -413,15 +483,26 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. On the **log** scale, the effect is linear: a change of $c$ units multiplies the [log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) by $c \cdot \beta$. So the hazard ratio for a $c$-unit change is
+> *Solution*. The effect is linear for the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard): a change of $c$ units in age adds $c \beta_{A}$ to the [log-hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz). So the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) for a $c$-unit change is a [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of the hazard ratio ${\operatorname{exp}\mathopen{}\left\{\beta_{A}\right\}\mathclose{}}$ for one unit:
 >
-> $$HR(c) = {\operatorname{exp}\mathopen{}\left\{c\,\beta\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}\right)\mathclose{}^c = HR^{\,c}$$
+> $${\operatorname{exp}\mathopen{}\left\{c \beta_{A}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta_{A}\right\}\mathclose{}}\right)\mathclose{}^c \tag{3.14}$$
 >
-> A 7.5-year increase is $c = 0.75$ decades, and the per-decade $\widehat{HR} = 1.94$ (i.e. $\hat\beta_A = \log 1.94 = 0.66$):
+> A 7.5-year increase is $c = 0.75$ decades, and the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the hazard ratio for one decade is ${\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{A}\right\}\mathclose{}} = 1.94$ (so $\hat{\beta}_{A} = {\operatorname{log}\mathopen{}\left\{1.94\right\}\mathclose{}} \approx 0.66$):
 >
-> $$\widehat{HR}(0.75) = 1.94^{\,0.75} = {\operatorname{exp}\mathopen{}\left\{0.75 \times 0.66\right\}\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{0.495\right\}\mathclose{}} = 1.64$$
+> $$\begin{aligned}
+> {\operatorname{exp}\mathopen{}\left\{0.75 \hat{\beta}_{A}\right\}\mathclose{}}
+> &= \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_{A}\right\}\mathclose{}}\right)\mathclose{}^{0.75}
+> && \text{(power of an exponential)}
+> \\
+> &= 1.94^{0.75}
+> && \text{(substitute the estimate)}
+> \\
+> &\approx 1.64
+> && \text{(evaluate)}
+> \end{aligned}
+> \tag{3.15}$$
 >
-> So a 7.5-year-older man has about **64% higher** estimated hazard of CHD, all else equal. The operation is **exponentiation** ($HR^{0.75}$), not multiplication.
+> According to [Equation 3.15](#eq-midterm-2-hr-75), a 7.5-year-older man has about **64% higher** [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of CHD, all else equal. The operation is **exponentiation** ($\hat{\text{ϙ}}_{{\mathbb{h}}}^{0.75}$), not multiplication.
 
 ## 3.4 Comparing two coefficients: variance of a *difference*
 
@@ -438,16 +519,23 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **NOTE:**
 >
-> *Solution*. Work on the $\log(HR)$ (coefficient) scale, where the estimates are approximately [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The point estimate of the difference is
+> *Solution*. Work on the scale of the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}\right\}\mathclose{}}$, where the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) are approximately [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal). The point estimate of the difference is
 >
-> $$\widehat{\Delta} = \hat\beta_H - \hat\beta_L = 0.78 - 0.36 = 0.42$$
+> $$\begin{aligned}
+> \hat{\beta}_{H} - \hat{\beta}_{L}
+> &= 0.78 - 0.36
+> \\
+> &= 0.42 % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+> \end{aligned}
+> \tag{3.16}$$
 >
-> The variance of a **difference** of two estimates uses **all three** relevant entries of the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
+> The [variance of a **difference**](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) of two estimates uses **all three** relevant entries of the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x):
 >
-> $${\operatorname{Var}}(\hat\beta_H - \hat\beta_L)
-> = {\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L) - 2\,\operatorname{Cov}(\hat\beta_H, \hat\beta_L)$$
+> $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H} - \hat{\beta}_{L}\right)\mathclose{}}
+> = {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}\right)\mathclose{}} + {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{L}\right)\mathclose{}} - 2 \mathop{\widehat{\operatorname{Cov}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}, \hat{\beta}_{L}\right)\mathclose{}
+> \tag{3.17}$$
 >
-> The $-2\,\operatorname{Cov}$ term is essential — its sign is **minus** for a difference. Plugging in:
+> The covariance term $-2 \mathop{\widehat{\operatorname{Cov}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}, \hat{\beta}_{L}\right)\mathclose{}$ is essential — its sign is **minus** for a difference. Plugging in:
 >
 > Show R code
 >
@@ -472,7 +560,7 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 >
 > > **NOTE:**
 > >
-> > Compare with the **naive** standard error that ignores the covariance, $\sqrt{{\operatorname{Var}}(\hat\beta_H) + {\operatorname{Var}}(\hat\beta_L)} = 0.216$. Because $\hat\beta_H$ and $\hat\beta_L$ are *positively* [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), subtracting $2\,\operatorname{Cov}$ makes the correct SE (0.160) **smaller**, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
+> > Compare with the **naive** standard error that ignores the covariance, $\sqrt{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}\right)\mathclose{}} + {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{L}\right)\mathclose{}}} = 0.216$. Because $\hat{\beta}_{H}$ and $\hat{\beta}_{L}$ are *positively* [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation), subtracting $2 \mathop{\widehat{\operatorname{Cov}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}, \hat{\beta}_{L}\right)\mathclose{}$ makes the correct SE (0.160) **smaller**, which sharpens the test. Using a single covariance cell as the variance gave a wildly wrong SE and an absurd $z$.
 
 ## 3.5 A confidence interval for a hazard ratio: build it on the log scale, then exponentiate
 
@@ -480,17 +568,22 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 
 > **WARNING:**
 >
-> - Forming the interval directly on the HR scale, $\widehat{HR} \pm 1.96 \cdot \text{SE}$ (e.g. $1.52 \pm 0.31$), instead of on the log scale.
+> - Forming the interval directly on the HR scale, $\hat{\text{ϙ}}_{{\mathbb{h}}}\pm 1.96 \cdot\mathop{\widehat{\operatorname{SE}}}\nolimits$ (e.g. $1.52 \pm 0.31$), instead of on the log scale.
 > - Building the log-scale interval correctly but **never exponentiating**, then reporting a log-scale interval as if it were the HR (sometimes even declaring “significant” while the reported interval contained 1).
 > - Reusing the wrong SE from the [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) in [Section 3.4](#sec-wald).
 
 > **NOTE:**
 >
-> *Solution*. A hazard ratio is positive and its sampling distribution is skewed, so the symmetric normal approximation is applied to $\log(HR)$, and the endpoints are **then** exponentiated. For the heavy-vs-light comparison ($\widehat\Delta = 0.42$, $\text{SE} = 0.160$):
+> *Solution*. A hazard ratio is positive and its sampling distribution is skewed, so the symmetric [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) approximation is applied to ${\operatorname{log}\mathopen{}\left\{\text{ϙ}_{{\mathbb{h}}}\right\}\mathclose{}}$, and the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) are **then** exponentiated. For the heavy-vs-light comparison ($\hat{\beta}_{H} - \hat{\beta}_{L} = 0.42$, with [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE) $0.160$):
 >
-> $$\text{log-scale CI:}\quad 0.42 \pm 1.96\times 0.160 = (0.106,\ 0.734)$$
+> - log-scale [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval):
 >
-> $$\text{HR CI:}\quad \mathopen{}\left(e^{0.106},\ e^{0.734}\right)\mathclose{} = (1.11,\ 2.08)$$
+>   $$0.42 \pm 1.96 \cdot 0.160 = \mathopen{}\left(0.106, 0.734\right)\mathclose{} % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+>   \tag{3.18}$$
+>
+> - [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) confidence interval:
+>
+>   $$\mathopen{}\left(\text{e}^{0.106}, \text{e}^{0.734}\right)\mathclose{} = \mathopen{}\left(1.11, 2.08\right)\mathclose{} \tag{3.19}$$
 >
 > Show R code
 >
@@ -501,7 +594,15 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 > #> [1] 1.11 2.08
 > ```
 >
-> The point estimate is $\widehat{HR} = e^{0.42} = 1.52$, and the 95% CI $(1.11, 2.08)$ **excludes 1**, consistent with the significant Wald test in [Section 3.4](#sec-wald). Always exponentiate the endpoints, and check that your CI and your hypothesis test agree.
+> The [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the hazard ratio is
+>
+> $$\begin{aligned}
+> \hat{\text{ϙ}}_{{\mathbb{h}}}&= \text{e}^{0.42} % <!-- check-hardcoded-values: allow: this solution does the arithmetic by hand -->
+> \\ &= 1.52
+> \end{aligned}
+> \tag{3.20}$$
+>
+> The 95% CI $(1.11, 2.08)$ **excludes 1**, consistent with the significant Wald test in [Section 3.4](#sec-wald). Always exponentiate the endpoints, and check that your CI and your hypothesis test agree.
 
 # 4 Summary of the most common errors
 
@@ -513,13 +614,13 @@ $${\operatorname{Var}}(\hat\beta_L) = 0.024840,
 > |:--:|:--:|:---|:---|
 > | 1 | 1.1 | Risk set after censoring ([Section 2.1](#sec-risk-set)) | Remove **everyone** who has an event *or* is censored from later risk sets. |
 > | 2 | 1.1 | [Nelson-Aalen](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est) ([Section 2.2](#sec-na-exp)) | [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) $d_j/n_j$, then $\mathop{\hat{\mathbb{S}}}\nolimits_{\text{NA}}= {\operatorname{exp}\mathopen{}\left\{-\hat{{\mathbb{H}}}\right\}\mathclose{}}$. |
-> | 3 | 1.3 | Reading $\hat S(t)$ ([Section 2.3](#sec-step-function)) | Step function: use the most recent event time $\le t$; give the number. |
-> | 4 | 1.4 | Median survival ([Section 2.4](#sec-median)) | First $t$ with $\hat S(t) \le 0.5$ — not a mean, not an exponential fit. |
+> | 3 | 1.3 | Reading $\mathop{\hat{\mathbb{S}}}\nolimits(t)$ ([Section 2.3](#sec-step-function)) | [Step function](https://en.wikipedia.org/wiki/Step_function): use the most recent [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $\le t$; give the number. |
+> | 4 | 1.4 | [Median survival](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) ([Section 2.4](#sec-median)) | First $t$ with $\mathop{\hat{\mathbb{S}}}\nolimits(t) \le 0.5$ — not a mean, not an [exponential](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) fit. |
 > | 5 | 1.5 | Role of censoring ([Section 2.5](#sec-censoring-role)) | Denominator until censoring; never the event numerator. |
 > | 6 | 2.1 | Writing the model ([Section 3.1](#sec-write-model)) | Name **and** apply every assumption; baseline hazard stays unspecified. |
 > | 7 | 2.2 | Interpreting an HR ([Section 3.2](#sec-interpret)) | Magnitude + reference + adjustment + significance; HR $\ne$ risk/odds. |
-> | 8 | 2.3 | HR for a non-unit change ([Section 3.3](#sec-hr-multiunit)) | $HR^{\,c} = {\operatorname{exp}\mathopen{}\left\{c\beta\right\}\mathclose{}}$ — exponentiate, don’t multiply. |
-> | 9 | 2.4 | Comparing two coefficients ([Section 3.4](#sec-wald)) | ${\operatorname{Var}}(\hat\beta_H - \hat\beta_L) = {\operatorname{Var}}_H + {\operatorname{Var}}_L - 2\,\operatorname{Cov}$. |
+> | 8 | 2.3 | HR for a non-unit change ([Section 3.3](#sec-hr-multiunit)) | ${\operatorname{exp}\mathopen{}\left\{c \beta_{A}\right\}\mathclose{}} = \mathopen{}\left({\operatorname{exp}\mathopen{}\left\{\beta_{A}\right\}\mathclose{}}\right)\mathclose{}^c$ — [exponentiate](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function), don’t multiply. |
+> | 9 | 2.4 | Comparing two [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) ([Section 3.4](#sec-wald)) | ${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H} - \hat{\beta}_{L}\right)\mathclose{}} = {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}\right)\mathclose{}} + {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(\hat{\beta}_{L}\right)\mathclose{}} - 2 \mathop{\widehat{\operatorname{Cov}}}\nolimits\mathopen{}\left(\hat{\beta}_{H}, \hat{\beta}_{L}\right)\mathclose{}$ |
 > | 10 | 2.5 | CI for an HR ([Section 3.5](#sec-ci-hr)) | Build on the log scale, then exponentiate the endpoints. |
 >
 > Table 4.1: The most common mistakes on the exam, with the question each one came from.
