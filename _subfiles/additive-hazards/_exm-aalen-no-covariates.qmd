@@ -1,0 +1,16 @@
+:::{#exm-aalen-no-covariates}
+#### The leukemia data without covariates
+
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+
+@tbl-aalen-no-covariates fits a [regression](@sds:def-linear-regression)
+with only an [intercept term](@mds:def-intercept-term) in each of the first four weeks with a relapse,
+to everyone in the `anderson` [data](@sds:def-data-set) who is still [at risk](#def-number-at-risk).
+
+{{< include _subfiles/additive-hazards/_tbl-aalen-no-covariates.qmd >}}
+
+In week 1, the intercept term is `r aalen_none$relapses[1]` / `r aalen_none$at_risk[1]`,
+or `r sprintf("%.3f", aalen_none$intercept[1])`.
+As @prp-aalen-no-covariates says,
+the intercept terms add up to the [Nelson-Aalen estimates](#def-na-cuhaz-est) from `survfit()`.
+:::

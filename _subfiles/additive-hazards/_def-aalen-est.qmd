@@ -11,10 +11,10 @@ and it adds up the [coefficients](@lads:def-linear-combination) from those regre
 [@lu2022additive, Section 3]:
 
 $$
-\est{\vec{B}}(t) \eqdef \sum_{i:\, t_i \le t}
-\underbrace{\inv{\stprod{\mX_i}}}_{(p+1) \times (p+1)}
-\underbrace{\tp{\mX_i}}_{(p+1) \times r_i}
-\underbrace{\vec{d}_i}_{r_i \times 1}
+\est{\vec{B}}(t) \eqdef \sumover{i:\, t_i \le t}
+\dims{\inv{\stprod{\mX_i}}}{(p+1) \times (p+1)}
+\dims{\tp{\mX_i}}{(p+1) \times r_i}
+\dims{\vd_i}{r_i \times 1}
 $$ {#eq-aalen-est}
 
 For the $i$-th distinct event time, $t_i$: <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
@@ -22,6 +22,6 @@ For the $i$-th distinct event time, $t_i$: <!-- check-term-links: allow: the eve
 - $r_i$ is the number of people [at risk](#def-number-at-risk).
 - $\mX_i$ is the [design matrix](@sds:def-design-matrix) for those people.
   It has a [column of 1s](@lads:def-matrix-column) and one [column](@lads:def-matrix-column) for each covariate.
-- $\vec{d}_i$ holds each person's event indicator, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
+- $\vd_i$ holds each person's event indicator, <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
   which is 1 for a person whose event is at $t_i$ and 0 for the others. <!-- check-term-links: allow: the event is the survival outcome, not a set of outcomes -->
 :::
