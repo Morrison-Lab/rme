@@ -2,7 +2,7 @@
 #### Confounding in the potential outcomes framework
 
 In the [potential outcomes](#def-potential-outcomes) framework,
-confounding means that treatment assignment is not [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
+confounding means that treatment assignment is not [independent](@pds:def-indpt)
 of potential outcomes:
 $$A \not\perp\!\!\!\perp (Y(0), Y(1))$$
 

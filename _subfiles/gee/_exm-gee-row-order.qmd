@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example is about a count of clusters, which the code prints. -->
 
-Sorting the cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) by period instead of by herd
+Sorting the cattle [data](@sds:def-data-set) by period instead of by herd
 changes how many clusters `geeglm()` finds:
 
 ```{r}

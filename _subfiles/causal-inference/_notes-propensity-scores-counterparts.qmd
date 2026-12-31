@@ -17,11 +17,11 @@ Counterparts in the lab's other notes:
   [IP weights in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weights),
   [IP weighted mean in win](https://morrison-lab.github.io/win/chapters/02-randomized-experiments.html#def-ip-weighted-mean),
   and [Horvitz-Thompson and Hájek estimators in win](https://morrison-lab.github.io/win/chapters/12-ip-weighting-marginal-structural-models.html#def-ht-hajek).
-  The estimator here is the Hájek estimator of cie, with [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [weights](#def-ipw).
-  The Hájek estimator in win is defined with the true treatment [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability),
+  The estimator here is the Hájek estimator of cie, with [estimated](@sds:def-estimate) [weights](#def-ipw).
+  The Hájek estimator in win is defined with the true treatment [probabilities](@pds:def-probability),
   as are the separate definitions of the weights in cie and win.
   Inverse probability weighting in cie names the general method,
-  and the IP weighted mean in win is a [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), not an estimator.
+  and the IP weighted mean in win is a [population mean](@pds:def-expectation), not an estimator.
 
 - [Pseudo-population](#def-pseudo-population):
   [pseudo-population in cie](https://morrison-lab.github.io/cie/ip-weighting.html#def-pseudo-population)

@@ -1,6 +1,6 @@
 :::{#sol-prac-exp-mle-mle .solution}
 
-Setting the [score](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score) from @sol-prac-exp-mle-score to zero,
+Setting the [score](@sds:def-score) from @sol-prac-exp-mle-score to zero,
 $\score(\pmean; \vx) = 0$:
 
 $$
