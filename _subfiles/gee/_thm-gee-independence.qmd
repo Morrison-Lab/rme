@@ -80,6 +80,6 @@ $$
 $$ {#eq-gee-independence-proof}
 
 Adding the clusters gives @eq-gee-independence.
-The left side of the [generalized estimating equations](#def-gee) equals the score function for every $\vb$,
+The left side of the [generalized estimating equations](#def-gee) equals the [score function](@sds:def-score) for every $\vb$,
 so both are zero for the same values of $\vb$.
 :::

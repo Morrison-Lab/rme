@@ -28,7 +28,7 @@ gee_independence_table <- independence_fits |>
   dplyr::select(method, term, estimate, std.error) |>
   tidyr::pivot_wider(
     names_from = method,
-    values_from = c(estimate, std.error)
+    values_from = estimate:std.error
   )
 gee_independence_table |>
   knitr::kable(digits = 3, col.names = independence_columns)
