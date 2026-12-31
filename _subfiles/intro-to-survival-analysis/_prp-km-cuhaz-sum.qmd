@@ -1,6 +1,7 @@
 :::{#prp-km-cuhaz-sum}
 #### The Kaplan-Meier cumulative hazard estimate is a sum over the event times
 
+Let $t$ be a time at which the [Kaplan-Meier estimate](#def-KM-estimator) $\eskmf{t}$ is positive.
 The [Kaplan-Meier estimator of the cumulative hazard](#def-km-cuhaz-est) $\ecuhaz_{KM}(t)$
 is minus a [sum](@mds:def-summation) with one term, $\logf{1 - d_i/r_i}$, for each of the [event times](#def-time-to-event) up to $t$: <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 
