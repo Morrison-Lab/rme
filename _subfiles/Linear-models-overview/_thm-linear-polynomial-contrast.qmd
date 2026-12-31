@@ -1,0 +1,105 @@
+<!-- check-literal-math-letters: ignore-file: K is the number of levels, j a level, d a degree, w a contrast weight, m the middle of the codes, s a scale factor, and b a slope -->
+:::{#thm-linear-polynomial-contrast}
+#### The linear polynomial contrast is a multiple of the slope through the level means
+
+Let an [ordinal covariate](@sds:def-ordinal-var) have $K \ge 2$ [levels](@sds:def-categorical-var), coded $1, \ldots, K$,
+and let $\mean_j$ be the [mean](@pds:def-expectation) [outcome](#def-outcome) at level $j$.
+Suppose that a [linear model](#def-lm-general-form) has an [intercept term](@mds:def-intercept-term) and [polynomial](@mds:def-polynomial) [contrasts](@sds:def-contrast) with weights $w_{dj}$:
+
+$$
+\mean_j = \b_0 + \sumto{d}{K-1} \b_d w_{dj}
+$$ {#eq-polynomial-contrast-model}
+
+Suppose that the weights of each contrast add to 0,
+and that the weights form [orthonormal vectors](@lads:def-orthonormal-vectors).
+Let $m$ be the mean of the codes, $(K + 1)/2$,
+and suppose that the weights of the linear contrast are
+
+$$
+w_{1j} = \frac{j - m}{s}, \qquad s \eqdef \sqrt{\sumto{j}{K} \devof{j}{m}^2}
+$$ {#eq-linear-contrast-weights}
+
+Let $b$ be the [slope of](@sds:def-slr-slope) the [least-squares line](@sds:def-ols) through the $K$ [points](@mcs:def-ordered-pair) $(j, \mean_j)$.
+Then the [coefficient](#def-linear-predictor) of the linear contrast is $s$ times $b$:
+
+$$
+\b_1 = s \, b
+$$ {#eq-linear-polynomial-contrast}
+:::
+
+::: proof
+First, we show that $\b_1$ is the linear [contrast](@sds:def-contrast) of the [level](@sds:def-categorical-var) [means](@pds:def-expectation):
+
+$$
+\ba
+\sumto{j}{K} w_{1j} \mean_j
+&= \sumto{j}{K} w_{1j} \paren{\b_0 + \sumto{d}{K-1} \b_d w_{dj}}
+\\ &\quad \text{(substitute the model)}
+\\
+&= \b_0 \sumto{j}{K} w_{1j} + \sumto{j}{K} \sumto{d}{K-1} \b_d w_{1j} w_{dj}
+\\ &\quad \text{(distribute)}
+\\
+&= \b_0 \sumto{j}{K} w_{1j} + \sumto{d}{K-1} \b_d \sumto{j}{K} w_{1j} w_{dj}
+\\ &\quad \text{(add over } j \text{ first)}
+\\
+&= \b_0 \cd 0 + \sumto{d}{K-1} \b_d \sumto{j}{K} w_{1j} w_{dj}
+\\ &\quad \text{(the linear weights add to 0)}
+\\
+&= \b_0 \cd 0 + \b_1
+\\ &\quad \text{(the weights are orthonormal)}
+\\
+&= \b_1
+\\ &\quad \text{(multiply by 0, and add 0)}
+\ea
+$$ {#eq-linear-polynomial-contrast-first}
+
+Because the weights form [orthonormal vectors](@lads:def-orthonormal-vectors),
+the last sum over $j$ is 1 for the linear contrast and 0 for every other contrast.
+
+{{< slidebreak >}}
+
+Next, we rewrite the [least-squares slope](@sds:thm-ols-slr).
+Let $\bar{\mean}$ be the average of $\mean_1, \ldots, \mean_K$.
+Then:
+
+$$
+\ba
+b
+&= \frac{\sumto{j}{K} \devof{j}{m} \devof{\mean_j}{\bar{\mean}}}{\sumto{j}{K} \devof{j}{m}^2}
+\\ &\quad \text{(least-squares slope)}
+\\
+&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \bar{\mean} \sumto{j}{K} \devof{j}{m}}{\sumto{j}{K} \devof{j}{m}^2}
+\\ &\quad \text{(distribute)}
+\\
+&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \bar{\mean} \cd 0}{\sumto{j}{K} \devof{j}{m}^2}
+\\ &\quad \text{(deviations from the mean add to 0)}
+\\
+&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j}{\sumto{j}{K} \devof{j}{m}^2}
+\\ &\quad \text{(subtract 0)}
+\\
+&= \frac{1}{s^2} \sumto{j}{K} \devof{j}{m} \mean_j
+\\ &\quad \text{(definition of } s \text{)}
+\ea
+$$ {#eq-linear-polynomial-contrast-slope}
+
+{{< slidebreak >}}
+
+Finally, we combine @eq-linear-polynomial-contrast-first and @eq-linear-polynomial-contrast-slope:
+
+$$
+\ba
+\b_1
+&= \sumto{j}{K} w_{1j} \mean_j
+&& \text{(linear contrast of the means)}
+\\
+&= \frac{1}{s} \sumto{j}{K} \devof{j}{m} \mean_j
+&& \text{(substitute the linear weights)}
+\\
+&= \frac{1}{s} \cd s^2 \, b
+&& \text{(substitute the slope)}
+\\
+&= s \, b
+&& \text{(divide by } s \text{)}
+\ea
+$$ {#eq-linear-polynomial-contrast-last}
+:::

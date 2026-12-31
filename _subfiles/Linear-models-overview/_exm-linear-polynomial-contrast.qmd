@@ -1,0 +1,83 @@
+::::{#exm-linear-polynomial-contrast}
+#### Trend in LDL cholesterol across physical activity levels
+
+In @exm-ordinal-variable, the [covariate](@sds:def-covariate) has $K = 5$ [levels](@sds:def-categorical-var), coded 1 to 5.
+The mean of the codes is 3, so the factor $s$ in @thm-linear-polynomial-contrast is:
+
+$$
+\ba
+s
+&= \sqrt{\sqf{1 - 3} + \sqf{2 - 3} + \sqf{3 - 3} + \sqf{4 - 3} + \sqf{5 - 3}}
+\\ &\quad \text{(definition of } s \text{)}
+\\
+&= \sqrt{4 + 1 + 0 + 1 + 4}
+\\ &\quad \text{(square each deviation)}
+\\
+&= \sqrt{10}
+\\ &\quad \text{(add)}
+\ea
+$$ {#eq-linear-polynomial-contrast-scale}
+
+The model has as many [coefficients](#def-linear-predictor) as levels,
+so its [estimated](@sds:def-estimate) [means](@pds:def-expectation) are the [sample means](@sds:def-sample-mean) in @tbl-hers-ordinal.
+Dividing the linear coefficient and its [confidence interval](@sds:def-confidence-interval) by $s$
+gives the [slope of](@sds:def-slr-slope) the line through the five sample means:
+
+```{r}
+#| label: hers-ordinal-slope
+#| code-fold: show
+scale_factor <- sqrt(10)
+linear_term <- "physact_ord.L"
+linear_ci <- confint(lm_physact)[linear_term, ]
+slope_per_level <- c(
+  estimate = coef(lm_physact)[[linear_term]],
+  lower = linear_ci[[1]],
+  upper = linear_ci[[2]]
+) / scale_factor
+round(slope_per_level, 2)
+means_line <- lm(mean_ldl ~ physact, data = physact_means)
+line_slope <- coef(means_line)[["physact"]]
+stopifnot(abs(line_slope - slope_per_level[["estimate"]]) < 1e-6)
+```
+
+:::: {#fig-linear-polynomial-contrast}
+
+```{r}
+#| label: hers-ordinal-plot
+#| code-fold: true
+#| fig-height: 3
+#| fig-alt: >
+#|   Five dots, one for the mean LDL cholesterol at each physical
+#|   activity level, all between 143 and 147 mg/dL,
+#|   with a nearly flat straight line through them.
+#|   Vertical bars of about 5 to 10 mg/dL surround the dots and overlap.
+physact_se <- summary(lm_physact)$sigma / sqrt(physact_means$participants)
+physact_means |>
+  dplyr::mutate(
+    lower = mean_ldl - 1.96 * physact_se,
+    upper = mean_ldl + 1.96 * physact_se
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = physact, y = mean_ldl) +
+  ggplot2::geom_abline(
+    intercept = coef(means_line)[[1]],
+    slope = line_slope,
+    color = "#0072B2"
+  ) +
+  ggplot2::geom_pointrange(ggplot2::aes(ymin = lower, ymax = upper)) +
+  ggplot2::labs(
+    x = "Physical activity level",
+    y = "Mean LDL (mg/dL)"
+  )
+```
+
+[Mean](@sds:def-sample-mean) LDL cholesterol at each physical activity [level](@sds:def-categorical-var) in the [HERS data](@sds:def-data-set),
+with 95% [confidence intervals](@sds:def-confidence-interval) from the [linear model](#def-lm-general-form),
+and the [least-squares line](@sds:def-ols) through the five [sample means](@sds:def-sample-mean).
+::::
+
+@fig-linear-polynomial-contrast shows that this line barely falls.
+The trend is `r round(slope_per_level[["estimate"]], 1)` mg/dL per level.
+Its 95% confidence interval runs from `r round(slope_per_level[["lower"]], 1)` to `r round(slope_per_level[["upper"]], 1)` mg/dL per level,
+so it includes 0 and also trends of about 1 mg/dL per level in either direction.
+::::

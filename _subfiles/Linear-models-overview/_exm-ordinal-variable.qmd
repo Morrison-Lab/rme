@@ -1,0 +1,55 @@
+::::{#exm-ordinal-variable}
+#### Physical activity in the HERS data
+
+<!-- no-figure: the figure of the level means is in the example that interprets the linear contrast -->
+
+In the [HERS data](@sds:def-data-set) [@vittinghoff2e],
+the `physact` variable records each participant's physical activity
+compared with other women of the same age,
+as the participant reported it.
+Its five [levels](@sds:def-categorical-var) run from 1 (much less active) to 5 (much more active):
+
+::: {#tbl-hers-ordinal}
+
+```{r}
+#| label: hers-ordinal-means
+#| code-fold: true
+hers <- rmb::hers |> haven::zap_labels()
+physact_means <- hers |>
+  dplyr::filter(!is.na(LDL)) |>
+  dplyr::summarize(
+    participants = dplyr::n(),
+    mean_ldl = mean(LDL),
+    .by = physact
+  ) |>
+  dplyr::arrange(physact)
+physact_means |> knitr::kable(digits = 1)
+```
+
+Number of participants with an LDL cholesterol measurement,
+and their [mean](@sds:def-sample-mean) LDL (mg/dL),
+at each [level](@sds:def-categorical-var) of physical activity.
+:::
+
+We make `physact` an ordered factor and fit a [linear model](#def-lm-general-form):
+
+::: {#tbl-hers-ordinal-fit}
+
+```{r}
+#| label: hers-ordinal-fit
+#| code-fold: show
+hers <- hers |>
+  dplyr::mutate(physact_ord = ordered(physact))
+lm_physact <- lm(LDL ~ physact_ord, data = hers)
+lm_physact |>
+  parameters::model_parameters() |>
+  parameters::print_md()
+```
+
+[Linear model](#def-lm-general-form) for LDL cholesterol (mg/dL) by physical activity [level](@sds:def-categorical-var), with [polynomial](@mds:def-polynomial) [contrasts](@sds:def-contrast).
+:::
+
+The linear, [quadratic](@mds:def-quadratic-polynomial), [cubic](@mds:def-cubic-polynomial), and fourth-degree [coefficients](#def-linear-predictor) describe how the five [means](@pds:def-expectation) vary with the level.
+The linear one describes a straight-line trend,
+and the others describe departures from that line.
+::::
