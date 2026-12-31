@@ -750,7 +750,7 @@ Figure&nbsp;1: Approximate <a href="https://morrison-lab.github.io/pds/random-va
 </section><section class="slide level2"><div id="exm-grouped-binomial-data" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (The beetle data in two formats)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about the layout of the rows, which the table shows. -->
-<p>Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died. The grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> have eight <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a>, one for each dose (<a href="#/tbl-grouped-binomial-data" class="quarto-xref">Table&nbsp;1</a>). The same data in ungrouped form have 481 rows, one for each beetle.</p>
+<p>Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died. The grouped <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have eight <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a>, one for each dose (<a href="#/tbl-grouped-binomial-data" class="quarto-xref">Table&nbsp;1</a>). The same data in ungrouped form have 481 rows, one for each beetle.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">data</span>(BeetleMortality, <span class="at">package =</span> <span class="st">"glmx"</span>)</span>
 <span id="cb5-2"><a aria-label="2"></a>beetles_grouped <span class="ot">&lt;-</span> BeetleMortality</span>
 <span id="cb5-3"><a aria-label="3"></a>beetles_ungrouped <span class="ot">&lt;-</span> beetles_grouped <span class="sc">|&gt;</span></span>
@@ -765,7 +765,7 @@ Figure&nbsp;1: Approximate <a href="https://morrison-lab.github.io/pds/random-va
 <span id="cb5-12"><a aria-label="12"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(beetles_grouped)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-grouped-binomial-data" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grouped-binomial-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a>: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm">log</a> dose, number that died, and number exposed.
+Table&nbsp;1: Grouped beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>: <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> dose, number that died, and number exposed.
 </figcaption><div aria-describedby="tbl-grouped-binomial-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">

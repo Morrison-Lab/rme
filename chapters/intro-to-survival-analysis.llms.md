@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 13:54:36 (UTC)
+Last modified: 2026-12-31: 14:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1243,7 +1243,7 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 >
 > *Remark 4.2* (The hazard function is not a density function).
 >
-> At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/random-variables.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
+> At one fixed time $t$, the [conditional density](https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-density) of $T$ given $T \ge t$ is a function of a second time $u$. For $u \ge t$, it is the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ at $u$, divided by the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the condition:
 >
 > $${{\mathbb{p}\mathopen{}\left(T = u \mid T \ge t\right)\mathclose{}}} = \frac{{\mathbb{p}\mathopen{}\left(T = u\right)\mathclose{}}}{{\Pr\mathopen{}\left(T \ge t\right)\mathclose{}}}
 > \tag{4.32}$$
@@ -1916,7 +1916,7 @@ To make that comparison precise, consider an [event time](#def-time-to-event) $T
 >
 > **Definition 4.9 (Discrete-time hazard)**
 >
-> For each $k$ with ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard)** at $k$ is the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[23\]](#ref-wiktionary_hazard), [\[25\]](#ref-wiktionary_discrete-time):
+> For each $k$ with ${\Pr\mathopen{}\left(T \ge k\right)\mathclose{}} > 0$, so that someone is still event-free at the start of interval $k$, the **[discrete-time hazard](https://morrison-lab.github.io/pds/survival-hazard.html#def-discrete-hazard)** at $k$ is the probability of an event in interval $k$ among the people still event-free at the start of interval $k$ [\[23\]](#ref-wiktionary_hazard), [\[25\]](#ref-wiktionary_discrete-time):
 >
 > $${\mathbb{h}}_k \stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(T = k \mid T \ge k\right)\mathclose{}}} \tag{4.61}$$
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 13:54:36 (UTC)
+Last modified: 2026-12-31: 14:53:50 (UTC)
 
 # 1 Introduction
 
@@ -2150,7 +2150,7 @@ The final step is inference: Dobson and Barnett [\[20, Sec. 2.3.5\]](#ref-dobso
 > \end{aligned}
 > \tag{9.16}$$
 >
-> Its [determinant](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
+> Its [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) is $58 \cdot 21 - 21 \cdot 21 = 21 \cdot 37 = 777$, so its inverse is
 >
 > $$\begin{aligned}
 > \underbrace{\mathopen{}\left[-{\ell''\mathopen{}\left(\hat{\beta}\right)\mathclose{}}\right]\mathclose{}^{-1}}_{2 \times 2}

@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-31: 13:54:36 (UTC)
+Last modified: 2026-12-31: 14:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1191,7 +1191,7 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 
 - **Scalar/scalar** (upper-left $3 \times 3$ block): row and column are both scalars ($\pi$, $\omega$, or $\eta$); derivative is a scalar.
 - **Gradient** (lower-left $2 \times 3$ block): row is a $p$-vector ($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$), column is a scalar; derivative is a $p$-vector (gradient).
-- **[Jacobian](https://morrison-lab.github.io/mds/vector-calculus.html#def-jacobian-matrix)** (lower-right $2 \times 2$ block): both row and column are $p$-vectors; derivative is a $p \times p$ matrix.
+- **[Jacobian](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix)** (lower-right $2 \times 2$ block): both row and column are $p$-vectors; derivative is a $p \times p$ matrix.
 - **Undefined** (upper-right $3 \times 2$ block): row is a scalar ($\pi$, $\omega$, or $\eta$), column is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. Each of these entries would be the derivative of a $p$-vector with respect to a scalar, which would require expressing $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ (or $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$) as a function of that scalar. No such function exists, because the map from the vector to the scalar is **not invertible**: for $p > 1$, many distinct vectors produce the same value of $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (and hence the same $\omega$ and $\pi$), so the scalar does not determine the vector, and these derivatives are undefined.
 
 > **NOTE:**

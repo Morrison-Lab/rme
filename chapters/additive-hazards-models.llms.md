@@ -16,7 +16,7 @@ Comparing hazards by their difference
 
 Published
 
-Last modified: 2026-12-31: 13:54:36 (UTC)
+Last modified: 2026-12-31: 14:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -305,7 +305,7 @@ The examples with [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> **Definition 2.1 (Cumulative coefficient)** In an [additive hazards model](#def-additive-haz), the **cumulative [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination)** $B_j(t)$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [coefficient](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) $\beta_j$ from time 0 to time $t$ [\[4, Sec. 3\]](#ref-lu2022additive), [\[6\]](#ref-wiktionary_cumulative), [\[7\]](#ref-wiktionary_coefficient):
+> **Definition 2.1 (Cumulative coefficient)** In an [additive hazards model](#def-additive-haz), the **cumulative [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination)** $B_j(t)$ is the [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_j$ from time 0 to time $t$ [\[4, Sec. 3\]](#ref-lu2022additive), [\[6\]](#ref-wiktionary_cumulative), [\[7\]](#ref-wiktionary_coefficient):
 >
 > $$B_j(t) \stackrel{\text{def}}{=}\int_0^t \beta_j(u) \, du
 > \tag{2.1}$$

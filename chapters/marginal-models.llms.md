@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2026-12-31: 13:54:36 (UTC)
+Last modified: 2026-12-31: 14:53:50 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -453,7 +453,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Example 2.1 (Two working correlations for four repeated measurements)** Suppose that each person is measured four times. An [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation) assumes that the four measurements are [uncorrelated](https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated). A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In [Figure 2.1](#fig-working-correlation), neighboring measurements have a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.5, and each further step in time multiplies the correlation by 0.5 again.
+> **Example 2.1 (Two working correlations for four repeated measurements)** Suppose that each person is measured four times. An [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) [working correlation](#def-working-correlation) assumes that the four measurements are [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated). A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In [Figure 2.1](#fig-working-correlation), neighboring measurements have a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of 0.5, and each further step in time multiplies the correlation by 0.5 again.
 >
 > > **NOTE:**
 > >
@@ -503,7 +503,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 
 > **NOTE:**
 >
-> **Example 2.2 (Animals in the same herd)** The cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) give [counts](https://morrison-lab.github.io/sds/data.html#def-count) of animals, so they do not say which animals were seen in more than one period. We therefore assume the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) for every pair of animals in a herd, whether or not the two were observed in the same period. [Figure 2.2](#fig-exchangeable-correlation) shows the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for four animals with a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.03.
+> **Example 2.2 (Animals in the same herd)** The cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) give [counts](https://morrison-lab.github.io/sds/data.html#def-count) of animals, so they do not say which animals were seen in more than one period. We therefore assume the same [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) for every pair of animals in a herd, whether or not the two were observed in the same period. [Figure 2.2](#fig-exchangeable-correlation) shows the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for four animals with a [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) of 0.03.
 >
 > > **NOTE:**
 > >
@@ -884,7 +884,7 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > | [P-values](https://morrison-lab.github.io/sds/inference.html#def-p-value) in [`summary()`](https://rdrr.io/r/base/summary.html) | yes | no, only [z statistics](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) |
 > | [`anova()`](https://rdrr.io/r/stats/anova.html) | yes | no |
 > | Jackknife [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) | yes | no |
-> | Criterion for comparing [correlations](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) | `QIC()` | none |
+> | Criterion for comparing [correlations](https://morrison-lab.github.io/pds/covariance.html#def-correlation) | `QIC()` | none |
 > | Autoregressive correlation | order 1 | any order |
 > | `tbl_regression()` | works | cannot list the variables |
 >

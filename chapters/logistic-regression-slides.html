@@ -431,7 +431,7 @@ text-align: center;
 <p><strong><a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-logistic-regression" class="cross-site-xref">Logistic regression</a></strong> is a framework for modeling <a href="https://morrison-lab.github.io/sds/data.html#def-binary" class="cross-site-xref">binary</a> outcomes, <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional on</a> one or more <em><a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a></em> (also called <em><a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a></em>) <span class="citation" data-cites="wikipedia_logistic_regression"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. <!-- check-serial-comma: allow --></p>
 </div>
 </section><section class="slide level2"><div id="exr-binary-examples" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Examples of binary outcomes)</strong></span> What are some examples of <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary outcomes</a> in the health sciences?</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Examples of binary outcomes)</strong></span> What are some examples of <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcomes</a> in the health sciences?</p>
 </div>
 </section><section class="slide level2"><div id="sol-binary-examples" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Examples of <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var">binary outcomes</a> include:</p>
@@ -444,7 +444,7 @@ text-align: center;
 <li>vital status (dead vs alive)</li>
 </ul>
 </div>
-</section><section class="slide level2"><p><a href="#/def-logistic-regression">Logistic regression</a> uses the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> distribution to model the outcome variable, conditional on one or more covariates.</p>
+</section><section class="slide level2"><p><a href="#/def-logistic-regression">Logistic regression</a> uses the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> distribution to model the outcome variable, conditional on one or more covariates.</p>
 </section><section class="slide level2"><div id="exr-def-bernoulli" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> Write down a mathematical definition of the Bernoulli distribution.</p>
 </div>
@@ -1220,7 +1220,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 </section></section><section><section id="derivatives-of-logistic-regression-functions" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Derivatives of logistic regression functions</h1>
 
-</section><section class="slide level2"><aside class="notes"><p>In order to interpret <a href="#/def-logistic-regression">logistic regression models</a> and find their <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle">MLEs</a>, we will need to compute various <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivatives</a>. This section compiles some useful results.</p>
+</section><section class="slide level2"><aside class="notes"><p>In order to interpret <a href="#/def-logistic-regression">logistic regression models</a> and find their <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">MLEs</a>, we will need to compute various <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a>. This section compiles some useful results.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1591,7 +1591,7 @@ Figure&nbsp;6: The <a href="../chapters/binary-outcome-associations.html#def-exp
 </div>
 </section><section id="summary-matrix-of-derivatives" class="slide level2" data-number="3.5"><h2>
 <span class="header-section-number">3.5</span> Summary matrix of derivatives</h2>
-<aside class="notes"><p>Each entry gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the <strong>column quantity</strong> with respect to the <strong>row quantity</strong>; that is, the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> is <span class="math inline">\(\frac{\partial (\text{col } j)}{\partial (\text{row } i)}\)</span>.</p>
+<aside class="notes"><p>Each entry gives the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <strong>column quantity</strong> with respect to the <strong>row quantity</strong>; that is, the entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> is <span class="math inline">\(\frac{\partial (\text{col } j)}{\partial (\text{row } i)}\)</span>.</p>
 <p><strong>Dimensions</strong> of each entry depend on the types of the row and column quantities:</p>
 <ul>
 <li>
@@ -1599,7 +1599,7 @@ Figure&nbsp;6: The <a href="../chapters/binary-outcome-associations.html#def-exp
 <li>
 <strong>Gradient</strong> (lower-left <span class="math inline">\(2 \times 3\)</span> block): row is a <span class="math inline">\(p\)</span>-vector (<span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> or <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>), column is a scalar; derivative is a <span class="math inline">\(p\)</span>-vector (gradient).</li>
 <li>
-<strong><a href="https://morrison-lab.github.io/mds/vector-calculus.html#def-jacobian-matrix">Jacobian</a></strong> (lower-right <span class="math inline">\(2 \times 2\)</span> block): both row and column are <span class="math inline">\(p\)</span>-vectors; derivative is a <span class="math inline">\(p \times p\)</span> matrix.</li>
+<strong><a href="https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix" class="cross-site-xref">Jacobian</a></strong> (lower-right <span class="math inline">\(2 \times 2\)</span> block): both row and column are <span class="math inline">\(p\)</span>-vectors; derivative is a <span class="math inline">\(p \times p\)</span> matrix.</li>
 <li>
 <strong>Undefined</strong> (upper-right <span class="math inline">\(3 \times 2\)</span> block): row is a scalar (<span class="math inline">\(\pi\)</span>, <span class="math inline">\(\omega\)</span>, or <span class="math inline">\(\eta\)</span>), column is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> or <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. Each of these entries would be the derivative of a <span class="math inline">\(p\)</span>-vector with respect to a scalar, which would require expressing <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (or <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>) as a function of that scalar. No such function exists, because the map from the vector to the scalar is <strong>not invertible</strong>: for <span class="math inline">\(p &gt; 1\)</span>, many distinct vectors produce the same value of <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> (and hence the same <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\pi\)</span>), so the scalar does not determine the vector, and these derivatives are undefined.</li>
 </ul><style type="text/css">
@@ -2117,7 +2117,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p>The estimated odds of death are <span class="math inline">\(0.06225\)</span> at the lowest dose level. Multiplying them by <span class="math inline">\(3.152\)</span> gives <span class="math inline">\(0.06225 \times 3.152 = 0.1962\)</span>. That value matches the estimated odds at the next dose level, as <a href="#/cor-odds-multiplier" class="quarto-xref">Corollary&nbsp;9</a> states.</p>
 </div>
 </section><section class="slide level2"><div id="rem-odds-multiplier-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The odds multiplier). </span>The factor <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> in <a href="#/eq-odds-multiplier" class="quarto-xref">Equation&nbsp;61</a> is the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier">odds multiplier</a> of the change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (The odds multiplier). </span>The factor <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\)</span> in <a href="#/eq-odds-multiplier" class="quarto-xref">Equation&nbsp;61</a> is the <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-odds-multiplier" class="cross-site-xref">odds multiplier</a> of the change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 </section><section id="sec-logistic-case-control" class="slide level2" data-number="4.2"><h2>
 <span class="header-section-number">4.2</span> Logistic regression in case-control studies</h2>
