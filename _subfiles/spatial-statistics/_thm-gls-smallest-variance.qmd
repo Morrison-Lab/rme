@@ -20,7 +20,7 @@ this [result](@mcs:def-theorem) is the Gauss-Markov [theorem](@mcs:def-theorem)
 
 ::: proof
 
-First use the [unbiasedness](@sds:def-unbiased) of $\dprod{\vw}{\vOutvar}$.
+First, we use the [unbiasedness](@sds:def-unbiased) of $\dprod{\vw}{\vOutvar}$.
 The [mean](@pds:def-expectation) of this [estimator](@sds:def-estimator) is:
 
 $$
@@ -49,7 +49,7 @@ $$
 \dims{\tprod{\mX}{\vw}}{(p+1) \times 1} = \dims{\vxs}{(p+1) \times 1}
 $$ {#eq-prf-gls-smallest-unbiased}
 
-Next write the [generalized least squares](#def-gls) estimator as a [linear combination](@lads:def-linear-combination) of the [outcomes](#def-outcome) too.
+Next, we write the [generalized least squares](#def-gls) estimator as a [linear combination](@lads:def-linear-combination) of the [outcomes](#def-outcome) too.
 Take the [matrices](@lads:def-matrix) $\matr{M}$ and $\matr{A}$ from @eq-prf-gls-cov-names,
 so that $\evb_{\text{GLS}} = \matr{A} \vOutvar$.
 Let $\va$ [denote](@mcs:def-denotes) the weights of that linear combination,
@@ -140,10 +140,11 @@ $$ {#eq-prf-gls-smallest-cross}
 In other words,
 $\dprod{\vd}{\vOutvar}$ and the generalized least squares estimator are [uncorrelated](@pds:def-uncorrelated).
 
-Finally compare the two [variances](@pds:def-variance).
+Finally, we compare the two [variances](@pds:def-variance).
 The vector $\vw$ is the [sum](@mds:def-summation) of $\va$ and $\vd$, by the definition of $\vd$.
 The outcomes have the same [covariance matrix](@pds:def-cov-vec-x) as the [errors](@pds:def-deviation-pop-mean).
-The reason "variance of a linear combination" in the next display is a [theorem on the pds site](@pds:thm-var-lincom):
+The [theorem](@mcs:def-theorem) [Variance of a linear combination](@pds:thm-var-lincom) gives
+the first and sixth lines of the next display:
 
 $$
 \ba
