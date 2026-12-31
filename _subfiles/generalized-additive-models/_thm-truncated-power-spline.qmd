@@ -3,8 +3,9 @@
 
 <!-- check-example-placement: allow: exm-truncated-power-spline, after the corollary, works out one of these functions and its derivatives -->
 
-Let $d$ be a [positive integer](@mcs:def-integers), and let $\xi$ be a [knot](#def-knot).
-This [truncated power function](@lds:def-truncated-power-basis) is a [spline of degree $d$](#def-spline) with knot $\xi$
+Let $d$ be a [positive integer](@mcs:def-integers),
+and let $\xi$ be a [knot](#def-knot).
+The [truncated power function](@lds:def-truncated-power-basis) in @eq-truncated-power-function is a [spline of degree $d$](#def-spline) with knot $\xi$
 [@wood2017generalized, Section 4.2; @james2021islr2e, Section 7.4]:
 
 <!-- check-literal-math-letters: allow: h is the truncated power function -->

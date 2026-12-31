@@ -1,7 +1,8 @@
 <!-- check-literal-math-letters: ignore-file: h is the truncated power function of the theorem, and t is a distance from the knot -->
 ::: proof
 First, we find the [derivatives](@mds:def-derivative) of $h$ away from the [knot](#def-knot).
-Left of the knot, $h(\predvar) = 0$, so every derivative is 0.
+Left of the knot, $h(\predvar) = 0$,
+so every derivative is 0.
 Right of the knot, $h(\predvar) = (\predvar - \xi)^d$.
 Its [derivative of](@mds:def-derivative) order $j$, for $j \in \set{0, \ldots, d}$, is:
 
@@ -38,8 +39,11 @@ $$
 \ea
 $$ {#eq-truncated-power-difference-quotient}
 
-The [exponent](@mds:def-power-exponent) $d - j - 1$ is at least 1, so this [difference quotient](@mds:def-difference-quotient) goes to 0 as $t$ goes to 0.
-Both [one-sided limits](@mds:def-one-sided-limit) are 0, so the derivative of order $j + 1$ at the knot is 0 too:
+The [exponent](@mds:def-power-exponent) $d - j - 1$ is at least 1,
+so this [difference quotient](@mds:def-difference-quotient) goes to 0
+as $t$ goes to 0.
+Both [one-sided limits](@mds:def-one-sided-limit) are 0,
+so the derivative of order $j + 1$ at the knot is 0 too:
 
 $$h^{(j + 1)}(\xi) = 0$$ {#eq-truncated-power-derivative-at-knot}
 
@@ -48,12 +52,14 @@ $$h^{(j + 1)}(\xi) = 0$$ {#eq-truncated-power-derivative-at-knot}
 Finally, we compare each derivative of order $j \le d - 1$ on the two sides of the knot.
 Left of the knot, it is 0.
 Right of the knot, the exponent $d - j$ in @eq-truncated-power-derivative-right is at least 1,
-so the derivative goes to 0 as $\predvar$ goes to $\xi$.
+so the derivative goes to 0
+as $\predvar$ goes to $\xi$.
 Both [limits](@mds:def-limit) equal $h^{(j)}(\xi) = 0$,
 so $h^{(j)}$ is [continuous at](@mds:def-continuous) $\xi$.
 
 On each side of $\xi$, $h$ is a [polynomial](@mds:def-polynomial) of [degree](@mds:def-polynomial-degree) at most $d$.
-So $h$ is a [piecewise polynomial of degree $d$](#def-piecewise-polynomial) whose derivatives through order $d - 1$ are [continuous](@mds:def-continuous).
+So $h$ is a [piecewise polynomial of degree $d$](#def-piecewise-polynomial)
+whose derivatives through order $d - 1$ are [continuous](@mds:def-continuous).
 Such a function is a [spline of degree $d$](#def-spline).
 
 The derivative of order $d$ is not continuous at the knot.

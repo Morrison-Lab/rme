@@ -2,8 +2,9 @@
 Adapted from @james2021islr2e [§7.1].
 :::
 
-The simplest way to allow a nonlinear effect of a [predictor](#def-predictors) $\Predvar$ is to extend the
-[linear regression model](@sds:def-linear-regression) by including [powers](@mds:def-power) of $\Predvar$ as additional predictors.
+The simplest way to allow a nonlinear effect of a [predictor](#def-predictors) $\Predvar$
+is to extend the [linear regression model](@sds:def-linear-regression)
+by including [powers](@mds:def-power) of $\Predvar$ as additional predictors.
 
 {{< slidebreak >}}
 
