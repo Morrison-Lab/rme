@@ -17,16 +17,16 @@ $$
 \ba
 \sumto{k}{K} \cumincf{k}{t}
 &= \sumto{k}{K} \Prf{T \le t, \text{ the event has type } k}
-&& \text{(definition of cumulative incidence)}
+\\ &\quad \text{(definition of cumulative incidence)}
 \\
 &= \Prf{T \le t}
-&& \text{(the types are disjoint and cover every event)}
+\\ &\quad \text{(the types are disjoint and cover every event)}
 \\
 &= 1 - \Prf{T > t}
-&& \text{(complement rule)}
+\\ &\quad \text{(complement rule)}
 \\
 &= 1 - \surv(t)
-&& \text{(definition of } \surv \text{)}
+\\ &\quad \text{(definition of } \surv \text{)}
 \ea
 $$ {#eq-prf-cif-sum}
 :::

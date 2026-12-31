@@ -20,31 +20,31 @@ $$
 \ba
 \red{\llik_i}(\prob_i)
    &\eqdef \logf{\Lik_i(\prob_i)}
-&& \text{(definition of the log-likelihood component)}
+\\ &\quad \text{(definition of the log-likelihood component)}
 \\ &= \logf{\prob_i^{\outvar_i}(1-\prob_i)^{1-\outvar_i}}
-&& \text{(Bernoulli likelihood)}
+\\ &\quad \text{(Bernoulli likelihood)}
 \\ &= \logf{\prob_i^{\outvar_i}} + \logf{(1-\prob_i)^{1-\outvar_i}}
-&& \text{(log of a product is the sum of the logs)}
+\\ &\quad \text{(log of a product is the sum of the logs)}
 \\ &= \outvar_i \logf{\prob_i} + (1 - \outvar_i) \logf{1-\prob_i}
-&& \text{(log of a power, twice)}
+\\ &\quad \text{(log of a power, twice)}
 \\ &= \outvar_i \logf{\prob_i} + 1 \cd \logf{1-\prob_i} - \outvar_i \cd \logf{1-\prob_i}
-&& \text{(distribute } (1-\outvar_i) \text{)}
+\\ &\quad \text{(distribute } (1-\outvar_i) \text{)}
 \\ &= \outvar_i \logf{\prob_i} + \logf{1-\prob_i} - \outvar_i \logf{1-\prob_i}
-&& \text{(multiplicative identity: } 1 \cd \logf{1-\prob_i} = \logf{1-\prob_i} \text{)}
+\\ &\quad \text{(multiplicative identity: } 1 \cd \logf{1-\prob_i} = \logf{1-\prob_i} \text{)}
 \\ &= \outvar_i \logf{\prob_i} - \outvar_i \logf{\teal{1-\prob_i}} + \logf{1-\prob_i}
-&& \text{(commute the addition)}
+\\ &\quad \text{(commute the addition)}
 \\ &= \outvar_i \paren{\logf{\red{\prob_i}} - \logf{\teal{1-\prob_i}}} + \logf{1-\prob_i}
-&& \text{(factor out } \outvar_i \text{)}
+\\ &\quad \text{(factor out } \outvar_i \text{)}
 \\ &= \outvar_i \logf{\frac{\red{\prob_i}}{\teal{1-\prob_i}}} + \logf{1-\prob_i}
-&& \text{(difference of logs is the log of the quotient)}
+\\ &\quad \text{(difference of logs is the log of the quotient)}
 \\ &= \outvar_i \logit(\prob_i) + \logf{1-\prob_i}
-&& \text{(log-odds identity: } \logit(\prob) = \logf{\prob/(1-\prob)} \text{)}
+\\ &\quad \text{(log-odds identity: } \logit(\prob) = \logf{\prob/(1-\prob)} \text{)}
 \\ &= \outvar_i \logodds_i + \logf{1-\prob_i}
-&& \text{(definition: } \logodds_i \eqdef \logit(\prob_i) \text{)}
+\\ &\quad \text{(definition: } \logodds_i \eqdef \logit(\prob_i) \text{)}
 \\ &= \outvar_i \logodds_i + \logf{\invf{1+\odds_i}}
-&& \text{(non-event probability: } 1-\prob_i = \invf{1+\odds_i} \text{)}
+\\ &\quad \text{(non-event probability: } 1-\prob_i = \invf{1+\odds_i} \text{)}
 \\ &= \outvar_i \logodds_i - \logf{1+\odds_i}
-&& \text{(log of a reciprocal)}
+\\ &\quad \text{(log of a reciprocal)}
 \ea
 $$ {#eq-logistic-loglik-component-steps}
 :::

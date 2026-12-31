@@ -21,34 +21,34 @@ $$
 \ba
 \condVar{\Outvar^* - \hat{\Outvar}^*}{\mX}
 &= \condVar{\noise^* - \tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(split the prediction error)}
+\\ &\quad \text{(split the prediction error)}
 \\
 &= \condVar{\noise^*}{\mX} + \condVar{-\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(variance of a sum of independent terms)}
+\\ &\quad \text{(variance of a sum of independent terms)}
 \\
 &= \ss + \condVar{-\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(variance of } \noise^* \text{)}
+\\ &\quad \text{(variance of } \noise^* \text{)}
 \\
 &= \ss + (-1)^2\,\condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(variance of a constant multiple)}
+\\ &\quad \text{(variance of a constant multiple)}
 \\
 &= \ss + \condVar{\tp{(\vxs)}\devof{\evb}{\vb}}{\mX}
-&& \text{(} (-1)^2 = 1 \text{)}
+\\ &\quad \text{(} (-1)^2 = 1 \text{)}
 \\
 &= \ss + \condVar{\tp{(\vxs)}\evb - \tp{(\vxs)}\vb}{\mX}
-&& \text{(distribute } \tp{(\vxs)} \text{)}
+\\ &\quad \text{(distribute } \tp{(\vxs)} \text{)}
 \\
 &= \ss + \condVar{\tp{(\vxs)}\evb}{\mX}
-&& \text{(shifting by a constant keeps the variance)}
+\\ &\quad \text{(shifting by a constant keeps the variance)}
 \\
 &= \ss + \bform{\Cov{\evb \given \mX}}{(\vxs)}{\vxs}
-&& \text{(variance of a linear combination)}
+\\ &\quad \text{(variance of a linear combination)}
 \\
 &= \ss + \bform{\paren{\ss\inv{\stprod{\mX}}}}{(\vxs)}{\vxs}
-&& \text{(covariance matrix of } \evb \text{)}
+\\ &\quad \text{(covariance matrix of } \evb \text{)}
 \\
 &= \ss + \ss\,\bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
-&& \text{(move the scalar } \ss \text{ to the front)}
+\\ &\quad \text{(move the scalar } \ss \text{ to the front)}
 \ea
 $$ {#eq-prediction-var-steps}
 :::

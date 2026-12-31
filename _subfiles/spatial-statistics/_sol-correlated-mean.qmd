@@ -5,8 +5,8 @@ Let $\Outvar_1$, $\Outvar_2$, and $\Outvar_3$ be the measurements.
 
 $$
 \ba
-\Var{\frac{\Outvar_1 + \Outvar_2 + \Outvar_3}{3}}
-&= \frac{1}{9} \Var{\Outvar_1 + \Outvar_2 + \Outvar_3}
+&\Var{\frac{\Outvar_1 + \Outvar_2 + \Outvar_3}{3}}
+\\ &= \frac{1}{9} \Var{\Outvar_1 + \Outvar_2 + \Outvar_3}
 \\ &\quad \text{(factor out the constant)}
 \\ &= \frac{1}{9} \paren{\sumto{i}{3} \Var{\Outvar_i} + 2 \Covs{\Outvar_1}{\Outvar_2} + 2 \Covs{\Outvar_2}{\Outvar_3} + 2 \Covs{\Outvar_1}{\Outvar_3}}
 \\ &\quad \text{(variance of a sum)}

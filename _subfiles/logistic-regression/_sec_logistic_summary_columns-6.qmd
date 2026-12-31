@@ -3,8 +3,8 @@
 **[Logistic regression](#def-logistic-regression)**
 $$
 \ba
-\Outvar_i \given \vX_i &\simind \Bernoulli(\probf{\vX_i}) \\
-\logitf{\probf{\vx}} &= \tprod{\vx}{\vb}
+&\Outvar_i \given \vX_i \simind \Bernoulli(\probf{\vX_i})
+\\ &\logitf{\probf{\vx}} = \tprod{\vx}{\vb}
 \ea
 $$ {#eq-summary-logistic-model}
 

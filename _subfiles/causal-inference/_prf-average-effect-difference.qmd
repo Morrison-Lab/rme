@@ -3,11 +3,11 @@ $$
 \ba
 \condE{\Outvar(1) - \Outvar(0)}{B}
 &= \condE{\Outvar(1) + (-1) \cdot \Outvar(0)}{B}
-&& \text{(rewriting the subtraction)}
+\\ &\quad \text{(rewriting the subtraction)}
 \\ &= \condE{\Outvar(1)}{B} + (-1) \cdot \condE{\Outvar(0)}{B}
-&& \text{(linearity of conditional expectation)}
+\\ &\quad \text{(linearity of conditional expectation)}
 \\ &= \condE{\Outvar(1)}{B} - \condE{\Outvar(0)}{B}
-&& \text{(multiplication by } -1 \text{)}
+\\ &\quad \text{(multiplication by } -1 \text{)}
 \ea
 $$ {#eq-average-effect-difference-proof}
 

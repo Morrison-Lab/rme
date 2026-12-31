@@ -99,36 +99,36 @@ $$
 \pmat{1 & a}
 \pmat{\sumin a_i^2 & -\nobs\smean{a} \\ -\nobs\smean{a} & \nobs}
 \pmat{1 \\ a}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= \frac{1}{\nobs\, S_{AA}}
 \pmat{1 & a}
 \pmat{\sumin a_i^2 - \nobs\smean{a}a \\ -\nobs\smean{a} + \nobs a}
-&& \text{(multiply the matrix by } \vx \text{)}
+\\ &\quad \text{(multiply the matrix by } \vx \text{)}
 \\
 &= \frac{\sumin a_i^2 - \nobs\smean{a}a + a\paren{-\nobs\smean{a} + \nobs a}}{\nobs\, S_{AA}}
-&& \text{(multiply by } \tp{\vx} \text{)}
+\\ &\quad \text{(multiply by } \tp{\vx} \text{)}
 \\
 &= \frac{\sumin a_i^2 - \nobs\smean{a}a - \nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
-&& \text{(distribute } a \text{)}
+\\ &\quad \text{(distribute } a \text{)}
 \\
 &= \frac{\sumin a_i^2 - 2\nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
-&& \text{(combine like terms)}
+\\ &\quad \text{(combine like terms)}
 \\
 &= \frac{S_{AA} + \nobs\smean{a}^2 - 2\nobs\smean{a}a + \nobs a^2}{\nobs\, S_{AA}}
-&& \text{(substitute } \textstyle\sumin a_i^2 \text{)}
+\\ &\quad \text{(substitute } \textstyle\sumin a_i^2 \text{)}
 \\
 &= \frac{S_{AA} + \nobs\paren{a^2 - 2\smean{a}a + \smean{a}^2}}{\nobs\, S_{AA}}
-&& \text{(factor out } \nobs \text{)}
+\\ &\quad \text{(factor out } \nobs \text{)}
 \\
 &= \frac{S_{AA} + \nobs\sqf{a - \smean{a}}}{\nobs\, S_{AA}}
-&& \text{(square of a difference)}
+\\ &\quad \text{(square of a difference)}
 \\
 &= \frac{S_{AA}}{\nobs\, S_{AA}} + \frac{\nobs\sqf{a - \smean{a}}}{\nobs\, S_{AA}}
-&& \text{(split the fraction)}
+\\ &\quad \text{(split the fraction)}
 \\
 &= \frac{1}{\nobs} + \frac{\sqf{a - \smean{a}}}{S_{AA}}
-&& \text{(cancel)}
+\\ &\quad \text{(simplify each fraction)}
 \ea
 $$ {#eq-slr-qform}
 

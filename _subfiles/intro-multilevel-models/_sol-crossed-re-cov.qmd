@@ -5,16 +5,16 @@ $$
 \ba
 \Cov{\Outvar_{11}, \Outvar_{12}}
 &= \Cov{\mean + P_1 + S_1 + \epsilon_{11},\ \mean + P_1 + S_2 + \epsilon_{12}}
-&& \text{(model)}
+\\ &\quad \text{(model)}
 \\
 &= \Cov{P_1 + S_1 + \epsilon_{11},\ P_1 + S_2 + \epsilon_{12}}
-&& \text{(drop } \mean \text{)}
+\\ &\quad \text{(drop } \mean \text{)}
 \\
 &= \Cov{P_1, P_1}
-&& \text{(other pairs independent)}
+\\ &\quad \text{(other pairs independent)}
 \\
 &= \sigma_P^2
-&& \text{(variance of } P_1 \text{)}
+\\ &\quad \text{(variance of } P_1 \text{)}
 \ea
 $$ {#eq-sol-crossed-re-cov}
 

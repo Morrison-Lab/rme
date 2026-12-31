@@ -24,16 +24,16 @@ $$
 \ba
 \logitf{\expitf{\logodds}}
 &\eqdef \logf{\oddsf{\expitf{\logodds}}}
-&& \text{(definition of logit)}
+\\ &\quad \text{(definition of logit)}
 \\
 &= \logf{\oddsf{\invoddsf{\expf{\logodds}}}}
-&& \text{(definition of expit)}
+\\ &\quad \text{(definition of expit)}
 \\
 &= \logf{\expf{\logodds}}
-&& \text{(odds inverts inverse-odds)}
+\\ &\quad \text{(odds inverts inverse-odds)}
 \\
 &= \logodds
-&& \text{(logarithm inverts exponential)}
+\\ &\quad \text{(logarithm inverts exponential)}
 \ea
 $$ {#eq-logit-of-expit}
 
@@ -43,16 +43,16 @@ $$
 \ba
 \expitf{\logitf{\prob}}
 &\eqdef \invoddsf{\expf{\logitf{\prob}}}
-&& \text{(definition of expit)}
+\\ &\quad \text{(definition of expit)}
 \\
 &= \invoddsf{\expf{\logf{\oddsf{\prob}}}}
-&& \text{(definition of logit)}
+\\ &\quad \text{(definition of logit)}
 \\
 &= \invoddsf{\oddsf{\prob}}
-&& \text{(exponential inverts logarithm)}
+\\ &\quad \text{(exponential inverts logarithm)}
 \\
 &= \prob
-&& \text{(inverse-odds inverts odds)}
+\\ &\quad \text{(inverse-odds inverts odds)}
 \ea
 $$ {#eq-expit-of-logit}
 

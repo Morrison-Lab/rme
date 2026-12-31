@@ -65,25 +65,25 @@ $$
 \ba
 \Covf{F_j, F_l}
 &= \E{F_j F_l} - \E{F_j}\E{F_l}
-&& \text{(covariance identity)}
+\\ &\quad \text{(covariance identity)}
 \\
 &= \frac{d_i(d_i-1)}{r_i(r_i-1)} - \frac{d_i^2}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(probabilities that both fail, and that each fails)}
+\\ &\quad \text{(probabilities that both fail, and that each fails)}
 \\
 &= \frac{r_i d_i(d_i-1) - d_i^2(r_i-1)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(common denominator)}
+\\ &\quad \text{(common denominator)}
 \\
 &= \frac{d_i\sb{r_i(d_i-1) - d_i(r_i-1)}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(factor out } d_i \text{)}
+\\ &\quad \text{(factor out } d_i \text{)}
 \\
 &= \frac{d_i\sb{r_i d_i - r_i - d_i r_i + d_i}}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\
 &= \frac{d_i(d_i - r_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(cancel } r_i d_i \text{)}
+\\ &\quad \text{(cancel } r_i d_i \text{)}
 \\
 &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(factor out } -1 \text{)}
+\\ &\quad \text{(factor out } -1 \text{)}
 \ea
 $$ {#eq-logrank-cov-indicator}
 
@@ -96,19 +96,19 @@ $$
 \ba
 \Varf{d_{gi} - r_{gi}\ehaz_i} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 &= \Varf{d_{gi}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(} r_{gi}\ehaz_i \text{ is a constant, given the counts)}
+\\ &\quad \text{(} r_{gi}\ehaz_i \text{ is a constant, given the counts)}
 \\
 &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} - r_{gi}(r_{gi}-1)\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(variance of a sum)}
+\\ &\quad \text{(variance of a sum)}
 \\
 &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \paren{1 - \frac{r_{gi}-1}{r_i-1}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(factor)}
+\\ &\quad \text{(factor)}
 \\
 &= r_{gi} \frac{d_i(r_i-d_i)}{r_i^2} \cdot \frac{r_i-r_{gi}}{r_i-1} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-&& \text{(common denominator)}
+\\ &\quad \text{(common denominator)}
 \\
 &= \frac{r_{1i}\, r_{2i}\, d_i (r_i-d_i)}{r_i^2 (r_i-1)}
-&& \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
+\\ &\quad \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
 \ea
 $$ {#eq-logrank-var-one-time}
 

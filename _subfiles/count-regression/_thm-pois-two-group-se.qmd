@@ -110,13 +110,13 @@ $$
 \ba
 \ese{\eb_1}^2
 &= \frac{D_0 + D_1}{D_0 D_1}
-&& \text{(lower-right entry)} \\
+\\ &\quad \text{(lower-right entry)} \\
 &= \frac{D_0}{D_0 D_1} + \frac{D_1}{D_0 D_1}
-&& \text{(split the fraction)} \\
+\\ &\quad \text{(split the fraction)} \\
 &= \frac{1}{D_1} + \frac{1}{D_0}
-&& \text{(simplify each fraction)} \\
+\\ &\quad \text{(simplify each fraction)} \\
 &= \frac{1}{D_0} + \frac{1}{D_1}
-&& \text{(swap the two terms)}
+\\ &\quad \text{(swap the two terms)}
 \ea
 $$ {#eq-pois-two-group-var}
 

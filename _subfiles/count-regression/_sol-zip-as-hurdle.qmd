@@ -24,9 +24,9 @@ $$
 \ba
 \probs_+ \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
 &= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}} \cdot \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
-&& \text{(substitute)} \\
+\\ &\quad \text{(substitute)} \\
 &= (1 - \probs) \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}}
-&& \text{(cancel)}
+\\ &\quad \text{(divide by the shared factor)}
 \ea
 $$ {#eq-sol-zip-as-hurdle-positive}
 

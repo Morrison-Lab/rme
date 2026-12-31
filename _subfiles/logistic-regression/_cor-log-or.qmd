@@ -17,10 +17,10 @@ $$\logf{\ror(\vx,\vxs)} = \difflogodds$$ {#eq-log-or-diff-logodds}
 $$
 \ba
 \logf{\ror(\vx,\vxs)} &= \logf{\expf{\difflogodds}}
-&& \text{(odds ratio from the difference in log-odds)}
+\\ &\quad \text{(odds ratio from the difference in log-odds)}
 \\
 &= \difflogodds
-&& \text{(natural logarithm and exponential are inverse functions)}
+\\ &\quad \text{(natural logarithm and exponential are inverse functions)}
 \ea
 $$ {#eq-log-or-diff-logodds-proof}
 

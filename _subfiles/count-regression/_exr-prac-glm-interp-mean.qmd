@@ -43,17 +43,17 @@ $$
 \ba
 \mean_0
 &= \exp{\regcoef_0} \cdot (\exp{\regcoef_1})^0
-&& \text{(set } \predvar_i = 0 \text{)}
+\\ &\quad \text{(set } \predvar_i = 0 \text{)}
 \\
 &= \exp{\regcoef_0}
-&& \text{(any number to the power 0 is 1)}
+\\ &\quad \text{(any number to the power 0 is 1)}
 \\
 \mean_1
 &= \exp{\regcoef_0} \cdot (\exp{\regcoef_1})^1
-&& \text{(set } \predvar_i = 1 \text{)}
+\\ &\quad \text{(set } \predvar_i = 1 \text{)}
 \\
 &= \exp{\regcoef_0 + \regcoef_1}
-&& \text{(the product of exponentials is the exponential of a sum)}
+\\ &\quad \text{(the product of exponentials is the exponential of a sum)}
 \ea
 $$ {#eq-prac-glm-interp-means}
 
