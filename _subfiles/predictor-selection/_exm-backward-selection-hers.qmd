@@ -2,10 +2,10 @@
 #### Backward selection for the effect of hormone therapy on LDL cholesterol
 <!-- no-figure: the example compares fits of one coefficient, which its table shows -->
 
-HERS assigned women to hormone therapy or placebo [at random](@pds:def-random-choice).
 The [outcome](#def-outcome) is LDL cholesterol after one year.
-All seven [covariates](#def-predictors) were measured before [treatment](@pds:def-exposure) started,
-so they cause no [confounding](#def-confounding-obs).
+All seven [covariates](#def-predictors) were measured before [treatment](@pds:def-exposure) started.
+HERS assigned women to hormone therapy or placebo [at random](@pds:def-random-choice),
+so none of these covariates is a [confounder](#def-confounder).
 They can still improve the [precision](@pds:def-precision) of the [estimated](@sds:def-estimate) effect.
 
 Backward selection by [AIC](@sds:def-aic) can drop any variable, treatment included.
