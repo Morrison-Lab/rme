@@ -2852,6 +2852,16 @@
    "position": 0
   },
   {
+   "id": "rme/count-regression#cor-pois-two-group-rr",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "cor-pois-two-group-rr",
+   "kind": "cor",
+   "title": "The estimated rate ratio of two groups is the ratio of their crude rates",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/count-regression#def-exact-rate-test",
    "site": "rme",
    "page": "count-regression",
@@ -2859,7 +2869,7 @@
    "kind": "def",
    "title": "Exact test for two rates",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "rme/count-regression#def-pois-deviance-residual",
@@ -2869,7 +2879,7 @@
    "kind": "def",
    "title": "Deviance residual in Poisson regression",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "rme/count-regression#def-pois-pearson-residual",
@@ -2879,7 +2889,7 @@
    "kind": "def",
    "title": "Pearson residual in Poisson regression",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "rme/count-regression#def-pois-std-pearson-residual",
@@ -2889,7 +2899,7 @@
    "kind": "def",
    "title": "Standardized Pearson residual in Poisson regression",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "rme/count-regression#def-poisson-reg",
@@ -2919,7 +2929,7 @@
    "kind": "def",
    "title": "Sign function",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "rme/count-regression#thm-pois-conditional-binomial",
@@ -2929,7 +2939,7 @@
    "kind": "thm",
    "title": "Given their sum, one of two Poisson counts is binomial",
    "external": false,
-   "position": 6
+   "position": 8
   },
   {
    "id": "rme/count-regression#thm-pois-deviance",
@@ -2939,7 +2949,7 @@
    "kind": "thm",
    "title": "The deviance of a Poisson regression model depends only on the observed and fitted counts",
    "external": false,
-   "position": 13
+   "position": 15
   },
   {
    "id": "rme/count-regression#thm-pois-deviance-residual",
@@ -2949,7 +2959,17 @@
    "kind": "thm",
    "title": "Deviance residuals in Poisson regression",
    "external": false,
-   "position": 12
+   "position": 14
+  },
+  {
+   "id": "rme/count-regression#thm-pois-exposure-unit",
+   "site": "rme",
+   "page": "count-regression",
+   "div": "thm-pois-exposure-unit",
+   "kind": "thm",
+   "title": "Changing the unit of exposure is a change to the intercept term only",
+   "external": false,
+   "position": 7
   },
   {
    "id": "rme/count-regression#thm-pois-fitted-totals",
@@ -2959,7 +2979,7 @@
    "kind": "thm",
    "title": "Poisson regression reproduces observed totals",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/count-regression#thm-pois-two-group-mle",
@@ -2967,7 +2987,7 @@
    "page": "count-regression",
    "div": "thm-pois-two-group-mle",
    "kind": "thm",
-   "title": "Poisson regression estimates for two groups",
+   "title": "The estimated rates of two groups are their crude rates",
    "external": false,
    "position": 3
   },
@@ -2979,7 +2999,7 @@
    "kind": "thm",
    "title": "Standard error of a two-group log rate ratio",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/count-regression#thm-poisson-rate-ratio",
@@ -3269,7 +3289,7 @@
    "kind": "cor",
    "title": "Without covariates, the Breslow estimator is the Nelson-Aalen estimator",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-ph-first-order-interval-fail-prob",
@@ -3279,7 +3299,7 @@
    "kind": "cor",
    "title": "The first-order probability is a shared baseline factor times a hazard ratio",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/fitting-proportional-hazards-models#cor-ph-partial-loglik-concave",
@@ -3289,7 +3309,7 @@
    "kind": "cor",
    "title": "The log partial likelihood is concave",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-baseline-cuhaz-est",
@@ -3299,7 +3319,7 @@
    "kind": "def",
    "title": "Breslow estimator of the baseline cumulative hazard, Breslow's estimator",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-breslow-ties",
@@ -3309,7 +3329,7 @@
    "kind": "def",
    "title": "Breslow's partial likelihood for tied failures",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-efron-ties",
@@ -3319,7 +3339,7 @@
    "kind": "def",
    "title": "Efron's partial likelihood for tied failures",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-first-order-interval-fail-prob",
@@ -3329,7 +3349,7 @@
    "kind": "def",
    "title": "First-order interval failure probability",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-interval-lik-factor",
@@ -3339,7 +3359,7 @@
    "kind": "def",
    "title": "Per-interval likelihood factor",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-partial-lik",
@@ -3369,7 +3389,7 @@
    "kind": "def",
    "title": "Risk-set covariate covariance matrix",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-mean",
@@ -3379,7 +3399,7 @@
    "kind": "def",
    "title": "Risk-set covariate mean",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/fitting-proportional-hazards-models#def-ph-risk-set-score",
@@ -3389,7 +3409,7 @@
    "kind": "def",
    "title": "Risk-set score total",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-censored-lik",
@@ -3399,7 +3419,7 @@
    "kind": "lem",
    "title": "The likelihood of censored data is a product of survival and hazard values",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-first-order-interval-fail-approx",
@@ -3409,7 +3429,7 @@
    "kind": "lem",
    "title": "The first-order probability approximates the interval failure probability",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-lik-by-interval",
@@ -3419,7 +3439,7 @@
    "kind": "lem",
    "title": "The likelihood is approximately a product of per-interval factors",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-closes-loop",
@@ -3429,7 +3449,7 @@
    "kind": "lem",
    "title": "The likelihood at the best jumps is a constant times the partial likelihood",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-mle",
@@ -3439,7 +3459,7 @@
    "kind": "lem",
    "title": "The best jump is one divided by the risk-set score total",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-point-mass",
@@ -3449,7 +3469,7 @@
    "kind": "lem",
    "title": "A jump between the event times lowers the likelihood or leaves it the same",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-breslow-profile-lik",
@@ -3459,7 +3479,7 @@
    "kind": "lem",
    "title": "The likelihood of a step function has one factor for each event time",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-censored-lik",
@@ -3469,7 +3489,7 @@
    "kind": "lem",
    "title": "The censored-data likelihood is a product of baseline and covariate factors",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-event-chain-rule",
@@ -3479,7 +3499,7 @@
    "kind": "lem",
    "title": "The probability of an event is a \"which subject\" factor times a \"whether\" factor",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-single-subj-fail",
@@ -3489,7 +3509,7 @@
    "kind": "lem",
    "title": "The failure probability of one subject is a shared factor times a hazard ratio",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-whether-failure",
@@ -3499,7 +3519,7 @@
    "kind": "lem",
    "title": "The probability of one failure is a shared factor times the risk-set score total",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-ph-which-subject",
@@ -3509,7 +3529,7 @@
    "kind": "lem",
    "title": "The partial likelihood contribution approximates the \"which subject\" factor",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/fitting-proportional-hazards-models#lem-surv-discretized",
@@ -3519,7 +3539,7 @@
    "kind": "lem",
    "title": "The survival function at a grid time is a product over the grid intervals",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-breslow-maximizes",
@@ -3529,7 +3549,7 @@
    "kind": "thm",
    "title": "The Breslow estimator maximizes the likelihood when the coefficients are given",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-factored-lik",
@@ -3539,7 +3559,7 @@
    "kind": "thm",
    "title": "The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-hessian",
@@ -3549,7 +3569,7 @@
    "kind": "thm",
    "title": "The full Hessian for the coefficients is minus a weighted sum of outer products",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-loglik",
@@ -3559,7 +3579,7 @@
    "kind": "thm",
    "title": "The full log-likelihood is a sum over the subjects",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-full-score",
@@ -3569,7 +3589,17 @@
    "kind": "thm",
    "title": "The full score is a sum of covariate vectors times observed minus expected events",
    "external": false,
-   "position": 30
+   "position": 31
+  },
+  {
+   "id": "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "site": "rme",
+   "page": "fitting-proportional-hazards-models",
+   "div": "thm-ph-order-only",
+   "kind": "thm",
+   "title": "The partial likelihood depends on the follow-up times only through their order",
+   "external": false,
+   "position": 2
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
@@ -3579,7 +3609,7 @@
    "kind": "thm",
    "title": "The partial Hessian is minus the sum of the risk-set covariance matrices",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-loglik",
@@ -3589,7 +3619,7 @@
    "kind": "thm",
    "title": "The log partial likelihood is a sum over the event times",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/fitting-proportional-hazards-models#thm-ph-partial-score",
@@ -3599,7 +3629,7 @@
    "kind": "thm",
    "title": "The partial score is a sum of observed minus expected covariates",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
@@ -6749,7 +6779,7 @@
    "kind": "cor",
    "title": "With independent truncation, the people under observation have the population's hazard",
    "external": false,
-   "position": 30
+   "position": 33
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-KM-estimator",
@@ -6769,7 +6799,7 @@
    "kind": "def",
    "title": "Approximate log-rank statistic",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-delayed-entry-risk-set",
@@ -6779,7 +6809,7 @@
    "kind": "def",
    "title": "Risk set with delayed entry",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-inv-surv-fn",
@@ -6789,7 +6819,7 @@
    "kind": "def",
    "title": "Empirical inverse survival function (empirical survival quantile function)",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-emp-surv-no-cens",
@@ -6809,7 +6839,7 @@
    "kind": "def",
    "title": "Independent truncation",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-censoring",
@@ -6819,7 +6849,7 @@
    "kind": "def",
    "title": "Interval censoring",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-interval-fail-prob",
@@ -6839,7 +6869,7 @@
    "kind": "def",
    "title": "Kaplan-Meier estimator of the cumulative hazard",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-left-truncation",
@@ -6849,7 +6879,27 @@
    "kind": "def",
    "title": "Left truncation",
    "external": false,
-   "position": 24
+   "position": 27
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-logrank-expected",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-logrank-expected",
+   "kind": "def",
+   "title": "Expected number of failures under the null hypothesis",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#def-logrank-score",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "def-logrank-score",
+   "kind": "def",
+   "title": "Observed minus expected score",
+   "external": false,
+   "position": 12
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-logrank-test",
@@ -6859,7 +6909,7 @@
    "kind": "def",
    "title": "Log-rank test, Mantel-Cox test",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-na-cuhaz-est",
@@ -6869,7 +6919,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-na-surv-est",
@@ -6879,7 +6929,7 @@
    "kind": "def",
    "title": "Nelson-Aalen estimator of the survival function",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-number-at-risk",
@@ -6899,7 +6949,7 @@
    "kind": "def",
    "title": "Right truncation",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "rme/nonparametric-survival-analysis#def-risk-set",
@@ -6919,7 +6969,7 @@
    "kind": "def",
    "title": "Staggered entry",
    "external": false,
-   "position": 25
+   "position": 28
   },
   {
    "id": "rme/nonparametric-survival-analysis#lem-cond-surv-ratio",
@@ -6939,7 +6989,17 @@
    "kind": "prp",
    "title": "The Kaplan-Meier cumulative hazard estimate is a sum over the event times",
    "external": false,
-   "position": 21
+   "position": 24
+  },
+  {
+   "id": "rme/nonparametric-survival-analysis#prp-logrank-scores-sum",
+   "site": "rme",
+   "page": "nonparametric-survival-analysis",
+   "div": "prp-logrank-scores-sum",
+   "kind": "prp",
+   "title": "The observed minus expected scores of all groups add up to zero",
+   "external": false,
+   "position": 13
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-KM-est-no-cens",
@@ -6959,7 +7019,7 @@
    "kind": "thm",
    "title": "With two groups, the approximate log-rank statistic is at most the log-rank statistic",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-delayed-entry-hazard",
@@ -6969,7 +7029,7 @@
    "kind": "thm",
    "title": "With independent truncation, the people under observation have the population's chance of an event",
    "external": false,
-   "position": 29
+   "position": 32
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
@@ -6999,7 +7059,7 @@
    "kind": "thm",
    "title": "Ignoring delayed entry never lowers the Kaplan-Meier estimate",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-km-gaps",
@@ -7019,7 +7079,7 @@
    "kind": "thm",
    "title": "Log-rank statistic, two groups",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-na-above-km",
@@ -7029,7 +7089,7 @@
    "kind": "thm",
    "title": "The Nelson-Aalen survival estimate is at least the Kaplan-Meier estimate",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-na-surv-product",
@@ -7039,7 +7099,7 @@
    "kind": "thm",
    "title": "The Nelson-Aalen survival estimate is a product over the event times",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "rme/nonparametric-survival-analysis#thm-surv-product",
@@ -7059,7 +7119,7 @@
    "kind": "thm",
    "title": "Variance of Nelson-Aalen estimator",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/odds-ratio-alternatives#cor-constant-rr-collapsible",
@@ -11720,6 +11780,14 @@
    "sds/model-validation#def-data-set"
   ],
   [
+   "rme/count-regression#cor-pois-two-group-rr",
+   "rme/count-regression#def-rate-ratio-patterns"
+  ],
+  [
+   "rme/count-regression#cor-pois-two-group-rr",
+   "rme/count-regression#thm-pois-two-group-mle"
+  ],
+  [
    "rme/count-regression#def-exact-rate-test",
    "rme/count-regression#thm-pois-conditional-binomial"
   ],
@@ -11804,6 +11872,14 @@
    "rme/linear-models-fit-and-selection#def-saturated-model"
   ],
   [
+   "rme/count-regression#thm-pois-exposure-unit",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/count-regression#thm-pois-exposure-unit",
+   "rme/count-regression#def-poisson-reg"
+  ],
+  [
    "rme/count-regression#thm-pois-fitted-totals",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -11826,18 +11902,6 @@
   [
    "rme/count-regression#thm-pois-two-group-mle",
    "rme/count-regression#def-poisson-reg"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-mle",
-   "rme/count-regression#def-rate-ratio-patterns"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "rme/count-regression#thm-pois-two-group-mle",
-   "sds/intro-MLEs#def-score-equation"
   ],
   [
    "rme/count-regression#thm-pois-two-group-se",
@@ -12592,6 +12656,34 @@
    "rme/proportional-hazards-models#def-base-hazard"
   ],
   [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/fitting-proportional-hazards-models#def-ph-partial-lik-contribution"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/nonparametric-survival-analysis#def-risk-set"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/proportional-hazards-models#def-ph-model"
+  ],
+  [
+   "rme/fitting-proportional-hazards-models#thm-ph-order-only",
+   "rme/proportional-hazards-models#def-risk-score"
+  ],
+  [
    "rme/fitting-proportional-hazards-models#thm-ph-partial-hessian",
    "mds/algebra-sums#def-summation"
   ],
@@ -12781,7 +12873,15 @@
   ],
   [
    "rme/generalized-additive-models#thm-local-constant",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/generalized-additive-models#thm-local-constant",
    "rme/generalized-additive-models#def-local-regression"
+  ],
+  [
+   "rme/generalized-additive-models#thm-local-constant",
+   "rme/generalized-additive-models#def-tricube-kernel"
   ],
   [
    "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -15684,6 +15784,22 @@
    "rme/nonparametric-survival-analysis#def-KM-estimator"
   ],
   [
+   "rme/nonparametric-survival-analysis#def-logrank-expected",
+   "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-logrank-expected",
+   "rme/intro-to-survival-analysis#def-surv-fn"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-logrank-expected",
+   "rme/nonparametric-survival-analysis#def-number-at-risk"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#def-logrank-score",
+   "rme/nonparametric-survival-analysis#def-logrank-expected"
+  ],
+  [
    "rme/nonparametric-survival-analysis#def-logrank-test",
    "rme/intro-to-survival-analysis#def-surv-fn"
   ],
@@ -15742,6 +15858,14 @@
   [
    "rme/nonparametric-survival-analysis#prp-km-cuhaz-sum",
    "rme/nonparametric-survival-analysis#def-km-cuhaz-est"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#prp-logrank-scores-sum",
+   "rme/nonparametric-survival-analysis#def-logrank-expected"
+  ],
+  [
+   "rme/nonparametric-survival-analysis#prp-logrank-scores-sum",
+   "rme/nonparametric-survival-analysis#def-logrank-score"
   ],
   [
    "rme/nonparametric-survival-analysis#thm-approx-logrank",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 5:43:50 (UTC)
+Last modified: 2026-12-31: 6:58:37 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1903,29 +1903,139 @@ Kleinbaum [\[5, pp. 67–69\]](#ref-kleinbaum2012survival) uses $m_{if}$ and $n_
 
 ## 3.2 Expected counts under the null
 
-The [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is
+> **NOTE:**
+>
+> **Definition 3.1 (Expected number of failures under the null hypothesis)**
+>
+> Let $H_0$ be the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that all $G$ groups have the same [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). The **expected number of failures** in group $g$ at failure time $t_i$ is the product of the group’s [number at risk](#def-number-at-risk) $r_{gi}$ and the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{{\mathbb{h}}}_i= d_i/ r_i$ of the pooled groups [\[5, p. 68\]](#ref-kleinbaum2012survival):
+>
+> $$e_{gi} \stackrel{\text{def}}{=}r_{gi} \cdot\hat{{\mathbb{h}}}_i
+> \tag{3.1}$$
 
-$$H_0:\; \text{all $G$ groups have the same survival function.}$$
+The [expected number of failures](#def-logrank-expected) is also the group’s [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the people [at risk](#def-number-at-risk), times the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [number of failures](https://morrison-lab.github.io/sds/data.html#def-count):
 
-Under $H_0$, the pooled marginal [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) estimate at time $t_i$ is
+$$e_{gi} = \underbrace{\frac{r_{gi}}{r_i}}_{\text{proportion at risk}} \cdot\underbrace{d_i}_{\text{total failures}}
+\tag{3.2}$$
 
-$$\hat{{\mathbb{h}}}_i = \frac{d_i}{r_i}.$$
+> **NOTE:**
+>
+> **Definition 3.2 (Observed minus expected score)**
+>
+> Let $O_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} d_{gi}$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) [number of failures](https://morrison-lab.github.io/sds/data.html#def-count) in group $g$, and let $E_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} e_{gi}$ be the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the group’s [expected numbers of failures](#def-logrank-expected). The **observed minus expected score** of group $g$ is the [difference between](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) them [\[5, p. 69\]](#ref-kleinbaum2012survival):
+>
+> $$O_g - E_g \stackrel{\text{def}}{=}\sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \tag{3.3}$$
 
-The **expected** number of failures in group $g$ at time $t_i$ under $H_0$ is the pooled hazard applied to that group’s [risk set](#def-risk-set) [\[5, p. 68\]](#ref-kleinbaum2012survival), “expected-cell-counts” box:
+> **NOTE:**
+>
+> **Example 3.1 (Observed and expected failures of four participants)**
+>
+> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 3.2](#tbl-logrank-hand).
+>
+> > **NOTE:**
+> >
+> > | $i$ | $t_i$ | $r_{1i}$ | $r_{2i}$ | $r_i$ | $d_{1i}$ | $d_i$ |
+> > |-----|-------|----------|----------|-------|----------|-------|
+> > | 1   | 1     | 2        | 2        | 4     | 1        | 1     |
+> > | 2   | 2     | 1        | 2        | 3     | 1        | 1     |
+> > | 3   | 3     | 0        | 2        | 2     | 0        | 1     |
+> >
+> > Table 3.2: [Numbers at risk](#def-number-at-risk) and [numbers of failures](https://morrison-lab.github.io/sds/data.html#def-count) for four participants in two groups.
+>
+> Group 1 had two failures, so $O_1 = 2$. Its [expected number of failures](#def-logrank-expected), according to [Equation 3.2](#eq-logrank-expected-share), is:
+>
+> $$\begin{aligned}
+> E_1
+> &= \sum_{i=1}^{3} \frac{r_{1i}}{r_i} \cdot d_i
+> && \text{(sum of the expected counts over failure times)}
+> \\
+> &= \frac{2}{4} \cdot 1 + \frac{1}{3} \cdot 1 + \frac{0}{2} \cdot 1
+> && \text{(substitute the counts)}
+> \\
+> &= \frac{1}{2} + \frac{1}{3} + 0
+> && \text{(arithmetic)}
+> \\
+> &= \frac{5}{6}
+> && \text{(common denominator 6)}
+> \end{aligned}
+> \tag{3.4}$$
+>
+> The [observed minus expected score](#def-logrank-score) of group 1 is $2 - 5/6 = 7/6$: group 1 had more failures than [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) under the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis).
 
-$$e_{gi}
-\;=\; r_{gi}\,\hat{{\mathbb{h}}}_i
-\;=\; \underbrace{\frac{r_{gi}}{r_i}}_{\text{fraction at risk}}\;\cdot\;
-      \underbrace{d_i}_{\text{total failures}}
-\tag{3.1}$$
+> **NOTE:**
+>
+> **Proposition 3.1 (The observed minus expected scores of all groups add up to zero)**
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [observed minus expected scores](#def-logrank-score) of all $G$ groups is zero:
+>
+> $$\sum_{g=1}^{G} \mathopen{}\left(O_g - E_g\right)\mathclose{} = 0 % <!-- check-macro-expansions: allow: a gap between two counts -->
+> \tag{3.5}$$
 
-The **summed observed minus expected score** for group $g$ over all failure times is:
+> **NOTE:**
+>
+> *Proof*. First, we add up the [expected numbers of failures](#def-logrank-expected) at one failure time $t_i$:
+>
+> $$\begin{aligned}
+> \sum_{g=1}^{G} e_{gi}
+> &= \sum_{g=1}^{G} r_{gi} \cdot\frac{d_i}{r_i}
+> && \text{(definition)}
+> \\
+> &= \frac{d_i}{r_i} \cdot\sum_{g=1}^{G} r_{gi}
+> && \text{(constant factor)}
+> \\
+> &= \frac{d_i}{r_i} \cdot r_i
+> && \text{(total at risk)}
+> \\
+> &= d_i
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{3.6}$$
+>
+> Next, we add up the scores of the groups:
+>
+> $$\begin{aligned}
+> \sum_{g=1}^{G} \mathopen{}\left(O_g - E_g\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> &= \sum_{g=1}^{G} \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> && \text{(definition)}
+> \\
+> &= \sum_{i=1}^{k} \sum_{g=1}^{G} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> && \text{(change the order)}
+> \\
+> &= \sum_{i=1}^{k} \mathopen{}\left(\sum_{g=1}^{G} d_{gi} - \sum_{g=1}^{G} e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> && \text{(split the sum)}
+> \\
+> &= \sum_{i=1}^{k} \mathopen{}\left(d_i- \sum_{g=1}^{G} e_{gi}\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> && \text{(total failures)}
+> \\
+> &= \sum_{i=1}^{k} \mathopen{}\left(d_i- d_i\right)\mathclose{} % <!-- check-macro-expansions: allow: a gap between two counts -->
+> && \text{(sum of expected numbers)}
+> \\
+> &= 0
+> && \text{(every term is zero)}
+> \end{aligned}
+> \tag{3.7}$$
 
-$$O_g - E_g \;\stackrel{\text{def}}{=}\; \sum_{i=1}^{k} \mathopen{}\left(d_{gi} - e_{gi}\right)\mathclose{}.$$
+> **NOTE:**
+>
+> **Example 3.2 (The score of the second group)**
+>
+> In [Example 3.1](#exm-logrank-score), group 2 had one failure, at time 3. Its [expected number of failures](#def-logrank-expected) is:
+>
+> $$\begin{aligned}
+> E_2
+> &= \frac{2}{4} \cdot 1 + \frac{2}{3} \cdot 1 + \frac{2}{2} \cdot 1
+> && \text{(substitute the counts)}
+> \\
+> &= \frac{13}{6}
+> && \text{(common denominator 6)}
+> \end{aligned}
+> \tag{3.8}$$
+>
+> Its [observed minus expected score](#def-logrank-score) is $1 - 13/6 = -7/6$. The score of group 1 is $7/6$, and the two scores add up to zero, as [Proposition 3.1](#prp-logrank-scores-sum) says.
 
 ## 3.3 Log-rank statistic (two groups)
 
-For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 = -(O_2 - E_2)$ (the total failures at each $t_i$ are by definition partitioned across the two groups), so it does not matter which group we use to form the [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic).
+According to [Proposition 3.1](#prp-logrank-scores-sum), the [observed minus expected scores](#def-logrank-score) of two groups add up to zero, so $O_1 - E_1 = -\mathopen{}\left(O_2 - E_2\right)\mathclose{}$. Both groups then give the same [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic).
 
 > **NOTE:**
 >
@@ -1934,14 +2044,14 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > $$\chi^2_{\text{LR}}
 > \;=\; \frac{(O_g - E_g)^2}{{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}}
 > \;\stackrel{H_0}{\ \dot{\sim} \ }\; \chi^2_1.
-> \tag{3.2}$$
+> \tag{3.9}$$
 >
 > Let $r_{1i}$ and $r_{2i}$ be the [numbers at risk](#def-number-at-risk) in groups 1 and 2 at time $t_i$ (i.e., $r_{gi}$ from [Section 3.1](#sec-logrank-notation)). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}$, summed over the failure times with more than one person [at risk](#def-number-at-risk), is
 >
 > $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_g - E_g\right)\mathclose{}}
 > \;=\; \sum_{i=1}^{k}
 >    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}. % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> \tag{3.3}$$
+> \tag{3.10}$$
 >
 > For two groups, the variance is the same whether computed for group 1 or group 2. The [chi-squared](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is an approximation for large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) when the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) $H_0$ is true.
 >
@@ -1959,7 +2069,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > &= \frac{d_i(r_i-d_i)}{r_i^2} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > && \text{(common denominator)}
 > \end{aligned}
-> \tag{3.4}$$
+> \tag{3.11}$$
 >
 > For two different people $j$ and $l$, the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is:
 >
@@ -1986,7 +2096,7 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > &= -\frac{d_i(r_i-d_i)}{r_i^2(r_i-1)} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
-> \tag{3.5}$$
+> \tag{3.12}$$
 >
 > The number of failures in group $g$, $d_{gi}$, adds $F_j$ over the $r_{gi}$ people of that group at risk, so its mean is $r_{gi}\hat{{\mathbb{h}}}_i$ with $\hat{{\mathbb{h}}}_i \stackrel{\text{def}}{=}d_i/r_i$, the same [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number as in [Equation 3.1](#eq-logrank-expected). Its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) adds $r_{gi}$ variances and $r_{gi}(r_{gi}-1)$ covariances:
 >
@@ -2007,21 +2117,21 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > &= \frac{r_{1i}\, r_{2i}\, d_i (r_i-d_i)}{r_i^2 (r_i-1)}
 > && \text{(} r_i - r_{gi} \text{ is the other group's number at risk)}
 > \end{aligned}
-> \tag{3.6}$$
+> \tag{3.13}$$
 >
 > If only one person is at risk, then that person is the one who fails, so $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ is 0 for certain, and that failure time adds nothing to the variance.
 >
-> **All failure times.** Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ has mean 0 under $H_0$. It is therefore [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with the same quantity at every earlier failure time, so the variance of $O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variances at the separate times. Each of those variances is the mean of [Equation 3.6](#eq-logrank-var-one-time) over the possible counts, because the mean given the counts is always 0. So the sum of [Equation 3.6](#eq-logrank-var-one-time) at the observed counts, which is [Equation 3.3](#eq-logrank-var-2grp), [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the variance of $O_g - E_g$.
+> **All failure times.** Given everything that happened before $t_i$ and the counts at $t_i$, $d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i$ has mean 0 under $H_0$. It is therefore [uncorrelated](https://morrison-lab.github.io/pds/covariance.html#def-uncorrelated) with the same quantity at every earlier failure time, so the variance of $O_g - E_g = \sum_{i=1}^{k} (d_{gi} - r_{gi}\hat{{\mathbb{h}}}_i)$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the variances at the separate times. Each of those variances is the mean of [Equation 3.13](#eq-logrank-var-one-time) over the possible counts, because the mean given the counts is always 0. So the sum of [Equation 3.13](#eq-logrank-var-one-time) at the observed counts, which is [Equation 3.10](#eq-logrank-var-2grp), [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the variance of $O_g - E_g$.
 >
 > **Large [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample).** $O_g - E_g$ is a sum of uncorrelated terms with mean 0. Dividing it by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives approximately a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variable in large samples, by the martingale version of the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt) [\[3, Sec. 3.6\]](#ref-klein2003survival), p. 85. Its proof is beyond these notes. In large samples the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) variance is close to the true one, so dividing by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the estimate gives the same approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of a standard Gaussian variable has the $\chi^2_1$ distribution.
 
-[Equation 3.3](#eq-logrank-var-2grp) is the hypergeometric variance for the count of failures from group 1 at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$, summed over failure times. Each summand has the form $r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
+[Equation 3.10](#eq-logrank-var-2grp) is the hypergeometric variance for the count of failures from group 1 at $t_i$ conditional on $(d_i, r_{1i}, r_{2i})$, summed over failure times. Each summand has the form $r_{1i} r_{2i} d_i (r_i - d_i) / [r_i^2 (r_i - 1)]$.
 
 > **NOTE:**
 >
-> **Definition 3.1 (Log-rank test, Mantel-Cox test)** The **log-rank test**, also called the **Mantel-Cox test**, compares the [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}_1(t)$ and $\mathbb{S}_2(t)$ of two groups [\[6\]](#ref-wikipedia_log_rank_test), [\[7\]](#ref-wikipedia_mantel_cox_test). Its [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t \ge 0$. Its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is the log-rank [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) $\chi^2_{\text{LR}}$. [Theorem 3.1](#thm-logrank-two-group) states its equation and its approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under $H_0$, the [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $\chi^2_1$. If $X\sim \chi^2_1$, then the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$ of the log-rank test is [\[3, Ch. 7\]](#ref-klein2003survival), [\[5, Ch. 2\]](#ref-kleinbaum2012survival):
+> **Definition 3.3 (Log-rank test, Mantel-Cox test)** The **log-rank test**, also called the **Mantel-Cox test**, compares the [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) $\mathbb{S}_1(t)$ and $\mathbb{S}_2(t)$ of two groups [\[6\]](#ref-wikipedia_log_rank_test), [\[7\]](#ref-wikipedia_mantel_cox_test). Its [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0:\; \mathbb{S}_1(t) = \mathbb{S}_2(t)$ [for all](https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier) $t \ge 0$. Its [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) is the log-rank [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) $\chi^2_{\text{LR}}$. [Theorem 3.1](#thm-logrank-two-group) states its equation and its approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under $H_0$, the [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $\chi^2_1$. If $X\sim \chi^2_1$, then the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) $p$ of the log-rank test is [\[3, Ch. 7\]](#ref-klein2003survival), [\[5, Ch. 2\]](#ref-kleinbaum2012survival):
 >
-> $$p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X\ge \chi^2_{\text{LR}}\right)\mathclose{}} \tag{3.7}$$
+> $$p \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(X\ge \chi^2_{\text{LR}}\right)\mathclose{}} \tag{3.14}$$
 
 > **NOTE:**
 >
@@ -2029,44 +2139,14 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 
 > **NOTE:**
 >
-> **Example 3.1 (A log-rank test by hand)**
+> **Example 3.3 (A log-rank test by hand)**
 >
-> Group 1 has two participants, with events at times 1 and 2. Group 2 has two participants, one with an event at time 3 and one censored at time 4. The distinct failure times in the pooled data are $t_1 = 1$, $t_2 = 2$, and $t_3 = 3$, with the counts ([Section 3.1](#sec-logrank-notation)) in [Table 3.2](#tbl-logrank-hand).
->
-> > **NOTE:**
-> >
-> > | $i$ | $t_i$ | $r_{1i}$ | $r_{2i}$ | $r_i$ | $d_{1i}$ | $d_i$ |
-> > |-----|-------|----------|----------|-------|----------|-------|
-> > | 1   | 1     | 2        | 2        | 4     | 1        | 1     |
-> > | 2   | 2     | 1        | 2        | 3     | 1        | 1     |
-> > | 3   | 3     | 0        | 2        | 2     | 0        | 1     |
-> >
-> > Table 3.2: Risk-set and failure counts for the hand-computed [log-rank test](#def-logrank-test).
->
-> Using group $g = 1$, the observed count is $O_1 = 1 + 1 + 0 = 2$, and the expected count ([Equation 3.1](#eq-logrank-expected)) is
+> We use the [log-rank test](#def-logrank-test) to compare the [survival functions](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) of the two groups in [Example 3.1](#exm-logrank-score). The [observed minus expected score](#def-logrank-score) of group 1 is $O_1 - E_1 = 7/6$. The variance estimate ([Equation 3.10](#eq-logrank-var-2grp)) is
 >
 > $$\begin{aligned}
-> E_1
-> &= \sum_{i=1}^{3} \frac{r_{1i}}{r_i}\, d_i
-> && \text{(sum of the expected counts over failure times)}
+> &{\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}
 > \\
-> &= \frac{2}{4} \cdot 1 + \frac{1}{3} \cdot 1 + \frac{0}{2} \cdot 1
-> && \text{(substitute the counts)}
-> \\
-> &= \frac{1}{2} + \frac{1}{3} + 0
-> && \text{(arithmetic)}
-> \\
-> &= \frac{5}{6},
-> && \text{(common denominator 6)}
-> \end{aligned}
-> \tag{3.8}$$
->
-> so $O_1 - E_1 = 2 - 5/6 = 7/6$. The variance estimate ([Equation 3.3](#eq-logrank-var-2grp)) is
->
-> $$\begin{aligned}
-> {\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}
-> &= \sum_{i=1}^{3}
->    \frac{r_{1i}\, r_{2i}\, d_i\, (r_i - d_i)}{r_i^2\,(r_i - 1)}
+> &= \sum_{i=1}^{3} \frac{r_{1i}\, r_{2i}\, d_i\mathopen{}\left(r_i- d_i\right)\mathclose{}}{r_i^2 \mathopen{}\left(r_i- 1\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > && \text{(variance estimate)}
 > \\
 > &= \frac{2 \cdot 2 \cdot 1 \cdot 3}{4^2 \cdot 3}
@@ -2080,12 +2160,12 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > &= \frac{1}{4} + \frac{2}{9}
 > && \text{(reduce fractions)}
 > \\
-> &= \frac{17}{36}.
+> &= \frac{17}{36}
 > && \text{(common denominator 36)}
 > \end{aligned}
-> \tag{3.9}$$
+> \tag{3.15}$$
 >
-> The log-rank statistic ([Equation 3.2](#eq-logrank-stat-2grp)) is then
+> The log-rank statistic ([Equation 3.9](#eq-logrank-stat-2grp)) is then
 >
 > $$\begin{aligned}
 > \chi^2_{\text{LR}}
@@ -2104,23 +2184,25 @@ For two groups ($G = 2$), the observed-minus-expected scores satisfy $O_1 - E_1 
 > &\approx 2.88.
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{3.10}$$
+> \tag{3.16}$$
 >
-> The $0.95$ quantile of $\chi^2_1$ is approximately $3.84$, and $2.88 < 3.84$, so the log-rank test ([Definition 3.1](#def-logrank-test)) does not reject $H_0$ at $\alpha = 0.05$ (the p-value is approximately $0.09$). With only four participants, the large-sample $\chi^2_1$ approximation is rough; this example only illustrates the arithmetic.
+> The $0.95$ quantile of $\chi^2_1$ is approximately $3.84$, and $2.88 < 3.84$, so the log-rank test ([Definition 3.3](#def-logrank-test)) does not reject $H_0$ at $\alpha = 0.05$ (the p-value is approximately $0.09$). With only four participants, the large-sample $\chi^2_1$ approximation is rough; this example only illustrates the arithmetic.
 
 ## 3.4 Log-rank statistic (more than two groups)
 
-For $G \ge 2$ groups, the log-rank statistic still uses the observed-minus-expected scores $O_g - E_g$, but the [variance–covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) matrix of the vector $\mathbf{O} - \mathbf{E} \stackrel{\text{def}}{=}(O_1 - E_1, \ldots, O_G - E_G)'$ is nontrivial because the scores are [linearly dependent](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-linearly-independent) ($\sum_{g=1}^{G} (O_g - E_g) = 0$). The statistic takes the matrix-quadratic form
+For two or more groups, the [log-rank statistic](#def-logrank-test) uses the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [observed minus expected scores](#def-logrank-score), which we [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) by $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}$:
+
+$$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}= {\mathopen{}\left(O_1 - E_1, \ldots, O_G - E_G\right)\mathclose{}}^{\top} % <!-- check-macro-expansions: allow: a gap between two counts -->
+\tag{3.17}$$
+
+According to [Proposition 3.1](#prp-logrank-scores-sum), the scores add up to zero, so they are not [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent). Let $\hat{\Sigma}$ be the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance–covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}$, and let $\hat{\Sigma}^{-}$ be a [generalized inverse](https://morrison-lab.github.io/lads/linear-algebra-generalized-inverses.html#def-generalized-inverse) of $\hat{\Sigma}$, for which any $G - 1$ of its rows and columns are enough. The [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form), and approximately has a [chi-squared distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) under $H_0$ [\[5, pp. 71–72\]](#ref-kleinbaum2012survival):
 
 $$\chi^2_{\text{LR}}
-\;=\; (\mathbf{O} - \mathbf{E})'\,\widehat{\Sigma}^{-}\,(\mathbf{O} - \mathbf{E})
-\;\stackrel{H_0}{\sim}\; \chi^2_{G - 1}$$
+= \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}}^{\top}}_{1 \times G} \; \underbrace{\hat{\Sigma}^{-}}_{G \times G} \; \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}}_{G \times 1}
+\stackrel{H_0}{\ \dot{\sim} \ } \chi^2_{G - 1}
+\tag{3.18}$$
 
-where $\widehat\Sigma$ is the estimated variance–covariance matrix of $\mathbf{O} - \mathbf{E}$ and $\widehat\Sigma^{-}$ is a generalized inverse (any $G - 1$ of the rows/columns suffice, since the scores sum to zero).
-
-[\[5, pp. 71–72\]](#ref-kleinbaum2012survival) and Chapter 2 Appendix for the matrix formula
-
-In practice we don’t compute this by hand — every standard survival package ([`survival::survdiff`](https://rdrr.io/pkg/survival/man/survdiff.html) in R, `sts test` in Stata, `LIFETEST` in SAS) returns the exact log-rank statistic.
+In practice we don’t compute this by hand — every standard survival package ([`survival::survdiff`](https://rdrr.io/pkg/survival/man/survdiff.html) in R, `sts test` in Stata, `LIFETEST` in SAS) returns the exact log-rank statistic. Kleinbaum and Klein give the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [formula](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in the appendix to their Chapter 2 [\[5, p. 71\]](#ref-kleinbaum2012survival).
 
 ## 3.5 Approximate (Pearson-style) statistic
 
@@ -2128,19 +2210,19 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 
 > **NOTE:**
 >
-> **Definition 3.2 (Approximate log-rank statistic)**
+> **Definition 3.4 (Approximate log-rank statistic)**
 >
 > Let $O_g$ and $E_g$ be the [observed](https://morrison-lab.github.io/pds/random-variables.html#def-realization) and [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [numbers of failures](https://morrison-lab.github.io/sds/data.html#def-count) in each of $G$ groups, as in [Section 3.1](#sec-logrank-notation). The **approximate log-rank statistic** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over the groups of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) gap between $O_g$ and $E_g$, divided by $E_g$ [\[5, p. 71\]](#ref-kleinbaum2012survival):
 >
 > $$\chi^2_{\text{approx}} \stackrel{\text{def}}{=}\sum_{g=1}^{G} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g} % <!-- check-macro-expansions: allow: a gap between two counts -->
-> \tag{3.11}$$
+> \tag{3.19}$$
 
 > **NOTE:**
 >
-> **Theorem 3.2 (With two groups, the approximate log-rank statistic is at most the log-rank statistic)** Suppose that there are two groups, and that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}$ of [Equation 3.3](#eq-logrank-var-2grp) is positive. Then the [approximate log-rank statistic](#def-approx-logrank) $\chi^2_{\text{approx}}$ is at most the [log-rank statistic](#def-logrank-test) $\chi^2_{\text{LR}}$:
+> **Theorem 3.2 (With two groups, the approximate log-rank statistic is at most the log-rank statistic)** Suppose that there are two groups, and that the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}}$ of [Equation 3.10](#eq-logrank-var-2grp) is positive. Then the [approximate log-rank statistic](#def-approx-logrank) $\chi^2_{\text{approx}}$ is at most the [log-rank statistic](#def-logrank-test) $\chi^2_{\text{LR}}$:
 >
 > $$\chi^2_{\text{approx}} \le \chi^2_{\text{LR}}
-> \tag{3.12}$$
+> \tag{3.20}$$
 
 > **NOTE:**
 >
@@ -2159,12 +2241,12 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 > &\le d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > \\ &\quad \text{(} d_i \ge 1 \text{)}
 > \end{aligned}
-> \tag{3.13}$$
+> \tag{3.21}$$
 >
-> At a failure time with one person at risk, $q_i$ is 0 or 1, so $d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{}$ is 0. We [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [Equation 3.13](#eq-approx-logrank-term) over the failure times:
+> At a failure time with one person at risk, $q_i$ is 0 or 1, so $d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{}$ is 0. We [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) [Equation 3.21](#eq-approx-logrank-term) over the failure times:
 >
 > $${\mathop{\widehat{\operatorname{Var}}}\nolimits\mathopen{}\left(O_1 - E_1\right)\mathclose{}} \le \sum_{i=1}^{k} d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> \tag{3.14}$$
+> \tag{3.22}$$
 >
 > Next, we use the fact that a sum of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is not negative:
 >
@@ -2185,9 +2267,9 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 > &= \sum_{i=1}^{k} d_i q_i^2 - \frac{E_1^2}{d} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 > \\ &\quad \text{(add the last two terms)}
 > \end{aligned}
-> \tag{3.15}$$
+> \tag{3.23}$$
 >
-> According to [Equation 3.15](#eq-approx-logrank-squares), $\sum_{i=1}^{k} d_i q_i^2$ is at least $E_1^2/d$. This fact gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for the right side of [Equation 3.14](#eq-approx-logrank-var-bound):
+> According to [Equation 3.23](#eq-approx-logrank-squares), $\sum_{i=1}^{k} d_i q_i^2$ is at least $E_1^2/d$. This fact gives an [upper bound](https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound) for the right side of [Equation 3.22](#eq-approx-logrank-var-bound):
 >
 > $$\begin{aligned}
 > \sum_{i=1}^{k} d_i q_i \mathopen{}\left(1 - q_i\right)\mathclose{} % <!-- check-macro-expansions: allow: d_i counts failures here -->
@@ -2206,7 +2288,7 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 > &= \frac{E_1 E_2}{d}
 > \\ &\quad \text{(substitute } E_2 \text{)}
 > \end{aligned}
-> \tag{3.16}$$
+> \tag{3.24}$$
 >
 > Finally, we compare the two [statistics](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic). The gaps in the two groups have the same square, because $O_2 - E_2 = -\mathopen{}\left(O_1 - E_1\right)\mathclose{}$. The variance estimate is positive, so $E_1 E_2$ is positive too:
 >
@@ -2227,13 +2309,13 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 > &= \chi^2_{\text{LR}}
 > \\ &\quad \text{(log-rank statistic)}
 > \end{aligned}
-> \tag{3.17}$$
+> \tag{3.25}$$
 
 > **NOTE:**
 >
-> **Example 3.2 (The approximate statistic for four participants)**
+> **Example 3.4 (The approximate statistic for four participants)**
 >
-> [Example 3.1](#exm-logrank-test) has 3 failures and gives two of the three numbers that we need:
+> [Example 3.3](#exm-logrank-test) has 3 failures and gives two of the three numbers that we need:
 >
 > - $O_1 - E_1 = 7/6$;
 > - $E_1 = 5/6$.
@@ -2254,9 +2336,9 @@ Sometimes only $O_g$ and $E_g$ are available, for example from a printed summary
 > &= 2.26
 > && \text{(add)}
 > \end{aligned}
-> \tag{3.18}$$
+> \tag{3.26}$$
 >
-> The [log-rank statistic](#def-logrank-test) in [Example 3.1](#exm-logrank-test) is larger, about $2.88$, as [Theorem 3.2](#thm-approx-logrank) says.
+> The [log-rank statistic](#def-logrank-test) in [Example 3.3](#exm-logrank-test) is larger, about $2.88$, as [Theorem 3.2](#thm-approx-logrank) says.
 
 > **NOTE:**
 >
@@ -2272,7 +2354,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 3.3 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)**
+> **Example 3.5 ([`survdiff()`](https://rdrr.io/pkg/survival/man/survdiff.html) with `drug6mp` data)**
 >
 > Now we are going to compare the placebo and 6-MP data. We need to reshape the data to make it usable with the standard `survival` workflow:
 >
@@ -2401,7 +2483,7 @@ Show R code
 >
 > Let group $g = 1$ be 6-MP and group $g = 2$ be placebo. The [approximate log-rank statistic](#def-approx-logrank) is
 >
-> $$\chi^2_{\text{approx}} = \sum_{g=1}^{2} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g}, \tag{3.19}$$
+> $$\chi^2_{\text{approx}} = \sum_{g=1}^{2} \frac{\mathopen{}\left(O_g - E_g\right)\mathclose{}^2}{E_g}, \tag{3.27}$$
 >
 > which [Table 3.5](#tbl-logrank-pearson) computes from [Table 3.4](#tbl-sum-obs-exp):
 >
@@ -2424,7 +2506,7 @@ Show R code
 > > |:-----:|:-------:|:-----:|
 > > | 5.458 |  9.775  | 15.23 |
 > >
-> > Table 3.5: Each group’s term in [Equation 3.19](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+> > Table 3.5: Each group’s term in [Equation 3.27](#eq-logrank-pearson-approx), and their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), for the 6-MP [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 >
 > R gives us both the exact and approximate results:
 >
@@ -2469,7 +2551,7 @@ Show R code
 
 > **NOTE:**
 >
-> **Example 3.4 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[9\]](#ref-copelan1991treatment)
+> **Example 3.6 (Bone Marrow Transplant Data)** Data from Copelan et al. [\[9\]](#ref-copelan1991treatment)
 >
 > [Figure 3.2](#fig-bmt-mst) shows the states that a patient can pass through.
 >

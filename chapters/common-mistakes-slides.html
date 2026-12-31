@@ -582,20 +582,20 @@ Y_i \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})
 <p><span class="theorem-title"><strong>Example 1 (A logistic regression model as a cascade)</strong></span> In the Western Collaborative Group Study (WCGS), let <span class="math inline">\(Y_i\)</span> indicate whether man <span class="math inline">\(i\)</span> developed coronary heart disease (CHD), and let <span class="math inline">\(a_i\)</span> be his age in years. Here is a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> for CHD by age:</p>
 <p><span id="eq-cascade-model"><span class="math display">\[
 \begin{aligned}
-Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
+Y_i\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i&amp;\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi_i)
 &amp;&amp; \text{(outcome distribution)}
 \\
-\pi_i &amp;= {\operatorname{expit}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
+\pi_i&amp;= {\operatorname{expit}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
 &amp;&amp; \text{(inverse link)}
 \\
-\eta_i &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\eta_i&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor)}
 \\
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i &amp;= {(1, a_i)}^{\top}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i&amp;= {\mathopen{}\left(1, a_i\right)\mathclose{}}^{\top}
 &amp;&amp; \text{(covariates)}
 \end{aligned}
 \tag{8}\]</span></span></p>
-<p>A later line explains each new quantity, until only the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="math inline">\(a_i\)</span> and the parameters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> are left.</p>
+<p>A later line explains each new quantity, until only the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> <span class="math inline">\(a_i\)</span> and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter" class="cross-site-xref">parameters</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> are left.</p>
 <p>Each line of <a href="#/eq-cascade-model" class="quarto-xref">Equation&nbsp;8</a> is one modeling choice, and we can change one line without rewriting the others. For a <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, we would change the first two lines. To add cholesterol to the model, we would add it to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\)</span> in the last line, and add its <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 <p><a href="#/fig-cascade-model" class="quarto-xref">Figure&nbsp;1</a> shows two lines of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>wcgs <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"inst/extdata/wcgs.rds"</span>))</span>
@@ -638,8 +638,8 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 <p><span class="theorem-title"><strong>Example 2 (A log-likelihood as a cascade)</strong></span> The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of the model in <a href="#/exm-cascade-model" class="quarto-xref">Example&nbsp;1</a> fits on one line:</p>
 <p><span id="eq-loglik-one-line"><span class="math display">\[
 \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathopen{}\left\{
-y_i {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
-+ (1 - y_i) {\operatorname{log}\mathopen{}\left\{1 - \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
+y_i{\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
++ \mathopen{}\left(1 - y_i\right)\mathclose{} {\operatorname{log}\mathopen{}\left\{1 - \frac{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}\right\}\mathclose{}}
 \right\}\mathclose{}
 \tag{9}\]</span></span></p>
 <p>That line is correct, but it writes <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> four times, and it doesn’t show which part comes from which assumption. Here is the same function as a cascade:</p>
@@ -651,13 +651,13 @@ y_i {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\le
 \ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;= {\operatorname{log}\mathopen{}\left\{\mathcal{L}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
 &amp;&amp; \text{(definition)}
 \\
-\mathcal{L}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;= \pi_i^{y_i} (1 - \pi_i)^{1 - y_i}
+\mathcal{L}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;= \pi_i^{y_i} {\mathopen{}\left(1 - \pi_i\right)\mathclose{}}^{1 - y_i} % &lt;!-- check-macro-expansions: allow: one minus a probability, not a deviation --&gt;
 &amp;&amp; \text{(Bernoulli outcome)}
 \\
-\pi_i &amp;= {\operatorname{expit}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
+\pi_i&amp;= {\operatorname{expit}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
 &amp;&amp; \text{(inverse link)}
 \\
-\eta_i &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\eta_i&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor)}
 \end{aligned}
 \tag{10}\]</span></span></p>
@@ -711,15 +711,15 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 <p><span class="theorem-title"><strong>Exercise 1 (Rewrite a Poisson log-likelihood as a cascade)</strong></span> Let <span class="math inline">\(y_i\)</span> be the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a> for person <span class="math inline">\(i\)</span>, and let <span class="math inline">\(t_i\)</span> be that person’s <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up" class="cross-site-xref">follow-up</a> time. The <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of a <a href="../chapters/count-regression.html#def-poisson-reg">Poisson regression model</a> for these <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> is:</p>
 <p><span id="eq-poisson-loglik-one-line"><span class="math display">\[
 \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^n\mathopen{}\left\{
-y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-- t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
+y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+- t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
 - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
 \right\}\mathclose{}
 \tag{11}\]</span></span></p>
 <p>Rewrite <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;11</a> as an <a href="#/def-equation-cascade">equation cascade</a> that names the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik-obs" class="cross-site-xref">likelihood</a> of one person, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected count</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a>, and the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-cascade-poisson" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em> (Rewrite a Poisson log-likelihood as a cascade). </span>Let <span class="math inline">\(\mu_i\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected count</a> and <span class="math inline">\(\lambda_i\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rate</a> for person <span class="math inline">\(i\)</span>:</p>
+<p><span class="proof-title"><em>Solution 1</em> (Rewrite a Poisson log-likelihood as a cascade). </span>Let <span class="math inline">\(\mu_i\)</span> be the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected count</a> and <span class="math inline">\({\lambda}_i\)</span> the <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate" class="cross-site-xref">event rate</a> for person <span class="math inline">\(i\)</span>:</p>
 <p><span id="eq-poisson-cascade"><span class="math display">\[
 \begin{aligned}
 \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;= \sum_{i=1}^n\ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
@@ -731,13 +731,13 @@ y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{
 \mathcal{L}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) &amp;= \frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}
 &amp;&amp; \text{(Poisson outcome)}
 \\
-\mu_i &amp;= t_i \lambda_i
+\mu_i&amp;= t_i{\lambda}_i
 &amp;&amp; \text{(count = time} \times \text{rate)}
 \\
-\lambda_i &amp;= {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
+{\lambda}_i&amp;= {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}
 &amp;&amp; \text{(inverse link)}
 \\
-\eta_i &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+\eta_i&amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(linear predictor)}
 \end{aligned}
 \tag{12}\]</span></span></p>
@@ -748,42 +748,42 @@ y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{
 </section><section class="slide level2"><div id="sol-cascade-poisson-check" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em> (Recover the one-line log-likelihood). </span></p>
 <!-- restated-ok: it recovers the formula that the exercise starts from -->
-<p>Start with the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik">log-likelihood</a> of one person:</p>
+<p>Start with the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik" class="cross-site-xref">log-likelihood</a> of one person:</p>
 <p><span id="eq-poisson-cascade-check"><span class="math display">\[
 \begin{aligned}
 \ell_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 &amp;= {\operatorname{log}\mathopen{}\left\{\mathcal{L}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
-&amp;&amp; \text{(line 2)}
+\\ &amp;\quad \text{(line 2)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{\frac{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}}{y_i!}\right\}\mathclose{}}
-&amp;&amp; \text{(line 3)}
+\\ &amp;\quad \text{(line 3)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{\mu_i^{y_i} {\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log of ratio)}
+\\ &amp;\quad \text{(log of ratio)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{\mu_i^{y_i}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log of product)}
+\\ &amp;\quad \text{(log of product)}
 \\
-&amp;= y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log of power)}
+&amp;= y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\mu_i\right\}\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(log of power)}
 \\
-&amp;= y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log and exp cancel)}
+&amp;= y_i{\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i- {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(log undoes exp)}
 \\
-&amp;= y_i {\operatorname{log}\mathopen{}\left\{t_i \lambda_i\right\}\mathclose{}} - t_i \lambda_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(line 4)}
+&amp;= y_i{\operatorname{log}\mathopen{}\left\{t_i{\lambda}_i\right\}\mathclose{}} - t_i{\lambda}_i- {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(line 4)}
 \\
-&amp;= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\lambda_i\right\}\mathclose{}}\right)\mathclose{} - t_i \lambda_i - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log of product)}
+&amp;= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\lambda}_i\right\}\mathclose{}}\right)\mathclose{} - t_i{\lambda}_i- {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(log of product)}
 \\
-&amp;= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{} - t_i {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(line 5)}
+&amp;= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{} - t_i{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(line 5)}
 \\
-&amp;= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \eta_i\right)\mathclose{} - t_i {\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(log and exp cancel)}
+&amp;= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \eta_i\right)\mathclose{} - t_i{\operatorname{exp}\mathopen{}\left\{\eta_i\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(log undoes exp)}
 \\
-&amp;= y_i \mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} - t_i {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
-&amp;&amp; \text{(line 6)}
+&amp;= y_i\mathopen{}\left({\operatorname{log}\mathopen{}\left\{t_i\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} - t_i{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{y_i!\right\}\mathclose{}}
+\\ &amp;\quad \text{(line 6)}
 \end{aligned}
 \tag{13}\]</span></span></p>
 <p>Adding up the <span class="math inline">\(n\)</span> people, by line 1, gives <a href="#/eq-poisson-loglik-one-line" class="quarto-xref">Equation&nbsp;11</a>.</p>

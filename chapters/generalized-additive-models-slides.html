@@ -1372,27 +1372,27 @@ title-only slide. -->
 <p><span class="theorem-title"><strong>Example 21 (Effective degrees of freedom of the three-point fit)</strong></span> &nbsp;</p>
 <!-- no-figure: arithmetic with three observations, which has no curve or data to plot -->
 <p>In <a href="#/exm-penalized-least-squares" class="quarto-xref">Example&nbsp;20</a>, the smoother matrix has entries</p>
-<p><span id="eqn-3ef4e204" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-smoother-matrix-three-point-fit"><span class="math display">\[
 \begin{aligned}
 (\mathbf{S}_\lambda)_{ij}
 &amp;= \begin{bmatrix}1 &amp; x_i\end{bmatrix} \begin{bmatrix}1/3 &amp; 0 \\ 0 &amp; 1/(2 + \lambda)\end{bmatrix} \begin{bmatrix}1 \\ x_j\end{bmatrix}
 &amp;&amp; \text{(row } i \text{ of } \mathbf{B}\text{, then column } j \text{ of } {\mathbf{B}}^{\top}\text{)}
-\\ &amp;= \frac{1}{3} + \frac{x_i x_j}{2 + \lambda}
+\\ &amp;= \frac{1}{3} + \frac{x_ix_j}{2 + \lambda}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>so its trace is</p>
 <p><span id="eq-edf-three-point-fit"><span class="math display">\[
 \begin{aligned}
 \text{EDF}(\lambda)
-&amp;= \sum_{i=1}^3 \mathopen{}\left(\frac{1}{3} + \frac{x_i^2}{2 + \lambda}\right)\mathclose{}
+&amp;= {\sum_{i=1}^{3} \mathopen{}\left(\frac{1}{3} + \frac{x_i^2}{2 + \lambda}\right)\mathclose{}}
 &amp;&amp; \text{(sum the diagonal entries)}
-\\ &amp;= 1 + \frac{\sum_{i=1}^3 x_i^2}{2 + \lambda}
+\\ &amp;= 1 + \frac{\sum_{i=1}^{3} x_i^2}{2 + \lambda}
 &amp;&amp; \text{(sum each term separately)}
 \\ &amp;= 1 + \frac{2}{2 + \lambda}
-&amp;&amp; \text{(} \textstyle\sum_{i=1}^3 x_{i}^2 = 2\text{)}
+&amp;&amp; \text{(} \textstyle\sum_{i=1}^{3} x_i^2 = 2\text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{20}\]</span></span></p>
 <ul>
 <li>With <span class="math inline">\(\lambda= 0\)</span>, <span class="math inline">\(\text{EDF} = 2\)</span>: an unpenalized line has two parameters.</li>
 <li>With <span class="math inline">\(\lambda= 2\)</span>, <span class="math inline">\(\text{EDF} = 1.5\)</span>: the penalized slope counts as half a parameter.</li>
@@ -1401,7 +1401,7 @@ title-only slide. -->
 </div>
 </section><section class="slide level2"><div id="thm-edf-sensitivity" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (The effective degrees of freedom add up the partial derivatives of the fitted values)</strong></span> Let <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> be the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> in <a href="#/thm-penalized-least-squares" class="quarto-xref">Theorem&nbsp;3</a>, with a value of <span class="math inline">\(\lambda\)</span> that does not depend on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>. Then the <a href="#/def-effective-degrees-of-freedom">effective degrees of freedom</a> are</p>
-<p><span id="eq-edf-sensitivity"><span class="math display">\[\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{20}\]</span></span></p>
+<p><span id="eq-edf-sensitivity"><span class="math display">\[\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{21}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Each <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> is one entry of <span class="math inline">\(\mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>, so its <a href="https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative" class="cross-site-xref">partial derivative</a> with respect to its own <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is</p>
@@ -1415,8 +1415,8 @@ title-only slide. -->
 \\ &amp;= (\mathbf{S}_\lambda)_{ii}
 &amp;&amp; \text{(only the term } j = i \text{ depends on } y_{i}\text{)}
 \end{aligned}
-\tag{21}\]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the partial derivatives in <a href="#/eq-edf-sensitivity-one" class="quarto-xref">Equation&nbsp;21</a> is the <a href="#/def-effective-degrees-of-freedom">effective degrees of freedom</a> <span class="math inline">\(\text{EDF}(\lambda)\)</span>:</p>
+\tag{22}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the partial derivatives in <a href="#/eq-edf-sensitivity-one" class="quarto-xref">Equation&nbsp;22</a> is the <a href="#/def-effective-degrees-of-freedom">effective degrees of freedom</a> <span class="math inline">\(\text{EDF}(\lambda)\)</span>:</p>
 <p><span id="eq-edf-sensitivity-sum"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i
@@ -1427,7 +1427,7 @@ title-only slide. -->
 \\ &amp;= \text{EDF}(\lambda)
 &amp;&amp; \text{(definition of } \text{EDF}(\lambda)\text{)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-edf-sensitivity" class="theorem example">
 <p><span class="theorem-title"><strong>Example 22 (Partial derivatives of the three-point fit)</strong></span> &nbsp;</p>
@@ -1442,7 +1442,7 @@ title-only slide. -->
 <span class="math inline">\(7/12\)</span> at <span class="math inline">\(x= 1\)</span>.</li>
 </ul>
 <p>If the first outcome goes up by 1, its fitted value goes up by <span class="math inline">\(7/12\)</span>. By <a href="#/thm-edf-sensitivity" class="quarto-xref">Theorem&nbsp;4</a>, the three partial derivatives add up to the <a href="#/def-effective-degrees-of-freedom">effective degrees of freedom</a>:</p>
-<p><span id="eq-edf-sensitivity-example"><span class="math display">\[\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{23}\]</span></span></p>
+<p><span id="eq-edf-sensitivity-example"><span class="math display">\[\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{24}\]</span></span></p>
 <p>So <span class="math inline">\(\text{EDF}(2) = 1.5\)</span>, the value in <a href="#/exm-effective-degrees-of-freedom" class="quarto-xref">Example&nbsp;21</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-edf-range" class="proof remark">
@@ -1621,7 +1621,7 @@ title-only slide. -->
 <p><span class="theorem-title"><strong>Definition 14 (Tricube kernel)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: the cited article gives the formula of this weight function -->
 <p>The <strong>tricube kernel</strong> is the function that gives weight 1 to <span class="math inline">\(u = 0\)</span>, less weight to a <span class="math inline">\(u\)</span> with a larger <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute value</a> <span class="math inline">\(\mathopen{}\left|u\right|\mathclose{}\)</span>, and weight 0 once <span class="math inline">\(\mathopen{}\left|u\right|\mathclose{}\)</span> reaches 1 <span class="citation" data-cites="wikipedia_local_regression"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>:</p>
-<p><span id="eq-tricube-kernel"><span class="math display">\[K(u) \stackrel{\text{def}}{=}(1 - \mathopen{}\left|u\right|\mathclose{}^3)^3 {\mathbb{1}\mathopen{}\left(\mathopen{}\left|u\right|\mathclose{} \le 1\right)\mathclose{}} \tag{24}\]</span></span></p>
+<p><span id="eq-tricube-kernel"><span class="math display">\[K(u) \stackrel{\text{def}}{=}(1 - \mathopen{}\left|u\right|\mathclose{}^3)^3 {\mathbb{1}\mathopen{}\left(\mathopen{}\left|u\right|\mathclose{} \le 1\right)\mathclose{}} \tag{25}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-tricube-kernel" class="theorem example">
 <p><span class="theorem-title"><strong>Example 23 (Weights from the tricube kernel)</strong></span> Here are three weights from the <a href="#/def-tricube-kernel">tricube kernel</a>:</p>
@@ -1634,7 +1634,7 @@ K(0.5) &amp;= (1 - 0.125)^3 \approx 0.67
 K(2) &amp;= 0
 &amp;&amp; \text{(because } \mathopen{}\left|2\right|\mathclose{} &gt; 1 \text{)}
 \end{aligned}
-\tag{25}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p><a href="#/fig-tricube-kernel" class="quarto-xref">Figure&nbsp;7</a> shows the weight for every <span class="math inline">\(u\)</span> from <span class="math inline">\(-2\)</span> to 2.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>tricube <span class="ot">&lt;-</span> <span class="cf">function</span>(u) {</span>
 <span id="cb16-2"><a aria-label="2"></a>  inside <span class="ot">&lt;-</span> <span class="fu">abs</span>(u) <span class="sc">&lt;=</span> <span class="dv">1</span></span>
@@ -1654,12 +1654,12 @@ K(2) &amp;= 0
 <span id="cb16-16"><a aria-label="16"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Kernel input, u"</span>, <span class="at">y =</span> <span class="st">"Weight K(u)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-tricube-kernel" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tricube-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The <a href="#/def-tricube-kernel">tricube kernel</a> <span class="math inline">\(K(u)\)</span>. The dots are the three values in <a href="#/eq-tricube-values" class="quarto-xref">Equation&nbsp;25</a>.
+Figure&nbsp;7: The <a href="#/def-tricube-kernel">tricube kernel</a> <span class="math inline">\(K(u)\)</span>. The dots are the three values in <a href="#/eq-tricube-values" class="quarto-xref">Equation&nbsp;26</a>.
 </figcaption><div aria-describedby="fig-tricube-kernel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="generalized-additive-models_files/figure-revealjs/tricube-kernel-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The tricube kernel K(u). The dots are the three values in Equation&nbsp;25."><img data-src="generalized-additive-models_files/figure-revealjs/tricube-kernel-1.png" alt="The tricube kernel weight against u, for u from -2 to 2. The curve is 0 up to -1, rises to a flat top of 1 at 0, and falls back to 0 at 1, where it stays. Dots mark a weight of 1 at 0, about 0.67 at 0.5, and 0 at 2." width="672"></a></p>
+<figure><p><a href="generalized-additive-models_files/figure-revealjs/tricube-kernel-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The tricube kernel K(u). The dots are the three values in Equation&nbsp;26."><img data-src="generalized-additive-models_files/figure-revealjs/tricube-kernel-1.png" alt="The tricube kernel weight against u, for u from -2 to 2. The curve is 0 up to -1, rises to a flat top of 1 at 0, and falls back to 0 at 1, where it stays. Dots mark a weight of 1 at 0, about 0.67 at 0.5, and 0 at 2." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1684,7 +1684,7 @@ Figure&nbsp;7: The <a href="#/def-tricube-kernel">tricube kernel</a> <span class
 \qquad
 (\hat{a}_0, \ldots, \hat{a}_d) = \arg \min_{a_0, \ldots, a_d}
 \sum_{i=1}^nw_i {\mathopen{}\left(y_{i} - \sum_{j=0}^{d} a_j (x_{i}- x_0)^j\right)\mathclose{}}^2
-\tag{26}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-local-regression" class="theorem example">
 <p><span class="theorem-title"><strong>Example 24 (LOESS fit on age–cholesterol)</strong></span> To smooth the relationship between age and total cholesterol in the WCGS data using LOESS with a span of 0.5:</p>
@@ -1742,47 +1742,63 @@ Figure&nbsp;8: LOESS <a href="../chapters/Linear-models-overview.html#def-predic
 <p><span class="proof-title"><em>Remark 6</em> (From local fits to a fitted curve). </span>To get the entire fitted curve, repeat for a dense grid of <span class="math inline">\(x_0\)</span> values and connect the resulting predictions.</p>
 </div>
 </section><section class="slide level2"><div id="thm-local-constant" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (A local constant fit is a kernel-weighted average)</strong></span> In <a href="#/def-local-regression" class="quarto-xref">Definition&nbsp;15</a>, suppose the local polynomial has degree 0 (a constant <span class="math inline">\(a\)</span>), and let <span class="math inline">\(w_i \ge 0\)</span> be the kernel weight of observation <span class="math inline">\(i\)</span> at the target point <span class="math inline">\(x_0\)</span>, with <span class="math inline">\(\sum_{i=1}^n w_i &gt; 0\)</span>. Then the weighted least-squares fit at <span class="math inline">\(x_0\)</span> is the weighted average</p>
-<p><span id="eqn-f754e733" class="equation-anchor-auto"><span class="math display">\[
-\hat{f}(x_0) = \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-\]</span></span></p>
-<p><span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 6.1]</a></span>.</p>
+<p><span class="theorem-title"><strong>Theorem 5 (A local constant fit is a kernel-weighted average)</strong></span> Suppose that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> in <a href="#/def-local-regression" class="quarto-xref">Definition&nbsp;15</a> is a constant <span class="math inline">\(a\)</span>, of <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree" class="cross-site-xref">degree</a> 0. Let <span class="math inline">\(w_i\)</span> be the <a href="#/def-tricube-kernel">tricube kernel</a> weight of <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> <span class="math inline">\(i\)</span> at the value <span class="math inline">\(x_0\)</span>, and suppose that the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the weights is positive (<span class="math inline">\(\sum_{i=1}^nw_i&gt; 0\)</span>). The <a href="#/def-local-regression">local regression estimate at</a> <span class="math inline">\(x_0\)</span>, <span class="math inline">\(\hat{f}(x_0)\)</span>, is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 6.1]</a></span>:</p>
+<p><span id="eq-local-constant"><span class="math display">\[
+\hat{f}(x_0) = \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
+\tag{28}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The weighted residual sum of squares for a constant <span class="math inline">\(a\)</span> is <span class="math inline">\(Q(a) \stackrel{\text{def}}{=}\sum_{i=1}^n w_i (y_i - a)^2\)</span>. Its derivative is</p>
-<p><span id="eqn-d7bc90ee" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(Q(a)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum" class="cross-site-xref">weighted sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> that <a href="#/eq-local-regression" class="quarto-xref">Equation&nbsp;27</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimizes</a> over the constant <span class="math inline">\(a\)</span>:</p>
+<p><span id="eq-local-constant-objective"><span class="math display">\[
+Q(a) = \sum_{i=1}^nw_i{\mathopen{}\left(y_i - a\right)\mathclose{}}^2
+\tag{29}\]</span></span></p>
+<p>First, we take the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(Q'(a)\)</span>:</p>
+<p><span id="eq-local-constant-derivative"><span class="math display">\[
 \begin{aligned}
 Q'(a)
-&amp;= \sum_{i=1}^n w_i \cdot 2 (y_i - a) \cdot (-1)
+&amp;= \sum_{i=1}^nw_i\cdot 2 {\mathopen{}\left(y_i - a\right)\mathclose{}} \cdot (-1)
 &amp;&amp; \text{(chain rule, term by term)}
-\\ &amp;= \sum_{i=1}^n \mathopen{}\left(-2 w_i y_i + 2 a w_i\right)\mathclose{}
+\\ &amp;= \sum_{i=1}^n(-2 w_i) {\mathopen{}\left(y_i - a\right)\mathclose{}}
+&amp;&amp; \text{(multiply the constants)}
+\\ &amp;= \sum_{i=1}^n\mathopen{}\left(-2 w_iy_i+ 2 a w_i\right)\mathclose{}
 &amp;&amp; \text{(distribute)}
-\\ &amp;= -2 \sum_{i=1}^n w_i y_i + 2 a \sum_{i=1}^n w_i
-&amp;&amp; \text{(distribute the sum over the terms)}
+\\ &amp;= -2 \sum_{i=1}^nw_iy_i+ 2 a \sum_{i=1}^nw_i
+&amp;&amp; \text{(sum each term separately)}
 \end{aligned}
-\]</span></span></p>
-<p>Setting <span class="math inline">\(Q'(a) = 0\)</span>:</p>
+\tag{30}\]</span></span></p>
+<p>Next, we solve <span class="math inline">\(Q'(a) = 0\)</span>:</p>
 <p><span id="eq-local-constant-minimizer"><span class="math display">\[
 \begin{aligned}
-2 a \sum_{i=1}^n w_i &amp;= 2 \sum_{i=1}^n w_i y_i
-&amp;&amp; \text{(add } 2 \textstyle\sum_{i=1}^nw_i y_{i}\text{ to both sides)}
-\\ a &amp;= \frac{\sum_{i=1}^n w_i y_i}{\sum_{i=1}^n w_i}
-&amp;&amp; \text{(divide by } 2 \textstyle\sum_{i=1}^nw_i &gt; 0\text{)}
+-2 \sum_{i=1}^nw_iy_i+ 2 a \sum_{i=1}^nw_i&amp;= 0
+&amp;&amp; \text{(set the derivative to zero)}
+\\ 2 a \sum_{i=1}^nw_i&amp;= 2 \sum_{i=1}^nw_iy_i
+&amp;&amp; \text{(add } 2 \textstyle\sum_{i=1}^nw_iy_i\text{ to both sides)}
+\\ a &amp;= \frac{\sum_{i=1}^nw_iy_i}{\sum_{i=1}^nw_i}
+&amp;&amp; \text{(divide by } 2 \textstyle\sum_{i=1}^nw_i&gt; 0\text{)}
 \end{aligned}
-\tag{27}\]</span></span></p>
-<p>The second derivative <span class="math inline">\(Q''(a) = 2\sum_{i=1}^n w_i\)</span> is positive, so this stationary point is the minimizer.</p>
+\tag{31}\]</span></span></p>
+<p>Finally, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> <span class="math inline">\(Q''(a)\)</span> is positive for every <span class="math inline">\(a\)</span>:</p>
+<p><span id="eq-local-constant-second-derivative"><span class="math display">\[
+Q''(a) = 2 \sum_{i=1}^nw_i&gt; 0
+\tag{32}\]</span></span></p>
+<p>According to the <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian" class="cross-site-xref">second-derivative test for convexity</a>, <span class="math inline">\(Q\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function" class="cross-site-xref">convex function</a>. <a href="https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary" class="cross-site-xref">Every stationary point of a convex function minimizes it</a>, so the solution in <a href="#/eq-local-constant-minimizer" class="quarto-xref">Equation&nbsp;31</a> minimizes <span class="math inline">\(Q(a)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-local-constant" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (A tricube-weighted average)</strong></span> Suppose we want the <a href="#/def-local-regression">local regression estimate at</a> zero, from a neighborhood of five hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> whose farthest members are one unit away. <a href="#/tbl-local-constant" class="quarto-xref">Table&nbsp;3</a> lists their <a href="#/def-tricube-kernel">tricube kernel</a> weights <span class="math inline">\(w_i = K(x_{i}- 0)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 25 (A tricube-weighted average)</strong></span> Suppose we want the <a href="#/def-local-regression">local regression estimate at</a> zero, from a neighborhood of five hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> whose farthest members are one unit away. <a href="#/tbl-local-constant" class="quarto-xref">Table&nbsp;3</a> lists their <a href="#/def-tricube-kernel">tricube kernel</a> weights <span class="math inline">\(w_i= K(x_i- 0)\)</span>.</p>
 <div id="tbl-local-constant" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-local-constant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: Five hypothetical <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> and their <a href="#/def-tricube-kernel">tricube kernel</a> weights for an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> at zero.
 </figcaption><div aria-describedby="tbl-local-constant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead><tr class="header">
-<th style="text-align: center;"><span class="math inline">\(x_{i}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(y_{i}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(w_i = (1 - \mathopen{}\left|x_{i}\right|\mathclose{}^3)^3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(w_i= (1 - \mathopen{}\left|x_i\right|\mathclose{}^3)^3\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1829,7 +1845,7 @@ Table&nbsp;3: Five hypothetical <a href="https://morrison-lab.github.io/sds/expl
 \\ &amp;\approx 3.859
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{28}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <p><a href="#/fig-local-constant" class="quarto-xref">Figure&nbsp;9</a> shows the estimate beside the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> of all five <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a>, <span class="math inline">\(32/5 = 6.4\)</span>.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>local_example <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb19-2"><a aria-label="2"></a>  <span class="sc">~</span>x, <span class="sc">~</span>y,</span>
@@ -1936,7 +1952,7 @@ Figure&nbsp;10: Cholesterol against age in the WCGS <a href="https://morrison-la
           overflow: hidden!important;
           display:block!important;
       }</style></aside><p>We generate <span class="math inline">\(n = 200\)</span> noisy <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> from a smooth nonlinear <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a></p>
-<p><span id="eq-method-comparison-truth"><span class="math display">\[f(x) = {\sin\mathopen{}\left(x\right)\mathclose{}} + 0.3 {\sin\mathopen{}\left(3 x\right)\mathclose{}}, \quad x\in [0, 2\pi] \tag{29}\]</span></span></p>
+<p><span id="eq-method-comparison-truth"><span class="math display">\[f(x) = {\sin\mathopen{}\left(x\right)\mathclose{}} + 0.3 {\sin\mathopen{}\left(3 x\right)\mathclose{}}, \quad x\in [0, 2\pi] \tag{34}\]</span></span></p>
 <p>with additive <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> noise (<span class="math inline">\(\sigma= 0.4\)</span>). The truth is bumpy enough to show how the methods differ.</p>
 <p>We fit seven models. We chose 5 <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin" class="cross-site-xref">bins</a> with equal <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> for the step function, so that each bin mean is an <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">average</a> of 40 observations. To compare a stiff curve with a flexible one, we gave the natural <a href="#/def-spline">cubic spline</a> 6 <a href="#/def-effective-degrees-of-freedom">degrees of freedom</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial" class="cross-site-xref">polynomial</a> twice as many (not counting the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a>). <a href="#/fig-method-comparison-overlay" class="quarto-xref">Figure&nbsp;11</a> shows the fits with their 95% bands.</p>
 <div class="cell">
@@ -1998,7 +2014,7 @@ Figure&nbsp;11: Seven ways to fit the same 200 <a href="https://morrison-lab.git
 </figure>
 </div>
 </section><section class="slide level2"><p>To put a number on each fit, we use the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse" class="cross-site-xref">root mean squared error</a> (RMSE) over <span class="math inline">\(m = 400\)</span> equally spaced values <span class="math inline">\(x_1, \ldots, x_m\)</span> from the smallest to the largest <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(x\)</span>:</p>
-<p><span id="eq-method-comparison-rmse"><span class="math display">\[\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{30}\]</span></span></p>
+<p><span id="eq-method-comparison-rmse"><span class="math display">\[\text{RMSE} = \sqrt{\frac{1}{m}\sum_{j=1}^{m} {\mathopen{}\left(\hat{f}(x_j) - f(x_j)\right)\mathclose{}}^2} \tag{35}\]</span></span></p>
 <p>Here the RMSE compares each fit with the true curve, which we know because we simulated the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. <a href="#/tbl-method-comparison" class="quarto-xref">Table&nbsp;4</a> reports it, with the share of those values at which the band contains the true curve.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>comparison <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">split</span>(bands, bands<span class="sc">$</span>method), <span class="cf">function</span>(b) {</span>
 <span id="cb23-2"><a aria-label="2"></a>  <span class="fu">data.frame</span>(</span>
@@ -2108,7 +2124,7 @@ title-only slide. -->
 <!-- local-definition-ok: restates the lds model in this chapter's notation, with the exponential family and the smooth terms stated -->
 <p>Let <span class="math inline">\(Y\)</span> be an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> whose <a href="https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-distribution" class="cross-site-xref">conditional distribution</a> comes from an <a href="https://morrison-lab.github.io/sds/exponential-families.html#def-exponential-family" class="cross-site-xref">exponential family</a> (<a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a>, <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a>, etc.), and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= (X_1, \ldots, X_p)\)</span> be <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. A <strong>generalized additive model</strong> (GAM) specifies <span class="citation" data-cites="wikipedia_generalized_additive_model"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>:</p>
 <!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j -->
-<p><span id="eq-gam"><span class="math display">\[{g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p) \tag{31}\]</span></span></p>
+<p><span id="eq-gam"><span class="math display">\[{g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \beta_0 + f_1(x_1) + f_2(x_2) + \cdots + f_p(x_p) \tag{36}\]</span></span></p>
 <ul>
 <li>
 <span class="math inline">\(g\)</span> is a <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> as in a <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a>: the identity for Gaussian, the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit function</a> for binary, and the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> for Poisson. <!-- check-term-links: allow: the identity link leaves the mean as it is, and is not an identity between expressions -->
@@ -2128,7 +2144,7 @@ title-only slide. -->
 <p><span class="proof-title"><em>Remark 7</em> (What counts as a smooth function). </span>A “smooth function” in practice means a regression spline, <a href="#/def-smoothing-spline">smoothing spline</a>, or other smoother — anything that is a <a href="#/def-basis-expansion">basis expansion</a> in one <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictor</a>, with the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\beta_{jk}\)</span> <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> jointly across all predictors:</p>
 <!-- one-point-remark-ok: the display is the one point, in symbols -->
 <!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j, and b_jk its basis functions -->
-<p><span id="eq-gam-smooth-as-basis-expansion"><span class="math display">\[f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{32}\]</span></span> <!-- check-macro-expansions: allow: b_{jk} is a basis function, not a matrix entry --></p>
+<p><span id="eq-gam-smooth-as-basis-expansion"><span class="math display">\[f_j(x_j) = \sum_{k=1}^{K_j} \beta_{jk} b_{jk}(x_j) \tag{37}\]</span></span> <!-- check-macro-expansions: allow: b_{jk} is a basis function, not a matrix entry --></p>
 </div>
 <p>The model class includes ordinary linear regression as a special case (every <span class="math inline">\(f_j\)</span> is just <span class="math inline">\(\beta_j x_j\)</span>) and ordinary GLMs as another special case (same — every <span class="math inline">\(f_j\)</span> linear, with the right link function). The point of the GAM extension is to let <em>some</em> <span class="math inline">\(f_j\)</span> be nonlinear while keeping the predictor contributions additive.</p>
 </section><section id="what-the-additive-structure-gives-you" class="slide level2" data-number="9.2"><h2>
@@ -2174,7 +2190,7 @@ title-only slide. -->
 <p>A GAM describes how the mean of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> depends on the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a>. The spread of the outcome can depend on them too.</p>
 </section><section class="slide level2"><div id="def-distributional-regression" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Distributional regression model, GAMLSS)</strong></span> Let the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> <span class="math inline">\(Y\)</span>, given the <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> with <span class="math inline">\(K\)</span> parameters, <span class="math inline">\(\theta_1, \ldots, \theta_K\)</span>. A <strong>distributional regression model</strong> gives each parameter <span class="math inline">\(\theta_k\)</span> its own <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> <span class="math inline">\(g_k\)</span>, its own <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept" class="cross-site-xref">intercept term</a> <span class="math inline">\(\beta_{0k}\)</span>, and its own <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-smooth-function" class="cross-site-xref">smooth function</a> <span class="math inline">\(f_{jk}\)</span> of each predictor <span class="math inline">\(x_j\)</span>:</p>
-<p><span id="eq-distributional-regression"><span class="math display">\[g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{33}\]</span></span></p>
+<p><span id="eq-distributional-regression"><span class="math display">\[g_k(\theta_k(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) = \beta_{0k} + \sum_{j=1}^pf_{jk}(x_j) \tag{38}\]</span></span></p>
 <p>The model is also called a <strong>generalized additive model for location, scale, and shape</strong> (GAMLSS) <span class="citation" data-cites="rigby2005gamlss"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-distributional-sbp" class="theorem example">
@@ -2532,12 +2548,12 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <!-- No slidebreak here: the heading shares its slide with the def-deviance-explained div. -->
 <div id="def-deviance-explained" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Deviance explained)</strong></span> Let <span class="math inline">\(D\)</span> be the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">residual deviance</a> of a model, and let <span class="math inline">\(D_0\)</span> be the <a href="../chapters/linear-models-fit-and-selection.html#def-null-deviance">null deviance</a> for the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The <strong>deviance explained</strong> by the model is the share of the null deviance that the model removes <span class="citation" data-cites="wiktionary_deviance wiktionary_explained"><a href="#/references" role="doc-biblioref" onclick="">[19]</a>, <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>:</p>
-<p><span id="eq-deviance-explained"><span class="math display">\[\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{34}\]</span></span></p>
+<p><span id="eq-deviance-explained"><span class="math display">\[\text{deviance explained} \stackrel{\text{def}}{=}\frac{D_0 - D}{D_0} \tag{39}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-deviance-explained" class="theorem example">
 <p><span class="theorem-title"><strong>Example 28 (Deviance explained by a GAM for coronary heart disease)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is one division of two numbers from the model summary -->
-<p>A <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic</a> GAM for coronary heart disease with <code>dibpat</code>, <code>s(age)</code>, and <code>s(bmi)</code> has <a href="../chapters/linear-models-fit-and-selection.html#def-null-deviance">null deviance</a> 1774.2 and <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">residual deviance</a> 1687.1. By <a href="#/eq-deviance-explained" class="quarto-xref">Equation&nbsp;34</a>, the <a href="#/def-deviance-explained">deviance explained</a> is:</p>
+<p>A <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic</a> GAM for coronary heart disease with <code>dibpat</code>, <code>s(age)</code>, and <code>s(bmi)</code> has <a href="../chapters/linear-models-fit-and-selection.html#def-null-deviance">null deviance</a> 1774.2 and <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">residual deviance</a> 1687.1. By <a href="#/eq-deviance-explained" class="quarto-xref">Equation&nbsp;39</a>, the <a href="#/def-deviance-explained">deviance explained</a> is:</p>
 <p><span id="eq-gam-deviance-explained"><span class="math display">\[
 \begin{aligned}
 \frac{D_0 - D}{D_0}
@@ -2548,7 +2564,7 @@ Figure&nbsp;14: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 \\ &amp;\approx 0.049
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{35}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>So the model explains about 4.9% of the <a href="../chapters/linear-models-fit-and-selection.html#def-deviance">deviance</a>.</p>
 </div>
 </section><section class="slide level2"><p>The summary reports both an <a href="https://morrison-lab.github.io/sds/model-validation.html#def-adjusted-r-squared" class="cross-site-xref">adjusted <span class="math inline">\(R^2\)</span></a> and the <a href="#/def-deviance-explained">deviance explained</a> (the <a href="../chapters/Intro-to-GLMs.html#def-glm">GLM</a> analog of <span class="math inline">\(R^2\)</span>). For <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> that aren’t <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a>, use the deviance explained.</p>
@@ -3143,11 +3159,11 @@ Figure&nbsp;20: <a href="#/def-spline">Cubic B-spline</a> and <a href="#/def-nat
 <p><code><a href="https://rdrr.io/r/stats/smooth.spline.html">smooth.spline()</a></code> doesn’t return <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>, but we can compute them. If the penalty stays the same, each <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted value</a> is a weighted <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the wages:</p>
 <p><span id="eq-linear-smoother"><span class="math display">\[
 \hat{g}(x) = \sum_{i=1}^nw_i(x) \, y_i
-\tag{36}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <p>If the wages are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> with the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\sigma^2\)</span>, then the standard error of the fitted value is:</p>
 <p><span id="eq-linear-smoother-se"><span class="math display">\[
 {\operatorname{se}\mathopen{}\left(\hat{g}(x)\right)\mathclose{}} = \sigma\sqrt{\sum_{i=1}^nw_i(x)^2}
-\tag{37}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <p>To find each <span class="math inline">\(w_i(x)\)</span>, we refit the <a href="#/def-spline">spline</a> to an <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> that is 1 at one age and 0 at every other age.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-label="1"></a>fit_ss_16 <span class="ot">&lt;-</span> <span class="fu">smooth.spline</span>(Wage<span class="sc">$</span>age, Wage<span class="sc">$</span>wage, <span class="at">df =</span> <span class="dv">16</span>)</span>
@@ -3496,14 +3512,14 @@ slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 <div id="exr-spline-continuity" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1</strong></span> A cubic polynomial with one interior knot at <span class="math inline">\(\xi\)</span> uses the truncated power basis:</p>
-<p><span id="eq-spline-truncated-basis"><span class="math display">\[f(X) = \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3  \tag{38}\]</span></span></p>
+<p><span id="eq-spline-truncated-basis"><span class="math display">\[f(X) = \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)_+^3  \tag{43}\]</span></span></p>
 <p>Here <span class="math inline">\((u)_+ = \max(u,0)\)</span> is the positive part of <span class="math inline">\(u\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 <p>Express <span class="math inline">\(f(X)\)</span> as two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubics</a>, <span class="math inline">\(f_1(X)\)</span> for <span class="math inline">\(X&lt; \xi\)</span> and <span class="math inline">\(f_2(X)\)</span> for <span class="math inline">\(X\ge \xi\)</span>. <!-- check-serial-comma: allow --></p>
 </div>
 </section><section class="slide level2"><div id="sol-spline-continuity" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <!-- restated-ok: @thm-truncated-power-spline states the result for every truncated power spline -->
-<p>For <span class="math inline">\(X&lt; \xi\)</span>, the positive part is zero. <!-- check-term-links: allow: ordinary English in an exercise statement --> Substituting that value into <a href="#/eq-spline-truncated-basis" class="quarto-xref">Equation&nbsp;38</a> leaves the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubic</a> <span class="math inline">\(f_1\)</span>:</p>
+<p>For <span class="math inline">\(X&lt; \xi\)</span>, the positive part is zero. <!-- check-term-links: allow: ordinary English in an exercise statement --> Substituting that value into <a href="#/eq-spline-truncated-basis" class="quarto-xref">Equation&nbsp;43</a> leaves the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubic</a> <span class="math inline">\(f_1\)</span>:</p>
 <p><span id="eq-spline-continuity-f1"><span class="math display">\[
 \begin{aligned}
 f_1(X)
@@ -3512,8 +3528,8 @@ f_1(X)
 &amp;= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3
 &amp;&amp; \text{(} 0^3 = 0 \text{, so the last term drops out)}
 \end{aligned}
-\tag{39}\]</span></span></p>
-<p>For <span class="math inline">\(X\ge \xi\)</span>, the positive part is <span class="math inline">\(X- \xi\)</span>. <!-- check-term-links: allow: ordinary English in a solution --> Substituting that value into <a href="#/eq-spline-truncated-basis" class="quarto-xref">Equation&nbsp;38</a> adds one cubic term to <span class="math inline">\(f_1\)</span>:</p>
+\tag{44}\]</span></span></p>
+<p>For <span class="math inline">\(X\ge \xi\)</span>, the positive part is <span class="math inline">\(X- \xi\)</span>. <!-- check-term-links: allow: ordinary English in a solution --> Substituting that value into <a href="#/eq-spline-truncated-basis" class="quarto-xref">Equation&nbsp;43</a> adds one cubic term to <span class="math inline">\(f_1\)</span>:</p>
 <p><span id="eq-spline-continuity-f2"><span class="math display">\[
 \begin{aligned}
 f_2(X)
@@ -3522,7 +3538,7 @@ f_2(X)
 &amp;= f_1(X) + \beta_4 (X-\xi)^3
 &amp;&amp; \text{(the first four terms are } f_1(X) \text{)}
 \end{aligned}
-\tag{40}\]</span></span></p>
+\tag{45}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-spline-continuity-value" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2</strong></span> Use the truncated power basis and the two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubics</a> <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> from <a href="#/exr-spline-continuity" class="quarto-xref">Exercise&nbsp;1</a>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -3542,8 +3558,8 @@ f_2(\xi) - f_1(\xi)
 &amp;= 0
 &amp;&amp; \text{(} 0^3 = 0 \text{)}
 \end{aligned}
-\tag{41}\]</span></span></p>
-<p>Adding <span class="math inline">\(f_1(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-value-diff" class="quarto-xref">Equation&nbsp;41</a> gives <span class="math inline">\(f_2(\xi) = f_1(\xi)\)</span>. The function <span class="math inline">\(f\)</span> is therefore <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> the knot.</p>
+\tag{46}\]</span></span></p>
+<p>Adding <span class="math inline">\(f_1(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-value-diff" class="quarto-xref">Equation&nbsp;46</a> gives <span class="math inline">\(f_2(\xi) = f_1(\xi)\)</span>. The function <span class="math inline">\(f\)</span> is therefore <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> the knot.</p>
 </div>
 </section><section class="slide level2"><div id="exr-spline-continuity-first-derivative" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3</strong></span> Use the truncated power basis and the two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubics</a> <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> from <a href="#/exr-spline-continuity" class="quarto-xref">Exercise&nbsp;1</a>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -3566,8 +3582,8 @@ f_2^{\prime}(\xi) - f_1^{\prime}(\xi)
 &amp;= 0
 &amp;&amp; \text{(} 0^2 = 0 \text{)}
 \end{aligned}
-\tag{42}\]</span></span></p>
-<p>Adding <span class="math inline">\(f_1^{\prime}(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-first-derivative-diff" class="quarto-xref">Equation&nbsp;42</a> gives <span class="math inline">\(f_2^{\prime}(\xi) = f_1^{\prime}(\xi)\)</span>.</p>
+\tag{47}\]</span></span></p>
+<p>Adding <span class="math inline">\(f_1^{\prime}(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-first-derivative-diff" class="quarto-xref">Equation&nbsp;47</a> gives <span class="math inline">\(f_2^{\prime}(\xi) = f_1^{\prime}(\xi)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-spline-continuity-second-derivative" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4</strong></span> Use the truncated power basis and the two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubics</a> <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> from <a href="#/exr-spline-continuity" class="quarto-xref">Exercise&nbsp;1</a>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -3592,8 +3608,8 @@ f_2^{\prime\prime}(\xi) - f_1^{\prime\prime}(\xi)
 &amp;= 0
 &amp;&amp; \text{(anything times zero is zero)}
 \end{aligned}
-\tag{43}\]</span></span></p>
-<p>Adding <span class="math inline">\(f_1^{\prime\prime}(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-second-derivative-diff" class="quarto-xref">Equation&nbsp;43</a> gives <span class="math inline">\(f_2^{\prime\prime}(\xi) = f_1^{\prime\prime}(\xi)\)</span>.</p>
+\tag{48}\]</span></span></p>
+<p>Adding <span class="math inline">\(f_1^{\prime\prime}(\xi)\)</span> to both sides of <a href="#/eq-spline-continuity-second-derivative-diff" class="quarto-xref">Equation&nbsp;48</a> gives <span class="math inline">\(f_2^{\prime\prime}(\xi) = f_1^{\prime\prime}(\xi)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-spline-continuity-third-derivative" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5</strong></span> Use the truncated power basis and the two <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial" class="cross-site-xref">cubics</a> <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> from <a href="#/exr-spline-continuity" class="quarto-xref">Exercise&nbsp;1</a>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -3615,8 +3631,8 @@ f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
 &amp;= 6 \beta_4
 &amp;&amp; \text{(subtract } 6 \beta_3 \text{)}
 \end{aligned}
-\tag{44}\]</span></span></p>
-<p>The difference in <a href="#/eq-spline-continuity-third-derivative-diff" class="quarto-xref">Equation&nbsp;44</a> is nonzero whenever <span class="math inline">\(\beta_4 \ne 0\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> So the third <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> jumps at the knot. The function and its first and <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
+\tag{49}\]</span></span></p>
+<p>The difference in <a href="#/eq-spline-continuity-third-derivative-diff" class="quarto-xref">Equation&nbsp;49</a> is nonzero whenever <span class="math inline">\(\beta_4 \ne 0\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> So the third <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> jumps at the knot. The function and its first and <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a> are <a href="https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous" class="cross-site-xref">continuous at</a> the knot. Therefore the truncated power basis gives a cubic spline, which is continuous with continuous first and second derivatives and a jump in the third derivative at each knot. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><h3 id="sec-exr-smoothing-penalty">Smoothing spline penalty behavior (ISLRv2 Conceptual 2)</h3>
 <!-- No slidebreak between this
@@ -3625,22 +3641,22 @@ slide; the heading and this div intentionally share that slide to avoid a
 title-only slide. -->
 <div id="exr-smoothing-penalty" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6</strong></span> The <a href="#/def-smoothing-spline">smoothing spline</a> minimizes the penalized <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>:</p>
-<p><span id="eq-smoothing-spline-objective"><span class="math display">\[\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{45}\]</span></span></p>
+<p><span id="eq-smoothing-spline-objective"><span class="math display">\[\hat{g} = \arg \min_g \mathopen{}\left\{\sum_{i=1}^n(y_i - g(x_i))^2 + \lambda\int_{t=-\infty}^{\infty} g^{\prime\prime}(t)^2 \, dt\right\}\mathclose{} \tag{50}\]</span></span></p>
 <p>Here <span class="math inline">\(\lambda\ge 0\)</span> is the penalty weight, <!-- check-term-links: allow: ordinary English in an exercise statement --> and <span class="math inline">\(g^{\prime\prime}\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> of <span class="math inline">\(g\)</span>.</p>
 <p>Determine the limiting form of <span class="math inline">\(\hat{g}\)</span> as <span class="math inline">\(\lambda\to \infty\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-smoothing-penalty" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>As <span class="math inline">\(\lambda\to \infty\)</span>, the roughness penalty in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;45</a> dominates the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>. The penalty is zero only when <span class="math inline">\(g^{\prime\prime}(t) = 0\)</span> for all <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> The only functions with a zero <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> everywhere are <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear functions</a>, <span class="math inline">\(g(x) = a + b x\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> So <span class="math inline">\(\hat{g}\)</span> converges to the ordinary least-squares line.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>As <span class="math inline">\(\lambda\to \infty\)</span>, the roughness penalty in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;50</a> dominates the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a>. The penalty is zero only when <span class="math inline">\(g^{\prime\prime}(t) = 0\)</span> for all <span class="math inline">\(t\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> The only functions with a zero <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> everywhere are <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear functions</a>, <span class="math inline">\(g(x) = a + b x\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> So <span class="math inline">\(\hat{g}\)</span> converges to the ordinary least-squares line.</p>
 </div>
 </section><section class="slide level2"><div id="exr-smoothing-penalty-zero" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7</strong></span> Use the <a href="#/def-smoothing-spline">smoothing spline</a> in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;45</a>, defined in <a href="#/exr-smoothing-penalty" class="quarto-xref">Exercise&nbsp;6</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 7</strong></span> Use the <a href="#/def-smoothing-spline">smoothing spline</a> in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;50</a>, defined in <a href="#/exr-smoothing-penalty" class="quarto-xref">Exercise&nbsp;6</a>.</p>
 <p>Determine the limiting form of <span class="math inline">\(\hat{g}\)</span> as <span class="math inline">\(\lambda\to 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-smoothing-penalty-zero" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span>As <span class="math inline">\(\lambda\to 0\)</span>, the roughness penalty in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;45</a> vanishes. Only the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> is left to minimize. That sum is smallest <!-- check-term-links: allow: ordinary English in an exercise statement --> when <span class="math inline">\(g(x_i) = y_i\)</span> for every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>. So <span class="math inline">\(\hat{g}\)</span> becomes a function that interpolates every training point. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>As <span class="math inline">\(\lambda\to 0\)</span>, the roughness penalty in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;50</a> vanishes. Only the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> is left to minimize. That sum is smallest <!-- check-term-links: allow: ordinary English in an exercise statement --> when <span class="math inline">\(g(x_i) = y_i\)</span> for every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a>. So <span class="math inline">\(\hat{g}\)</span> becomes a function that interpolates every training point. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><div id="exr-smoothing-penalty-training-rss" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8</strong></span> Use the <a href="#/def-smoothing-spline">smoothing spline</a> in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;45</a>, defined in <a href="#/exr-smoothing-penalty" class="quarto-xref">Exercise&nbsp;6</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 8</strong></span> Use the <a href="#/def-smoothing-spline">smoothing spline</a> in <a href="#/eq-smoothing-spline-objective" class="quarto-xref">Equation&nbsp;50</a>, defined in <a href="#/exr-smoothing-penalty" class="quarto-xref">Exercise&nbsp;6</a>.</p>
 <p>Determine the training <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> of <span class="math inline">\(\hat{g}\)</span> as <span class="math inline">\(\lambda\to 0\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><div id="sol-smoothing-penalty-training-rss" class="proof solution">
@@ -3655,14 +3671,14 @@ title-only slide. -->
 &amp;= 0
 &amp;&amp; \text{(a sum of zeros is zero)}
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{51}\]</span></span></p>
 <p>So the training <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-rss" class="cross-site-xref">residual sum of squares</a> is zero, which is the overfit extreme. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><div id="thm-smoothing-spline-large-penalty" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 6 (Smoothing spline with an infinite penalty is the least-squares line)</strong></span> Let <span class="math inline">\((x_1, y_1), \ldots, (x_n, y_n)\)</span> be data with at least two distinct values of <span class="math inline">\(x_i\)</span>. For <span class="math inline">\(\lambda\ge 0\)</span>, let <span class="math inline">\(\hat{g}_\lambda\)</span> be the <a href="#/def-smoothing-spline">smoothing spline</a> that minimizes</p>
 <p><span id="eq-smoothing-spline-large-penalty"><span class="math display">\[
 \sum_{i=1}^n{\mathopen{}\left(y_{i} - g(x_{i})\right)\mathclose{}}^2 + \lambda\int_{t=-\infty}^{\infty} {\mathopen{}\left(g^{\prime\prime}(t)\right)\mathclose{}}^{2} \, dt
-\tag{47}\]</span></span></p>
+\tag{52}\]</span></span></p>
 <p>As <span class="math inline">\(\lambda\to \infty\)</span>, <span class="math inline">\(\hat{g}_\lambda\)</span> converges to the ordinary least-squares line <span class="math inline">\(g(x) = a + bx\)</span>.</p>
 </div>
 <div class="proof">
@@ -3675,7 +3691,7 @@ title-only slide. -->
 \\ &amp;= \operatorname{RSS}(g_{\text{line}})
 &amp;&amp; \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
 \end{aligned}
-\tag{48}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p>Neither term on the left is negative, so each is at most <span class="math inline">\(\operatorname{RSS}(g_{\text{line}})\)</span>. Therefore <span class="math inline">\(\operatorname{RSS}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}})\)</span>, and <span class="math inline">\(\text{Rough}(\hat{g}_\lambda) \le \operatorname{RSS}(g_{\text{line}}) / \lambda\)</span>, which goes to 0 as <span class="math inline">\(\lambda\to \infty\)</span>.</p>
 <hr>
 <p>By <a href="#/rem-smoothing-spline-natural-cubic" class="quarto-xref">Remark&nbsp;4</a>, each <span class="math inline">\(\hat{g}_\lambda\)</span> is a <a href="#/def-natural-cubic-spline">natural cubic spline</a> with <a href="https://morrison-lab.github.io/lds/chapters/polynomial-step-functions.html#def-knot" class="cross-site-xref">knots</a> at the distinct <span class="math inline">\(x_{i}\)</span>. At any <span class="math inline">\(x\)</span>, <span class="math inline">\(\hat{g}_\lambda(x)\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear function</a> of the values of <span class="math inline">\(\hat{g}_\lambda\)</span> at the knots. Therefore, when those values <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converge</a>, the whole curve converges. The <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-upper-bound" class="cross-site-xref">bound</a> on <span class="math inline">\(\operatorname{RSS}(\hat{g}_\lambda)\)</span> keeps those values in a <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded" class="cross-site-xref">bounded</a> set. So every <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence" class="cross-site-xref">sequence</a> of penalties that goes to <span class="math inline">\(\infty\)</span> has a subsequence along which <span class="math inline">\(\hat{g}_\lambda\)</span> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> to some natural cubic spline <span class="math inline">\(g^*\)</span>.</p>
@@ -3706,7 +3722,7 @@ title-only slide. -->
 \\ &amp;= \lambda\text{Rough}(g_0)
 &amp;&amp; \text{(} \operatorname{RSS}(g_0) = 0 \text{)}
 \end{aligned}
-\tag{49}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <p>The number <span class="math inline">\(\text{Rough}(g_0)\)</span> does not depend on <span class="math inline">\(\lambda\)</span>, so <span class="math inline">\(\operatorname{RSS}(\hat{g}_\lambda) \to 0\)</span> as <span class="math inline">\(\lambda\to 0\)</span>. Every squared <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residual</a> then goes to 0 too, so <span class="math inline">\(\hat{g}_\lambda(x_{i}) \to y_{i}\)</span> for every <span class="math inline">\(i\)</span>. By <a href="#/rem-smoothing-spline-natural-cubic" class="quarto-xref">Remark&nbsp;4</a>, <span class="math inline">\(\hat{g}_\lambda\)</span> is a natural cubic spline with knots at the <span class="math inline">\(x_{i}\)</span>. At any <span class="math inline">\(x\)</span>, <span class="math inline">\(\hat{g}_\lambda(x)\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function" class="cross-site-xref">linear function</a> of the values of <span class="math inline">\(\hat{g}_\lambda\)</span> at the knots. Those values approach the <span class="math inline">\(y_{i}\)</span>, which are the values of <span class="math inline">\(g_0\)</span>, so <span class="math inline">\(\hat{g}_\lambda\)</span> approaches <span class="math inline">\(g_0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-smoothing-spline-zero-penalty" class="theorem example">
@@ -3978,7 +3994,7 @@ title-only slide. -->
 <div id="exr-backfitting" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12</strong></span> The <strong>backfitting algorithm</strong> <span class="citation" data-cites="hastie2009esl2e"><a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 9.1.1]</a></span> fits an additive model by iteratively smoothing partial residuals: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 <!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j, and p the number of predictors -->
-<p><span id="eq-backfitting-additive-model"><span class="math display">\[Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{50}\]</span></span></p>
+<p><span id="eq-backfitting-additive-model"><span class="math display">\[Y= \alpha+ \sum_{j=1}^{p} f_j(X_j) + \varepsilon \tag{55}\]</span></span></p>
 <p>Consider <span class="math inline">\(p=2\)</span> <a href="../chapters/Intro-to-GLMs.html#def-predictors">predictors</a> with linear component smoothers <span class="math inline">\(\hat{f_j}(X_j) = \hat{\beta}_j X_j\)</span>. <!-- check-term-links: allow: ordinary English in an exercise statement --> The backfitting algorithm starts from <span class="math inline">\(\hat{\alpha} = {\bar{y}}\)</span> and <span class="math inline">\(\hat{f_1} = \hat{f_2} = 0\)</span>.</p>
 <p>It then repeats two updates until convergence, in Gauss–Seidel order. <!-- check-term-links: allow: ordinary English in an exercise statement --> Each update re-centers the new <span class="math inline">\(\hat{f_j}\)</span> immediately, so the centered <span class="math inline">\(\hat{f_1}\)</span> is used when computing <span class="math inline">\(r_2\)</span>.</p>
 <p>The first update computes the partial residuals <span class="math inline">\(r_1\)</span> and regresses them on <span class="math inline">\(x_1\)</span>: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
@@ -3988,7 +4004,7 @@ r_1 &amp;\gets y- \hat{\alpha} - \hat{f_2}(x_2), \\
 \hat{f_1} &amp;\gets \text{linear fit of } r_1 \text{ on } x_1, \\
 \hat{f_1} &amp;\gets \hat{f_1} - \overline{\hat{f_1}}.
 \end{aligned}
-\tag{51}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <p>The second update computes the partial residuals <span class="math inline">\(r_2\)</span> and regresses them on <span class="math inline">\(x_2\)</span>: <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 <p><span id="eq-backfitting-update-2"><span class="math display">\[
 \begin{aligned}
@@ -3996,7 +4012,7 @@ r_2 &amp;\gets y- \hat{\alpha} - \hat{f_1}(x_1), \\
 \hat{f_2} &amp;\gets \text{linear fit of } r_2 \text{ on } x_2, \\
 \hat{f_2} &amp;\gets \hat{f_2} - \overline{\hat{f_2}}.
 \end{aligned}
-\tag{52}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Implement this algorithm on simulated data with known true coefficients. <!-- check-term-links: allow: ordinary English in an exercise statement --></p>
 </div>
 </section><section class="slide level2"><div id="sol-backfitting" class="proof solution">
