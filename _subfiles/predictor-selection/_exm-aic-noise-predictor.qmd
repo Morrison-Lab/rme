@@ -28,7 +28,8 @@ aic_change <- function(repetition) {
 aic_changes <- purrr::map_dbl(1:n_noise_predictors, aic_change)
 share_raised <- mean(aic_changes > 0)
 largest_change <- max(aic_changes)
-round(c(share_raised = share_raised, largest_change = largest_change), 3)
+c(share_raised = share_raised, largest_change = largest_change) |>
+  round(3)
 ```
 
 ```{r}
@@ -47,6 +48,6 @@ AIC preferred the model with the simulated predictor.
 
 Therefore, a [larger model](@sds:def-nested-regression-models) whose AIC is less than 2 units higher
 does not show that its added predictor matters:
-a predictor that is unrelated to the [outcome](#def-outcome) raises AIC by less than 2 units too.
+a predictor that is unrelated to the [outcome](#def-outcome) usually raises AIC by less than 2 units too.
 
 ::::

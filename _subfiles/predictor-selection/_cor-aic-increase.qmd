@@ -26,7 +26,7 @@ $$
 && \text{(factor out } -1 \text{)}
 \\
 &= -\paren{\lrstat - 2k}
-&& \text{(substitute } \aic_0 - \aic_1 = \lrstat - 2k \text{)}
+&& \text{(} \aic_0 - \aic_1 = \lrstat - 2k \text{)}
 \\
 &= 2k - \lrstat
 && \text{(distribute the minus sign)}
@@ -36,6 +36,6 @@ $$
 \ea
 $$ {#eq-prf-aic-increase}
 
-The substitution in the second line comes from @eq-prf-aic-lrt.
+The substitution in the second line of the proof comes from @eq-prf-aic-lrt.
 
 :::
