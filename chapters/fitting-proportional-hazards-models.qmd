@@ -106,10 +106,10 @@ $$
 &\condPr{\text{subject } (i) \text{ fails}}{\text{1 failure at } t_i,\ \risksetf{t_i}}
 \\
 &\quad \approx \frac{\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}}\teal{\basehazf{t_i}\,\Delta t}\,\red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(share of the total)}
+\\ &\qquad \text{(share of the total)}
 \\
 &\quad = \frac{\red{\hazfactorf{\vx_{(i)}}}}{\sum_{k \in \risksetf{t_i}} \red{\hazfactorf{\vx_k}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(divide by the shared factor)}
+\\ &\qquad \text{(divide by the shared factor)}
 \ea
 $$ {#eq-ph-which-subject-idea}
 

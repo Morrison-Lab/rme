@@ -35,16 +35,16 @@ $$
 \ba
 \survf{1.5 \given \vx_j}
 &= \devof{1}{q_j(0)} \cd \devof{1}{q_j(0.5)} \cd \devof{1}{q_j(1.0)}
-&& \text{(product over the intervals)}
+\\ &\quad \text{(product over the intervals)}
 \\
 &= \expf{-0.05} \cd \expf{-0.05} \cd \expf{-0.05}
-&& \text{(substitute each factor)}
+\\ &\quad \text{(substitute each factor)}
 \\
 &= \expf{-0.15}
-&& \text{(add the exponents)}
+\\ &\quad \text{(add the exponents)}
 \\
 &\approx `r round(surv_18_months, 4)`
-&& \text{(arithmetic)}
+\\ &\quad \text{(arithmetic)}
 \ea
 $$ {#eq-exm-surv-discretized}
 

@@ -5,37 +5,37 @@ $$
 \ba
 \condPr{\logf{T} > \outvar}{\vx}
 &= \condPr{T > \ef{\outvar}}{\vx}
-&& \text{(exponentiate)}
+\\ &\quad \text{(exponentiate)}
 \\
 &= \expf{-\hazfactorf{\vx} \cd (\lambda \ef{\outvar})^p}
-&& \text{(Weibull PH survival)}
+\\ &\quad \text{(Weibull PH survival)}
 \\
 &= \expf{-\ef{\lincomp(\vx)} \cd (\lambda \ef{\outvar})^p}
-&& \text{(risk score)}
+\\ &\quad \text{(risk score)}
 \\
 &= \expf{-\ef{\lincomp(\vx)} \cd \lambda^p \cd \ef{p \outvar}}
-&& \text{(power of a product)}
+\\ &\quad \text{(power of a product)}
 \\
 &= \expf{-\ef{\lincomp(\vx)} \cd \ef{p \logf{\lambda}} \cd \ef{p \outvar}}
-&& \text{(} \lambda = \ef{\logf{\lambda}} \text{)}
+\\ &\quad \text{(} \lambda = \ef{\logf{\lambda}} \text{)}
 \\
 &= \expf{-\ef{\lincomp(\vx) + p \logf{\lambda} + p \outvar}}
-&& \text{(add exponents)}
+\\ &\quad \text{(add exponents)}
 \\
 &= \expf{-\ef{\lincomp(\vx) - \alpha/\sigma + \outvar/\sigma}}
-&& \text{(substitute } \alpha \text{ and } \sigma \text{)}
+\\ &\quad \text{(substitute } \alpha \text{ and } \sigma \text{)}
 \\
 &= \expf{-\ef{(\outvar - \alpha + \sigma \lincomp(\vx))/\sigma}}
-&& \text{(common denominator)}
+\\ &\quad \text{(common denominator)}
 \\
 &= \Prf{W > \frac{\outvar - \alpha + \sigma \lincomp(\vx)}{\sigma}}
-&& \text{(extreme value tail)}
+\\ &\quad \text{(extreme value tail)}
 \\
 &= \Prf{\sigma W > \outvar - \alpha + \sigma \lincomp(\vx)}
-&& \text{(multiply by } \sigma > 0 \text{)}
+\\ &\quad \text{(multiply by } \sigma > 0 \text{)}
 \\
 &= \Prf{\alpha - \sigma \lincomp(\vx) + \sigma W > \outvar}
-&& \text{(add } \alpha - \sigma \lincomp(\vx) \text{)}
+\\ &\quad \text{(add } \alpha - \sigma \lincomp(\vx) \text{)}
 \ea
 $$ {#eq-prf-weibull-log-linear}
 

@@ -4,11 +4,11 @@ $$
 \ba
 \ATT
 &\eqdef \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 1}
-&& \text{(definition of ATT)} \\
+\\ &\quad \text{(definition of ATT)} \\
 &= \E{\Outvar(1) - \Outvar(0)}
-&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
+\\ &\quad \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
 &= \ATE
-&& \text{(definition of ATE)}
+\\ &\quad \text{(definition of ATE)}
 \ea
 $$ {#eq-estimands-equal-att}
 
@@ -17,11 +17,11 @@ $$
 \ba
 \ATU
 &\eqdef \condE{\Outvar(1) - \Outvar(0)}{\Trtvar = 0}
-&& \text{(definition of ATU)} \\
+\\ &\quad \text{(definition of ATU)} \\
 &= \E{\Outvar(1) - \Outvar(0)}
-&& \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
+\\ &\quad \text{(} \Trtvar \ind (\Outvar(0), \Outvar(1)) \text{, so } \Trtvar \ind \Outvar(1) - \Outvar(0) \text{)} \\
 &= \ATE
-&& \text{(definition of ATE)}
+\\ &\quad \text{(definition of ATE)}
 \ea
 $$ {#eq-estimands-equal-atu}
 :::

@@ -22,16 +22,16 @@ $$
 \ba
 \Likf{\vb, \basehaz}
 &= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \condsurvf{\Outvar_j}{\vx_j}
-&& \text{(censored-data likelihood)}
+\\ &\quad \text{(censored-data likelihood)}
 \\
 &= \prodto{j}{\nobs} \condhaz{\Outvar_j}{\vx_j}^{D_j}\, \expf{-\condcuhaz{\Outvar_j}{\vx_j}}
-&& \text{(survival formula)}
+\\ &\quad \text{(survival formula)}
 \\
 &= \prodto{j}{\nobs} \sb{\teal{\basehazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\condcuhaz{\Outvar_j}{\vx_j}}
-&& \text{(split the hazard)}
+\\ &\quad \text{(split the hazard)}
 \\
 &= \prodto{j}{\nobs} \sb{\teal{\basehazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}^{D_j} \expf{-\teal{\basecuhazf{\Outvar_j}}\,\red{\hazfactorf{\vx_j}}}
-&& \text{(split } \cuhaz \text{)}
+\\ &\quad \text{(split } \cuhaz \text{)}
 \ea
 $$ {#eq-ph-censored-lik-proof}
 

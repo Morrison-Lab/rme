@@ -8,7 +8,8 @@ Given the [potential outcomes](#def-potential-outcomes) and the score:
 
 $$
 \ba
-\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+&\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), e(\vec{L})}
+\\
 &= \condE{\condPr{\Trtvar = 1}{\Outvar(0), \Outvar(1), \vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}
 \\ &\quad \text{(law of iterated expectations; $e(\vec{L})$ is a function of $\vec{L}$)} \\
 &= \condE{\condPr{\Trtvar = 1}{\vec{L}}}{\Outvar(0), \Outvar(1), e(\vec{L})}

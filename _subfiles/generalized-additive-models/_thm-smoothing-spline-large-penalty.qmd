@@ -26,9 +26,9 @@ $$
 \ba
 \RSS(\est{g}_\l) + \l \text{Rough}(\est{g}_\l)
 &\le \RSS(g_{\text{line}}) + \l \text{Rough}(g_{\text{line}})
-&& \text{(} \est{g}_\l \text{ is the minimizer)}
+\\ &\quad \text{(} \est{g}_\l \text{ is the minimizer)}
 \\ &= \RSS(g_{\text{line}})
-&& \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
+\\ &\quad \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
 \ea
 $$ {#eq-smoothing-spline-large-penalty-bound}
 
