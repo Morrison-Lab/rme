@@ -17,15 +17,15 @@ $$
 \begin{aligned}
 f_1^{\prime\prime\prime}(\Predvar)
 &= 6 \b_3
-&& \text{(the third derivative of } \b_3 \Predvar^3 \text{; lower powers vanish)} \\
+\\ &\quad \text{(the third derivative of } \b_3 \Predvar^3 \text{; lower powers vanish)} \\
 f_2^{\prime\prime\prime}(\Predvar)
 &= f_1^{\prime\prime\prime}(\Predvar) + 6 \b_4
-&& \text{(derivative of } 6 \b_4 (\Predvar-\xi) \text{)} \\
+\\ &\quad \text{(derivative of } 6 \b_4 (\Predvar-\xi) \text{)} \\
 &= 6 \b_3 + 6 \b_4
-&& \text{(substitute } f_1^{\prime\prime\prime} = 6 \b_3 \text{)} \\
+\\ &\quad \text{(substitute } f_1^{\prime\prime\prime} = 6 \b_3 \text{)} \\
 f_2^{\prime\prime\prime}(\xi) - f_1^{\prime\prime\prime}(\xi)
 &= 6 \b_4
-&& \text{(subtract } 6 \b_3 \text{)}
+\\ &\quad \text{(subtract } 6 \b_3 \text{)}
 \end{aligned}
 $$ {#eq-spline-continuity-third-derivative-diff}
 

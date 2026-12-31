@@ -7,8 +7,8 @@ so the [log-likelihood](@sds:def-loglik) $\llik$ is:
 
 $$
 \ba
-\llik(\b_0, \b_1)
-&= \sumin \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\factorial{\outvar_\iobs}}}
+&\llik(\b_0, \b_1)
+\\ &= \sumin \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\factorial{\outvar_\iobs}}}
 \\ &\quad \text{(independence; Poisson PMF)} \\
 &= \sumin \paren{\outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
 \\ &\quad \text{(log of a product and quotient)} \\

@@ -31,13 +31,14 @@ so it cancels when we subtract:
 
 $$
 \ba
-\condhaz{t}{A = 1} - \condhaz{t}{A = 0}
+&\condhaz{t}{A = 1} - \condhaz{t}{A = 0}
+\\
 &= \cb{\psi(t) \cdot 1 + \sumto{z}{K} q_t(z) \, \omega(t, z)}
 - \cb{\psi(t) \cdot 0 + \sumto{z}{K} q_t(z) \, \omega(t, z)}
 \\ &\quad \text{(substitute)}
 \\
 &= \psi(t) \cdot 1 - \psi(t) \cdot 0
-\\ &\quad \text{(cancel the sums)}
+\\ &\quad \text{(subtract the shared sum)}
 \\
 &= \psi(t)
 \\ &\quad \text{(simplify)}

@@ -21,28 +21,28 @@ $$
 \ba
 D
 &= 2\devof{\satllik}{\llikf{\evb}}
-&& \text{(definition of deviance)}
+\\ &\quad \text{(definition of deviance)}
 \\
 &= 2\paren{
 \sb{-\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}}
 - \sb{-\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS}{2\es^2}}
 }
-&& \text{(substitute both log-likelihoods)}
+\\ &\quad \text{(substitute both log-likelihoods)}
 \\
 &= 2\paren{
 -\frac{\nobs}{2}\logf{2\pi\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}
 + \frac{\nobs}{2}\logf{2\pi\es^2} + \frac{\RSS}{2\es^2}
 }
-&& \text{(distribute the minus sign)}
+\\ &\quad \text{(distribute the minus sign)}
 \\
 &= 2\paren{\frac{\RSS}{2\es^2} - \frac{\RSS_{\text{sat}}}{2\es^2}}
-&& \text{(cancel the logarithms)}
+\\ &\quad \text{(cancel the logarithms)}
 \\
 &= \frac{\RSS}{\es^2} - \frac{\RSS_{\text{sat}}}{\es^2}
-&& \text{(distribute the 2)}
+\\ &\quad \text{(distribute the 2)}
 \\
 &= \frac{\RSS - \RSS_{\text{sat}}}{\es^2}
-&& \text{(combine the fractions)}
+\\ &\quad \text{(combine the fractions)}
 \ea
 $$ {#eq-gaussian-deviance-steps}
 :::

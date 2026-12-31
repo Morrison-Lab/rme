@@ -27,22 +27,22 @@ $$
 \ba
 \potprob{\trtvar}
 &= \Prf{\Outvar^{\trtvar} = 1}
-&& \text{(definition of causal marginal risk)}
+\\ &\quad \text{(definition of causal marginal risk)}
 \\
 &= \int_{z \in \rangef{Z}} \condPr{\Outvar^{\trtvar} = 1}{Z = z}\, \red{\pf{z}}\, dz
-&& \text{(law of total probability)}
+\\ &\quad \text{(law of total probability)}
 \\
 &= \int_{z \in \rangef{Z}} \condPr{\Outvar^{\trtvar} = 1}{\Trtvar = \trtvar, Z = z}\, \red{\pf{z}}\, dz
-&& \text{(conditional exchangeability)}
+\\ &\quad \text{(conditional exchangeability)}
 \\
 &= \int_{z \in \rangef{Z}} \condPr{\Outvar = 1}{\Trtvar = \trtvar, Z = z}\, \red{\pf{z}}\, dz
-&& \text{(consistency)}
+\\ &\quad \text{(consistency)}
 \\
 &= \int_{z \in \rangef{Z}} \teal{\probf{\trtvar, z}}\, \red{\pf{z}}\, dz
-&& \text{(definition of conditional risk)}
+\\ &\quad \text{(definition of conditional risk)}
 \\
 &= \E{\teal{\probf{\trtvar, Z}}}
-&& \text{(expectation of a function of } Z \text{)}
+\\ &\quad \text{(expectation of a function of } Z \text{)}
 \ea
 $$ {#eq-causal-marginal-risk-proof}
 

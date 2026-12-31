@@ -13,19 +13,19 @@ $$
 \ba
 \condE{\evb}{\mX}
 &= \underbrace{\matr{A}}_{p \times \nobs} \underbrace{\condE{\vY}{\mX}}_{\nobs \times 1}
-&& \text{(linearity of expectation)}
+\\ &\quad \text{(linearity of expectation)}
 \\
 &= \paren{\inv{\tprod{\mX}{\mX}}{\tp{\mX}}} \paren{\mX\vb}
-&& \text{(substitute } \matr{A} \text{ and } \condE{\vY}{\mX} \text{)}
+\\ &\quad \text{(substitute } \matr{A} \text{ and } \condE{\vY}{\mX} \text{)}
 \\
 &= \inv{\tprod{\mX}{\mX}}\paren{\tprod{\mX}{\mX}} \vb
-&& \text{(regroup the factors)}
+\\ &\quad \text{(regroup the factors)}
 \\
 &= \dims{\idmat_{p}}{p \times p} \dims{\vb}{p \times 1}
-&& \text{(a matrix inverse times the matrix is the identity)}
+\\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 \\
 &= \vb
-&& \text{(identity matrix)}
+\\ &\quad \text{(identity matrix)}
 \ea
 $$ {#eq-prf-ols-mean}
 
@@ -41,28 +41,28 @@ $$
 &= \underbrace{\matr{A}}_{p \times \nobs}
 \underbrace{\Cov{\vY \given \mX}}_{\nobs \times \nobs}
 \underbrace{\tp{\matr{A}}}_{\nobs \times p}
-&& \text{(covariance of a linear transformation)}
+\\ &\quad \text{(covariance of a linear transformation)}
 \\
 &= \matr{A} \paren{\ss \idmat_{\nobs}} \tp{\matr{A}}
-&& \text{(substitute } \Cov{\vY \given \mX} \text{)}
+\\ &\quad \text{(substitute } \Cov{\vY \given \mX} \text{)}
 \\
 &= \ss \matr{A} \idmat_{\nobs} \tp{\matr{A}}
-&& \text{(move the scalar } \ss \text{ to the front)}
+\\ &\quad \text{(move the scalar } \ss \text{ to the front)}
 \\
 &= \ss \matr{A} \tp{\matr{A}}
-&& \text{(multiplying by } \idmat_{\nobs} \text{ changes nothing)}
+\\ &\quad \text{(multiplying by } \idmat_{\nobs} \text{ changes nothing)}
 \\
 &= \ss \paren{\inv{\tprod{\mX}{\mX}}{\tp{\mX}}} \paren{\mX\inv{\tprod{\mX}{\mX}}}
-&& \text{(substitute } \matr{A} \text{ and } \tp{\matr{A}} \text{)}
+\\ &\quad \text{(substitute } \matr{A} \text{ and } \tp{\matr{A}} \text{)}
 \\
 &= \ss \inv{\tprod{\mX}{\mX}}\paren{\tprod{\mX}{\mX}}\inv{\tprod{\mX}{\mX}}
-&& \text{(regroup the factors)}
+\\ &\quad \text{(regroup the factors)}
 \\
 &= \ss \idmat_{p} \inv{\tprod{\mX}{\mX}}
-&& \text{(a matrix inverse times the matrix is the identity)}
+\\ &\quad \text{(a matrix inverse times the matrix is the identity)}
 \\
 &= \ss \inv{\tprod{\mX}{\mX}}
-&& \text{(identity matrix)}
+\\ &\quad \text{(identity matrix)}
 \ea
 $$ {#eq-prf-ols-cov}
 :::

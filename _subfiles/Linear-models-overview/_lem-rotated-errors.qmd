@@ -74,28 +74,28 @@ $$
 \ba
 \dens_{\vZ}(\vz)
 &= \dens_{\vnoise}(\s\mat{U}\vz) \cdot \s^{\nobs}
-&& \text{(change of variables)}
+\\ &\quad \text{(change of variables)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\s\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
-&& \text{(density of } \vnoise \text{)}
+\\ &\quad \text{(density of } \vnoise \text{)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\ss\normsq{\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
-&& \text{(move } \s \text{ out of the squared length)}
+\\ &\quad \text{(move } \s \text{ out of the squared length)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\mat{U}\vz}}{2}} \cdot \s^{\nobs}
-&& \text{(cancel } \ss \text{)}
+\\ &\quad \text{(cancel } \ss \text{)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
-&& \text{(orthogonal matrices preserve length)}
+\\ &\quad \text{(orthogonal matrices preserve length)}
 \\
 &= (2\pi)^{-\nobs/2}\, \s^{-\nobs} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
-&& \text{(split the power)}
+\\ &\quad \text{(split the power)}
 \\
 &= (2\pi)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}}
-&& \text{(cancel } \s^{\nobs} \text{)}
+\\ &\quad \text{(cancel } \s^{\nobs} \text{)}
 \\
 &= \prodto{j}{\nobs} (2\pi)^{-1/2} \expf{-\frac{z_j^2}{2}}
-&& \text{(split the sum of squares into factors)}
+\\ &\quad \text{(split the sum of squares into factors)}
 \ea
 $$ {#eq-rotated-density}
 

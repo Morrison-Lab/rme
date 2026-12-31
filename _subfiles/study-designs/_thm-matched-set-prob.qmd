@@ -37,17 +37,23 @@ So:
 $$
 \ba
 \Prf{\Outvar_{sk} = 1 \given \sumto{j}{m} \Outvar_{sj} = 1}
-&= \frac{\odds_k C}{\sumto{j}{m} \odds_j C} && \text{(conditional probability)}
+&= \frac{\odds_k C}{\sumto{j}{m} \odds_j C}
+\\ &\quad \text{(conditional probability)}
 \\
-&= \frac{\odds_k}{\sumto{j}{m} \odds_j} && \text{(cancel } C \text{)}
+&= \frac{\odds_k}{\sumto{j}{m} \odds_j}
+\\ &\quad \text{(cancel } C \text{)}
 \\
-&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s + \vx_{sj} \cdot \vb}} && \text{(logistic model)}
+&= \frac{\expf{\alpha_s + \vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s + \vx_{sj} \cdot \vb}}
+\\ &\quad \text{(logistic model)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}} && \text{(split the exponentials)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\alpha_s} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(split the exponentials)}
 \\
-&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(factor)}
+&= \frac{\expf{\alpha_s} \expf{\vx_{sk} \cdot \vb}}{\expf{\alpha_s} \sumto{j}{m} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(factor)}
 \\
-&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}} && \text{(cancel } \expf{\alpha_s} \text{)}
+&= \frac{\expf{\vx_{sk} \cdot \vb}}{\sumto{j}{m} \expf{\vx_{sj} \cdot \vb}}
+\\ &\quad \text{(cancel } \expf{\alpha_s} \text{)}
 \ea
 $$ {#eq-matched-set-prob-proof}
 :::

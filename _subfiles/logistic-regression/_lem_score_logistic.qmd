@@ -17,13 +17,13 @@ $$
 \ba
 \brown{\scorev(\vb)}
    &\eqdef \deriv{\vb} \llik(\vb)
-&& \text{(definition of the score function)}
+\\ &\quad \text{(definition of the score function)}
 \\ &=      \deriv{\vb} \sumin \llik_i(\vb)
-&& \text{(the log-likelihood decomposes over observations, by independence)}
+\\ &\quad \text{(the log-likelihood decomposes over observations, by independence)}
 \\ &=      \sumin \deriv{\vb} \llik_i(\vb)
-&& \text{(linearity of differentiation)}
+\\ &\quad \text{(linearity of differentiation)}
 \\ &=      \sumin \magenta{\scorei(\vb)}
-&& \text{(definition of the score component)}
+\\ &\quad \text{(definition of the score component)}
 \ea
 $$ {#eq-score-logistic-sum-proof}
 :::
