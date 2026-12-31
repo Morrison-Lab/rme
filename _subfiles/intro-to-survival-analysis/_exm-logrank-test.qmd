@@ -9,7 +9,8 @@ The variance estimate (@eq-logrank-var-2grp) is
 
 $$
 \ba
-\eVar{O_1 - E_1}
+&\eVar{O_1 - E_1}
+\\
 &= \sumto{\iobs}{3} \frac{r_{1\iobs}\, r_{2\iobs}\, d_\iobs \paren{r_\iobs - d_\iobs}}{r_\iobs^2 \paren{r_\iobs - 1}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
 && \text{(variance estimate)}
 \\
@@ -24,7 +25,7 @@ $$
 &= \frac{1}{4} + \frac{2}{9}
 && \text{(reduce fractions)}
 \\
-&= \frac{17}{36}.
+&= \frac{17}{36}
 && \text{(common denominator 36)}
 \ea
 $$ {#eq-logrank-hand-var}
