@@ -6,7 +6,7 @@ Substitute the best jumps from @lem-ph-breslow-mle in the [likelihood](@sds:def-
 The result is a constant times the [partial likelihood](#def-ph-partial-lik):
 
 $$
-\Likf{\vb, \ehaz_{01}, \dots, \ehaz_{0K}} = \ef{-K}\,\Lik^*(\vb)
+\Likf{\vb, \ehaz_{01}, \dots, \ehaz_{0K}} = \ef{-K}\,\Lik^*\paren{\vb}
 $$ {#eq-ph-breslow-closes-loop}
 
 :::
@@ -30,8 +30,8 @@ $$
 &= \ef{-K} \prodto{i}{K} \frac{\red{\hazfactorf{\vx_{(i)}}}}{\red{S_i}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 \\ &\quad \text{(collect the constants)}
 \\
-&= \ef{-K}\,\Lik^*(\vb)
-\\ &\quad \text{(definition of } \Lik^*(\vb) \text{)}
+&= \ef{-K}\,\Lik^*\paren{\vb}
+\\ &\quad \text{(definition of } \Lik^*\paren{\vb} \text{)}
 \ea
 $$ {#eq-ph-breslow-closes-loop-proof}
 

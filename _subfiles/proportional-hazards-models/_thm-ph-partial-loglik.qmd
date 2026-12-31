@@ -7,6 +7,6 @@ the [linear predictor](#def-linear-predictor) of the subject who fails,
 minus the logarithm of the [risk-set score total](#def-ph-risk-set-score):
 
 $$
-\llik^*(\vb) = \sumto{i}{K} \cb{\tprod{\vx_{(i)}}{\vb} - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+\llik^*\paren{\vb} = \sumto{i}{K} \cb{\tprod{\vx_{(i)}}{\vb} - \logf{\red{S_i}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 $$ {#eq-ph-partial-loglik}
 :::
