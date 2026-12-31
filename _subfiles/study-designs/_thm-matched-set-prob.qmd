@@ -21,8 +21,8 @@ The [probability](@pds:def-probability) that person $k$ is the only case is:
 
 $$
 \ba
-\risk_{sk} \prodover{j \ne k} \paren{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-&= \odds_k \paren{1 - \risk_{sk}} \prodover{j \ne k} \paren{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\risk_{sk} \prodoverf{j \ne k}{1 - \risk_{sj}}
+&= \odds_k \paren{1 - \risk_{sk}} \prodoverf{j \ne k}{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 \\ &\quad \text{(write } \risk_{sk} \text{ with the odds)}
 \\
 &= \odds_k \prodto{j}{m} \paren{1 - \risk_{sj}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
