@@ -13,13 +13,13 @@ $$
 \ba
 \eprob
 &= \frac{\text{number who developed influenza}}{\text{number followed}}
-&& \text{(sample proportion estimates the probability)}
+\\ &\quad \text{(sample proportion estimates the probability)}
 \\
 &= \frac{30}{2000}
-&& \text{(substitute the counts)}
+\\ &\quad \text{(substitute the counts)}
 \\
 &= 0.015
-&& \text{(divide)}
+\\ &\quad \text{(divide)}
 \ea
 $$ {#eq-exm-risk-epi}
 
