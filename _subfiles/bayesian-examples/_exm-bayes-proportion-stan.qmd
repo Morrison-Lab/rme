@@ -1,6 +1,8 @@
 ::: {#exm-bayes-proportion-stan}
 #### The single proportion as a Stan program
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 <!-- no-figure: the example compares the text of two programs -->
 
 Here is the model of @exm-bayes-proportion in Stan:

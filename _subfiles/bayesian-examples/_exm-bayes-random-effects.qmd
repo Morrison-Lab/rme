@@ -3,6 +3,8 @@
 ::: {#exm-bayes-random-effects}
 #### Batches of dyestuff, fitted with JAGS
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 @exm-dyestuff has the yields of 30 preparations from six batches of a product.
 We fit the [one-way random-effects model](#def-one-way-re) $\Outvar_{ij} = \mean + \alpha_i + \epsilon_{ij}$ again.
 The JAGS model names the mean of batch $i$, $\mean + \alpha_i$, `batch_mean[i]`.

@@ -3,6 +3,8 @@
 ::: {#exm-bayes-logistic}
 #### Symptoms of senility and a cognitive score
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 The `senility` [data set](@sds:def-data-set) records 54 elderly people [@dobson4e, {Section 7.8, Table 7.8}].
 For person $i$, $x_i$ is the score on part of the Wechsler Adult Intelligence Scale, <!-- check-term-links: allow: "Scale" is part of the name of the test -->
 and $\Outvar_i$ is 1 if a psychiatric examination found symptoms of senility and 0 otherwise.

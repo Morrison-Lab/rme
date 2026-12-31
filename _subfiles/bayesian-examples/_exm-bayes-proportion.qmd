@@ -3,6 +3,8 @@
 ::: {#exm-bayes-proportion}
 #### A single proportion fitted with JAGS
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 We use the [data](@sds:def-data-set) of [the Beta-Bernoulli example](@sds:exm-beta-bernoulli):
 
 ```{r}

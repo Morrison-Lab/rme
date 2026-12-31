@@ -14,6 +14,7 @@ A Stan model [sums](@mds:def-summation) such a parameter out of the [joint densi
 @tbl-stan-vs-jags compares the two in other ways, from the JAGS manual [@plummer2017jagsmanual] and the Stan User's Guide [@stanusersguide].
 
 ::: {#tbl-stan-vs-jags}
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
 ```{r}
 #| label: stan-vs-jags

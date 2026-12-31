@@ -3,6 +3,8 @@
 ::: {#exm-bayes-survival}
 #### Remission times of children with leukemia
 
+<!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
+
 The `drug6mp` [data set](@sds:def-data-set) records 42 children with leukemia, half of them on the drug 6-MP and half on a placebo [@freireich1963effect].
 For child $i$, $t_i$ is the [follow-up time](@mds:def-follow-up) in weeks,
 $\event_i$ is 1 if the leukemia came back then and 0 if the time is [censored](#def-right-censor),
