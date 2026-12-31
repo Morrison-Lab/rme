@@ -4,7 +4,7 @@
 When $\predvar_k$ is numeric,
 each of its values defines a subgroup with its own [slope](@mds:def-slope) for $\predvar_j$.
 There are as many subgroups as distinct values of $\predvar_k$,
-and most of them contain few [observations](@sds:def-observation) or none.
+and most of the subgroups contain few [observations](@sds:def-observation) or none.
 So we have to assume a shape for how the slope changes with $\predvar_k$.
 The [interaction term](#def-interaction-term) $\b_{jk} \predvar_j \predvar_k$ assumes a straight line,
 as @eq-interaction-slope shows.

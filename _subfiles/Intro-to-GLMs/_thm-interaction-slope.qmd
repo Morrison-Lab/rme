@@ -2,7 +2,11 @@
 #### With an interaction term, the slope of one covariate is a linear function of the other
 
 Let $\lincomp(\predvar_j, \predvar_k)$ be a [linear predictor](#def-linear-predictor)
-of the form in @eq-interaction-term.
+with two [covariates](#def-predictors) and their [interaction term](#def-interaction-term):
+
+$$
+\lincomp(\predvar_j, \predvar_k) = \b_0 + \b_j \predvar_j + \b_k \predvar_k + \b_{jk} \predvar_j \predvar_k
+$$ {#eq-interaction-slope-lincomp}
 
 The [difference in](@mds:def-signed-difference) $\lincomp$ per unit difference in $\predvar_j$, at the same value of $\predvar_k$, is:
 

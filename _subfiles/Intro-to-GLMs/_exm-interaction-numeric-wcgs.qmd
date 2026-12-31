@@ -1,12 +1,13 @@
 :::{#exm-interaction-numeric-wcgs}
-#### In the WCGS data, the slope of blood pressure on BMI is smaller for heavier smokers
+#### In the WCGS data, the slope of blood pressure on BMI is smaller for men who smoke more
 
-We [fit](@sds:def-fitted-model) a [regression model](#def-regression-model) to the men of the [Western Collaborative Group Study](#exm-outcome-event-wcgs).
+We [fit](@sds:def-fitted-model) a [regression model](#def-regression-model) by [least squares](@sds:def-ols),
+using the men of the [Western Collaborative Group Study](#exm-outcome-event-wcgs).
 The [outcome](#def-outcome) is systolic blood pressure, in mmHg.
 The model has two numeric [covariates](#def-predictors) and their [interaction term](#def-interaction-term):
 
-- $b$: body mass index (BMI), in kg/m²
-- $c$: cigarettes smoked per day
+- $\predvar_b$: body mass index (BMI), in kg/m² <!-- check-term-links: allow: "mass" is part of the name "body mass index" -->
+- $\predvar_c$: cigarettes smoked per day
 
 ```{r}
 #| label: interaction-numeric-wcgs-fit
@@ -28,12 +29,12 @@ According to @thm-interaction-slope,
 the [estimated](@sds:def-estimate) [slope of](@mds:def-slope) [mean](@pds:def-expectation) blood pressure with respect to BMI is:
 
 $$
-\eb_b + \eb_{bc} c = `r round(slope_at_0, 2)` - `r abs(round(slope_change, 4))` c
+\eb_b + \eb_{bc} \predvar_c = `r round(slope_at_0, 2)` - `r abs(round(slope_change, 4))` \predvar_c
 $$ {#eq-interaction-numeric-wcgs}
 
-@fig-interaction-numeric-wcgs shows the line for each of three values of $c$:
+@fig-interaction-numeric-wcgs shows the line for each of three values of $\predvar_c$:
 
-- **For men who do not smoke** ($c = 0$):
+- **For men who do not smoke** ($\predvar_c = 0$):
   the [slope](@mds:def-slope) is `r round(slope_at_0, 2)` mmHg per kg/m².
 - **For men who smoke 20 cigarettes per day:**
   the slope is `r round(slope_at_20, 2)` mmHg per kg/m².
