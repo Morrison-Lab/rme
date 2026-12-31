@@ -46,7 +46,7 @@ $$
 $$ {#eq-ph-deriv-score-total}
 
 **The [matrix](@lads:def-matrix) $\matr{V}_i$.**
-The [product](@lads:def-outer-product) in the [definition of](@mcs:def-definition) $\matr{V}_i$ multiplies out:
+The [product](@lads:def-outer-product) in the [covariance matrix](#def-ph-risk-set-cov) $\matr{V}_i$ multiplies out:
 
 $$
 \ba
