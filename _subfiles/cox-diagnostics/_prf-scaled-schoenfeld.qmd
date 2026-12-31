@@ -16,10 +16,10 @@ $$
 &= \samplemean{\vx}{i}(\vb(t_i)) - \samplemean{\vx}{i}(\evb)
 \\ &\quad \text{(expected covariate vector)}
 \\
-&\approx \samplemean{\vx}{i}(\evb) + \mat{V}_i(\evb) \devof{\vb(t_i)}{\evb} - \samplemean{\vx}{i}(\evb)
+&\approx \samplemean{\vx}{i}(\evb) + \matr{V}_i(\evb) \devof{\vb(t_i)}{\evb} - \samplemean{\vx}{i}(\evb)
 \\ &\quad \text{(linear approximation at } \evb \text{)}
 \\
-&= \underbrace{\mat{V}_i(\evb)}_{p \times p} \dims{\devof{\vb(t_i)}{\evb}}{p \times 1}
+&= \underbrace{\matr{V}_i(\evb)}_{p \times p} \dims{\devof{\vb(t_i)}{\evb}}{p \times 1}
 \\ &\quad \text{(subtract the equal means)}
 \ea
 $$ {#eq-schoenfeld-mean-steps}
@@ -27,14 +27,14 @@ $$ {#eq-schoenfeld-mean-steps}
 The [linear approximation](@mds:def-linear-approximation) uses the [derivative](@mds:def-derivative) of the risk-set covariate mean,
 which is [the risk-set covariance matrix](fitting-proportional-hazards-models.qmd#eq-ph-deriv-mean).
 
-The [partial Hessian](#thm-ph-partial-hessian) is minus the [sum](@mds:def-summation) of the $K$ [risk-set covariance matrices](#def-ph-risk-set-cov) $\mat{V}_i(\evb)$.
+The [partial Hessian](#thm-ph-partial-hessian) is minus the [sum](@mds:def-summation) of the $K$ [risk-set covariance matrices](#def-ph-risk-set-cov) $\matr{V}_i(\evb)$.
 They are nearly the same,
 so each one is close to their average:
 
 $$
 \ba
-\mat{V}_i(\evb)
-&\approx \avgto{j}{K} \mat{V}_j(\evb)
+\matr{V}_i(\evb)
+&\approx \avgto{j}{K} \matr{V}_j(\evb)
 && \text{(nearly equal)}
 \\
 &= \frac{1}{K} \cb{-\hess^*(\evb)}
@@ -50,7 +50,7 @@ $$
 &= \evb + K \inv{-\hess^*(\evb)} \condE{\vec{r}^S_i}{\risksetf{t_i}}
 \\ &\quad \text{(expectation of a linear function)}
 \\
-&\approx \evb + K \inv{-\hess^*(\evb)} \mat{V}_i(\evb) \devof{\vb(t_i)}{\evb}
+&\approx \evb + K \inv{-\hess^*(\evb)} \matr{V}_i(\evb) \devof{\vb(t_i)}{\evb}
 \\ &\quad \text{(expected Schoenfeld residual)}
 \\
 &\approx \evb + K \inv{-\hess^*(\evb)} \frac{1}{K} \cb{-\hess^*(\evb)} \devof{\vb(t_i)}{\evb}
