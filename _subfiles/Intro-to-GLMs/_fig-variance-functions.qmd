@@ -42,7 +42,7 @@ variance_functions |>
   labs(x = x_label, y = y_label)
 ```
 
-[Variance functions](#def-variance-function) of the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), and [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) families.
+[Variance functions](#def-variance-function) of the [Gaussian](@pds:def-normal), [Poisson](@pds:def-poisson), and [Bernoulli](@pds:def-bernoulli) families.
 Each panel has its own axes.
 
 :::

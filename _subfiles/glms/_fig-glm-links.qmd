@@ -32,7 +32,7 @@ stopifnot(
 ```
 
 @fig-glm-links draws the [inverse link](#def-inverse-link) for each [link](#def-link-function) in @tbl-glm-links.
-The curves turn a [linear predictor](#def-linear-predictor) into a [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation):
+The curves turn a [linear predictor](#def-linear-predictor) into a [mean](@pds:def-expectation):
 
 - *Any mean.*
   The `identity` link leaves the linear predictor unchanged,
@@ -74,6 +74,6 @@ glm_links |>
 ```
 
 The [inverse links](#def-inverse-link) available in R's `glm()`,
-grouped by the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) that they allow.
+grouped by the [means](@pds:def-expectation) that they allow.
 
 :::

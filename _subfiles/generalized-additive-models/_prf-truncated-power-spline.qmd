@@ -1,6 +1,6 @@
 ::: proof
 For $x < \xi$, $h(x) = 0$,
-so every [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $h$ is 0 there.
+so every [derivative](@mds:def-derivative) of $h$ is 0 there.
 For $x > \xi$, $h(x) = (x - \xi)^d$, a polynomial,
 so its $j$-th derivative, for $0 \le j \le d$, is
 

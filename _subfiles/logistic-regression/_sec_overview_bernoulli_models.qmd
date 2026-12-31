@@ -18,7 +18,7 @@
 
 {{< slidebreak >}}
 
-[Logistic regression](#def-logistic-regression) uses the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) distribution to model the outcome variable, conditional on one or more covariates.
+[Logistic regression](#def-logistic-regression) uses the [Bernoulli](@pds:def-bernoulli) distribution to model the outcome variable, conditional on one or more covariates.
 
 {{< slidebreak >}}
 

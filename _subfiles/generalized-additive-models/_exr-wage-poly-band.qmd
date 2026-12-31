@@ -1,7 +1,7 @@
 ::::{#exr-wage-poly-band}
 
-Use the `Wage` data and the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) $d^*$
-that [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) chose in @exr-wage-polynomial-cv.
+Use the `Wage` data and the [degree](@mds:def-polynomial-degree) $d^*$
+that [cross-validation](@sds:def-kfold) chose in @exr-wage-polynomial-cv.
 
 Fit the degree-$d^*$ [polynomial regression](#def-polynomial-regression) of `wage` on `age`,
 and plot it with a 95% confidence band.
