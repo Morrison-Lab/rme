@@ -899,6 +899,110 @@ Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <p>The first two variances in <a href="#/tbl-poisson-rr-variance" class="quarto-xref">Table&nbsp;3</a> have that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a>. The <a href="#/def-modified-poisson">modified Poisson</a> variance equals the log-binomial variance to five decimal places.</p>
 <p>The extra variance is only 7% of the Poisson variance here, because heart disease is rare in both groups. For groups of the same sizes with higher <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a>, the extra variance would stay the same and the log-binomial variance would be smaller.</p>
 </div>
+</section><section class="slide level2"><div id="cor-modified-poisson-variance" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (The robust variance of a log risk ratio is the log-binomial variance)</strong></span> In the setting of <a href="#/thm-poisson-rr-variance" class="quarto-xref">Theorem&nbsp;2</a>, let <span class="math inline">\(V_{\text{R}}\)</span> be the <a href="../chapters/overdispersion-excess-zeros.html#def-sandwich-variance">robust variance</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it --> from <a href="#/def-modified-poisson">modified Poisson regression</a>. The robust variance <span class="math inline">\(V_{\text{R}}\)</span> is the same number as the log-binomial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(V_{\text{B}}\)</span>:</p>
+<p><span id="eq-modified-poisson-variance"><span class="math display">\[V_{\text{R}} = V_{\text{B}} \tag{17}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(S_g\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in group <span class="math inline">\(g\)</span>. A person with the <a href="../chapters/Intro-to-GLMs.html#def-outcome-event">event</a> has the residual <span class="math inline">\(1 - \hat{\pi}_g\)</span>, and a person without it has the residual <span class="math inline">\(-\hat{\pi}_g\)</span>:</p>
+<p><span id="eq-prf-modified-poisson-squares"><span class="math display">\[
+\begin{aligned}
+S_g
+&amp;= s_g {\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}}^{2} + \mathopen{}\left({n_{g}} - s_g\right)\mathclose{} \hat{\pi}_g^2 % &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
+\\ &amp;\quad \text{(add the squared residuals)}
+\\ &amp;= {n_{g}} \hat{\pi}_g {\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}}^{2} + \mathopen{}\left({n_{g}} - {n_{g}} \hat{\pi}_g\right)\mathclose{} \hat{\pi}_g^2 % &lt;!-- check-macro-expansions: allow: a number of non-events, not a deviation --&gt;
+\\ &amp;\quad \text{(substitute } s_g = {n_{g}} \hat{\pi}_g \text{)}
+\\ &amp;= {n_{g}} \hat{\pi}_g {\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}}^{2} + {n_{g}} \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \hat{\pi}_g^2 % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;\quad \text{(factor out } {n_{g}} \text{)}
+\\ &amp;= {n_{g}} \hat{\pi}_g \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \mathopen{}\left\{\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} + \hat{\pi}_g\right\}\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;\quad \text{(factor out } {n_{g}} \hat{\pi}_g \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \text{)} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;= {n_{g}} \hat{\pi}_g \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;\quad \text{(add inside the braces)}
+\\ &amp;= s_g \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;\quad \text{(substitute } {n_{g}} \hat{\pi}_g = s_g \text{)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p><a href="../chapters/overdispersion-excess-zeros.html#thm-robust-two-group">Theorem: The robust variance of a two-group log rate ratio is a sum of one term per group</a> gives the <a href="../chapters/overdispersion-excess-zeros.html#def-sandwich-variance">robust variance</a> of a <a href="https://morrison-lab.github.io/sds/poisson-regression.html#def-poisson-regression" class="cross-site-xref">Poisson model</a> with two groups. <!-- check-forward-crossrefs: allow: the later page proves this formula for counts, and a binary outcome is a count of 0 or 1 --> Its proof is in the later chapter <a href="../chapters/overdispersion-excess-zeros.html">Overdispersion and Excess Zeros</a>. The sum of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in group <span class="math inline">\(g\)</span> is <span class="math inline">\(s_g\)</span>, so each group adds <span class="math inline">\(S_g / s_g^2\)</span>:</p>
+<p><span id="eq-prf-modified-poisson-variance"><span class="math display">\[
+\begin{aligned}
+V_{\text{R}}
+&amp;= \frac{S_1}{s_1^2} + \frac{S_0}{s_0^2}
+\\ &amp;\quad \text{(robust variance for two groups)}
+\\ &amp;= \frac{s_1 \mathopen{}\left(1 - \hat{\pi}_1\right)\mathclose{}}{s_1^2} + \frac{s_0 \mathopen{}\left(1 - \hat{\pi}_0\right)\mathclose{}}{s_0^2} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+\\ &amp;\quad \text{(substitute } S_1 \text{ and } S_0 \text{)}
+\\ &amp;= \frac{1 - \hat{\pi}_1}{s_1} + \frac{1 - \hat{\pi}_0}{s_0}
+\\ &amp;\quad \text{(cancel } s_1 \text{ and } s_0 \text{)}
+\\ &amp;= V_{\text{B}, 1} + V_{\text{B}, 0}
+\\ &amp;\quad \text{(log-binomial variance of each group)}
+\\ &amp;= V_{\text{B}}
+\\ &amp;\quad \text{(add the variances)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>In the fourth line, <span class="math inline">\(V_{\text{B}, g}\)</span> is the log-binomial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> in group <span class="math inline">\(g\)</span>. The first line of <a href="#/eq-prf-poisson-rr-group" class="quarto-xref">Equation&nbsp;14</a> gives it.</p>
+</div>
+</section><section class="slide level2"><div id="exm-modified-poisson-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The robust variance for behavior pattern in the WCGS)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from three others -->
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>robust_terms <span class="ot">&lt;-</span> wcgs_rr <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">residual =</span> chd <span class="sc">-</span> <span class="fu">fitted</span>(crude_poisson)) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="at">.by =</span> dibpat,</span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="at">men =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="at">events =</span> <span class="fu">sum</span>(chd),</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="at">squares =</span> <span class="fu">sum</span>(residual<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb11-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">term =</span> squares <span class="sc">/</span> events<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb11-10"><a aria-label="10"></a>robust_by_hand <span class="ot">&lt;-</span> <span class="fu">sum</span>(robust_terms<span class="sc">$</span>term)</span>
+<span id="cb11-11"><a aria-label="11"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb11-12"><a aria-label="12"></a>  <span class="fu">abs</span>(robust_by_hand <span class="sc">-</span> crude_variances<span class="sc">$</span>variance[<span class="dv">1</span>]) <span class="sc">&lt;</span> <span class="fl">1e-6</span>,</span>
+<span id="cb11-13"><a aria-label="13"></a>  <span class="fu">abs</span>(robust_by_hand <span class="sc">-</span> crude_variances<span class="sc">$</span>variance[<span class="dv">3</span>]) <span class="sc">&lt;</span> <span class="fl">1e-6</span></span>
+<span id="cb11-14"><a aria-label="14"></a>)</span>
+<span id="cb11-15"><a aria-label="15"></a>term_headings <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Behavior"</span>, <span class="st">"Men"</span>, <span class="st">"Events"</span>, <span class="st">"Sum of squared residuals"</span>, <span class="st">"Term"</span>)</span>
+<span id="cb11-16"><a aria-label="16"></a>term_digits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">5</span>)</span>
+<span id="cb11-17"><a aria-label="17"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb11-18"><a aria-label="18"></a>  robust_terms,</span>
+<span id="cb11-19"><a aria-label="19"></a>  <span class="at">digits =</span> term_digits,</span>
+<span id="cb11-20"><a aria-label="20"></a>  <span class="at">col.names =</span> term_headings</span>
+<span id="cb11-21"><a aria-label="21"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-modified-poisson-variance" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modified-poisson-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: The <a href="../chapters/overdispersion-excess-zeros.html#def-sandwich-variance">robust variance</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> of coronary heart disease in the WCGS, <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it --> as one term per behavior pattern: the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">number of events</a>.
+</figcaption><div aria-describedby="tbl-modified-poisson-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Behavior</th>
+<th style="text-align: right;">Men</th>
+<th style="text-align: right;">Events</th>
+<th style="text-align: right;">Sum of squared residuals</th>
+<th style="text-align: right;">Term</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Type A</td>
+<td style="text-align: right;">1589</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">158.06</td>
+<td style="text-align: right;">0.00499</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Type B</td>
+<td style="text-align: right;">1565</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">75.01</td>
+<td style="text-align: right;">0.01202</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p><a href="#/tbl-modified-poisson-variance" class="quarto-xref">Table&nbsp;4</a> computes the <a href="../chapters/overdispersion-excess-zeros.html#def-sandwich-variance">robust variance</a> by hand, <!-- check-forward-crossrefs: allow: the linked page defines it for any model, and the modified Poisson definition here already names it --> for the <a href="#/def-modified-poisson">modified Poisson model</a> of <a href="#/exm-poisson-rr-variance" class="quarto-xref">Example&nbsp;3</a>. The two terms add to 0.01701. According to <a href="#/cor-modified-poisson-variance" class="quarto-xref">Corollary&nbsp;1</a>, this <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> is the log-binomial <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>, which is 0.01701 in <a href="#/tbl-poisson-rr-variance" class="quarto-xref">Table&nbsp;3</a>.</p>
+<p>The models in <a href="#/exm-modified-poisson-wcgs" class="quarto-xref">Example&nbsp;2</a> also contain age, so <a href="#/cor-modified-poisson-variance" class="quarto-xref">Corollary&nbsp;1</a> does not cover them. There the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> <a href="../chapters/binary-outcome-associations.html#def-RR">risk ratio</a> is 0.1304 from the <a href="#/def-log-binomial-model">log-binomial model</a> and 0.1303 from the modified Poisson model.</p>
+</div>
 </section></section><section><section id="estimating-risk-differences-with-an-identity-link" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Estimating risk differences with an identity link</h1>
 
@@ -910,13 +1014,13 @@ Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 <p>An <strong>additive risk model</strong> is a <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> for a <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> with an <a href="../chapters/Intro-to-GLMs.html#def-link-function">identity link</a>. Its <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> <span class="math inline">\(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> at <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear predictor</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 5.5.3]</a>, p.&nbsp;186</span>:</p>
 <p><span id="eq-additive-risk-model"><span class="math display">\[
 \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\tag{17}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-additive-risk-rd" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (In an additive risk model, coefficients are risk differences)</strong></span> In an <a href="#/def-additive-risk-model">additive risk model</a>, the <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> between <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate patterns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is:</p>
 <p><span id="eq-additive-risk-rd"><span class="math display">\[
 \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-\tag{18}\]</span></span></p>
+\tag{21}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span><span id="eq-additive-risk-rd-steps"><span class="math display">\[
@@ -928,33 +1032,33 @@ Table&nbsp;3: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 &amp;= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 &amp;&amp; \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 \end{aligned}
-\tag{19}\]</span></span></p>
+\tag{22}\]</span></span></p>
 <p>If <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> differ only by one unit of <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> <span class="math inline">\(x_j\)</span>, the last line is <span class="math inline">\(\beta_j\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-additive-risk-wcgs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Risk differences for behavior pattern in the WCGS)</strong></span> We fit a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> and an <a href="#/def-additive-risk-model">additive risk model</a> to the grouped <code>wcgs</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, each with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between behavior pattern and age:</p>
+<p><span class="theorem-title"><strong>Example 5 (Risk differences for behavior pattern in the WCGS)</strong></span> We fit a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> and an <a href="#/def-additive-risk-model">additive risk model</a> to the grouped <code>wcgs</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>, each with an <a href="../chapters/Intro-to-GLMs.html#def-interaction">interaction</a> between behavior pattern and age:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wcgs_glm_logit_link <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb11-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
-<span id="cb11-3"><a aria-label="3"></a>  <span class="at">data =</span> chd_grouped_data,</span>
-<span id="cb11-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
-<span id="cb11-5"><a aria-label="5"></a>)</span>
-<span id="cb11-6"><a aria-label="6"></a>wcgs_glm_identity_link <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb11-7"><a aria-label="7"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
-<span id="cb11-8"><a aria-label="8"></a>  <span class="at">data =</span> chd_grouped_data,</span>
-<span id="cb11-9"><a aria-label="9"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"identity"</span>)</span>
-<span id="cb11-10"><a aria-label="10"></a>)</span>
-<span id="cb11-11"><a aria-label="11"></a><span class="fu">stopifnot</span>(wcgs_glm_logit_link<span class="sc">$</span>converged, wcgs_glm_identity_link<span class="sc">$</span>converged)</span>
-<span id="cb11-12"><a aria-label="12"></a>wcgs_rd <span class="ot">&lt;-</span> <span class="fu">coef</span>(wcgs_glm_identity_link)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>wcgs_glm_logit_link <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="at">data =</span> chd_grouped_data,</span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>)</span>
+<span id="cb12-6"><a aria-label="6"></a>wcgs_glm_identity_link <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb12-7"><a aria-label="7"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(x, <span class="st">`</span><span class="at">n - x</span><span class="st">`</span>) <span class="sc">~</span> dibpat <span class="sc">*</span> age,</span>
+<span id="cb12-8"><a aria-label="8"></a>  <span class="at">data =</span> chd_grouped_data,</span>
+<span id="cb12-9"><a aria-label="9"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"identity"</span>)</span>
+<span id="cb12-10"><a aria-label="10"></a>)</span>
+<span id="cb12-11"><a aria-label="11"></a><span class="fu">stopifnot</span>(wcgs_glm_logit_link<span class="sc">$</span>converged, wcgs_glm_identity_link<span class="sc">$</span>converged)</span>
+<span id="cb12-12"><a aria-label="12"></a>wcgs_rd <span class="ot">&lt;-</span> <span class="fu">coef</span>(wcgs_glm_identity_link)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">summary</span>() <span class="sc">|&gt;</span></span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="fu">coef</span>() <span class="sc">|&gt;</span></span>
-<span id="cb12-4"><a aria-label="4"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">summary</span>() <span class="sc">|&gt;</span></span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="fu">coef</span>() <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-wcgs-identity" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wcgs-identity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficients</a> of the <a href="#/def-additive-risk-model">additive risk model</a> for coronary heart disease in the WCGS.
+Table&nbsp;5: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coefficients</a> of the <a href="#/def-additive-risk-model">additive risk model</a> for coronary heart disease in the WCGS.
 </figcaption><div aria-describedby="tbl-wcgs-identity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -1002,30 +1106,30 @@ Table&nbsp;4: <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">Coef
 </div>
 </figure>
 </div>
-<p>By <a href="#/thm-additive-risk-rd" class="quarto-xref">Theorem&nbsp;3</a> and <a href="#/tbl-wcgs-identity" class="quarto-xref">Table&nbsp;4</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> between Type A and Type B behavior at age <span class="math inline">\(a\)</span> is:</p>
+<p>By <a href="#/thm-additive-risk-rd" class="quarto-xref">Theorem&nbsp;3</a> and <a href="#/tbl-wcgs-identity" class="quarto-xref">Table&nbsp;5</a>, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> between Type A and Type B behavior at age <span class="math inline">\(a\)</span> is:</p>
 <p><span id="eq-wcgs-rd-by-age"><span class="math display">\[
 \hat{\pi}(\text{Type A}, a) - \hat{\pi}(\text{Type B}, a) = -0.1374 + 0.0042 \cdot a
-\tag{20}\]</span></span></p>
+\tag{23}\]</span></span></p>
 <p>This <a href="../chapters/binary-outcome-associations.html#def-RD">risk difference</a> is 3.0 <a href="https://en.wikipedia.org/wiki/Percentage_point">percentage points</a> at age 40, and 9.3 at age 55. <a href="#/fig-wcgs-links" class="quarto-xref">Figure&nbsp;3</a> shows that the two models give nearly the same <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> over the ages in the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>chd_grouped_data <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb13-3"><a aria-label="3"></a>    <span class="at">Logistic =</span> <span class="fu">fitted</span>(wcgs_glm_logit_link),</span>
-<span id="cb13-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Additive risk</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fitted</span>(wcgs_glm_identity_link)</span>
-<span id="cb13-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb13-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb13-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"Logistic"</span>, <span class="st">"Additive risk"</span>),</span>
-<span id="cb13-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"Model"</span>,</span>
-<span id="cb13-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"risk"</span></span>
-<span id="cb13-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb13-11"><a aria-label="11"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb13-12"><a aria-label="12"></a>  <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> risk) <span class="sc">+</span></span>
-<span id="cb13-13"><a aria-label="13"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> x <span class="sc">/</span> n), <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
-<span id="cb13-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> Model, <span class="at">linetype =</span> Model), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb13-15"><a aria-label="15"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat) <span class="sc">+</span></span>
-<span id="cb13-16"><a aria-label="16"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb13-17"><a aria-label="17"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Risk of coronary heart disease"</span>) <span class="sc">+</span></span>
-<span id="cb13-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb13-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>chd_grouped_data <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb14-3"><a aria-label="3"></a>    <span class="at">Logistic =</span> <span class="fu">fitted</span>(wcgs_glm_logit_link),</span>
+<span id="cb14-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Additive risk</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">fitted</span>(wcgs_glm_identity_link)</span>
+<span id="cb14-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb14-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"Logistic"</span>, <span class="st">"Additive risk"</span>),</span>
+<span id="cb14-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"Model"</span>,</span>
+<span id="cb14-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"risk"</span></span>
+<span id="cb14-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a aria-label="11"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb14-12"><a aria-label="12"></a>  <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> risk) <span class="sc">+</span></span>
+<span id="cb14-13"><a aria-label="13"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> x <span class="sc">/</span> n), <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb14-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">color =</span> Model, <span class="at">linetype =</span> Model), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb14-15"><a aria-label="15"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat) <span class="sc">+</span></span>
+<span id="cb14-16"><a aria-label="16"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb14-17"><a aria-label="17"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Risk of coronary heart disease"</span>) <span class="sc">+</span></span>
+<span id="cb14-18"><a aria-label="18"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb14-19"><a aria-label="19"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-wcgs-links" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-links-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">Fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> of coronary heart disease by age and behavior pattern from the two models, with the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a> as points.
@@ -1048,10 +1152,10 @@ Figure&nbsp;4: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 </figcaption><div aria-describedby="fig-diagnostics-glm1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-glm1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">library</span>(ggfortify)</span>
-<span id="cb14-2"><a aria-label="2"></a>wcgs_glm_logit_link <span class="sc">|&gt;</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb14-4"><a aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">library</span>(ggfortify)</span>
+<span id="cb15-2"><a aria-label="2"></a>wcgs_glm_logit_link <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-glm1-logit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-glm1-logit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) <a href="../chapters/binary-outcome-associations.html#def-logit-fn">Logit</a> <a href="../chapters/Intro-to-GLMs.html#def-link-function">link</a>
@@ -1069,9 +1173,9 @@ Figure&nbsp;4: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 </div>
 </div>
 <div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-diagnostics-glm1" style="flex-basis: 50.0%;justify-content: flex-start;">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
-<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>wcgs_glm_identity_link <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="fu">autoplot</span>(<span class="at">which =</span> <span class="dv">1</span>, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb16-3"><a aria-label="3"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>dibpat)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-glm1-identity" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-diagnostics-glm1-identity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) <a href="../chapters/Intro-to-GLMs.html#def-link-function">Identity link</a>
@@ -1094,39 +1198,39 @@ Figure&nbsp;4: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-additive-risk-beetles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (A straight line that passes 100% (counterexample))</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> in the flour beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> run from 10% to 100%, so a straight line fits them badly. <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> finds no valid starting values for the <a href="#/def-additive-risk-model">additive risk model</a> here, so we fit the line with <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> instead. Each dose is weighted by its number of beetles:</p>
+<p><span class="theorem-title"><strong>Example 6 (A straight line that passes 100% (counterexample))</strong></span> The <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risks</a> in the flour beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> run from 10% to 100%, so a straight line fits them badly. <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> finds no valid starting values for the <a href="#/def-additive-risk-model">additive risk model</a> here, so we fit the line with <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> instead. Each dose is weighted by its number of beetles:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>beetles_glm_grouped <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb16-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
-<span id="cb16-3"><a aria-label="3"></a>  <span class="at">data =</span> beetles,</span>
-<span id="cb16-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
-<span id="cb16-5"><a aria-label="5"></a>)</span>
-<span id="cb16-6"><a aria-label="6"></a>beetles_line <span class="ot">&lt;-</span> <span class="fu">lm</span>(pct <span class="sc">~</span> dose, <span class="at">data =</span> beetles, <span class="at">weights =</span> n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>beetles_glm_grouped <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
+<span id="cb17-3"><a aria-label="3"></a>  <span class="at">data =</span> beetles,</span>
+<span id="cb17-4"><a aria-label="4"></a>  <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a>)</span>
+<span id="cb17-6"><a aria-label="6"></a>beetles_line <span class="ot">&lt;-</span> <span class="fu">lm</span>(pct <span class="sc">~</span> dose, <span class="at">data =</span> beetles, <span class="at">weights =</span> n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>At the highest dose, the line gives a <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> of 109%, which is impossible. The <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic model</a> stays below 100%. It is closer to the observed <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> at 5 of the 8 doses (<a href="#/fig-diagnostics-beetles" class="quarto-xref">Figure&nbsp;5</a>).</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>beetles <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb17-3"><a aria-label="3"></a>    <span class="st">`</span><span class="at">Logistic model</span><span class="st">`</span> <span class="ot">=</span> pct <span class="sc">-</span> <span class="fu">fitted</span>(beetles_glm_grouped),</span>
-<span id="cb17-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Straight line</span><span class="st">`</span> <span class="ot">=</span> pct <span class="sc">-</span> <span class="fu">fitted</span>(beetles_line)</span>
-<span id="cb17-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb17-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb17-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"Logistic model"</span>, <span class="st">"Straight line"</span>),</span>
-<span id="cb17-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
-<span id="cb17-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"residual"</span></span>
-<span id="cb17-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb17-11"><a aria-label="11"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb17-12"><a aria-label="12"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> residual) <span class="sc">+</span></span>
-<span id="cb17-13"><a aria-label="13"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb17-14"><a aria-label="14"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> dose, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb17-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb17-16"><a aria-label="16"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
-<span id="cb17-17"><a aria-label="17"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb17-18"><a aria-label="18"></a>  <span class="fu">labs</span>(</span>
-<span id="cb17-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
-<span id="cb17-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Observed minus fitted mortality"</span></span>
-<span id="cb17-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb17-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>beetles <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a aria-label="2"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-3"><a aria-label="3"></a>    <span class="st">`</span><span class="at">Logistic model</span><span class="st">`</span> <span class="ot">=</span> pct <span class="sc">-</span> <span class="fu">fitted</span>(beetles_glm_grouped),</span>
+<span id="cb18-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Straight line</span><span class="st">`</span> <span class="ot">=</span> pct <span class="sc">-</span> <span class="fu">fitted</span>(beetles_line)</span>
+<span id="cb18-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb18-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb18-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="fu">c</span>(<span class="st">"Logistic model"</span>, <span class="st">"Straight line"</span>),</span>
+<span id="cb18-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
+<span id="cb18-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"residual"</span></span>
+<span id="cb18-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb18-11"><a aria-label="11"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-12"><a aria-label="12"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> residual) <span class="sc">+</span></span>
+<span id="cb18-13"><a aria-label="13"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-14"><a aria-label="14"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> dose, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb18-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb18-16"><a aria-label="16"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>model) <span class="sc">+</span></span>
+<span id="cb18-17"><a aria-label="17"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb18-18"><a aria-label="18"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
+<span id="cb18-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Observed minus fitted mortality"</span></span>
+<span id="cb18-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-diagnostics-beetles" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-diagnostics-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">Residuals</a> of the two models for the flour beetle mortality <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a>.
@@ -1153,22 +1257,22 @@ Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 <p><strong>Quasibinomial regression</strong> has the <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> <span class="math inline">\(\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> of a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a>, and multiplies the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\)</span> by a dispersion factor <span class="math inline">\(\theta&gt; 0\)</span>. At a <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <span class="math inline">\({n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}\)</span> <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>, the number <span class="math inline">\(Y\)</span> of observations with <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> 1 has this variance <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 167]</a></span>:</p>
 <p><span id="eq-quasibinomial-var"><span class="math display">\[
 {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \theta\cdot {n_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}} \cdot \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot {\mathopen{}\left(1 - \pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-\tag{21}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>It does not assume a complete <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> for <span class="math inline">\(Y\)</span>, so it has no <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a>. It <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with the <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression</a> estimate <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>. Its estimate <span class="math inline">\(\hat{\theta}\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-pearson-chisq-glm">Pearson chi-squared statistic</a> divided by the number of covariate patterns minus the number of coefficients. Its <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of each <span class="math inline">\(\hat{\beta}_j\)</span> is the logistic regression one multiplied by <span class="math inline">\(\sqrt{\hat{\theta}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-quasibinomial-beetles" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Quasibinomial standard errors for the flour beetles)</strong></span> The flour beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have 8 doses, and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> with the dose as its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> has two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>. We fit <a href="#/def-quasibinomial">quasibinomial regression</a> with the same <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> and covariate:</p>
+<p><span class="theorem-title"><strong>Example 7 (Quasibinomial standard errors for the flour beetles)</strong></span> The flour beetle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have 8 doses, and a <a href="../chapters/logistic-regression.html#def-logistic-regression">logistic regression model</a> with the dose as its <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> has two <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>. We fit <a href="#/def-quasibinomial">quasibinomial regression</a> with the same <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> and covariate:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>beetles_binomial <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb18-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
-<span id="cb18-3"><a aria-label="3"></a>  <span class="at">data =</span> beetles,</span>
-<span id="cb18-4"><a aria-label="4"></a>  <span class="at">family =</span> binomial</span>
-<span id="cb18-5"><a aria-label="5"></a>)</span>
-<span id="cb18-6"><a aria-label="6"></a>beetles_quasi <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_binomial, <span class="at">family =</span> quasibinomial)</span>
-<span id="cb18-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(beetles_binomial<span class="sc">$</span>converged, beetles_quasi<span class="sc">$</span>converged)</span>
-<span id="cb18-8"><a aria-label="8"></a>quasi_theta <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetles_quasi)<span class="sc">$</span>dispersion</span>
-<span id="cb18-9"><a aria-label="9"></a>quasi_theta</span>
-<span id="cb18-10"><a aria-label="10"></a><span class="co">#&gt; [1] 1.67114</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>beetles_binomial <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb19-2"><a aria-label="2"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
+<span id="cb19-3"><a aria-label="3"></a>  <span class="at">data =</span> beetles,</span>
+<span id="cb19-4"><a aria-label="4"></a>  <span class="at">family =</span> binomial</span>
+<span id="cb19-5"><a aria-label="5"></a>)</span>
+<span id="cb19-6"><a aria-label="6"></a>beetles_quasi <span class="ot">&lt;-</span> <span class="fu">update</span>(beetles_binomial, <span class="at">family =</span> quasibinomial)</span>
+<span id="cb19-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(beetles_binomial<span class="sc">$</span>converged, beetles_quasi<span class="sc">$</span>converged)</span>
+<span id="cb19-8"><a aria-label="8"></a>quasi_theta <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetles_quasi)<span class="sc">$</span>dispersion</span>
+<span id="cb19-9"><a aria-label="9"></a>quasi_theta</span>
+<span id="cb19-10"><a aria-label="10"></a><span class="co">#&gt; [1] 1.67114</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="../chapters/Intro-to-GLMs.html#def-pearson-chisq-glm">Pearson chi-squared statistic</a> gives the same dispersion <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a>:</p>
@@ -1184,7 +1288,7 @@ Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 &amp;\approx 1.67
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{22}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>So the <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> of the dose coefficient becomes:</p>
 <p><span id="eq-exm-quasibinomial-se"><span class="math display">\[
 \begin{aligned}
@@ -1195,45 +1299,45 @@ Figure&nbsp;5: <a href="../chapters/linear-model-diagnostics.html#def-resid-fitt
 &amp;\approx 3.76
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{23}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p>The two models have the same <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a>, but the quasibinomial <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence band</a> is wider (<a href="#/fig-quasibinomial-beetles" class="quarto-xref">Figure&nbsp;6</a>).</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>dose_range <span class="ot">&lt;-</span> <span class="fu">range</span>(beetles<span class="sc">$</span>dose)</span>
-<span id="cb19-2"><a aria-label="2"></a>dose_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(dose_range[<span class="dv">1</span>], dose_range[<span class="dv">2</span>], <span class="at">length.out =</span> <span class="dv">200</span>)</span>
-<span id="cb19-3"><a aria-label="3"></a>quasi_grid <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">dose =</span> dose_values)</span>
-<span id="cb19-4"><a aria-label="4"></a>quasi_fit <span class="ot">&lt;-</span> <span class="fu">predict</span>(beetles_binomial, <span class="at">newdata =</span> quasi_grid, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb19-5"><a aria-label="5"></a>z_mult <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
-<span id="cb19-6"><a aria-label="6"></a>t_mult <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> quasi_df) <span class="sc">*</span> <span class="fu">sqrt</span>(quasi_theta)</span>
-<span id="cb19-7"><a aria-label="7"></a>half_quasi <span class="ot">&lt;-</span> quasi_grid <span class="sc">|&gt;</span></span>
-<span id="cb19-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half =</span> t_mult <span class="sc">*</span> quasi_fit<span class="sc">$</span>se.fit)</span>
-<span id="cb19-9"><a aria-label="9"></a>half_binomial <span class="ot">&lt;-</span> quasi_grid <span class="sc">|&gt;</span></span>
-<span id="cb19-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half =</span> z_mult <span class="sc">*</span> quasi_fit<span class="sc">$</span>se.fit)</span>
-<span id="cb19-11"><a aria-label="11"></a>band_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Quasibinomial =</span> <span class="st">"#56B4E9"</span>, <span class="at">Binomial =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb19-12"><a aria-label="12"></a>quasi_bands <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb19-13"><a aria-label="13"></a>  <span class="at">Quasibinomial =</span> half_quasi,</span>
-<span id="cb19-14"><a aria-label="14"></a>  <span class="at">Binomial =</span> half_binomial,</span>
-<span id="cb19-15"><a aria-label="15"></a>  <span class="at">.id =</span> <span class="st">"Model"</span></span>
-<span id="cb19-16"><a aria-label="16"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb19-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb19-18"><a aria-label="18"></a>    <span class="at">eta =</span> <span class="fu">rep</span>(quasi_fit<span class="sc">$</span>fit, <span class="at">times =</span> <span class="dv">2</span>),</span>
-<span id="cb19-19"><a aria-label="19"></a>    <span class="at">risk =</span> <span class="fu">plogis</span>(eta),</span>
-<span id="cb19-20"><a aria-label="20"></a>    <span class="at">lower =</span> <span class="fu">plogis</span>(eta <span class="sc">-</span> half),</span>
-<span id="cb19-21"><a aria-label="21"></a>    <span class="at">upper =</span> <span class="fu">plogis</span>(eta <span class="sc">+</span> half),</span>
-<span id="cb19-22"><a aria-label="22"></a>    <span class="at">Model =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(Model)</span>
-<span id="cb19-23"><a aria-label="23"></a>  )</span>
-<span id="cb19-24"><a aria-label="24"></a><span class="fu">ggplot</span>(quasi_bands) <span class="sc">+</span></span>
-<span id="cb19-25"><a aria-label="25"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose) <span class="sc">+</span></span>
-<span id="cb19-26"><a aria-label="26"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper, <span class="at">fill =</span> Model), <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb19-27"><a aria-label="27"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> risk)) <span class="sc">+</span></span>
-<span id="cb19-28"><a aria-label="28"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> pct), <span class="at">data =</span> beetles) <span class="sc">+</span></span>
-<span id="cb19-29"><a aria-label="29"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
-<span id="cb19-30"><a aria-label="30"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> band_colors) <span class="sc">+</span></span>
-<span id="cb19-31"><a aria-label="31"></a>  <span class="fu">labs</span>(</span>
-<span id="cb19-32"><a aria-label="32"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
-<span id="cb19-33"><a aria-label="33"></a>    <span class="at">y =</span> <span class="st">"Beetles killed"</span>,</span>
-<span id="cb19-34"><a aria-label="34"></a>    <span class="at">fill =</span> <span class="st">"95% confidence band"</span></span>
-<span id="cb19-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb19-36"><a aria-label="36"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
-<span id="cb19-37"><a aria-label="37"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>dose_range <span class="ot">&lt;-</span> <span class="fu">range</span>(beetles<span class="sc">$</span>dose)</span>
+<span id="cb20-2"><a aria-label="2"></a>dose_values <span class="ot">&lt;-</span> <span class="fu">seq</span>(dose_range[<span class="dv">1</span>], dose_range[<span class="dv">2</span>], <span class="at">length.out =</span> <span class="dv">200</span>)</span>
+<span id="cb20-3"><a aria-label="3"></a>quasi_grid <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">dose =</span> dose_values)</span>
+<span id="cb20-4"><a aria-label="4"></a>quasi_fit <span class="ot">&lt;-</span> <span class="fu">predict</span>(beetles_binomial, <span class="at">newdata =</span> quasi_grid, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb20-5"><a aria-label="5"></a>z_mult <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb20-6"><a aria-label="6"></a>t_mult <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> quasi_df) <span class="sc">*</span> <span class="fu">sqrt</span>(quasi_theta)</span>
+<span id="cb20-7"><a aria-label="7"></a>half_quasi <span class="ot">&lt;-</span> quasi_grid <span class="sc">|&gt;</span></span>
+<span id="cb20-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half =</span> t_mult <span class="sc">*</span> quasi_fit<span class="sc">$</span>se.fit)</span>
+<span id="cb20-9"><a aria-label="9"></a>half_binomial <span class="ot">&lt;-</span> quasi_grid <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">half =</span> z_mult <span class="sc">*</span> quasi_fit<span class="sc">$</span>se.fit)</span>
+<span id="cb20-11"><a aria-label="11"></a>band_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Quasibinomial =</span> <span class="st">"#56B4E9"</span>, <span class="at">Binomial =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb20-12"><a aria-label="12"></a>quasi_bands <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb20-13"><a aria-label="13"></a>  <span class="at">Quasibinomial =</span> half_quasi,</span>
+<span id="cb20-14"><a aria-label="14"></a>  <span class="at">Binomial =</span> half_binomial,</span>
+<span id="cb20-15"><a aria-label="15"></a>  <span class="at">.id =</span> <span class="st">"Model"</span></span>
+<span id="cb20-16"><a aria-label="16"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb20-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb20-18"><a aria-label="18"></a>    <span class="at">eta =</span> <span class="fu">rep</span>(quasi_fit<span class="sc">$</span>fit, <span class="at">times =</span> <span class="dv">2</span>),</span>
+<span id="cb20-19"><a aria-label="19"></a>    <span class="at">risk =</span> <span class="fu">plogis</span>(eta),</span>
+<span id="cb20-20"><a aria-label="20"></a>    <span class="at">lower =</span> <span class="fu">plogis</span>(eta <span class="sc">-</span> half),</span>
+<span id="cb20-21"><a aria-label="21"></a>    <span class="at">upper =</span> <span class="fu">plogis</span>(eta <span class="sc">+</span> half),</span>
+<span id="cb20-22"><a aria-label="22"></a>    <span class="at">Model =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(Model)</span>
+<span id="cb20-23"><a aria-label="23"></a>  )</span>
+<span id="cb20-24"><a aria-label="24"></a><span class="fu">ggplot</span>(quasi_bands) <span class="sc">+</span></span>
+<span id="cb20-25"><a aria-label="25"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose) <span class="sc">+</span></span>
+<span id="cb20-26"><a aria-label="26"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper, <span class="at">fill =</span> Model), <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb20-27"><a aria-label="27"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> risk)) <span class="sc">+</span></span>
+<span id="cb20-28"><a aria-label="28"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">y =</span> pct), <span class="at">data =</span> beetles) <span class="sc">+</span></span>
+<span id="cb20-29"><a aria-label="29"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb20-30"><a aria-label="30"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> band_colors) <span class="sc">+</span></span>
+<span id="cb20-31"><a aria-label="31"></a>  <span class="fu">labs</span>(</span>
+<span id="cb20-32"><a aria-label="32"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
+<span id="cb20-33"><a aria-label="33"></a>    <span class="at">y =</span> <span class="st">"Beetles killed"</span>,</span>
+<span id="cb20-34"><a aria-label="34"></a>    <span class="at">fill =</span> <span class="st">"95% confidence band"</span></span>
+<span id="cb20-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-36"><a aria-label="36"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb20-37"><a aria-label="37"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-quasibinomial-beetles" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-quasibinomial-beetles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">Fitted</a> <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> of death for the flour beetles (curve) and <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportions</a> of the beetles that died (dots), with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence bands</a> from <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial</a> and <a href="#/def-quasibinomial">quasibinomial regression</a>.
@@ -1251,44 +1355,44 @@ Figure&nbsp;6: <a href="https://morrison-lab.github.io/sds/model-validation.html
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-quasibinomial-wrong-link" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A better link function removes the extra variation (counterexample))</strong></span> A large dispersion <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> can also come from a wrong <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> or a missing <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 167]</a></span>. For the flour beetles, we replace the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit link</a> with the <a href="../chapters/Intro-to-GLMs.html#def-cloglog-link">complementary log-log link</a>:</p>
+<p><span class="theorem-title"><strong>Example 8 (A better link function removes the extra variation (counterexample))</strong></span> A large dispersion <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> can also come from a wrong <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> or a missing <a href="https://morrison-lab.github.io/sds/model-validation.html#def-covariate" class="cross-site-xref">covariate</a> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, p. 167]</a></span>. For the flour beetles, we replace the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit link</a> with the <a href="../chapters/Intro-to-GLMs.html#def-cloglog-link">complementary log-log link</a>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>quasi_cloglog <span class="ot">&lt;-</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"cloglog"</span>)</span>
-<span id="cb20-2"><a aria-label="2"></a>beetles_quasi_cloglog <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb20-3"><a aria-label="3"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
-<span id="cb20-4"><a aria-label="4"></a>  <span class="at">data =</span> beetles,</span>
-<span id="cb20-5"><a aria-label="5"></a>  <span class="at">family =</span> quasi_cloglog</span>
-<span id="cb20-6"><a aria-label="6"></a>)</span>
-<span id="cb20-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(beetles_quasi_cloglog<span class="sc">$</span>converged)</span>
-<span id="cb20-8"><a aria-label="8"></a>cloglog_theta <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetles_quasi_cloglog)<span class="sc">$</span>dispersion</span>
-<span id="cb20-9"><a aria-label="9"></a><span class="fu">c</span>(<span class="at">logit =</span> quasi_theta, <span class="at">cloglog =</span> cloglog_theta)</span>
-<span id="cb20-10"><a aria-label="10"></a><span class="co">#&gt;    logit  cloglog </span></span>
-<span id="cb20-11"><a aria-label="11"></a><span class="co">#&gt; 1.671141 0.549114</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>quasi_cloglog <span class="ot">&lt;-</span> <span class="fu">quasibinomial</span>(<span class="at">link =</span> <span class="st">"cloglog"</span>)</span>
+<span id="cb21-2"><a aria-label="2"></a>beetles_quasi_cloglog <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb21-3"><a aria-label="3"></a>  <span class="at">formula =</span> <span class="fu">cbind</span>(died, survived) <span class="sc">~</span> dose,</span>
+<span id="cb21-4"><a aria-label="4"></a>  <span class="at">data =</span> beetles,</span>
+<span id="cb21-5"><a aria-label="5"></a>  <span class="at">family =</span> quasi_cloglog</span>
+<span id="cb21-6"><a aria-label="6"></a>)</span>
+<span id="cb21-7"><a aria-label="7"></a><span class="fu">stopifnot</span>(beetles_quasi_cloglog<span class="sc">$</span>converged)</span>
+<span id="cb21-8"><a aria-label="8"></a>cloglog_theta <span class="ot">&lt;-</span> <span class="fu">summary</span>(beetles_quasi_cloglog)<span class="sc">$</span>dispersion</span>
+<span id="cb21-9"><a aria-label="9"></a><span class="fu">c</span>(<span class="at">logit =</span> quasi_theta, <span class="at">cloglog =</span> cloglog_theta)</span>
+<span id="cb21-10"><a aria-label="10"></a><span class="co">#&gt;    logit  cloglog </span></span>
+<span id="cb21-11"><a aria-label="11"></a><span class="co">#&gt; 1.671141 0.549114</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The dispersion estimate falls from 1.67 to 0.55. So these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> show no extra <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> once the link fits, and wider <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> would hide a problem with the curve. <a href="#/fig-quasibinomial-wrong-link" class="quarto-xref">Figure&nbsp;7</a> shows the problem: the <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm">Pearson residuals</a> of the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit</a> model follow a curve.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>beetles <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb21-3"><a aria-label="3"></a>    <span class="at">Logit =</span> <span class="fu">residuals</span>(beetles_quasi, <span class="at">type =</span> <span class="st">"pearson"</span>),</span>
-<span id="cb21-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Complementary log-log</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">residuals</span>(beetles_quasi_cloglog, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
-<span id="cb21-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb21-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb21-7"><a aria-label="7"></a>    <span class="at">cols =</span> Logit<span class="sc">:</span><span class="st">`</span><span class="at">Complementary log-log</span><span class="st">`</span>,</span>
-<span id="cb21-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"link"</span>,</span>
-<span id="cb21-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"residual"</span></span>
-<span id="cb21-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb21-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">link =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(link)) <span class="sc">|&gt;</span></span>
-<span id="cb21-12"><a aria-label="12"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb21-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> residual) <span class="sc">+</span></span>
-<span id="cb21-14"><a aria-label="14"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb21-15"><a aria-label="15"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> dose, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb21-16"><a aria-label="16"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb21-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>link) <span class="sc">+</span></span>
-<span id="cb21-18"><a aria-label="18"></a>  <span class="fu">labs</span>(</span>
-<span id="cb21-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
-<span id="cb21-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Pearson residual"</span></span>
-<span id="cb21-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb21-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>beetles <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb22-3"><a aria-label="3"></a>    <span class="at">Logit =</span> <span class="fu">residuals</span>(beetles_quasi, <span class="at">type =</span> <span class="st">"pearson"</span>),</span>
+<span id="cb22-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Complementary log-log</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">residuals</span>(beetles_quasi_cloglog, <span class="at">type =</span> <span class="st">"pearson"</span>)</span>
+<span id="cb22-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb22-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb22-7"><a aria-label="7"></a>    <span class="at">cols =</span> Logit<span class="sc">:</span><span class="st">`</span><span class="at">Complementary log-log</span><span class="st">`</span>,</span>
+<span id="cb22-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"link"</span>,</span>
+<span id="cb22-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"residual"</span></span>
+<span id="cb22-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb22-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">link =</span> forcats<span class="sc">::</span><span class="fu">fct_inorder</span>(link)) <span class="sc">|&gt;</span></span>
+<span id="cb22-12"><a aria-label="12"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb22-13"><a aria-label="13"></a>  <span class="fu">aes</span>(<span class="at">x =</span> dose, <span class="at">y =</span> residual) <span class="sc">+</span></span>
+<span id="cb22-14"><a aria-label="14"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb22-15"><a aria-label="15"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> dose, <span class="at">yend =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb22-16"><a aria-label="16"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb22-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>link) <span class="sc">+</span></span>
+<span id="cb22-18"><a aria-label="18"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-19"><a aria-label="19"></a>    <span class="at">x =</span> <span class="st">"Log10 dose of carbon disulphide (mg/L)"</span>,</span>
+<span id="cb22-20"><a aria-label="20"></a>    <span class="at">y =</span> <span class="st">"Pearson residual"</span></span>
+<span id="cb22-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-22"><a aria-label="22"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-quasibinomial-wrong-link" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-quasibinomial-wrong-link-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm">Pearson residuals</a> of the flour beetle <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> under two <a href="../chapters/Intro-to-GLMs.html#def-link-function">link functions</a>.
@@ -1306,7 +1410,7 @@ Figure&nbsp;7: <a href="../chapters/Intro-to-GLMs.html#def-pearson-residual-glm"
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-quasibinomial-grouped" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Single binary outcomes have no extra variance). </span><a href="https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments" class="cross-site-xref">Theorem&nbsp;2 in Key distributions (Probability for Data Science)</a> gives a single <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> with <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> <span class="math inline">\(\pi\)</span> the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\pi\cdot (1 - \pi)\)</span>. So the dispersion factor in <a href="#/eq-quasibinomial-var" class="quarto-xref">Equation&nbsp;21</a> can differ from 1 only at a <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> with two or more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Single binary outcomes have no extra variance). </span><a href="https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments" class="cross-site-xref">Theorem&nbsp;2 in Key distributions (Probability for Data Science)</a> gives a single <a href="https://morrison-lab.github.io/sds/data.html#def-binary-var" class="cross-site-xref">binary outcome</a> with <a href="../chapters/binary-outcome-associations.html#def-risk-epi">risk</a> <span class="math inline">\(\pi\)</span> the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\pi\cdot (1 - \pi)\)</span>. So the dispersion factor in <a href="#/eq-quasibinomial-var" class="quarto-xref">Equation&nbsp;24</a> can differ from 1 only at a <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> with two or more <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a>.</p>
 </div>
 <p><a href="../chapters/overdispersion-excess-zeros.html#def-quasipoisson">Quasipoisson regression</a> makes the same change to a <a href="../chapters/count-regression.html#def-poisson-reg">Poisson regression model</a>. <!-- check-forward-crossrefs: allow: a pointer to a later chapter on counts --> To see how the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> are found, read <a href="https://hua-zhou.github.io/">Hua Zhou</a>’s <a href="https://ucla-biostat-200c-2020spring.github.io/slides/04-binomial/binomial.html#:~:text=0.05%20%27.%27%200.1%20%27%20%27%201-,Quasi%2Dbinomial,-Another%20way%20to">lecture notes</a>.</p>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>

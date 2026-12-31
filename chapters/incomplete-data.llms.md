@@ -16,7 +16,7 @@ Why values are missing, and what that does to an analysis
 
 Published
 
-Last modified: 2026-12-31: 0:20:12 (UTC)
+Last modified: 2026-12-31: 1:45:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -762,6 +762,56 @@ The [complete cases](#def-complete-case) can have a different mix of [predictor]
 > ```
 >
 > Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), women with high baseline LDL are less likely to be [complete cases](#def-complete-case). They also tend to have higher year 1 LDL, so the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) is negative. [Theorem 4.2](#thm-cc-mean-bias) gives a [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) of -5.7 mg/dL, which matches the direct comparison of the two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+
+> **NOTE:**
+>
+> **Corollary 4.1 (The complete-case bias is a covariance of two conditional means if completeness depends only on the predictors)** In the setting of [Theorem 4.2](#thm-cc-mean-bias), suppose that $C$ and the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ are [conditionally independent given](https://morrison-lab.github.io/pds/independence.html#def-cind) the [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) $X$. Two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the predictors matter:
+>
+> - the [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}$ of the outcome
+> - the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) ${{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}$ of a [complete case](#def-complete-case)
+>
+> The mean outcome ${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}}$ among the complete cases differs from the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$ by the [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) ${\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}$ of these two functions, divided by the probability ${\Pr\mathopen{}\left(C = 1\right)\mathclose{}}$ of a complete case:
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid C = 1\right]\mathclose{}}} - {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}} = \frac{{\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}}{{\Pr\mathopen{}\left(C = 1\right)\mathclose{}}}
+> \tag{4.7}$$
+
+> **NOTE:**
+>
+> *Proof*. The [law of total covariance](https://morrison-lab.github.io/pds/covariance.html#thm-total-cov) splits the covariance in [Equation 4.5](#eq-cc-mean-bias):
+>
+> $$\begin{aligned}
+> {\operatorname{Cov}\mathopen{}\left(Y, C\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{{\operatorname{Cov}\mathopen{}\left(Y, C \mid X\right)\mathclose{}}}\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(law of total covariance)}
+> \\ &= {\mathbb{E}\mathopen{}\left[0\right]\mathclose{}} + {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(conditional independence)}
+> \\ &= {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\mathbb{E}\mathopen{}\left[C \mid X\right]\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(the mean of 0 is 0)}
+> \\ &= {\operatorname{Cov}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid X\right]\mathclose{}}}, {{\Pr\mathopen{}\left(C = 1 \mid X\right)\mathclose{}}}\right)\mathclose{}}
+> \\ &\quad \text{(mean of an indicator)}
+> \end{aligned}
+> \tag{4.8}$$
+>
+> Substitute the last line into [Equation 4.5](#eq-cc-mean-bias).
+
+> **NOTE:**
+>
+> **Example 4.5 (The bias from the two baseline groups)**
+>
+> Under the [mechanism](#def-missing-data-mechanism) of [Example 2.3](#exm-mar), the chance of a [complete case](#def-complete-case) depends only on the baseline group. The next chunk replaces each woman’s year 1 LDL by the mean of her group.
+>
+> Show R code
+>
+> ``` downlit
+> group_mean <- ave(hers_ldl$LDL1, hers_ldl$high_ldl)
+> cov_group <- mean(group_mean * pr_mar) - mean(group_mean) * mean(pr_mar)
+> bias_from_groups <- cov_group / mean(pr_mar)
+> stopifnot(abs(bias_from_groups - bias_from_covariance) < 1e-8)
+> bias_from_groups
+> #> [1] -5.71896
+> ```
+>
+> This [bias](https://morrison-lab.github.io/sds/estimation.html#def-bias) is the same number as in [Example 4.4](#exm-cc-mean-bias), as [Corollary 4.1](#cor-cc-mean-bias-mar) says. It is negative because the group with the larger mean has the smaller chance of a complete case. The [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) and the bias would be 0 if the two groups had the same mean. They would also be 0 if the two groups had the same chance of a complete case.
 
 # 5 Checking the mechanism
 

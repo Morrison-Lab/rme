@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 0:20:12 (UTC)
+Last modified: 2026-12-31: 1:45:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3596,6 +3596,11 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > - A **predicted value** $\hat{y}$ describes a new or hypothetical observation with covariate vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose outcome was not used to estimate $\hat{\beta}$ (and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ need not match any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ in the data).
 >
 > Because each observation pulls the fitted line toward itself, fitted values tend to be closer to their observed outcomes than predicted values are to the outcomes of new observations. So the [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $y_{i}- \hat{y}_i$ tend to understate how far off the model’s predictions will be for new data.
+>
+> Suppose that the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) terms are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and let $h_{ii}$ be the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) of observation $i$. Two variances show the size of this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference):
+>
+> - **Residual of observation** $i$: its variance is $\sigma^2\mathopen{}\left(1 - h_{ii}\right)\mathclose{}$, according to [Theorem: Residuals at high-leverage observations have smaller variances](../chapters/linear-model-diagnostics.llms.md#thm-resid-variance).
+> - **[Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) for a new observation with the same [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate):** its variance is $\sigma^2\mathopen{}\left(1 + h_{ii}\right)\mathclose{}$, according to [Theorem: The variance of the prediction error is the noise variance plus the variance of the predicted value](../chapters/linear-models-inference.llms.md#thm-prediction-error-var).
 
 > **NOTE:**
 >

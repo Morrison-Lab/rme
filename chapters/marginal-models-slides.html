@@ -658,6 +658,131 @@ Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds
 <p>Every <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> in <a href="#/tbl-averaged-odds-ratio" class="quarto-xref">Table&nbsp;1</a> is negative, since the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">case</a> is highest in period 1. Comparing period 1 with each later period changes every sign, so <a href="#/thm-averaged-odds-ratio" class="quarto-xref">Theorem&nbsp;1</a> applies to that comparison. In every <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a>, the averaged logarithm is closer to zero than the logarithm for each herd, and the averaged <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> is closer to 1.</p>
 <p>The two sets of odds ratios answer different questions. A farmer who asks about one herd needs the odds ratio in each herd. A veterinary service that plans for the whole region needs the averaged odds ratio.</p>
 </div>
+</section><section class="slide level2"><div id="thm-averaged-toward-half" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (The averaged probability is closer to one half than the probability in a typical cluster)</strong></span> In the setting of <a href="#/lem-averaged-logit-slope" class="quarto-xref">Lemma&nbsp;1</a>, suppose that <span class="math inline">\(-\alpha_j\)</span> has the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> as <span class="math inline">\(\alpha_j\)</span>. A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a> with mean 0 has this property. In a typical cluster, the <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a> is 0, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> is <span class="math inline">\({\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>. If this probability is not one half, then the averaged probability <span class="math inline">\(\bar{\pi}(\eta)\)</span> is on the same side of one half, and it is closer to one half on the <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logit scale</a>:</p>
+<p><span id="eq-averaged-toward-half"><span class="math display">\[\mathopen{}\left|{\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}\right|\mathclose{} &lt; \mathopen{}\left|\eta\right|\mathclose{} \tag{9}\]</span></span></p>
+<p>If the probability in a typical cluster is one half, then the averaged probability is one half too.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>Part 1: a typical <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of one half.</strong> The <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">linear component</a> <span class="math inline">\(\eta\)</span> is then 0. For every value <span class="math inline">\(a\)</span> of the <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effect</a>, changing its sign exchanges the probabilities of the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> and of its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement" class="cross-site-xref">complement</a>:</p>
+<p><span id="eq-expit-sign-change"><span class="math display">\[
+\begin{aligned}
+1 - {\operatorname{expit}\mathopen{}\left\{a\right\}\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;= 1 - \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(expit of } a \text{)}
+\\
+&amp;= \frac{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}} - \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}
+&amp;&amp; \text{(common denominator)}
+\\
+&amp;= \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}
+&amp;&amp; \text{(subtract)}
+\\
+&amp;= {\operatorname{expit}\mathopen{}\left\{-a\right\}\mathclose{}}
+&amp;&amp; \text{(expit of } -a \text{)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>The first and last lines use <a href="../chapters/binary-outcome-associations.html#thm-expit-expressions">Theorem: The expit function has two equivalent expressions</a>. The averaged probability at 0 is therefore one minus itself:</p>
+<p><span id="eq-averaged-at-zero"><span class="math display">\[
+\begin{aligned}
+\bar{\pi}(0)
+&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(the average)}
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{-\alpha_j\right\}\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(same distribution)}
+\\
+&amp;= {\mathbb{E}\mathopen{}\left[1 - {\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(change the sign)}
+\\
+&amp;= 1 - {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(the mean is linear)}
+\\
+&amp;= 1 - \bar{\pi}(0) % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
+&amp;&amp; \text{(the average)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>One half is the only number that equals one minus itself, so <span class="math inline">\(\bar{\pi}(0) = 1/2\)</span>, and <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}} = 0\)</span>.</p>
+<p><strong>Part 2: a typical probability that is not one half.</strong> Compare the linear components <span class="math inline">\(\eta\)</span> and 0 with <a href="#/thm-averaged-odds-ratio" class="quarto-xref">Theorem&nbsp;1</a>:</p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(\eta\)</span> is positive:</strong> the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a> <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}}\)</span> is positive and less than <span class="math inline">\(\eta- 0\)</span>. So <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}\)</span> is positive and less than <span class="math inline">\(\eta\)</span>.</li>
+<li>
+<strong>If <span class="math inline">\(\eta\)</span> is negative:</strong> the difference <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}\)</span> is positive and less than <span class="math inline">\(0 - \eta\)</span>. So <span class="math inline">\({\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}\)</span> is negative and greater than <span class="math inline">\(\eta\)</span>.</li>
+</ul>
+<p>For either sign of <span class="math inline">\(\eta\)</span>, the two <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logits</a> have the same sign, which puts the two probabilities on the same side of one half, and <a href="#/eq-averaged-toward-half" class="quarto-xref">Equation&nbsp;9</a> holds.</p>
+</div>
+</section><section class="slide level2"><div id="exm-averaged-toward-half" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Averaged and typical probabilities for the cattle data)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares four pairs of numbers, which its table shows -->
+<p>The <a href="../chapters/intro-multilevel-models.html#def-mixed-model">mixed model</a> from <a href="../chapters/intro-multilevel-models.html#exm-cbpp">Example: Contagious bovine pleuropneumonia</a> has <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> <a href="../chapters/intro-multilevel-models.html#def-random-effect">random effects</a> with mean 0. <a href="#/tbl-averaged-toward-half" class="quarto-xref">Table&nbsp;2</a> compares the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a new <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">case</a> in a typical herd with the averaged probability, both from <a href="#/exm-marginal-model" class="quarto-xref">Example&nbsp;1</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>toward_half <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="at">period =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb6-3"><a aria-label="3"></a>  <span class="at">typical =</span> cbpp_typical <span class="sc">|&gt;</span> <span class="fu">unname</span>(),</span>
+<span id="cb6-4"><a aria-label="4"></a>  <span class="at">averaged =</span> cbpp_average <span class="sc">|&gt;</span> <span class="fu">unname</span>()</span>
+<span id="cb6-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-7"><a aria-label="7"></a>    <span class="at">typical_logit =</span> <span class="fu">qlogis</span>(typical),</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="at">averaged_logit =</span> <span class="fu">qlogis</span>(averaged)</span>
+<span id="cb6-9"><a aria-label="9"></a>  )</span>
+<span id="cb6-10"><a aria-label="10"></a><span class="fu">stopifnot</span>(toward_half<span class="sc">$</span>averaged <span class="sc">&gt;</span> toward_half<span class="sc">$</span>typical)</span>
+<span id="cb6-11"><a aria-label="11"></a><span class="fu">stopifnot</span>(toward_half<span class="sc">$</span>averaged <span class="sc">&lt;</span> <span class="fl">0.5</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>toward_half_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb6-13"><a aria-label="13"></a>  <span class="st">"Period"</span>, <span class="st">"Typical herd"</span>, <span class="st">"Averaged"</span>,</span>
+<span id="cb6-14"><a aria-label="14"></a>  <span class="st">"Logit, typical herd"</span>, <span class="st">"Logit, averaged"</span></span>
+<span id="cb6-15"><a aria-label="15"></a>)</span>
+<span id="cb6-16"><a aria-label="16"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(toward_half, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">col.names =</span> toward_half_columns)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-averaged-toward-half" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-averaged-toward-half-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> of a new <a href="https://morrison-lab.github.io/sds/categorical-tests.html#def-case" class="cross-site-xref">case</a> by period, in a typical herd and averaged over herds, with their <a href="../chapters/binary-outcome-associations.html#def-logit-fn">logits</a>.
+</figcaption><div aria-describedby="tbl-averaged-toward-half-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Period</th>
+<th style="text-align: right;">Typical herd</th>
+<th style="text-align: right;">Averaged</th>
+<th style="text-align: right;">Logit, typical herd</th>
+<th style="text-align: right;">Logit, averaged</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">0.216</td>
+<td style="text-align: right;">-1.398</td>
+<td style="text-align: right;">-1.288</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.097</td>
+<td style="text-align: right;">-2.390</td>
+<td style="text-align: right;">-2.230</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.074</td>
+<td style="text-align: right;">0.086</td>
+<td style="text-align: right;">-2.527</td>
+<td style="text-align: right;">-2.361</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">-2.978</td>
+<td style="text-align: right;">-2.800</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>Every probability for a typical herd is less than one half. As <a href="#/thm-averaged-toward-half" class="quarto-xref">Theorem&nbsp;2</a> says, the averaged probability is larger in every period, and it is still less than one half.</p>
+</div>
 </section></section><section><section id="working-correlation" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Working correlation</h1>
 
@@ -665,34 +790,34 @@ Table&nbsp;1: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds
 <p><span class="theorem-title"><strong>Definition 2 (Working correlation)</strong></span> A <strong>working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is an assumed <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> for the <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in one cluster. The analyst chooses its form before fitting the model, and the form may be wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-working-correlation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two working correlations for four repeated measurements)</strong></span> Suppose that each person is measured four times. An <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> <a href="#/def-working-correlation">working correlation</a> assumes that the four measurements are <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>. A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In <a href="#/fig-working-correlation" class="quarto-xref">Figure&nbsp;2</a>, neighboring measurements have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.5, and each further step in time multiplies the correlation by 0.5 again.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>correlation_layers <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb6-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> column, <span class="at">y =</span> row, <span class="at">fill =</span> correlation),</span>
-<span id="cb6-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>),</span>
-<span id="cb6-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb6-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> correlation, <span class="at">colour =</span> correlation <span class="sc">&gt;</span> <span class="fl">0.6</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a>  ),</span>
-<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"grey90"</span>, <span class="at">high =</span> <span class="st">"steelblue4"</span>),</span>
-<span id="cb6-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"black"</span>, <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"white"</span>)),</span>
-<span id="cb6-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_reverse</span>(),</span>
-<span id="cb6-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(),</span>
-<span id="cb6-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(),</span>
-<span id="cb6-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
-<span id="cb6-13"><a aria-label="13"></a>)</span>
-<span id="cb6-14"><a aria-label="14"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb6-15"><a aria-label="15"></a>  <span class="at">version =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>),</span>
-<span id="cb6-16"><a aria-label="16"></a>  <span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb6-17"><a aria-label="17"></a>  <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
-<span id="cb6-18"><a aria-label="18"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb6-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb6-20"><a aria-label="20"></a>    <span class="at">base =</span> <span class="fu">ifelse</span>(version <span class="sc">==</span> <span class="st">"Independence"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>),</span>
-<span id="cb6-21"><a aria-label="21"></a>    <span class="at">correlation =</span> base<span class="sc">^</span><span class="fu">abs</span>(row <span class="sc">-</span> column),</span>
-<span id="cb6-22"><a aria-label="22"></a>    <span class="at">version =</span> <span class="fu">factor</span>(version, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>))</span>
-<span id="cb6-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb6-25"><a aria-label="25"></a>  correlation_layers <span class="sc">+</span></span>
-<span id="cb6-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>version) <span class="sc">+</span></span>
-<span id="cb6-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Measurement"</span>, <span class="at">y =</span> <span class="st">"Measurement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 4 (Two working correlations for four repeated measurements)</strong></span> Suppose that each person is measured four times. An <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independence</a> <a href="#/def-working-correlation">working correlation</a> assumes that the four measurements are <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-uncorrelated">uncorrelated</a>. A first-order autoregressive working correlation assumes that measurements closer in time are more alike. In <a href="#/fig-working-correlation" class="quarto-xref">Figure&nbsp;2</a>, neighboring measurements have a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.5, and each further step in time multiplies the correlation by 0.5 again.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>correlation_layers <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb7-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> column, <span class="at">y =</span> row, <span class="at">fill =</span> correlation),</span>
+<span id="cb7-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>),</span>
+<span id="cb7-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> correlation, <span class="at">colour =</span> correlation <span class="sc">&gt;</span> <span class="fl">0.6</span>)</span>
+<span id="cb7-6"><a aria-label="6"></a>  ),</span>
+<span id="cb7-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"grey90"</span>, <span class="at">high =</span> <span class="st">"steelblue4"</span>),</span>
+<span id="cb7-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"FALSE"</span> <span class="ot">=</span> <span class="st">"black"</span>, <span class="st">"TRUE"</span> <span class="ot">=</span> <span class="st">"white"</span>)),</span>
+<span id="cb7-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_reverse</span>(),</span>
+<span id="cb7-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>(),</span>
+<span id="cb7-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>(),</span>
+<span id="cb7-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb7-13"><a aria-label="13"></a>)</span>
+<span id="cb7-14"><a aria-label="14"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb7-15"><a aria-label="15"></a>  <span class="at">version =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>),</span>
+<span id="cb7-16"><a aria-label="16"></a>  <span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb7-17"><a aria-label="17"></a>  <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span></span>
+<span id="cb7-18"><a aria-label="18"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="at">base =</span> <span class="fu">ifelse</span>(version <span class="sc">==</span> <span class="st">"Independence"</span>, <span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb7-21"><a aria-label="21"></a>    <span class="at">correlation =</span> base<span class="sc">^</span><span class="fu">abs</span>(row <span class="sc">-</span> column),</span>
+<span id="cb7-22"><a aria-label="22"></a>    <span class="at">version =</span> <span class="fu">factor</span>(version, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Independence"</span>, <span class="st">"Autoregressive"</span>))</span>
+<span id="cb7-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  correlation_layers <span class="sc">+</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>version) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Measurement"</span>, <span class="at">y =</span> <span class="st">"Measurement"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-working-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-working-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">Independence</a> and first-order autoregressive <a href="#/def-working-correlation">working correlations</a> for four measurements of one person.
@@ -711,17 +836,17 @@ Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/independence.html#def
 </div>
 </section><section class="slide level2"><div id="def-exchangeable-correlation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Exchangeable working correlation)</strong></span> An <strong><a href="https://morrison-lab.github.io/sds/permutation-tests.html#def-exchangeable" class="cross-site-xref">exchangeable</a> working <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a></strong> is a <a href="#/def-working-correlation">working correlation</a> that gives every pair of <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcomes</a> in a cluster the same <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> <span class="math inline">\(\rho\)</span>. For <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observations</a> <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> of cluster <span class="math inline">\(i\)</span>, with <span class="math inline">\(j \ne k\)</span>:</p>
-<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{9}\]</span></span></p>
+<p><span id="eq-exchangeable-correlation"><span class="math display">\[{\operatorname{Cor}\mathopen{}\left(Y_{ij}, Y_{ik}\right)\mathclose{}} \stackrel{\text{def}}{=}\rho \tag{12}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-exchangeable-correlation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Animals in the same herd)</strong></span> The cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> give <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> of animals, so they do not say which animals were seen in more than one period. We therefore assume the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> for every pair of animals in a herd, whether or not the two were observed in the same period. <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;3</a> shows the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> for four animals with a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.03.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># correlation_layers comes from the figure in @exm-working-correlation</span></span>
-<span id="cb7-2"><a aria-label="2"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">correlation =</span> <span class="fu">ifelse</span>(row <span class="sc">==</span> column, <span class="dv">1</span>, <span class="fl">0.03</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-5"><a aria-label="5"></a>  correlation_layers <span class="sc">+</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Animal"</span>, <span class="at">y =</span> <span class="st">"Animal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 5 (Animals in the same herd)</strong></span> The cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> give <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> of animals, so they do not say which animals were seen in more than one period. We therefore assume the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> for every pair of animals in a herd, whether or not the two were observed in the same period. <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;3</a> shows the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix">matrix</a> for four animals with a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation">correlation</a> of 0.03.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># correlation_layers comes from the figure in @exm-working-correlation</span></span>
+<span id="cb8-2"><a aria-label="2"></a>tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">row =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">column =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">correlation =</span> <span class="fu">ifelse</span>(row <span class="sc">==</span> column, <span class="dv">1</span>, <span class="fl">0.03</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  correlation_layers <span class="sc">+</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Animal"</span>, <span class="at">y =</span> <span class="st">"Animal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-exchangeable-correlation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-exchangeable-correlation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: <a href="#/def-exchangeable-correlation">Exchangeable working correlation</a> for four animals in one herd.
@@ -749,32 +874,32 @@ Figure&nbsp;3: <a href="#/def-exchangeable-correlation">Exchangeable working cor
 \underbrace{{\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1}}_{n_i \times n_i}
 \underbrace{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i)}_{n_i \times 1}
 = \mathbf{0}_{p \times 1}
-\tag{10}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p><span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
+<p><span class="theorem-title"><strong>Example 6 (Period effects averaged over herds)</strong></span> We fit a <a href="#/def-marginal-model">marginal model</a> to the <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> with <code>geeglm()</code> from the <code>geepack</code> package <span class="citation" data-cites="halekoh2006geepack"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. The <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> is between animals, so the data need one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">row</a> per animal. We therefore first expand the herd <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">counts</a> into 842 rows. Each row is one animal in one period.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>cbpp_animals <span class="ot">&lt;-</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  cbpp <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">healthy =</span> size <span class="sc">-</span> incidence) <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb8-5"><a aria-label="5"></a>    <span class="fu">c</span>(incidence, healthy),</span>
-<span id="cb8-6"><a aria-label="6"></a>    <span class="at">names_to =</span> <span class="st">"status"</span>,</span>
-<span id="cb8-7"><a aria-label="7"></a>    <span class="at">values_to =</span> <span class="st">"animals"</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(animals) <span class="sc">|&gt;</span></span>
-<span id="cb8-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">as.numeric</span>(status <span class="sc">==</span> <span class="st">"incidence"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb8-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(herd, period)</span>
-<span id="cb8-12"><a aria-label="12"></a></span>
-<span id="cb8-13"><a aria-label="13"></a>cbpp_gee <span class="ot">&lt;-</span> geepack<span class="sc">::</span><span class="fu">geeglm</span>(</span>
-<span id="cb8-14"><a aria-label="14"></a>  case <span class="sc">~</span> period,</span>
-<span id="cb8-15"><a aria-label="15"></a>  <span class="at">id =</span> herd,</span>
-<span id="cb8-16"><a aria-label="16"></a>  <span class="at">data =</span> cbpp_animals,</span>
-<span id="cb8-17"><a aria-label="17"></a>  <span class="at">family =</span> binomial,</span>
-<span id="cb8-18"><a aria-label="18"></a>  <span class="at">corstr =</span> <span class="st">"exchangeable"</span></span>
-<span id="cb8-19"><a aria-label="19"></a>)</span>
-<span id="cb8-20"><a aria-label="20"></a><span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>cbpp_animals <span class="ot">&lt;-</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  cbpp <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">healthy =</span> size <span class="sc">-</span> incidence) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb9-5"><a aria-label="5"></a>    <span class="fu">c</span>(incidence, healthy),</span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="at">names_to =</span> <span class="st">"status"</span>,</span>
+<span id="cb9-7"><a aria-label="7"></a>    <span class="at">values_to =</span> <span class="st">"animals"</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">uncount</span>(animals) <span class="sc">|&gt;</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">case =</span> <span class="fu">as.numeric</span>(status <span class="sc">==</span> <span class="st">"incidence"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(herd, period)</span>
+<span id="cb9-12"><a aria-label="12"></a></span>
+<span id="cb9-13"><a aria-label="13"></a>cbpp_gee <span class="ot">&lt;-</span> geepack<span class="sc">::</span><span class="fu">geeglm</span>(</span>
+<span id="cb9-14"><a aria-label="14"></a>  case <span class="sc">~</span> period,</span>
+<span id="cb9-15"><a aria-label="15"></a>  <span class="at">id =</span> herd,</span>
+<span id="cb9-16"><a aria-label="16"></a>  <span class="at">data =</span> cbpp_animals,</span>
+<span id="cb9-17"><a aria-label="17"></a>  <span class="at">family =</span> binomial,</span>
+<span id="cb9-18"><a aria-label="18"></a>  <span class="at">corstr =</span> <span class="st">"exchangeable"</span></span>
+<span id="cb9-19"><a aria-label="19"></a>)</span>
+<span id="cb9-20"><a aria-label="20"></a><span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -782,41 +907,41 @@ Figure&nbsp;3: <a href="#/def-exchangeable-correlation">Exchangeable working cor
   </script>
 </div>
 </div>
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>alpha</span>
-<span id="cb9-2"><a aria-label="2"></a><span class="co">#&gt;     alpha </span></span>
-<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; 0.0298793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>alpha</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">#&gt;     alpha </span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="co">#&gt; 0.0298793</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between two animals in the same herd is 0.030, the value that we used in <a href="#/fig-exchangeable-correlation" class="quarto-xref">Figure&nbsp;3</a>. Averaged over herds, the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> of a new case in period 4 are <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-1.489\right\}\mathclose{}} = 0.23\)</span> times the odds in period 1. Averaging the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> from the <a href="../chapters/intro-multilevel-models.html#def-mixed-model">mixed model</a> in <a href="#/exm-marginal-model" class="quarto-xref">Example&nbsp;1</a> gave nearly the same <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a>, 0.22. For a given herd, the mixed model <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> an odds ratio of 0.21. <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;4</a> compares the two models for every period.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>wald_or <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, se, model) {</span>
-<span id="cb10-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb10-3"><a aria-label="3"></a>    <span class="at">period =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb10-4"><a aria-label="4"></a>    <span class="at">model =</span> model,</span>
-<span id="cb10-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">exp</span>(estimate),</span>
-<span id="cb10-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se),</span>
-<span id="cb10-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se)</span>
-<span id="cb10-8"><a aria-label="8"></a>  )</span>
-<span id="cb10-9"><a aria-label="9"></a>}</span>
-<span id="cb10-10"><a aria-label="10"></a>cbpp_glmer_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb10-11"><a aria-label="11"></a>cbpp_gee_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
-<span id="cb10-12"><a aria-label="12"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb10-13"><a aria-label="13"></a>  <span class="fu">wald_or</span>(cbpp_glmer_coef[, <span class="dv">1</span>], cbpp_glmer_coef[, <span class="dv">2</span>], <span class="st">"Mixed model"</span>),</span>
-<span id="cb10-14"><a aria-label="14"></a>  <span class="fu">wald_or</span>(cbpp_gee_coef[, <span class="dv">1</span>], cbpp_gee_coef[, <span class="dv">2</span>], <span class="st">"Marginal model (GEE)"</span>)</span>
-<span id="cb10-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb10-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> or, <span class="at">y =</span> <span class="fu">factor</span>(period), <span class="at">colour =</span> model, <span class="at">shape =</span> model) <span class="sc">+</span></span>
-<span id="cb10-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
-<span id="cb10-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper),</span>
-<span id="cb10-20"><a aria-label="20"></a>    <span class="at">position =</span> ggplot2<span class="sc">::</span><span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>)</span>
-<span id="cb10-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb10-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb10-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Odds ratio versus period 1 (log scale)"</span>,</span>
-<span id="cb10-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Period"</span>,</span>
-<span id="cb10-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">""</span>,</span>
-<span id="cb10-27"><a aria-label="27"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
-<span id="cb10-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>wald_or <span class="ot">&lt;-</span> <span class="cf">function</span>(estimate, se, model) {</span>
+<span id="cb11-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="at">period =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb11-4"><a aria-label="4"></a>    <span class="at">model =</span> model,</span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="at">or =</span> <span class="fu">exp</span>(estimate),</span>
+<span id="cb11-6"><a aria-label="6"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(estimate <span class="sc">-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se),</span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(estimate <span class="sc">+</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se)</span>
+<span id="cb11-8"><a aria-label="8"></a>  )</span>
+<span id="cb11-9"><a aria-label="9"></a>}</span>
+<span id="cb11-10"><a aria-label="10"></a>cbpp_glmer_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_glmer)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb11-11"><a aria-label="11"></a>cbpp_gee_coef <span class="ot">&lt;-</span> <span class="fu">summary</span>(cbpp_gee)<span class="sc">$</span>coefficients[<span class="sc">-</span><span class="dv">1</span>, ]</span>
+<span id="cb11-12"><a aria-label="12"></a>dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb11-13"><a aria-label="13"></a>  <span class="fu">wald_or</span>(cbpp_glmer_coef[, <span class="dv">1</span>], cbpp_glmer_coef[, <span class="dv">2</span>], <span class="st">"Mixed model"</span>),</span>
+<span id="cb11-14"><a aria-label="14"></a>  <span class="fu">wald_or</span>(cbpp_gee_coef[, <span class="dv">1</span>], cbpp_gee_coef[, <span class="dv">2</span>], <span class="st">"Marginal model (GEE)"</span>)</span>
+<span id="cb11-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb11-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> or, <span class="at">y =</span> <span class="fu">factor</span>(period), <span class="at">colour =</span> model, <span class="at">shape =</span> model) <span class="sc">+</span></span>
+<span id="cb11-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_pointrange</span>(</span>
+<span id="cb11-19"><a aria-label="19"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper),</span>
+<span id="cb11-20"><a aria-label="20"></a>    <span class="at">position =</span> ggplot2<span class="sc">::</span><span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.5</span>)</span>
+<span id="cb11-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb11-24"><a aria-label="24"></a>    <span class="at">x =</span> <span class="st">"Odds ratio versus period 1 (log scale)"</span>,</span>
+<span id="cb11-25"><a aria-label="25"></a>    <span class="at">y =</span> <span class="st">"Period"</span>,</span>
+<span id="cb11-26"><a aria-label="26"></a>    <span class="at">colour =</span> <span class="st">""</span>,</span>
+<span id="cb11-27"><a aria-label="27"></a>    <span class="at">shape =</span> <span class="st">""</span></span>
+<span id="cb11-28"><a aria-label="28"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gee" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gee-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from the <a href="../chapters/intro-multilevel-models.html#def-mixed-model">mixed model</a> and the <a href="#/def-marginal-model">marginal model</a>, with 95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a>.
@@ -834,14 +959,14 @@ Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 </div>
 </div>
 </section><section class="slide level2"><div id="thm-gee-mean-zero" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (The generalized estimating equations have mean zero under any working correlation)</strong></span> Let the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{X}_i\)</span> hold the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> of every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> in cluster <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i\)</span> be the cluster’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector" class="cross-site-xref">outcome vector</a>. Suppose that the <a href="#/def-marginal-model">marginal model</a> is right at the true <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, so that each cluster’s outcome vector has mean <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\)</span> given the covariates <span class="math inline">\(\mathbf{X}\)</span> of all the clusters:</p>
-<p><span id="eq-gee-mean-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i \mid\mathbf{X}\right]\mathclose{}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i \tag{11}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 3 (The generalized estimating equations have mean zero under any working correlation)</strong></span> Let the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\mathbf{X}_i\)</span> hold the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariates</a> of every <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation" class="cross-site-xref">observation</a> in cluster <span class="math inline">\(i\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i\)</span> be the cluster’s <a href="https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector" class="cross-site-xref">outcome vector</a>. Suppose that the <a href="#/def-marginal-model">marginal model</a> is right at the true <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, so that each cluster’s outcome vector has mean <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\)</span> given the covariates <span class="math inline">\(\mathbf{X}\)</span> of all the clusters:</p>
+<p><span id="eq-gee-mean-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i \mid\mathbf{X}\right]\mathclose{}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i \tag{14}\]</span></span></p>
 <p>Suppose also that each working <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> <span class="math inline">\(\mathbf{V}_i\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible</a> and depends only on <span class="math inline">\(\mathbf{X}_i\)</span>. It does not have to be the true covariance matrix.</p>
 <p>Then, at the true coefficients, the left side of the <a href="#/def-gee">generalized estimating equations</a> has mean zero given <span class="math inline">\(\mathbf{X}\)</span>:</p>
 <p><span id="eq-gee-mean-zero"><span class="math display">\[
 {{\mathbb{E}\mathopen{}\left[\sum_{i=1}^n{\mathopen{}\left(\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}}^{\top} {\mathopen{}\left(\mathbf{V}_i\right)\mathclose{}}^{-1} {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}_i\right)\mathclose{}} \mid\mathbf{X}\right]\mathclose{}}} % &lt;!-- check-macro-expansions: allow: the derivative of the mean, not a product --&gt;
 = \mathbf{0}_{p \times 1}
-\tag{12}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p><span class="citation" data-cites="liang1986longitudinal vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6, p. 281]</a></span>.</p>
 </div>
 <div class="proof">
@@ -860,38 +985,38 @@ Figure&nbsp;4: <a href="../chapters/binary-outcome-associations.html#def-OR">Odd
 \\ &amp;= \mathbf{0}_{p \times 1}
 &amp;&amp; \text{(every term is zero)}
 \end{aligned}
-\tag{13}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>No step used the true <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}_i\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee-mean-zero" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Two working correlations for the cattle data)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Two working correlations for the cattle data)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares three pairs of numbers, which its table shows -->
-<p>We refit the <a href="#/def-marginal-model">marginal model</a> in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;5</a> with an <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> <a href="#/def-working-correlation">working correlation</a>, which ignores the herds.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>cbpp_gee_indep <span class="ot">&lt;-</span> <span class="fu">update</span>(cbpp_gee, <span class="at">corstr =</span> <span class="st">"independence"</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>gee_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb11-3"><a aria-label="3"></a>  <span class="at">Independence =</span> cbpp_gee_indep,</span>
-<span id="cb11-4"><a aria-label="4"></a>  <span class="at">Exchangeable =</span> cbpp_gee</span>
-<span id="cb11-5"><a aria-label="5"></a>)</span>
-<span id="cb11-6"><a aria-label="6"></a>gee_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb11-7"><a aria-label="7"></a>  <span class="st">"Working correlation"</span>, <span class="st">"Period"</span>, <span class="st">"Odds ratio"</span>, <span class="st">"Log odds ratio"</span>,</span>
-<span id="cb11-8"><a aria-label="8"></a>  <span class="st">"Robust standard error"</span></span>
-<span id="cb11-9"><a aria-label="9"></a>)</span>
-<span id="cb11-10"><a aria-label="10"></a>gee_fits <span class="sc">|&gt;</span></span>
-<span id="cb11-11"><a aria-label="11"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
-<span id="cb11-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"correlation"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb11-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb11-15"><a aria-label="15"></a>    <span class="at">period =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(term),</span>
-<span id="cb11-16"><a aria-label="16"></a>    <span class="at">odds_ratio =</span> <span class="fu">exp</span>(estimate)</span>
-<span id="cb11-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb11-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(correlation, period, odds_ratio, estimate, std.error) <span class="sc">|&gt;</span></span>
-<span id="cb11-19"><a aria-label="19"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb11-20"><a aria-label="20"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
-<span id="cb11-21"><a aria-label="21"></a>    <span class="at">col.names =</span> gee_columns</span>
-<span id="cb11-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We refit the <a href="#/def-marginal-model">marginal model</a> in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;6</a> with an <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> <a href="#/def-working-correlation">working correlation</a>, which ignores the herds.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>cbpp_gee_indep <span class="ot">&lt;-</span> <span class="fu">update</span>(cbpp_gee, <span class="at">corstr =</span> <span class="st">"independence"</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>gee_fits <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="at">Independence =</span> cbpp_gee_indep,</span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="at">Exchangeable =</span> cbpp_gee</span>
+<span id="cb12-5"><a aria-label="5"></a>)</span>
+<span id="cb12-6"><a aria-label="6"></a>gee_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb12-7"><a aria-label="7"></a>  <span class="st">"Working correlation"</span>, <span class="st">"Period"</span>, <span class="st">"Odds ratio"</span>, <span class="st">"Log odds ratio"</span>,</span>
+<span id="cb12-8"><a aria-label="8"></a>  <span class="st">"Robust standard error"</span></span>
+<span id="cb12-9"><a aria-label="9"></a>)</span>
+<span id="cb12-10"><a aria-label="10"></a>gee_fits <span class="sc">|&gt;</span></span>
+<span id="cb12-11"><a aria-label="11"></a>  purrr<span class="sc">::</span><span class="fu">map</span>(broom<span class="sc">::</span>tidy) <span class="sc">|&gt;</span></span>
+<span id="cb12-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(<span class="at">.id =</span> <span class="st">"correlation"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-15"><a aria-label="15"></a>    <span class="at">period =</span> readr<span class="sc">::</span><span class="fu">parse_number</span>(term),</span>
+<span id="cb12-16"><a aria-label="16"></a>    <span class="at">odds_ratio =</span> <span class="fu">exp</span>(estimate)</span>
+<span id="cb12-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(correlation, period, odds_ratio, estimate, std.error) <span class="sc">|&gt;</span></span>
+<span id="cb12-19"><a aria-label="19"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb12-20"><a aria-label="20"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb12-21"><a aria-label="21"></a>    <span class="at">col.names =</span> gee_columns</span>
+<span id="cb12-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-gee-working-correlations" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gee-working-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from two <a href="#/def-gee">generalized estimating equations</a> fits to the cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
+Table&nbsp;3: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratios</a> for a new case versus period 1, from two <a href="#/def-gee">generalized estimating equations</a> fits to the cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.
 </figcaption><div aria-describedby="tbl-gee-working-correlations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
@@ -960,38 +1085,38 @@ Table&nbsp;2: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds
 </div>
 </figure>
 </div>
-<p>The <a href="#/def-exchangeable-correlation">exchangeable</a> fit <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> a positive <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between animals in the same herd, so the <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> version is probably wrong. <a href="#/thm-gee-mean-zero" class="quarto-xref">Theorem&nbsp;2</a> says that its equations still have mean zero if the model for the mean is right, so the true <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> and the true <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are the same for both versions. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> odds ratios in <a href="#/tbl-gee-working-correlations" class="quarto-xref">Table&nbsp;2</a> are not equal, because the two versions weight the herds differently, and the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds.</p>
+<p>The <a href="#/def-exchangeable-correlation">exchangeable</a> fit <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> a positive <a href="https://morrison-lab.github.io/pds/covariance.html#def-correlation" class="cross-site-xref">correlation</a> between animals in the same herd, so the <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independence</a> version is probably wrong. <a href="#/thm-gee-mean-zero" class="quarto-xref">Theorem&nbsp;3</a> says that its equations still have mean zero if the model for the mean is right, so the true <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> and the true <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratios</a> are the same for both versions. The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> odds ratios in <a href="#/tbl-gee-working-correlations" class="quarto-xref">Table&nbsp;3</a> are not equal, because the two versions weight the herds differently, and the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-robust" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Robust standard errors need many clusters). </span>GEE software reports a robust (“sandwich”) <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard error</a> by default, which uses the spread of the <a href="../chapters/linear-model-diagnostics.html#def-resid-fitted">residuals</a> in each cluster instead of trusting the <a href="#/def-working-correlation">working correlation</a>. If the clusters are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> of each other, the model for the mean is correct, and there are many clusters, then the coefficient <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> and the robust standard errors remain valid even if the <a href="#/def-working-correlation">working correlation</a> is wrong <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. With fewer than 30 to 40 clusters, the robust <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> estimate tends to be too small, so true <a href="https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis" class="cross-site-xref">null hypotheses</a> are rejected too often <span class="citation" data-cites="gallis2020xtgeebcv"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The <code>cbpp</code> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> have only 15 herds, so the <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence intervals</a> for the <a href="#/def-marginal-model">marginal model</a> in <a href="#/fig-gee" class="quarto-xref">Figure&nbsp;4</a> are probably too narrow.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-row-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Sort the rows by cluster first). </span>Both packages treat each run of consecutive <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> with the same <code>id</code> as one cluster. If the rows of a cluster are not together, the software <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> too many clusters, as <a href="#/exm-gee-row-order" class="quarto-xref">Example&nbsp;7</a> shows.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Sort the rows by cluster first). </span>Both packages treat each run of consecutive <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">rows</a> with the same <code>id</code> as one cluster. If the rows of a cluster are not together, the software <a href="https://morrison-lab.github.io/sds/data.html#def-count">counts</a> too many clusters, as <a href="#/exm-gee-row-order" class="quarto-xref">Example&nbsp;8</a> shows.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gee-row-order" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The cattle data sorted by period)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 8 (The cattle data sorted by period)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about a count of clusters, which the code prints. -->
 <p>Sorting the cattle <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set">data</a> by period instead of by herd changes how many clusters <code>geeglm()</code> finds:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>cbpp_unsorted <span class="ot">&lt;-</span> <span class="fu">update</span>(</span>
-<span id="cb12-2"><a aria-label="2"></a>  cbpp_gee,</span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">arrange</span>(cbpp_animals, period, herd)</span>
-<span id="cb12-4"><a aria-label="4"></a>)</span>
-<span id="cb12-5"><a aria-label="5"></a><span class="fu">length</span>(cbpp_unsorted<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
-<span id="cb12-6"><a aria-label="6"></a><span class="co">#&gt; [1] 56</span></span>
-<span id="cb12-7"><a aria-label="7"></a><span class="fu">length</span>(cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
-<span id="cb12-8"><a aria-label="8"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>cbpp_unsorted <span class="ot">&lt;-</span> <span class="fu">update</span>(</span>
+<span id="cb13-2"><a aria-label="2"></a>  cbpp_gee,</span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="at">data =</span> dplyr<span class="sc">::</span><span class="fu">arrange</span>(cbpp_animals, period, herd)</span>
+<span id="cb13-4"><a aria-label="4"></a>)</span>
+<span id="cb13-5"><a aria-label="5"></a><span class="fu">length</span>(cbpp_unsorted<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
+<span id="cb13-6"><a aria-label="6"></a><span class="co">#&gt; [1] 56</span></span>
+<span id="cb13-7"><a aria-label="7"></a><span class="fu">length</span>(cbpp_gee<span class="sc">$</span>geese<span class="sc">$</span>clusz)</span>
+<span id="cb13-8"><a aria-label="8"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>It finds 56 clusters instead of 15, with no error or warning.</p>
 </div>
 </section><section class="slide level2"><div id="rem-gee-packages" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Choosing between <code>gee</code> and <code>geepack</code>). </span>Two long-standing R packages fit GEE models: <a href="https://cran.r-project.org/package=geepack"><code>geepack</code></a> and <a href="https://cran.r-project.org/package=gee"><code>gee</code></a>. For the model in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;5</a>, their <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> differ by less than 0.002, and their robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> by less than 0.001. We use <code>geepack</code> because its output works with more of the tools in this book (<a href="#/tbl-gee-packages" class="quarto-xref">Table&nbsp;3</a>).</p>
+<p><span class="proof-title"><em>Remark 3</em> (Choosing between <code>gee</code> and <code>geepack</code>). </span>Two long-standing R packages fit GEE models: <a href="https://cran.r-project.org/package=geepack"><code>geepack</code></a> and <a href="https://cran.r-project.org/package=gee"><code>gee</code></a>. For the model in <a href="#/exm-gee" class="quarto-xref">Example&nbsp;6</a>, their <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a> differ by less than 0.002, and their robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a> by less than 0.001. We use <code>geepack</code> because its output works with more of the tools in this book (<a href="#/tbl-gee-packages" class="quarto-xref">Table&nbsp;4</a>).</p>
 <p>Avoid <code><a href="https://generics.r-lib.org/reference/tidy.html">broom::tidy()</a></code> on a <code>gee</code> fit. The function warns that its <code>gee</code> method is not maintained, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">column</a> named <code>p.value</code> holds the robust <a href="https://morrison-lab.github.io/sds/estimation.html#def-SE" class="cross-site-xref">standard errors</a>.</p>
 </div>
 <div id="tbl-gee-packages" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gee-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.13-31. The <code>tbl_regression()</code> function is from the <code>gtsummary</code> package.
+Table&nbsp;4: Comparison of <code>geepack</code> 1.3.13 and <code>gee</code> 4.13-31. The <code>tbl_regression()</code> function is from the <code>gtsummary</code> package.
 </figcaption><div aria-describedby="tbl-gee-packages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 0:20:12 (UTC)
+Last modified: 2026-12-31: 1:45:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -176,7 +176,7 @@ The AIC was introduced by Akaike [\[3\]](#ref-akaike1974new) and is grounded in 
 >
 > Table 1.1: Penalties of [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), and the size of model that each one tends to select.
 
-The BIC penalty exceeds the AIC penalty whenever $\log(n) > 2$, i.e., when $n > e^2 \approx 7.4$. In practice, BIC almost always penalizes additional [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) more heavily than AIC and therefore usually selects simpler (more parsimonious) models [\[1, p. 398\]](#ref-vittinghoff2e).
+The [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) penalty exceeds the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) penalty whenever ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} > 2$, i.e., when $n> \text{e}^{2} \approx 7.4$. In practice, BIC almost always penalizes additional [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) more heavily than AIC [\[1, p. 398\]](#ref-vittinghoff2e). With at least 8 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), BIC never chooses a model with more parameters than the model that AIC chooses, according to [Theorem: BIC never chooses a larger model than AIC](../chapters/automated-predictor-selection.llms.md#thm-bic-aic-size).
 
 ------------------------------------------------------------------------
 
@@ -216,7 +216,7 @@ BIC(bw_lm2)
 
 - Differences of less than 2 units are generally considered negligible; differences greater than 10 are considered strong evidence in favor of the lower-criterion model.
 
-- BIC tends to favor simpler models than AIC, especially when the sample size is large.
+- BIC tends to favor simpler models than AIC, especially when the [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is large: for each added [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), the BIC penalty is larger than the AIC penalty by ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2$.
 
 ## 1.2 (Residual) Deviance
 

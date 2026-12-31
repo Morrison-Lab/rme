@@ -1602,6 +1602,16 @@
    "position": 6
   },
   {
+   "id": "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "site": "rme",
+   "page": "binary-outcome-link-functions",
+   "div": "cor-modified-poisson-variance",
+   "kind": "cor",
+   "title": "The robust variance of a log risk ratio is the log-binomial variance",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "rme/binary-outcome-link-functions#def-additive-risk-model",
    "site": "rme",
    "page": "binary-outcome-link-functions",
@@ -1609,7 +1619,7 @@
    "kind": "def",
    "title": "Additive risk model",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/binary-outcome-link-functions#def-log-binomial-model",
@@ -1639,7 +1649,7 @@
    "kind": "def",
    "title": "Quasibinomial regression",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/binary-outcome-link-functions#thm-additive-risk-rd",
@@ -1649,7 +1659,7 @@
    "kind": "thm",
    "title": "In an additive risk model, coefficients are risk differences",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/binary-outcome-link-functions#thm-log-binomial-rr",
@@ -3852,6 +3862,16 @@
    "position": 2
   },
   {
+   "id": "rme/incomplete-data#cor-cc-mean-bias-mar",
+   "site": "rme",
+   "page": "incomplete-data",
+   "div": "cor-cc-mean-bias-mar",
+   "kind": "cor",
+   "title": "The complete-case bias is a covariance of two conditional means if completeness depends only on the predictors",
+   "external": false,
+   "position": 12
+  },
+  {
    "id": "rme/incomplete-data#def-between-variance",
    "site": "rme",
    "page": "incomplete-data",
@@ -3859,7 +3879,7 @@
    "kind": "def",
    "title": "Between-imputation variance",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "rme/incomplete-data#def-complete-case",
@@ -3889,7 +3909,7 @@
    "kind": "def",
    "title": "Delta adjustment",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/incomplete-data#def-imputation",
@@ -3899,7 +3919,7 @@
    "kind": "def",
    "title": "Imputation",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/incomplete-data#def-m-graph",
@@ -3929,7 +3949,7 @@
    "kind": "def",
    "title": "Missing at random sensitivity analysis",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/incomplete-data#def-mcar",
@@ -3969,7 +3989,7 @@
    "kind": "def",
    "title": "Multiple imputation",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "rme/incomplete-data#def-observation-indicator",
@@ -3989,7 +4009,7 @@
    "kind": "def",
    "title": "Pooled estimate",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "rme/incomplete-data#def-pooled-total-variance",
@@ -3999,7 +4019,7 @@
    "kind": "def",
    "title": "Total variance of a pooled estimate",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "rme/incomplete-data#def-proxy-variable",
@@ -4029,7 +4049,7 @@
    "kind": "def",
    "title": "Single imputation",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "rme/incomplete-data#def-within-variance",
@@ -4039,7 +4059,7 @@
    "kind": "def",
    "title": "Within-imputation variance",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "rme/incomplete-data#thm-cc-conditional",
@@ -4069,7 +4089,7 @@
    "kind": "thm",
    "title": "A delta adjustment moves a mean by the missing share of the added amount",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/incomplete-data#thm-impute-with-outcome",
@@ -4079,7 +4099,7 @@
    "kind": "thm",
    "title": "Imputing a predictor from its distribution given the outcome keeps its slope",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "rme/incomplete-data#thm-impute-without-outcome",
@@ -4089,7 +4109,7 @@
    "kind": "thm",
    "title": "Imputing a predictor without the outcome shrinks its slope",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "rme/incomplete-data#thm-ipw-missing",
@@ -4099,7 +4119,7 @@
    "kind": "thm",
    "title": "Weighting each recorded value by one over its probability of being recorded gives the population mean",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "rme/incomplete-data#thm-single-imputation-variance",
@@ -4109,7 +4129,7 @@
    "kind": "thm",
    "title": "Imputing the conditional mean lowers the variance",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "rme/incomplete-data#thm-standardize-missing",
@@ -4119,7 +4139,7 @@
    "kind": "thm",
    "title": "Averaging the recorded means over everyone's predictors gives the population mean",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "rme/independence-diagnostics#def-autoregressive-errors",
@@ -6209,7 +6229,7 @@
    "kind": "def",
    "title": "Exchangeable working correlation",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/marginal-models#def-gee",
@@ -6219,7 +6239,7 @@
    "kind": "def",
    "title": "Generalized estimating equations",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/marginal-models#def-marginal-model",
@@ -6239,7 +6259,7 @@
    "kind": "def",
    "title": "Working correlation",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/marginal-models#lem-averaged-logit-slope",
@@ -6262,6 +6282,16 @@
    "position": 2
   },
   {
+   "id": "rme/marginal-models#thm-averaged-toward-half",
+   "site": "rme",
+   "page": "marginal-models",
+   "div": "thm-averaged-toward-half",
+   "kind": "thm",
+   "title": "The averaged probability is closer to one half than the probability in a typical cluster",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "rme/marginal-models#thm-gee-mean-zero",
    "site": "rme",
    "page": "marginal-models",
@@ -6269,7 +6299,7 @@
    "kind": "thm",
    "title": "The generalized estimating equations have mean zero under any working correlation",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
@@ -6902,6 +6932,16 @@
    "position": 15
   },
   {
+   "id": "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "cor-marginal-or-closer",
+   "kind": "cor",
+   "title": "The marginal odds ratio is closer to 1 than a constant conditional odds ratio",
+   "external": false,
+   "position": 31
+  },
+  {
    "id": "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "site": "rme",
    "page": "odds-ratio-alternatives",
@@ -7158,6 +7198,16 @@
    "div": "thm-logistic-rr-reference-risk",
    "kind": "thm",
    "title": "In a logistic model, the risk ratio depends on the reference risk",
+   "external": false,
+   "position": 32
+  },
+  {
+   "id": "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "site": "rme",
+   "page": "odds-ratio-alternatives",
+   "div": "thm-marginal-or-covariance",
+   "kind": "thm",
+   "title": "A covariance is what separates the marginal odds ratio from a constant conditional one",
    "external": false,
    "position": 30
   },
@@ -9874,6 +9924,42 @@
    "rme/binary-outcome-associations#def-RRD"
   ],
   [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/binary-outcome-associations#def-RR"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/binary-outcome-link-functions#def-modified-poisson"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/binary-outcome-link-functions#thm-poisson-rr-variance"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/linear-model-diagnostics#def-resid-fitted"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/overdispersion-excess-zeros#def-sandwich-variance"
+  ],
+  [
+   "rme/binary-outcome-link-functions#cor-modified-poisson-variance",
+   "rme/overdispersion-excess-zeros#thm-robust-two-group"
+  ],
+  [
    "rme/binary-outcome-link-functions#def-additive-risk-model",
    "rme/Intro-to-GLMs#def-glm"
   ],
@@ -12558,6 +12644,22 @@
    "rme/linear-models-inference#thm-est-se-mean"
   ],
   [
+   "rme/incomplete-data#cor-cc-mean-bias-mar",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/incomplete-data#cor-cc-mean-bias-mar",
+   "rme/Intro-to-GLMs#def-predictors"
+  ],
+  [
+   "rme/incomplete-data#cor-cc-mean-bias-mar",
+   "rme/incomplete-data#def-complete-case"
+  ],
+  [
+   "rme/incomplete-data#cor-cc-mean-bias-mar",
+   "rme/incomplete-data#thm-cc-mean-bias"
+  ],
+  [
    "rme/incomplete-data#def-between-variance",
    "rme/incomplete-data#def-pooled-estimate"
   ],
@@ -14742,6 +14844,34 @@
    "rme/marginal-models#lem-averaged-logit-slope"
   ],
   [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/Intro-to-GLMs#def-outcome"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/binary-outcome-associations#def-logit-fn"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/binary-outcome-associations#thm-expit-expressions"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/intro-multilevel-models#def-random-effect"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/marginal-models#lem-averaged-logit-slope"
+  ],
+  [
+   "rme/marginal-models#thm-averaged-toward-half",
+   "rme/marginal-models#thm-averaged-odds-ratio"
+  ],
+  [
    "rme/marginal-models#thm-gee-mean-zero",
    "rme/Intro-to-GLMs#def-linear-predictor"
   ],
@@ -15406,6 +15536,30 @@
    "rme/odds-ratio-alternatives#thm-g-computation-consistency"
   ],
   [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/binary-outcome-associations#def-risk-epi"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#cor-marginal-or-closer",
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance"
+  ],
+  [
    "rme/odds-ratio-alternatives#cor-observed-equals-causal",
    "rme/Intro-to-GLMs#def-predictors"
   ],
@@ -15804,6 +15958,26 @@
   [
    "rme/odds-ratio-alternatives#thm-logistic-rr-reference-risk",
    "rme/logistic-regression#def-logistic-regression"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/binary-outcome-associations#def-OR"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#def-causal-marginal-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#def-cond-predicted-risk"
+  ],
+  [
+   "rme/odds-ratio-alternatives#thm-marginal-or-covariance",
+   "rme/odds-ratio-alternatives#thm-causal-marginal-risk"
   ],
   [
    "rme/odds-ratio-alternatives#thm-observed-marginal-risk",

@@ -16,7 +16,7 @@ Models for the average over a population of clusters
 
 Published
 
-Last modified: 2026-12-31: 0:20:12 (UTC)
+Last modified: 2026-12-31: 1:45:03 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -346,6 +346,104 @@ The [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of a 
 > Every [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Table 1.1](#tbl-averaged-odds-ratio) is negative, since the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) is highest in period 1. Comparing period 1 with each later period changes every sign, so [Theorem 1.1](#thm-averaged-odds-ratio) applies to that comparison. In every [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), the averaged logarithm is closer to zero than the logarithm for each herd, and the averaged [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) is closer to 1.
 >
 > The two sets of odds ratios answer different questions. A farmer who asks about one herd needs the odds ratio in each herd. A veterinary service that plans for the whole region needs the averaged odds ratio.
+
+> **NOTE:**
+>
+> **Theorem 1.2 (The averaged probability is closer to one half than the probability in a typical cluster)** In the setting of [Lemma 1.1](#lem-averaged-logit-slope), suppose that $-\alpha_j$ has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as $\alpha_j$. A [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean 0 has this property. In a typical cluster, the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect) is 0, and the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) is ${\operatorname{expit}\mathopen{}\left\{\eta\right\}\mathclose{}}$. If this probability is not one half, then the averaged probability $\bar{\pi}(\eta)$ is on the same side of one half, and it is closer to one half on the [logit scale](../chapters/binary-outcome-associations.llms.md#def-logit-fn):
+>
+> $$\mathopen{}\left|{\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}\right|\mathclose{} < \mathopen{}\left|\eta\right|\mathclose{} \tag{1.9}$$
+>
+> If the probability in a typical cluster is one half, then the averaged probability is one half too.
+
+> **NOTE:**
+>
+> *Proof*. **Part 1: a typical [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of one half.** The [linear component](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\eta$ is then 0. For every value $a$ of the [random effect](../chapters/intro-multilevel-models.llms.md#def-random-effect), changing its sign exchanges the probabilities of the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) and of its [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement):
+>
+> $$\begin{aligned}
+> 1 - {\operatorname{expit}\mathopen{}\left\{a\right\}\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> &= 1 - \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(expit of } a \text{)}
+> \\
+> &= \frac{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}} - \frac{{\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}
+> && \text{(common denominator)}
+> \\
+> &= \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{a\right\}\mathclose{}}}
+> && \text{(subtract)}
+> \\
+> &= {\operatorname{expit}\mathopen{}\left\{-a\right\}\mathclose{}}
+> && \text{(expit of } -a \text{)}
+> \end{aligned}
+> \tag{1.10}$$
+>
+> The first and last lines use [Theorem: The expit function has two equivalent expressions](../chapters/binary-outcome-associations.llms.md#thm-expit-expressions). The averaged probability at 0 is therefore one minus itself:
+>
+> $$\begin{aligned}
+> \bar{\pi}(0)
+> &= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}}
+> && \text{(the average)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{-\alpha_j\right\}\mathclose{}}\right]\mathclose{}}
+> && \text{(same distribution)}
+> \\
+> &= {\mathbb{E}\mathopen{}\left[1 - {\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(change the sign)}
+> \\
+> &= 1 - {\mathbb{E}\mathopen{}\left[{\operatorname{expit}\mathopen{}\left\{\alpha_j\right\}\mathclose{}}\right]\mathclose{}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(the mean is linear)}
+> \\
+> &= 1 - \bar{\pi}(0) % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
+> && \text{(the average)}
+> \end{aligned}
+> \tag{1.11}$$
+>
+> One half is the only number that equals one minus itself, so $\bar{\pi}(0) = 1/2$, and ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}} = 0$.
+>
+> **Part 2: a typical probability that is not one half.** Compare the linear components $\eta$ and 0 with [Theorem 1.1](#thm-averaged-odds-ratio):
+>
+> - **If** $\eta$ is positive: the [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}}$ is positive and less than $\eta- 0$. So ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}$ is positive and less than $\eta$.
+> - **If** $\eta$ is negative: the difference ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(0)\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}$ is positive and less than $0 - \eta$. So ${\operatorname{logit}\mathopen{}\left\{\bar{\pi}(\eta)\right\}\mathclose{}}$ is negative and greater than $\eta$.
+>
+> For either sign of $\eta$, the two [logits](../chapters/binary-outcome-associations.llms.md#def-logit-fn) have the same sign, which puts the two probabilities on the same side of one half, and [Equation 1.9](#eq-averaged-toward-half) holds.
+
+> **NOTE:**
+>
+> **Example 1.3 (Averaged and typical probabilities for the cattle data)**
+>
+> The [mixed model](../chapters/intro-multilevel-models.llms.md#def-mixed-model) from [Example: Contagious bovine pleuropneumonia](../chapters/intro-multilevel-models.llms.md#exm-cbpp) has [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [random effects](../chapters/intro-multilevel-models.llms.md#def-random-effect) with mean 0. [Table 1.2](#tbl-averaged-toward-half) compares the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) in a typical herd with the averaged probability, both from [Example 1.1](#exm-marginal-model).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > toward_half <- tibble::tibble(
+> >   period = 1:4,
+> >   typical = cbpp_typical |> unname(),
+> >   averaged = cbpp_average |> unname()
+> > ) |>
+> >   dplyr::mutate(
+> >     typical_logit = qlogis(typical),
+> >     averaged_logit = qlogis(averaged)
+> >   )
+> > stopifnot(toward_half$averaged > toward_half$typical)
+> > stopifnot(toward_half$averaged < 0.5)
+> > toward_half_columns <- c(
+> >   "Period", "Typical herd", "Averaged",
+> >   "Logit, typical herd", "Logit, averaged"
+> > )
+> > knitr::kable(toward_half, digits = 3, col.names = toward_half_columns)
+> > ```
+> >
+> > | Period | Typical herd | Averaged | Logit, typical herd | Logit, averaged |
+> > |-------:|-------------:|---------:|--------------------:|----------------:|
+> > |      1 |        0.198 |    0.216 |              -1.398 |          -1.288 |
+> > |      2 |        0.084 |    0.097 |              -2.390 |          -2.230 |
+> > |      3 |        0.074 |    0.086 |              -2.527 |          -2.361 |
+> > |      4 |        0.048 |    0.057 |              -2.978 |          -2.800 |
+> >
+> > Table 1.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a new [case](https://morrison-lab.github.io/sds/categorical-tests.html#def-case) by period, in a typical herd and averaged over herds, with their [logits](../chapters/binary-outcome-associations.llms.md#def-logit-fn).
+>
+> Every probability for a typical herd is less than one half. As [Theorem 1.2](#thm-averaged-toward-half) says, the averaged probability is larger in every period, and it is still less than one half.
 
 # 2 Working correlation
 
