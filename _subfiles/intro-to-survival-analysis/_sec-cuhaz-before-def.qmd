@@ -1,13 +1,14 @@
 
-Since $\haz(t) = \dif{}{t}\cb{-\log{\surv(t)}}$ (see @thm-h-logS), we also have:
+According to @thm-h-logS, $\haz(t) = \dif{}{t}\cb{-\logf{\survf{t}}}$.
+Integrating both sides gives the [survival function](#def-surv-fn) from the [hazard](#def-hazard):
 
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_cor-surv-int-haz.qmd >}}
 
----
+{{< slidebreak >}}
 
 ::: notes
-The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) in @eq-surv-int-haz is important enough to have its own name: **cumulative hazard**.
+The [integral](@mds:def-riemann-integral) in @eq-surv-int-haz is important enough to have its own name: [cumulative hazard](#def-cuhaz). <!-- check-forward-crossrefs: allow: this sentence introduces the definition that comes next -->
 :::
 

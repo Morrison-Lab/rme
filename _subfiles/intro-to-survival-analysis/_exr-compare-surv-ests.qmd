@@ -1,0 +1,4 @@
+:::{#exr-compare-surv-ests}
+How do we test the [null hypothesis](@sds:def-null-hypothesis) that two or more groups
+have the same time-to-event distribution?
+:::

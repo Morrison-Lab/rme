@@ -8,25 +8,25 @@ Suppose also that some people survive past time $t$.
 Then the [hazard](#def-hazard) at time $t$ is the [derivative](@mds:def-derivative)
 of minus the [logarithm](@mds:def-natural-log) of the [survival function](#def-surv-fn):
 
-$$\haz(t) = \dif{}{t}\cb{-\log{\surv(t)}}$$ {#eq-h-logS}
+$$\haz(t) = \dif{}{t}\cb{-\logf{\survf{t}}}$$ {#eq-h-logS}
 :::
 
----
+{{< slidebreak >}}
 
 ::::{.proof}
 $$
-\begin{aligned}
+\ba
 \haz(t)
-&= \frac{\pdf(t)}{\surv(t)}
+&= \frac{\pdf(t)}{\survf{t}}
 \\ &\quad \text{(hazard equals density over survival)}
-\\ &= \frac{-\surv'(t)}{\surv(t)}
+\\ &= \frac{-\surv'(t)}{\survf{t}}
 \\ &\quad \text{(the density is minus the derivative of survival)}
-\\ &= -\frac{\surv'(t)}{\surv(t)}
+\\ &= -\frac{\surv'(t)}{\survf{t}}
 \\ &\quad \text{(move the minus sign out)}
-\\ &= -\dif{}{t}\log{\surv(t)}
+\\ &= -\dif{}{t}\logf{\survf{t}}
 \\ &\quad \text{(chain rule for a logarithm, read backward)}
-\\ &= \dif{}{t}\cb{-\log{\surv(t)}}
+\\ &= \dif{}{t}\cb{-\logf{\survf{t}}}
 \\ &\quad \text{(move the minus sign in)}
-\end{aligned}
+\ea
 $$ {#eq-prf-h-logS}
 ::::

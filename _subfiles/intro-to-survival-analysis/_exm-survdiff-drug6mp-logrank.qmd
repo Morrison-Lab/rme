@@ -1,5 +1,5 @@
 
-We can also perform something like a [t-test](https://morrison-lab.github.io/sds/basic-statistical-methods.html#def-two-sample-t-test), where the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis)
+We can also perform something like a [t-test](@sds:def-two-sample-t-test), where the [null hypothesis](@sds:def-null-hypothesis)
 is that the curves are the same. @tbl-logrank-6mp shows the per-time
 $(d_{gi}, r_{gi})$ counts and the expected counts $e_{gi}$ from
 @eq-logrank-expected:
@@ -44,12 +44,12 @@ o_e <- data_v4 |>
 o_e
 
 ```
-Observed and expected event counts for the 6-MP data, for the log-rank
-test. Columns: `exit_time` is $t_i$;
-`n_at_risk_placebo`/`n_at_risk_6-MP` are $r_{gi}$;
-`n_events_placebo`/`n_events_6-MP` are $d_{gi}$;
-`n_at_risk`/`n_events` are pooled $r_i$, $d_i$;
-`marginal_hazard` is $\hat{\haz}_i = d_i / r_i$;
-`expected_*` are $e_{gi}$ from @eq-logrank-expected;
-`diff_*` are the per-time contributions $d_{gi} - e_{gi}$ to $O_g - E_g$.
+Observed and [expected](#def-logrank-expected) event [counts](@sds:def-count) for the 6-MP [data](@sds:def-data-set), for the [log-rank test](#def-logrank-test).
+Each row is one exit time $t_i$ (`exit_time`). <!-- check-term-links: allow: a row of a data set, not of a matrix -->
+In group $g$, `n_at_risk_*` is the [number at risk](#def-number-at-risk) $r_{gi}$, and `n_events_*` is the [number of events](@sds:def-count) $d_{gi}$.
+Over both groups, `n_at_risk` is $r_i$, `n_events` is $d_i$, and `marginal_hazard` is the pooled [hazard](#def-hazard) $\ehaz_i = d_i / r_i$.
+<!-- check-literal-math-letters: allow: e with two subscripts is the expected count, not Euler's number -->
+The [expected count](@sds:def-expected-count) $e_{gi}$ from @eq-logrank-expected is `expected_*`.
+<!-- check-literal-math-letters: allow: e with two subscripts is the expected count, not Euler's number -->
+The [difference](@mds:def-signed-difference) $d_{gi} - e_{gi}$ at each time, which adds to $O_g - E_g$, is `diff_*`.
 :::

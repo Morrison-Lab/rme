@@ -2,19 +2,19 @@
 #### The standard deviation is proportional to the mean in gamma regression
 
 If $\Outvar$ follows the [gamma regression model](#def-gamma-regression) with shape $\alpha$,
-then the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\Outvar$ is the mean divided by the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the shape:
+then the [standard deviation](@pds:def-sd) of $\Outvar$ is the mean divided by the [square root](@mds:def-square-root) of the shape:
 
 $$\SD{\Outvar \given \vX = \vx} = \frac{\mean(\vx)}{\sqrt{\alpha}}$$ {#eq-gamma-regression-sd}
 
-It is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the mean: $\SD{\Outvar \given \vX = \vx} \propto \mean(\vx)$. <!-- check-prose-symbols: allow: the same line gives the symbol -->
+It is [proportional](@mds:def-proportional) to the mean: $\SD{\Outvar \given \vX = \vx} \propto \mean(\vx)$. <!-- check-prose-symbols: allow: the same line gives the symbol -->
 
 :::
 
 ::: proof
 
-Let $\lambda \eqdef \alpha / \mean(\vx)$ be the [rate parameter](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @eq-gamma-regression.
-The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) is
-[its shape divided by the square of its rate](https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance):
+Let $\lambda \eqdef \alpha / \mean(\vx)$ be the [rate parameter](@pds:def-gamma) in @eq-gamma-regression.
+The [variance](@pds:def-variance) of a [gamma distribution](@pds:def-gamma) is
+[its shape divided by the square of its rate](@pds:cor-gamma-variance):
 
 $$
 \ba

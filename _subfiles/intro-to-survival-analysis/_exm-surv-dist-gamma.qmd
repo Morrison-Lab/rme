@@ -1,13 +1,14 @@
 :::{#exm-surv-dist-gamma}
 #### A gamma distribution has a hazard that levels off
 
-Suppose the time $T$, in years, has a [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape 2 and rate $c > 0$, <!-- check-term-links: allow: the rate is this distribution's second parameter -->
-so its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\pdf(t) = c^2 t \ef{-ct}$ for $t > 0$.
+Suppose the time $T$, in years, has a [gamma distribution](@pds:def-gamma) with shape 2 and rate $c > 0$, <!-- check-term-links: allow: the rate is this distribution's second parameter -->
+so its [density](@pds:def-pdf) is $\pdf(t) = c^2 t \ef{-ct}$ for $t > 0$.
 Its [survival function](#def-surv-fn) is:
 
 $$
 \ba
 \surv(t) &= \int_t^{\infty} c^2 u \ef{-cu} \, du
+\\ &\quad \text{(integrate the density from } t \text{ on)}
 \\ &= \sb{-cu \ef{-cu}}_{u=t}^{\infty} + \int_t^{\infty} c \ef{-cu} \, du
 \\ &\quad \text{(integrate by parts)}
 \\ &= ct \ef{-ct} + \int_t^{\infty} c \ef{-cu} \, du
@@ -15,7 +16,7 @@ $$
 \\ &= ct \ef{-ct} + \ef{-ct}
 \\ &\quad \text{(integrate the exponential)}
 \\ &= (1 + ct) \ef{-ct}
-\\ &\quad \text{(factor out $\ef{-ct}$)}
+\\ &\quad \text{(factor out } \ef{-ct} \text{)}
 \ea
 $$ {#eq-surv-dist-gamma-surv}
 
@@ -24,6 +25,7 @@ $$ {#eq-surv-dist-gamma-surv}
 $$
 \ba
 \haz(t) &= \frac{c^2 t \ef{-ct}}{(1 + ct) \ef{-ct}}
+\\ &\quad \text{(hazard equals density over survival)}
 \\ &= \frac{c^2 t}{1 + ct}
 \\ &\quad \text{(divide top and bottom by } \ef{-ct} \text{)}
 \ea
@@ -33,7 +35,7 @@ A [median](#def-median-survival) of 5 years needs $(1 + 5c) \ef{-5c} = 1/2$.
 This equation has no solution in closed form;
 R gives $c =$ `qgamma(0.5, shape = 2) / 5` $\approx 0.336$.
 As $t$ grows,
-the 1 in the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) matters less and less,
+the 1 in the [denominator](@mds:def-denominator) matters less and less,
 and the hazard levels off at $c^2 t / (ct) = c$,
 as @fig-surv-dist-gamma shows.
 
@@ -52,7 +54,7 @@ plot_surv_dist(
 )
 ```
 
-[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](https://morrison-lab.github.io/pds/distributions.html#def-gamma) in @exm-surv-dist-gamma, and of the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with the same [median](#def-median-survival).
+[Survival](#def-surv-fn) and [hazard](#def-hazard) of the [gamma distribution](@pds:def-gamma) in @exm-surv-dist-gamma, and of the [exponential distribution](@pds:def-exponential) with the same [median](#def-median-survival).
 The dotted line is the median, 5 years.
 
 ::::

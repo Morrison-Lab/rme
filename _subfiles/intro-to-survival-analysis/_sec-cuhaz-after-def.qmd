@@ -1,15 +1,15 @@
 
 As shown in the [section on Nelson-Aalen estimates](nonparametric-survival-analysis.qmd#sec-nelson-aalen),
-$\cuhaz(t)$ is tractable to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate),
+$\cuhaz(t)$ is tractable to [estimate](@sds:def-estimate),
 and we can then derive an estimate of the [hazard function](#def-hazard)
-using an approximate [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative)
+using an approximate [derivative](@mds:def-derivative)
 of the estimated cumulative hazard.
 
 {{< slidebreak >}}
 
 :::{#exm-exp-cumhaz}
 
-The cumulative hazard function for the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+The cumulative hazard function for the [exponential distribution](@pds:def-exponential)
 with [rate parameter](@mds:def-rate) $\rate$ is:
 
 $$
@@ -20,7 +20,7 @@ $$ {#eq-exp-cuhaz}
 
 :::
 
----
+{{< slidebreak >}}
 
 In @fig-cuhaz-exp, each line has a [slope](@mds:def-slope) equal to its [rate](@mds:def-rate).
 

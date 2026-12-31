@@ -3,7 +3,7 @@
 #### Empirical survival function and empirical CDF
 
 Without censoring,
-the empirical survival function equals one minus the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) $\ecdf(t)$ of the event times:
+the empirical survival function equals one minus the [empirical CDF](@sds:def-empirical-cdf) $\ecdf(t)$ of the event times:
 
 $$\esurv(t) = 1 - \ecdf(t)$$ {#eq-emp-surv-no-cens}
 

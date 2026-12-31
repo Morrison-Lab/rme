@@ -3,38 +3,15 @@
 
 {{< slidebreak >}}
 
-:::{#exr-compare-surv-ests}
-How do we test the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that two or more groups
-have the same time-to-event distribution?
-:::
+{{< include _subfiles/intro-to-survival-analysis/_exr-compare-surv-ests.qmd >}}
 
 {{< slidebreak >}}
 
-:::{#sol-compare-surv-ests}
-One option is the **log-rank test**,
-which compares the [Kaplan-Meier estimates](#def-KM-estimator) of the [survival functions](intro-to-survival-analysis.qmd#def-surv-fn) of
-those groups.
-:::
+{{< include _subfiles/intro-to-survival-analysis/_sol-compare-surv-ests.qmd >}}
 
 {{< slidebreak >}}
 
-::: notes
-Adapted from [@kleinbaum2012survival, Section IV, pp. 67--68]:
-
-- The log-rank test is a large-sample [chi-square](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) test.
-
-- The log-rank test uses a [test statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) that compares KM curves
-between groups across all survival times.
-
-- Like many other statistics used in chi-square tests,
-the log-rank statistic compares observed versus expected cell counts
-over categories of outcomes.
-
-- The categories for the log-rank statistic
-are defined by each of the ordered failure times for the entire set of
-data being analyzed.
-
-:::
+{{< include _subfiles/intro-to-survival-analysis/_notes-logrank-overview.qmd >}}
 
 ## Notation {#sec-logrank-notation}
 
