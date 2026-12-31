@@ -23,12 +23,14 @@ $$
 \\ &\quad \text{(add the two equal terms)}
 \\ &= 2 \paren{1 - \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
  - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
-\\ &\quad \text{(subtract from 0)}
+\\ &\quad \text{(0 minus a number is its negative)}
 \\ &= 2 \paren{\frac{1 + \ef{\regcoef}}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{1 + \ef{\regcoef}}}
  - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
 \\ &\quad \text{(write 1 with the shared denominator)}
-\\ &= \frac{2}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &= 2 \cd \frac{1}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
 \\ &\quad \text{(subtract the numerators)}
+\\ &= \frac{2}{1 + \ef{\regcoef}} - \frac{\ef{\regcoef}}{2 + \ef{\regcoef}}
+\\ &\quad \text{(multiply by 2)}
 \ea
 $$ {#eq-cox-four-score}
 
