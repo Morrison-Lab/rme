@@ -9,6 +9,7 @@ so the default method is UBRE.
 
 ```{r}
 #| label: gam-smoothness-selection-edf
+#| code-fold: show
 m_ml <- update(m, method = "ML")
 m_default <- update(m, method = "GCV.Cp")
 
