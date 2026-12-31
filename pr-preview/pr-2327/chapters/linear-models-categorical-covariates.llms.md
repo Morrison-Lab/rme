@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 20:57:24 (UTC)
+Last modified: 2026-12-31: 21:48:46 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -698,7 +698,175 @@ See [`?options`](https://rdrr.io/r/base/options.html) for more details.
 >
 > In [Table 1.10](#tbl-cell-means-ols), the coefficients and the sample means are equal. The model with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) in [Table 1.6](#tbl-hers-dm-factor) gives the same three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), as [Example 1.2](#exm-corner-point-parametrization) and [Example 1.3](#exm-cell-means-parametrization) show.
 
-There are more options; see Dobson and Barnett [\[1\]](#ref-dobson4e) §6.4.1 and the [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) [vignette](https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf) (Venables [\[4\]](#ref-venablescodingMatrices)).
+> **NOTE:**
+>
+> **Definition 1.3 (Sum-to-zero parametrization)**
+>
+> The **sum-to-zero parametrization** of a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $X$ with levels $1, \ldots, K$ is a [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), one [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) for each level, and the restriction that the $K$ level coefficients [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0 [\[1, pp. 43, 122\]](#ref-dobson4e):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}
+> = \beta_{0} + \beta_{k},
+> \quad \text{with} \quad
+> \sum_{j=1}^{K} \beta_{j} = 0
+> \tag{1.12}$$
+
+> **NOTE:**
+>
+> **Example 1.5 (Sum-to-zero parametrization of diabetes treatment)**
+>
+> We [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) the glucose model again with the [sum-to-zero parametrization](#def-sum-to-zero-parametrization):
+>
+> Show R code
+>
+> ``` downlit
+> sum_coding <- list(treatment = "contr.sum")
+> hers_dm_lm2_sum <- lm(
+>   glucose ~ treatment,
+>   data = hers_dm,
+>   contrasts = sum_coding
+> )
+> sum_coefs <- coef(hers_dm_lm2_sum)
+> sum_coefs
+> #> (Intercept)  treatment1  treatment2 
+> #>   154.35046   -15.36816     2.23144
+> ```
+>
+> R prints the [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of only two [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var): “none” is `treatment1`, and “pills” is `treatment2`. The three coefficients [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 0, so the coefficient of “insulin” is minus the sum of the other two:
+>
+> $$\hat{\beta}_{\text{insulin}}
+> = -\mathopen{}\left(\hat{\beta}_{\text{none}} + \hat{\beta}_{\text{pills}}\right)\mathclose{}
+> \tag{1.13}$$
+>
+> Show R code
+>
+> ``` downlit
+> coef_none <- sum_coefs[["treatment1"]]
+> coef_pills <- sum_coefs[["treatment2"]]
+> coef_insulin <- -(coef_none + coef_pills)
+> c(none = coef_none, pills = coef_pills, insulin = coef_insulin)
+> #>      none     pills   insulin 
+> #> -15.36816   2.23144  13.13672
+> ```
+
+> **NOTE:**
+>
+> **Theorem 1.2 (The intercept term in the sum-to-zero parametrization is the average of the level means)** Let $X$ be a [categorical predictor](https://morrison-lab.github.io/sds/data.html#def-categorical-var) with [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $1, \ldots, K$, in the [sum-to-zero parametrization](#def-sum-to-zero-parametrization). Let $\mu_k \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid X= k\right]\mathclose{}}}$ be the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) at level $k$.
+>
+> The [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) is the average of the $K$ level [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), with equal weights:
+>
+> $$\beta_{0} = \frac{1}{K}\sum_{k=1}^{K} \mu_k
+> \tag{1.14}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at the $K$ [levels](https://morrison-lab.github.io/sds/data.html#def-categorical-var):
+>
+> $$\begin{aligned}
+> \sum_{k=1}^{K} \mu_k
+> &= {\sum_{k=1}^{K} \mathopen{}\left(\beta_{0} + \beta_{k}\right)\mathclose{}}
+> && \text{(definition of the parametrization)}
+> \\
+> &= \sum_{k=1}^{K} \beta_{0} + \sum_{k=1}^{K} \beta_{k}
+> && \text{(split the sum)}
+> \\
+> &= K \beta_{0} + \sum_{k=1}^{K} \beta_{k}
+> && \text{(add } K \text{ copies of } \beta_{0} \text{)}
+> \\
+> &= K \beta_{0} + 0
+> && \text{(the level coefficients sum to 0)}
+> \\
+> &= K \beta_{0}
+> && \text{(add 0)}
+> \end{aligned}
+> \tag{1.15}$$
+>
+> Finally, we divide both sides by $K$.
+
+> **NOTE:**
+>
+> **Corollary 1.1 (A level coefficient in the sum-to-zero parametrization compares its level with the average of the level means)** Under the conditions of [Theorem 1.2](#thm-sum-to-zero-intercept), the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of [level](https://morrison-lab.github.io/sds/data.html#def-categorical-var) $k$ is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) at level $k$ minus the average of the $K$ level means:
+>
+> $$\beta_{k} = \mu_k - \frac{1}{K}\sum_{j=1}^{K} \mu_j
+> \tag{1.16}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \beta_{k}
+> &= \mu_k - \beta_{0}
+> && \text{(subtract } \beta_{0} \text{ from the definition)}
+> \\
+> &= \mu_k - \frac{1}{K}\sum_{j=1}^{K} \mu_j
+> && \text{(the intercept is the average)}
+> \end{aligned}
+> \tag{1.17}$$
+>
+> The second row uses [Theorem 1.2](#thm-sum-to-zero-intercept).
+
+> **NOTE:**
+>
+> **Example 1.6 (In HERS, the sum-to-zero intercept term is not the average glucose of all the women)**
+>
+> We compare the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) of the [sum-to-zero](#def-sum-to-zero-parametrization) [fit](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) with two [averages](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean):
+>
+> Show R code
+>
+> ``` downlit
+> level_means <- coef(hers_dm_lm2_no_int)
+> average_of_means <- mean(level_means)
+> sample_average <- mean(hers_dm$glucose)
+> c(
+>   intercept = sum_coefs[["(Intercept)"]],
+>   average_of_means = average_of_means,
+>   sample_average = sample_average
+> )
+> #>        intercept average_of_means   sample_average 
+> #>          154.350          154.350          155.213
+> ```
+>
+> As [Theorem 1.2](#thm-sum-to-zero-intercept) says, the intercept term is the average of the three [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation). It is not the average glucose of all the women, because the three groups have different sizes.
+>
+> [Corollary 1.1](#cor-sum-to-zero-coefficient) says that the [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of “insulin” is the estimated mean for insulin minus the average of the three means:
+>
+> Show R code
+>
+> ``` downlit
+> mean_insulin <- level_means[["treatmentinsulin"]]
+> c(
+>   coefficient = coef_insulin,
+>   difference = mean_insulin - average_of_means
+> )
+> #> coefficient  difference 
+> #>     13.1367     13.1367
+> ```
+>
+> The women who take insulin have an estimated mean glucose that is 13.1 mg/dL above the average of the three means.
+
+> **NOTE:**
+>
+> **Example 1.7 (Three parametrizations of diabetes treatment give the same estimated means)**
+>
+> Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) has the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) of the women with one [treatment](https://morrison-lab.github.io/pds/distributions.html#def-exposure) (“none”, “pills”, or “insulin”) in the [corner-point parametrization](#def-corner-point-parametrization):
+>
+> $$\underbrace{\begin{pmatrix}1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 0 & 1\end{pmatrix}}_{\mathbf{M}: \, 3 \times 3}
+> \tag{1.18}$$
+>
+> In the [cell means parametrization](#def-cell-means-parametrization), the corresponding matrix is the [identity matrix](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-identity-matrix). So multiplying the cell means [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) by $\mathbf{M}$ gives the corner-point design matrix. The matrix $\mathbf{M}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix), so the two fits have the same [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation), according to [Proposition: The estimated mean at each covariate pattern is the same after an invertible change of the covariates](../chapters/hers-linear-models.llms.md#prp-mean-invertible-change). This reasoning also applies to the [sum-to-zero parametrization](#def-sum-to-zero-parametrization), with a different invertible matrix.
+>
+> Show R code
+>
+> ``` downlit
+> treatment_groups <- dplyr::distinct(hers_dm, treatment) |>
+>   dplyr::arrange(treatment)
+> treatment_groups |>
+>   dplyr::mutate(
+>     corner_point = predict(hers_dm_lm2, treatment_groups),
+>     cell_means = predict(hers_dm_lm2_no_int, treatment_groups),
+>     sum_to_zero = predict(hers_dm_lm2_sum, treatment_groups)
+>   )
+> ```
+
+For more options, see Dobson and Barnett [\[1, pp. 121–124\]](#ref-dobson4e) and the [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) [vignette](https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf) (Venables [\[4\]](#ref-venablescodingMatrices)).
 
 # 2 Ordinal covariates
 
