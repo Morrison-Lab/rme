@@ -131,9 +131,10 @@ function markCollapseTogglesExpanded(collapseEl) {
   });
 }
 
+// Returns whether it opened anything.
 function expandCollapsedAncestors(target) {
   if (!target) {
-    return;
+    return false;
   }
 
   const collapsedAncestors = [];
@@ -155,6 +156,8 @@ function expandCollapsedAncestors(target) {
 
     markCollapseTogglesExpanded(collapseEl);
   });
+
+  return collapsedAncestors.length > 0;
 }
 
 // Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
@@ -170,6 +173,12 @@ function legacyCounterTarget(id) {
   return autoTargets[Number(match[1]) - 1] || null;
 }
 
+let revealTimer = null;
+
+// The browser already lands a link to a heading or to an open box, and the
+// site's own styles say where. So scroll only for an equation, or for a target
+// that the browser could not reach because it was inside a closed box.
+// Centering every target put a long section's heading far above the window.
 function revealEquationHashTarget() {
   if (!window.location.hash) {
     return;
@@ -191,10 +200,15 @@ function revealEquationHashTarget() {
     return;
   }
 
-  expandCollapsedAncestors(target);
+  const opened = expandCollapsedAncestors(target);
+  const isEquation = target.classList.contains("equation-anchor-target");
+  if (!opened && !isEquation) {
+    return;
+  }
 
-  window.setTimeout(function () {
-    target.scrollIntoView({ block: "center" });
+  window.clearTimeout(revealTimer);
+  revealTimer = window.setTimeout(function () {
+    target.scrollIntoView({ block: isEquation ? "center" : "start" });
   }, 400);
 }
 
@@ -214,6 +228,9 @@ function ensureEquationAnchorStyles() {
     .equation-anchor {
       position: absolute;
       left: calc(-1 * var(--equation-anchor-offset));
+      /* An older site stylesheet may set the right offset too,
+         which would stretch the link over the equation. */
+      right: auto;
       top: 50%;
       transform: translateY(-50%);
       text-decoration: none;
@@ -227,6 +244,28 @@ function ensureEquationAnchorStyles() {
       width: 0.9em;
       height: 0.9em;
       vertical-align: -0.125em;
+    }
+    /* In a default or minimal callout, the text starts too close to the
+       colored border for the icon.
+       So in every callout the icon is smaller,
+       and the equation is indented 0.45em to make room for it.
+       The !important rules override the inline style copied from Quarto's
+       heading anchors, and the longer selector overrides the position that
+       slide themes give every link. */
+    .callout .equation-anchor-target {
+      padding-left: 0.45em;
+    }
+    .callout .equation-anchor-target .equation-anchor {
+      position: absolute;
+      left: 0.3em;
+      right: auto;
+      transform: translate(-100%, -50%);
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .callout .equation-anchor-icon {
+      width: 0.7em;
+      height: 0.7em;
     }
   `;
   document.head.appendChild(style);
@@ -280,7 +319,11 @@ window.addEventListener("load", function () {
   alignEquationAnchorsWithDefault();
   revealEquationHashTarget();
 });
-window.addEventListener("hashchange", revealEquationHashTarget);
+window.addEventListener("hashchange", function () {
+  // A new link cancels the scroll still waiting for the last one.
+  window.clearTimeout(revealTimer);
+  revealEquationHashTarget();
+});
 </script>
 ]]
 end
@@ -350,6 +393,15 @@ function Pandoc(doc)
   end
 
   doc = wrap_unlabeled_equations(doc)
+
+  -- Slides keep the ids but get no icon. After a click on the icon, reveal.js
+  -- replaces the equation's address with the slide's, so a reader cannot copy
+  -- it from the address bar. Slide themes also put the icon on a line of its
+  -- own, which makes slides taller.
+  if quarto.doc.is_format("revealjs") then
+    return doc
+  end
+
   table.insert(doc.blocks, pandoc.RawBlock("html", anchor_script()))
   return doc
 end
