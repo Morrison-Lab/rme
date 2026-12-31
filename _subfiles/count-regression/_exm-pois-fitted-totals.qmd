@@ -1,6 +1,8 @@
 :::{#exm-pois-fitted-totals}
 #### Fitted totals for automobile insurance claims
 
+<!-- no-figure: the example compares pairs of totals, which the R output prints -->
+
 The `Insurance` data distributed with the `MASS` R package [@venables2002modern]
 count the automobile insurance claims (`Claims`)
 among the policyholders (`Holders`)
@@ -30,11 +32,10 @@ cbind(
 )
 ```
 
-As @thm-pois-fitted-totals guarantees,
-the fitted claim counts add up to the 3151 observed claims,
-and they also reproduce the observed total in each district and in each age group,
-because each non-reference group has an indicator variable in the model,
-and each reference group's total is the overall total minus the other groups' totals.
+As @cor-pois-fitted-group-totals guarantees,
+the [fitted](#def-fitted-value) claim counts add up to the `r sum(ins$Claims)` [observed](@pds:def-realization) claims,
+and they also reproduce the observed [total](@mds:def-summation) in each district and in each age group.
+@rem-pois-fitted-group-totals explains why each of these groups qualifies.
 The fitted counts do not match the individual rows, though:
 
 ```{r}
@@ -47,5 +48,5 @@ head(cbind(ins[c("District", "Age")], observed = ins$Claims,
 The first four rows have 38, 35, 20, and 156 observed claims,
 but fitted counts of about 38.4, 44.0, 35.6, and 196.9:
 the model has no indicator for each row,
-so @thm-pois-fitted-totals says nothing about individual rows.
+so @cor-pois-fitted-group-totals says nothing about individual rows.
 :::

@@ -2,7 +2,7 @@
 Let $\mean_\iobs \eqdef t_\iobs \expf{\lincomp(\vx_\iobs)}$
 be the [mean](@pds:def-expectation) of [observation](@sds:def-observation) $\iobs$.
 Each $\outvar_\iobs$ has a [Poisson distribution](@pds:def-poisson) with mean $\mean_\iobs$,
-so the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) is
+so the [log-likelihood](@sds:def-loglik) is
 
 $$
 \ba
@@ -11,7 +11,7 @@ $$
 \\ &\quad \text{(independence; Poisson PMF)} \\
 &= \sumin \paren{\outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
 \\ &\quad \text{(log of a product and quotient)} \\
-&= \sumin \paren{\outvar_\iobs \paren{\logf{t_\iobs} + \sum_{k=0}^p \predvar_{\iobs k} \b_k} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
+&= \sumin \paren{\outvar_\iobs \paren{\logf{t_\iobs} + \sumfrom{k}{0}{p} \predvar_{\iobs k} \b_k} - \mean_\iobs - \logf{\factorial{\outvar_\iobs}}}
 \\ &\quad \text{(substitute } \logf{\mean_\iobs} \text{)}
 \ea
 $$ {#eq-prf-fitted-totals-llik}
@@ -32,7 +32,7 @@ $$
 $$ {#eq-prf-fitted-totals-score}
 
 The maximum likelihood estimate $\evb$ maximizes $\llik$ over all of $\reals^{p+1}$,
-so it solves the [score equations](https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation)
+so it solves the [score equations](@sds:def-score-equation)
 $\deriv{\b_j} \llik(\evb) = 0$ for every $j$.
 At $\vb = \evb$, each $\mean_\iobs$ equals $\emean_\iobs$, so:
 
@@ -46,11 +46,4 @@ $$
 && \text{(add } \textstyle\sumin \predvar_{\iobs j} \, \emean_\iobs \text{ to both sides)}
 \ea
 $$ {#eq-prf-fitted-totals-solve}
-
-For $j = 0$, every $\predvar_{\iobs 0} = 1$,
-so @eq-prf-fitted-totals-solve says
-that the [fitted](@sds:def-fitted-model) [counts](@sds:def-count) and the observed counts have the same [total](@mds:def-summation).
-If $\predvar_j$ is a group [indicator](@sds:def-indicator-variable),
-the terms with $\predvar_{\iobs j} = 0$ vanish from both sides,
-and the terms with $\predvar_{\iobs j} = 1$ are exactly the group's observations.
 :::
