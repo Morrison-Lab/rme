@@ -1,5 +1,5 @@
 A [Bayesian](@sds:def-bayesian-paradigm) [logistic regression](#def-logistic-regression) adds a [prior](@sds:def-prior) for its [coefficients](@lads:def-lincom-coefficient)
-and draws them from their [posterior](@sds:def-posterior) [@dobson4e, chap. 14, p. 318].
+and draws them from their [posterior](@sds:def-posterior) [@dobson4e, {in Chapter 14, p. 318}].
 The analysis has two advantages:
 
 - A [credible interval](@sds:def-credible-interval) comes straight from the [quantiles](@pds:def-quantile-function) of the draws, with no large-sample approximation.

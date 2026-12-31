@@ -1,5 +1,5 @@
 A [random-effects model](#def-one-way-re) already treats the group effects as [random variables](@pds:def-random-variable).
 A [Bayesian](@sds:def-bayesian-paradigm) analysis also puts [priors](@sds:def-prior) on the overall mean and on the [variance components](#def-variance-components).
-JAGS then draws all of these unknowns together with the group effects [@dobson4e, chap. 14, p. 329].
+JAGS then draws all of these unknowns together with the group effects [@dobson4e, {in Chapter 14, p. 329}].
 So the uncertainty about the variance components carries over to the [estimate](@sds:def-estimate) for every group.
 Such a model is an example of a [hierarchical model](@sds:def-hierarchical-model).
