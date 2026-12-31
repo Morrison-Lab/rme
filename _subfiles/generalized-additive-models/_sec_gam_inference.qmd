@@ -85,7 +85,8 @@ They have the property:
 
 {{< slidebreak >}}
 
-For routine plotting and reporting in epidemiology, these bands are the right thing to display.
+We recommend these bands for routine plots,
+with a caption saying that the 95% coverage is an average over $\predvar$.
 If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: `gratia::smooth_samples()` (gratia >= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via `mgcv::rmvn()` with the fitted `Vp`).
 See [@wood2017generalized, §6.10] for the underlying theory.
 Note that `simulate(m_gam)` is a *different* tool ---
@@ -98,13 +99,19 @@ Two GAMs can be compared in the usual ways:
 
 - **AIC**: `AIC(m1, m2)`.
   Lower is better.
-  `mgcv` reports the AIC with an effective-degrees-of-freedom correction that's appropriate for the penalized fit.
+  The [AIC](@sds:def-aic) penalty uses the [effective degrees of freedom](#def-effective-degrees-of-freedom) of each model.
+  This penalty ignores that the [smoothing parameters](@sds:def-tuning-parameter) were [estimated](@sds:def-estimate),
+  so the AIC selects the [larger model](@sds:def-nested-regression-models) too often.
+  `mgcv` corrects the penalty when the models are [fitted](@sds:def-fitted-model) by [REML](@lds:def-reml) or ML,
+  but not when they are fitted by [GCV](@lds:def-gcv) [@wood2026mgcv, `logLik.gam`].
 - **Likelihood-ratio test**: `anova(m1, m2, test = "Chisq")`.
-  Same caveat as the smooth-term p-values --- the smoothing parameter was data-chosen, so the LRT is approximate.
-  Use with the same care.
-- **`gratia::compare_smooths()`** (from the companion `gratia`
-  package) --- a more comprehensive comparison framework, including
-  visual overlays of smooths and difference plots.
+  The [p-value](@sds:def-p-value) is only approximate,
+  and in [simulations](@sds:def-simulation-study) it is usually slightly too low [@wood2026mgcv, `anova.gam`].
+- **Plots of the smooths**: `gratia::compare_smooths(m1, m2)`
+  evaluates the same smooth in both models,
+  and `gratia::draw()` plots the two curves together.
+  These plots show where the two models disagree,
+  which neither the AIC nor the p-value does.
 
 ## When to prefer a GLM over a GAM
 
@@ -113,11 +120,18 @@ drawbacks:
 
 - **Communication.**
   A linear effect is easier to describe in a table of coefficients than a curve.
-- **Power.**
-  With small $n$ and a smooth that's truly linear, the GAM wastes degrees of freedom on penalty selection.
-  The EDF will drop toward 1, but the inference loses a little efficiency.
-- **Reporting standards.**
-  Some epidemiology journals still require linear or quadratic exposure terms.
+- **Accuracy.**
+  When the true curve is a straight line,
+  the EDF is often close to 1,
+  but in some [samples](@sds:def-sample) the smooth bends to follow the [noise](@sds:def-noise).
+  Its [fitted values](#def-fitted-value) are then farther from the true [means](@pds:def-expectation) than those of a GLM,
+  as @exm-cost-of-smooth shows.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-cost-of-smooth.qmd >}}
+
+{{< slidebreak >}}
 
 A reasonable workflow:
 
