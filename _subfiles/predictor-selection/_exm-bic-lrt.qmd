@@ -30,7 +30,7 @@ $$
 \\ &\approx \expf{-2 \logf{100} / 2}
 \\ &\quad \text{(exponential survival function)}
 \\ &= \expf{-\logf{100}}
-\\ &\quad \text{(cancel the 2s)}
+\\ &\quad \text{(} 2 / 2 = 1 \text{)}
 \\ &= \frac{1}{\expf{\logf{100}}}
 \\ &\quad \text{(negative exponent)}
 \\ &= \frac{1}{100}

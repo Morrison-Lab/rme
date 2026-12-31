@@ -38,7 +38,7 @@ $$
 && \text{(distribute)}
 \\
 &= \ef{-\rate t}
-&& \text{(cancel } \rate s \text{)}
+&& \text{(} {-\rate s} + \rate s = 0 \text{)}
 \\
 &= \surv(t)
 && \text{(exponential survival function)}

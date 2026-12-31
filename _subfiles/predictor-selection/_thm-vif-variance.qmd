@@ -80,7 +80,7 @@ $$
 \\
 &= \frac{\ss \sumin u_{ij}^2}{\paren{\sumin u_{ij}^2}^2} && \text{(constant variance)}
 \\
-&= \frac{\ss}{\sumin u_{ij}^2} && \text{(cancel)}
+&= \frac{\ss}{\sumin u_{ij}^2} && \text{(divide by } \textstyle\sumin u_{ij}^2 \text{)}
 \\
 &= \frac{\ss}{S_j (1 - R_j^2)} && \text{(definition of $R_j^2$)}
 \\

@@ -16,7 +16,7 @@ $$
 && \text{(substitute)}
 \\
 &= \sqf{\frac{t}{10}}
-&& \text{(cancel 4)}
+&& \text{(divide top and bottom by 4)}
 \ea
 $$ {#eq-exm-aft-cuhaz}
 
