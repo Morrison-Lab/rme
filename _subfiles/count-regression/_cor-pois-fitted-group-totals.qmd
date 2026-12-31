@@ -1,0 +1,56 @@
+:::{#cor-pois-fitted-group-totals}
+#### Poisson regression reproduces the observed totals of groups
+
+Under the conditions of @thm-pois-fitted-totals,
+let $d_\iobs$ be the [indicator variable](@sds:def-indicator-variable) of a group of [observations](@sds:def-observation).
+Suppose there are [real numbers](@mcs:def-real-numbers) $a_0, a_1, \lds, a_p$
+for which every observation $\iobs$ satisfies:
+
+$$
+d_\iobs = \sumfrom{j}{0}{p} a_j \predvar_{\iobs j}
+$$ {#eq-pois-group-indicator}
+
+Then the [fitted](#def-fitted-value) [event](#def-outcome-event) [counts](@sds:def-count) in the group
+add up to the group's [observed](@pds:def-realization) event count:
+
+$$
+\sumover{\iobs:\, d_\iobs = 1} \outvar_\iobs
+= \sumover{\iobs:\, d_\iobs = 1} \emean_\iobs
+$$ {#eq-pois-fitted-group-totals}
+
+:::
+
+::: proof
+
+First, we show that
+the [observed](@pds:def-realization) [total](@mds:def-summation) of the group is a [linear combination](@lads:def-linear-combination)
+of the totals in @thm-pois-fitted-totals:
+
+$$
+\ba
+\sumover{\iobs:\, d_\iobs = 1} \outvar_\iobs
+&= \sumin d_\iobs \outvar_\iobs
+\\ &\quad \text{(} d_\iobs \text{ is 1 in the group and 0 outside it)} \\
+&= \sumin \paren{\sumfrom{j}{0}{p} a_j \predvar_{\iobs j}} \outvar_\iobs
+\\ &\quad \text{(substitute the assumed form of } d_\iobs \text{)} \\
+&= \sumin \sumfrom{j}{0}{p} a_j \predvar_{\iobs j} \outvar_\iobs
+\\ &\quad \text{(distribute } \outvar_\iobs \text{ over the inner sum)} \\
+&= \sumfrom{j}{0}{p} \sumin a_j \predvar_{\iobs j} \outvar_\iobs
+\\ &\quad \text{(change the order of the two finite sums)} \\
+&= \sumfrom{j}{0}{p} a_j \sumin \predvar_{\iobs j} \outvar_\iobs
+\\ &\quad \text{(factor } a_j \text{ out of the inner sum)}
+\ea
+$$ {#eq-prf-fitted-group-observed}
+
+Next, we put $\emean_\iobs$ in place of $\outvar_\iobs$ in @eq-prf-fitted-group-observed:
+
+$$
+\sumover{\iobs:\, d_\iobs = 1} \emean_\iobs
+= \sumfrom{j}{0}{p} a_j \sumin \predvar_{\iobs j} \emean_\iobs
+$$ {#eq-prf-fitted-group-fitted}
+
+According to @thm-pois-fitted-totals,
+the inner [sums](@mds:def-summation) of @eq-prf-fitted-group-observed and @eq-prf-fitted-group-fitted are equal for every $j$.
+Therefore, the two totals of the group are equal.
+
+:::

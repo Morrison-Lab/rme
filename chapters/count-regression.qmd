@@ -96,6 +96,14 @@ rather than the [maximum likelihood estimation](@sds:def-mle) used in this chapt
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_cor-pois-fitted-group-totals.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/count-regression/_rem-pois-fitted-group-totals.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_exm-pois-fitted-totals.qmd >}}
 
 {{< slidebreak >}}
