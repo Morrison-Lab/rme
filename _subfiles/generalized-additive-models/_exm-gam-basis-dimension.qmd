@@ -4,7 +4,7 @@
 
 A study measured the acceleration of a dummy's head <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
 in a simulated motorcycle crash [@wood2017generalized, p. 383].
-The `MASS` package has its [data](@sds:def-data-set) [@venables2002modern].
+Its measurements are the `mcycle` [data](@sds:def-data-set) in the `MASS` package [@venables2002modern].
 We fit one smooth of time with three values of `k`,
 and run the basis-dimension check on each fit:
 

@@ -14,6 +14,7 @@ m_bp_select <- update(m_bp, select = TRUE)
 
 bp_fits <- list("select = FALSE" = m_bp, "select = TRUE" = m_bp_select)
 five_edfs <- numeric(5)
+# smooth_edf() is defined in the example that compares REML, ML, and GCV.Cp
 bp_edf <- vapply(bp_fits, smooth_edf, five_edfs)
 round(bp_edf, 2)
 stopifnot(
