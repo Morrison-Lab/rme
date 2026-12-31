@@ -1,0 +1,19 @@
+:::{#def-working-covariance}
+#### Working covariance matrix
+
+Let cluster $i$ have $\groupsize{i}$ [outcomes](#def-outcome) with [working correlation](#def-working-correlation) [matrix](@lads:def-matrix) $\matr{R}_i$.
+Let $\matr{S}_i$ be the [diagonal matrix](@lads:def-diagonal-matrix) of the [standard deviations](@pds:def-sd)
+that the outcomes' [GLM](#def-glm) family gives.
+The **working covariance matrix** $\matr{V}_i$ of the cluster is the [covariance matrix](@pds:def-cov-vec-x)
+that has these standard deviations and this [correlation](@pds:def-correlation):
+
+$$
+\underbrace{\matr{V}_i}_{\groupsize{i} \times \groupsize{i}}
+\eqdef
+\underbrace{\matr{S}_i}_{\groupsize{i} \times \groupsize{i}}
+\underbrace{\matr{R}_i}_{\groupsize{i} \times \groupsize{i}}
+\underbrace{\matr{S}_i}_{\groupsize{i} \times \groupsize{i}}
+$$ {#eq-working-covariance}
+
+[@dobson4e, p. 258].
+:::
