@@ -9,14 +9,14 @@ For explanatory models,
 variable inclusion should not rely on automated algorithms alone.
 Directed acyclic graphs (DAGs)
 can help us encode substantive assumptions
-about which variables are [confounders](causal-inference.qmd#def-confounder),
-[mediators](causal-inference.qmd#def-mediator),
-or [colliders](causal-inference.qmd#def-collider).
+about which variables are [confounders](#def-confounder), <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+[mediators](#def-mediator), <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
+or [colliders](#def-collider). <!-- check-forward-crossrefs: allow: points ahead to the page on causal inference -->
 
 In a Dobson-style workflow,
 we use the DAG first
 to decide a defensible adjustment set,
-then compare candidate [regression models](Intro-to-GLMs.qmd#def-regression-model)
+then compare candidate [regression models](#def-regression-model)
 within that set using predictive or likelihood-based criteria.
 This approach keeps model selection aligned with study design,
 rather than only with numerical fit.
@@ -26,7 +26,7 @@ the DAG encodes hypothesized time ordering
 and causal pathways.
 This structure helps us decide
 which variables belong in the candidate model set
-before we run [stepwise](automated-predictor-selection.qmd#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+before we run [stepwise](#sec-pred-sel-stepwise), <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 subset,
 or penalized selection methods.
 The key point
@@ -42,15 +42,23 @@ or induces collider bias
 
 ## Mean squared error
 
-We might want to minimize the **[population mean squared error (pMSE)](https://morrison-lab.github.io/sds/estimation.html#def-mse)**,
-$\E{(y-\hat y)^2}$,
+We might want to [minimize](@mds:def-minimum) the [expected squared prediction error](@sds:def-epe)
 for new observations
 that weren't in our data set when we fit the model.
+This quantity is also called the [population mean squared error (pMSE)](@sds:def-mse) of the [predictions](@pds:def-prediction):
 
-Unfortunately,
-$$\frac{1}{n}\sum_{i=1}^n (y_i-\hat y_i)^2$$
-gives a biased estimate of $\E{(y-\hat y)^2}$ for new data.
-If we want an [unbiased](https://morrison-lab.github.io/sds/estimation.html#def-unbiased) estimate,
+$$
+\pMSEt = \E{\sqf{\Outvar - \eoutvar}}
+$$ {#eq-pmse-new-observation}
+
+We could average the [squared errors](@lds:def-squared-prediction-error) over the $\nobs$ [observations](@sds:def-observation) that we used to fit the model:
+
+$$
+\avgto{i}{\nobs} \sqf{\outvari - \eoutvar_i}
+$$ {#eq-in-sample-mse}
+
+Unfortunately, @eq-in-sample-mse gives a [biased](@sds:def-bias) [estimate](@sds:def-estimate) of @eq-pmse-new-observation.
+If we want an [unbiased](@sds:def-unbiased) estimate,
 we will have to be clever.
 
 This optimism in sample fit is one reason that [$R^2$](@sds:def-r-squared) is not enough for model selection.
@@ -77,32 +85,42 @@ So selecting a model by maximizing $R^2$ alone can lead to [overfitting](@lds:de
 {{< slidebreak >}}
 
 With a training/test split,
-we estimate coefficients in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)
-and compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error) in held-out data.
-The root mean squared error in the held-out data is the **[sample root mean squared error (sRMSE)](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse)**:
+we estimate coefficients in the [training data](@sds:def-training-set)
+and compute [prediction errors](@pds:def-prediction-error) in [held-out data](@sds:def-held-out-set).
+
+First, we [estimate](@sds:def-estimate) the [coefficients](#def-linear-predictor)
+from the [design matrix](@sds:def-design-matrix) $\mX_{\text{train}}$
+and the [outcome vector](@sds:def-outcome-vector) $\vy_{\text{train}}$ of the [training set](@sds:def-training-set):
 
 $$
-\hat\b_{\text{train}} =
-(\tp{X_{\text{train}}}X_{\text{train}})^{-1}
-\tp{X_{\text{train}}}y_{\text{train}}
-$$
+\evb_{\text{train}} =
+\inv{\stprod{\mX_{\text{train}}}}
+\tprod{\mX_{\text{train}}}{\vy_{\text{train}}}
+$$ {#eq-train-coef}
+
+Next, we find the [prediction error](@pds:def-prediction-error) $\resid_i$ of each [observation](@sds:def-observation) $i$ in the [test set](@sds:def-test-set),
+which has [outcome](#def-outcome) $\outvari$ and [predictors](#def-predictors) $\predvar_{i1}, \ldots, \predvar_{ip}$:
 
 $$
-\hat e_{i,\text{test}} =
-y_{\text{test},i} -
-\cb{
-\hat\b_{0,\text{train}} +
-\sum_{j=1}^p \hat\b_{j,\text{train}}x_{\text{test},ij}
-},
-\quad i \in \text{test set}
-$$
+\resid_i =
+\outvari -
+\paren{
+\eb_{0,\text{train}} +
+\sumto{j}{p} \eb_{j,\text{train}} \predvar_{ij}
+}
+$$ {#eq-test-prediction-error}
+
+Finally, we combine the [prediction errors](@pds:def-prediction-error) of the $\nobs_{\text{test}}$ observations in the [test set](@sds:def-test-set).
+Their [sample root mean squared error (sRMSE)](@sds:def-prediction-rmse) is:
 
 $$
 \sRMSEt = \sqrt{
-\frac{1}{n_{\text{test}}}
-\sum_{i \in \text{test set}} (\hat e_{i,\text{test}})^2
+\frac{1}{\nobs_{\text{test}}}
+\sumover{i \in \testidx} \resid_i^2
 }
-$$
+$$ {#eq-test-srmse}
+
+Here $\testidx$ is the [set](@mcs:def-set) of indices of the observations in the test set.
 
 ## Train/validation/test splits
 
@@ -110,15 +128,15 @@ In many applications,
 we split the data into
 training,
 validation,
-and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set).
+and [test sets](@sds:def-test-set).
 This validation approach extends the basic train/test split
 by separating model tuning
 from final model assessment.
 This framework follows
 [@james2021islr2e, pp. 198-201].
 
-- Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
-- Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models,
+- Use the **[training set](@sds:def-training-set)** to estimate model parameters.
+- Use the **[validation set](@sds:def-validation-set)** to compare candidate models,
   choose transformations,
   or tune hyperparameters.
 - Use the **test set** once at the end
@@ -128,25 +146,25 @@ Keeping the test set untouched during model building
 helps avoid optimistic bias
 from repeatedly trying many models.
 If data are limited,
-[$k$-fold cross-validation](predictor-selection.qmd#def-kfold)
+[$k$-fold cross-validation](@sds:def-kfold)
 can replace a single validation split
 for more stable tuning.
 
 {{< include _subfiles/Linear-models-overview/_notes-train-validation-test-split.qmd >}}
 
----
+{{< slidebreak >}}
 
 ## Cross-validation
 
 Rather than one arbitrary split,
-[$k$-fold cross-validation](predictor-selection.qmd#def-kfold) repeatedly partitions the data into training and test folds.
-For each split we compute [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
+[$k$-fold cross-validation](@sds:def-kfold) repeatedly partitions the data into training and test folds.
+For each split we compute [prediction error](@pds:def-prediction-error),
 then summarize errors across folds and replications.
 The preferred model has lower prediction error,
 with simpler models favored when errors are similar.
 
 When the number of candidate explanatory variables is small,
-we can compare all possible subsets ($2^p$ models)
+we can compare all $2^p$ possible [subsets](@mcs:def-subset)
 using the same cross-validation metric.
 
 ```{r}
@@ -192,9 +210,9 @@ and gives one [root mean squared error](@sds:def-prediction-rmse) for each model
 
 {{< include _subfiles/Linear-models-overview/_fig-cv-carbohydrate.qmd >}}
 
----
+{{< slidebreak >}}
 
-### comparing metrics
+## Comparing metrics
 
 ```{r}
 compare_results <- tribble(
@@ -216,34 +234,38 @@ compare_results <- tribble(
 compare_results
 ```
 
----
+In this table, `train_sRMSE` is the [residual standard error](@lds:def-residual-standard-error).
+It divides the [residual sum of squares](@sds:def-rss) by $\nobs$ minus the [number](@sds:def-count) of [coefficients](#def-linear-predictor),
+not by $\nobs$.
+
+{{< slidebreak >}}
 
 ```{r}
 anova(full_model, reduced_model)
 ```
 
----
+{{< slidebreak >}}
 
 ## Automated selection
 
 ### Best subset selection
 
-When the number of candidate [predictors](Intro-to-GLMs.qmd#def-predictors) is modest,
+When the number of candidate [predictors](#def-predictors) is modest,
 we can use **best subset selection**.
 For each model size $k = 0, 1, \ldots, p$,
 we fit all $\binom{p}{k}$ models
 and keep the best model of size $k$
-(e.g., by lowest RSS in the [training data](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)).
+(e.g., by lowest RSS in the [training data](@sds:def-training-set)).
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes,
 using criteria such as
-cross-validated [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error),
+cross-validated [prediction error](@pds:def-prediction-error),
 $C_p$,
-[AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC,
+[AIC](@sds:def-aic)/BIC,
 or adjusted $R^2$.
 In that sense,
 best subset selection is more exhaustive
-than one-path methods like forward or backward [stepwise selection](automated-predictor-selection.qmd#sec-pred-sel-stepwise). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+than one-path methods like forward or backward [stepwise selection](#sec-pred-sel-stepwise). <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-2.qmd >}}
 
@@ -264,11 +286,11 @@ hers_best_subset$metrics |>
   dplyr::slice_head(n = 5)
 ```
 
----
+{{< slidebreak >}}
 
 ### Stepwise regression
 
-[Stepwise](automated-predictor-selection.qmd#sec-pred-sel-stepwise) methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+[Stepwise](#sec-pred-sel-stepwise) methods are another common approach. <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 Forward selection adds variables one at a time.
 Backward selection starts with the full model
 and removes variables sequentially.
@@ -280,72 +302,81 @@ Both approaches can select different models from the same data.
 olsrr::ols_step_both_aic(full_model)
 ```
 
----
+{{< slidebreak >}}
 
 ### Lasso
 
-[Lasso](automated-predictor-selection.qmd#sec-pred-sel-lasso) is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
+[Lasso](#sec-pred-sel-lasso) is a penalized regression method <!-- check-forward-crossrefs: allow: points ahead to the page on automated selection -->
 that shrinks coefficient estimates toward zero.
-It adds an $L_1$ penalty term
+It adds an $\lpnorm{1}$ penalty term
 to the objective function,
 creating a trade-off between model fit and parsimony.
 The intercept is not penalized.
 
-As the tuning parameter $\lambda$ increases,
+As the [tuning parameter](@sds:def-tuning-parameter) $\regpar$ increases,
 more coefficients are shrunken strongly,
 and some become exactly zero.
 So lasso both regularizes the model
 and performs variable selection.
 In practice,
-$\lambda$ is usually chosen by [cross-validation](predictor-selection.qmd#sec-pred-sel-cv)
-to minimize [prediction error](https://morrison-lab.github.io/sds/prediction.html#def-prediction-error).
+$\regpar$ is usually chosen by [cross-validation](@sds:def-kfold)
+to minimize [prediction error](@pds:def-prediction-error).
 
-For [Gaussian linear models](Linear-models-overview.qmd#def-lm-general-form),
-the penalized least-squares forms are:
-
-$$
-\hat\b^{\text{lasso}} =
-\arg\min_{\b_0,\ldots,\b_p}
-\cb{
-\sum_{i=1}^n
-\cb{
-y_i - \b_0 - \sum_{j=1}^p \b_j x_{ij}
-}^2
-+
-\lambda \sum_{j=1}^p |\b_j|
-}
-$$
+For [Gaussian linear models](#def-lm-general-form),
+each penalized method minimizes the [residual sum of squares](@sds:def-rss) plus its own penalty.
+Let $\vb$ hold the [intercept term](@mds:def-intercept-term) $\regcoef_0$
+and the $p$ [slopes](@sds:def-slr-slope) $\regcoef_1, \ldots, \regcoef_p$.
+The [residual sum of squares](@sds:def-rss) at $\vb$ is:
 
 $$
-\hat\b^{\text{ridge}} =
-\arg\min_{\b_0,\ldots,\b_p}
-\cb{
-\sum_{i=1}^n
-\cb{
-y_i - \b_0 - \sum_{j=1}^p \b_j x_{ij}
-}^2
-+
-\lambda \sum_{j=1}^p \b_j^2
+\RSS\paren{\vb} =
+\sumin
+\sqf{
+\outvari - \regcoef_0 - \sumto{j}{p} \regcoef_j \predvar_{ij}
 }
-$$
+$$ {#eq-lm-penalized-rss-part}
+
+The lasso penalizes the [absolute values](@mds:def-absolute-value) of the slopes:
 
 $$
-\hat\b^{\text{elastic-net}} =
-\arg\min_{\b_0,\ldots,\b_p}
+\evb^{\text{lasso}} =
+\argmin_{\vb}
 \cb{
-\sum_{i=1}^n
-\cb{
-y_i - \b_0 - \sum_{j=1}^p \b_j x_{ij}
-}^2
+\RSS\paren{\vb}
 +
-\lambda
-\cb{
-\a \sum_{j=1}^p |\b_j|
-+
-\frac{1-\a}{2}\sum_{j=1}^p \b_j^2
+\regpar \sumto{j}{p} \abs{\regcoef_j}
 }
-}
+$$ {#eq-lm-lasso}
+
+[Ridge regression](@lds:def-ridge-regression) penalizes their [squares](@mds:def-square):
+
 $$
+\evb^{\text{ridge}} =
+\argmin_{\vb}
+\cb{
+\RSS\paren{\vb}
++
+\regpar \sumto{j}{p} \regcoef_j^2
+}
+$$ {#eq-lm-ridge}
+
+The [elastic net](@lds:def-elastic-net) mixes the two penalties,
+with a weight $\a$ from 0 to 1:
+
+$$
+\evb^{\text{elastic-net}} =
+\argmin_{\vb}
+\cb{
+\RSS\paren{\vb}
++
+\regpar
+\paren{
+\a \sumto{j}{p} \abs{\regcoef_j}
++
+\frac{1-\a}{2} \sumto{j}{p} \regcoef_j^2
+}
+}
+$$ {#eq-lm-elastic-net}
 
 ```{r}
 library(glmnet)
@@ -356,18 +387,18 @@ x <- carbohydrate |>
 fit <- glmnet(x, y)
 ```
 
----
+{{< slidebreak >}}
 
 ::: notes
-@fig-carbs-lasso shows how the lasso [coefficients](Intro-to-GLMs.qmd#def-linear-predictor) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) change
-as $\lambda$ increases from left to right.
+@fig-carbs-lasso shows how the lasso [coefficients](#def-linear-predictor) for the `carbohydrate` [data](@sds:def-data-set) change
+as $\regpar$ increases from left to right.
 All three coefficients shrink to zero:
 `age` gets there first, then `weight`, and finally `protein`.
 :::
 
 {{< include _subfiles/Linear-models-overview/_fig-carbs-lasso.qmd >}}
 
----
+{{< slidebreak >}}
 
 ```{r}
 #| label: carbs-lasso-cv-fit
@@ -377,35 +408,40 @@ cvfit <- cv.glmnet(x, y)
 cvfit
 ```
 
-@fig-carbs-lasso-cv shows the [cross-validated](@sds:def-kfold) [mean squared error](@sds:def-mse) at each value of $\lambda$.
-Its horizontal axis is $-\logf{\lambda}$,
-so $\lambda$ decreases from left to right.
+@fig-carbs-lasso-cv shows the [cross-validated](@sds:def-kfold) [mean squared error](@sds:def-mse) at each value of $\regpar$.
+Its horizontal axis is $-\logf{\regpar}$,
+so $\regpar$ decreases from left to right.
 
 {{< include _subfiles/Linear-models-overview/_fig-carbs-lasso-cv.qmd >}}
 
----
+{{< slidebreak >}}
 
 ```{r}
 coef(cvfit, s = "lambda.1se")
 ```
 
----
+{{< slidebreak >}}
 
 ## Comparing nested models
 
 ### Likelihood ratio test for nested models {#sec-linreg-LRT}
 
 For a general MLE-focused discussion of likelihood-ratio tests,
-see [Likelihood ratio tests for MLEs](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles).
+see [Likelihood ratio tests for MLEs](@sds:sec-lrt-mles).
 
-A **[likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-lrt-mles) (LRT)** compares two [nested models](#def-nested-lm)
-by computing twice the difference in their [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik):
+A **[likelihood ratio test](@sds:sec-lrt-mles) (LRT)** compares two [nested models](#def-nested-lm)
+by computing twice the [difference in](@mds:def-signed-difference) their [log-likelihoods](@sds:def-loglik).
+Let $\llik_1$ and $\llik_0$ be the [maximized](@mds:def-maximum) log-likelihoods of the [full model](#def-nested-lm) and the [reduced model](#def-nested-lm).
+In large [samples](@sds:def-sample), if the [null hypothesis](@sds:def-null-hypothesis) is true,
+then:
 
-$$2(\llik_1 - \llik_0) \dot \sim \chi^2_q \quad \text{(asymptotically under } H_0 \text{)}$$
+$$
+2 \paren{\llik_1 - \llik_0} \;\dot\sim\; \dchisq_q
+$$ {#eq-lm-lrt-null}
 
-where $q = p_2 - p_1$ is the number of extra parameters in the full model.
+Here $q = p_2 - p_1$ is the [number](@sds:def-count) of extra [parameters](@sds:def-population-parameter) in the full model.
 
----
+{{< slidebreak >}}
 
 ```{r}
 logLik(bw_lm2)
@@ -418,15 +454,15 @@ delta_df <- (bw_lm1$df.residual - df.residual(bw_lm2))
 x_max <- 1
 ```
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_model_selection_notes-fig-chisq-plot.qmd >}}
 
 {{< include _subfiles/Linear-models-overview/_fig-chisq-plot.qmd >}}
 
----
+{{< slidebreak >}}
 
-Now we can get the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value):
+Now we can get the [p-value](@sds:def-p-value):
 
 ```{r}
 #| label: LRT-pval
@@ -438,7 +474,7 @@ pchisq(
   print()
 ```
 
----
+{{< slidebreak >}}
 
 In practice you don't have to do this by hand; there are functions to do it for you:
 
@@ -447,6 +483,6 @@ In practice you don't have to do this by hand; there are functions to do it for 
 lmtest::lrtest(bw_lm2, bw_lm1)
 ```
 
----
+{{< slidebreak >}}
 
 {{< include _subfiles/Linear-models-overview/_sec_linreg_Ftest.qmd >}}
