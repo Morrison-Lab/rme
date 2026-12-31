@@ -44,15 +44,42 @@ smooth terms contribute fitted curves with effective-degrees-of-freedom summarie
 `mgcv::gam()` picks the smoothness parameter(s) $\l$ automatically by
 optimizing one of:
 
-- **REML** (restricted maximum likelihood).
-  Treats the penalty as arising from a normal prior on the spline coefficients and selects $\l$ by the marginal likelihood.
-  **Not the default** --- `gam()` defaults to `method = "GCV.Cp"`, so you have to pass `method = "REML"` explicitly (as in the examples in this section).
-  Generally **more stable** than GCV, less prone to undersmoothing.
-- **ML** (marginal likelihood).
-  Similar to REML but with a slightly different effective sample size adjustment.
-- **GCV** (generalized cross-validation).
+- **[REML](@lds:def-reml)** (restricted maximum likelihood).
+  Treats the penalty as arising from a [normal](@pds:def-normal) [prior](@sds:def-prior) on the [spline](#def-spline) [coefficients](#def-linear-predictor) [@wood2017generalized, pp. 172-173],
+  and selects $\l$ by the restricted [likelihood](@sds:def-lik),
+  which [integrates](@mds:def-riemann-integral) all the coefficients out of the likelihood [@wood2017generalized, p. 83].
+  Not the default: `gam()` defaults to `method = "GCV.Cp"`,
+  so you have to pass `method = "REML"` explicitly (as in the examples in this section).
+  The [`mgcv` change log](https://cran.r-project.org/web/packages/mgcv/ChangeLog) says that REML will become the default.
+- **ML** ([marginal likelihood](@sds:def-marginal-likelihood)).
+  Integrates out only the penalized coefficients,
+  and [maximizes](@mds:def-maximum) over the others.
+  [Maximum likelihood](@sds:def-mle) tends to underestimate variances like the variance of the prior, <!-- check-term-links: allow: "tends to" means "usually does" here, not convergence to a limit -->
+  so ML usually gives smoother curves than REML [@wood2017generalized, p. 264].
+- **`GCV.Cp`**.
   The default.
-  Computes faster than REML but can occasionally select a much wigglier smooth than is justified by the data, especially when $n$ is small or signal is weak.
+  It stands for two criteria [@wood2017generalized, p. 185]:
+  - [GCV (generalized cross-validation)](@lds:def-gcv),
+    when the [dispersion parameter](#def-dispersion-parameter) is unknown,
+    as in a normal model.
+  - UBRE (unbiased risk [estimator](@sds:def-estimator)), <!-- check-term-links: allow: "risk" is the expected squared error here, not a probability of disease -->
+    when the dispersion parameter is known,
+    as in a [binomial](@pds:def-binomial) or [Poisson model](#def-poisson-reg).
+    This criterion is the same as [Mallows' $C_p$](@sds:def-mallows-cp) [@wood2017generalized, p. 255].
+
+GCV and REML have opposite strengths [@wood2017generalized, p. 266]:
+
+- In finite samples, <!-- check-term-links: allow: "finite samples" is the ordinary phrase for real data sets, not a finite set -->
+  GCV is more likely than REML to select a much wigglier smooth
+  than the [data](@sds:def-data-set) justify.
+- As the [sample size](@sds:def-sample) grows,
+  GCV reaches a smaller [mean squared error](@sds:def-mse) than REML.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-gam-smoothness-selection.qmd >}}
+
+{{< slidebreak >}}
 
 **Recommendation: use `method = "REML"`** for routine work.
 To compare a GAM with a [GLM](#def-glm), use `AIC()` on the two fits, with no refit.
@@ -92,9 +119,11 @@ Output includes:
 
 @fig-gam-smooths has one partial-effect plot for each smooth term,
 with a 2-SE pointwise [confidence band](@sds:def-confidence-interval).
-The y-axis is on the **linear predictor scale** by default, centered to mean zero (the smooth's contribution to $g(\E{Y})$ above its mean), not on the response scale.
+The y-axis is on the [linear predictor](#def-linear-predictor) scale by default, not on the [response](#def-outcome) scale. <!-- check-term-links: allow: "scale" is the units of the axis here, not a scale parameter -->
+Each curve is centered to mean zero,
+so it shows how far the smooth moves $\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}}$ above its mean.
 
 For a publication-quality plot on the response scale, use
 `predict(m, type = "response", se.fit = TRUE)` on a grid of
-$X$ values with the other predictors held at typical values.
+$\predvar$ values with the other [predictors](#def-predictors) held at typical values.
 
