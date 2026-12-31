@@ -23,13 +23,13 @@ $$
 \ba
 \condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}
 &= q_{(i)}(t_i) \prodover{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \paren{1 - q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --> <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-&& \text{(independence)}
+\\ &\quad \text{(independence)}
 \\
 &\approx q_{(i)}(t_i) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(close to 1)}
+\\ &\quad \text{(close to 1)}
 \\
 &\approx \teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(single-subject failure probability)}
+\\ &\quad \text{(single-subject failure probability)}
 \ea
 $$ {#eq-ph-only-failure}
 
@@ -42,16 +42,16 @@ $$
 \ba
 \condPr{A_i}{N_{t_i} = 1,\, \risksetf{t_i}}
 &= \frac{\condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}}{\condPr{N_{t_i} = 1}{\risksetf{t_i}}}
-&& \text{(divide by "whether")}
+\\ &\quad \text{(divide by "whether")}
 \\
 &\approx \frac{\teal{\basehazf{t_i}\,\Delta t}\;\red{\hazfactorf{\vx_{(i)}}}}{\teal{\basehazf{t_i}\,\Delta t}\;\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(substitute both factors)}
+\\ &\quad \text{(substitute both factors)}
 \\
 &= \frac{\red{\hazfactorf{\vx_{(i)}}}}{\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(divide by the shared factor)}
+\\ &\quad \text{(divide by the shared factor)}
 \\
 &= \Lik^*_i(\vb)
-&& \text{(definition of } \Lik^*_i(\vb) \text{)}
+\\ &\quad \text{(definition of } \Lik^*_i(\vb) \text{)}
 \ea
 $$ {#eq-ph-which-subject-proof}
 
