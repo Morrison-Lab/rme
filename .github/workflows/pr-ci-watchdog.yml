@@ -6,7 +6,7 @@
 # The reusable workflow dispatches the missing workflows on the PR's branch
 # once the head is `min-age-minutes` old.
 # Each workflow named below declares a `workflow_dispatch` input `pr_number`.
-# They are the three required checks of the main ruleset,
+# They are the three required checks of the main ruleset and the OpenCode review,
 # and none of them has a path filter.
 name: PR CI watchdog
 
@@ -27,8 +27,8 @@ jobs:
       actions: write
       issues: write
       checks: read
-      pull-requests: read
+      pull-requests: write
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/pr-ci-watchdog.yml@v3
     with:
-      workflows: check-spelling.yaml,check-render-headers.yaml,lint-changed-files.yaml
+      workflows: check-spelling.yaml,check-render-headers.yaml,lint-changed-files.yaml,opencode-code-review.yml

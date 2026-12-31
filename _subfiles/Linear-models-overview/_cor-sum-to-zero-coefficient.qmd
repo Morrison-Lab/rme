@@ -1,0 +1,29 @@
+:::{#cor-sum-to-zero-coefficient}
+#### A level coefficient in the sum-to-zero parametrization compares its level with the average of the level means
+
+Under the conditions of @thm-sum-to-zero-intercept,
+the [coefficient](#def-linear-predictor) of [level](@sds:def-categorical-var) $k$ is the [mean](@pds:def-expectation) at level $k$
+minus the average of the $K$ level means: <!-- check-term-links: allow: "means" repeats the linked "mean" of this sentence -->
+
+$$
+\coef{k} = \mean_k - \avgto{j}{K} \mean_j
+$$ {#eq-sum-to-zero-coefficient}
+
+:::
+
+::: proof
+
+$$
+\ba
+\coef{k}
+&= \mean_k - \coef{0}
+&& \text{(subtract } \coef{0} \text{ from the definition)}
+\\
+&= \mean_k - \avgto{j}{K} \mean_j
+&& \text{(the intercept is the average)}
+\ea
+$$ {#eq-sum-to-zero-coefficient-proof}
+
+The second row uses @thm-sum-to-zero-intercept. <!-- check-term-links: allow: a row of the display, not of a matrix -->
+
+:::

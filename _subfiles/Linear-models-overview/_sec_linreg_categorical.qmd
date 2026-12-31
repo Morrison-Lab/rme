@@ -131,7 +131,31 @@ See `?options` for more details.
 
 {{< include _subfiles/Linear-models-overview/_exm-cell-means-ols.qmd >}}
 
-There are more options; see @dobson4e §6.4.1 and the 
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_def-sum-to-zero-parametrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-sum-to-zero-parametrization.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_thm-sum-to-zero-intercept.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_cor-sum-to-zero-coefficient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-sum-to-zero-means.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/Linear-models-overview/_exm-codings-same-means.qmd >}}
+
+For more options, see @dobson4e [pp. 121-124] and the 
 [`codingMatrices` package](https://CRAN.R-project.org/package=codingMatrices) 
 [vignette](https://cran.r-project.org/web/packages/codingMatrices/vignettes/codingMatrices.pdf) 
 (@venablescodingMatrices).

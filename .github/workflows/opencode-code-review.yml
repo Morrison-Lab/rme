@@ -1,0 +1,47 @@
+# OpenCode review of pull requests -- thin caller (gha#2294).
+#
+# Runs Morrison-Lab/gha's read-only OpenCode reviewer on a free OpenCode Zen
+# model. Its clean verdict on the PR head is what ai-config's
+# check-pr-fully-clean.py credits as the non-Claude read, so a merge no
+# longer needs a hand-run cross-harness review when this run is clean.
+# A failed or timed-out run posts a failure comment and is never credited.
+#
+# Secrets are named one by one rather than `secrets: inherit`, so the
+# reviewer receives only the keys it uses.
+
+name: OpenCode Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+  # The reusable workflow skips a push whose sender is a Bot (an app or a
+  # workflow token), as claude-code-review.yml's does. That is on purpose:
+  # whoever made the push starts the review by hand, once, with
+  # `gh workflow run opencode-code-review.yml -f pr_number=<N>`.
+  # A push with a person's token has that person as sender and is reviewed.
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to review'
+        required: true
+        type: string
+
+# No top-level `concurrency:` block: the reusable workflow's `review` job
+# declares its own per-PR group, and a matching caller-level group
+# deadlocks the run (gha#437).
+
+permissions: {}
+
+jobs:
+  review:
+    permissions:
+      contents: read
+      pull-requests: write  # post the review comment
+      issues: write
+    uses: Morrison-Lab/gha/.github/workflows/opencode-code-review.yml@v3
+    secrets:
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      SUBMODULES_TOKEN: ${{ secrets.SUBMODULES_TOKEN }}
+    with:
+      pr-number: ${{ github.event.pull_request.number || inputs.pr_number }}
+      checkout-submodules: true

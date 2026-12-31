@@ -1,0 +1,36 @@
+:::{#exm-codings-same-means}
+#### Three parametrizations of diabetes treatment give the same estimated means
+
+<!-- no-figure: the example shows that three sets of numbers are equal -->
+
+Each [row of](@lads:def-matrix-row) this [matrix](@lads:def-matrix) has the [covariates](#def-predictors) of the women with one [treatment](@pds:def-exposure)
+("none", "pills", or "insulin")
+in the [corner-point parametrization](#def-corner-point-parametrization):
+
+$$
+\dims{\pmat{1 & 0 & 0 \\ 1 & 1 & 0 \\ 1 & 0 & 1}}{\matr{M}: \, 3 \times 3}
+$$ {#eq-codings-corner-matrix}
+
+In the [cell means parametrization](#def-cell-means-parametrization),
+the corresponding matrix is the [identity matrix](@lads:def-identity-matrix).
+So multiplying the cell means [design matrix](@sds:def-design-matrix) by $\matr{M}$ gives the corner-point design matrix. <!-- check-term-links: allow: "cell means" is the name of the parametrization that the sentence before this one links -->
+The matrix $\matr{M}$ is [invertible](@lads:def-invertible-matrix),
+so the two fits have the same [estimated](@sds:def-estimate) [means](@pds:def-expectation),
+according to @prp-mean-invertible-change. <!-- check-forward-crossrefs: allow: the proposition is on the next page, and the code confirms the result here -->
+This reasoning also applies to the [sum-to-zero parametrization](#def-sum-to-zero-parametrization),
+with a different invertible matrix. <!-- check-term-links: allow: repeats the linked "invertible" -->
+
+```{r}
+#| label: codings-same-means
+#| code-fold: show
+treatment_groups <- dplyr::distinct(hers_dm, treatment) |>
+  dplyr::arrange(treatment)
+treatment_groups |>
+  dplyr::mutate(
+    corner_point = predict(hers_dm_lm2, treatment_groups),
+    cell_means = predict(hers_dm_lm2_no_int, treatment_groups),
+    sum_to_zero = predict(hers_dm_lm2_sum, treatment_groups)
+  )
+```
+
+:::
