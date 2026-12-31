@@ -29,7 +29,7 @@ $$
 && \text{(subtract the fractions)}
 \\
 &= \frac{1}{1 + \odds}
-&& \text{(cancel } \odds\text{)}
+&& \text{(} \odds - \odds = 0 \text{)}
 \ea
 $$ {#eq-one-minus-odds-inv-proof}
 

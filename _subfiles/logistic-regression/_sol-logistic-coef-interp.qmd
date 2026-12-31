@@ -124,7 +124,7 @@ $$
 && \text{(distribute the minus sign)}
 \\
 &= \b_A
-&& \text{(cancel } \b_0 \text{ and } \b_A a \text{)}
+&& \text{(subtract the equal terms)}
 \ea
 $$ {#eq-wcgs-betaA-difference}
 
@@ -175,7 +175,7 @@ $$
 && \text{(simplify the products)}
 \\
 &= \b_P
-&& \text{(cancel } \b_0 \text{)}
+&& \text{(} \b_0 - \b_0 = 0 \text{)}
 \ea
 $$ {#eq-wcgs-intxn-betaP}
 
@@ -240,7 +240,7 @@ $$
 && \text{(substitute the two slopes)}
 \\
 &= \b_{PA}
-&& \text{(cancel } \b_A \text{)}
+&& \text{(} \b_A - \b_A = 0 \text{)}
 \ea
 $$ {#eq-wcgs-intxn-betaPA}
 
@@ -258,8 +258,11 @@ $$
 &= \paren{\b_0 + \b_P + (\b_A + \b_{PA}) (a + 1)} - \paren{\b_0 + \b_P + (\b_A + \b_{PA}) a}
 && \text{(model)}
 \\
+&= \b_0 + \b_P + (\b_A + \b_{PA}) (a + 1) - \b_0 - \b_P - (\b_A + \b_{PA}) a
+&& \text{(distribute the minus sign)}
+\\
 &= (\b_A + \b_{PA}) (a + 1) - (\b_A + \b_{PA}) a
-&& \text{(cancel)}
+&& \text{(subtract the equal terms)}
 \\
 &= \b_A + \b_{PA}
 && \text{(factor)}

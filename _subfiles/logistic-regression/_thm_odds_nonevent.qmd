@@ -31,7 +31,7 @@ $$
 \\ &= \frac{1}{\prob} - \frac{\prob}{\prob}
 && \text{(split the fraction)}
 \\ &= \frac{1}{\prob} - 1
-&& \text{(cancel: } \prob/\prob = 1\text{)}
+&& \text{(} \prob/\prob = 1 \text{)}
 \\ &= \invn{\prob} - 1
 && \text{(express the reciprocal as a power)}
 \ea

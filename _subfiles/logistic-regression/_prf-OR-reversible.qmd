@@ -10,7 +10,7 @@ $$
 && \text{(definition of conditional probability)}
 \\
 &= \frac{\Prf{A, B}}{\Prf{\neg A, B}}
-&& \text{(cancel } \Prf{B} \text{)}
+&& \text{(multiply top and bottom by } \Prf{B} \text{)}
 \ea
 $$ {#eq-or-swap-odds}
 
@@ -26,7 +26,7 @@ $$
 \\ &\quad \text{(definition of conditional probability)}
 \\
 &= \frac{\Prf{A, \neg B}}{\Prf{\neg A, \neg B}}
-\\ &\quad \text{(cancel } \Prf{\neg B} \text{)}
+\\ &\quad \text{(multiply top and bottom by } \Prf{\neg B} \text{)}
 \ea
 $$ {#eq-or-swap-odds-not}
 

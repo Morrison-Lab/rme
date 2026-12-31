@@ -46,7 +46,7 @@ $$
 && \text{(substitute)}
 \\
 &= \frac{\ror(\vx,\vxs)}{1 - \risk(\vxs) + \ror(\vx,\vxs) \cdot \risk(\vxs)}
-&& \text{(cancel } \risk(\vxs) \text{)}
+&& \text{(divide top and bottom by } \risk(\vxs) \text{)}
 \ea
 $$ {#eq-logistic-rr-from-risks}
 

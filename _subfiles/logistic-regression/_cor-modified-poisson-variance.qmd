@@ -47,7 +47,7 @@ V_{\text{R}}
 \\ &= \frac{\nevents_1 \paren{1 - \erisk_1}}{\nevents_1^2} + \frac{\nevents_0 \paren{1 - \erisk_0}}{\nevents_0^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 \\ &\quad \text{(substitute } S_1 \text{ and } S_0 \text{)}
 \\ &= \frac{1 - \erisk_1}{\nevents_1} + \frac{1 - \erisk_0}{\nevents_0}
-\\ &\quad \text{(cancel } \nevents_1 \text{ and } \nevents_0 \text{)}
+\\ &\quad \text{(} \nevents_g / \nevents_g^2 = 1 / \nevents_g \text{ in each group)}
 \\ &= V_{\text{B}, 1} + V_{\text{B}, 0}
 \\ &\quad \text{(log-binomial variance of each group)}
 \\ &= V_{\text{B}}

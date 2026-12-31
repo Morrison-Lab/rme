@@ -27,7 +27,7 @@ $$
 && \text{(linearity of expectation)}
 \\
 &= r
-&& \text{(cancel the common factor)}
+&& \text{(divide top and bottom by } \E{\probf{0, Z}} \text{)}
 \ea
 $$ {#eq-constant-rr-collapsible-proof}
 

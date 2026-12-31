@@ -51,8 +51,11 @@ g'(t)
 &= \sb{\logf{t} - \logf{\eprob_k}} + 1 - \sb{\logf{1 - t} - \logf{1 - \eprob_k}} - 1
 \\ &\quad \text{(product rule and chain rule)}
 \\
+&= \sb{\logf{t} - \logf{\eprob_k}} - \sb{\logf{1 - t} - \logf{1 - \eprob_k}}
+\\ &\quad \text{(} 1 - 1 = 0 \text{)}
+\\
 &= \sb{\logf{t} - \logf{1 - t}} - \sb{\logf{\eprob_k} - \logf{1 - \eprob_k}}
-\\ &\quad \text{(cancel the 1s and reorder)}
+\\ &\quad \text{(reorder)}
 \\
 &= \logitf{t} - \logitf{\eprob_k}
 \\ &\quad \text{(definition of the logit function)}

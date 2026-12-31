@@ -34,7 +34,7 @@ X^2
 && \text{(substitute for } \eodds \text{)}
 \\
 &= \paren{\nobs - \nevents} + \nevents % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-&& \text{(cancel the common factors)}
+&& \text{(divide out the equal factors)}
 \\
 &= \nobs
 && \text{(add)}

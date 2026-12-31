@@ -52,13 +52,13 @@ $$
 && \text{(subtract the fractions)}
 \\
 &= \frac{\frac{\odds}{1 + \odds}}{\frac{1}{1 + \odds}}
-&& \text{(cancel } \odds \text{)}
+&& \text{(} \odds - \odds = 0 \text{)}
 \\
 &= \frac{\odds}{1 + \odds} \cdot (1 + \odds)
 && \text{(divide by a fraction)}
 \\
 &= \odds
-&& \text{(cancel } 1 + \odds \text{)}
+&& \text{(divide top and bottom by } 1 + \odds \text{)}
 \ea
 $$ {#eq-odds-of-invodds}
 

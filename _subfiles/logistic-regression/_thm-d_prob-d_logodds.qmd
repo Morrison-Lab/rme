@@ -23,7 +23,7 @@ $$
 \\ &= \green{\frac{\prob}{1-\prob}} \cd \teal{\sqf{1-\prob}}
 && \text{(substitute both derivatives)}
 \\ &= \prob(1-\prob)
-&& \text{(cancel)}
+&& \text{(divide top and bottom by } 1-\prob \text{)}
 \ea
 $$ {#eq-prf-d_prob-d_logodds}
 

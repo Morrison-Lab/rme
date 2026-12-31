@@ -14,7 +14,7 @@ $$
 &= \nobs_c - \nevents_c - \nobs_c + \est{\nevents}_c
 && \text{(distribute)}
 \\ &= -\nevents_c + \est{\nevents}_c
-&& \text{(cancel } \nobs_c \text{)}
+&& \text{(} \nobs_c - \nobs_c = 0 \text{)}
 \\ &= -(\nevents_c - \est{\nevents}_c)
 && \text{(factor out } -1 \text{)}
 \ea

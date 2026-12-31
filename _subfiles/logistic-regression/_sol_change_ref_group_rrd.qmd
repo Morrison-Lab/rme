@@ -10,7 +10,7 @@ $$
 &= \paren{\rho(\prob_1,\prob_2) - 1} + 1
 && \text{(risk ratio minus 1)}
 \\ &= \rho(\prob_1,\prob_2)
-&& \text{(cancel the ones)}
+&& \text{(} {-1} + 1 = 0 \text{)}
 \ea
 $$ {#eq-rr-from-rrd}
 
