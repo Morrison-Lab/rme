@@ -24,6 +24,14 @@ chapter.
 
 {{< include _subfiles/intro-to-survival-analysis/_def-logrank-expected.qmd >}}
 
+<!-- check-literal-math-letters: ignore-file: e with subscripts is the textbook's letter for an expected number of failures, not Euler's number -->
+The [expected number of failures](#def-logrank-expected) is also the group's [proportion](@mds:def-proportion) of the people [at risk](#def-number-at-risk),
+times the [total](@mds:def-summation) [number of failures](@sds:def-count):
+
+$$
+e_{g\iobs} = \underbrace{\frac{r_{g\iobs}}{r_\iobs}}_{\text{proportion at risk}} \cd \underbrace{d_\iobs}_{\text{total failures}}
+$$ {#eq-logrank-expected-share}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/intro-to-survival-analysis/_def-logrank-score.qmd >}}

@@ -23,7 +23,7 @@ in @tbl-logrank-hand.
 :::
 
 Group 1 had two failures, so $O_1 = 2$.
-Its [expected number of failures](#def-logrank-expected) is:
+Its [expected number of failures](#def-logrank-expected) adds up @eq-logrank-expected-share:
 
 $$
 \ba
