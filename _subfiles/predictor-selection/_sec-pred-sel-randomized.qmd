@@ -1,0 +1,46 @@
+In a [randomized trial](#sec-causal-rct),
+[treatment](@pds:def-exposure) is [independent](@pds:def-indpt) of every [covariate](#def-predictors)
+that was measured before treatment started.
+So these covariates cause no [confounding](#def-confounding-obs),
+and @thm-rct-identification identifies the [average treatment effect](#def-ate) without any adjustment.
+
+There are still four reasons to include such covariates in the model
+[@vittinghoff2e, pp. 416-418]:
+
+- **[Precision](@pds:def-precision), for a [continuous](@sds:def-continuous-var) [outcome](#def-outcome):**
+  a covariate that strongly [predicts](@pds:def-prediction) the outcome reduces the [residual variance](@lds:def-residual-variance).
+  Randomization keeps the [variance inflation factor](#sec-pred-sel-vif) of treatment close to 1. <!-- check-forward-crossrefs: allow: names the factor in passing, and the corollary in the next lines needs it too -->
+  @cor-adjustment-precision states the condition for a smaller [standard error](@sds:def-SE), <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later -->
+  and @exm-adjustment-precision-hers has an example from HERS. <!-- check-forward-crossrefs: allow: the example uses the same corollary -->
+  In a small trial,
+  or with a covariate that predicts the outcome poorly,
+  adjustment can make the [estimated](@sds:def-estimate) effect less accurate.
+- **A different [estimand](@sds:def-estimand), for a [binary](@sds:def-binary-var) or [time-to-event outcome](#def-time-to-event):** <!-- check-forward-crossrefs: allow: names the outcome type; the survival chapters define it -->
+  the [odds ratio](#def-OR) given a covariate is not the odds ratio without it.
+  According to @cor-marginal-or-closer,
+  the second one is closer to 1
+  if the first one is constant and the covariate predicts the outcome.
+  The two odds ratios are unequal even without confounding,
+  as @exm-or-noncollapsible shows for a [population](@sds:def-population) with a randomized [exposure](@pds:def-exposure).
+  [Hazard ratios](#def-hazard-ratio) also move toward 1 <!-- check-forward-crossrefs: allow: names the survival version of the same point -->
+  when a [Cox model](#def-ph-model) omits a strong [predictor](#def-predictors). <!-- check-forward-crossrefs: allow: names the survival version of the same point -->
+  In a trial of zidovudine for HIV infection,
+  the estimated reduction in the [hazard](#def-hazard) of AIDS or death was 49% without the CD4 [count](@sds:def-count) at the start of the trial, <!-- check-forward-crossrefs: allow: names the survival version of the same point -->
+  and 54% with it
+  [@vittinghoff2e, pp. 248-249].
+- **Stratified designs:**
+  if the trial randomizes within [strata](@sds:def-stratum), such as medical centers,
+  then outcomes in one stratum can be [correlated](@pds:def-correlation).
+  The model needs the stratification variables for correct standard errors and [p-values](@sds:def-p-value).
+- **Chance imbalances:**
+  the groups can be unbalanced by chance in a covariate that predicts the outcome,
+  especially in a small trial.
+  An analysis with adjustment for that covariate shows
+  whether the conclusion depends on the imbalance.
+
+The first two reasons need different interpretations.
+In a [linear model](#def-lm-general-form) without [interactions](#def-interaction),
+adjustment changes the precision of the estimated effect but not its estimand.
+In a [logistic regression model](#def-logistic-regression) or a Cox model,
+adjustment changes the estimand too,
+so a report must name the covariates in the model.

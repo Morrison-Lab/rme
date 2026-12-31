@@ -173,36 +173,6 @@ strengthens credibility.
 
 ## Randomized experiments {#sec-pred-sel-rct}
 
-In randomized trials, participants are allocated to treatment randomly,
-so the treatment indicator is by design [uncorrelated](@pds:def-uncorrelated)
-with pre-treatment covariates in expectation.
-[Confounding](causal-inference.qmd#def-confounding-obs) adjustment is therefore **not required** for causal inference.
-
-However, there are several reasons to include covariates
-in trial analyses:
-
-1. **Improving precision** ([continuous outcomes](@sds:def-continuous-var)).
-   Adjusting for strong predictors of the outcome
-   reduces residual variance and tightens the treatment effect estimate.
-   Because treatment is uncorrelated with the covariates by randomization,
-   [variance inflation](#sec-pred-sel-vif) is negligible.
-   Later on this page,
-   @cor-adjustment-precision states exactly when the [standard error](@sds:def-SE) becomes smaller. <!-- check-forward-crossrefs: allow: the corollary needs the variance inflation factor, which is defined later -->
-
-2. **De-attenuation** (binary and survival outcomes).
-   In logistic and [Cox models](proportional-hazards-models.qmd#def-ph-model),
-   omitting important predictors attenuates the treatment effect estimate.
-   Adjusting for them moves the estimate closer to the true subject-specific effect.
-
-3. **Accounting for stratified designs**.
-   In stratified or cluster-randomized trials,
-   including stratification variables in the model
-   yields correct [standard errors](@sds:def-SE) and [p-values](@sds:def-p-value).
-
-4. **Correcting for chance imbalances**.
-   In small trials, randomization may leave residual imbalance
-   in important prognostic covariates.
-   Adjusted analyses demonstrate that the main inference
-   is not materially affected by any such imbalance.
+{{< include _subfiles/predictor-selection/_sec-pred-sel-randomized.qmd >}}
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-primary_callout-prespecify.qmd >}}
