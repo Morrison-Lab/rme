@@ -1,0 +1,39 @@
+:::{#cor-risk-never-decreases}
+#### The risk never decreases over time
+
+<!-- check-example-placement: allow: the example after this corollary uses it -->
+
+Suppose that the [event time](#def-time-to-event) $T$ takes values in the [positive integers](@mcs:def-integers),
+and that some people are still event-free at the start of interval $k$, $\Prf{T \ge k} > 0$, <!-- check-term-links: allow: "interval" is the ordinary time span here, not the defined term -->
+where $k$ is at least 2,
+so that $\risk(k - 1)$ is defined.
+Then the [risk](#def-discrete-risk) $\risk(k)$ by $k$ is at least the risk $\risk(k - 1)$ by $k - 1$:
+
+$$\risk(k) \ge \risk(k - 1)$$ {#eq-risk-never-decreases}
+
+:::
+
+::: proof
+
+We use @eq-surv-recursion-haz with $j = k$:
+
+$$
+\ba
+1 - \risk(k)
+&= \Prf{T > k}
+\\ &\quad \text{(complement rule)}
+\\ &= \paren{1 - \haz_k} \Prf{T > k - 1} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+\\ &\quad \text{(the recursion at } j = k\text{)}
+\\ &\le \Prf{T > k - 1}
+\\ &\quad \text{(} 1 - \haz_k \text{ is at most 1)}
+\\ &= 1 - \risk(k - 1)
+\\ &\quad \text{(complement rule)}
+\ea
+$$ {#eq-prf-risk-never-decreases}
+
+The [discrete-time hazard](#def-discrete-haz-risk) $\haz_k$ is [never negative](@pds:cor-discrete-hazard-unit-interval),
+so $1 - \haz_k$ is at most 1.
+@eq-prf-risk-never-decreases says that $1 - \risk(k)$ is at most $1 - \risk(k - 1)$,
+so $\risk(k)$ is at least $\risk(k - 1)$.
+
+:::
