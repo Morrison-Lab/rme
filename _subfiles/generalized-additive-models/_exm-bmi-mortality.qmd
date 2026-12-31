@@ -6,8 +6,8 @@
 Curves of mortality against body mass index (BMI) are J-shaped or U-shaped:
 very low and very high BMI both carry excess [risk](#def-risk-epi).
 In a meta-analysis of cohort studies,
-the lowest risk was at a BMI of 23 to 24 kg/m² among people who never smoked,
-and at 20 to 22 kg/m² in the studies of never smokers that followed them for at least 20 years [@aune2016bmi].
+the lowest risk was at a BMI of 23 to 24 kg/m$^2$ among people who never smoked,
+and at 20 to 22 kg/m$^2$ in the studies of never smokers that followed them for at least 20 years [@aune2016bmi].
 
 A straight line cannot fall and then rise.
 A [quadratic](@mds:def-quadratic-polynomial) can,
