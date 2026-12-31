@@ -14,7 +14,7 @@ and $1 - q_m(\tau)$ if not:
 
 $$
 \Lik_\tau
-\eqdef \prod_{m \in \risksetf{\tau}}
+\eqdef \prodover{m \in \risksetf{\tau}}
 \begin{cases}
 q_m(\tau), & T_m \in [\tau,\, \tau + \Delta t),\\[2pt]
 1 - q_m(\tau), & \text{otherwise}

@@ -22,7 +22,7 @@ First find the [probability](@pds:def-probability) that subject $(i)$ is the onl
 $$
 \ba
 \condPr{A_i \cap \set{N_{t_i} = 1}}{\risksetf{t_i}}
-&= q_{(i)}(t_i) \prod_{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \devof{1}{q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
+&= q_{(i)}(t_i) \prodover{\substack{m \in \risksetf{t_i}\\ m \ne (i)}} \paren{1 - q_m(t_i)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --> <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 && \text{(independence)}
 \\
 &\approx q_{(i)}(t_i) % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
@@ -48,7 +48,7 @@ $$
 && \text{(substitute both factors)}
 \\
 &= \frac{\red{\hazfactorf{\vx_{(i)}}}}{\red{S_i}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(cancel the shared factor)}
+&& \text{(divide by the shared factor)}
 \\
 &= \Lik^*_i(\vb)
 && \text{(definition of } \Lik^*_i(\vb) \text{)}

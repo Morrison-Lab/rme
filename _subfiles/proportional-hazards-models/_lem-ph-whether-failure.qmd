@@ -26,7 +26,7 @@ so their [probabilities](@pds:def-probability) add:
 
 $$
 \condPr{N_{t_i} = 1}{\risksetf{t_i}}
-= \sumover{k \in \risksetf{t_i}} q_k(t_i) \prod_{\substack{m \in \risksetf{t_i}\\ m \ne k}} \devof{1}{q_m(t_i)}
+= \sumover{k \in \risksetf{t_i}} q_k(t_i) \prodover{\substack{m \in \risksetf{t_i}\\ m \ne k}} \paren{1 - q_m(t_i)} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-ph-one-failure-sum}
 
 The products use the [conditional independence](@pds:def-cind).
@@ -34,7 +34,7 @@ In @eq-ph-single-subj, each $q_m(t_i)$ is approximately a multiple of $\Delta t$
 The probability that no other member fails is therefore close to 1:
 
 $$
-\prod_{\substack{m \in \risksetf{t_i}\\ m \ne k}} \devof{1}{q_m(t_i)} = 1 - \bigO{\Delta t}
+\prodover{\substack{m \in \risksetf{t_i}\\ m \ne k}} \paren{1 - q_m(t_i)} = 1 - \bigO{\Delta t} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 $$ {#eq-ph-survivors-product}
 
 Replace each of these products by 1:
