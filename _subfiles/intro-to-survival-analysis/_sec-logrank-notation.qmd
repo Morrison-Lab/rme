@@ -1,5 +1,5 @@
 
-Suppose we are comparing $G \ge 2$ groups, indexed by $g = 1, \ldots, G$.
+Suppose we are comparing $\ngroups \ge 2$ groups, indexed by $g = 1, \ldots, \ngroups$.
 Pool the failure times across all groups and let
 
 - $t_1 < t_2 < \cdots < t_k$ be the **distinct ordered failure times**
