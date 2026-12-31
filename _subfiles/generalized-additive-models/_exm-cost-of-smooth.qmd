@@ -19,6 +19,7 @@ compare_on_new_data <- function(set_number) {
   line_set <- tibble::tibble(x = x_line, y = mean_line + noise_line)
   fit_lm <- lm(y ~ x, data = line_set)
   fit_gam <- mgcv::gam(y ~ s(x), data = line_set, method = "REML")
+  stopifnot("a smooth did not converge" = fit_gam$converged)
   lm_table <- summary(fit_lm)$coefficients
   gam_table <- summary(fit_gam)$s.table
   error_lm <- mean((fitted(fit_lm) - mean_line)^2)
