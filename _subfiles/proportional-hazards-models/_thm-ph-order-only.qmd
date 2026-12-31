@@ -4,12 +4,12 @@
 Suppose that a [proportional hazards model](#def-ph-model) with [coefficient](@lads:def-linear-combination) [vector](@lads:def-column-vector) $\vb$ holds,
 with [covariates](#def-predictors) that do not change over time.
 Suppose also that $K$ subjects have the [event](@pds:def-event), all at different times.
-Any two of the other subjects may have the same follow-up time.
+Any two of the other subjects may have the same [follow-up](@mds:def-follow-up) time.
 Let $\Lik^*(\vb)$ be the [partial likelihood](#def-ph-partial-lik).
 
 Let $g$ be a [function](@mcs:def-function) that keeps every two times in their order,
 so that an earlier time $s < t$ has a smaller value $g(s) < g(t)$.
-Replace the [follow-up](@mds:def-follow-up) time $\tilde{T}_k$ of every subject by $g(\tilde{T}_k)$,
+Replace the follow-up time $\tilde{T}_k$ of every subject by $g(\tilde{T}_k)$,
 and let $\Lik^*_g(\vb)$ be the partial likelihood of the new [data](@sds:def-data-set).
 The two partial likelihoods are equal at every $\vb$:
 
