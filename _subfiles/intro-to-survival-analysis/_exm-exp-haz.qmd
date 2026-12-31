@@ -1,6 +1,7 @@
 :::{#exm-exp-haz}
 ##### exponential distribution
 
+<!-- local-definition-ok: this chapter's figure and distribution summary build on this example -->
 <!-- no-figure: @fig-exp-hazard, right after this example, plots these hazard functions -->
 
 Suppose $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
