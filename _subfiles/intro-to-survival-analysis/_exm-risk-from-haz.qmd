@@ -1,0 +1,28 @@
+:::{#exm-risk-from-haz}
+#### Recovering the risk from the hazards
+
+<!-- no-figure: the example computes one number from three others -->
+
+In the cohort of @exm-haz-vs-risk,
+the [hazards](#def-discrete-haz-risk) in years 1 to 4 are $\frac{100}{1000}$, $\frac{50}{900}$, $\frac{40}{850}$, and $\frac{60}{810}$.
+@thm-risk-from-haz gives the four-year [risk](#def-discrete-risk):
+
+$$
+\ba
+\risk(4)
+&= 1 - \paren{1 - \frac{100}{1000}} \paren{1 - \frac{50}{900}} \paren{1 - \frac{40}{850}} \paren{1 - \frac{60}{810}}
+\\ &\quad \text{(substitute the hazards)}
+\\ &= 1 - \frac{900}{1000} \cdot \frac{850}{900} \cdot \frac{810}{850} \cdot \frac{750}{810}
+\\ &\quad \text{(subtract each hazard from 1)}
+\\ &= 1 - \frac{750}{1000}
+\\ &\quad \text{(divide top and bottom by 900, 850 and 810)}
+\\ &= 0.25
+\\ &\quad \text{(do the arithmetic)}
+\ea
+$$ {#eq-risk-from-haz-example}
+
+This risk matches the 250 [events](#def-outcome-event) among 1000 people in @tbl-haz-vs-risk.
+The hazard goes down in years 2 and 3,
+and the risk still increases every year,
+as @cor-risk-never-decreases allows.
+:::
