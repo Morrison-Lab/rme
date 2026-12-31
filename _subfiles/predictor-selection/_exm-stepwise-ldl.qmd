@@ -1,0 +1,32 @@
+::: {#exm-stepwise-ldl}
+#### Backward selection of predictors of LDL cholesterol
+<!-- no-figure: the example shows the printed fit of the selected model -->
+
+The [outcome](#def-outcome) is LDL cholesterol at the first HERS visit,
+and there are seven [candidate predictors](#def-predictors).
+[Backward selection](@lds:def-backward-selection) by [AIC](@sds:def-aic) starts from the model with all seven:
+
+```{r}
+#| label: stepwise-ldl
+#| code-fold: show
+
+# Full model with all candidate predictors
+full_model_ldl <- lm(
+  LDL ~ HT + age + BMI + diabetes + smoking + statins + SBP,
+  data = hers_ldl
+)
+
+# Backward elimination using AIC
+step_model_ldl <- step(
+  full_model_ldl,
+  direction = "backward",
+  trace = 0
+)
+
+summary(step_model_ldl)
+```
+
+The selected model drops hormone therapy and smoking.
+This LDL value is the baseline measurement of the HERS trial [@vittinghoff2e, p. 106], <!-- check-term-links: allow: "baseline" is the first study visit here, not the baseline hazard -->
+so hormone therapy cannot have changed it.
+:::

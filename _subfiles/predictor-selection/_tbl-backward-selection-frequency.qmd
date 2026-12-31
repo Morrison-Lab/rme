@@ -1,0 +1,37 @@
+::: {#tbl-backward-selection-frequency}
+
+```{r}
+#| label: backward-selection-frequency
+#| code-fold: true
+
+selection_frequency <- bootstrap_selections |>
+  purrr::list_c() |>
+  tibble::as_tibble_col("predictor") |>
+  dplyr::count(predictor, sort = TRUE) |>
+  dplyr::mutate(percent = 100 * n / n_bootstrap)
+
+step_model_label <- step_model_ldl |>
+  terms() |>
+  attr("term.labels") |>
+  paste(collapse = " + ")
+is_same_model <- bootstrap_models == step_model_label
+percent_same_model <- 100 * mean(is_same_model)
+model_counts <- table(bootstrap_models)
+stopifnot(sum(is_same_model) == max(model_counts))
+percent_smoking <- selection_frequency |>
+  dplyr::filter(predictor == "smoking") |>
+  dplyr::pull(percent)
+percent_statins <- selection_frequency |>
+  dplyr::filter(predictor == "statins") |>
+  dplyr::pull(percent)
+stopifnot(percent_statins == 100)
+
+frequency_headings <- c("Predictor", "Samples", "Percent")
+selection_frequency |>
+  knitr::kable(digits = 1, col.names = frequency_headings)
+```
+
+Number of [bootstrap samples](@sds:def-bootstrap-sample), out of `r n_bootstrap`,
+in which [backward selection](@lds:def-backward-selection) by [AIC](@sds:def-aic) keeps each [predictor](#def-predictors) of LDL cholesterol.
+
+:::
