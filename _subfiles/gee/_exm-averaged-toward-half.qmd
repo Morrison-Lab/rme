@@ -15,8 +15,8 @@ both from @exm-marginal-model.
 #| code-fold: true
 toward_half <- tibble::tibble(
   period = 1:4,
-  typical = unname(cbpp_typical),
-  averaged = unname(cbpp_average)
+  typical = cbpp_typical |> unname(),
+  averaged = cbpp_average |> unname()
 ) |>
   dplyr::mutate(
     typical_logit = qlogis(typical),

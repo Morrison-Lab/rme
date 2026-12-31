@@ -4,11 +4,12 @@
 In the setting of @lem-averaged-logit-slope,
 suppose that $-\alpha_j$ has the same [distribution](@pds:def-distribution) as $\alpha_j$.
 A [Gaussian distribution](@pds:def-normal) with mean 0 has this property.
-A typical cluster has the [random effect](#def-random-effect) 0,
-so its [probability](@pds:def-probability) is $\expitf{\lincomp}$.
+In a typical cluster,
+the [random effect](#def-random-effect) is 0,
+and the [probability](@pds:def-probability) is $\expitf{\lincomp}$.
 If this probability is not one half,
 then the averaged probability $\bar{\prob}(\lincomp)$ is on the same side of one half,
-and it is closer to one half on the [logit](#def-logit-fn) scale:
+and it is closer to one half on the [logit scale](#def-logit-fn):
 
 $$\abs{\logitf{\bar{\prob}(\lincomp)}} < \abs{\lincomp}$$ {#eq-averaged-toward-half}
 
@@ -18,29 +19,29 @@ then the averaged probability is one half too.
 
 ::: proof
 
-**Part 1: a typical probability of one half.**
+**Part 1: a typical [probability](@pds:def-probability) of one half.**
 The [linear component](#def-linear-predictor) $\lincomp$ is then 0.
-For every value $a$ of the random effect,
+For every value $a$ of the [random effect](#def-random-effect),
 changing its sign exchanges the probabilities of the [outcome](#def-outcome) and of its [complement](@pds:def-complement):
 
 $$
 \ba
-\expitf{-a}
-&= \frac{1}{1 + \expf{a}}
-&& \text{(expit of } -a \text{)}
-\\
-&= \frac{1 + \expf{a} - \expf{a}}{1 + \expf{a}}
-&& \text{(} \expf{a} - \expf{a} \text{ is 0)}
-\\
+1 - \expitf{a} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 &= 1 - \frac{\expf{a}}{1 + \expf{a}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-&& \text{(two fractions)}
-\\
-&= 1 - \expitf{a} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 && \text{(expit of } a \text{)}
+\\
+&= \frac{1 + \expf{a}}{1 + \expf{a}} - \frac{\expf{a}}{1 + \expf{a}}
+&& \text{(common denominator)}
+\\
+&= \frac{1}{1 + \expf{a}}
+&& \text{(subtract)}
+\\
+&= \expitf{-a}
+&& \text{(expit of } -a \text{)}
 \ea
 $$ {#eq-expit-sign-change}
 
-The first line uses @thm-expit-expressions.
+The first and last lines use @thm-expit-expressions.
 The averaged probability at 0 is therefore one minus itself:
 
 $$
@@ -77,7 +78,8 @@ Compare the linear components $\lincomp$ and 0 with @thm-averaged-odds-ratio:
   the difference $\logitf{\bar{\prob}(0)} - \logitf{\bar{\prob}(\lincomp)}$ is positive and less than $0 - \lincomp$.
   So $\logitf{\bar{\prob}(\lincomp)}$ is negative and greater than $\lincomp$.
 
-In both cases the two logits have the same sign,
+For either sign of $\lincomp$,
+the two [logits](#def-logit-fn) have the same sign,
 which puts the two probabilities on the same side of one half,
 and @eq-averaged-toward-half holds.
 
