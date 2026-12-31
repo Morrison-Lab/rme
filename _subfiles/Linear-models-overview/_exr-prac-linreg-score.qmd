@@ -32,16 +32,16 @@ $$
 \ba
 \derivf{\llik}{\b_0}
 &= -\frac{1}{2\ss}\deriv{\b_0}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)^2
-&& \text{(first term is free of } \b_0 \text{)}
+\\ &\quad \text{(first term is free of } \b_0 \text{)}
 \\
 &= -\frac{1}{2\ss}\sumin 2(\outvar_i - \b_0 - \b_1 \predvar_i)(-1)
-&& \text{(chain rule)}
+\\ &\quad \text{(chain rule)}
 \\
 &= \frac{1}{2\ss}\sumin 2(\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(multiply the two minus signs)}
+\\ &\quad \text{(multiply the two minus signs)}
 \\
 &= \frac{1}{\ss}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(} 2 / 2 = 1 \text{)}
+\\ &\quad \text{(} 2 / 2 = 1 \text{)}
 \ea
 $$ {#eq-prac-linreg-score-intercept}
 
@@ -69,16 +69,16 @@ $$
 \ba
 \derivf{\llik}{\b_1}
 &= -\frac{1}{2\ss}\deriv{\b_1}\sumin (\outvar_i - \b_0 - \b_1 \predvar_i)^2
-&& \text{(first term is free of } \b_1 \text{)}
+\\ &\quad \text{(first term is free of } \b_1 \text{)}
 \\
 &= -\frac{1}{2\ss}\sumin 2(\outvar_i - \b_0 - \b_1 \predvar_i)(-\predvar_i)
-&& \text{(chain rule)}
+\\ &\quad \text{(chain rule)}
 \\
 &= \frac{1}{2\ss}\sumin 2\predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(multiply the two minus signs)}
+\\ &\quad \text{(multiply the two minus signs)}
 \\
 &= \frac{1}{\ss}\sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(} 2 / 2 = 1 \text{)}
+\\ &\quad \text{(} 2 / 2 = 1 \text{)}
 \ea
 $$ {#eq-prac-linreg-score-slope}
 
@@ -87,16 +87,16 @@ Setting this score to zero gives the second normal equation:
 $$
 \ba
 0 &= \frac{1}{\ss}\sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(score equation)}
+\\ &\quad \text{(score equation)}
 \\
 0 &= \sumin \predvar_i(\outvar_i - \b_0 - \b_1 \predvar_i)
-&& \text{(multiply by } \ss \text{)}
+\\ &\quad \text{(multiply by } \ss \text{)}
 \\
 0 &= \sumin \predvar_i \outvar_i - \b_0\sumin \predvar_i - \b_1\sumin \predvar_i^2
-&& \text{(distribute and split the sum)}
+\\ &\quad \text{(distribute and split the sum)}
 \\
 \sumin \predvar_i \outvar_i &= \b_0\sumin \predvar_i + \b_1\sumin \predvar_i^2
-&& \text{(rearrange)}
+\\ &\quad \text{(rearrange)}
 \ea
 $$ {#eq-prac-linreg-second-normal}
 

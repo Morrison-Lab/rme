@@ -8,16 +8,16 @@ $$
 & \estmeanf{1, 36} - \estmeanf{0, 36}
 \\
 &= \paren{\eb_0 + \eb_M + \eb_A \cdot 36 + \eb_{AM} \cdot 36} - \paren{\eb_0 + \eb_A \cdot 36}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= \eb_0 - \eb_0 + \eb_A \cdot 36 - \eb_A \cdot 36 + \eb_M + \eb_{AM} \cdot 36
-&& \text{(regroup)}
+\\ &\quad \text{(regroup)}
 \\
 &= \eb_M + \eb_{AM} \cdot 36
-&& \text{(subtract the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \\
 &= `r pred_male - pred_female`
-&& \text{(estimates)}
+\\ &\quad \text{(estimates)}
 \ea
 $$ {#eq-pred-interact-sex-diff-36}
 

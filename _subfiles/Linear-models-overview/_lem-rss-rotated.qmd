@@ -47,14 +47,14 @@ $$
 \ba
 \vY - \hat{\vY}
 &= \vY - \sumto{j}{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
-&& \text{(project onto the column space)}
+\\ &\quad \text{(project onto the column space)}
 \\
 &= \sumto{j}{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
 - \sumto{j}{r} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
-&& \text{(coordinates of } \vY \text{ in the basis)}
+\\ &\quad \text{(coordinates of } \vY \text{ in the basis)}
 \\
 &= \sum_{j=r+1}^{\nobs} (\dprod{\vec{u}_j}{\vY})\, \vec{u}_j
-&& \text{(subtract the first } r \text{ terms)}
+\\ &\quad \text{(subtract the first } r \text{ terms)}
 \ea
 $$ {#eq-fitted-difference-rotated}
 
@@ -89,25 +89,25 @@ $$
 \ba
 \RSS
 &= \normsq{\vY - \hat{\vY}}
-&& \text{(definition of } \RSS \text{)}
+\\ &\quad \text{(definition of } \RSS \text{)}
 \\
 &= \normsq{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}
-&& \text{(substitute the previous two results)}
+\\ &\quad \text{(substitute the previous two results)}
 \\
 &= \dprod{\paren{\sum_{i=r+1}^{\nobs} \s Z_i \vec{u}_i}}{\paren{\sum_{j=r+1}^{\nobs} \s Z_j \vec{u}_j}} % <!-- check-macro-expansions: allow: a dot product of two sums, not a power -->
-&& \text{(squared length as a dot product)}
+\\ &\quad \text{(squared length as a dot product)}
 \\
 &= \sum_{i=r+1}^{\nobs} \sum_{j=r+1}^{\nobs} \ss Z_i Z_j \paren{\dprod{\vec{u}_i}{\vec{u}_j}}
-&& \text{(distribute)}
+\\ &\quad \text{(distribute)}
 \\
 &= \sum_{j=r+1}^{\nobs} \ss Z_j^2 \paren{\dprod{\vec{u}_j}{\vec{u}_j}}
-&& \text{(} \dprod{\vec{u}_i}{\vec{u}_j} = 0 \text{ when } i \ne j \text{)}
+\\ &\quad \text{(} \dprod{\vec{u}_i}{\vec{u}_j} = 0 \text{ when } i \ne j \text{)}
 \\
 &= \sum_{j=r+1}^{\nobs} \ss Z_j^2
-&& \text{(} \dprod{\vec{u}_j}{\vec{u}_j} = 1 \text{)}
+\\ &\quad \text{(} \dprod{\vec{u}_j}{\vec{u}_j} = 1 \text{)}
 \\
 &= \ss \sum_{j=r+1}^{\nobs} Z_j^2
-&& \text{(factor out } \ss \text{)}
+\\ &\quad \text{(factor out } \ss \text{)}
 \ea
 $$ {#eq-rss-rotated-steps}
 :::

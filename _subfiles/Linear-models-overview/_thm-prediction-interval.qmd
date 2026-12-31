@@ -107,22 +107,22 @@ $$
 \ba
 \Prf{T \in \sb{-q, q}}
 &= \Prf{T \le q} - \Prf{T \le -q}
-&& \text{(} T \text{ is continuous)}
+\\ &\quad \text{(} T \text{ is continuous)}
 \\
 &= \Prf{T \le q} - \Prf{T \ge q}
-&& \text{(equal tails)}
+\\ &\quad \text{(equal tails)}
 \\
 &= \Prf{T \le q} - \paren{1 - \Prf{T \le q}} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
-&& \text{(complement)}
+\\ &\quad \text{(complement)}
 \\
 &= \paren{1 - \frac{\alpha}{2}} - \paren{1 - \paren{1 - \frac{\alpha}{2}}} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
-&& \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
+\\ &\quad \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
 \\
 &= \paren{1 - \frac{\alpha}{2}} - \frac{\alpha}{2} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
-&& \text{(subtract inside the parentheses)}
+\\ &\quad \text{(subtract inside the parentheses)}
 \\
 &= 1 - \alpha
-&& \text{(subtract)}
+\\ &\quad \text{(subtract)}
 \ea
 $$ {#eq-prediction-t-prob}
 

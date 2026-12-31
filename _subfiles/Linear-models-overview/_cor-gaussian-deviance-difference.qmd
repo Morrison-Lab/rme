@@ -17,13 +17,13 @@ $$
 \ba
 D_1 - D_2
 &= \frac{\RSS_1 - \RSS_{\text{sat}}}{\es^2} - \frac{\RSS_2 - \RSS_{\text{sat}}}{\es^2}
-&& \text{(deviance of each model)}
+\\ &\quad \text{(deviance of each model)}
 \\
 &= \frac{\RSS_1 - \RSS_{\text{sat}} - \RSS_2 + \RSS_{\text{sat}}}{\es^2}
-&& \text{(combine the fractions)}
+\\ &\quad \text{(combine the fractions)}
 \\
 &= \frac{\RSS_1 - \RSS_2}{\es^2}
-&& \text{(} {-\RSS_{\text{sat}}} + \RSS_{\text{sat}} = 0 \text{)}
+\\ &\quad \text{(} {-\RSS_{\text{sat}}} + \RSS_{\text{sat}} = 0 \text{)}
 \ea
 $$ {#eq-gaussian-deviance-difference-steps}
 :::

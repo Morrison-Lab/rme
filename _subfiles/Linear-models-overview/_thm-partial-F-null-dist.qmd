@@ -23,16 +23,16 @@ $$
 \ba
 V_1
 &= \frac{\RSS_0 - \RSS_1}{\ss}
-&& \text{(definition of } V_1 \text{)}
+\\ &\quad \text{(definition of } V_1 \text{)}
 \\
 &= \frac{1}{\ss}\paren{\ss \sum_{j=p_1+1}^{\nobs} Z_j^2 - \ss \sum_{j=p_2+1}^{\nobs} Z_j^2}
-&& \text{(substitute both sums of squares)}
+\\ &\quad \text{(substitute both sums of squares)}
 \\
 &= \sum_{j=p_1+1}^{\nobs} Z_j^2 - \sum_{j=p_2+1}^{\nobs} Z_j^2
-&& \text{(multiply each term by } 1 / \ss \text{)}
+\\ &\quad \text{(multiply each term by } 1 / \ss \text{)}
 \\
 &= \sum_{j=p_1+1}^{p_2} Z_j^2
-&& \text{(subtract the terms with } j > p_2 \text{)}
+\\ &\quad \text{(subtract the terms with } j > p_2 \text{)}
 \ea
 $$ {#eq-F-numerator-chisq}
 

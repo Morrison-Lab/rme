@@ -19,19 +19,19 @@ $$
 & \estmeanf{1, 36} - \estmeanf{0, 36}
 \\
 &= \paren{\eb_0 + \eb_M \cdot 1 + \eb_A \cdot 36} - \paren{\eb_0 + \eb_M \cdot 0 + \eb_A \cdot 36}
-&& \text{(substitute)}
+\\ &\quad \text{(substitute)}
 \\
 &= \eb_0 - \eb_0 + \eb_M \cdot 1 - \eb_M \cdot 0 + \eb_A \cdot 36 - \eb_A \cdot 36
-&& \text{(regroup)}
+\\ &\quad \text{(regroup)}
 \\
 &= \eb_M \cdot 1 - \eb_M \cdot 0
-&& \text{(subtract the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \\
 &= \eb_M
-&& \text{(multiply)}
+\\ &\quad \text{(multiply)}
 \\
 &= `r coef(bw_lm1)[["sexmale"]]`
-&& \text{(estimate)}
+\\ &\quad \text{(estimate)}
 \ea
 $$ {#eq-pred-parallel-sex-diff-36-short}
 
