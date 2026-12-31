@@ -14,7 +14,7 @@ and let $\emean_\iobs$
 be the [fitted value](#def-fitted-value) of observation $\iobs$,
 which is $t_\iobs \expf{\lincomp(\vx_\iobs)}$
 evaluated at $\vb = \evb$.
-Then the outcomes and the fitted values have equal [totals](@mds:def-summation)
+Then the [outcomes](#def-outcome) and the fitted values have equal [totals](@mds:def-summation)
 after each is multiplied by any one covariate of the model.
 For every $j \in \cb{0, 1, \lds, p}$:
 

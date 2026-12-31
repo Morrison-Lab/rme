@@ -5,7 +5,7 @@
 
 - **All observations:**
   the [covariate](@sds:def-covariate) of the [intercept term](@mds:def-intercept) is 1 for each of them.
-- **A non-reference [level](@sds:def-categorical-var) of a categorical covariate:**
+- **A non-reference [level](@sds:def-categorical-var) of a [categorical covariate](@sds:def-categorical-var):**
   the level's [indicator variable](@sds:def-indicator-variable) is one of the model's covariates.
 - **The [reference level](@sds:def-reference-level) of a categorical covariate:**
   its indicator variable is 1 minus the [sum](@mds:def-summation) of the other levels' indicator variables.
