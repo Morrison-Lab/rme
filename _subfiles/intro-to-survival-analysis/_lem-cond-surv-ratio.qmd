@@ -1,33 +1,31 @@
 :::{#lem-cond-surv-ratio}
-#### Conditional survival as a ratio
+#### Conditional survival is a ratio of survival function values
 
-For $\tau_1 < \tau_2$, the conditional probability of surviving past $\tau_2$
-given survival past $\tau_1$ is the ratio of [survival function](#def-surv-fn) values:
+Let $\tau_2$ be a later time than $\tau_1$, that is, $\tau_1 < \tau_2$.
+Suppose that the [survival function](#def-surv-fn) is positive at $\tau_1$, that is, $\survf{\tau_1} > 0$.
+Then the [conditional probability](@pds:def-conditional-prob) of surviving past $\tau_2$, given [survival](#def-surv-fn) past $\tau_1$,
+is the [ratio](@mds:def-ratio) of the [survival function](#def-surv-fn) at the two times:
 
 $$
-\Pr(T > \tau_2 \mid T > \tau_1) = \frac{\surv(\tau_2)}{\surv(\tau_1)}.
+\condPr{T > \tau_2}{T > \tau_1} = \frac{\survf{\tau_2}}{\survf{\tau_1}}
 $$ {#eq-cond-surv-ratio}
 :::
 
 {{< slidebreak >}}
 
 ::: {.proof}
-Since $\tau_2 > \tau_1$, the event $\{T > \tau_2\}$ is a subset of $\{T > \tau_1\}$,
-so their intersection is just $\{T > \tau_2\}$
-([subset property](@pds:thm-prob-subset)).
-By the [definition of conditional probability](@pds:def-conditional-prob),
+Everyone who survives past $\tau_2$ has also survived past the earlier time $\tau_1$.
+So the [event](@pds:def-event) that both $T > \tau_2$ and $T > \tau_1$ happen is the event that $T > \tau_2$:
 
 $$
 \ba
-\Pr(T > \tau_2 \mid T > \tau_1)
-&= \frac{\Pr(T > \tau_2,\ T > \tau_1)}{\Pr(T > \tau_1)}
-&& \text{(definition of conditional probability)}
-\\
-&= \frac{\Pr(T > \tau_2)}{\Pr(T > \tau_1)}
-&& \text{(}\{T > \tau_2\} \subseteq \{T > \tau_1\}\text{)}
-\\
-&= \frac{\surv(\tau_2)}{\surv(\tau_1)} .
-&& \text{(definition of the survival function)}
+\condPr{T > \tau_2}{T > \tau_1}
+&= \frac{\Prf{T > \tau_2, \; T > \tau_1}}{\Prf{T > \tau_1}}
+\\ &\quad \text{(definition of conditional probability)}
+\\ &= \frac{\Prf{T > \tau_2}}{\Prf{T > \tau_1}}
+\\ &\quad \text{(} T > \tau_2 \text{ implies } T > \tau_1 \text{)}
+\\ &= \frac{\survf{\tau_2}}{\survf{\tau_1}}
+\\ &\quad \text{(definition of the survival function)}
 \ea
-$$
+$$ {#eq-cond-surv-ratio-steps}
 :::

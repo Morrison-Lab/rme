@@ -4,14 +4,14 @@
 <!-- local-definition-ok: this chapter's figure and distribution summary build on this example -->
 <!-- no-figure: @fig-exp-hazard, right after this example, plots these hazard functions -->
 
-Suppose $T$ has an [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)
+Suppose $T$ has an [exponential distribution](@pds:def-exponential)
 with [rate](@mds:def-rate) $\rate > 0$.
 For $t \ge 0$, its [hazard function](#def-hazard) is:
 
 $$
 \ba
 \haz(t)
-&= \frac{f(t)}{\surv(t)}
+&= \frac{\pdf(t)}{\surv(t)}
 && \text{(hazard equals density over survival)}\\
 &= \frac{\rate  \ef{-\rate t}}{\ef{-\rate t}}
 && \text{(exponential density and survival function)}\\

@@ -1,11 +1,12 @@
 :::{#def-lognormal}
 #### Log-normal distribution
 
-A positive [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $T$
+A positive [random variable](@pds:def-random-variable) $T$
 has a **log-normal distribution**
-if its [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) has a [Gaussian (normal) distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
-[@klein2003survival, Section 2.5]:
+if its [logarithm](@mds:def-natural-log) has a [Gaussian (normal) distribution](@pds:def-normal)
+[@klein2003survival, Section 2.5;
+@wiktionary_log-normal_distribution]:
 
-$$\logf{T} \sim \Normal(\mu, \sigma^2)$$ {#eq-def-lognormal}
+$$\logf{T} \sim \dNf{\m, \ss}$$ {#eq-def-lognormal}
 
 :::
