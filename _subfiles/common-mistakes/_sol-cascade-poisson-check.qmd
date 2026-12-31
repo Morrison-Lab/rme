@@ -9,37 +9,37 @@ $$
 \ba
 \llik_\iobs(\vb)
 &= \logf{\Lik_\iobs(\vb)}
-&& \text{(line 2)}
+\\ &\quad \text{(line 2)}
 \\
 &= \logf{\frac{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}}{\outvar_\iobs!}}
-&& \text{(line 3)}
+\\ &\quad \text{(line 3)}
 \\
 &= \logf{\mean_\iobs^{\outvar_\iobs} \expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
-&& \text{(log of ratio)}
+\\ &\quad \text{(log of ratio)}
 \\
 &= \logf{\mean_\iobs^{\outvar_\iobs}} + \logf{\expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
-&& \text{(log of product)}
+\\ &\quad \text{(log of product)}
 \\
 &= \outvar_\iobs \logf{\mean_\iobs} + \logf{\expf{-\mean_\iobs}} - \logf{\outvar_\iobs!}
-&& \text{(log of power)}
+\\ &\quad \text{(log of power)}
 \\
 &= \outvar_\iobs \logf{\mean_\iobs} - \mean_\iobs - \logf{\outvar_\iobs!}
-&& \text{(log undoes exp)}
+\\ &\quad \text{(log undoes exp)}
 \\
 &= \outvar_\iobs \logf{t_\iobs \rate_\iobs} - t_\iobs \rate_\iobs - \logf{\outvar_\iobs!}
-&& \text{(line 4)}
+\\ &\quad \text{(line 4)}
 \\
 &= \outvar_\iobs \paren{\logf{t_\iobs} + \logf{\rate_\iobs}} - t_\iobs \rate_\iobs - \logf{\outvar_\iobs!}
-&& \text{(log of product)}
+\\ &\quad \text{(log of product)}
 \\
 &= \outvar_\iobs \paren{\logf{t_\iobs} + \logf{\expf{\lincomp_\iobs}}} - t_\iobs \expf{\lincomp_\iobs} - \logf{\outvar_\iobs!}
-&& \text{(line 5)}
+\\ &\quad \text{(line 5)}
 \\
 &= \outvar_\iobs \paren{\logf{t_\iobs} + \lincomp_\iobs} - t_\iobs \expf{\lincomp_\iobs} - \logf{\outvar_\iobs!}
-&& \text{(log undoes exp)}
+\\ &\quad \text{(log undoes exp)}
 \\
 &= \outvar_\iobs \paren{\logf{t_\iobs} + \dprodf{\vx_\iobs}{\vb}} - t_\iobs \expf{\dprodf{\vx_\iobs}{\vb}} - \logf{\outvar_\iobs!}
-&& \text{(line 6)}
+\\ &\quad \text{(line 6)}
 \ea
 $$ {#eq-poisson-cascade-check}
 
