@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:53:51 (UTC)
+Last modified: 2026-12-31: 13:54:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -509,7 +509,7 @@ The [exponential distribution](https://morrison-lab.github.io/pds/random-variabl
 
 > **NOTE:**
 >
-> *Proof*. The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](../chapters/intro-to-survival-analysis.llms.md#eq-exp-cens-hess), and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal) at ${\lambda}= \hat{{\lambda}}$:
+> *Proof*. The [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf) is the negative of the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the [log-likelihood](../chapters/intro-to-survival-analysis.llms.md#eq-exp-cens-hess), and the [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is its [inverse](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) at ${\lambda}= \hat{{\lambda}}$:
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{{\lambda}}\right)\mathclose{}}
@@ -2901,7 +2901,7 @@ haz_week <- anderson |>
 >
 > *Remark 1.2* (A hazard can be any number from 0 upward).
 >
-> [A hazard is never negative](https://morrison-lab.github.io/pds/random-variables.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.19](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
+> [A hazard is never negative](https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.19](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
 >
 > For the standard treatment in the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.1154 relapses per week. This hazard is larger than 1 in every unit of time longer than $1 / 0.1154 \approx 8.7$ weeks.
 >

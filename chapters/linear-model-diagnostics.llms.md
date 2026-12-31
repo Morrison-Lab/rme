@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:53:51 (UTC)
+Last modified: 2026-12-31: 13:54:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1562,7 +1562,7 @@ If the standardized residuals approximately follow $N(0,1)$, the points should f
 
 If the Gaussian model were correct, the points should fall approximately on the reference line.
 
-The **reference line** passes through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75: it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$, where $\Phi^{-1}$ is the standard normal [quantile function](https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function) and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals. If the standardized residuals are approximately $N(0,1)$, this line should be close to the identity line $y = x$, and the points should fall roughly along a straight line.
+The **reference line** passes through the pairs of theoretical and empirical quantiles at probabilities 0.25 and 0.75: it connects $(\Phi^{-1}(0.25),\, \hat{Q}_{0.25})$ and $(\Phi^{-1}(0.75),\, \hat{Q}_{0.75})$, where $\Phi^{-1}$ is the standard normal [quantile function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) and $\hat{Q}_p$ is the $p$-th sample quantile of the standardized residuals. If the standardized residuals are approximately $N(0,1)$, this line should be close to the identity line $y = x$, and the points should fall roughly along a straight line.
 
 Systematic deviations from the line suggest departures from normality:
 
@@ -1759,7 +1759,7 @@ qqplot_lm2 <-
 
 A [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) compares [quantiles](https://morrison-lab.github.io/sds/nonparametric-models.html#def-sample-quantile), which can be hard to picture. Two other plots make the same comparison with more familiar axes:
 
-- the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of the [standardized residuals](#def-stred), drawn over a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf)
+- the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) of the [standardized residuals](#def-stred), drawn over a [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf)
 - a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) of the standardized residuals, drawn over a [normal density](https://morrison-lab.github.io/pds/random-variables.html#def-normal)
 
 In both plots, the normal curve has the same mean and the same [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) as the standardized residuals. With mean ${\bar{{\hat{\varepsilon}'{}}}}$ and standard deviation ${\operatorname{sd}\mathopen{}\left({\hat{\varepsilon}'{}}\right)\mathclose{}}$, the normal CDF is:
@@ -1877,7 +1877,7 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > [Figure 3.11](#fig-qq-alternatives-hers) shows the [standardized residuals](#def-stred) in three ways:
 >
 > - The [kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) shows the shape directly: the peak is left of the Gaussian peak, and the right tail is longer than the left tail.
-> - The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is close to the Gaussian [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) everywhere. The largest vertical gap is 0.048, and the long tail is almost invisible.
+> - The [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) is close to the Gaussian [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) everywhere. The largest vertical gap is 0.048, and the long tail is almost invisible.
 > - The [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) shows the tail most clearly. In this [sample](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample), 30 [standardized residuals](#def-stred) are larger than 3, and a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) would give about 4.
 >
 > > **NOTE:**
@@ -1933,14 +1933,14 @@ $$\Phi\mathopen{}\left(\frac{{\hat{\varepsilon}'{}}- {\bar{{\hat{\varepsilon}'{}
 > > | Plot | Strength | Weakness |
 > > |:---|:---|:---|
 > > | [Kernel density](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) over [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) | Shows skewness and separate peaks directly | The curve depends on how much we smooth |
-> > | [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) over [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) | Uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with no smoothing | Hides the tails, where both curves are close to 0 or 1 |
+> > | [Empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) over [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) | Uses every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with no smoothing | Hides the tails, where both curves are close to 0 or 1 |
 > > | [QQ plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-qq-plot) | Shows the tails clearly | Takes practice to read |
 > >
 > > Table 3.1: Strengths and weaknesses of three plots for comparing [standardized residuals](#def-stred) with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal).
 
 > **NOTE:**
 >
-> *Remark 3.2* (Avoiding the Kolmogorov–Smirnov p-value here). The largest vertical gap between the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) and the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) is the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) of the [Kolmogorov–Smirnov test](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test). Don’t use the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`ks.test()`](https://rdrr.io/r/stats/ks.test.html) for this comparison, because the normal curve uses a mean and a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) that we [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the same [standardized residuals](#def-stred). The [R documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/ks.test.html) says that the parameters “must be pre-specified and not estimated from the data”. For a formal test, use the [Shapiro–Wilk test](#def-shapiro-wilk-test), which allows for an unknown mean and standard deviation.
+> *Remark 3.2* (Avoiding the Kolmogorov–Smirnov p-value here). The largest vertical gap between the [empirical CDF](https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf) and the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [CDF](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) is the [statistic](https://morrison-lab.github.io/sds/inference.html#def-test-statistic) of the [Kolmogorov–Smirnov test](https://en.wikipedia.org/wiki/Kolmogorov%E2%80%93Smirnov_test). Don’t use the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) from [`ks.test()`](https://rdrr.io/r/stats/ks.test.html) for this comparison, because the normal curve uses a mean and a [standard deviation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-sd) that we [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) from the same [standardized residuals](#def-stred). The [R documentation](https://stat.ethz.ch/R-manual/R-patched/library/stats/html/ks.test.html) says that the parameters “must be pre-specified and not estimated from the data”. For a formal test, use the [Shapiro–Wilk test](#def-shapiro-wilk-test), which allows for an unknown mean and standard deviation.
 
 ## 3.4 Formal diagnostic tests for linear regression assumptions
 
@@ -3070,7 +3070,9 @@ The [`regressinator`](https://www.refsmmat.com/regressinator/) package makes lin
 
 > **NOTE:**
 >
-> **Definition 4.1 (Cook’s distance)** For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters, the **Cook’s distance** for observation $i$ is
+> **Definition 4.1 (Cook’s distance)**
+>
+> For [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) with $p$ parameters, the **Cook’s distance** for [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$ is [\[23\]](#ref-wikipedia_cook_s_distance)
 >
 > $$D_i
 > \stackrel{\text{def}}{=}\frac{{(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{(-i)} - \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})}^{\top}

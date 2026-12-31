@@ -292,46 +292,6 @@
    "url": "https://morrison-lab.github.io/cie/confounding.html#def-backdoor-path"
   },
   {
-   "id": "mds/algebra-basics#def-reciprocal",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-reciprocal",
-   "kind": "def",
-   "title": "reciprocal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-reciprocal"
-  },
-  {
-   "id": "mds/algebra-basics#def-square-root",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-square-root",
-   "kind": "def",
-   "title": "square root",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
-  },
-  {
-   "id": "mds/algebra-exponentials#def-logarithm",
-   "site": "mds",
-   "page": "algebra-exponentials",
-   "div": "def-logarithm",
-   "kind": "def",
-   "title": "logarithm",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
-  },
-  {
-   "id": "mds/algebra-polynomials#def-slope",
-   "site": "mds",
-   "page": "algebra-polynomials",
-   "div": "def-slope",
-   "kind": "def",
-   "title": "slope",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope"
-  },
-  {
    "id": "mds/algebra-sums#def-denominator",
    "site": "mds",
    "page": "algebra-sums",
@@ -350,16 +310,6 @@
    "title": "numerator",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
-  },
-  {
-   "id": "mds/algebra-sums#def-proportional",
-   "site": "mds",
-   "page": "algebra-sums",
-   "div": "def-proportional",
-   "kind": "def",
-   "title": "proportional",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
   },
   {
    "id": "mds/algebra-sums#def-ratio",
@@ -382,16 +332,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
-   "id": "mds/calculus-derivatives#def-second-derivative",
-   "site": "mds",
-   "page": "calculus-derivatives",
-   "div": "def-second-derivative",
-   "kind": "def",
-   "title": "second derivative",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
-  },
-  {
    "id": "mds/calculus-integration#def-riemann-integral",
    "site": "mds",
    "page": "calculus-integration",
@@ -410,26 +350,6 @@
    "title": "linear combination",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination"
-  },
-  {
-   "id": "pds/distributions#cor-gamma-variance",
-   "site": "pds",
-   "page": "distributions",
-   "div": "cor-gamma-variance",
-   "kind": "cor",
-   "title": "gamma variance",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance"
-  },
-  {
-   "id": "pds/distributions#def-gamma",
-   "site": "pds",
-   "page": "distributions",
-   "div": "def-gamma",
-   "kind": "def",
-   "title": "gamma",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/distributions.html#def-gamma"
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -460,26 +380,6 @@
    "title": "discrete hazard",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-hazard"
-  },
-  {
-   "id": "pds/random-variables#def-distribution",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-distribution",
-   "kind": "def",
-   "title": "distribution",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
-  },
-  {
-   "id": "pds/random-variables#def-normal",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-normal",
-   "kind": "def",
-   "title": "normal",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
   },
   {
    "id": "pds/random-variables#def-pdf",
@@ -530,16 +430,6 @@
    "title": "cov",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
-  },
-  {
-   "id": "pds/variance-covariance#def-deviation-pop-mean",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-deviation-pop-mean",
-   "kind": "def",
-   "title": "deviation pop mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
   },
   {
    "id": "pds/variance-covariance#def-sd",
@@ -6997,7 +6887,7 @@
    "page": "nonparametric-survival-analysis",
    "div": "lem-cond-surv-ratio",
    "kind": "lem",
-   "title": "Conditional survival as a ratio",
+   "title": "Conditional survival is a ratio of survival function values",
    "external": false,
    "position": 0
   },
@@ -9122,16 +9012,6 @@
    "url": "https://morrison-lab.github.io/sds/categorical-tests.html#def-odds-ratio"
   },
   {
-   "id": "sds/correlation-regression#def-ols",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-ols",
-   "kind": "def",
-   "title": "ols",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-ols"
-  },
-  {
    "id": "sds/correlation-regression#def-r-squared",
    "site": "sds",
    "page": "correlation-regression",
@@ -9140,26 +9020,6 @@
    "title": "r squared",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-r-squared"
-  },
-  {
-   "id": "sds/correlation-regression#def-rss",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-rss",
-   "kind": "def",
-   "title": "rss",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/correlation-regression.html#def-rss"
-  },
-  {
-   "id": "sds/data#def-indicator-variable",
-   "site": "sds",
-   "page": "data",
-   "div": "def-indicator-variable",
-   "kind": "def",
-   "title": "indicator variable",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/data.html#def-indicator-variable"
   },
   {
    "id": "sds/estimation#def-estimate",
@@ -9232,16 +9092,6 @@
    "url": "https://morrison-lab.github.io/sds/exponential-families.html#def-natural-parameter"
   },
   {
-   "id": "sds/inference#def-chi-square-dist",
-   "site": "sds",
-   "page": "inference",
-   "div": "def-chi-square-dist",
-   "kind": "def",
-   "title": "chi square dist",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist"
-  },
-  {
    "id": "sds/inference#def-confidence-interval",
    "site": "sds",
    "page": "inference",
@@ -9250,36 +9100,6 @@
    "title": "confidence interval",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/inference.html#def-confidence-interval"
-  },
-  {
-   "id": "sds/inference#def-null-hypothesis",
-   "site": "sds",
-   "page": "inference",
-   "div": "def-null-hypothesis",
-   "kind": "def",
-   "title": "null hypothesis",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis"
-  },
-  {
-   "id": "sds/intro-MLEs#def-mle",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-mle",
-   "kind": "def",
-   "title": "mle",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle"
-  },
-  {
-   "id": "sds/intro-MLEs#def-oinf",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-oinf",
-   "kind": "def",
-   "title": "oinf",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf"
   },
   {
    "id": "sds/logistic-inference#def-covariate-pattern",
@@ -9330,16 +9150,6 @@
    "title": "leverage",
    "external": true,
    "url": "https://morrison-lab.github.io/sds/model-validation.html#def-leverage"
-  },
-  {
-   "id": "sds/nonparametric-models#def-empirical-cdf",
-   "site": "sds",
-   "page": "nonparametric-models",
-   "div": "def-empirical-cdf",
-   "kind": "def",
-   "title": "empirical cdf",
-   "external": true,
-   "url": "https://morrison-lab.github.io/sds/nonparametric-models.html#def-empirical-cdf"
   }
  ],
  "edges": [
@@ -9609,19 +9419,7 @@
   ],
   [
    "rme/Linear-models-overview#thm-intxn-two-readings",
-   "mds/algebra-polynomials#def-slope"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
    "rme/Linear-models-overview#def-coef-interp-procedure"
-  ],
-  [
-   "rme/Linear-models-overview#thm-intxn-two-readings",
-   "sds/data#def-indicator-variable"
   ],
   [
    "rme/Linear-models-overview#thm-linreg-beta-mle",
@@ -13257,31 +13055,11 @@
   ],
   [
    "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "pds/random-variables#def-distribution"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "rme/independence-diagnostics#def-autoregressive-errors"
   ],
   [
    "rme/independence-diagnostics#thm-breusch-godfrey-null",
    "rme/independence-diagnostics#def-breusch-godfrey-diagnostic"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/exploratory-descriptive#def-sample"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/inference#def-chi-square-dist"
-  ],
-  [
-   "rme/independence-diagnostics#thm-breusch-godfrey-null",
-   "sds/inference#def-null-hypothesis"
   ],
   [
    "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
@@ -13290,14 +13068,6 @@
   [
    "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
    "rme/independence-diagnostics#def-resid-autocorrelation"
-  ],
-  [
-   "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
-   "sds/correlation-regression#def-rss"
-  ],
-  [
-   "rme/independence-diagnostics#thm-durbin-watson-autocorrelation",
-   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "rme/independence-diagnostics#thm-slope-variance-ar1",
@@ -13748,10 +13518,6 @@
    "rme/intro-to-survival-analysis#thm-mle-exp"
   ],
   [
-   "rme/intro-to-survival-analysis#cor-mle-exp-mean",
-   "sds/intro-MLEs#def-mle"
-  ],
-  [
    "rme/intro-to-survival-analysis#cor-risk-never-decreases",
    "rme/intro-to-survival-analysis#def-discrete-haz-risk"
   ],
@@ -13792,6 +13558,14 @@
    "pds/random-variables#def-discrete-hazard"
   ],
   [
+   "rme/intro-to-survival-analysis#def-discrete-risk",
+   "rme/Intro-to-GLMs#def-outcome-event"
+  ],
+  [
+   "rme/intro-to-survival-analysis#def-discrete-risk",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
    "rme/intro-to-survival-analysis#def-hazard-ratio",
    "rme/intro-to-survival-analysis#def-hazard"
   ],
@@ -13822,18 +13596,6 @@
   [
    "rme/intro-to-survival-analysis#def-loglogistic",
    "rme/intro-to-survival-analysis#def-surv-fn"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-lognormal",
-   "mds/algebra-exponentials#def-logarithm"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-lognormal",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "rme/intro-to-survival-analysis#def-lognormal",
-   "pds/random-variables#def-random-variable"
   ],
   [
    "rme/intro-to-survival-analysis#def-median-survival",
@@ -14130,10 +13892,6 @@
   [
    "rme/linear-model-diagnostics#def-brown-forsythe-test",
    "rme/linear-model-diagnostics#def-levene-test"
-  ],
-  [
-   "rme/linear-model-diagnostics#def-cooks-distance",
-   "sds/correlation-regression#def-ols"
   ],
   [
    "rme/linear-model-diagnostics#def-cooks-distance-plot",
@@ -15912,10 +15670,6 @@
    "rme/nonparametric-survival-analysis#def-independent-truncation"
   ],
   [
-   "rme/nonparametric-survival-analysis#thm-emp-surv-cdf",
-   "sds/nonparametric-models#def-empirical-cdf"
-  ],
-  [
    "rme/nonparametric-survival-analysis#thm-greenwood",
    "rme/intro-to-survival-analysis#def-kappa"
   ],
@@ -17041,39 +16795,7 @@
   ],
   [
    "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "mds/algebra-basics#def-square-root"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "mds/algebra-sums#def-proportional"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "pds/distributions#cor-gamma-variance"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "pds/distributions#def-gamma"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "pds/variance-covariance#def-sd"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "rme/parametric-survival-models#thm-gamma-regression-sd",
    "rme/parametric-survival-models#def-gamma-regression"
-  ],
-  [
-   "rme/parametric-survival-models#thm-se-mle-exp",
-   "mds/algebra-basics#def-reciprocal"
-  ],
-  [
-   "rme/parametric-survival-models#thm-se-mle-exp",
-   "mds/calculus-derivatives#def-second-derivative"
   ],
   [
    "rme/parametric-survival-models#thm-se-mle-exp",
@@ -17082,10 +16804,6 @@
   [
    "rme/parametric-survival-models#thm-se-mle-exp",
    "rme/intro-to-survival-analysis#thm-mle-exp"
-  ],
-  [
-   "rme/parametric-survival-models#thm-se-mle-exp",
-   "sds/intro-MLEs#def-oinf"
   ],
   [
    "rme/parametric-survival-models#thm-time-unit-hazard",

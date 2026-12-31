@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-31: 12:53:51 (UTC)
+Last modified: 2026-12-31: 13:54:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -266,7 +266,7 @@ In [Figure 1.1](#fig-hers-scatter), each point is one patient. The two groups c
 
 ### 1.1.3 Key variables
 
-[Figure 1.2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) with BMI and with age.
+[Figure 1.2](#fig-hers-key-vars) plots each pair of key variables, colored by statin use. LDL tends to be lower among patients taking statins, and its [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is similar in the two hormone therapy groups. LDL is only weakly [correlated](https://morrison-lab.github.io/pds/covariance.html#def-correlation) with BMI and with age.
 
 > **NOTE:**
 >
@@ -1195,7 +1195,7 @@ We compare the parallel-planes model (`hers_lm1`: `LDL ~ age + BMI`) and the [in
 >
 > Table 2.3: Likelihood ratio test comparing the `hers` parallel-planes (`hers_lm1`) and interaction (`hers_lm2`) models
 
-Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 2.3](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 2.1](#tbl-hers-aic-bic).
+Here, the [likelihood ratio test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lrt-stat) is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant) ([Table 2.3](#tbl-hers-lrt): $\chi^2_1 \approx 1.4$, $p \approx 0.24$): the age-BMI interaction does not fit the data meaningfully better than we would expect from adding one parameter by chance. So of these two models, we prefer the simpler parallel-planes model (`hers_lm1`, [Equation 1.1](#eq-hers-parallel)) on parsimony grounds, consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in [Table 2.1](#tbl-hers-aic-bic).
 
 ### 2.3.2 Adding statin use to the model
 

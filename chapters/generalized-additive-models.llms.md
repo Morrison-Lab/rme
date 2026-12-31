@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 12:53:51 (UTC)
+Last modified: 2026-12-31: 13:54:36 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -437,20 +437,21 @@ Both of these are still **linear** in the coefficients, so all of the GLM machin
 
 ## 4.2 The general estimation recipe
 
-For a continuous response $Y$ and a basis expansion $b_1(\cdot), \ldots, b_K(\cdot)$:
+For a [continuous](https://morrison-lab.github.io/sds/data.html#def-continuous-var) [response](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y$ and a [basis expansion](#def-basis-expansion) $b_1(\cdot), \ldots, b_K(\cdot)$:
 
-1.  **Build the design matrix.** Construct the $n \times (K+1)$ matrix
+1.  **Build the design matrix.** Construct the $n\times (K+1)$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
 
     $$\mathbf{B} = \begin{bmatrix}
     1 & b_1(x_1) & \cdots & b_K(x_1) \\
     1 & b_1(x_2) & \cdots & b_K(x_2) \\
     \vdots & \vdots & \ddots & \vdots \\
-    1 & b_1(x_n) & \cdots & b_K(x_n)
-    \end{bmatrix}.$$
+    1 & b_1(x_{n}) & \cdots & b_K(x_{n})
+    \end{bmatrix}
+    \tag{4.5}$$
 
-2.  **Fit by least squares (or MLE for a GLM).** The OLS estimator $\hat{\beta}= ({\mathbf{B}}^{\top} \mathbf{B})^{-1} {\mathbf{B}}^{\top} \mathbf{y}$ minimizes the residual sum of squares — exactly the linear regression machinery from earlier chapters, just with a different design matrix.
+2.  **Fit by least squares (or MLE for a GLM).** The [OLS estimator](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B}\right)\mathclose{}}^{-1} {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ minimizes the residual sum of squares — exactly the linear regression machinery from earlier chapters, just with a different design matrix.
 
-3.  **Plot the fitted curve.** For a dense grid of $x$ values, compute $\hat{y}(x) = \hat{\beta}_0 + \sum_{k=1}^{K} \hat{\beta}_k b_k(x)$ and plot. Standard errors and pointwise confidence bands come from the usual linear model formulas applied to $\mathbf{B}$.
+3.  **Plot the fitted curve.** For a dense grid of $x$ values, compute $\hat{y}(x) = \hat{\beta}_0 + \sum_{k=1}^{K} \hat{\beta}_k b_k(x)$ and plot. [Standard errors](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-standard-error) and pointwise [confidence bands](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) come from the usual [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) [formulas](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) applied to $\mathbf{B}$.
 
 The remaining design decision is **which basis functions to use** — and that choice is what distinguishes regression splines from smoothing splines from local regression from GAMs.
 
