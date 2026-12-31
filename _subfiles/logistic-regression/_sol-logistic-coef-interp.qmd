@@ -20,13 +20,13 @@ At $p = 0$ and $a = 0$, the [linear predictor](#def-linear-predictor) is
 $$
 \ba
 \lincomp(0, 0) &= \b_0 + \b_P \cd 0 + \b_A \cd 0 + \b_{PA} \cd 0 \cd 0
-&& \text{(model equation at } p = 0, a = 0 \text{)}
+\\ &\quad \text{(model equation at } p = 0, a = 0 \text{)}
 \\
 &= \b_0 + 0 + 0 + 0
-&& \text{(multiply by zero)}
+\\ &\quad \text{(multiply by zero)}
 \\
 &= \b_0
-&& \text{(add zeros)}
+\\ &\quad \text{(add zeros)}
 \ea
 $$ {#eq-wcgs-intxn-beta0}
 
@@ -85,22 +85,22 @@ $$
 \ba
 \derivf{\lincomp(0, a)}{a}
 &= \deriv{a} \paren{\b_0 + \b_P \cd 0 + \b_A a + \b_{PA} \cd 0 \cd a}
-&& \text{(model equation at } p = 0 \text{)}
+\\ &\quad \text{(model equation at } p = 0 \text{)}
 \\
 &= \deriv{a} \paren{\b_0 + 0 + \b_A a + 0}
-&& \text{(multiply by zero)}
+\\ &\quad \text{(multiply by zero)}
 \\
 &= \deriv{a} \paren{\b_0 + \b_A a}
-&& \text{(add zeros)}
+\\ &\quad \text{(add zeros)}
 \\
 &= \deriv{a} \b_0 + \deriv{a} \paren{\b_A a}
-&& \text{(derivative of a sum)}
+\\ &\quad \text{(derivative of a sum)}
 \\
 &= 0 + \b_A
-&& \text{(differentiate)}
+\\ &\quad \text{(differentiate)}
 \\
 &= \b_A
-&& \text{(add zero)}
+\\ &\quad \text{(add zero)}
 \ea
 $$ {#eq-wcgs-intxn-betaA}
 
@@ -143,16 +143,16 @@ $$
 \ba
 \expf{\b_A}
 &= \expf{\lincomp(0, a + 1) - \lincomp(0, a)}
-&& \text{(} \b_A \text{ as a difference in log-odds)}
+\\ &\quad \text{(} \b_A \text{ as a difference in log-odds)}
 \\
 &= \frac{\expf{\lincomp(0, a + 1)}}{\expf{\lincomp(0, a)}}
-&& \text{(exponential of a difference)}
+\\ &\quad \text{(exponential of a difference)}
 \\
 &= \frac{\odds(0, a + 1)}{\odds(0, a)}
-&& \text{(exponential of log-odds)}
+\\ &\quad \text{(exponential of log-odds)}
 \\
 &= \ror(\Delta a = 1 \given P = 0)
-&& \text{(definition of this odds ratio)}
+\\ &\quad \text{(definition of this odds ratio)}
 \ea
 $$ {#eq-wcgs-exp-betaA}
 
@@ -214,19 +214,19 @@ $$
 \ba
 \derivf{\lincomp(1, a)}{a}
 &= \deriv{a} \paren{\b_0 + \b_P \cd 1 + \b_A a + \b_{PA} \cd 1 \cd a}
-&& \text{(model at } p = 1 \text{)}
+\\ &\quad \text{(model at } p = 1 \text{)}
 \\
 &= \deriv{a} \paren{\b_0 + \b_P + \b_A a + \b_{PA} a}
-&& \text{(multiply by one)}
+\\ &\quad \text{(multiply by one)}
 \\
 &= \deriv{a} \b_0 + \deriv{a} \b_P + \deriv{a} \paren{\b_A a} + \deriv{a} \paren{\b_{PA} a}
-&& \text{(derivative of a sum)}
+\\ &\quad \text{(derivative of a sum)}
 \\
 &= 0 + 0 + \b_A + \b_{PA}
-&& \text{(differentiate)}
+\\ &\quad \text{(differentiate)}
 \\
 &= \red{\b_A + \b_{PA}}
-&& \text{(add zeros)}
+\\ &\quad \text{(add zeros)}
 \ea
 $$ {#eq-wcgs-slope-type-a}
 
