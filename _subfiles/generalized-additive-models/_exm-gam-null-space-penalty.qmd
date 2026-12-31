@@ -1,0 +1,35 @@
+::::{#exm-gam-null-space-penalty}
+#### In the WCGS data, the extra penalty removes diastolic blood pressure from a model with systolic blood pressure
+<!-- no-figure: the example compares the effective degrees of freedom of two fits -->
+
+We add smooths of systolic (`sbp`) and diastolic (`dbp`) blood pressure to the [GAM](#def-gam) `m`,
+with and without the extra penalty,
+and compare the [effective degrees of freedom](#def-effective-degrees-of-freedom) of the smooths:
+
+```{r}
+#| label: gam-null-space-penalty
+#| code-fold: show
+m_bp <- update(m, . ~ . + s(sbp) + s(dbp))
+m_bp_select <- update(m_bp, select = TRUE)
+
+bp_fits <- list("select = FALSE" = m_bp, "select = TRUE" = m_bp_select)
+five_edfs <- numeric(5)
+bp_edf <- vapply(bp_fits, smooth_edf, five_edfs)
+round(bp_edf, 2)
+stopifnot(
+  "the text says that the smooth of dbp is zero" =
+    bp_edf["s(dbp)", "select = TRUE"] < 0.01,
+  "the text says that the smooth of bmi has an EDF between 0 and 1" =
+    bp_edf["s(bmi)", "select = TRUE"] < 0.9
+)
+```
+
+Without the extra penalty,
+the smooth of diastolic pressure is almost a straight line.
+With it,
+the smooth of diastolic pressure is zero for every man,
+so the model no longer uses that [predictor](#def-predictors).
+The smooth of BMI has an effective degrees of freedom between 0 and 1:
+the extra penalty shrinks its line toward zero but keeps it.
+
+::::

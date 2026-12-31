@@ -1,0 +1,44 @@
+::::{#exm-gam-basis-dimension}
+#### In the motorcycle data, a basis of dimension 5 is too small
+<!-- check-example-placement: allow: this example applies the basis-dimension check that the list before it describes -->
+
+A study measured the acceleration of a dummy's head <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+in a simulated motorcycle crash [@wood2017generalized, p. 383].
+The `MASS` package has its [data](@sds:def-data-set) [@venables2002modern].
+We fit one smooth of time with three values of `k`,
+and run the basis-dimension check on each fit:
+
+```{r}
+#| label: gam-basis-dimension
+#| code-fold: show
+motorcycle <- MASS::mcycle
+fit_with_k <- function(k) {
+  gam(accel ~ s(times, k = k), data = motorcycle, method = "REML")
+}
+basis_dimensions <- c(5, 10, 20)
+motorcycle_fits <- purrr::map(basis_dimensions, fit_with_k)
+
+set.seed(204)
+basis_checks <- motorcycle_fits |>
+  purrr::map(k.check) |>
+  purrr::reduce(rbind)
+rownames(basis_checks) <- paste("k =", basis_dimensions)
+round(basis_checks, 2)
+```
+
+- **k = 5:** the [basis](@lads:def-basis) is too small.
+  The EDF is close to its [maximum](@mds:def-maximum),
+  the `k-index` is far below 1,
+  and its [p-value](@sds:def-p-value) is small.
+- **k = 10:** the p-value is large,
+  but the EDF is still close to its maximum.
+- **k = 20:** the EDF is well below its maximum,
+  so the penalty, not the basis, sets the [flexibility](@sds:def-flexibility).
+
+In @fig-gam-basis-dimension,
+the curve with `k = 5` misses both the values near 0 just after the impact
+and the lowest values.
+
+{{< include _subfiles/generalized-additive-models/_fig-gam-basis-dimension.qmd >}}
+
+::::

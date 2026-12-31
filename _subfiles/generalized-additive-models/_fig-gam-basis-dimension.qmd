@@ -1,0 +1,45 @@
+::: {#fig-gam-basis-dimension}
+
+```{r}
+#| label: gam-basis-dimension-curves
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: >
+#|   Scatterplot of head acceleration against time after impact, with three curves.
+#|   The curve for k = 5 starts near 37, falls to about -60 near 19 milliseconds, and rises to about 21.
+#|   The curves for k = 10 and k = 20 almost coincide: they stay near 0 until about 13 milliseconds,
+#|   fall to about -120 near 21 milliseconds, rise to about 37 near 32 milliseconds, and return to near 0.
+time_range <- range(motorcycle$times)
+time_grid <- data.frame(
+  times = seq(time_range[1], time_range[2], length.out = 200)
+)
+curve_with_k <- function(fit, k) {
+  time_grid |>
+    dplyr::mutate(accel = predict(fit, time_grid), k = factor(k))
+}
+motorcycle_curves <- purrr::map2(
+  motorcycle_fits,
+  basis_dimensions,
+  curve_with_k
+) |>
+  purrr::list_rbind()
+ggplot(motorcycle) +
+  aes(x = times, y = accel) +
+  geom_point(alpha = 0.4) +
+  geom_line(
+    aes(color = k, linetype = k),
+    data = motorcycle_curves,
+    linewidth = 1
+  ) +
+  labs(
+    x = "Time after impact (milliseconds)",
+    y = "Head acceleration (g)",
+    color = "k",
+    linetype = "k"
+  )
+```
+
+Head acceleration in the `mcycle` data, <!-- check-term-links: allow: "acceleration" is the physical quantity here, not the bootstrap constant -->
+with the [fitted](@sds:def-fitted-model) smooth of time for three [basis](@lads:def-basis) dimensions.
+
+:::
