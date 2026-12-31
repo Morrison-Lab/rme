@@ -97,7 +97,6 @@ Config/build/copy-method: link
 Language: en-US
 Depends: 
     R (>= 4.1)
-LazyData: true
 Remotes:
     pharmaverse/cards@deb02bb831f511ed4884bd1419f23a0284deaddb,
     d-morrison/rmb@1d9c218920b2e5e4fe42539d5c9cfe33eac91217,
