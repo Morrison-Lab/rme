@@ -1,0 +1,57 @@
+:::{#thm-lasso-all-zero}
+#### The LASSO estimate is the zero vector when the penalty is large
+
+Consider a [model](#def-regression-model) with $p$ [coefficients](#def-linear-predictor) and no [intercept term](@mds:def-intercept-term).
+Suppose that its [log-likelihood](@sds:def-loglik) $\llikf{\vb}$ is [concave](@mds:def-concave)
+and has [continuous](@vcods:def-continuous-several) first [partial derivatives](@vcods:def-partial-derivative).
+Let $\score_j$ [denote](@mcs:def-denotes) the partial derivative for $\regcoef_j$ at $\vb = \mathbf{0}_{p \times 1}$.
+Suppose that $\regpar \ge \abs{\score_j}$ for every $j$.
+
+Then the [zero vector](@lads:def-zero-vector) [maximizes](@mds:def-maximum) the penalized log-likelihood in @eq-lasso.
+Every $\vb$ satisfies
+
+$$
+\llikf{\vb} - \regpar \sumto{j}{p} \abs{\regcoef_j} \le \llikf{\mathbf{0}_{p \times 1}}
+$$ {#eq-lasso-all-zero}
+
+:::
+
+::: proof
+First, we use the [concavity](@mds:def-concave) of the [log-likelihood](@sds:def-loglik).
+According to @vcods:thm-convex-first-order for the [convex function](@mds:def-convex-function) $-\llik$,
+
+$$
+\llikf{\vb} \le \llikf{\mathbf{0}_{p \times 1}} + \sumto{j}{p} \score_j \regcoef_j
+$$ {#eq-lasso-all-zero-tangent}
+
+Next, we find an [upper bound](@mds:def-upper-bound) for each term of the [sum](@mds:def-summation):
+
+$$
+\ba
+\score_j \regcoef_j
+&\le \abs{\score_j \regcoef_j}
+&& \text{(property of absolute values)}
+\\ &= \abs{\score_j} \abs{\regcoef_j}
+&& \text{(absolute value of a product)}
+\\ &\le \regpar \abs{\regcoef_j}
+&& \text{(the penalty is large)}
+\ea
+$$ {#eq-lasso-all-zero-term}
+
+Finally, we subtract the penalty from both sides of @eq-lasso-all-zero-tangent and apply @eq-lasso-all-zero-term:
+
+$$
+\ba
+& \llikf{\vb} - \regpar \sumto{j}{p} \abs{\regcoef_j}
+\\ &\quad \le \llikf{\mathbf{0}_{p \times 1}} + \sumto{j}{p} \score_j \regcoef_j - \regpar \sumto{j}{p} \abs{\regcoef_j}
+&& \text{(tangent plane)}
+\\ &\quad \le \llikf{\mathbf{0}_{p \times 1}} + \sumto{j}{p} \regpar \abs{\regcoef_j} - \regpar \sumto{j}{p} \abs{\regcoef_j}
+&& \text{(bound on each term)}
+\\ &\quad = \llikf{\mathbf{0}_{p \times 1}} + \regpar \sumto{j}{p} \abs{\regcoef_j} - \regpar \sumto{j}{p} \abs{\regcoef_j}
+&& \text{(constant factor)}
+\\ &\quad = \llikf{\mathbf{0}_{p \times 1}}
+&& \text{(equal terms)}
+\ea
+$$ {#eq-lasso-all-zero-proof}
+
+:::

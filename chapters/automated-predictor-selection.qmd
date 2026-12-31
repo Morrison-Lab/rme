@@ -455,6 +455,14 @@ uses the year 1 value instead.
 
 :::
 
+## Penalties that remove every predictor {#sec-lasso-all-zero}
+
+{{< include _subfiles/predictor-selection/_thm-lasso-all-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/predictor-selection/_exm-lasso-all-zero.qmd >}}
+
 ## Leave-one-out error of a penalized fit {#sec-penalized-leave-one-out}
 
 The [LASSO](#def-lasso) needs a new fit for every [fold](@sds:def-kfold) of a [cross-validation](#def-kfold).

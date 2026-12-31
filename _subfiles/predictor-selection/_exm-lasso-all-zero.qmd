@@ -1,0 +1,55 @@
+:::{#exm-lasso-all-zero}
+#### The penalty that removes every predictor of LDL
+<!-- no-figure: the example compares seven numbers, which its table shows -->
+
+`glmnet()` [standardizes](@sds:def-standardization) each [predictor](#def-predictors) before it fits the [LASSO](#def-lasso).
+Let $\predvar_{ij}$ [denote](@mcs:def-denotes) the standardized value of predictor $j$ for woman $i$.
+For a [Gaussian linear model](#def-lm-general-form), `glmnet()` [maximizes](@mds:def-maximum)
+[the penalized average](https://glmnet.stanford.edu/articles/glmnet.html#linear-regression-family-gaussian-default)
+
+$$
+-\frac{1}{2 \nobs} \sumin \sqf{\outvari - \outbar - \sumto{j}{p} \predvar_{ij} \regcoef_j} - \regpar \sumto{j}{p} \abs{\regcoef_j}
+$$ {#eq-lasso-glmnet}
+
+The first part of @eq-lasso-glmnet takes the place of the [log-likelihood](@sds:def-loglik) in @thm-lasso-all-zero.
+Its [partial derivatives](@vcods:def-partial-derivative) at $\vb = \mathbf{0}_{p \times 1}$ are
+
+$$
+\score_j = \frac{1}{\nobs} \sumin \predvar_{ij} \paren{\outvari - \outbar}
+$$ {#eq-lasso-glmnet-score}
+
+@tbl-lasso-all-zero gives them for the seven predictors in @fig-lasso-ldl.
+
+:::{#tbl-lasso-all-zero}
+
+```{r}
+#| label: lasso-all-zero
+
+n_ldl <- nrow(x_ldl)
+# scale() divides by n - 1 inside its standard deviation, and glmnet() by n
+x_scaled <- scale(x_ldl) * sqrt(n_ldl / (n_ldl - 1))
+y_centered <- y_ldl - mean(y_ldl)
+score_at_zero <- colMeans(x_scaled * y_centered)
+
+zero_table <-
+  tibble::enframe(score_at_zero, name = "predictor", value = "derivative") |>
+  mutate(size = abs(derivative)) |>
+  arrange(-size)
+
+largest_score <- max(zero_table$size)
+path_start <- max(lasso_fit$lambda)
+stopifnot(abs(largest_score - path_start) < 1e-6)
+
+zero_names <- c("Predictor", "Derivative at zero", "Absolute value")
+knitr::kable(zero_table, digits = 2, col.names = zero_names)
+```
+
+Derivatives of the average log-likelihood at zero [coefficients](#def-linear-predictor), for LDL in HERS.
+
+:::
+
+The largest [absolute value](@mds:def-absolute-value) is `r round(largest_score, 2)`, for `statins`.
+According to @thm-lasso-all-zero, all seven [coefficients](#def-linear-predictor) are zero at a penalty of `r round(largest_score, 2)` or more.
+`glmnet()` starts at the same penalty: `max(lasso_fit$lambda)` is `r round(path_start, 2)`.
+
+:::
