@@ -25,7 +25,7 @@ $$
 $$ {#eq-lasso-soft-threshold-objective}
 
 The [function](@mcs:def-function) $\psi$ is [strictly convex](@mds:def-strictly-convex)
-(a strictly convex quadratic plus the [convex function](@mds:def-convex-function) $\regpar \abs{\regcoef}$),
+(a strictly convex [quadratic](@mds:def-quadratic-polynomial) plus the [convex function](@mds:def-convex-function) $\regpar \abs{\regcoef}$),
 so it has exactly one minimizer.
 On each side of $0$, $\psi$ is a smooth quadratic:
 

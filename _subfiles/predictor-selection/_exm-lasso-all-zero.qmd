@@ -3,7 +3,7 @@
 <!-- no-figure: the example compares seven numbers, which its table shows -->
 
 `glmnet()` [standardizes](@sds:def-standardization) each [predictor](#def-predictors) before it fits the [LASSO](#def-lasso).
-Let $\predvar_{ij}$ [denote](@mcs:def-denotes) the standardized value of predictor $j$ for woman $i$.
+Let $\predvar_{ij}$ [denote](@mcs:def-denotes) the [standardized value](@sds:def-standardization) of predictor $j$ for woman $i$.
 For a [Gaussian linear model](#def-lm-general-form), `glmnet()` [maximizes](@mds:def-maximum)
 [the penalized average](https://glmnet.stanford.edu/articles/glmnet.html#linear-regression-family-gaussian-default)
 
@@ -11,7 +11,8 @@ $$
 -\frac{1}{2 \nobs} \sumin \sqf{\outvari - \outbar - \sumto{j}{p} \predvar_{ij} \regcoef_j} - \regpar \sumto{j}{p} \abs{\regcoef_j}
 $$ {#eq-lasso-glmnet}
 
-The first part of @eq-lasso-glmnet takes the place of the [log-likelihood](@sds:def-loglik) in @thm-lasso-all-zero.
+The first part of @eq-lasso-glmnet is a [concave function](@mds:def-concave) of $\vb$.
+It takes the place of the [log-likelihood](@sds:def-loglik) in @thm-lasso-all-zero.
 Its [partial derivatives](@vcods:def-partial-derivative) at $\vb = \mathbf{0}_{p \times 1}$ are
 
 $$
@@ -44,7 +45,7 @@ zero_names <- c("Predictor", "Derivative at zero", "Absolute value")
 knitr::kable(zero_table, digits = 2, col.names = zero_names)
 ```
 
-Derivatives of the average log-likelihood at zero [coefficients](#def-linear-predictor), for LDL in HERS.
+[Partial derivatives](@vcods:def-partial-derivative) of the first part of @eq-lasso-glmnet at zero [coefficients](#def-linear-predictor), for LDL in HERS.
 
 :::
 
