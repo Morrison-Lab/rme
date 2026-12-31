@@ -54,7 +54,7 @@ $$
 $$ {#eq-linear-polynomial-contrast-first}
 
 Because the weights form [orthonormal vectors](@lads:def-orthonormal-vectors),
-the last sum over $j$ is 1 for the linear contrast and 0 for every other contrast.
+the last [sum](@mds:def-summation) over $j$ is 1 for the linear contrast and 0 for every other contrast.
 
 {{< slidebreak >}}
 
