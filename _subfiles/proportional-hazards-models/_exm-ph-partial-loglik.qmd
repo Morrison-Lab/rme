@@ -21,7 +21,7 @@ By @thm-ph-partial-loglik:
 
 $$
 \ba
-\llik^*(\regcoef)
+\llik^*\paren{\regcoef}
 &= \cb{\regcoef - \logf{2 + 2\ef{\regcoef}}}
 \\ &\quad + \cb{0 - \logf{2 + \ef{\regcoef}}}
 \\ &\quad + \cb{\regcoef - \logf{1 + \ef{\regcoef}}}

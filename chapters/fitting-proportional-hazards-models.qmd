@@ -77,10 +77,10 @@ Recall the model:
 
 $$
 \ba
-\diffloghaz(\vx) &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
+\diffloghaz\paren{\vx} &\eqdef \regcoef_1 \predvar_1 + \cdots + \regcoef_p \predvar_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
 && \text{(difference in log-hazard)}
 \\
-\hazfactorf{\vx} &= \expf{\diffloghaz(\vx)}
+\hazfactorf{\vx} &= \expf{\diffloghaz\paren{\vx}}
 && \text{(risk score)}
 \\
 \condhaz{t}{\vx} &= \teal{\basehazf{t}}\,\red{\hazfactorf{\vx}}
@@ -306,7 +306,7 @@ and finally the assembly that cancels the baseline hazard.
 
 ::: notes
 We maximize this partial likelihood numerically with respect to $\vb$
-(which determines $\diffloghaz(\vx) = \tp{\vx}\vb$ and $\hazfactor(\vx) = \expf{\diffloghaz(\vx)}$).
+(which determines $\diffloghaz\paren{\vx} = \tprod{\vx}{\vb}$ and $\hazfactorf{\vx} = \expf{\diffloghaz\paren{\vx}}$).
 When there are tied event times some adjustments are needed, but the likelihood is similar.
 The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ without [estimating](@sds:def-estimate) $\basehaz$.
 :::
@@ -315,8 +315,8 @@ The [baseline hazard](#def-base-hazard) never enters, so we obtain $\evb$ withou
 
 ::: notes
 **Stage 2: estimating the baseline hazard.**
-Once we have the coefficient estimates $\evb = (\hat\beta_1, \ldots, \hat\beta_p)$ ---
-and hence $\hat\diffloghaz(\vx)$ and $\hat\hazfactor(\vx)$ ---
+Once we have the [coefficient estimates](@sds:def-estimate) $\evb = \paren{\ecoef{1}, \ldots, \ecoef{p}}$ ---
+and hence $\Est{\diffloghaz}\paren{\vx}$ and $\ehazfactorf{\vx}$ ---
 the [baseline cumulative hazard](#def-base-cuhaz) is [estimated](@sds:def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est)
 [@breslow1975analysis]:
 :::
