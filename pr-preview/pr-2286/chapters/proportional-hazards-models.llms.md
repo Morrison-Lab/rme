@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 9:54:38 (UTC)
+Last modified: 2026-12-31: 10:27:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -193,7 +193,7 @@ This chapter defines the model, derives its properties, and checks its main assu
 > \\ &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
 > \\ &\quad \text{(substitute the exponential density and survival function)}
 > \\ &= {\lambda}
-> \\ &\quad \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+> \\ &\quad \text{(divide top and bottom by } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}
 > \tag{1.4}$$
 >
@@ -574,7 +574,7 @@ In contrast with Poisson regression, here ${\eta\mathopen{}\left(t \mid\mathord{
 > \\ &\quad \text{(definition of baseline log-hazard)}
 > \\
 > &= {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
-> \\ &\quad \text{(cancel } {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}\text{)}
+> \\ &\quad \text{(} {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.19}$$
 
@@ -803,7 +803,7 @@ In a proportional hazards model, the [baseline log-hazard](#def-base-loghaz) is 
 > \\ &\quad \text{(distribute the subtraction)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> \\ &\quad \text{(cancel the baseline log-hazard } {{\eta_0}\mathopen{}\left(t\right)\mathclose{}}\text{)}
+> \\ &\quad \text{(} {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} - {{\eta_0}\mathopen{}\left(t\right)\mathclose{}} = 0 \text{)}
 > \\
 > &= (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > \\ &\quad \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
@@ -1187,7 +1187,7 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > && \text{(hazard decomposition)}
 > \\
 > &= \frac{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-> && \text{(cancel } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
+> && \text{(divide top and bottom by } {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{2.54}$$
 >

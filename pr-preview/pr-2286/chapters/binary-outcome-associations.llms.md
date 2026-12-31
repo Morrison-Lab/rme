@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-31: 9:54:38 (UTC)
+Last modified: 2026-12-31: 10:27:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -640,11 +640,11 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > $$\begin{aligned}
 > \xi(\pi_2,\pi_1)
 > &= \rho(\pi_2,\pi_1) - 1
-> && \text{(risk ratio minus 1)}
+> \\ &\quad \text{(risk ratio minus 1)}
 > \\ &= {\mathopen{}\left(\rho(\pi_1,\pi_2)\right)\mathclose{}}^{-1} - 1
-> && \text{(risk ratio with the reference switched)}
+> \\ &\quad \text{(risk ratio with the reference switched)}
 > \\ &= {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^{-1} - 1
-> && \text{(substitute for the risk ratio)}
+> \\ &\quad \text{(substitute for the risk ratio)}
 > \end{aligned}
 > \tag{1.20}$$
 
@@ -1320,15 +1320,15 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
 > &= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
-> && \text{(substitute } \omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \text{)}
+> \\ &\quad \text{(substitute } \omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \text{)}
 > \\
 > &= \frac
 > {\omega}
 > {1 + \omega}
-> && \text{(definition of the inverse-odds function)}
+> \\ &\quad \text{(definition of the inverse-odds function)}
 > \\
 > &= \pi
-> && \text{(probability as a function of odds)}
+> \\ &\quad \text{(probability as a function of odds)}
 > \end{aligned}
 > \tag{1.58}$$
 >
@@ -1337,25 +1337,28 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > $$\begin{aligned}
 > {\operatorname{odds}\mathopen{}\left\{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}\right\}\mathclose{}}
 > &= \frac{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}{1 - {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}
-> && \text{(definition of the odds function)}
+> \\ &\quad \text{(definition of the odds function)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{1 - \frac{\omega}{1 + \omega}}
-> && \text{(definition of the inverse-odds function)}
+> \\ &\quad \text{(definition of the inverse-odds function)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{1 + \omega}{1 + \omega} - \frac{\omega}{1 + \omega}}
-> && \text{(write 1 over the common denominator)}
+> \\ &\quad \text{(write 1 over the common denominator)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{(1 + \omega) - \omega}{1 + \omega}}
-> && \text{(subtract the fractions)}
+> \\ &\quad \text{(subtract the fractions)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{1}{1 + \omega}}
-> && \text{(} \omega- \omega= 0 \text{)}
+> \\ &\quad \text{(} \omega- \omega= 0 \text{)}
 > \\
 > &= \frac{\omega}{1 + \omega} \cdot (1 + \omega)
-> && \text{(divide by a fraction)}
+> \\ &\quad \text{(divide by a fraction)}
+> \\
+> &= \frac{\omega\cdot (1 + \omega)}{1 + \omega}
+> \\ &\quad \text{(multiply the numerators)}
 > \\
 > &= \omega
-> && \text{(divide top and bottom by } 1 + \omega\text{)}
+> \\ &\quad \text{(divide top and bottom by } 1 + \omega\text{)}
 > \end{aligned}
 > \tag{1.59}$$
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 9:54:38 (UTC)
+Last modified: 2026-12-31: 10:27:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1343,7 +1343,7 @@ The hazard function also has a [more general form](https://morrison-lab.github.i
 > \\ &= \frac{1}{N} N {\mathbb{h}}(t)
 > && \text{(add } N \text{ identical terms)}
 > \\ &= {\mathbb{h}}(t)
-> && \text{(cancel } N \text{)}
+> && \text{(} N / N = 1 \text{)}
 > \end{aligned}
 > \tag{4.36}$$
 
@@ -1434,7 +1434,7 @@ The hazard function has an important relationship to the [density](https://morri
 > &= \frac{{\lambda}\text{e}^{-{\lambda}t}}{\text{e}^{-{\lambda}t}}
 > && \text{(exponential density and survival function)}\\
 > &= {\lambda}
-> && \text{(cancel } \text{e}^{-{\lambda}t} \text{)}
+> && \text{(divide top and bottom by } \text{e}^{-{\lambda}t} \text{)}
 > \end{aligned}
 > \tag{4.43}$$
 >
@@ -3136,7 +3136,7 @@ plot_surv_dist <- function(surv, haz, name) {
 > $$\begin{aligned}
 > {\mathbb{h}}(t) &= \frac{c^2 t \text{e}^{-ct}}{(1 + ct) \text{e}^{-ct}}
 > \\ &= \frac{c^2 t}{1 + ct}
-> \\ &\quad \text{(cancel the exponentials)}
+> \\ &\quad \text{(divide top and bottom by } \text{e}^{-ct} \text{)}
 > \end{aligned}
 > \tag{5.24}$$
 >

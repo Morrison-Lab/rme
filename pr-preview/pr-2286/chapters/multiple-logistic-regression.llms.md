@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 9:54:38 (UTC)
+Last modified: 2026-12-31: 10:27:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2660,19 +2660,19 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 > $$\begin{aligned}
 > X^2
 > &= \sum_{i=1}^n{\mathopen{}\left(X_i\right)\mathclose{}}^{2}
-> && \text{(definition of the Pearson statistic)}
+> \\ &\quad \text{(definition of the Pearson statistic)}
 > \\
 > &= s\cdot\frac{1}{\hat{\omega}} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\hat{\omega}% <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(square and add)}
+> \\ &\quad \text{(square and add)}
 > \\
 > &= s\cdot\frac{n- s}{s} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\frac{s}{n- s} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(substitute for } \hat{\omega}\text{)}
+> \\ &\quad \text{(substitute for } \hat{\omega}\text{)}
 > \\
 > &= \mathopen{}\left(n- s\right)\mathclose{} + s% <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(divide out the equal factors)}
+> \\ &\quad \text{(} s/ s= 1 \text{ and } \mathopen{}\left(n- s\right)\mathclose{} / \mathopen{}\left(n- s\right)\mathclose{} = 1 \text{)} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 > \\
 > &= n
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{3.11}$$
 
@@ -2893,8 +2893,11 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 > &= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{} / n_k}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{} / n_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \\ &\quad \text{(divide top and bottom by } {\bar{y}}_k - \hat{\pi}_k \text{)}
 > \\
-> &= \sqrt{\frac{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> &= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
 > \\ &\quad \text{(multiply top and bottom by } \sqrt{n_k} \text{)}
+> \\
+> &= \sqrt{\frac{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(a ratio of square roots is the square root of the ratio)}
 > \end{aligned}
 > \tag{3.25}$$
 >

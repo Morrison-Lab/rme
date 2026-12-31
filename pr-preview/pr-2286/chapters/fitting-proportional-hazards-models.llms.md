@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 9:54:38 (UTC)
+Last modified: 2026-12-31: 10:27:19 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -162,7 +162,7 @@ $$\begin{aligned}
 && \text{(share of the total)}
 \\
 &\quad = \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(cancel the baseline)}
+&& \text{(divide by the shared factor)}
 \end{aligned}
 \tag{1.2}$$
 
@@ -1364,13 +1364,13 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > $$\begin{aligned}
 > \frac{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \tilde{{\mathbb{H}}}_0\right)\mathclose{}}}{{\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\mathbb{H}}_0}\right)\mathclose{}}}
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{1}}}\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{2}}}\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{{{\color{teal}{0.05}}} \cdot{{\color{red}{3}}}\right\}\mathclose{}}
-> && \text{(cancel the equal factors)}
+> \\ &\quad \text{(divide out the equal factors)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{0.30\right\}\mathclose{}}
-> && \text{(add the exponents)}
+> \\ &\quad \text{(add the exponents)}
 > \\
 > &\approx 1.35
-> && \text{(arithmetic)}
+> \\ &\quad \text{(arithmetic)}
 > \end{aligned}
 > \tag{1.69}$$
 >
