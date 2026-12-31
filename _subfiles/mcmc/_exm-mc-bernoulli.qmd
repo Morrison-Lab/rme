@@ -10,7 +10,7 @@ beta_shapes <- c(56, 37)
 
 The [posterior](@sds:def-posterior) in [the Beta-Bernoulli example](@sds:exm-beta-bernoulli) is $\dBetaf{`r beta_shapes[1]`, `r beta_shapes[2]`}$.
 We take $M = 5{,}000$ [independent](@pds:def-indpt) draws from it.
-@fig-mc-bernoulli compares the draws with the [density](@pds:def-pdf) of that distribution.
+@fig-mc-bernoulli compares the draws with the [density](@pds:def-pdf) of that [distribution](@pds:def-distribution).
 Its [histogram](@sds:def-histogram) has 40 bars, rather than the default 30,
 so that each bar is narrow compared with the peak.
 
@@ -94,5 +94,5 @@ gap_sizes <- abs(draw_values - exact_values)
 stopifnot(gap_sizes < 0.005)
 ```
 
-Each value in the last column is within 0.005 of the one beside it.
+Each value under `monte_carlo` is within 0.005 of the one under `exact`.
 :::
