@@ -1,0 +1,22 @@
+:::{#exm-additive-two-group}
+#### Two hazards that cross
+
+<!-- no-figure: the example compares two pairs of numbers, which its text shows -->
+
+Suppose that a surgery group has the constant [hazard](#def-hazard) $0.10$,
+and that an untreated group has the hazard $0.05 \cd t$, with time $t$ in years.
+Let $\predvar = 1$ for surgery.
+According to @prp-additive-two-group, the [additive hazards model](#def-additive-haz) for these hazards is:
+
+$$
+\haz(t \given \predvar) = 0.05 \cd t + \predvar \cd \paren{0.10 - 0.05 \cd t}
+$$ {#eq-additive-two-group-exm}
+
+- At year 1, the hazards are $0.10$ and $0.05$: surgery adds $0.05$.
+- At year 4, the hazards are $0.10$ and $0.20$: surgery subtracts $0.10$.
+
+No [Cox model](#def-ph-model) with $\predvar$ as its only [covariate](@sds:def-covariate) gives these hazards,
+because its [hazard ratio](#def-hazard-ratio) is the same at every time.
+Here the hazard ratio is $0.10 / 0.05 = 2$ at year 1 and $0.10 / 0.20 = 0.5$ at year 4.
+
+:::

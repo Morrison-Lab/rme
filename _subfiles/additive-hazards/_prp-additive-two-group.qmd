@@ -1,0 +1,51 @@
+:::{#prp-additive-two-group}
+#### Any two hazard functions follow an additive hazards model
+
+Let $\predvar = 1$ in one group of people and $\predvar = 0$ in another,
+and let the two groups have any [hazards](#def-hazard) $\haz(t \given 1)$ and $\haz(t \given 0)$.
+Then the hazards follow an [additive hazards model](#def-additive-haz)
+whose [coefficient](@lads:def-linear-combination) of $\predvar$ is the [difference between](@mds:def-signed-difference) the two hazards:
+
+$$
+\haz(t \given \predvar) = \haz(t \given 0) + \predvar \cd \paren{\haz(t \given 1) - \haz(t \given 0)}
+$$ {#eq-additive-two-group}
+
+:::
+
+::: proof
+
+We check the two groups separately.
+
+- **If $\predvar = 0$:** the right side of @eq-additive-two-group is the [hazard](#def-hazard) of that group:
+
+$$
+\ba
+\haz(t \given 0) + 0 \cd \paren{\haz(t \given 1) - \haz(t \given 0)}
+&= \haz(t \given 0) + 0
+&& \text{(multiply by 0)}
+\\
+&= \haz(t \given 0)
+&& \text{(add 0)}
+\ea
+$$ {#eq-additive-two-group-zero}
+
+- **If $\predvar = 1$:** the right side of @eq-additive-two-group is the hazard of that group:
+
+$$
+\ba
+\haz(t \given 0) + 1 \cd \paren{\haz(t \given 1) - \haz(t \given 0)}
+&= \haz(t \given 0) + \haz(t \given 1) - \haz(t \given 0)
+\\ &\quad \text{(multiply by 1)}
+\\
+&= \haz(t \given 1) + \haz(t \given 0) - \haz(t \given 0)
+\\ &\quad \text{(reorder)}
+\\
+&= \haz(t \given 1)
+\\ &\quad \text{(the last two add to 0)}
+\ea
+$$ {#eq-additive-two-group-one}
+
+@eq-additive-two-group is @eq-additive-haz
+with $\regcoef_0(t) = \haz(t \given 0)$ and $\regcoef_1(t) = \haz(t \given 1) - \haz(t \given 0)$.
+
+:::

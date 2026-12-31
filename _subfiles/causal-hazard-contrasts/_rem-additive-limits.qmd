@@ -15,7 +15,7 @@
   [@martinussen2020subtleties, Section 3.5].
 - *A good fit doesn't show that the hazards are additive given $Z$.*
   With only $A$ in the model, $\psi(t)$ can be any function,
-  so an [additive hazards model](#def-additive-haz) fits every two-group trial.
+  so an [additive hazards model](#def-additive-haz) fits every two-group trial, according to @prp-additive-two-group.
   In @exm-hr-becomes-one, the two groups' hazards are equal after year 4,
   although the treatment still protects people with the same [frailty](#def-frailty).
   In that example, the frailty multiplies the hazards,
