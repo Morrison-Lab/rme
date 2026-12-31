@@ -5,7 +5,7 @@ Compute the Nelson-Aalen (NA) estimated survival curve for the data in @tbl-surv
 ::::{#sol-na-curve-by-hand .solution}
 
 @exm-km-curve-by-hand has the same first three steps,
-so start from the values of $\ehaz(y)$ in @tbl-km-hazard.
+so start from the values of $\ehaz(\outvar)$ in @tbl-km-hazard.
 Steps 4 and 5 are different.
 
 This code computes the new quantities:
@@ -39,18 +39,18 @@ na_columns <-
   )
 ```
 
-**Step 4: add up the values of $\ehaz(y)$.**
+**Step 4: add up the values of $\ehaz(\outvar)$.**
 The [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) is $\ecuhaz_{NA}(\outvar) = \sumover{\set{j:\ \outvar_j \le \outvar}} \ehaz(\outvar_j)$.
 It starts at 0:
-let $y_0 \eqdef 0$ and $\ecuhaz_{NA}(y_0) \eqdef 0$.
-At each exit time $y_k$, add the new value of $\ehaz$ to the previous result:
+let $\outvar_0 \eqdef 0$ and $\ecuhaz_{NA}(\outvar_0) \eqdef 0$.
+At each exit time $\outvar_k$, add the new value of $\ehaz$ to the previous result: <!-- check-term-links: allow: "result" is the number just computed, not a theorem -->
 
-$$\ecuhaz_{NA}(y_k) = \ecuhaz_{NA}(y_{k-1}) + \ehaz(y_k)$$ {#eq-na-steps-cuhaz}
+$$\ecuhaz_{NA}(\outvar_k) = \ecuhaz_{NA}(\outvar_{k-1}) + \ehaz(\outvar_k)$$ {#eq-na-steps-cuhaz}
 
 @tbl-na-cuhaz adds this quantity.
 The code keeps every digit and rounds only what it prints,
 so the last printed digit can be off by 1,
-as it is at $y = 10$.
+as it is at $\outvar = 10$.
 
 :::{#tbl-na-cuhaz}
 
@@ -67,7 +67,7 @@ Step 4: [Nelson-Aalen cumulative hazard estimate](#def-na-cuhaz-est) at each exi
 **Step 5: convert the result.**
 The [Nelson-Aalen](#def-na-cuhaz-est) version of the [estimated](@sds:def-estimate) [survival function](#def-surv-fn) is:
 
-$$\esnaaf{y} = \expf{-\ecuhaz_{NA}(y)}$$ {#eq-na-steps-survival}
+$$\esnaaf{\outvar} = \expf{-\ecuhaz_{NA}(\outvar)}$$ {#eq-na-steps-survival}
 
 The [exponential](@mds:def-exponential-function) of a [sum](@mds:def-summation)
 is the [product of the exponentials](@mds:cor-exp-sum),
@@ -75,7 +75,7 @@ so this [estimate](@sds:def-estimate) is also a product over the exit times up t
 
 $$\esnaaf{\outvar} = \prodover{\set{j:\ \outvar_j \le \outvar}} \expf{-\ehaz(\outvar_j)}$$ {#eq-na-steps-product}
 
-@tbl-na-curve adds this quantity, and leaves out $\red{d(y)}$ and $\teal{r(y)}$.
+@tbl-na-curve adds this quantity, and leaves out $\red{d(\outvar)}$ and $\teal{r(\outvar)}$.
 
 :::{#tbl-na-curve}
 

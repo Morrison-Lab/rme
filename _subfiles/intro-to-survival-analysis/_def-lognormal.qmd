@@ -4,7 +4,8 @@
 A positive [random variable](@pds:def-random-variable) $T$
 has a **log-normal distribution**
 if its [logarithm](@mds:def-natural-log) has a [Gaussian (normal) distribution](@pds:def-normal)
-[@klein2003survival, Section 2.5]:
+[@klein2003survival, Section 2.5;
+@wiktionary_log-normal_distribution]:
 
 $$\logf{T} \sim \dNf{\m, \ss}$$ {#eq-def-lognormal}
 
