@@ -22,8 +22,8 @@ Then the hurdle model gives each $\outvar \geq 1$ the same probability as the ze
 
 $$
 \ba
-\probs_+ \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
-&= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}} \cdot \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+&\probs_+ \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
+\\ &= (1 - \probs) \cdot \sb{1 - \expf{-\mean_0}} \cdot \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}} \cdot \frac{1}{1 - \expf{-\mean_0}}
 \\ &\quad \text{(substitute)} \\
 &= (1 - \probs) \frac{\mean_0^{\outvar} \expf{-\mean_0}}{\factorial{\outvar}}
 \\ &\quad \text{(divide by the shared factor)}
