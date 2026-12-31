@@ -18,24 +18,24 @@ tests $H_0: \beta_j = 0$.
 
 <!-- no-figure: one coefficient, whose interval and p-value the text gives -->
 
-In @exm-chronic-mle, each woman's [fitted mean](#def-fitted-value) is the [mean](@sds:def-sample-mean) outcome of her group.
-The fitted means of a group therefore have a [sum](@mds:def-summation) equal to its total number of conditions:
+In @exm-chronic-mle, the [estimated](@sds:def-estimate) [mean](@pds:def-expectation) of each woman is the [sample mean](@sds:def-sample-mean) of her group.
+The estimates in a group therefore add up to the number of conditions in the group:
 
 $$
 \ba
 \sumover{i:\, \predvar_i = 0} \emean_i
 &= \nobs_{\text{town}} \outbar_{\text{town}}
-&& \text{(add equal fitted means)}
+&& \text{(add equal estimated means)}
 \\
 &= 37
-&& \text{(total for the town women)}
+&& \text{(conditions among the town women)}
 \\
 \sumover{i:\, \predvar_i = 1} \emean_i
 &= \nobs_{\text{country}} \outbar_{\text{country}}
-&& \text{(add equal fitted means)}
+&& \text{(add equal estimated means)}
 \\
 &= 21
-&& \text{(total for the country women)}
+&& \text{(conditions among the country women)}
 \ea
 $$ {#eq-chronic-fitted-totals}
 
