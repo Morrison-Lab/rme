@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1342,14 +1342,14 @@ Exponential regression models the hazard rate using a log [link function](../cha
 
 ## 1.4 Accelerated Failure Time
 
-In a [proportional hazards (PH) model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) multiply the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) by the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) $\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. That one assumption also fixes the [cumulative hazard](../chapters/proportional-hazards-models.llms.md#thm-ph-cuhaz) and the [survival function](../chapters/proportional-hazards-models.llms.md#thm-ph-surv):
+In a [proportional hazards (PH) model](../chapters/proportional-hazards-models.llms.md#def-ph-model), the [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) multiply the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) by the [risk score](../chapters/proportional-hazards-models.llms.md#def-risk-score) ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. That one assumption also fixes the [cumulative hazard](../chapters/proportional-hazards-models.llms.md#thm-ph-cuhaz) and the [survival function](../chapters/proportional-hazards-models.llms.md#thm-ph-surv):
 
 $$\begin{aligned}
-{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} \cdot{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
 \\
-{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= \theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
+{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}
 \\
-{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}
+{{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} &= \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 \end{aligned}
 \tag{1.44}$$
 

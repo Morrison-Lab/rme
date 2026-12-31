@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1910,7 +1910,7 @@ Adapted from [\[5, Sec. IV, pp. 67–68\]](#ref-kleinbaum2012survival):
 
 ## 3.1 Notation
 
-Suppose we are comparing $G \ge 2$ groups, indexed by $g = 1, \ldots, G$. Pool the failure times across all groups and let
+Suppose we are comparing $G\ge 2$ groups, indexed by $g = 1, \ldots, G$. Pool the failure times across all groups and let
 
 - $t_1 < t_2 < \cdots < t_k$ be the **distinct ordered failure times** in the pooled data ($i = 1, \ldots, k$ indexes these times).
 

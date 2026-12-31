@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -142,10 +142,10 @@ Fitting a [proportional hazards model](../chapters/proportional-hazards-models.l
 Throughout, assume for simplicity that there are no tied [event times](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event). Let $t_1 < t_2 < \cdots < t_K$ be the distinct event times for the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), let ${\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}$ be the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at time $t_i$, and let $(i)$ denote the subject who fails at $t_i$ (unique under the no-ties assumption). Recall the model:
 
 $$\begin{aligned}
-\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) &\stackrel{\text{def}}{=}\beta_1 x_1 + \cdots + \beta_p x_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
+\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} &\stackrel{\text{def}}{=}\beta_1 x_1 + \cdots + \beta_p x_p % <!-- check-informal-definitions: allow: recalls the definition in the previous chapter -->
 && \text{(difference in log-hazard)}
 \\
-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
+{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {\operatorname{exp}\mathopen{}\left\{\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right\}\mathclose{}}
 && \text{(risk score)}
 \\
 {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} &= {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}}
@@ -180,7 +180,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 >
 > The **partial likelihood contribution** of time $t_i$ is the risk score of the subject who has the event then, divided by the [total](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) risk score of the risk set [\[2, p. 257\]](#ref-klein2003survival):
 >
-> $$\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}
+> $$\mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \stackrel{\text{def}}{=}
 > \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 > \tag{1.3}$$
 
@@ -210,16 +210,16 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 >
 > **Definition 1.2 (Partial likelihood, Cox partial likelihood)**
 >
-> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
+> Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, and that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. The **partial likelihood**, also called the **Cox partial likelihood**, is the product of the [partial likelihood contributions](#def-ph-partial-lik-contribution) $\mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}$ of the $K$ times [\[2, p. 253\]](#ref-klein2003survival):
 >
-> $$\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> $$\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \stackrel{\text{def}}{=}\prod_{i=1}^{K} \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > \tag{1.5}$$
 
 > **NOTE:**
 >
 > **Example 1.2 (Partial likelihood for four subjects)** In [Table 1.1](#tbl-cox-four), subject B fails at year 4, when B, C, and D are in the [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set). Subject C fails at year 5, when only C and D are left. Their two [contributions](#def-ph-partial-lik-contribution) multiply the one in [Equation 1.4](#eq-cox-four-contribution) to give the [partial likelihood](#def-ph-partial-lik):
 >
-> $$\mathcal{L}^*(\beta)
+> $$\mathcal{L}^*\mathopen{}\left(\beta\right)\mathclose{}
 > = \frac{\text{e}^{\beta}}{2 + 2\text{e}^{\beta}}
 >   \cdot\frac{1}{2 + \text{e}^{\beta}}
 >   \cdot\frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}
@@ -249,11 +249,11 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 
 > **NOTE:**
 >
-> **Theorem 1.1 (The partial likelihood depends on the follow-up times only through their order)** Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) that do not change over time. Suppose also that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. Any two of the other subjects may have the same [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time. Let $\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the [partial likelihood](#def-ph-partial-lik).
+> **Theorem 1.1 (The partial likelihood depends on the follow-up times only through their order)** Suppose that a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) with [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ holds, with [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) that do not change over time. Suppose also that $K$ subjects have the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event), all at different times. Any two of the other subjects may have the same [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time. Let $\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}$ be the [partial likelihood](#def-ph-partial-lik).
 >
-> Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that keeps every two times in their order, so that an earlier time $s < t$ has a smaller value $g(s) < g(t)$. Replace the follow-up time $\tilde{T}_k$ of every subject by $g(\tilde{T}_k)$, and let $\mathcal{L}^*_g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ be the partial likelihood of the new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The two partial likelihoods are equal at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+> Let $g$ be a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that keeps every two times in their order, so that an earlier time $s < t$ has a smaller value $g(s) < g(t)$. Replace the follow-up time $\tilde{T}_k$ of every subject by $g(\tilde{T}_k)$, and let $\mathcal{L}^*_g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}$ be the partial likelihood of the new [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The two partial likelihoods are equal at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
 >
-> $$\mathcal{L}^*_g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> $$\mathcal{L}^*_g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > \tag{1.7}$$
 
 > **NOTE:**
@@ -282,7 +282,7 @@ Because the [baseline hazard](../chapters/proportional-hazards-models.llms.md#de
 > &= \frac{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 > && \text{(the risk sets are equal)}
 > \\
-> &= \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> &= \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > && \text{(definition of the contribution)}
 > \end{aligned}
 > \tag{1.9}$$
@@ -1037,7 +1037,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > **Lemma 1.8 (The partial likelihood contribution approximates the “which subject” factor)** Suppose that the conditions of [Lemma 1.6](#lem-ph-whether-failure) hold. Let $A_i$ and $N_{t_i}$ be as in [Lemma 1.7](#lem-ph-event-chain-rule). For a small width $\Delta t$, the “which subject” factor is approximately the [partial likelihood contribution](#def-ph-partial-lik-contribution) of time $t_i$:
 >
-> $${{\Pr\mathopen{}\left(A_i \mid N_{t_i} = 1,\, {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}} \approx \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> $${{\Pr\mathopen{}\left(A_i \mid N_{t_i} = 1,\, {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}} \approx \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > \tag{1.51}$$
 
 > **NOTE:**
@@ -1072,8 +1072,8 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > &= \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 > \\ &\quad \text{(divide by the shared factor)}
 > \\
-> &= \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \\ &\quad \text{(definition of } \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> &= \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> \\ &\quad \text{(definition of } \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \text{)}
 > \end{aligned}
 > \tag{1.53}$$
 >
@@ -1090,7 +1090,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > Continue [Example 1.11](#exm-ph-single-subj-fail), in which subject 2 fails at year 4. The [risk-set score total](#def-ph-risk-set-score) is ${{\color{red}{S_i}}} = 6$ (from [Example 1.12](#exm-ph-risk-set-score)). The [partial likelihood contribution](#def-ph-partial-lik-contribution) of year 4 is:
 >
 > $$\begin{aligned}
-> \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > &= \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_2\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}
 > && \text{(subject 2 fails)}
 > \\
@@ -1110,7 +1110,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > **Theorem 1.2 (The likelihood is approximately the partial likelihood times a factor that contains the baseline hazard)** Suppose that the conditions of [Lemma 1.4](#lem-lik-by-interval) and [Lemma 1.6](#lem-ph-whether-failure) hold, and that each grid [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) contains at most one failure. Let $t_1, \dots, t_K$ be the failure times, let $t_{\max}$ be the longest [follow-up](https://morrison-lab.github.io/mds/algebra-sums.html#def-follow-up) time, and let $N_\tau$ be the number of failures in the interval that starts at $\tau$, for each grid time $\tau$ up to $t_{\max}$. Then the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik) is approximately the product of the [partial likelihood](#def-ph-partial-lik) and a factor that contains the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard):
 >
-> $$\mathcal{L}\approx \underbrace{\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{\text{kept}}
+> $$\mathcal{L}\approx \underbrace{\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}_{\text{kept}}
 > \cdot
 > \underbrace{\mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{}
 > \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \prod_{m \in {\mathcal{R}\mathopen{}\left(\tau\right)\mathclose{}}} \mathopen{}\left(1 - q_m(\tau)\right)\mathclose{}\right]\mathclose{}}_{\text{dropped}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
@@ -1131,7 +1131,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > &= {{\Pr\mathopen{}\left(A_i \mid N_{t_i} = 1,\, {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(N_{t_i} = 1 \mid{\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 > && \text{(chain rule)}
 > \\
-> &\approx \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}
+> &\approx \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}
 > && \text{(both factors)}
 > \end{aligned}
 > \tag{1.56}$$
@@ -1153,14 +1153,14 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 > &= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}_{t_i}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
 > \\ &\quad \text{(separate the intervals)}
 > \\
-> &\approx \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
+> &\approx \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \cdot{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
 > \\ &\quad \text{(substitute } \mathcal{L}_{t_i} \text{)}
 > \\
-> &= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right]\mathclose{} \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
+> &= \mathopen{}\left[\prod_{i=1}^{K} \mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right]\mathclose{} \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
 > \\ &\quad \text{(split the product)}
 > \\
-> &= \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
-> \\ &\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> &= \mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \mathopen{}\left[\prod_{i=1}^{K} {{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\;{{\color{red}{S_i}}}\right]\mathclose{} \mathopen{}\left[\prod_{{\mathopen{}\left\{\tau:\ N_\tau = 0\right\}\mathclose{}}} \mathcal{L}_\tau\right]\mathclose{}
+> \\ &\quad \text{(definition of } \mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \text{)}
 > \end{aligned}
 > \tag{1.58}$$
 >
@@ -1172,7 +1172,7 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > Continue [Example 1.11](#exm-ph-single-subj-fail). The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that starts at year 4 contributes two factors to [Equation 1.55](#eq-ph-factored-lik):
 >
-> - The kept factor is $\mathcal{L}^*_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = 1/3$ (from [Example 1.15](#exm-ph-which-subject)).
+> - The kept factor is $\mathcal{L}^*_i\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = 1/3$ (from [Example 1.15](#exm-ph-which-subject)).
 > - The dropped factor is about 0.30 (from [Example 1.13](#exm-ph-whether-failure)).
 >
 > Their product is about 0.10, the [interval failure probability](../chapters/nonparametric-survival-analysis.llms.md#def-interval-fail-prob) of subject 2. Now double the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), from 0.1 to 0.2 per year. The approximation of the dropped factor doubles to 0.60, but the kept factor is still $1/3$.
@@ -1185,9 +1185,9 @@ We then build up to the partial likelihood through a chain of proportional-hazar
 >
 > *Remark 1.6* (The partial likelihood is not an ordinary likelihood). The [partial likelihood](#def-ph-partial-lik) is not the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the whole [data set](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The [risk set](../chapters/nonparametric-survival-analysis.llms.md#def-risk-set) at one failure time depends on who failed or was [censored](../chapters/intro-to-survival-analysis.llms.md#def-right-censor) earlier. Inference still treats the partial likelihood “as a usual [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik)” [\[2, p. 253\]](#ref-klein2003survival). With many subjects, the [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) that [maximize](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) it have an approximate [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [\[2, p. 254\]](#ref-klein2003survival).
 
-We maximize this partial likelihood numerically with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (which determines $\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and $\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\operatorname{exp}\mathopen{}\left\{\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}$). When there are tied event times some adjustments are needed, but the likelihood is similar. The [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) never enters, so we obtain $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ without [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${{\mathbb{h}}_0}$.
+We maximize this partial likelihood numerically with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (which determines $\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ and ${\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\Delta\eta\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}\right\}\mathclose{}}$). When there are tied event times some adjustments are needed, but the likelihood is similar. The [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) never enters, so we obtain $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ without [estimating](https://morrison-lab.github.io/sds/estimation.html#def-estimate) ${{\mathbb{h}}_0}$.
 
-**Stage 2: estimating the baseline hazard.** Once we have the coefficient estimates $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= (\hat\beta_1, \ldots, \hat\beta_p)$ — and hence $\hat\Delta\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ and $\hat\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ — the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est) [\[4\]](#ref-breslow1975analysis):
+**Stage 2: estimating the baseline hazard.** Once we have the [coefficient estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= \mathopen{}\left(\hat{\beta}_{1}, \ldots, \hat{\beta}_{p}\right)\mathclose{}$ — and hence $\widehat{\Delta\eta}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}$ and ${\hat{\theta}_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ — the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz) is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) by the [Breslow estimator](#def-breslow-baseline-cuhaz-est) [\[4\]](#ref-breslow1975analysis):
 
 > **NOTE:**
 >
@@ -1634,7 +1634,7 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 >
 > **Lemma 1.13 (The likelihood at the best jumps is a constant times the partial likelihood)** Suppose that the conditions of [Lemma 1.11](#lem-ph-breslow-profile-lik) hold. Substitute the best jumps from [Lemma 1.12](#lem-ph-breslow-mle) in the [likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik). The result is a constant times the [partial likelihood](#def-ph-partial-lik):
 >
-> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \hat{{\mathbb{h}}}_{01}, \dots, \hat{{\mathbb{h}}}_{0K}\right)\mathclose{}} = \text{e}^{-K}\,\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
+> $${\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \hat{{\mathbb{h}}}_{01}, \dots, \hat{{\mathbb{h}}}_{0K}\right)\mathclose{}} = \text{e}^{-K}\,\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
 > \tag{1.85}$$
 
 > **NOTE:**
@@ -1653,8 +1653,8 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > &= \text{e}^{-K} \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
 > \\ &\quad \text{(collect the constants)}
 > \\
-> &= \text{e}^{-K}\,\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \\ &\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> &= \text{e}^{-K}\,\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> \\ &\quad \text{(definition of } \mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} \text{)}
 > \end{aligned}
 > \tag{1.86}$$
 
@@ -1678,7 +1678,7 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > \end{aligned}
 > \tag{1.87}$$
 >
-> The two [fractions](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) are the [partial likelihood contributions](#def-ph-partial-lik-contribution) of years 2 and 4, so their product is the [partial likelihood](#def-ph-partial-lik) $\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$. The constant $\text{e}^{-2}$ matches [Lemma 1.13](#lem-ph-breslow-closes-loop) with $K = 2$.
+> The two [fractions](https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction) are the [partial likelihood contributions](#def-ph-partial-lik-contribution) of years 2 and 4, so their product is the [partial likelihood](#def-ph-partial-lik) $\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}$. The constant $\text{e}^{-2}$ matches [Lemma 1.13](#lem-ph-breslow-closes-loop) with $K = 2$.
 
 # 2 Maximizing the partial likelihood
 
@@ -1690,19 +1690,19 @@ The [partial likelihood](#def-ph-partial-lik) has no closed-form [maximum](https
 >
 > **Theorem 2.1 (The log partial likelihood is a sum over the event times)** Suppose there are no tied event times. Then the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of the [Cox partial likelihood](#def-ph-partial-lik) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one term per event time: the [linear predictor](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the subject who fails, minus the logarithm of the [risk-set score total](#def-ph-risk-set-score):
 >
-> $$\ell^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \sum_{i=1}^{K} \mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+> $$\ell^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} = \sum_{i=1}^{K} \mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \tag{2.1}$$
 
 > **NOTE:**
 >
 > *Proof*. $$\begin{aligned}
-> \ell^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})\right\}\mathclose{}}
-> \\ &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^{K} \frac{{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+> \ell^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}^*\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}\right\}\mathclose{}}
+> \\ &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \\ &\quad \text{(definitions of the partial likelihood and of } S_i \text{)}
-> \\ &= \sum_{i=1}^{K} {\operatorname{log}\mathopen{}\left\{\frac{{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+> \\ &= \sum_{i=1}^{K} {\operatorname{log}\mathopen{}\left\{\frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \\ &\quad \text{(logarithm of a product)}
-> \\ &= \sum_{i=1}^{K} \mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)})}}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
+> \\ &= \sum_{i=1}^{K} \mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \\ &\quad \text{(logarithm of a ratio)}
 > \\ &= \sum_{i=1}^{K} \mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\color{red}{{\operatorname{exp}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}}}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{{{\color{red}{S_i}}}\right\}\mathclose{}}\right\}\mathclose{} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \\ &\quad \text{(definition of the risk score)}
@@ -1725,7 +1725,7 @@ The [partial likelihood](#def-ph-partial-lik) has no closed-form [maximum](https
 > A and C are exposed and B is not. By [Theorem 2.1](#thm-ph-partial-loglik):
 >
 > $$\begin{aligned}
-> \ell^*(\beta)
+> \ell^*\mathopen{}\left(\beta\right)\mathclose{}
 > &= \mathopen{}\left\{\beta- {\operatorname{log}\mathopen{}\left\{2 + 2\text{e}^{\beta}\right\}\mathclose{}}\right\}\mathclose{}
 > \\ &\quad + \mathopen{}\left\{0 - {\operatorname{log}\mathopen{}\left\{2 + \text{e}^{\beta}\right\}\mathclose{}}\right\}\mathclose{}
 > \\ &\quad + \mathopen{}\left\{\beta- {\operatorname{log}\mathopen{}\left\{1 + \text{e}^{\beta}\right\}\mathclose{}}\right\}\mathclose{}
@@ -1813,29 +1813,51 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > cox_four_hr <- (1 + sqrt(17)) / 2
 > ```
 >
-> For the subjects in [Table 1.1](#tbl-cox-four), [Theorem 2.2](#thm-ph-partial-score) and [Example 2.2](#exm-ph-risk-set-mean) give
+> For the subjects in [Table 1.1](#tbl-cox-four), we substitute the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate) of the three subjects who fail (1, 0, and 1) and the [risk-set covariate means](#def-ph-risk-set-mean) in [Equation 2.6](#eq-cox-four-means) into [Theorem 2.2](#thm-ph-partial-score):
 >
 > $$\begin{aligned}
 > \ell'^*(\beta)
 > &= {\mathopen{}\left(1 - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}}
 > + {\mathopen{}\left(0 - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}\right)\mathclose{}}
 > + {\mathopen{}\left(1 - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}}
+> \\ &\quad \text{(covariate minus risk-set mean, at each event time)}
+> \\ &= 2 \mathopen{}\left(1 - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}
+> + {\mathopen{}\left(0 - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}\right)\mathclose{}}
+> \\ &\quad \text{(add the two equal terms)}
+> \\ &= 2 \mathopen{}\left(1 - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}
+> - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &\quad \text{(0 minus a number is its negative)}
+> \\ &= 2 \mathopen{}\left(\frac{1 + \text{e}^{\beta}}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{1 + \text{e}^{\beta}}\right)\mathclose{}
+> - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &\quad \text{(write 1 with the shared denominator)}
+> \\ &= 2 \cdot\frac{1}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &\quad \text{(subtract the numerators)}
 > \\ &= \frac{2}{1 + \text{e}^{\beta}} - \frac{\text{e}^{\beta}}{2 + \text{e}^{\beta}}
+> \\ &\quad \text{(multiply by 2)}
 > \end{aligned}
 > \tag{2.10}$$
 >
-> Set this score to 0 and clear the [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) to get a [quadratic equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-equation) in $\text{e}^{\beta}$:
+> Next, we set this score to 0. Multiplying both sides by $\mathopen{}\left(1 + \text{e}^{\beta}\right)\mathclose{}\mathopen{}\left(2 + \text{e}^{\beta}\right)\mathclose{}$, which is positive, gives a [quadratic equation](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-equation) in $\text{e}^{\beta}$:
 >
 > $$\begin{aligned}
 > 0 &= 2\mathopen{}\left(2 + \text{e}^{\beta}\right)\mathclose{} - \text{e}^{\beta}\mathopen{}\left(1 + \text{e}^{\beta}\right)\mathclose{}
+> \\ &\quad \text{(multiply both sides by the two denominators)}
+> \\ &= 4 + 2\text{e}^{\beta} - \text{e}^{\beta} - {\mathopen{}\left(\text{e}^{\beta}\right)\mathclose{}}^{2}
+> \\ &\quad \text{(distribute)}
 > \\ &= 4 + \text{e}^{\beta} - {\mathopen{}\left(\text{e}^{\beta}\right)\mathclose{}}^{2}
+> \\ &\quad \text{(subtract the terms in } \text{e}^{\beta} \text{)}
 > \end{aligned}
 > \tag{2.11}$$
 >
-> The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the positive [root](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root) of this equation:
+> According to the [quadratic formula](https://morrison-lab.github.io/mds/algebra-polynomials.html#thm-quadratic-formula), this equation has two [roots](https://morrison-lab.github.io/mds/algebra-complex.html#def-polynomial-root):
+>
+> $$\text{e}^{\beta} = \frac{1 \pm \sqrt{17}}{2}
+> \tag{2.12}$$
+>
+> The root with the minus sign is negative, because $\sqrt{17} > 1$. An [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is always positive, so the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is the other root:
 >
 > $$\text{e}^{\hat{\beta}} = \frac{1 + \sqrt{17}}{2} \approx 2.56
-> \tag{2.12}$$
+> \tag{2.13}$$
 >
 > So the estimate of the [log hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is 0.941. [Figure 2.1](#fig-cox-four) shows that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) peaks there.
 >
@@ -1875,7 +1897,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \frac{1}{{{\color{red}{S_i}}}} \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}
 > \underbrace{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}}_{p \times 1}
 > \underbrace{{{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}\right)\mathclose{}}}^{\top}}_{1 \times p}
-> \tag{2.13}$$
+> \tag{2.14}$$
 
 > **NOTE:**
 >
@@ -1894,14 +1916,14 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= {{\bar{x}}_{i}} \mathopen{}\left(1 - {{\bar{x}}_{i}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
 > \\ &\quad \text{(the two shares add up to 1)}
 > \end{aligned}
-> \tag{2.14}$$
+> \tag{2.15}$$
 
 > **NOTE:**
 >
 > **Theorem 2.3 (The partial Hessian is minus the sum of the risk-set covariance matrices)** Suppose there are no tied event times. Then the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) of the [log partial likelihood](#thm-ph-partial-loglik) is minus the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation), over the event times, of the [risk-set covariate covariance matrices](#def-ph-risk-set-cov):
 >
 > $$\underbrace{\ell''^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{p \times p} = -\sum_{i=1}^{K} \underbrace{\mathbf{V}_i}_{p \times p}
-> \tag{2.15}$$
+> \tag{2.16}$$
 
 > **NOTE:**
 >
@@ -1916,7 +1938,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= -\sum_{i=1}^{K} \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 > \\ &\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)} \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik -->
 > \end{aligned}
-> \tag{2.16}$$
+> \tag{2.17}$$
 >
 > Next, we show that each [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in the last line is the [risk-set covariate covariance matrix](#def-ph-risk-set-cov) $\mathbf{V}_i$.
 >
@@ -1931,7 +1953,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k}^{\top} % <!-- check-macro-expansions: allow: a number times a row vector, not an outer product -->
 > \\ &\quad \text{(definition of the risk score)}
 > \end{aligned}
-> \tag{2.17}$$
+> \tag{2.18}$$
 >
 > The derivative of the [risk-set score total](#def-ph-risk-set-score) is therefore:
 >
@@ -1944,7 +1966,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= {{\color{red}{S_i}}} {{{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}}^{\top}
 > \\ &\quad \text{(definition of the risk-set covariate mean)}
 > \end{aligned}
-> \tag{2.18}$$
+> \tag{2.19}$$
 >
 > **The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)** $\mathbf{V}_i$. The [product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) in the [covariance matrix](#def-ph-risk-set-cov) $\mathbf{V}_i$ multiplies out:
 >
@@ -1964,7 +1986,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= \frac{1}{{{\color{red}{S_i}}}} \sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k}^{\top} - {{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}} {{{\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}_{i}}}^{\top}
 > \\ &\quad \text{(add the last two terms)}
 > \end{aligned}
-> \tag{2.19}$$
+> \tag{2.20}$$
 >
 > **Derivative of the [risk-set covariate mean](#def-ph-risk-set-mean).** Finally, we differentiate the mean:
 >
@@ -1986,7 +2008,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= \mathbf{V}_i
 > \\ &\quad \text{(covariance matrix, multiplied out)}
 > \end{aligned}
-> \tag{2.20}$$
+> \tag{2.21}$$
 
 > **NOTE:**
 >
@@ -1999,17 +2021,29 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > cox_four_info <- sum(cox_four_means * (1 - cox_four_means))
 > ```
 >
-> At the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [log hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Example 2.3](#exm-ph-partial-score), the [risk-set covariate means](#def-ph-risk-set-mean) are 0.719, 0.562, and 0.719. By [Theorem 2.3](#thm-ph-partial-hessian) and [Example 2.4](#exm-ph-risk-set-cov):
+> At the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [log hazard](../chapters/proportional-hazards-models.llms.md#def-loghaz) [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) in [Example 2.3](#exm-ph-partial-score), the [risk-set covariate means](#def-ph-risk-set-mean) are 0.719, 0.562, and 0.719. According to [Theorem 2.3](#thm-ph-partial-hessian), minus the [Hessian](https://morrison-lab.github.io/sds/intro-MLEs.html#def-hessian) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the three [risk-set variances](#def-ph-risk-set-cov), which [Example 2.4](#exm-ph-risk-set-cov) finds:
 >
 > $$\begin{aligned}
 > -\ell''^*(\hat{\beta})
-> &= 0.719 (1 - 0.719) + 0.562 (1 - 0.562)
-> \\ &\quad + 0.719 (1 - 0.719)
+> &= \sum_{i=1}^{3} {{\bar{x}}_{i}} \mathopen{}\left(1 - {{\bar{x}}_{i}}\right)\mathclose{} % <!-- check-macro-expansions: allow: one minus a share, not a deviation -->
+> \\ &\quad \text{(add the risk-set variances)}
+> \\ &\approx 0.719 \cdot 0.281
+> + 0.562 \cdot 0.438
+> + 0.719 \cdot 0.281
+> \\ &\quad \text{(substitute the three means)}
 > \\ &\approx 0.650
+> \\ &\quad \text{(multiply and add)}
 > \end{aligned}
-> \tag{2.21}$$
+> \tag{2.22}$$
 >
-> The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [inverse](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of this number: $1/\sqrt{0.650} \approx 1.24$. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function finds the same estimate and [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
+> The [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [inverse](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of this number:
+>
+> $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}\right)\mathclose{}}
+> = \frac{1}{\sqrt{-\ell''^*(\hat{\beta})}}
+> \approx 1.24
+> \tag{2.23}$$
+>
+> The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function finds the same estimate and [standard error](https://morrison-lab.github.io/sds/estimation.html#def-SE):
 >
 > Show R code
 >
@@ -2033,7 +2067,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > Suppose there are no tied event times. Then the [Hessian of the log partial likelihood](#thm-ph-partial-hessian) is negative semidefinite at every value of the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, which makes the log partial likelihood [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave):
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}}^{\top} \ell''^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \le 0 \quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}}\in \mathbb{R}^p
-> \tag{2.22}$$
+> \tag{2.24}$$
 
 > **NOTE:**
 >
@@ -2050,7 +2084,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &\ge 0
 > \\ &\quad \text{(risk scores are positive, and squares are at least 0)}
 > \end{aligned}
-> \tag{2.23}$$
+> \tag{2.25}$$
 >
 > Next, we add these quadratic forms over the event times:
 >
@@ -2061,7 +2095,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &\le 0
 > \\ &\quad \text{(each quadratic form is at least 0)}
 > \end{aligned}
-> \tag{2.24}$$
+> \tag{2.26}$$
 >
 > Each $\mathbf{V}_i$ is a [symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), so $-\ell''^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})$ [is positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. According to [Theorem 5 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-concave-hessian), the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) [partial likelihood](#def-ph-partial-lik) is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave).
 >
@@ -2074,7 +2108,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > **Corollary 2.2 (Without covariates, the Breslow estimator is the Nelson-Aalen estimator)** Suppose the model has no [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). Then the [Breslow estimator](#def-breslow-baseline-cuhaz-est) is the [Nelson-Aalen estimator](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est): at each event time, it adds the number of events divided by the [number at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk), $r_i$:
 >
 > $${{\hat{{\mathbb{H}}}_0}\mathopen{}\left(t\right)\mathclose{}} = \sum_{t_i \le t} \frac{d_i}{r_i}
-> \tag{2.25}$$
+> \tag{2.27}$$
 
 > **NOTE:**
 >
@@ -2089,7 +2123,7 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > \\ &= \sum_{t_i \le t} \frac{d_i}{r_i}
 > \\ &\quad \text{(the sum counts the subjects at risk)}
 > \end{aligned}
-> \tag{2.26}$$
+> \tag{2.28}$$
 
 > **NOTE:**
 >
@@ -2106,12 +2140,12 @@ In [Equation 2.5](#eq-ph-risk-set-mean), each [covariate vector](https://morris
 > For the four subjects in [Table 1.1](#tbl-cox-four), the numbers [at risk](../chapters/nonparametric-survival-analysis.llms.md#def-number-at-risk) at the three event times are 4, 3, and 2. Without the [covariate](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), the [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) at year 5 is the [Nelson-Aalen estimate](../chapters/nonparametric-survival-analysis.llms.md#def-na-cuhaz-est):
 >
 > $${{\hat{{\mathbb{H}}}_0}\mathopen{}\left(5\right)\mathclose{}} = \frac{1}{4} + \frac{1}{3} + \frac{1}{2} \approx 1.08
-> \tag{2.27}$$
+> \tag{2.29}$$
 >
 > With the covariate and the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 2.56, [Equation 2.3](#eq-cox-four-totals) gives larger [denominators](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator):
 >
 > $${{\hat{{\mathbb{H}}}_0}\mathopen{}\left(5\right)\mathclose{}} = \frac{1}{7.12} + \frac{1}{4.56} + \frac{1}{3.56} \approx 0.64
-> \tag{2.28}$$
+> \tag{2.30}$$
 >
 > This second estimate is for unexposed subjects only, and exposed subjects have 2.56 times their [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard). [Figure 2.2](#fig-breslow-nelson-aalen) compares the two estimates at every time.
 >
@@ -2155,9 +2189,9 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 >
 > $${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}} = \sum_{j=1}^n\mathopen{}\left\{
 > D_j \mathopen{}\left({{\color{teal}{{\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}\right\}\mathclose{}}}}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}
 > \right\}\mathclose{}
-> \tag{2.29}$$
+> \tag{2.31}$$
 
 > **NOTE:**
 >
@@ -2166,24 +2200,28 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 > $$\begin{aligned}
 > {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\prod_{j=1}^{n} {{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\right\}\mathclose{}}
+> \\ &= \sum_{j=1}^n\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\right\}\mathclose{}}\right\}\mathclose{}
+> \\ &\quad \text{(logarithm of a product)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{{\operatorname{log}\mathopen{}\left\{{{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}\right\}\mathclose{}} + D_j {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}
-> \\ &\quad \text{(logarithms of a product and of a power)}
-> \\ &= \sum_{j=1}^n\mathopen{}\left\{D_j {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - {{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}
+> \\ &\quad \text{(logarithm of a power)}
+> \\ &= \sum_{j=1}^n\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}} + D_j {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}
 > \\ &\quad \text{(log survival is minus the cumulative hazard)}
+> \\ &= \sum_{j=1}^n\mathopen{}\left\{D_j {\operatorname{log}\mathopen{}\left\{{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}} - {{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}
+> \\ &\quad \text{(reorder the terms)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{
-> D_j {\operatorname{log}\mathopen{}\left\{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}}
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}
+> D_j {\operatorname{log}\mathopen{}\left\{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}
 > \\ &\quad \text{(proportional hazards)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{
-> D_j \mathopen{}\left({{\color{teal}{{\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}\right\}\mathclose{}}}}} + {\operatorname{log}\mathopen{}\left\{{{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}}\right)\mathclose{}
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}
+> D_j \mathopen{}\left({{\color{teal}{{\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}\right\}\mathclose{}}}}} + {\operatorname{log}\mathopen{}\left\{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}}\right)\mathclose{}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}
 > \\ &\quad \text{(logarithm of a product)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{
 > D_j \mathopen{}\left({{\color{teal}{{\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}\right\}\mathclose{}}}}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}
 > \\ &\quad \text{(definition of the risk score)}
 > \end{aligned}
-> \tag{2.30}$$
+> \tag{2.32}$$
 
 > **NOTE:**
 >
@@ -2196,7 +2234,7 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 > \\
 > \text{D:} &\quad -{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(7\right)\mathclose{}}}}}
 > \end{aligned}
-> \tag{2.31}$$
+> \tag{2.33}$$
 
 > **NOTE:**
 >
@@ -2204,32 +2242,32 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 >
 > $$\underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}}}_{p \times 1}
 > = \sum_{j=1}^n
-> \underbrace{{\mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right)\mathclose{}}}_{1 \times 1}
+> \underbrace{{\mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right)\mathclose{}}}_{1 \times 1}
 > \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}_{p \times 1}
-> \tag{2.32}$$
+> \tag{2.34}$$
 
 > **NOTE:**
 >
-> *Proof*. [Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.29](#eq-ph-full-loglik) term by term:
+> *Proof*. [Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.31](#eq-ph-full-loglik) term by term:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}}
 > &= \sum_{j=1}^n\mathopen{}\left\{
 > D_j \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({{\color{teal}{{\operatorname{log}\mathopen{}\left\{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}\right\}\mathclose{}}}}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}
 > \\ &\quad \text{(derivative of a sum)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{
 > D_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right\}\mathclose{}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}
 > \\ &\quad \text{(the baseline hazard does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
 > \\ &= \sum_{j=1}^n\mathopen{}\left\{
 > D_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j
-> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right\}\mathclose{}
+> - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right\}\mathclose{}
 > \\ &\quad \text{(derivative of the risk score)}
-> \\ &= \sum_{j=1}^n{\mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j
+> \\ &= \sum_{j=1}^n{\mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j
 > \\ &\quad \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \text{)}
 > \end{aligned}
-> \tag{2.33}$$
+> \tag{2.35}$$
 
 > **NOTE:**
 >
@@ -2249,7 +2287,7 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 >   )
 > ```
 >
-> [Table 2.1](#tbl-cox-four-expected) evaluates the parts of [Equation 2.32](#eq-ph-full-score) for the subjects in [Table 1.1](#tbl-cox-four), at the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz).
+> [Table 2.1](#tbl-cox-four-expected) evaluates the parts of [Equation 2.34](#eq-ph-full-score) for the subjects in [Table 1.1](#tbl-cox-four), at the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of 2.56 and the [Breslow estimate](#def-breslow-baseline-cuhaz-est) of the [baseline cumulative hazard](../chapters/proportional-hazards-models.llms.md#def-base-cuhaz).
 >
 > > **NOTE:**
 > >
@@ -2270,24 +2308,24 @@ The [partial likelihood](#def-ph-partial-lik) leaves out the [baseline hazard](.
 >
 > $$\underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}}}_{p \times p} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 > = -\sum_{j=1}^n
-> \underbrace{{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}}_{1 \times 1}
+> \underbrace{{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}}_{1 \times 1}
 > \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}_{p \times 1} \underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top}}_{1 \times p}
-> \tag{2.34}$$
+> \tag{2.36}$$
 
 > **NOTE:**
 >
-> *Proof*. [Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.32](#eq-ph-full-score) with respect to ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}$:
+> *Proof*. [Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) [Equation 2.34](#eq-ph-full-score) with respect to ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}$:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\color{teal}{{{\mathbb{h}}_0}}}}\right)\mathclose{}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
-> &= \sum_{j=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+> &= \sum_{j=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} \mathopen{}\left(D_j - {{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 > \\ &\quad \text{(derivative of a sum)}
-> \\ &= -\sum_{j=1}^n{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
+> \\ &= -\sum_{j=1}^n{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j \frac{\partial}{\partial {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}} % <!-- check-macro-expansions: allow: a derivative operator, not a product -->
 > \\ &\quad \text{(only the risk score depends on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
-> \\ &= -\sum_{j=1}^n{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j)}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top}
+> \\ &= -\sum_{j=1}^n{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j}^{\top}
 > \\ &\quad \text{(derivative of the risk score)}
 > \end{aligned}
-> \tag{2.35}$$
+> \tag{2.37}$$
 
 > **NOTE:**
 >

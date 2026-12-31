@@ -4736,15 +4736,16 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-slr-closed-form" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> Using the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>, show that the closed-form solutions are:</p>
-<p><span id="eqn-626322b0" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Exercise 21 (Closed-form OLS estimators (adapted from <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4))</strong></span> The <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> from <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a> have these closed-form <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a>:</p>
+<p><span id="eq-prac-slr-closed-form"><span class="math display">\[
 \begin{aligned}
-\hat\beta_1 &amp;= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
-                    {\sum_{i=1}^n (x_i - \bar{x})^2}
+\hat{\beta}_{1} &amp;= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
+                  {\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}}
 \\
-\hat\beta_0 &amp;= \bar{y} - \hat\beta_1\bar{x}
+\hat{\beta}_{0} &amp;= {\bar{y}}- \hat{\beta}_{1} {\bar{x}}
 \end{aligned}
-\]</span></span></p>
+\tag{119}\]</span></span></p>
+<p>Derive both solutions from the normal equations.</p>
 </div>
 <div class="proof solution">
 <p><span class="proof-title"><em>Solution</em>. </span>Start from the two <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equations</a> in <a href="#/exr-prac-linreg-score" class="quarto-xref">Exercise&nbsp;20</a>. Divide both sides of the first one by <span class="math inline">\(n\)</span>:</p>
@@ -4752,7 +4753,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 {\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 \quad \Rightarrow \quad
 \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-\tag{119}\]</span></span></p>
+\tag{120}\]</span></span></p>
 <p>Substituting into the second normal equation:</p>
 <p><span id="eq-slr-second-normal-eq-reduced"><span class="math display">\[
 \begin{aligned}
@@ -4766,20 +4767,20 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 &amp;= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 \end{aligned}
-\tag{120}\]</span></span></p>
+\tag{121}\]</span></span></p>
 <p>Using the identities <span class="math inline">\(\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})\)</span> and <span class="math inline">\(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2\)</span>:</p>
 <p><span id="eq-slr-slope-closed-form"><span class="math display">\[
 \hat{\beta}_{1}
 = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-\tag{121}\]</span></span></p>
+\tag{122}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Interpreting regression coefficients)</strong></span> (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, Chapter 8, and <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, Chapter 4)</p>
 <p>Let <span class="math inline">\(\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}\)</span>. Consider the <a href="#/def-lm-general-form">linear regression model</a></p>
 <p><span id="eq-prac-coef-interp-model"><span class="math display">\[
 \mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-\tag{122}\]</span></span></p>
+\tag{123}\]</span></span></p>
 <p>where:</p>
 <ul>
 <li>
@@ -4827,7 +4828,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;= 55 + 20 + 6 &amp;&amp; \text{(multiply)}
 \\ &amp;= 81 \text{ mmHg} &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{123}\]</span></span></p>
+\tag{124}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-coef-interp-assumption" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 26 (Assumption about age and smoking)</strong></span> Consider the model in <a href="#/exr-prac-coef-interp" class="quarto-xref">Exercise&nbsp;22</a>.</p>

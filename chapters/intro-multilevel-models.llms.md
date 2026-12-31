@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ The [Marginal Models and Generalized Estimating Equations](../chapters/marginal-
 
 # 1 Correlated data
 
-The models in earlier chapters assumed that the outcomes $Y_1, \ldots, Y_n$ were mutually independent given the covariates. Many epidemiologic studies collect data in **clusters**: repeated measurements on the same person, patients treated at the same hospital, or houses in the same county [\[2, Ch. 11\]](#ref-dobson4e). Observations in the same cluster tend to resemble one another more than observations in different clusters, so the independence assumption fails. Ignoring that [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) makes some [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) too small [\[2, p. 245\]](#ref-dobson4e), and it makes others too large. The direction depends on what we compare.
+The models in earlier chapters assumed that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) $Y_1, \ldots, Y_{n}$ were [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate). Many epidemiologic studies collect data in **clusters**: repeated measurements on the same person, patients treated at the same hospital, or houses in the same county [\[2, Ch. 11\]](#ref-dobson4e). Observations in the same cluster tend to resemble one another more than observations in different clusters, so the independence assumption fails. Ignoring that [correlation](https://morrison-lab.github.io/pds/covariance.html#def-correlation) makes some [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) too small [\[2, p. 245\]](#ref-dobson4e), and it makes others too large. The direction depends on what we compare.
 
 > **NOTE:**
 >

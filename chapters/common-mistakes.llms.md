@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -214,7 +214,7 @@ When subjects have different amounts of follow-up time $t$, a Poisson model for 
 
 ## 2.4 Hazard ratios are not ratios of survival probabilities
 
-A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{\theta_{{\mathbb{h}}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
+A [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) compares [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard), which are instantaneous event rates, not [survival probabilities](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn). Under proportional hazards, ${{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} = \mathopen{}\left[{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right]\mathclose{}^{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}$ (see the [proportional hazards survival theorem](../chapters/proportional-hazards-models.llms.md#thm-ph-surv)), so the hazard ratio enters the survival function as an exponent, not as a multiplier.
 
 > **WARNING:**
 >

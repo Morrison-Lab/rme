@@ -1617,14 +1617,20 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 </ul>
 <p><span id="eq-zinf-pmf-zero"><span class="math display">\[
 \begin{aligned}
-{{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
-&amp;= \pi\, {{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-&amp;= \pi\cdot 1 + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-&amp;\quad \text{(substituting the two conditional PMFs)} \\
-&amp;= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-&amp;\quad \text{(simplifying arithmetic)}
+&amp;{{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\
+&amp;= \pi\, {{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+\\
+&amp;= \pi\cdot 1 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(a structural zero is always 0)}
+\\
+&amp;= \pi\cdot 1 + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+\\ &amp;\quad \text{(Poisson probability of 0)}
+\\
+&amp;= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+\\ &amp;\quad \text{(multiply by 1)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 </div>
@@ -1638,14 +1644,26 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <p>When <span class="math inline">\(Z=1\)</span>, the <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> is always zero, so <span class="math inline">\(Y=1\)</span> can come only from the <span class="math inline">\(Z=0\)</span> arm:</p>
 <p><span id="eq-zinf-pmf-one"><span class="math display">\[
 \begin{aligned}
-{{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
-&amp;= \pi\, {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-&amp;= \pi\cdot 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-&amp;\quad \text{(since } {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}=0\text{)} \\
-&amp;= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-&amp;\quad \text{(simplifying arithmetic)}
+&amp;{{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\
+&amp;= \pi\, {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+\\
+&amp;= \pi\cdot 0 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(a structural zero is never 1)}
+\\
+&amp;= \pi\cdot 0 + (1-\pi) \frac{\mu_0^1 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{1!}
+\\ &amp;\quad \text{(Poisson probability of 1)}
+\\
+&amp;= \pi\cdot 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+\\ &amp;\quad \text{(} \mu_0^1 = \mu_0 \text{ and } 1! = 1 \text{)}
+\\
+&amp;= 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+\\ &amp;\quad \text{(multiply by 0)}
+\\
+&amp;= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+\\ &amp;\quad \text{(add 0)}
 \end{aligned}
 \tag{31}\]</span></span></p>
 </div>
@@ -1659,13 +1677,21 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 \begin{aligned}
 &amp;{{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
 \\
-&amp;= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-&amp;\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-&amp;= \pi\cdot 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
-&amp;\quad \text{(since } {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}=0 \text{ for } y\geq 1\text{)} \\
-&amp;= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
-&amp;\quad \text{(simplifying arithmetic)}
+&amp;= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+\\
+&amp;= \pi\cdot 0 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\ &amp;\quad \text{(a structural zero is never positive)}
+\\
+&amp;= \pi\cdot 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+\\ &amp;\quad \text{(Poisson probability of } y\text{)}
+\\
+&amp;= 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+\\ &amp;\quad \text{(multiply by 0)}
+\\
+&amp;= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+\\ &amp;\quad \text{(add 0)}
 \end{aligned}
 \tag{32}\]</span></span></p>
 </div>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -3774,14 +3774,17 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 
 > **NOTE:**
 >
-> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** Using the [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score), show that the closed-form solutions are:
+> **Exercise 4.5 (Closed-form OLS estimators (adapted from Vittinghoff et al. [\[3\]](#ref-vittinghoff2e), Chapter 4))** The [normal equations](https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations) from [Exercise 4.4](#exr-prac-linreg-score) have these closed-form [solutions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution):
 >
 > $$\begin{aligned}
-> \hat\beta_1 &= \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}
->                     {\sum_{i=1}^n (x_i - \bar{x})^2}
+> \hat{\beta}_{1} &= \frac{\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}} {\mathopen{}\left(y_i - {\bar{y}}\right)\mathclose{}}}
+>                   {\sum_{i=1}^{n} {\mathopen{}\left(x_i - {\bar{x}}\right)\mathclose{}}^{2}}
 > \\
-> \hat\beta_0 &= \bar{y} - \hat\beta_1\bar{x}
-> \end{aligned}$$
+> \hat{\beta}_{0} &= {\bar{y}}- \hat{\beta}_{1} {\bar{x}}
+> \end{aligned}
+> \tag{4.49}$$
+>
+> Derive both solutions from the normal equations.
 
 > **NOTE:**
 >
@@ -3790,7 +3793,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $${\bar{y}}= \hat{\beta}_{0} + \hat{\beta}_{1}{\bar{x}}
 > \quad \Rightarrow \quad
 > \hat{\beta}_{0} = {\bar{y}}- \hat{\beta}_{1}{\bar{x}}
-> \tag{4.49}$$
+> \tag{4.50}$$
 >
 > Substituting into the second normal equation:
 >
@@ -3805,14 +3808,14 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}
 > &= \hat{\beta}_{1}\mathopen{}\left(\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2\right)\mathclose{}
 > \end{aligned}
-> \tag{4.50}$$
+> \tag{4.51}$$
 >
 > Using the identities $\sum_{i=1}^{n} x_i y_i - n{\bar{x}}{\bar{y}}= \sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})$ and $\sum_{i=1}^{n} x_i^2 - n{\bar{x}}^2 = \sum_{i=1}^{n} (x_i - {\bar{x}})^2$:
 >
 > $$\hat{\beta}_{1}
 > = \frac{\sum_{i=1}^{n} (x_i - {\bar{x}})(y_i - {\bar{y}})}
 >        {\sum_{i=1}^{n} (x_i - {\bar{x}})^2}
-> \tag{4.51}$$
+> \tag{4.52}$$
 
 ------------------------------------------------------------------------
 
@@ -3823,7 +3826,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > Let $\mu(a, c) \stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y \mid A=a, C=c\right]\mathclose{}}}$. Consider the [linear regression model](#def-lm-general-form)
 >
 > $$\mu(a, c) = \beta_0 + \beta_A a + \beta_C c,
-> \tag{4.52}$$
+> \tag{4.53}$$
 >
 > where:
 >
@@ -3878,7 +3881,7 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > \\ &= 55 + 20 + 6 && \text{(multiply)}
 > \\ &= 81 \text{ mmHg} && \text{(add)}
 > \end{aligned}
-> \tag{4.53}$$
+> \tag{4.54}$$
 
 > **NOTE:**
 >

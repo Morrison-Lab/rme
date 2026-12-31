@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1473,7 +1473,7 @@ Hard to tell with this small amount of data, but I’m a bit concerned that the 
 >
 > Figure 3.3: [Histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of the [standardized residuals](#def-stred) of the [interaction](../chapters/Intro-to-GLMs.llms.md#def-interaction) model for the `birthweight` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), with 30 bars, the `ggplot2` default, chosen because bars this narrow show the gap between the two groups
 
-The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of [standardized residuals](#def-stred) in [Figure 3.3](#fig-marg-stresd) looks similar, although the scale of the x-axis got narrower, because we divided by $\hat\sigma$ (roughly speaking).
+The [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) of [standardized residuals](#def-stred) in [Figure 3.3](#fig-marg-stresd) looks similar, although the scale of the x-axis got narrower, because we divided by $\hat{\sigma}$ (roughly speaking).
 
 Still hard to tell if the distribution is Gaussian.
 

@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 # Acknowledgements
 
@@ -1344,11 +1344,14 @@ irr <- exp(coef(glm1))
 > Show R code
 >
 > ``` downlit
-> head(cbind(ins[c("District", "Age")], observed = ins$Claims,
->            fitted = round(fitted(ins_glm), 1)), 4)
+> ins_rows <- ins |>
+>   dplyr::mutate(fitted = fitted(ins_glm)) |>
+>   dplyr::select(District, Age, observed = Claims, fitted) |>
+>   head(4)
+> ins_rows
 > ```
 >
-> The first four rows have 38, 35, 20, and 156 observed claims, but fitted counts of about 38.4, 44.0, 35.6, and 196.9: the model has no indicator for each row, so [Corollary 4.2](#cor-pois-fitted-group-totals) says nothing about individual rows.
+> The first four rows have 38, 35, 20, and 156 observed claims, but [fitted](../chapters/Linear-models-overview.llms.md#def-fitted-value) counts of about 38.4, 44.0, 35.6, and 196.9. The model has no [indicator](https://morrison-lab.github.io/sds/data.html#def-indicator-variable) for each row, so [Corollary 4.2](#cor-pois-fitted-group-totals) says nothing about individual rows.
 
 > **NOTE:**
 >
@@ -1509,7 +1512,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 >
 > **Example 4.4 (Confidence interval for a two-cohort rate ratio)**
 >
-> In [Example 4.1](#exm-pois-two-group-mle), $D_0 = 12$, $D_1 = 15$, and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. By [Theorem 4.3](#thm-pois-two-group-se):
+> In [Example 4.1](#exm-pois-two-group-mle), the cohorts have $D_0 = 12$ and $D_1 = 15$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event), and $\hat{\beta}_1 = {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 0.693$. According to [Theorem 4.3](#thm-pois-two-group-se), the [estimated standard error](https://morrison-lab.github.io/sds/linear-regression-inference.html#def-estimated-standard-error) of $\hat{\beta}_1$ is:
 >
 > $$\begin{aligned}
 > {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
@@ -1524,7 +1527,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{aligned}
 > \tag{4.33}$$
 >
-> The Wald 95% confidence interval for $\beta_1$ is then
+> The 95% [Wald confidence interval](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) for $\beta_1$ is:
 >
 > $$\begin{aligned}
 > \hat{\beta}_1 \pm 1.96 \cdot {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}}
@@ -1537,9 +1540,14 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 > \end{aligned}
 > \tag{4.34}$$
 >
-> and exponentiating both endpoints gives a 95% confidence interval for the rate ratio of $\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}$. The point estimate doubles the rate, but with only 27 events in total the interval still includes 1.
+> [Exponentiating](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) both [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) gives a 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio):
 >
-> R’s [`confint.default()`](https://rdrr.io/r/stats/confint.html), which computes Wald intervals from the observed information, reproduces this interval:
+> $$\mathopen{}\left[{\operatorname{exp}\mathopen{}\left\{-0.066\right\}\mathclose{}}, {\operatorname{exp}\mathopen{}\left\{1.452\right\}\mathclose{}}\right]\mathclose{} \approx \mathopen{}\left[0.94, 4.27\right]\mathclose{}
+> \tag{4.35}$$
+>
+> The [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) in the exposed cohort is twice the [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) in the unexposed cohort. The two cohorts have only 27 events, and the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) includes 1.
+>
+> R’s [`confint.default()`](https://rdrr.io/r/stats/confint.html) computes [Wald intervals](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-ci) from the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf), and gives the same interval:
 >
 > Show R code
 >
@@ -1554,7 +1562,7 @@ $${\operatorname{exp}\mathopen{}\left\{\beta_j\right\}\mathclose{}} \in
 To [test](https://morrison-lab.github.io/sds/inference.html#sec-hypothesis-tests) $H_0: \beta_j = \beta_{j,0}$ against a one- or [two-sided alternative](https://morrison-lab.github.io/sds/inference.html#def-two-sided-alternative), compute the [Wald](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) $z$-statistic:
 
 $$z = \frac{\hat{\beta}_j - \beta_{j,0}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_j\right)\mathclose{}}}
-\tag{4.35}$$
+\tag{4.36}$$
 
 and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The most common [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) is $H_0: \beta_j = 0$, i.e., that covariate $j$ has no association with the outcome rate.
 
@@ -1562,7 +1570,7 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 >
 > **Example 4.5 (Wald test for a two-cohort rate ratio)**
 >
-> To test $H_0: \beta_1 = 0$ (equal event rates in the two cohorts of [Example 4.1](#exm-pois-two-group-mle)), use $\hat{\beta}_1 \approx 0.693$ and ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx 0.387$ from [Example 4.4](#exm-pois-two-group-ci):
+> Let us use a [Wald test](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) of the [null hypothesis](https://morrison-lab.github.io/sds/inference.html#def-null-hypothesis) that the two cohorts of [Example 4.1](#exm-pois-two-group-mle) have equal [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate), which says that $\beta_1 = 0$. [Example 4.4](#exm-pois-two-group-ci) gives $\hat{\beta}_1 \approx 0.693$ and ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_1\right)\mathclose{}} \approx 0.387$, so the [Wald statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) is:
 >
 > $$\begin{aligned}
 > z
@@ -1573,16 +1581,31 @@ and compare $z$ (one-sided) or $|z|$ (two-sided) to the tails of the [standard G
 > &\approx 1.79
 > && \text{(divide)}
 > \end{aligned}
-> \tag{4.36}$$
+> \tag{4.37}$$
 >
-> The two-sided $p$-value is $2 \cdot {\Pr\mathopen{}\left(Z > 1.79\right)\mathclose{}} \approx 0.074$, where $Z$ has a standard Gaussian distribution, so at the 5% level these data do not reject equal rates. That conclusion agrees with the 95% confidence interval for the rate ratio in [Example 4.4](#exm-pois-two-group-ci), which includes 1.
+> Let $Z$ have a [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). The two-sided [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is:
+>
+> $$2 \cdot {\Pr\mathopen{}\left(Z > 1.79\right)\mathclose{}} \approx 0.073
+> \tag{4.38}$$
+>
+> At the 5% [level](https://morrison-lab.github.io/sds/inference.html#def-significance-level), these [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) do not reject equal [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate). The 95% [confidence interval](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval) for the [rate ratio](https://morrison-lab.github.io/sds/poisson-regression.html#def-rate-ratio) in [Example 4.4](#exm-pois-two-group-ci) agrees, because it includes 1.
+>
+> R reports the same [statistic](https://morrison-lab.github.io/sds/intro-MLEs.html#def-wald-test) and p-value:
+>
+> Show R code
+>
+> ``` downlit
+> fit_two_cohorts |>
+>   broom::tidy() |>
+>   dplyr::filter(term == "exposed")
+> ```
 
 ### 4.3.2 Comparing nested models
 
 To compare a smaller model $M_0$ (with $p_0$ parameters) to a larger model $M_1$ (with $p_1 > p_0$ parameters), use the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic):
 
 $$G^2 = 2\mathopen{}\left[\hat{\ell}_1 - \hat{\ell}_0\right]\mathclose{}
-\tag{4.37}$$
+\tag{4.39}$$
 
 where $\hat{\ell}_1$ and $\hat{\ell}_0$ are the maximized [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of $M_1$ and $M_0$ respectively.
 
@@ -1605,7 +1628,7 @@ $$\begin{aligned}
 &= {\operatorname{exp}\mathopen{}\left\{\hat{\beta}_0 + \hat{\beta}_1 x_1 + \dots + \hat{\beta}_p x_p\right\}\mathclose{}} \cdot t \\
 &\quad \text{(substituting estimated linear predictor } \hat{\eta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\text{)}
 \end{aligned}
-\tag{4.38}$$
+\tag{4.40}$$
 
 > **NOTE:**
 >
@@ -1624,7 +1647,7 @@ $$\begin{aligned}
 > &= 6
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{4.39}$$
+> \tag{4.41}$$
 >
 > Show R code
 >
@@ -2425,18 +2448,24 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > \end{aligned}
 > \tag{6.11}$$
 >
-> and by [Theorem 6.1](#thm-pois-deviance-residual) its deviance residual is
+> According to [Theorem 6.1](#thm-pois-deviance-residual), its [deviance residual](#thm-pois-deviance-residual) is
 >
 > $$\begin{aligned}
 > d_i
 > &= \operatorname{sign}(5 - 2.5) \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{\frac{5}{2.5}\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
 > \\ &\quad \text{(deviance residual formula)} \\
-> &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} - 2.5\right]\mathclose{}}
-> \\ &\quad \text{(the sign of a positive number is 1; simplify)} \\
-> &\approx \sqrt{2\mathopen{}\left[3.466 - 2.5\right]\mathclose{}}
-> \\ &\quad \text{(} 5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 3.466 \text{)} \\
-> &= \sqrt{1.931}
-> \\ &\quad \text{(subtract and double)} \\
+> &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{\frac{5}{2.5}\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+> \\ &\quad \text{(the sign of a positive number is 1)} \\
+> &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own arithmetic -->
+> \\ &\quad \text{(divide 5 by 2.5)} \\
+> &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} - 2.5\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own arithmetic -->
+> \\ &\quad \text{(subtract 2.5 from 5)} \\
+> &\approx \sqrt{2\mathopen{}\left[3.4657 - 2.5\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own arithmetic -->
+> \\ &\quad \text{(} 5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 3.4657 \text{)} \\
+> &= \sqrt{2 \cdot 0.9657} % <!-- check-hardcoded-values: allow: the worked example's own arithmetic -->
+> \\ &\quad \text{(subtract)} \\
+> &= \sqrt{1.9314} % <!-- check-hardcoded-values: allow: the worked example's own arithmetic -->
+> \\ &\quad \text{(double)} \\
 > &\approx 1.390
 > \\ &\quad \text{(square root)}
 > \end{aligned}
@@ -2448,8 +2477,12 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > d_i
 > &= \operatorname{sign}(0 - 2.5) \sqrt{2\mathopen{}\left[0 - (0 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
 > \\ &\quad \text{(deviance residual formula with } y_i= 0 \text{)} \\
+> &= -\sqrt{2\mathopen{}\left[0 - (0 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+> \\ &\quad \text{(the sign of a negative number is } {-1} \text{)} \\
+> &= -\sqrt{2 \cdot 2.5} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+> \\ &\quad \text{(subtracting } {-2.5} \text{ adds 2.5)} \\
 > &= -\sqrt{5}
-> \\ &\quad \text{(the sign of a negative number is } {-1} \text{; simplify)} \\
+> \\ &\quad \text{(double)} \\
 > &\approx -2.236
 > \\ &\quad \text{(square root)}
 > \end{aligned}

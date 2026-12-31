@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1306,7 +1306,7 @@ Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), 
 
 ##### Gaussian deviance with replicates
 
-When covariate pattern $k$ has $n_k$ replicates with sample mean $\bar{y}_k$, the saturated model fits $\hat\mu_k = \bar{y}_k$ for each pattern $k$, so its residual sum of squares equals the **within-group (pure error) SS**:
+When [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $k$ has ${n_{k}}$ [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) with [sample mean](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) ${\bar{y}}_k$, the [saturated model](#def-saturated-model) fits $\hat{\mu}_k = {\bar{y}}_k$ for each pattern $k$, so its residual sum of squares equals the **within-group (pure error) SS**:
 
 $$\operatorname{RSS}_{\mathrm{sat}}
 = \sum_{k=1}^{q} \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k} {\mathopen{}\left(y_i - {\bar{y}}_k\right)\mathclose{}}^{2}
@@ -1333,7 +1333,7 @@ The lack-of-fit SS (`deviance(bw_lm2) - deviance(lm_max)`) measures how much add
 
 ##### GLM deviance with replicates
 
-For a Binomial GLM fit to data **grouped by covariate pattern** (with $y_k$ events and $n_k$ observations for pattern $k$), the saturated model sets $\hat\pi_k^{\text{sat}} = y_k / n_k$ for each pattern $k$. R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) correctly computes $2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$ using this grouping:
+For a Binomial GLM fit to data **grouped by covariate pattern** (with $y_k$ [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) and ${n_{k}}$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) for pattern $k$), the [saturated model](#def-saturated-model) sets $\hat{\pi}_k^{\text{sat}} = y_k / {n_{k}}$ for each pattern $k$. R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) correctly computes $2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$ using this grouping:
 
 $$D = 2\sum_{k=1}^{q}
 \mathopen{}\left[
@@ -1466,9 +1466,9 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 > **NOTE:**
 >
-> This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)), not the **saturated** model (one parameter per distinct covariate pattern). They coincide only when there are no repeated covariate patterns ($q = n$). When patterns do repeat ($q < n$), the saturated model sets $\hat\pi_k = y_k/n_k$ per pattern, giving $\ell_{\mathrm{sat}}< 0$ if any pattern has both [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
+> This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation)), not the [**saturated model**](#def-saturated-model) (one parameter per distinct [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern)). They coincide only when there are no repeated covariate patterns ($q = n$). When patterns do repeat ($q < n$), the saturated model sets $\hat{\pi}_k = y_k / {n_{k}}$ per pattern, giving $\ell_{\mathrm{sat}}< 0$ if any pattern has both [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
 >
-> [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data **cannot** be used as a goodness-of-fit test against the $\chi^2$ distribution when $q < n$. The correct [goodness-of-fit statistic](#def-deviance) is $2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$, but R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data returns $-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ (using $\ell_{\mathrm{ss}}= 0$). [Corollary 1.3](#cor-ungrouped-deviance-excess) says that R’s ungrouped [deviance](#def-deviance) is the goodness-of-fit statistic plus $-2\ell_{\mathrm{sat}}$. Even if each covariate pattern has many replicates (large $n_k$), R’s ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$. To obtain a valid GOF test when patterns repeat, fit the model using **grouped** data (one row per pattern with $y_k$ and $n_k$), so that R uses the saturated model as its reference.
+> [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data **cannot** be used as a goodness-of-fit test against the $\chi^{2}$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) when $q < n$. The correct [goodness-of-fit statistic](#def-deviance) is $2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$, but R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data returns $-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ (using $\ell_{\mathrm{ss}}= 0$). [Corollary 1.3](#cor-ungrouped-deviance-excess) says that R’s ungrouped [deviance](#def-deviance) is the goodness-of-fit statistic plus $-2\ell_{\mathrm{sat}}$. Even if each covariate pattern has many [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) (large ${n_{k}}$), R’s ungrouped deviance is the wrong [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) to compare against $\chi^{2}_{q - p}$. To obtain a valid GOF test when patterns repeat, fit the model using [**grouped data**](../chapters/automated-predictor-selection.llms.md#def-grouped-binomial-data) (one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per pattern with $y_k$ and ${n_{k}}$), so that R uses the saturated model as its reference.
 >
 > For further discussion, see Dunn and Smyth [\[12, Ch. 9\]](#ref-dunn2018generalized) and [this Stats Stack Exchange thread](https://stats.stackexchange.com/questions/626597/is-there-a-justification-for-the-bernoulli-deviance-in-the-r-stats-package).
 

@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-31: 15:42:10 (UTC)
+Last modified: 2026-12-31: 16:45:40 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1133,14 +1133,20 @@ where $$\begin{aligned}
 > - It can be a zero drawn from the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson).
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
-> &= \pi\, {{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-> &= \pi\cdot 1 + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-> &\quad \text{(substituting the two conditional PMFs)} \\
-> &= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-> &\quad \text{(simplifying arithmetic)}
+> &{{\Pr\mathopen{}\left(Y=0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\
+> &= \pi\, {{\Pr\mathopen{}\left(Y=0 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+> \\
+> &= \pi\cdot 1 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=0 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(a structural zero is always 0)}
+> \\
+> &= \pi\cdot 1 + (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\ &\quad \text{(Poisson probability of 0)}
+> \\
+> &= \pi+ (1-\pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\ &\quad \text{(multiply by 1)}
 > \end{aligned}
 > \tag{2.5}$$
 
@@ -1157,14 +1163,26 @@ where $$\begin{aligned}
 > When $Z=1$, the [count](https://morrison-lab.github.io/sds/data.html#def-count) is always zero, so $Y=1$ can come only from the $Z=0$ arm:
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
-> &= \pi\, {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-> &= \pi\cdot 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-> &\quad \text{(since } {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}=0\text{)} \\
-> &= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}} \\
-> &\quad \text{(simplifying arithmetic)}
+> &{{\Pr\mathopen{}\left(Y=1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\
+> &= \pi\, {{\Pr\mathopen{}\left(Y=1 \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+> \\
+> &= \pi\cdot 0 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=1 \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(a structural zero is never 1)}
+> \\
+> &= \pi\cdot 0 + (1-\pi) \frac{\mu_0^1 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{1!}
+> \\ &\quad \text{(Poisson probability of 1)}
+> \\
+> &= \pi\cdot 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\ &\quad \text{(} \mu_0^1 = \mu_0 \text{ and } 1! = 1 \text{)}
+> \\
+> &= 0 + (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\ &\quad \text{(multiply by 0)}
+> \\
+> &= (1-\pi) \mu_0 {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
+> \\ &\quad \text{(add 0)}
 > \end{aligned}
 > \tag{2.6}$$
 
@@ -1181,13 +1199,21 @@ where $$\begin{aligned}
 > $$\begin{aligned}
 > &{{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
 > \\
-> &= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
-> &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
-> &= \pi\cdot 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
-> &\quad \text{(since } {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}=0 \text{ for } y\geq 1\text{)} \\
-> &= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!} \\
-> &\quad \text{(simplifying arithmetic)}
+> &= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(law of total probability, with } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)}
+> \\
+> &= \pi\cdot 0 + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\ &\quad \text{(a structural zero is never positive)}
+> \\
+> &= \pi\cdot 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+> \\ &\quad \text{(Poisson probability of } y\text{)}
+> \\
+> &= 0 + (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+> \\ &\quad \text{(multiply by 0)}
+> \\
+> &= (1-\pi) \frac{\mu_0^y{\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}{y!}
+> \\ &\quad \text{(add 0)}
 > \end{aligned}
 > \tag{2.7}$$
 
