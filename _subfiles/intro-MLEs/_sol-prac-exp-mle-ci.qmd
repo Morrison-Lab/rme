@@ -26,6 +26,8 @@ $$
 \rvarbar \pm 1.96 \cd \frac{\rvarbar}{\sqrt{\nobs}}
 $$ {#eq-prac-exp-mle-ci}
 
+The [critical value](@sds:def-critical-point) 1.96 is the 97.5th percentile of the [standard Gaussian distribution](@pds:def-std-normal).
+
 The [standard deviation](@pds:def-sd) of $\Rvar$ gives the same answer.
 The standard error of a [sample mean](@sds:def-sample-mean) is $\SD{\Rvar} / \sqrt{\nobs}$,
 and an [exponential distribution](@pds:def-exponential) with mean $\pmean$ has $\SD{\Rvar} = \pmean$.
