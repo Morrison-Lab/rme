@@ -53,7 +53,7 @@ $$
 \sumover{\iobs:\, \predvar_\iobs = 1} \paren{\outvar_\iobs - t_\iobs \expf{\b_0 + \b_1}} &= 0
 && \text{(score equation for } \b_1 \text{)} \\
 D_1 - T_1 \expf{\b_0 + \b_1} &= 0
-&& \text{(sum each term separately)} \\
+&& \text{(split the sum)} \\
 D_1 &= T_1 \expf{\b_0 + \b_1}
 && \text{(add to both sides)} \\
 \frac{D_1}{T_1} &= \expf{\b_0 + \b_1}
@@ -70,7 +70,7 @@ $$
 \sumover{\iobs:\, \predvar_\iobs = 0} \paren{\outvar_\iobs - t_\iobs \expf{\b_0}} &= 0
 && \text{(subtract the equations)} \\
 D_0 - T_0 \expf{\b_0} &= 0
-&& \text{(sum each term separately)} \\
+&& \text{(split the sum)} \\
 D_0 &= T_0 \expf{\b_0}
 && \text{(add to both sides)} \\
 \frac{D_0}{T_0} &= \expf{\b_0}
@@ -151,10 +151,12 @@ $$
 $$ {#eq-prf-two-group-quadratic-form}
 
 Both terms are at least zero, because $\mean_{\cdot 0}$ and $\mean_{\cdot 1}$ are positive.
-The first term is zero only when $v_0 = 0$,
-and then the second term is $\mean_{\cdot 1} v_1^2$,
-which is zero only when $v_1 = 0$.
-The quadratic form is positive for every other vector,
+At least one term is positive when $\vec{v}$ is not the [zero vector](@lads:def-zero-vector):
+
+- **If $v_0 \ne 0$:** the first term is positive.
+- **If $v_0 = 0$ and $v_1 \ne 0$:** the second term is $\mean_{\cdot 1} v_1^2$, which is positive.
+
+The quadratic form is positive in both cases,
 so $-\hessian$ [is positive definite](@lads:def-positive-definite) at every $(\b_0, \b_1)$.
 Then $\llik$ is [strictly concave](@mds:def-strictly-concave) by the [second-derivative test for concavity](@vcods:thm-concave-hessian),
 which makes $-\llik$ a [convex function](@mds:def-convex-function).
