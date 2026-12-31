@@ -27,5 +27,5 @@ $$ {#eq-polynomial-quadratic-minimum}
 So the [risk](#def-risk-epi) of death is lowest at a BMI of $-\b_1 / (2 \b_2)$.
 
 A [quadratic](@mds:def-quadratic-polynomial) is the lowest-degree polynomial that can fall and then rise,
-so it is a natural first step beyond a straight line. <!-- check-term-links: allow: "first step" is the next model to try, not a step of an algorithm -->
+so it is a natural model to try after a straight line.
 ::::
