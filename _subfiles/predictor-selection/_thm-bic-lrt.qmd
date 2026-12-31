@@ -28,7 +28,7 @@ $$
 \\ &= -2 \est{\llik}_0 + p \logf{\nobs} + 2 \est{\llik}_1 - p \logf{\nobs} - k \logf{\nobs}
 \\ &\quad \text{(distribute the minus sign)}
 \\ &= 2 \est{\llik}_1 - 2 \est{\llik}_0 - k \logf{\nobs}
-\\ &\quad \text{(cancel } p \logf{\nobs} \text{)}
+\\ &\quad \text{(} p \logf{\nobs} - p \logf{\nobs} = 0 \text{)}
 \\ &= 2 \devof{\est{\llik}_1}{\est{\llik}_0} - k \logf{\nobs}
 \\ &\quad \text{(factor out 2)}
 \\ &\eqdef \lrstat - k \logf{\nobs}

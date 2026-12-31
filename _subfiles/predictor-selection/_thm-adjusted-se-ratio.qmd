@@ -48,7 +48,7 @@ $$
 && \text{(divide)}
 \\
 &= \frac{\es_a^2}{\es_u^2} \cdot \text{VIF}
-&& \text{(cancel } S \text{)}
+&& \text{(} S / S = 1 \text{)}
 \ea
 $$ {#eq-adjusted-se-ratio-proof}
 :::

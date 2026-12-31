@@ -9,7 +9,7 @@ $$
 \ba
 \frac{c \cdot `r round(haz_week[["standard"]], 4)`}{c \cdot `r round(haz_week[["new"]], 4)`}
 &= \frac{`r round(haz_week[["standard"]], 4)`}{`r round(haz_week[["new"]], 4)`}
-&& \text{(cancel } c \text{)} \\
+&& \text{(divide top and bottom by } c \text{)} \\
 &\approx `r round(haz_week[["standard"]] / haz_week[["new"]], 2)`
 && \text{(divide)}
 \ea

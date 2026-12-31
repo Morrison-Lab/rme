@@ -95,7 +95,7 @@ $$
 \\ &= \frac{\regcoef_{\predvar} \Var{\Predvar}}{\Var{\Predvar}} + \frac{\regcoef_z \Covs{\Predvar}{Z}}{\Var{\Predvar}}
 \\ &\quad \text{(split the fraction)}
 \\ &= \regcoef_{\predvar} + \regcoef_z \frac{\Covs{\Predvar}{Z}}{\Var{\Predvar}}
-\\ &\quad \text{(cancel } \Var{\Predvar} \text{ in the first term)}
+\\ &\quad \text{(divide by } \Var{\Predvar} \text{ in the first term)}
 \ea
 $$ {#eq-unadjusted-slope-divide}
 

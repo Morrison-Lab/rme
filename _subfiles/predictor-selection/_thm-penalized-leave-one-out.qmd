@@ -43,7 +43,7 @@ $$
 - \paren{\sum_{j=1,\, j \ne i}^{\nobs} s_{ij} \outvar_j + s_{ii} u}
 \\ &\quad \text{(row } i \text{ of the smoother matrix, for each data set)}
 \\ &= s_{ii} \outvari - s_{ii} u
-\\ &\quad \text{(cancel the terms with } j \ne i \text{)}
+\\ &\quad \text{(subtract the equal terms with } j \ne i \text{)}
 \\ &= s_{ii} \devof{\outvari}{u}
 \\ &\quad \text{(factor out } s_{ii} \text{)}
 \ea

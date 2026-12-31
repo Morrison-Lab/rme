@@ -39,7 +39,7 @@ C
 \\ &= \sens \cdot \spec + \frac{\sens + \spec}{2} - \sens \cdot \spec
 \\ &\quad \text{(split the fraction)}
 \\ &= \frac{\sens + \spec}{2}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(subtract the equal products)}
 \\ &= \balacc
 \\ &\quad \text{(definition of balanced accuracy)}
 \ea
