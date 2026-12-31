@@ -5,9 +5,9 @@ A common guideline sets a [minimum](@mds:def-minimum) amount of information for 
 
 The guideline has two purposes [@vittinghoff2e, p. 422].
 It keeps the [coefficient estimates](@sds:def-estimate) adequately [precise](@pds:def-precision),
-and it keeps logistic and Cox models from behaving poorly.
-For example,
-a model with too few events can converge to extreme [estimates](@sds:def-estimate). <!-- check-term-links: allow: "converge" is about a fitting algorithm here, not a limit of a sequence -->
+and it keeps logistic and Cox models from converging to extreme estimates, <!-- check-term-links: allow: "converging" is about a fitting algorithm here, not a limit of a sequence -->
+which can happen
+when a model has too few events.
 
 {{< include _subfiles/predictor-selection/_sec-pred-sel-details_callout-epv.qmd >}}
 
