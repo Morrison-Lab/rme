@@ -6,7 +6,7 @@ $$
 \approx \sqrt{I(\hat\pmean_{ML}; \vx)^{-1}}
 = \frac{\bar{x}}{\sqrt{n}}.
 $$
-An [approximate](https://morrison-lab.github.io/sds/inference.html#def-approximate-ci) 95% CI for $\pmean$ is:
+An [approximate](@sds:def-approximate-ci) 95% CI for $\pmean$ is:
 
 $$
 \hat\pmean_{ML} \pm 1.96 \times \frac{\bar{x}}{\sqrt{n}}

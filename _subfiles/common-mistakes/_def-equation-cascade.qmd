@@ -7,7 +7,7 @@ An **equation cascade** is a list of short equations
 that states a model or a function
 one quantity at a time [@wiktionary_equation; @wiktionary_cascade].
 Each equation gives one quantity on its left-hand side.
-Its right-hand side uses only [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), parameters,
+Its right-hand side uses only [data](@sds:def-data-set), parameters,
 and quantities
 that the next equations give.
 The list ends

@@ -1,13 +1,13 @@
 :::{#exm-exchangeable-correlation}
 #### Animals in the same herd
 
-The cattle [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) give [counts](https://morrison-lab.github.io/sds/data.html#def-count) of animals,
+The cattle [data](@sds:def-data-set) give [counts](@sds:def-count) of animals,
 so they do not say which animals were seen in more than one period.
-We therefore assume the same [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation)
+We therefore assume the same [correlation](@pds:def-correlation)
 for every pair of animals in a herd,
 whether or not the two were observed in the same period.
-@fig-exchangeable-correlation shows the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) for four animals
-with a [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of 0.03.
+@fig-exchangeable-correlation shows the [matrix](@lads:def-matrix) for four animals
+with a [correlation](@pds:def-correlation) of 0.03.
 
 :::{#fig-exchangeable-correlation}
 

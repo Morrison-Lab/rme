@@ -1,7 +1,7 @@
 :::{#sol-prac-exp-mle-oinf .solution}
 
-Negating the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) from @sol-prac-exp-mle-second-derivative
-gives the [observed information](https://morrison-lab.github.io/sds/intro-MLEs.html#def-oinf):
+Negating the [second derivative](@mds:def-second-derivative) from @sol-prac-exp-mle-second-derivative
+gives the [observed information](@sds:def-oinf):
 
 $$
 I(\pmean; \vx) = -\hess(\pmean; \vx)

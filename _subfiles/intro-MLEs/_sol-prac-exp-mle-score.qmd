@@ -1,6 +1,6 @@
 :::{#sol-prac-exp-mle-score .solution}
 
-Differentiating the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) from @sol-prac-exp-mle:
+Differentiating the [log-likelihood](@sds:def-loglik) from @sol-prac-exp-mle:
 
 $$
 \ba
