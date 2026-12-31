@@ -63,7 +63,7 @@ Each cause is drawn higher than its effects.
 
 :::
 
-If our [estimand](https://morrison-lab.github.io/sds/estimation.html#def-estimand) is the total effect
+If our [estimand](@sds:def-estimand) is the total effect
 of high temperatures on deaths,
 then blackouts,
 forest fires,

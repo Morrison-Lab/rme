@@ -5,10 +5,10 @@
 {{< include _subfiles/Linear-models-overview/_tbl-hers-lrt.qmd >}}
 
 
-Here, the likelihood ratio test is not [statistically significant](https://morrison-lab.github.io/sds/inference.html#def-statistically-significant)
+Here, the [likelihood ratio test](@sds:def-lrt-stat) is not [statistically significant](@sds:def-statistically-significant)
 (@tbl-hers-lrt: $\chi^2_1 \approx `r round(hers_lrt[["Chisq"]][2], 1)`$, $p \approx `r round(hers_lrt[["Pr(>Chisq)"]][2], 2)`$):
 the age-BMI interaction does not fit the data meaningfully better
 than we would expect from adding one parameter by chance.
 So of these two models, we prefer the simpler parallel-planes model
 (`hers_lm1`, @eq-hers-parallel) on parsimony grounds,
-consistent with the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) and [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) comparison in @tbl-hers-aic-bic.
+consistent with the [AIC](@sds:def-aic) and [BIC](@sds:def-bic) comparison in @tbl-hers-aic-bic.
