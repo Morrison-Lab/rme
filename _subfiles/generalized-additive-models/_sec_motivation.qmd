@@ -2,59 +2,46 @@
 Adapted from @james2021islr2e [§7] and @wood2017generalized [§1].
 :::
 
-So far the regression models in this book have assumed that each
-continuous predictor enters the linear predictor through a single
-coefficient:
+So far, most [regression models](#def-regression-model) in this book have assumed
+that each [continuous predictor](@sds:def-continuous-var) enters the [linear predictor](#def-linear-predictor) through a single [coefficient](#def-linear-predictor):
 
-$$g(\E{Y \mid X = x}) = \b_0 + \b_1 x_1 + \b_2 x_2 + \cdots + \b_p x_p$$
+$$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \b_0 + \b_1 \predvar_1 + \b_2 \predvar_2 + \cdots + \b_p \predvar_p$$ {#eq-gam-motivation-glm}
 
-This linearity forces the effect of every predictor to be **monotone**: if $\b_j > 0$, raising $x_j$ always increases the predicted response on the link scale;
-if $\b_j < 0$, it always decreases it.
-Many real epidemiologic exposures don't behave that way.
+In such a model, the effect of a [predictor](#def-predictors) has the same direction at all of its values:
 
-{{< slidebreak >}}
+- **If $\b_j > 0$**, raising $\predvar_j$ always increases the linear predictor.
+- **If $\b_j < 0$**, raising $\predvar_j$ always decreases the linear predictor.
+- **If $\b_j = 0$**, $\predvar_j$ has no effect.
 
-::::{#exm-age-mortality}
-#### Age and all-cause mortality
-
-All-cause mortality is **U-shaped** in age: high in infancy, low through young adulthood, then rising steeply in old age [@me4].
-A linear model in $\text{age}$ would average those regimes into a single slope, badly misrepresenting risk at both ends.
-::::
+Many epidemiologic [exposures](@pds:def-exposure) don't behave that way.
 
 {{< slidebreak >}}
 
-::::{#exm-bmi-mortality}
-#### BMI and mortality
-
-BMI--mortality curves are **J-** or **U-shaped**: very low and very high
-BMI both carry excess risk, with the minimum somewhere in the 22--25
-kg/m² range [@aune2016bmi].
-A linear or even quadratic fit misses the asymmetry between the
-underweight and obese tails.
-::::
+{{< include _subfiles/generalized-additive-models/_exm-age-mortality.qmd >}}
 
 {{< slidebreak >}}
 
-::::{#exm-temperature-mortality}
-#### Outdoor temperature and daily mortality
+{{< include _subfiles/generalized-additive-models/_exm-bmi-mortality.qmd >}}
 
-Time-series studies of mortality and daily temperature consistently show a **smooth nonlinear "bathtub"** relationship: both very cold and very hot days raise short-term mortality risk, with a location-specific optimum in between [@gasparrini2015mortality].
-The optimum and the steepness of the cold/heat slopes vary by city, season, and population --- features that no single linear term can capture.
-::::
+{{< slidebreak >}}
+
+{{< include _subfiles/generalized-additive-models/_exm-temperature-mortality.qmd >}}
 
 The pattern in @exm-age-mortality, @exm-bmi-mortality, and @exm-temperature-mortality is general: many epidemiologic exposures have an effect on outcome that is **smooth but not monotone**.
 We need a regression framework that lets the response depend on a continuous predictor through an arbitrary smooth function, while keeping the GLM machinery (link function, likelihood, inference) we have already built up.
 
 **Generalized additive models** (GAMs) provide exactly this.
-A GAM replaces the linear predictor
+A GAM starts from the linear predictor in @eq-gam-motivation-glm,
+which is a [sum](@mds:def-summation) of one term per predictor:
 
-$$g(\E{Y \mid X = x}) = \b_0 + \sum_{j=1}^p \b_j x_j$$
+$$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \b_0 + \sumto{j}{p} \b_j \predvar_j$$ {#eq-gam-motivation-linear}
 
-with an **additive** sum of smooth functions
+It replaces each term $\b_j \predvar_j$ with a smooth function $f_j$ of that predictor:
 
-$$g(\E{Y \mid X = x}) = \b_0 + \sum_{j=1}^p f_j(x_j),$$
+<!-- check-literal-math-letters: allow: f_j is the smooth function of predictor j -->
+$$\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \b_0 + \sumto{j}{p} f_j(\predvar_j)$$ {#eq-gam-motivation-additive}
 
-where each $f_j$ is estimated nonparametrically from the data.
+Each $f_j$ is [estimated](@sds:def-estimate) nonparametrically from the [data](@sds:def-data-set).
 The linear predictor remains additive across predictors (so each predictor's contribution is still interpretable on its own), but the shape of each $f_j$ is no longer constrained to be linear.
 
 The rest of this chapter builds up to GAMs in stages:

@@ -1,0 +1,45 @@
+::::{#exm-age-mortality}
+#### Age and all-cause mortality
+
+All-cause mortality is U-shaped in age [@me4].
+@fig-age-mortality draws the [rates](@pds:def-event-rate) for US females in 2004.
+They fall from birth to about age 10,
+stay below 1 death per 1,000 person-years until the mid-30s,
+and then rise steeply through old age.
+
+::: {#fig-age-mortality}
+
+```{r}
+#| label: age-mortality-plot
+#| code-fold: true
+#| fig-height: 3.5
+#| fig-alt: >
+#|   One curve of yearly deaths per 1,000 people against age, on a log scale.
+#|   It falls from about 6 at age 0 to about 0.1 at age 10,
+#|   climbs back to about 6 near age 57, and passes 100 before age 90.
+us_females <- survival::survexp.us[, "female", "2004"]
+us_mortality <- tibble::tibble(
+  age = 0:109,
+  deaths_per_1000 = us_females * 365.25 * 1000
+)
+us_mortality |>
+  dplyr::filter(age <= 100) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = deaths_per_1000) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_y_log10() +
+  ggplot2::labs(
+    x = "Age (years)",
+    y = "Deaths per 1,000 person-years"
+  )
+```
+
+All-cause mortality [rates](@pds:def-event-rate) by age for US females in 2004,
+with a [logarithmic](@mds:def-logarithm) vertical axis,
+from the `survexp.us` table in the `survival` package.
+
+:::
+
+A model that is linear in age gives the falling part and the rising part the same [slope](@mds:def-slope),
+so it misrepresents the [risk](#def-risk-epi) at both ends.
+::::

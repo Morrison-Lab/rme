@@ -1,12 +1,21 @@
 ::::{#exm-gam}
 #### GAM for CHD risk
 
-For the WCGS data with continuous predictors age, systolic blood
-pressure, and cholesterol, a GAM for CHD on the logit scale is
+<!-- check-literal-math-letters: ignore-file: f_1, f_2 and f_3 are the smooth functions of the three predictors -->
+<!-- no-figure: the example states which smooth terms the model has, before any data are fit -->
 
-$$\logitf{\Pr(\text{chd69} = 1 \mid \text{age}, \text{sbp}, \text{chol})}
-= \b_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol}),$$
+Take three [continuous predictors](@sds:def-continuous-var) of coronary heart disease (CHD) from the WCGS [data](@sds:def-data-set):
+age, systolic blood pressure, and cholesterol.
+A [GAM](#def-gam) for CHD with a [logit link](#def-logit-fn) is:
 
-where each $f_j$ is a smoothing spline estimated by REML.
-The three partial-effect curves can be plotted separately, revealing, for example, whether CHD risk rises linearly with age or accelerates nonlinearly.
+$$
+\ba
+&\logitf{\condPr{\text{chd69} = 1}{\text{age}, \text{sbp}, \text{chol}}}
+\\ &= \b_0 + f_1(\text{age}) + f_2(\text{sbp}) + f_3(\text{chol})
+\ea
+$$ {#eq-gam-chd}
+
+Each $f_j$ is a [smoothing spline](#def-smoothing-spline) whose [smoothing parameter](@sds:def-tuning-parameter) is chosen by [REML](@lds:def-reml).
+We can plot the three curves separately.
+The first curve, for example, shows whether the [log-odds](#def-logit-fn) of CHD rise linearly with age.
 ::::
