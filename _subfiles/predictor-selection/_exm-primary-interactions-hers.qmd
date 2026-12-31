@@ -17,7 +17,7 @@ we also fit a model with an [interaction term](#def-interaction-term) between ho
 
 - **Statin use:**
   the [test](@sds:sec-hypothesis-tests) of this [interaction](#def-interaction) has a [p-value](@sds:def-p-value) of `r sprintf("%.3f", statin_test$p.value)`.
-  Hormone therapy [lowers](@mds:def-strict-inequality) mean LDL cholesterol by `r sprintf("%.1f", -statin_effects[["Yes"]])` mg/dL among statin users
+  Hormone therapy [lowers](@mds:def-strict-inequality) mean LDL cholesterol by an estimated `r sprintf("%.1f", -statin_effects[["Yes"]])` mg/dL among statin users
   and by `r sprintf("%.1f", -statin_effects[["No"]])` mg/dL among the other women.
 - **The other five characteristics:**
   the smallest p-value is `r sprintf("%.2f", smallest_other_p)`.
