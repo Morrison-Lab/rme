@@ -209,8 +209,8 @@ website:
             href: chapters/mcmc.qmd
           - text: "Checking MCMC Output"
             href: chapters/mcmc-diagnostics.qmd
-          - text: "Fitting Models with JAGS (sds)"
-            href: https://morrison-lab.github.io/sds/bayesian-examples.html
+          - text: "Fitting Models with JAGS"
+            href: chapters/bayesian-examples.qmd
           - text: "---"
           - text: "Review"
           - text: "Midterm 2 Review Session"
@@ -311,8 +311,7 @@ website:
         contents:
           - chapters/mcmc.qmd
           - chapters/mcmc-diagnostics.qmd
-          - text: "Fitting Models with JAGS (sds)"
-            href: https://morrison-lab.github.io/sds/bayesian-examples.html
+          - chapters/bayesian-examples.qmd
       - section: "Review"
         contents:
           - chapters/midterm-2-review-session.qmd
