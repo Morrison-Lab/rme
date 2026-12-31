@@ -1,39 +1,46 @@
 #### Interpreting the layout of the covariance matrix
 
-The [covariance matrix](@pds:def-cov-vec-x) $\widehat{\Covt}(\evb)$ is a $p \times p$ [symmetric matrix](@lads:def-symmetric-matrix),
+The [covariance matrix](@pds:def-cov-vec-x) $\Cov{\evb}$ of the [estimated coefficients](@sds:def-estimate) is a $p \times p$ [symmetric matrix](@lads:def-symmetric-matrix),
 where $p$ is the number of regression coefficients
-(including the intercept, if present).
-Its rows and columns correspond to those $p$ coefficient estimates.
-When an intercept is included,
-the coefficients are typically written
-$\hat\b_0, \hat\b_1, \ldots$,
-with $\hat\b_0$ denoting the intercept.
+(including the [intercept term](@mds:def-intercept-term), if present).
+Its rows and columns correspond to those $p$ [coefficient estimates](@sds:def-estimate).
+When an intercept term is included,
+the [estimates](@sds:def-estimate) are typically written
+$\ecoef{0}, \ecoef{1}, \ldots$,
+with $\ecoef{0}$ denoting the [estimated](@sds:def-estimate) intercept term.
 The matrix entries themselves are still indexed by position,
 so matrix row/column index $1$ corresponds to the intercept term when one is included.
 
 The general layout is:
 
 $$
-\widehat{\Covt}(\evb) =
+\ba
+&\Cov{\evb}
+\\ &=
 \begin{array}{c|cccc}
-  & \hat\b_0 & \hat\b_1 & \cdots & \hat\b_{p-1} \\
+  & \ecoef{0} & \ecoef{1} & \cdots & \ecoef{p-1} \\
 \hline
-\hat\b_0     & \Var{\hat\b_0}                    & \Covs{\hat\b_0}{\hat\b_1}     & \cdots & \Covs{\hat\b_0}{\hat\b_{p-1}}     \\
-\hat\b_1     & \Covs{\hat\b_1}{\hat\b_0}         & \Var{\hat\b_1}                & \cdots & \Covs{\hat\b_1}{\hat\b_{p-1}}     \\
-\vdots       & \vdots                             & \vdots                        & \ddots & \vdots \\
-\hat\b_{p-1} & \Covs{\hat\b_{p-1}}{\hat\b_0}     & \Covs{\hat\b_{p-1}}{\hat\b_1} & \cdots & \Var{\hat\b_{p-1}}
+\ecoef{0}   & \Var{\ecoef{0}}              & \Covs{\ecoef{0}}{\ecoef{1}}   & \cdots & \Covs{\ecoef{0}}{\ecoef{p-1}} \\
+\ecoef{1}   & \Covs{\ecoef{1}}{\ecoef{0}}   & \Var{\ecoef{1}}              & \cdots & \Covs{\ecoef{1}}{\ecoef{p-1}} \\
+\vdots      & \vdots                       & \vdots                       & \ddots & \vdots \\
+\ecoef{p-1} & \Covs{\ecoef{p-1}}{\ecoef{0}} & \Covs{\ecoef{p-1}}{\ecoef{1}} & \cdots & \Var{\ecoef{p-1}}
 \end{array}
-$$
+\ea
+$$ {#eq-coef-cov-layout}
 
 Specifically, the matrix entries represent:
 
 - The **diagonal** entries are the **[variances](@pds:def-variance)** of the individual coefficient estimates:
-  the entry in matrix position $(j+1, j+1)$ is $\Var{\hat\b_j}$,
+  the entry in matrix position $(j+1, j+1)$ is $\Var{\ecoef{j}}$,
   for $j = 0, 1, \ldots, p - 1$.
 - The **off-diagonal** entries are the **[covariances](@pds:def-cov)** between pairs of coefficient estimates:
-  the entry in matrix position $(i+1, j+1)$ is $\Covs{\hat\b_i}{\hat\b_j}$,
+  the entry in matrix position $(i+1, j+1)$ is $\Covs{\ecoef{i}}{\ecoef{j}}$,
   for $i \neq j$.
-- The matrix is **symmetric**: $\Covs{\hat\b_i}{\hat\b_j} = \Covs{\hat\b_j}{\hat\b_i}$.
+- The matrix is [**symmetric**](@lads:def-symmetric-matrix): $\Covs{\ecoef{i}}{\ecoef{j}} = \Covs{\ecoef{j}}{\ecoef{i}}$.
+
+The [data](@sds:def-data-set) give an [estimate](@sds:def-estimate) $\eCovt\paren{\evb}$ of this matrix,
+which has the same layout.
+In R, `vcov()` prints it.
 
 {{< slidebreak >}}
 

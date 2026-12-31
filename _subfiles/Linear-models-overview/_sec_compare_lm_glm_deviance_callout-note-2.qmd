@@ -1,19 +1,20 @@
 ::: callout-note
 This reference model is the [subject-specific saturated model](#def-subject-specific-saturated-model) (one parameter per [observation](@sds:def-observation)),
-not the **saturated** model (one parameter per distinct covariate pattern).
-They coincide only when there are no repeated covariate patterns ($q = n$).
-When patterns do repeat ($q < n$), the saturated model sets $\hat\pi_k = y_k/n_k$ per pattern,
+not the [**saturated model**](#def-saturated-model) (one parameter per distinct [covariate pattern](@sds:def-covariate-pattern)).
+They coincide only when there are no repeated covariate patterns ($q = \nobs$).
+When patterns do repeat ($q < \nobs$),
+the saturated model sets $\eprob_k = \outvar_k / \groupsize{k}$ per pattern,
 giving $\satllik < 0$ if any pattern has both [outcomes](@pds:def-outcome).
 
 `deviance()` for ungrouped data **cannot** be used as a goodness-of-fit test
-against the $\chi^2$ distribution when $q < n$.
+against the $\dchisq$ [distribution](@sds:def-chi-square-dist) when $q < \nobs$.
 The correct [goodness-of-fit statistic](#def-deviance) is $2\devof{\satllik}{\llikf{\evb}}$,
 but R's `deviance()` for ungrouped data returns $-2\llikf{\evb}$ (using $\ssllik = 0$).
 @cor-ungrouped-deviance-excess says that R's ungrouped [deviance](#def-deviance) is the goodness-of-fit statistic plus $-2\satllik$.
-Even if each covariate pattern has many replicates (large $n_k$),
-R's ungrouped deviance is the wrong statistic to compare against $\chi^2(q - p)$.
+Even if each covariate pattern has many [replicates](@sds:def-replicates) (large $\groupsize{k}$),
+R's ungrouped deviance is the wrong [statistic](@sds:def-statistic) to compare against $\dchisq_{q - p}$.
 To obtain a valid GOF test when patterns repeat,
-fit the model using **grouped** data (one row per pattern with $y_k$ and $n_k$),
+fit the model using [**grouped data**](#def-grouped-binomial-data) (one [row](@lads:def-matrix-row) per pattern with $\outvar_k$ and $\groupsize{k}$), <!-- check-forward-crossrefs: allow: points ahead to the page that defines this data layout -->
 so that R uses the saturated model as its reference.
 
 For further discussion, see @dunn2018generalized [Chapter 9] and

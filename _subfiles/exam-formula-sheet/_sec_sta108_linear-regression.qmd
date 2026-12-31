@@ -3,7 +3,7 @@
 $$
 t_k
 \eqdef
-\frac{\eb_k-\beta_{k,0}}{\HSE{\eb_k}}
+\frac{\eb_k - \b_{k,0}}{\eSEf{\eb_k}}
 $$ {#eq-formula-t-statistic}
 
 Under the [null hypothesis](@sds:def-null-hypothesis) $H_0:\b_k=\b_{k,0}$:
@@ -19,22 +19,22 @@ The $1-\alpha$ [confidence interval](@sds:def-confidence-interval) for $\b_k$ is
 $$
 \eb_k
 \pm
-t_{n-p}\paren{1-\frac{\alpha}{2}}
-\HSE{\eb_k}
+t_{\nobs-p}\paren{1 - \frac{\siglevel}{2}}
+\eSEf{\eb_k}
 $$ {#eq-formula-ci-coef}
 
-Let $T_{n-p}\sim t_{n-p}$.
+Let $T_{\nobs-p} \sim t_{\nobs-p}$.
 
 $$
 \ba
 p\text{-value}
 &=
-2\Pr \paren{\abs{T_{n-p}}\ge \abs{t_k^{\text{obs}}}}
+2 \Prf{T_{\nobs-p} \ge \abs{t_k^{\text{obs}}}}
 \\
 &=
-2\paren{1-F_{t_{n-p}}\paren{\abs{t_k^{\text{obs}}}}}
+2 \paren{1 - F_{t_{\nobs-p}}\paren{\abs{t_k^{\text{obs}}}}}
 \ea
-$$
+$$ {#eq-formula-t-p-value}
 
 The $1-\alpha$ confidence interval for $\mean\paren{\vxs}$ is:
 
@@ -45,10 +45,10 @@ $$
 \ea
 $$ {#eq-formula-ci-mean}
 
-$Y^*$ denotes a new observation
+$\Outvar^*$ [denotes](@mcs:def-denotes) a [new observation](@sds:def-new-observation)
 (not in the training data),
 with corresponding covariate pattern $\vxs$.
-Let $\hat{Y}^* \eqdef \hat{\mu}\paren{\vxs}$.
+Let $\est{\Outvar}^* = \emean\paren{\vxs}$.
 
 The $1-\alpha$ [prediction interval](@sds:def-prediction-interval) for $\Outvar^*$ given $\vxs$ is:
 
@@ -62,29 +62,30 @@ $$ {#eq-formula-pi}
 $$
 \ba
 &\eSEf{\Outvar^*-\hat{\Outvar}^*} \\
-&= \es\sqrt{1 + \tp{(\vxs)}(\mX'\mX)^{-1}\vxs}
+&= \es\sqrt{1 + \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}}
 \ea
 $$ {#eq-formula-pi-se}
 
 $$
 \ba
 &\Var{\Outvar^* - \hat{\Outvar}^*} \\
-&= \resvar + \resvar \cd \tp{(\vxs)}(\mX'\mX)^{-1}\vxs
+&= \resvar + \resvar \cd \bform{\inv{\stprod{\mX}}}{(\vxs)}{\vxs}
 \ea
 $$ {#eq-formula-pi-variance}
 
-Let $\hat{\Sigma} \eqdef \eVar{\eb} = \es^2(\mX'\mX)^{-1}$.
+Let $\est{\Sigma} = \eCovt\paren{\evb}$ be the [estimated](@sds:def-estimate) [covariance matrix](@pds:def-cov-vec-x) of the [coefficient estimates](@sds:def-estimate),
+which equals $\es^2 \inv{\stprod{\mX}}$.
 
 $$
-\eVar{\hat{\mu}\paren{\vx}} = \tp{\vx}\hat{\Sigma}\vx
-$$
+\eVar{\emean\paren{\vx}} = \qform{\est{\Sigma}}{\vx}
+$$ {#eq-formula-var-fitted-mean}
 
-Let $\Delta\mu\paren{\vx, \vxs} = \mu\paren{\vx} - \mu\paren{\vxs}$,
-and let $\diffvx = \vx - \vxs$;
-then:
+Let $\diff\mean\paren{\vx, \vxs} = \mean\paren{\vx} - \mean\paren{\vxs}$,
+and let $\diffvx = \vx - \vxs$.
+Then:
 
 $$
-\eVar{\widehat{\Delta\mu}\paren{\vx, \vxs}} = \tp{\diffvx}\hat{\Sigma}\diffvx
-$$
+\eVar{\Est{\diff\mean}\paren{\vx, \vxs}} = \qform{\est{\Sigma}}{\paren{\diffvx}}
+$$ {#eq-formula-var-mean-difference}
 
 :::
