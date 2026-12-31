@@ -79,6 +79,14 @@ From the [Alternatives to Reporting Odds Ratios](odds-ratio-alternatives.qmd) ch
 
 {{< include _subfiles/logistic-regression/_exm-poisson-rr-variance.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_cor-modified-poisson-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/logistic-regression/_exm-modified-poisson-variance.qmd >}}
+
 # Estimating risk differences with an identity link
 
 <!-- No slidebreak here: the heading shares its slide with the definition. -->
