@@ -1,0 +1,29 @@
+:::{#sol-copied-t-test}
+#### Copying the values of a t-test
+
+<!-- restated-ok: the solution applies the formula of the pooled standard error to both data sets -->
+
+Copying the values does not change the two [means](@sds:def-sample-mean).
+Let $\RSS$ be the [residual sum of squares](@sds:def-rss) of the 10 values.
+The 20 values have $2 \RSS$,
+with $20 - 2 = 18$ [degrees of freedom](@sds:def-chi-square-dist) in place of $10 - 2 = 8$.
+The [ratio](@mds:def-ratio) of the [squared](@mds:def-square) standard errors is:
+
+$$
+\ba
+\frac{\frac{\RSS}{8} \paren{\frac{1}{5} + \frac{1}{5}}}{\frac{2 \RSS}{18} \paren{\frac{1}{10} + \frac{1}{10}}}
+&= \frac{\frac{\RSS}{8} \cdot \frac{2}{5}}{\frac{2 \RSS}{18} \cdot \frac{1}{5}}
+\\ &\quad \text{(add the fractions)}
+\\ &= \frac{\frac{1}{8} \cdot 2}{\frac{2}{18}}
+\\ &\quad \text{(divide by } \RSS / 5 \text{)}
+\\ &= \frac{18}{8}
+\\ &\quad \text{(simplify)}
+\ea
+$$ {#eq-copied-t-test}
+
+The standard error is smaller by a factor of $\sqrt{18 / 8} = 1.5$.
+This factor is larger than $\sqrt{2} \approx 1.41$,
+because the copies also add 10 degrees of freedom that the [data](@sds:def-data-set) do not have.
+The [confidence interval](@sds:def-confidence-interval) shrinks even more,
+because the [t distribution](@sds:def-t-dist) with 18 degrees of freedom has a smaller [quantile](@pds:def-quantile-function) than the one with 8.
+:::
