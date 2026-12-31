@@ -50,17 +50,17 @@ which makes the usual p-value too large
 
 According to @rem-boundary-lrt-large-sample,
 if the [null hypothesis](@sds:def-null-hypothesis) is true,
-the [statistic](@sds:def-statistic) follows the $\chi^2$ distributions with 1 and 2 degrees of freedom,
+the [likelihood ratio statistic](@sds:def-lrt-stat) $\lrstat$ follows the $\chi^2$ distributions with 1 and 2 degrees of freedom,
 each with [probability](@pds:def-probability) $1/2$.
 Let $Q_1$ and $Q_2$ have these two distributions.
-The p-value for the [observed](@pds:def-realization) statistic $\lrstat$ is the [average](@lads:def-weighted-average) of their two tail probabilities:
+The p-value for an [observed value](@pds:def-realization) $c$ of the [statistic](@sds:def-statistic) is the [average](@lads:def-weighted-average) of their two tail probabilities:
 
 $$
-\frac{1}{2} \Prf{Q_1 > \lrstat} + \frac{1}{2} \Prf{Q_2 > \lrstat}
+\frac{1}{2} \Prf{Q_1 > c} + \frac{1}{2} \Prf{Q_2 > c}
 $$ {#eq-radon-slope-boundary-p}
 
-For the observed statistic, `r sprintf("%.2f", radon_slope_statistic)`,
-the average is `r sprintf("%.2f", radon_slope_half_p)`.
+The value here is `r sprintf("%.2f", radon_slope_statistic)`,
+and the average is `r sprintf("%.2f", radon_slope_half_p)`.
 It is smaller than the usual p-value,
 but it is still too large to reject the null hypothesis at the 5% [level](@sds:def-significance-level).
 [AIC](@sds:def-aic) and [BIC](@sds:def-bic) are also smaller for the [varying-intercept model](#def-varying-intercept).
