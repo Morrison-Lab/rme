@@ -14,5 +14,7 @@ So the starting values should be spread more widely than the posterior [@brooks1
   which also detects a chain that is still drifting [@vehtari2021rank, {Section 3.1}].
 - **Names:** the factor is also called the Gelman--Rubin [statistic](@sds:def-statistic).
   Software prints it as `psrf` or `Rhat`.
-- **Small [samples](@sds:def-sample):** `coda::gelman.diag()` multiplies it by a correction for the number of draws [@brooks1998general, {Section 1.3}],
-  so its value differs slightly from @eq-psrf.
+- **Small [samples](@sds:def-sample):** `coda::gelman.diag()` uses the version of Brooks and Gelman.
+  It adds a further $B / (m n)$ to $\est{V}$ [@brooks1998general, {p. 437}].
+  It then corrects for the [sampling](@sds:def-sample) variability of the variance estimates [@brooks1998general, {Section 1.3}].
+  Its value therefore differs slightly from @eq-psrf.

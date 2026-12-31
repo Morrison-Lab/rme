@@ -99,6 +99,31 @@ The [points](@lads:def-real-coordinate-space) are the [proportions](@mds:def-pro
 
 :::
 
+```{r}
+#| include: false
+curve_gaps <- link_curves |>
+  dplyr::select(dose, link, probability) |>
+  tidyr::pivot_wider(
+    names_from = link,
+    values_from = probability
+  ) |>
+  dplyr::mutate(logit_minus_cloglog = logit - cloglog)
+middle_gaps <- curve_gaps |>
+  dplyr::filter(dplyr::between(dose, 1.76, 1.8)) |>
+  dplyr::pull(logit_minus_cloglog)
+highest_gaps <- curve_gaps |>
+  dplyr::filter(dose > 1.85) |>
+  dplyr::pull(logit_minus_cloglog)
+stopifnot(
+  nrow(dic_table) == 2,
+  grepl("Logit", dic_table$version[1]),
+  round(dic_table$effective_parameters) == 2,
+  dic_table$dic[2] < dic_table$dic[1],
+  middle_gaps > 0,
+  highest_gaps < 0
+)
+```
+
 Both models have about two effective [parameters](@sds:def-population-parameter).
 The complementary log-log model has the smaller [deviance information criterion](#def-dic), by about `r round(dic_table$dic[1] - dic_table$dic[2])`.
 :::

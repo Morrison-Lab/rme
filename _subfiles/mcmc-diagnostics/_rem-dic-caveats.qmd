@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: moved here from sds with its id, and the sds page will redirect to it (Morrison-Lab/sds#712) -->
 
-The [deviance information criterion](#def-dic) is a guide, not a rule [@dobson4e, chap. 13, pp. 307--308]:
+The [deviance information criterion](#def-dic) is a guide, not a rule [@dobson4e, {in Chapter 13, pp. 307--308}]:
 
 - **Several [minima](@mds:def-minimum):** if the [Bayesian deviance](#def-bayes-deviance) has more than one minimum,
   the [posterior](@sds:def-posterior) mean can be far from all of them,

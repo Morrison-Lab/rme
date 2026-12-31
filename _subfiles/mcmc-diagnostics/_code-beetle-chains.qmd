@@ -33,6 +33,7 @@ for (run in seq_along(model_runs$version)) {
     nrow = 2,
     byrow = TRUE
   )
+  # the first candidate is the starting line, so -Inf accepts it for certain
   current_log_lik <- c(-Inf, -Inf)
   intercepts <- matrix(
     data = NA_real_,
@@ -56,6 +57,7 @@ for (run in seq_along(model_runs$version)) {
       colSums()
     uniform_draws <- stats::runif(2)
     log_uniform <- log(uniform_draws)
+    stopifnot(is.finite(candidate_log_lik))
     accepted <- log_uniform < candidate_log_lik - current_log_lik
     current[, accepted] <- candidate[, accepted]
     current_log_lik[accepted] <- candidate_log_lik[accepted]

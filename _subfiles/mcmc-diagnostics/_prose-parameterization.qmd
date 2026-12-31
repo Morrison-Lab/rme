@@ -1,6 +1,6 @@
 <!-- check-literal-math-letters: ignore-file: this file introduces each letter where it uses it, or links to the definition that does -->
 
-Two ways to write the same model can give chains that move very differently [@dobson4e, chap. 13, pp. 299--302].
+Two ways to write the same model can give chains that move very differently [@dobson4e, {in Chapter 13, pp. 299--302}].
 A strong [correlation](@pds:def-correlation) between two [parameters](@sds:def-population-parameter) in the [posterior](@sds:def-posterior) slows a sampler down.
 Its candidates then mostly miss the narrow band that holds most of the [posterior probability](@sds:def-posterior),
 as in the [Gibbs sampler](#def-gibbs-sampler) of @exm-gibbs-bivariate-normal with correlation 0.99.
