@@ -2,12 +2,12 @@
 #### Two errors, rotated by 30 degrees
 
 Take two [errors](@sds:def-noise) with a [standard deviation](@pds:def-sd) of 2.
-Let the first [column of](@lads:def-matrix-column) $\mat{U}$ be the horizontal unit [vector](@lads:def-column-vector),
+Let the first [column of](@lads:def-matrix-column) $\matr{U}$ be the horizontal unit [vector](@lads:def-column-vector),
 and let the second be the vertical one,
 both turned by 30 degrees: <!-- check-term-links: allow: degrees of an angle, not of a polynomial -->
 
 $$
-\mat{U} = \pmat{\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ}
+\matr{U} = \pmat{\cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ}
 $$ {#eq-rotation-30}
 
 @fig-rotated-errors shows 1,000 simulated [pairs](@mcs:def-ordered-pair) of [errors](@sds:def-noise), before and after the rotation.
@@ -65,7 +65,7 @@ ggplot2::ggplot(rot_data, ggplot2::aes(x = x, y = y)) +
   ggplot2::labs(x = "First coordinate", y = "Second coordinate")
 ```
 
-1,000 simulated [pairs](@mcs:def-ordered-pair) of [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) (left, with arrows along the [columns of](@lads:def-matrix-column) $\mat{U}$)
+1,000 simulated [pairs](@mcs:def-ordered-pair) of [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) (left, with arrows along the [columns of](@lads:def-matrix-column) $\matr{U}$)
 and the matching pairs $(Z_1, Z_2)$ (right)
 
 :::

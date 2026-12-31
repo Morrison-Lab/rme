@@ -2,8 +2,8 @@
 #### Rotating independent Gaussian errors gives independent standard Gaussian variables
 
 Let $\vnoise$ be a [vector](@lads:def-column-vector) of $\nobs$ [independent](@pds:def-indpt) [Gaussian](@pds:def-normal) [errors](@sds:def-noise) with [mean](@pds:def-expectation) 0 and the same positive [variance](@pds:def-variance) $\ss$.
-Let $\mat{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
-and let $\vZ \eqdef \frac{1}{\s} \tprod{\mat{U}}{\vnoise}$.
+Let $\matr{U}$ be an $\nobs \times \nobs$ [orthogonal matrix](@lads:def-orthogonal-matrix),
+and let $\vZ \eqdef \frac{1}{\s} \tprod{\matr{U}}{\vnoise}$.
 Then the entries of $\vZ$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables:
 
 $$
@@ -12,19 +12,19 @@ $$ {#eq-rotated-errors}
 :::
 
 ::: proof
-First we solve for $\vnoise$:
+First, we solve for $\vnoise$:
 
 $$
 \ba
-\s \mat{U} \vZ
-&= \s \mat{U} \cdot \frac{1}{\s} \tprod{\mat{U}}{\vnoise}
+\s \matr{U} \vZ
+&= \s \matr{U} \cdot \frac{1}{\s} \tprod{\matr{U}}{\vnoise}
 && \text{(definition of } \vZ \text{)}
 \\
-&= \mat{U} \tprod{\mat{U}}{\vnoise} % <!-- check-macro-expansions: allow: this step only simplifies the scalar -->
+&= \matr{U} \tprod{\matr{U}}{\vnoise} % <!-- check-macro-expansions: allow: this step only simplifies the scalar -->
 && \text{(} \s \cdot 1 / \s = 1 \text{)}
 \\
-&= \mat{I}_{\nobs \times \nobs}\, \vnoise
-&& \text{(} \mat{U} \text{ is orthogonal)}
+&= \matr{I}_{\nobs \times \nobs}\, \vnoise
+&& \text{(} \matr{U} \text{ is orthogonal)}
 \\
 &= \vnoise
 && \text{(multiply by the identity matrix)}
@@ -51,20 +51,21 @@ $$
 \ea
 $$ {#eq-errors-density}
 
-By @eq-rotated-errors-inverse, $\vZ = \vz$ exactly when $\vnoise = \s\mat{U}\vz$.
+According to @eq-rotated-errors-inverse,
+$\vZ = \vz$ [exactly when](@mcs:def-biconditional) $\vnoise = \s\matr{U}\vz$.
 This change of variables multiplies volumes by the [absolute value](@mds:def-absolute-value) of a [determinant](@lads:def-determinant):
 
 $$
 \ba
-\abs{\detf{\s\mat{U}}}
-&= \abs{\s^{\nobs}\detf{\mat{U}}}
+\abs{\detf{\s\matr{U}}}
+&= \abs{\s^{\nobs}\detf{\matr{U}}}
 && \text{(determinant of a scalar multiple)}
 \\
-&= \s^{\nobs}\abs{\detf{\mat{U}}}
+&= \s^{\nobs}\abs{\detf{\matr{U}}}
 && \text{(} \s \text{ is positive)}
 \\
 &= \s^{\nobs}
-&& \text{(} \mat{U} \text{ is orthogonal, so } \abs{\detf{\mat{U}}} = 1 \text{)}
+&& \text{(} \matr{U} \text{ is orthogonal, so } \abs{\detf{\matr{U}}} = 1 \text{)}
 \ea
 $$ {#eq-rotated-volume}
 
@@ -73,16 +74,16 @@ So the [joint density](@pds:def-joint-density-mass) of $\vZ$ is:
 $$
 \ba
 \dens_{\vZ}(\vz)
-&= \dens_{\vnoise}(\s\mat{U}\vz) \cdot \s^{\nobs}
+&= \dens_{\vnoise}(\s\matr{U}\vz) \cdot \s^{\nobs}
 \\ &\quad \text{(change of variables)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\s\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\s\matr{U}\vz}}{2\ss}} \cdot \s^{\nobs}
 \\ &\quad \text{(density of } \vnoise \text{)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\ss\normsq{\mat{U}\vz}}{2\ss}} \cdot \s^{\nobs}
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\ss\normsq{\matr{U}\vz}}{2\ss}} \cdot \s^{\nobs}
 \\ &\quad \text{(move } \s \text{ out of the squared length)}
 \\
-&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\mat{U}\vz}}{2}} \cdot \s^{\nobs}
+&= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\matr{U}\vz}}{2}} \cdot \s^{\nobs}
 \\ &\quad \text{(} \ss/\ss = 1 \text{)}
 \\
 &= (2\pi\ss)^{-\nobs/2} \expf{-\frac{\normsq{\vz}}{2}} \cdot \s^{\nobs}
