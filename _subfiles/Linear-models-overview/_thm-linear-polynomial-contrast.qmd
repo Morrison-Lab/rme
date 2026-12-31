@@ -59,19 +59,19 @@ the last [sum](@mds:def-summation) over $j$ is 1 for the linear contrast and 0 f
 {{< slidebreak >}}
 
 Next, we rewrite the [least-squares slope](@sds:thm-ols-slr).
-Let $\bar{\mean}$ be the average of $\mean_1, \ldots, \mean_K$.
+Let $\smean{\mean}$ be the average of $\mean_1, \ldots, \mean_K$.
 Then:
 
 $$
 \ba
 b
-&= \frac{\sumto{j}{K} \devof{j}{m} \devof{\mean_j}{\bar{\mean}}}{\sumto{j}{K} \devof{j}{m}^2}
+&= \frac{\sumto{j}{K} \devof{j}{m} \devof{\mean_j}{\smean{\mean}}}{\sumto{j}{K} \devof{j}{m}^2}
 \\ &\quad \text{(least-squares slope)}
 \\
-&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \bar{\mean} \sumto{j}{K} \devof{j}{m}}{\sumto{j}{K} \devof{j}{m}^2}
+&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \smean{\mean} \sumto{j}{K} \devof{j}{m}}{\sumto{j}{K} \devof{j}{m}^2}
 \\ &\quad \text{(distribute)}
 \\
-&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \bar{\mean} \cd 0}{\sumto{j}{K} \devof{j}{m}^2}
+&= \frac{\sumto{j}{K} \devof{j}{m} \mean_j - \smean{\mean} \cd 0}{\sumto{j}{K} \devof{j}{m}^2}
 \\ &\quad \text{(deviations from the mean add to 0)}
 \\
 &= \frac{\sumto{j}{K} \devof{j}{m} \mean_j}{\sumto{j}{K} \devof{j}{m}^2}

@@ -6,6 +6,8 @@ which use the order of the [levels](@sds:def-categorical-var).
 The default [treatment contrasts](@sds:def-reference-level) of an unordered factor ignore the order.
 :::
 
+{{< slidebreak >}}
+
 {{< include _subfiles/Linear-models-overview/_exm-ordinal-variable.qmd >}}
 
 {{< slidebreak >}}
