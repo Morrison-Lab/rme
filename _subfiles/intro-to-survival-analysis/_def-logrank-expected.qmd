@@ -1,0 +1,17 @@
+:::{#def-logrank-expected}
+#### Expected number of failures under the null hypothesis
+
+<!-- check-literal-math-letters: ignore-file: e with subscripts is the textbook's letter for an expected number of failures, not Euler's number -->
+<!-- wiktionary-link: no-entry: expected number of failures under the null hypothesis -->
+<!-- check-example-placement: allow: the example after the next definition uses both definitions -->
+
+Let $H_0$ be the [null hypothesis](@sds:def-null-hypothesis) that all $G$ groups have the same [survival function](#def-surv-fn).
+The **expected number of failures** in group $g$ at failure time $t_\iobs$ is the product of
+the group's [number at risk](#def-number-at-risk) $r_{g\iobs}$ and the [hazard](#def-hazard) [estimate](@sds:def-estimate) $\ehaz_\iobs = d_\iobs / r_\iobs$ of the pooled groups
+[@kleinbaum2012survival, p. 68]:
+
+$$
+e_{g\iobs} \eqdef r_{g\iobs} \cd \ehaz_\iobs
+$$ {#eq-logrank-expected}
+
+:::
