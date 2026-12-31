@@ -2,8 +2,8 @@
 #### Two unneeded predictors remove a third of the patients in the PBC study
 <!-- no-figure: the example compares two fits, which its table shows -->
 
-A study of primary biliary cholangitis (PBC) followed the survival of its patients [@dickson1989prognosis],
-and the `survival` package has its data [@therneau2026survival].
+A study of primary biliary cholangitis (PBC) recorded when its patients died [@dickson1989prognosis],
+and the `survival` package has its [data](@sds:def-data-set) [@therneau2026survival].
 We select [predictors](#def-predictors) for a [Cox model](#def-ph-model) of the time to death, <!-- check-forward-crossrefs: allow: the example needs only the coefficients and the number of patients of this model -->
 starting from nine candidates.
 The cholesterol and triglyceride values were measured only in the patients who joined the study's randomized trial:
