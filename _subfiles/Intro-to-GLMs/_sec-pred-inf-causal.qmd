@@ -1,4 +1,4 @@
-A [regression analysis](@sds:def-linear-regression) can have one of three goals.
+An analysis with a [regression model](#def-regression-model) can have one of three goals. <!-- check-forward-crossrefs: allow: this page defines a regression model further down, next to the names of its variables -->
 @tbl-pred-inf-causal compares the questions that they answer.
 
 {{< include _subfiles/Intro-to-GLMs/_tbl-pred-inf-causal.qmd >}}

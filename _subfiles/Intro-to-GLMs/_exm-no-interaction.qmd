@@ -36,9 +36,12 @@ so they are parallel.
 With it, one line rises by $2$ and the other by $6$,
 so they are not parallel.
 
+:::{#fig-interaction-slopes}
+
 ```{r}
-#| label: build-interaction-slopes
+#| label: interaction-slopes
 #| code-fold: true
+#| fig-alt: "Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x."
 eta_no_interaction <- function(x, z) 1 + 2 * x + 3 * z
 eta_interaction <- function(x, z) 1 + 2 * x + 3 * z + 4 * x * z
 
@@ -93,14 +96,7 @@ slope_plot <- ggplot2::ggplot(line_data) +
     colour = "z"
   ) +
   ggplot2::theme(legend.position = "bottom")
-```
 
-:::{#fig-interaction-slopes}
-
-```{r}
-#| label: interaction-slopes
-#| code-fold: true
-#| fig-alt: "Two panels of straight lines for z = 0 and z = 1. In the panel without an interaction term the two lines are parallel, each rising by 2 over a run of 1. In the panel with an interaction term the line for z = 1 rises by 6 and the line for z = 0 rises by 2, so the gap between them grows with x."
 slope_plot
 ```
 

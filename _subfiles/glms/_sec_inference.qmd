@@ -6,10 +6,10 @@ By [the central limit theorem for MLEs](@sds:thm-dist-mle),
 in large samples $\eb$ is approximately Gaussian,
 with covariance matrix approximated by the inverse of the [observed information](@sds:def-oinf)
 $-\hessf{\eb}$.
-A 95% [Wald confidence interval](@sds:def-wald-ci) for $\beta_j$ is then
+A 95% [Wald confidence interval](@sds:def-wald-ci) for $\b_j$ is then
 $\eb_j \pm 1.96 \cdot \eSEf{\eb_j}$,
 and the [Wald statistic](@sds:def-wald-test) $z_j \eqdef \eb_j / \eSEf{\eb_j}$
-tests $H_0: \beta_j = 0$.
+tests $H_0: \b_j = 0$.
 
 {{< slidebreak >}}
 
@@ -68,7 +68,7 @@ $$
 &= \frac{1}{777} \pmat{21 & -21 \\ -21 & 58}
 && \text{(inverse of a } 2 \times 2 \text{ matrix)}
 \ea
-$$
+$$ {#eq-chronic-inverse-information}
 
 The lower-right entry is the estimated variance of $\eb_1$:
 
@@ -76,6 +76,7 @@ $$
 \ba
 \eVar{\eb_1}
 &= \frac{58}{777}
+&& \text{(lower-right entry)}
 \\
 &= \frac{37 + 21}{37 \cdot 21}
 && \text{(} 58 = 37 + 21 \text{, } 777 = 37 \cdot 21 \text{)}
@@ -86,12 +87,12 @@ $$
 &= \frac{1}{21} + \frac{1}{37}
 && \text{(divide out the shared factors)}
 \\
-&\approx 0.0746
+&\approx 0.07465
 && \text{(arithmetic)}
 \ea
 $$ {#eq-chronic-slope-variance}
 
-so $\eSEf{\eb_1} \approx \sqrt{0.0746} \approx 0.2732$.
+so $\eSEf{\eb_1} \approx \sqrt{0.07465} \approx 0.2732$.
 
 ```{r}
 #| label: chronic-inference
@@ -102,7 +103,7 @@ p_b1 <- 2 * pnorm(-abs(z_b1))
 summary(chronic_glm)$coefficients
 ```
 
-- The 95% Wald confidence interval for $\beta_1$ is
+- The 95% [Wald confidence interval](@sds:def-wald-ci) for $\b_1$ is
   from `r round(ci_b1[1], 3)` to `r round(ci_b1[2], 3)`.
 - Exponentiating the estimate and the interval endpoints,
   the estimated ratio of the country mean to the town mean is

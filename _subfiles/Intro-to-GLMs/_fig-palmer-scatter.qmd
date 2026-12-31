@@ -2,7 +2,6 @@
 
 ```{r}
 #| label: palmer-scatter
-#| echo: false
 #| fig-alt: |
 #|   Scatterplot of body mass against bill length for Adelie penguins.
 #|   Bill length runs from about 32 to 46 millimeters,

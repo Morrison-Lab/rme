@@ -7,6 +7,7 @@ Name       | [Domain](@mcs:def-domain) | [Range](@mcs:def-range) | [Link Functio
 `inverse`  | $(0, \infty)$       | $(0,\infty)$        | $\lincomp = 1/\mean$                | $\mean = 1/\lincomp$
 `logit`    | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \logf{\mean/(1-\mean)}$ | $\mean = \expf{\lincomp}/(1+\expf{\lincomp})$
 `probit`   | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \invn{\Phi}(\mean)$     | $\mean = \Phi(\lincomp)$
+`cauchit`  | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \tan\paren{\pi\paren{\mean - \frac{1}{2}}}$ | $\mean = \frac{1}{2} + \frac{1}{\pi}\arctan\paren{\lincomp}$
 `cloglog`  | $(0,1)$             | $(-\infty, \infty)$ | $\lincomp = \logf{-\logf{1-\mean}}$ | $\mean = 1-\expf{-\expf{\lincomp}}$
 `1/mu^2`   | $(0,\infty)$        | $(0, \infty)$       | $\lincomp = 1/\mean^2$              | $\mean = 1/\sqrt{\lincomp}$
 `sqrt`     | $(0,\infty)$        | $(0,\infty)$        | $\lincomp = \sqrt{\mean}$           | $\mean = \lincomp^2$

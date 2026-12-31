@@ -6,6 +6,6 @@ Goal | Question | What the analysis must get right
 [Statistical inference](@sds:def-inference) | How is the outcome associated with each [predictor](#def-predictors)? | The size of each association, and its uncertainty
 [Causal inference](#def-causal-inference) | What would the outcome be if we changed one [predictor](#def-predictors)? | The effect of the change
 
-Three goals of a [regression analysis](@sds:def-linear-regression), and the question that each goal answers about an [outcome](#def-outcome)
+Three goals of an analysis with a [regression model](#def-regression-model), and the question that each goal answers about an [outcome](#def-outcome)
 
 :::

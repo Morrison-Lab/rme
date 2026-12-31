@@ -12,5 +12,4 @@ that the model allows for the [outcome](#def-outcome) $\Outvar$ given the [covar
 @dobson4e, p. 57].
 Examples are the [Gaussian](@pds:def-normal), [Bernoulli](@pds:def-bernoulli), and [Poisson](@pds:def-poisson) families.
 Each distribution has a [conditional mean](@pds:def-cond-expectation) $\mean(\vx) \eqdef \condE{\Outvar}{\vPredvar = \vx}$.
-[Observations](@sds:def-observation) are [independent](@pds:def-indpt) given their covariates.
 :::

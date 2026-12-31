@@ -24,7 +24,7 @@ $$
 \mean(\vx) = \invlinkf{\lincomp(\vx)}
 $$ {#eq-why-link-inverse}
 
-Choosing the inverse link function guarantees the model structure that we want:
+We choose a [link](#def-link-function) whose [inverse](#def-inverse-link) gives only possible values of the mean:
 
 - With the [log link](#def-link-function), $\mean(\vx) = \expf{\lincomp(\vx)}$ is positive,
   so a mean count is never negative.

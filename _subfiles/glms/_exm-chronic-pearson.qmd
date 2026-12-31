@@ -28,6 +28,7 @@ $$ {#eq-chronic-pearson-resid}
 r_pearson <- residuals(chronic_glm, type = "pearson")
 x2 <- sum(r_pearson^2)
 df_resid <- df.residual(chronic_glm)
+c(x2 = x2, df = df_resid, ratio = x2 / df_resid)
 ```
 
 @fig-chronic-pearson plots all 49 Pearson residuals.
@@ -40,6 +41,10 @@ so $X^2 / 47 \approx$ `r round(x2 / df_resid, 3)`.
 No residual is extreme,
 and the ratio is below 1,
 so the data show no sign of more variability than the Poisson model allows.
+The fitted means are only about 1,
+so we use the ratio as a rough check
+<!-- check-literal-math-letters: allow: X^2 is the usual name of the Pearson chi-squared statistic -->
+and do not compare $X^2$ with a [chi-squared distribution](@sds:def-chi-square-dist).
 
 ::: {#fig-chronic-pearson}
 

@@ -1,17 +1,22 @@
 :::{#rem-interaction-vs-term}
 #### An interaction is not the same as an interaction term
 
+<!-- one-point-remark-ok: the one point is that an interaction term and an interaction are different things, and the paragraphs define each and say when they go together -->
 An [interaction term](#def-interaction-term) is a part of the [linear predictor](#def-linear-predictor):
 a product of [covariates](@sds:def-covariate) with its own coefficient. <!-- check-term-links: allow: "product" means ordinary multiplication here -->
 
-An [interaction](#def-interaction), as defined here, is a property of how $\eta(\vx)$ changes:
+An [interaction](#def-interaction), as defined here, is a property of how $\lincomp(\vx)$ changes:
 it is present
-when the change in $\eta(\vx)$ per unit change in $x_j$ depends on $x_k$.
-With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\eta(\vx)$, <!-- check-term-links: allow: "equals" is the ordinary verb here -->
-so the two ideas coincide.
+when the change in $\lincomp(\vx)$ per unit change in $\predvar_j$ depends on $\predvar_k$.
+On the scale of $\lincomp(\vx)$, the two go together: <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+a term $\b_{jk} \predvar_j \predvar_k$ with $\b_{jk} \neq 0$ produces an interaction.
+
+On the scale of the outcome mean, they can come apart. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+With the [identity](#def-link-function) link, the [outcome](#def-outcome) mean equals $\lincomp(\vx)$, <!-- check-term-links: allow: "equals" is the ordinary verb here -->
+so the two scales agree. <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
 With any other [link function](#def-link-function),
-the outcome mean is the [inverse link](#def-inverse-link) applied to $\eta(\vx)$,
-and the change in that mean per unit change in $x_j$
-can depend on $x_k$ even when the linear predictor has no interaction term
+the outcome mean is the [inverse link](#def-inverse-link) applied to $\lincomp(\vx)$,
+and the change in that mean per unit change in $\predvar_j$
+can depend on $\predvar_k$ even when the linear predictor has no interaction term
 (see @exm-interaction-mean-scale).
 :::

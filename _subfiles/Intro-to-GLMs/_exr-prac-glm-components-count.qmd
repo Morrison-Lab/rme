@@ -1,7 +1,8 @@
 ::: {#exr-prac-glm-components-count}
 #### Identifying GLM components for count data
 
-Consider modeling [count data](@sds:def-count) ([number of events](@sds:def-count) per [person-year](@mds:def-person-years))
+Consider modeling [count data](@sds:def-count)
+(the [number of events](@sds:def-count) that each person has during one year of [follow-up](@mds:def-follow-up))
 as a function of continuous predictors,
 using the log link.
 

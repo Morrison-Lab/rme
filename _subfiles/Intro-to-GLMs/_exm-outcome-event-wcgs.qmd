@@ -8,6 +8,7 @@
 #| code-fold: true
 wcgs_events <- readRDS(here::here("inst/extdata/wcgs.rds"))
 n_chd <- sum(wcgs_events$chd69 == "Yes")
+table(wcgs_events$chd69)
 ```
 
 The Western Collaborative Group Study followed `r format(nrow(wcgs_events), big.mark = ",")` men

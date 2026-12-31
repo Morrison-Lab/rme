@@ -1,6 +1,6 @@
 ::: callout-warning
 Epi 202, Epi 203, and Sta 108 are prerequisites for this course. 
-If you haven't passed one of these courses, talk to me ASAP.
+If you haven't passed all three of these courses, talk to me ASAP.
 :::
 
 ## Epi 202: probability models
@@ -26,7 +26,7 @@ If you haven't passed one of these courses, talk to me ASAP.
     - Laws of Large Numbers
     - [Central Limit Theorem](@pds:thm-clt) for the mean of an iid sample
 
-## Epi 203: inference for one or several homogenous populations {.smaller}
+## Epi 203: inference for one or several homogeneous populations {.smaller}
 
 * the [maximum likelihood](@sds:sec-intro-MLEs) inference framework:
     + [likelihood functions](@sds:def-lik)
@@ -56,12 +56,12 @@ If you haven't passed one of these courses, talk to me ASAP.
 
 For all of these prerequisite concepts and quantities,
 and especially for confidence intervals and p-values, 
-you should know how **both**:
+you should know **both**:
 
 - how to compute them
 - how to interpret them
 
-## Stat 108: linear regression models {.smaller}
+## Sta 108: linear regression models {.smaller}
 
 * building models for Gaussian outcomes
     + multiple predictors

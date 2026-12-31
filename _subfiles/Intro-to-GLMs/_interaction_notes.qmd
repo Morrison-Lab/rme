@@ -2,6 +2,6 @@
 @def-interaction describes only how the linear predictor varies across subpopulations,
 so it makes no causal claim.
 Interaction is also scale-dependent:
-@def-interaction is stated on the scale of the linear predictor $\eta(\vx)$,
-which can differ from the scale of the mean $\mu(\vx)$.
+@def-interaction is stated on the scale of the linear predictor $\lincomp(\vx)$, <!-- check-term-links: allow: "scale" is the ordinary word for the units of measurement here -->
+which can differ from the scale of the mean $\mean(\vx)$. <!-- check-term-links: allow: "differ" is the ordinary verb here -->
 :::

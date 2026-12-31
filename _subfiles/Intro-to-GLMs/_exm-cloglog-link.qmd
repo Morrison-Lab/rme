@@ -50,7 +50,7 @@ so that link fits these data better.
 #| fig-alt: >-
 #|   Beetle mortality against dose from 49 to 77 mg/L, with two S-shaped curves.
 #|   The complementary log-log curve is higher than the logit curve
-#|   below 56 mg/L, lower from there to 68 mg/L,
+#|   below 55 mg/L, lower from there to 67 mg/L,
 #|   and higher again at the highest doses, where it is closer to the dots.
 dose_ends <- range(beetles$dose)
 link_doses <- seq(dose_ends[1], dose_ends[2], length.out = 200)
