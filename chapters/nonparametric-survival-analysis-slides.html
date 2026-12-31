@@ -2174,13 +2174,13 @@ r_2 &amp;= n- d_1
 \begin{aligned}
 \frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}
 &amp;= \prod_{t_i \le t} \frac{\hat{\kappa}_i}{\kappa_i}
-&amp;&amp; \text{(ratio of the two products)}
+\\ &amp;\quad \text{(ratio of the two products)}
 \\
 &amp;= \prod_{t_i \le t} \mathopen{}\left(1+\frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}
-&amp;&amp; \text{(the estimate is } \kappa_i \text{ plus its deviation from } \kappa_i \text{)}
+\\ &amp;\quad \text{(the estimate is } \kappa_i \text{ plus its deviation from } \kappa_i \text{)}
 \\
 &amp;\approx 1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}
-&amp;&amp; \text{(drop products of two or more deviations)}
+\\ &amp;\quad \text{(drop products of two or more deviations)}
 \end{aligned}
 \tag{41}\]</span></span></p>
 <p>In large <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample" class="cross-site-xref">samples</a> each <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">deviation</a> <span class="math inline">\(\hat{\kappa}_i-\kappa_i\)</span> is small, so a product of two or more of them is much smaller than the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the ratio, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)/\mathbb{S}(t)\right)\mathclose{}}\)</span>, is then:</p>
@@ -2214,13 +2214,13 @@ r_2 &amp;= n- d_1
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}}
 &amp;= {\operatorname{Var}\mathopen{}\left(\mathbb{S}(t)\, \frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
-&amp;&amp; \text{(multiply and divide by } \mathbb{S}(t) \text{)}
+\\ &amp;\quad \text{(multiply and divide by } \mathbb{S}(t) \text{)}
 \\
 &amp;= \mathbb{S}(t)^2\, {\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
-&amp;&amp; \text{(variance of a constant times a variable)}
+\\ &amp;\quad \text{(variance of a constant times a variable)}
 \\
 &amp;\approx \mathbb{S}(t)^2 \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
-&amp;&amp; \text{(variance of the ratio)}
+\\ &amp;\quad \text{(variance of the ratio)}
 \end{aligned}
 \tag{43}\]</span></span></p>
 <p>To <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> this variance, replace <span class="math inline">\(\mathbb{S}(t)\)</span> with <span class="math inline">\(\mathop{\hat{\mathbb{S}}}\nolimits(t)\)</span> and each <span class="math inline">\(\kappa_i\)</span> with <span class="math inline">\(\hat{\kappa}_i\)</span>. Each term of the sum becomes:</p>
@@ -3943,19 +3943,19 @@ Figure&nbsp;15: <a href="#/def-na-cuhaz-est">Nelson-Aalen estimate</a> for the 2
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\hat{{\mathbb{H}}}_{NA}(t)\right)\mathclose{}}
 &amp;= {\operatorname{Var}\mathopen{}\left(\sum_{t_i \le t} \frac{d_i}{r_i}\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-&amp;&amp; \text{(definition of the estimator)}
+\\ &amp;\quad \text{(definition of the estimator)}
 \\
 &amp;= \sum_{t_i \le t} {\operatorname{Var}\mathopen{}\left(\frac{d_i}{r_i}\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-&amp;&amp; \text{(independence)}
+\\ &amp;\quad \text{(independence)}
 \\
 &amp;= \sum_{t_i \le t} \frac{1}{r_i^2} {\operatorname{Var}\mathopen{}\left(d_i\right)\mathclose{}} % &lt;!-- check-macro-expansions: allow: d_i counts failures here --&gt;
-&amp;&amp; \text{(variance of a constant times a variable)}
+\\ &amp;\quad \text{(variance of a constant times a variable)}
 \\
 &amp;= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i {\mathbb{h}}_i (1-{\mathbb{h}}_i)
-&amp;&amp; \text{(binomial variance)}
+\\ &amp;\quad \text{(binomial variance)}
 \\
 &amp;= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
-&amp;&amp; \text{(} r_i / r_i^2 = 1 / r_i \text{)}
+\\ &amp;\quad \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 \end{aligned}
 \tag{76}\]</span></span></p>
 <p>Replacing each unknown <span class="math inline">\({\mathbb{h}}_i\)</span> with its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(d_i/r_i\)</span> gives the first line of <a href="#/eq-var-NA-cuhaz-est" class="quarto-xref">Equation&nbsp;75</a>. When <span class="math inline">\(d_i\)</span> is small compared with <span class="math inline">\(r_i\)</span>, the factor <span class="math inline">\(1-d_i/r_i\)</span> is close to 1, and leaving it out gives the second line:</p>

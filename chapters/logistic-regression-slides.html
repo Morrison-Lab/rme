@@ -1259,7 +1259,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1-\pi+ \pi}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 \\ &amp;\quad \text{(add the fractions)}
 \\ &amp;= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(} {-\pi} + \pi= 0 \text{)}
 \end{aligned}
 \tag{12}\]</span></span></p>
 </div>
@@ -1328,7 +1328,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1+\omega- \omega}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 \\ &amp;\quad \text{(subtract the fractions)}
 \\ &amp;= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(} \omega- \omega= 0 \text{)}
 \\ &amp;= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
 \\ &amp;\quad \text{(one minus the probability)}
 \end{aligned}
@@ -1386,7 +1386,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= \frac{1-\pi}{\pi} \cdot\frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 &amp;&amp; \text{(substitute both derivatives)}
 \\ &amp;= \frac{1}{\pi(1-\pi)}
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(divide top and bottom by } 1-\pi\text{)}
 \end{aligned}
 \tag{23}\]</span></span></p>
 </div>
@@ -1454,7 +1454,7 @@ Table&nbsp;5: <a href="https://morrison-lab.github.io/sds/estimation.html#def-es
 \\ &amp;= {{\color{green}{\frac{\pi}{1-\pi}}}} \cdot{{\color{teal}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}}}
 &amp;&amp; \text{(substitute both derivatives)}
 \\ &amp;= \pi(1-\pi)
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(divide top and bottom by } 1-\pi\text{)}
 \end{aligned}
 \tag{31}\]</span></span></p>
 <p>Alternatively, use the <a href="https://en.wikipedia.org/wiki/Inverse_function_rule">inverse function rule</a> and <a href="#/thm-d_logodds-d_prob" class="quarto-xref">Theorem&nbsp;6</a>:</p>
@@ -1883,10 +1883,10 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/pds/probability-basic
 \begin{aligned}
 \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 &amp;= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
-&amp;&amp; \text{(odds ratio from log-odds)}
+\\ &amp;\quad \text{(odds ratio from log-odds)}
 \\
 &amp;\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
-&amp;&amp; \text{(definition of the difference in log-odds)}
+\\ &amp;\quad \text{(definition of the difference in log-odds)}
 \end{aligned}
 \tag{50}\]</span></span></p>
 </div>
@@ -2156,7 +2156,7 @@ Figure&nbsp;8: <a href="https://morrison-lab.github.io/sds/estimation.html#def-e
 }{
   {{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 }
-\\ &amp;\quad \text{(cancel } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
+\\ &amp;\quad \text{(multiply top and bottom by } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
 \\ &amp;= \frac{s_1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{s_0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
 \\ &amp;\quad \text{(sampling probabilities)}
 \\ &amp;= \frac{s_1}{s_0} \cdot\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}

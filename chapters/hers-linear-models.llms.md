@@ -16,7 +16,7 @@ A worked example with several continuous predictors
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -593,7 +593,7 @@ Unlike the flat parallel-planes surface, the interaction model produces a twiste
 > && \text{(use the model)}
 > \\
 > &= \beta_H + \beta_{HV}
-> && \text{(cancel)}
+> && \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{1.4}$$
 >

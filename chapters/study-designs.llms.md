@@ -16,7 +16,7 @@ What case-control and cross-sectional studies can estimate
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -494,21 +494,21 @@ The [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) in the 
 > *Proof*. $$\begin{aligned}
 > \frac{\omega(E \mid D)}{\omega(E)}
 > &= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}} / {{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}} / {\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}
-> && \text{(definition of odds)}
+> \\ &\quad \text{(definition of odds)}
 > \\ &= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}}
-> && \text{(invert and multiply)}
+> \\ &\quad \text{(invert and multiply)}
 > \\ &= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}}
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
 > \\ &= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}} \cdot\frac{{\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left(D\right)\mathclose{}}}
-> && \text{(multiply by 1)}
+> \\ &\quad \text{(multiply by 1)}
 > \\ &= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
 > \\ &= {{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}
-> && \text{(Bayes' theorem)}
+> \\ &\quad \text{(Bayes' theorem)}
 > \\ &= {{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}} \cdot\frac{1}{{{\Pr\mathopen{}\left(D \mid\neg E\right)\mathclose{}}}}
-> && \text{(Bayes' theorem)}
+> \\ &\quad \text{(Bayes' theorem)}
 > \\ &= \frac{{{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(D \mid\neg E\right)\mathclose{}}}}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \end{aligned}
 > \tag{2.12}$$
 >
@@ -993,11 +993,14 @@ Investigators often choose [controls](https://morrison-lab.github.io/sds/categor
 >
 > $$\begin{aligned}
 > {\ell\mathopen{}\left(\beta\right)\mathclose{}}
-> &= a {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + b {\operatorname{log}\mathopen{}\left\{\frac{1}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + c && \text{(sum over pairs)}
+> &= a {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + b {\operatorname{log}\mathopen{}\left\{\frac{1}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + c
+> \\ &\quad \text{(sum over pairs)}
 > \\
-> &= a \beta- a {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} - b {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c && \text{(log of a quotient)}
+> &= a \beta- a {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} - b {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c
+> \\ &\quad \text{(log of a quotient)}
 > \\
-> &= a \beta- (a + b) {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c && \text{(collect terms)}
+> &= a \beta- (a + b) {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c
+> \\ &\quad \text{(collect terms)}
 > \end{aligned}
 > \tag{2.33}$$
 >

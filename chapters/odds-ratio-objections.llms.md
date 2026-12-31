@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -327,7 +327,7 @@ $${{\color{red}{\pi(x,c)}}} = \eta_0 + \beta_Xx+ \beta_Cc \tag{1.6}$$
 > \\ &= \mathopen{}\left(\eta_0 + \beta_C{\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} + \beta_Xa\right)\mathclose{} - \mathopen{}\left(\eta_0 + \beta_C{\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} + \beta_Xb\right)\mathclose{}
 > \\ &\quad \text{(} C \perp\!\!\!\perp X\text{)}
 > \\ &= \beta_Xa - \beta_Xb
-> \\ &\quad \text{(cancel } \eta_0 + \beta_C{\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
+> \\ &\quad \text{(subtract the equal terms } \eta_0 + \beta_C{\mathbb{E}\mathopen{}\left[C\right]\mathclose{}} \text{)}
 > \\ &= {{\color{teal}{\beta_X(a - b)}}}
 > \\ &\quad \text{(factor out } \beta_X\text{)}
 > \end{aligned}

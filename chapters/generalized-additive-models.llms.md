@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -292,11 +292,11 @@ Adapted from James et al. [\[1, Sec. 7.2\]](#ref-james2021islr2e).
 > $$\begin{aligned}
 > \sum_{k=1}^{K+1} C_k(X)
 > &= C_j(X) + \sum_{k=1,\, k \ne j}^{K+1} C_k(X)
-> && \text{(separate the term for bin } j \text{)}
+> \\ &\quad \text{(separate the term for bin } j \text{)}
 > \\ &= 1 + \sum_{k=1,\, k \ne j}^{K+1} 0
-> && \text{(substitute the value of each indicator)}
+> \\ &\quad \text{(substitute the value of each indicator)}
 > \\ &= 1
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{3.3}$$
 
@@ -891,84 +891,109 @@ Regression splines force the modeler to make several choices — basis type, num
 
 > **NOTE:**
 >
-> **Theorem 6.1 (Penalized least squares has a closed-form solution)** Let $\mathbf{B}$ be an $n \times q$ basis matrix (built as in [Definition 4.1](#def-basis-expansion)), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ an $n \times 1$ outcome vector, $\mathbf{P}$ a symmetric, positive semidefinite $q \times q$ penalty matrix, and $\lambda\ge 0$, and suppose that ${\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}$ is invertible. Then the unique minimizer of the penalized residual sum of squares
+> **Definition 6.2 (Penalized residual sum of squares)**
 >
-> $$\text{PRSS}_\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> \stackrel{\text{def}}{=}{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}^{\top} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) + \lambda{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$$
+> The **penalized residual sum of squares** (**PRSS**) of a [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) of a [basis expansion](#def-basis-expansion) plus $\lambda$ times a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ [\[2, p. 168\]](#ref-wood2017generalized):
 >
-> is
+> $$\text{PRSS}_\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \stackrel{\text{def}}{=}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{}}^2 + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{6.2}$$
 >
-> $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda}_{q \times 1}
-> = \underbrace{\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}^{-1}}_{q \times q}
-> \underbrace{{\mathbf{B}}^{\top}}_{q \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n \times 1},$$
->
-> and the fitted values are $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, with smoother matrix
->
-> $$\underbrace{\mathbf{S}_\lambda}_{n \times n}
-> \stackrel{\text{def}}{=}\underbrace{\mathbf{B}}_{n \times q}
-> \underbrace{\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}^{-1}}_{q \times q}
-> \underbrace{{\mathbf{B}}^{\top}}_{q \times n}$$
->
-> [\[2, Sec. 4.2\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e).
+> - $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the $n\times 1$ [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector).
+> - $\mathbf{B}$ is the $n\times q$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) for each [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) holds the values of the $q$ [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function).
+> - $\mathbf{P}$ is a $q \times q$ penalty matrix that [is positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite).
+> - $\lambda\in [0, \infty)$ is the smoothing [parameter](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter).
 
 > **NOTE:**
 >
-> *Proof*. Expand the penalized residual sum of squares:
+> **Theorem 6.1 (Penalized least squares has a closed-form solution)** Suppose that the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) ${\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}$ has an [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). Then exactly one [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ [minimizes](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) the [penalized residual sum of squares](#def-penalized-rss) [\[2, p. 168\]](#ref-wood2017generalized), [\[12, Sec. 5.4\]](#ref-hastie2009esl2e):
+>
+> $$\underbrace{\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda}_{q \times 1}
+> = \underbrace{{\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}}^{-1}}_{q \times q} \;
+> \underbrace{{\mathbf{B}}^{\top}}_{q \times n} \; % <!-- check-macro-expansions: allow: this row shows the dimensions of each factor -->
+> \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}_{n\times 1}
+> \tag{6.3}$$
+
+> **NOTE:**
+>
+> *Proof*. First, we [expand](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-expand-product) the [penalized residual sum of squares](#def-penalized-rss):
 >
 > $$\begin{aligned}
 > \text{PRSS}_\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \lambda{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(distribute the product)}
-> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \lambda{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(a scalar equals its transpose)}
-> \\ &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- 2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathopen{}\left({\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(collect the quadratic terms)}
-> \end{aligned}$$
+> &= {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(a squared length is a dot product)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{B}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(distribute the product)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{B}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \text{ is a scalar, so it equals its transpose)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} {\mathbf{B}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(add the two equal terms)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(factor the quadratic terms)}
+> \end{aligned}
+> \tag{6.4}$$
 >
-> Write $\mathbf{A} \stackrel{\text{def}}{=}{\mathbf{B}}^{\top}\mathbf{B} + \lambda\mathbf{P}$, a symmetric $q \times q$ matrix. The gradient with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is
->
-> $$\begin{aligned}
-> \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{PRSS}_\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{q \times 1}
-> &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(-2{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> && \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
-> \\ &= -2{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
-> && \text{(gradient of a linear form: } \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\text{)}
-> \\ &= -2{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ 2\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(gradient of a symmetric quadratic form)}
-> \end{aligned}$$
->
-> Setting the gradient to $\mathbf{0}_{q \times 1}$ gives the penalized normal equations:
+> Let $\mathbf{A} = {\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}$, which is a $q \times q$ [symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix). Next, we find the [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) from two [theorems](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem): [Corollary 1 in Jacobians and Derivative Rules (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#cor-deriv-lincom-tp) for the [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) term and [Corollary 2 in Jacobians and Derivative Rules (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#cor-quadratic-form-symmetric) for the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form).
 >
 > $$\begin{aligned}
-> -2{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ 2\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= \mathbf{0}_{q \times 1}
-> && \text{(set the gradient to zero)}
-> \\ 2\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= 2{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(add } 2{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{ to both sides)}
-> \\ \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= {\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(divide by 2)}
-> \\ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= \mathbf{A}^{-1}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(multiply on the left by } \mathbf{A}^{-1}\text{)}
-> \end{aligned}$$
+> \underbrace{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \text{PRSS}_\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}_{q \times 1}
+> &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(-2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> \\ &\quad \text{(gradient of a sum)}
+> \\
+> &= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left(-2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top}{\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> \\ &\quad \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{ does not depend on } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{)}
+> \\
+> &= -2 \, {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}
+> \\ &\quad \text{(gradient of a linear term)}
+> \\
+> &= -2 \, {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + 2 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
+> \\ &\quad \text{(gradient of a symmetric quadratic form)}
+> \end{aligned}
+> \tag{6.5}$$
 >
-> This stationary point is the unique minimizer because the Hessian $2\mathbf{A}$ is positive definite: for any $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathbf{0}_{q \times 1}$, ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
-> = {(\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}})}^{\top}(\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + \lambda{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\mathbf{P}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0$, since both terms are nonnegative. If equality held, then $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{q \times 1}$, because ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = 0$ implies $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathbf{0}_{q \times 1}$ for a positive semidefinite matrix $\mathbf{A}$; that would contradict the invertibility of $\mathbf{A}$. So ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} > 0$.
->
-> Finally, the fitted values are
+> A [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point) makes this gradient zero:
 >
 > $$\begin{aligned}
-> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
-> &= \mathbf{B}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda
-> && \text{(fitted values of a basis expansion)}
-> \\ &= \mathbf{B}\mathbf{A}^{-1}{\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(substitute } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda\text{)}
-> \\ &= \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(definition of } \mathbf{S}_\lambda\text{)}
-> \end{aligned}$$
-
-The smoothing spline of [Definition 6.1](#def-smoothing-spline) is a special case. By [Remark 6.2](#rem-smoothing-spline-natural-cubic), its minimizer is a natural cubic spline, so it has the form $g(x) = \sum_{k=1}^{q} \beta_k b_k(x)$ in a natural cubic spline [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis), and its penalty is $\int_{t=-\infty}^{\infty} g''(t)^2\,dt = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with $P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t)\, b_k''(t)\,dt$.
+> -2 \, {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} + 2 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= \mathbf{0}_{q \times 1}
+> \\ &\quad \text{(set the gradient to zero)}
+> \\
+> 2 \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= 2 \, {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(add } 2 \, {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \text{ to both sides)}
+> \\
+> \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(divide both sides by 2)}
+> \\
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}&= {\mathbf{A}^{-1}} {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(multiply both sides on the left by } {\mathbf{A}^{-1}} \text{)}
+> \end{aligned}
+> \tag{6.6}$$
+>
+> So the only stationary point is $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ in [Equation 6.3](#eq-penalized-least-squares).
+>
+> Finally, we show that $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ is the only [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum). The [Hessian matrix](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) is the [derivative of](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-row-vector-derivative) the gradient in [Equation 6.5](#eq-penalized-rss-gradient), which is $2 \mathbf{A}$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. For every $q \times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathopen{}\left(2 \mathbf{A}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> &= 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\ &\quad \text{(move the constant to the front)}
+> \\
+> &= 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\ &\quad \text{(definition of } \mathbf{A} \text{)}
+> \\
+> &= 2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} {\mathbf{B}}^{\top} \mathbf{B} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} + 2 \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\ &\quad \text{(distribute the product)}
+> \\
+> &= 2 {\mathopen{}\left\lVert\mathbf{B}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2 + 2 \lambda\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\ &\quad \text{(a dot product with itself is a squared length)}
+> \\
+> &\ge 0
+> \\ &\quad \text{(} \mathbf{P} \text{ is positive semidefinite and } \lambda\ge 0 \text{)}
+> \end{aligned}
+> \tag{6.7}$$
+>
+> According to [Theorem 2 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#thm-convex-hessian), the penalized residual sum of squares is therefore a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$. According to [Corollary 2 in Convexity Tests in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-convexity.html#cor-convex-stationary), $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ is a minimizer. According to [Theorem 2 in Optimality Conditions in Several Variables (Vector Calculus and Optimization for Data Science)](https://morrison-lab.github.io/vcods/optimization-optimality.html#thm-first-order-condition), every minimizer is a stationary point. Because $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ is the only stationary point, it is the only minimizer.
 
 > **NOTE:**
 >
@@ -980,23 +1005,23 @@ The smoothing spline of [Definition 6.1](#def-smoothing-spline) is a special ca
 > - $x_2 = 0$ and $y_2 = 0$
 > - $x_3 = 1$ and $y_3 = 2$
 >
-> Use the [basis expansion](#def-basis-expansion) with $b_0(x) = 1$ and $b_1(x) = x$. The penalty [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{P} = \begin{bmatrix}0 & 0 \\ 0 & 1\end{bmatrix}$ penalizes only the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+> Use the [basis expansion](#def-basis-expansion) with $b_0(x) = 1$ and $b_1(x) = x$. The [penalty matrix](#def-penalized-rss) $\mathbf{P} = \begin{bmatrix}0 & 0 \\ 0 & 1\end{bmatrix}$ penalizes only the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
 >
 > The solution in [Theorem 6.1](#thm-penalized-least-squares) uses two products:
 >
 > $$\begin{aligned}
-> {\mathbf{B}}^{\top}\mathbf{B}
+> {\mathbf{B}}^{\top} \mathbf{B}
 > &= \begin{bmatrix}n& \sum_{i=1}^nx_{i}\\ \sum_{i=1}^nx_{i}& \sum_{i=1}^nx_{i}^2\end{bmatrix}
 > && \text{(multiply rows by columns)}
 > \\ &= \begin{bmatrix}3 & 0 \\ 0 & 2\end{bmatrix}
 > && \text{(} -1 + 0 + 1 = 0,\ 1 + 0 + 1 = 2\text{)}
-> \\ {\mathbf{B}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > &= \begin{bmatrix}\sum_{i=1}^ny_{i}\\ \sum_{i=1}^nx_{i}y_{i}\end{bmatrix}
 > && \text{(multiply rows by columns)}
 > \\ &= \begin{bmatrix}3 \\ 1\end{bmatrix}
 > && \text{(} 1 + 0 + 2 = 3,\ -1 + 0 + 2 = 1\text{)}
 > \end{aligned}
-> \tag{6.2}$$
+> \tag{6.8}$$
 >
 > Then ${\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P} = \begin{bmatrix}3 & 0 \\ 0 & 2 + \lambda\end{bmatrix}$. This matrix is diagonal, so its [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) is diagonal too:
 >
@@ -1007,42 +1032,121 @@ The smoothing spline of [Definition 6.1](#def-smoothing-spline) is a special ca
 > \\ &= \begin{bmatrix}1 \\ 1/(2 + \lambda)\end{bmatrix}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{6.3}$$
+> \tag{6.9}$$
 >
 > - With $\lambda= 0$, the slope is $1/2 = 0.5$: the ordinary least-squares slope.
 > - With $\lambda= 2$, the slope shrinks to $1/4 = 0.25$.
-> - As $\lambda\to \infty$, the slope shrinks to 0, and the fit is the constant $\bar{y} = 1$.
+> - As $\lambda\to \infty$, the slope shrinks to 0, and the fit is the constant ${\bar{y}}= 1$.
 >
 > The intercept stays at 1 because the penalty does not involve it.
 
+> **NOTE:**
+>
+> *Remark 6.3* (A smoothing spline minimizes a penalized residual sum of squares). [Theorem 6.1](#thm-penalized-least-squares) applies to the [smoothing spline](#def-smoothing-spline), because [Remark 6.2](#rem-smoothing-spline-natural-cubic) says that the smoothing spline is a [natural cubic spline](#def-natural-cubic-spline):
+>
+> - The curve is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of $q$ [basis functions](https://morrison-lab.github.io/lds/chapters/feature-expansion.html#def-basis-function):
+>
+>   $$g(x) = \sum_{k=1}^{q} \beta_k \, b_k(x) \tag{6.10}$$
+>
+> - The smoothing penalty is a [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) in the [coefficient vector](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor):
+>
+>   $$\int_{t=-\infty}^{\infty} {\mathopen{}\left(g''(t)\right)\mathclose{}}^{2} \, dt = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}^{\top} \mathbf{P} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \tag{6.11}$$
+>
+> - The [penalty matrix](#def-penalized-rss) has these entries:
+>
+>   $$P_{jk} = \int_{t=-\infty}^{\infty} b_j''(t) \, b_k''(t) \, dt \tag{6.12}$$
+
+> **NOTE:**
+>
+> **Definition 6.3 (Smoother matrix)**
+>
+> The **smoother matrix** of a [penalized least squares](#thm-penalized-least-squares) fit is this [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) of [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [\[2, p. 168\]](#ref-wood2017generalized):
+>
+> $$\underbrace{\mathbf{S}_\lambda}_{n\times n}
+> \stackrel{\text{def}}{=}\underbrace{\mathbf{B}}_{n\times q} \;
+> \underbrace{{\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}}^{-1}}_{q \times q} \;
+> \underbrace{{\mathbf{B}}^{\top}}_{q \times n} % <!-- check-macro-expansions: allow: this row shows the dimensions of each factor -->
+> \tag{6.13}$$
+
+> **NOTE:**
+>
+> **Corollary 6.1 (The fitted values of penalized least squares are the smoother matrix times the outcomes)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{B}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) of a [penalized least squares](#thm-penalized-least-squares) fit. The fitted values are the [smoother matrix](#def-smoother-matrix) times the [outcome vector](https://morrison-lab.github.io/sds/model-validation.html#def-outcome-vector):
+>
+> $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \tag{6.14}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> &= \mathbf{B}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda
+> \\ &\quad \text{(fitted values of a basis expansion)}
+> \\
+> &= \mathbf{B} {\mathopen{}\left({\mathbf{B}}^{\top} \mathbf{B} + \lambda\mathbf{P}\right)\mathclose{}}^{-1} {\mathbf{B}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(substitute the solution for } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_\lambda\text{)}
+> \\
+> &= \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \\ &\quad \text{(definition of the smoother matrix)}
+> \end{aligned}
+> \tag{6.15}$$
+
+> **NOTE:**
+>
+> **Example 6.3 (Smoother matrix of the three-point fit)**
+>
+> In [Example 6.2](#exm-penalized-least-squares) with $\lambda= 2$, the [smoother matrix](#def-smoother-matrix) is:
+>
+> $$\begin{aligned}
+> \mathbf{S}_2
+> &= \begin{bmatrix}1 & -1 \\ 1 & 0 \\ 1 & 1\end{bmatrix} \begin{bmatrix}1/3 & 0 \\ 0 & 1/4\end{bmatrix} \begin{bmatrix}1 & 1 & 1 \\ -1 & 0 & 1\end{bmatrix}
+> \\ &\quad \text{(substitute into the definition)}
+> \\
+> &= \frac{1}{12} \begin{bmatrix}7 & 4 & 1 \\ 4 & 4 & 4 \\ 1 & 4 & 7\end{bmatrix}
+> \\ &\quad \text{(multiply)}
+> \end{aligned}
+> \tag{6.16}$$
+>
+> According to [Corollary 6.1](#cor-penalized-fitted-values), the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are:
+>
+> $$\begin{aligned}
+> \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> &= \frac{1}{12} \begin{bmatrix}7 & 4 & 1 \\ 4 & 4 & 4 \\ 1 & 4 & 7\end{bmatrix} \begin{bmatrix}1 \\ 0 \\ 2\end{bmatrix}
+> \\ &\quad \text{(substitute the outcomes)}
+> \\
+> &= \begin{bmatrix}0.75 \\ 1 \\ 1.25\end{bmatrix}
+> \\ &\quad \text{(multiply)}
+> \end{aligned}
+> \tag{6.17}$$
+>
+> They lie on the line $1 + x/ 4$, which has the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) that [Example 6.2](#exm-penalized-least-squares) found.
+
 ## 6.3 Effective degrees of freedom
 
-By [Theorem 6.1](#thm-penalized-least-squares), the smoothing spline fit can be written as $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ for a smoother matrix $\mathbf{S}_\lambda$ that depends on $\lambda$ and the $x_i$ values. Because the function is penalized rather than projected onto a low-dimensional subspace, the usual “number of parameters” count doesn’t apply.
+According to [Corollary 6.1](#cor-penalized-fitted-values), the [smoothing spline](#def-smoothing-spline) fit is $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. The [smoother matrix](#def-smoother-matrix) $\mathbf{S}_\lambda$ depends on $\lambda$ and the values $x_{i}$. Because the function is penalized rather than projected onto a low-dimensional subspace, the usual “number of parameters” count doesn’t apply.
 
 The standard replacement is the **effective degrees of freedom** (EDF):
 
 > **NOTE:**
 >
-> **Definition 6.2 (Effective degrees of freedom)**
+> **Definition 6.4 (Effective degrees of freedom)**
 >
-> The **effective degrees of freedom** of a [smoothing spline](#def-smoothing-spline) with smoothing parameter $\lambda$ are the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) of the smoother [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{S}_\lambda$ that [Theorem 6.1](#thm-penalized-least-squares) gives for the fit [\[1, Sec. 7.5.2\]](#ref-james2021islr2e), [\[13\]](#ref-wikipedia_degrees_of_freedom):
+> The **effective degrees of freedom** of a [smoothing spline](#def-smoothing-spline) with smoothing parameter $\lambda$ are the [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) of the [smoother matrix](#def-smoother-matrix) $\mathbf{S}_\lambda$ of the fit [\[1, Sec. 7.5.2\]](#ref-james2021islr2e), [\[13\]](#ref-wikipedia_degrees_of_freedom):
 >
-> $$\text{EDF}(\lambda) \stackrel{\text{def}}{=}{\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}} \tag{6.4}$$
+> $$\text{EDF}(\lambda) \stackrel{\text{def}}{=}{\operatorname{tr}\mathopen{}\left(\mathbf{S}_\lambda\right)\mathclose{}} \tag{6.18}$$
 
 > **NOTE:**
 >
-> **Example 6.3 (Effective degrees of freedom of the three-point fit)**
+> **Example 6.4 (Effective degrees of freedom of the three-point fit)**
 >
-> In [Example 6.2](#exm-penalized-least-squares), the smoother matrix has entries
+> In [Example 6.2](#exm-penalized-least-squares), the [smoother matrix](#def-smoother-matrix) has entries
 >
 > $$\begin{aligned}
 > (\mathbf{S}_\lambda)_{ij}
 > &= \begin{bmatrix}1 & x_i\end{bmatrix} \begin{bmatrix}1/3 & 0 \\ 0 & 1/(2 + \lambda)\end{bmatrix} \begin{bmatrix}1 \\ x_j\end{bmatrix}
-> && \text{(row } i \text{ of } \mathbf{B}\text{, then column } j \text{ of } {\mathbf{B}}^{\top}\text{)}
+> \\ &\quad \text{(row } i \text{ of } \mathbf{B}\text{, then column } j \text{ of } {\mathbf{B}}^{\top}\text{)}
 > \\ &= \frac{1}{3} + \frac{x_ix_j}{2 + \lambda}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \end{aligned}
-> \tag{6.5}$$
+> \tag{6.19}$$
 >
 > so its trace is
 >
@@ -1055,7 +1159,7 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= 1 + \frac{2}{2 + \lambda}
 > && \text{(} \textstyle\sum_{i=1}^{3} x_i^2 = 2\text{)}
 > \end{aligned}
-> \tag{6.6}$$
+> \tag{6.20}$$
 >
 > - With $\lambda= 0$, $\text{EDF} = 2$: an unpenalized line has two parameters.
 > - With $\lambda= 2$, $\text{EDF} = 1.5$: the penalized slope counts as half a parameter.
@@ -1063,9 +1167,9 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 
 > **NOTE:**
 >
-> **Theorem 6.2 (The effective degrees of freedom add up the partial derivatives of the fitted values)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in [Theorem 6.1](#thm-penalized-least-squares), with a value of $\lambda$ that does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then the [effective degrees of freedom](#def-effective-degrees-of-freedom) are
+> **Theorem 6.2 (The effective degrees of freedom add up the partial derivatives of the fitted values)** Let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} = \mathbf{S}_\lambda\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in [Corollary 6.1](#cor-penalized-fitted-values), with a value of $\lambda$ that does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then the [effective degrees of freedom](#def-effective-degrees-of-freedom) are
 >
-> $$\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{6.7}$$
+> $$\text{EDF}(\lambda) = \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i \tag{6.21}$$
 
 > **NOTE:**
 >
@@ -1080,9 +1184,9 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= (\mathbf{S}_\lambda)_{ii}
 > && \text{(only the term } j = i \text{ depends on } y_{i}\text{)}
 > \end{aligned}
-> \tag{6.8}$$
+> \tag{6.22}$$
 >
-> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the partial derivatives in [Equation 6.8](#eq-edf-sensitivity-one) is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\lambda)$:
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the partial derivatives in [Equation 6.22](#eq-edf-sensitivity-one) is the [effective degrees of freedom](#def-effective-degrees-of-freedom) $\text{EDF}(\lambda)$:
 >
 > $$\begin{aligned}
 > \sum_{i=1}^n\frac{\partial}{\partial y_{i}} \hat{y}_i
@@ -1093,13 +1197,13 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 > \\ &= \text{EDF}(\lambda)
 > && \text{(definition of } \text{EDF}(\lambda)\text{)}
 > \end{aligned}
-> \tag{6.9}$$
+> \tag{6.23}$$
 
 > **NOTE:**
 >
-> **Example 6.4 (Partial derivatives of the three-point fit)**
+> **Example 6.5 (Partial derivatives of the three-point fit)**
 >
-> In [Example 6.3](#exm-effective-degrees-of-freedom), take $\lambda= 2$. The smoother [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) then has [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) $1/3 + x_{i}^2/4$. The [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in their own [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are these entries:
+> In [Example 6.4](#exm-effective-degrees-of-freedom), take $\lambda= 2$. The smoother [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) then has [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) $1/3 + x_{i}^2/4$. The [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative) of the [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) in their own [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are these entries:
 >
 > - $7/12$ at $x= -1$,
 > - $1/3$ at $x= 0$,
@@ -1107,13 +1211,13 @@ The standard replacement is the **effective degrees of freedom** (EDF):
 >
 > If the first outcome goes up by 1, its fitted value goes up by $7/12$. By [Theorem 6.2](#thm-edf-sensitivity), the three partial derivatives add up to the [effective degrees of freedom](#def-effective-degrees-of-freedom):
 >
-> $$\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{6.10}$$
+> $$\text{EDF}(2) = \frac{7}{12} + \frac{1}{3} + \frac{7}{12} \tag{6.24}$$
 >
-> So $\text{EDF}(2) = 1.5$, the value in [Example 6.3](#exm-effective-degrees-of-freedom).
+> So $\text{EDF}(2) = 1.5$, the value in [Example 6.4](#exm-effective-degrees-of-freedom).
 
 > **NOTE:**
 >
-> *Remark 6.3* (Range of the effective degrees of freedom).
+> *Remark 6.4* (Range of the effective degrees of freedom).
 >
 > The EDF interpolates smoothly between two endpoints. For the **full smoothing-spline model** (intercept + smooth term), EDF ranges from:
 >
@@ -2011,7 +2115,7 @@ sm_inf$s.table  # smooth terms
 
 Each column reports:
 
-- **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 6.2](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
+- **`edf`** — effective degrees of freedom of the smooth, as defined in [Definition 6.4](#def-effective-degrees-of-freedom). An EDF of 1.0 means the smooth has been penalized down to a straight line; higher values mean more wiggliness.
 - **`Ref.df`** — a reference degrees of freedom used in constructing the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value).
 - **`Chi.sq`** — the test statistic for “is this smooth different from zero?”.
 - **`p-value`** — an *approximate* p-value for that null. The test statistic doesn’t have an exact $\chi^2$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so `mgcv` uses an approximation [\[18\]](#ref-wood2013pvalues). The approximation treats $\lambda$ as known, although $\lambda$ was selected from the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set), so the p-value may be somewhat too low when $\lambda$ is [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) poorly ([`mgcv` manual, `summary.gam`](https://cran.r-project.org/web/packages/mgcv/mgcv.pdf)).
@@ -2946,9 +3050,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > f_1(X)
 > &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 \cdot 0^3
-> && \text{(for } X< \xi \text{, } (X-\xi)_+ = 0 \text{)} \\
+> \\ &\quad \text{(for } X< \xi \text{, } (X-\xi)_+ = 0 \text{)} \\
 > &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3
-> && \text{(} 0^3 = 0 \text{, so the last term drops out)}
+> \\ &\quad \text{(} 0^3 = 0 \text{, so the last term drops out)}
 > \end{aligned}
 > \tag{14.2}$$
 >
@@ -2957,9 +3061,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > f_2(X)
 > &= \beta_0 + \beta_1 X+ \beta_2 X^2 + \beta_3 X^3 + \beta_4 (X-\xi)^3
-> && \text{(for } X\ge \xi \text{, } (X-\xi)_+ = X-\xi \text{)} \\
+> \\ &\quad \text{(for } X\ge \xi \text{, } (X-\xi)_+ = X-\xi \text{)} \\
 > &= f_1(X) + \beta_4 (X-\xi)^3
-> && \text{(the first four terms are } f_1(X) \text{)}
+> \\ &\quad \text{(the first four terms are } f_1(X) \text{)}
 > \end{aligned}
 > \tag{14.3}$$
 
@@ -3003,14 +3107,14 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > f_2^{\prime}(X)
 > &= f_1^{\prime}(X) + \beta_4 \cdot 3 (X-\xi)^2
-> && \text{(power rule applied to } (X-\xi)^3 \text{)} \\
+> \\ &\quad \text{(power rule applied to } (X-\xi)^3 \text{)} \\
 > f_2^{\prime}(\xi) - f_1^{\prime}(\xi)
 > &= 3 \beta_4 (\xi-\xi)^2
-> && \text{(subtract } f_1^{\prime}(\xi) \text{ and set } X= \xi \text{)} \\
+> \\ &\quad \text{(subtract } f_1^{\prime}(\xi) \text{ and set } X= \xi \text{)} \\
 > &= 3 \beta_4 \cdot 0^2
-> && \text{(} \xi - \xi = 0 \text{)} \\
+> \\ &\quad \text{(} \xi - \xi = 0 \text{)} \\
 > &= 0
-> && \text{(} 0^2 = 0 \text{)}
+> \\ &\quad \text{(} 0^2 = 0 \text{)}
 > \end{aligned}
 > \tag{14.5}$$
 >
@@ -3031,16 +3135,16 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > f_2^{\prime\prime}(X)
 > &= f_1^{\prime\prime}(X) + 3 \beta_4 \cdot 2 (X-\xi)
-> && \text{(power rule applied to } (X-\xi)^2 \text{)} \\
+> \\ &\quad \text{(power rule applied to } (X-\xi)^2 \text{)} \\
 > &= f_1^{\prime\prime}(X) + 6 \beta_4 (X-\xi)
-> && \text{(} 3 \cdot 2 = 6 \text{)} \\
+> \\ &\quad \text{(} 3 \cdot 2 = 6 \text{)} \\
 > f_2^{\prime\prime}(\xi) - f_1^{\prime\prime}(\xi)
 > &= 6 \beta_4 (\xi-\xi)
-> && \text{(subtract } f_1^{\prime\prime}(\xi) \text{ and set } X= \xi \text{)} \\
+> \\ &\quad \text{(subtract } f_1^{\prime\prime}(\xi) \text{ and set } X= \xi \text{)} \\
 > &= 6 \beta_4 \cdot 0
-> && \text{(} \xi - \xi = 0 \text{)} \\
+> \\ &\quad \text{(} \xi - \xi = 0 \text{)} \\
 > &= 0
-> && \text{(anything times zero is zero)}
+> \\ &\quad \text{(anything times zero is zero)}
 > \end{aligned}
 > \tag{14.6}$$
 >
@@ -3112,11 +3216,11 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > \operatorname{RSS}
 > &= \sum_{i=1}^n(y_i - \hat{g}(x_i))^2
-> && \text{(definition of the training residual sum of squares)} \\
+> \\ &\quad \text{(definition of the training residual sum of squares)} \\
 > &= \sum_{i=1}^n0^2
-> && \text{(each residual is zero under interpolation)} \\
+> \\ &\quad \text{(each residual is zero under interpolation)} \\
 > &= 0
-> && \text{(a sum of zeros is zero)}
+> \\ &\quad \text{(a sum of zeros is zero)}
 > \end{aligned}
 > \tag{14.9}$$
 >
@@ -3138,9 +3242,9 @@ Exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021islr2e) and
 > $$\begin{aligned}
 > \operatorname{RSS}(\hat{g}_\lambda) + \lambda\text{Rough}(\hat{g}_\lambda)
 > &\le \operatorname{RSS}(g_{\text{line}}) + \lambda\text{Rough}(g_{\text{line}})
-> && \text{(} \hat{g}_\lambda\text{ is the minimizer)}
+> \\ &\quad \text{(} \hat{g}_\lambda\text{ is the minimizer)}
 > \\ &= \operatorname{RSS}(g_{\text{line}})
-> && \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
+> \\ &\quad \text{(} \text{Rough}(g_{\text{line}}) = 0 \text{)}
 > \end{aligned}
 > \tag{14.11}$$
 >

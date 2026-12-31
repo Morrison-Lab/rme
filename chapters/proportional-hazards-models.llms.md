@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -824,19 +824,19 @@ In a proportional hazards model, the [baseline log-hazard](#def-base-loghaz) is 
 > *Proof*. $$\begin{aligned}
 > {\text{ϙ}_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}\frac{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}{{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}}
-> && \text{(definition of the hazard ratio)}
+> \\ &\quad \text{(definition of the hazard ratio)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{{\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - {\eta\mathopen{}\left(t \mid\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(ratio from log-hazards)}
+> \\ &\quad \text{(ratio from log-hazards)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{\Delta\eta\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(definition of the difference)}
+> \\ &\quad \text{(definition of the difference)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> && \text{(difference in log-hazards)}
+> \\ &\quad \text{(difference in log-hazards)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}
-> && \text{(definition of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\ &\quad \text{(definition of } \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \end{aligned}
 > \tag{2.34}$$
 >
@@ -1521,16 +1521,16 @@ The [proportional hazards model](#def-ph-model) requires this property, so the p
 > &{\operatorname{log}\mathopen{}\left\{{{\mathbb{H}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} {{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(cumulative hazards are proportional)}
+> \\ &\quad \text{(cumulative hazards are proportional)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(log of a product)}
+> \\ &\quad \text{(log of a product)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(risk score under the model)}
+> \\ &\quad \text{(risk score under the model)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{{{{\mathbb{H}}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
-> && \text{(the log inverts the exponential)}
+> \\ &\quad \text{(the log inverts the exponential)}
 > \end{aligned}
 > \tag{2.69}$$
 

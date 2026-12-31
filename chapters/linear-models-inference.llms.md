@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -448,10 +448,9 @@ Specifically, the matrix entries represent:
 > The [interaction model](../chapters/Linear-models-overview.llms.md#eq-BW-lm-interact) of birthweight has four [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor), so the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of its [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_M, \hat{\beta}_A, \hat{\beta}_{AM})}^{\top}$ has this layout:
 >
 > $$\begin{aligned}
-> &\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
+> &\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) =
 > \\
-> &=
-> \begin{array}{c|cccc}
+> &\begin{array}{c|cccc}
 > & \hat{\beta}_0 & \hat{\beta}_M & \hat{\beta}_A & \hat{\beta}_{AM}
 > \\
 > \hline
@@ -623,10 +622,10 @@ In R, [`parameters()`](https://easystats.github.io/parameters/reference/model_pa
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(\mathopen{}\left|T_{20}\right|\mathclose{} \ge \mathopen{}\left|t_{AM}\right|\mathclose{}\right)\mathclose{}}
 > &= 2 \, {\Pr\mathopen{}\left(T_{20} \ge 0.441\right)\mathclose{}}
-> && \text{(the density is symmetric around 0)}
+> \\ &\quad \text{(the density is symmetric around 0)}
 > \\
 > &\approx 0.664
-> && \text{(compute with } \texttt{pt()} \text{)}
+> \\ &\quad \text{(compute with } \texttt{pt()} \text{)}
 > \end{aligned}
 > \tag{1.19}$$
 >
@@ -796,7 +795,7 @@ Some reports say that a [p-value](https://morrison-lab.github.io/sds/inference.h
 > && \text{(rearrange)}
 > \\
 > &= \frac{1}{\sqrt{2}} \cdot \frac{\hat{\beta}_{(1)} + \hat{\beta}_{(2)}}{s}
-> && \text{(cancel } \sqrt{2} \text{)}
+> && \text{(} \sqrt{2} / 2 = 1 / \sqrt{2} \text{)}
 > \\
 > &= \frac{1}{\sqrt{2}} \cdot \mathopen{}\left(\frac{\hat{\beta}_{(1)}}{s} + \frac{\hat{\beta}_{(2)}}{s}\right)\mathclose{}
 > && \text{(split the fraction)}
@@ -1134,16 +1133,16 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 > $$\begin{aligned}
 > {{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
 > &= {{\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
-> && \text{(definition of } \hat{\mu}(a) \text{)}
+> \\ &\quad \text{(definition of } \hat{\mu}(a) \text{)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(variance of a linear combination)}
+> \\ &\quad \text{(variance of a linear combination)}
 > \\
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-> && \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+> \\ &\quad \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
 > \\
 > &= \sigma^2\,\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times 2}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{2 \times 2}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{2 \times 1}
-> && \text{(move the scalar } \sigma^2\text{ to the front)}
+> \\ &\quad \text{(move the scalar } \sigma^2\text{ to the front)}
 > \end{aligned}
 > \tag{1.33}$$
 >
@@ -1371,7 +1370,7 @@ The confidence bands in [Figure 1.4](#fig-pred-int) are visibly narrower near t
 > && \text{(substitute } \hat{\beta}_0 \text{)}
 > \\
 > &= {\bar{y}}
-> && \text{(cancel)}
+> && \text{(} {-\hat{\beta}_A {\bar{a}}} + \hat{\beta}_A {\bar{a}} = 0 \text{)}
 > \end{aligned}
 > \tag{1.43}$$
 
@@ -1558,13 +1557,13 @@ Additionally, there is typically more nearby data near the center of the covaria
 > $$\begin{aligned}
 > {{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\mu}\right)\mathclose{}}}}}
 > &= {\operatorname{Var}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> && \text{(difference in means as a linear combination)}
+> \\ &\quad \text{(difference in means as a linear combination)}
 > \\
 > &= {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
-> && \text{(variance of a linear combination)}
+> \\ &\quad \text{(variance of a linear combination)}
 > \\
 > &= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
-> && \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\text{)}
+> \\ &\quad \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\text{)}
 > \end{aligned}
 > \tag{1.51}$$
 >
@@ -1824,22 +1823,22 @@ See Hogg et al. [\[4\]](#ref-hoggtanis2015) §7.6 (p. 340).
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}}
 > &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right]\mathclose{}}}
-> && \text{(split the prediction error)}
+> \\ &\quad \text{(split the prediction error)}
 > \\
 > &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \mid\mathbf{X}\right]\mathclose{}}}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\
 > &= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ is a constant)}
+> \\ &\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ is a constant)}
 > \\
 > &= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-> && \text{(} \varepsilon^* \text{ has mean 0)}
+> \\ &\quad \text{(} \varepsilon^* \text{ has mean 0)}
 > \\
 > &= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-> && \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ is unbiased)}
+> \\ &\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ is unbiased)}
 > \\
 > &= 0
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.60}$$
 
@@ -2023,7 +2022,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 > && \text{(substitute } V \text{)}
 > \\
 > &= \frac{Z}{\sqrt{\hat{\sigma}^2/\sigma^2}}
-> && \text{(cancel } n- p \text{)}
+> && \text{(} (n-p) \cdot 1/(n-p) = 1 \text{)}
 > \\
 > &= \frac{Z}{\hat{\sigma}/\sigma}
 > && \text{(take the square root)}
@@ -2035,7 +2034,7 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 > && \text{(substitute } Z \text{)}
 > \\
 > &= \frac{Y^* - \hat{Y}^*}{\hat{\sigma}\sqrt{1 + h^*}}
-> && \text{(cancel } \sigma\text{)}
+> && \text{(} \sigma/\sigma= 1 \text{)}
 > \\
 > &= \frac{Y^* - \hat{Y}^*}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}}
 > && \text{(estimated standard error)}
@@ -2052,22 +2051,22 @@ $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left(T \in \mathopen{}\left[-q, q\right]\mathclose{}\right)\mathclose{}}
 > &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \le -q\right)\mathclose{}}
-> && \text{(} T \text{ is continuous)}
+> \\ &\quad \text{(} T \text{ is continuous)}
 > \\
 > &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \ge q\right)\mathclose{}}
-> && \text{(equal tails)}
+> \\ &\quad \text{(equal tails)}
 > \\
 > &= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - \mathopen{}\left(1 - {\Pr\mathopen{}\left(T \le q\right)\mathclose{}}\right)\mathclose{} % <!-- check-macro-expansions: allow: a complement, not a deviation -->
-> && \text{(complement)}
+> \\ &\quad \text{(complement)}
 > \\
 > &= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \mathopen{}\left(1 - \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\right)\mathclose{} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
-> && \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
+> \\ &\quad \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
 > \\
 > &= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \frac{\alpha}{2} % <!-- check-macro-expansions: allow: probabilities, not deviations -->
-> && \text{(subtract inside the parentheses)}
+> \\ &\quad \text{(subtract inside the parentheses)}
 > \\
 > &= 1 - \alpha
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.70}$$
 >
@@ -2305,7 +2304,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > && \text{(add } n\text{ equal values)}
 > \\
 > &= \hat{\beta}_0 + \frac{1}{n}\sum_{i=1}^n\sum_{j=1}^p\hat{\beta}_j x_{ij}
-> && \text{(cancel } n\text{)}
+> && \text{(} n/n= 1 \text{)}
 > \\
 > &= \hat{\beta}_0 + \frac{1}{n} \sum_{j=1}^p\sum_{i=1}^n\hat{\beta}_j x_{ij}
 > && \text{(swap the sums)}
@@ -2328,7 +2327,7 @@ A [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-val
 > &= \mathopen{}\left(\hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j x_j\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}\right)\mathclose{}
 > \\
 > &= \sum_{j=1}^p\hat{\beta}_j x_j - \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}
-> && \text{(cancel } \hat{\beta}_0 \text{)}
+> && \text{(} \hat{\beta}_0 - \hat{\beta}_0 = 0 \text{)}
 > \\
 > &= \sum_{j=1}^p\mathopen{}\left(\hat{\beta}_j x_j - \hat{\beta}_j {{\bar{x}}_{j}}\right)\mathclose{}
 > && \text{(combine the sums)}
@@ -2479,11 +2478,11 @@ glimpse(eoc_tg)
 >   \\ &= \mathopen{}\left(\beta_0 + \beta_D (d + 1) + \beta_V v\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V v\right)\mathclose{}
 >   \\ &\quad \text{(the model)}
 >   \\ &= \beta_D (d + 1) - \beta_D d
->   \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_V v \text{)}
+>   \\ &\quad \text{(subtract the equal terms)}
 >   \\ &= \beta_D d + \beta_D - \beta_D d
 >   \\ &\quad \text{(distribute)}
 >   \\ &= \beta_D
->   \\ &\quad \text{(cancel } \beta_D d \text{)}
+>   \\ &\quad \text{(} \beta_D d - \beta_D d = 0 \text{)}
 >   \end{aligned}
 >   \tag{2.3}$$
 >
@@ -2496,7 +2495,7 @@ glimpse(eoc_tg)
 >   \\ &= \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 1\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 0\right)\mathclose{}
 >   \\ &\quad \text{(the model)}
 >   \\ &= \beta_V \cdot 1 - \beta_V \cdot 0
->   \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_D d \text{)}
+>   \\ &\quad \text{(subtract the equal terms)}
 >   \\ &= \beta_V
 >   \\ &\quad \text{(simplify)}
 >   \end{aligned}
@@ -2600,7 +2599,7 @@ glimpse(eoc_tg)
 > $$\begin{aligned}
 > \mathopen{}\left(\beta_D + \beta_{DV}\right)\mathclose{} - \beta_D
 > &= \beta_{DV}
-> && \text{(cancel } \beta_D \text{)}
+> && \text{(} \beta_D - \beta_D = 0 \text{)}
 > \end{aligned}
 > \tag{2.8}$$
 >

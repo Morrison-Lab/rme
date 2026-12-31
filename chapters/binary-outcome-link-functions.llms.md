@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -429,7 +429,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(distribute)}
 > \\ &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(subtract the equal products)}
 > \end{aligned}
 > \tag{2.8}$$
 >
@@ -442,7 +442,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \\ &= {n_{g}} \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \frac{\hat{\pi}_g}{\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(definition of } \hat{\pi}_g \text{)}
 > \\ &= \frac{{n_{g}} \hat{\pi}_g}{1 - \hat{\pi}_g}
-> \\ &\quad \text{(cancel } 1 - \hat{\pi}_g \text{)}
+> \\ &\quad \text{(divide top and bottom by } 1 - \hat{\pi}_g \text{)}
 > \\ &= \frac{s_g}{1 - \hat{\pi}_g}
 > \\ &\quad \text{(definition of } \hat{\pi}_g \text{)}
 > \end{aligned}
@@ -589,7 +589,7 @@ With the [logit link](../chapters/binary-outcome-associations.llms.md#def-logit-
 > \\ &= \frac{s_1 \mathopen{}\left(1 - \hat{\pi}_1\right)\mathclose{}}{s_1^2} + \frac{s_0 \mathopen{}\left(1 - \hat{\pi}_0\right)\mathclose{}}{s_0^2} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
 > \\ &\quad \text{(substitute } S_1 \text{ and } S_0 \text{)}
 > \\ &= \frac{1 - \hat{\pi}_1}{s_1} + \frac{1 - \hat{\pi}_0}{s_0}
-> \\ &\quad \text{(cancel } s_1 \text{ and } s_0 \text{)}
+> \\ &\quad \text{(} s_g / s_g^2 = 1 / s_g \text{ in each group)}
 > \\ &= V_{\text{B}, 1} + V_{\text{B}, 0}
 > \\ &\quad \text{(log-binomial variance of each group)}
 > \\ &= V_{\text{B}}

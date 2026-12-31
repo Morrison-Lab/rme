@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1382,13 +1382,13 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > $$\begin{aligned}
 > \frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}
 > &= \prod_{t_i \le t} \frac{\hat{\kappa}_i}{\kappa_i}
-> && \text{(ratio of the two products)}
+> \\ &\quad \text{(ratio of the two products)}
 > \\
 > &= \prod_{t_i \le t} \mathopen{}\left(1+\frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}\right)\mathclose{}
-> && \text{(the estimate is } \kappa_i \text{ plus its deviation from } \kappa_i \text{)}
+> \\ &\quad \text{(the estimate is } \kappa_i \text{ plus its deviation from } \kappa_i \text{)}
 > \\
 > &\approx 1+\sum_{t_i \le t} \frac{\hat{\kappa}_i-\kappa_i}{\kappa_i}
-> && \text{(drop products of two or more deviations)}
+> \\ &\quad \text{(drop products of two or more deviations)}
 > \end{aligned}
 > \tag{1.38}$$
 >
@@ -1424,13 +1424,13 @@ The estimated [variance](https://morrison-lab.github.io/pds/variance-covariance.
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\mathop{\hat{\mathbb{S}}}\nolimits(t)\right)\mathclose{}}
 > &= {\operatorname{Var}\mathopen{}\left(\mathbb{S}(t)\, \frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
-> && \text{(multiply and divide by } \mathbb{S}(t) \text{)}
+> \\ &\quad \text{(multiply and divide by } \mathbb{S}(t) \text{)}
 > \\
 > &= \mathbb{S}(t)^2\, {\operatorname{Var}\mathopen{}\left(\frac{\mathop{\hat{\mathbb{S}}}\nolimits(t)}{\mathbb{S}(t)}\right)\mathclose{}}
-> && \text{(variance of a constant times a variable)}
+> \\ &\quad \text{(variance of a constant times a variable)}
 > \\
 > &\approx \mathbb{S}(t)^2 \sum_{t_i \le t} \frac{1-\kappa_i}{\kappa_i r_i}
-> && \text{(variance of the ratio)}
+> \\ &\quad \text{(variance of the ratio)}
 > \end{aligned}
 > \tag{1.40}$$
 >
@@ -2813,19 +2813,19 @@ Show R code
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\hat{{\mathbb{H}}}_{NA}(t)\right)\mathclose{}}
 > &= {\operatorname{Var}\mathopen{}\left(\sum_{t_i \le t} \frac{d_i}{r_i}\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(definition of the estimator)}
+> \\ &\quad \text{(definition of the estimator)}
 > \\
 > &= \sum_{t_i \le t} {\operatorname{Var}\mathopen{}\left(\frac{d_i}{r_i}\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(independence)}
+> \\ &\quad \text{(independence)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{r_i^2} {\operatorname{Var}\mathopen{}\left(d_i\right)\mathclose{}} % <!-- check-macro-expansions: allow: d_i counts failures here -->
-> && \text{(variance of a constant times a variable)}
+> \\ &\quad \text{(variance of a constant times a variable)}
 > \\
 > &= \sum_{t_i \le t} \frac{1}{r_i^2}\, r_i {\mathbb{h}}_i (1-{\mathbb{h}}_i)
-> && \text{(binomial variance)}
+> \\ &\quad \text{(binomial variance)}
 > \\
 > &= \sum_{t_i \le t} \frac{{\mathbb{h}}_i (1-{\mathbb{h}}_i)}{r_i}
-> && \text{(} r_i / r_i^2 = 1 / r_i \text{)}
+> \\ &\quad \text{(} r_i / r_i^2 = 1 / r_i \text{)}
 > \end{aligned}
 > \tag{4.4}$$
 >

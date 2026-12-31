@@ -16,7 +16,7 @@ The link that each outcome distribution singles out
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -245,9 +245,9 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > \frac{\partial}{\partial \theta}\mathopen{}\left[\frac{y\theta- b(\theta)}{\phi} + c(y, \phi)\right]\mathclose{}
-> && \text{(chain rule for the exponential)}
+> \\ &\quad \text{(chain rule for the exponential)}
 > \\ &= \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{} \frac{y- b'(\theta)}{\phi}
-> && \text{(differentiate term by term)}
+> \\ &\quad \text{(differentiate term by term)}
 > \end{aligned}
 > \tag{1.7}$$
 >
@@ -274,17 +274,17 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 >
 > $$\begin{aligned}
 > 0 &= \frac{\partial}{\partial \theta} \int_{y\in \mathcal{R}(Y)} \frac{y- b'(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
-> && \text{(derivative of 0)}
+> \\ &\quad \text{(derivative of 0)}
 > \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}
 > + \frac{y- b'(\theta)}{\phi} \frac{\partial}{\partial \theta} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\right]\mathclose{}\, dy
-> && \text{(product rule)}
+> \\ &\quad \text{(product rule)}
 > \\ &= \int_{y\in \mathcal{R}(Y)} \mathopen{}\left[-\frac{b''(\theta)}{\phi}
 > + \frac{{\mathopen{}\left(y - b'(\theta)\right)\mathclose{}}^2}{\phi^2}\right]\mathclose{} \mathbb{f}\mathopen{}\left(y; \theta, \phi\right)\mathclose{}\, dy
-> && \text{(derivative of } \mathbb{f}\text{)}
+> \\ &\quad \text{(derivative of } \mathbb{f}\text{)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y - b'(\theta)\right)\mathclose{}}^2\right]\mathclose{}}}{\phi^2}
-> && \text{(def. of expectation)}
+> \\ &\quad \text{(def. of expectation)}
 > \\ &= -\frac{b''(\theta)}{\phi} + \frac{{\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}}}{\phi^2}
-> && \text{(def. of variance)}
+> \\ &\quad \text{(def. of variance)}
 > \end{aligned}
 > \tag{1.10}$$
 >
@@ -661,13 +661,13 @@ The [link functions](../chapters/Intro-to-GLMs.llms.md#def-link-function) listed
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}\mathopen{}\left({(0, 1)}^{\top}\right)\mathclose{}
 > &= \sum_{i=1}^{3} \begin{pmatrix} 1 \\ x_{i}\end{pmatrix} (y_{i}- \mu_i)
-> && \text{(canonical-link score)}
+> \\ &\quad \text{(canonical-link score)}
 > \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 \cdot (-0.5000) + 1 \cdot 0.2689 + 2 \cdot 0.1192 \end{pmatrix}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\ &= \begin{pmatrix} -0.5000 + 0.2689 + 0.1192 \\ 0 + 0.2689 + 0.2384 \end{pmatrix}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\ &= \begin{pmatrix} -0.1119 \\ 0.5073 \end{pmatrix}
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{3.2}$$
 >

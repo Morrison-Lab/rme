@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -677,10 +677,10 @@ The term “full model” has a second use: in model selection, it often means t
 > \\ &\quad \text{(substitute)}
 > \\
 > &= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\sigma^2} - \frac{\operatorname{RSS}_{\mathrm{sat}}}{2\sigma^2}\right)\mathclose{}
-> \\ &\quad \text{(cancel the logs)}
+> \\ &\quad \text{(subtract the equal logarithms)}
 > \\
 > &= \frac{\operatorname{RSS}- \operatorname{RSS}_{\mathrm{sat}}}{\sigma^2}
-> \\ &\quad \text{(cancel the 2s)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \end{aligned}
 > \tag{1.14}$$
 >
@@ -949,7 +949,7 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > \\ &\quad \text{(distribute the minus sign)}
 > \\
 > &= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right)\mathclose{}
-> \\ &\quad \text{(cancel the logarithms)}
+> \\ &\quad \text{(subtract the equal logarithms)}
 > \\
 > &= \frac{\operatorname{RSS}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
 > \\ &\quad \text{(distribute the 2)}
@@ -1077,13 +1077,13 @@ The [saturated model](#def-saturated-model) has the same form, with its own [res
 > *Proof*. $$\begin{aligned}
 > D_1 - D_2
 > &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_2 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-> && \text{(deviance of each model)}
+> \\ &\quad \text{(deviance of each model)}
 > \\
 > &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}} - \operatorname{RSS}_2 + \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-> && \text{(combine the fractions)}
+> \\ &\quad \text{(combine the fractions)}
 > \\
 > &= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
-> && \text{(cancel } \operatorname{RSS}_{\text{sat}} \text{)}
+> \\ &\quad \text{(} {-\operatorname{RSS}_{\text{sat}}} + \operatorname{RSS}_{\text{sat}} = 0 \text{)}
 > \end{aligned}
 > \tag{1.30}$$
 
@@ -1410,7 +1410,7 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 > \\ &= 2\ell_{\mathrm{sat}}- 2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} - 2\ell_{\mathrm{sat}}
 > && \text{(distribute the 2)}
 > \\ &= -2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-> && \text{(cancel } 2\ell_{\mathrm{sat}}\text{)}
+> && \text{(} 2\ell_{\mathrm{sat}}- 2\ell_{\mathrm{sat}}= 0 \text{)}
 > \end{aligned}
 > \tag{1.43}$$
 >
@@ -1636,13 +1636,13 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > $$\begin{aligned}
 > \operatorname{RSS}_2
 > &\le \operatorname{RSS}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}
-> && \text{(a minimum is no greater than any other value)}
+> \\ &\quad \text{(a minimum is no greater than any other value)}
 > \\
 > &= \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_1\right)\mathclose{}}^{2}
-> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \text{)}
+> \\ &\quad \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \text{)}
 > \\
 > &= \operatorname{RSS}_1
-> && \text{(definition of the RSS)}
+> \\ &\quad \text{(definition of the RSS)}
 > \end{aligned}
 > \tag{2.3}$$
 
@@ -2347,8 +2347,8 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > &= \sigma\mathbf{U} \cdot \frac{1}{\sigma} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 > && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\text{)}
 > \\
-> &= \mathbf{U} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} % <!-- check-macro-expansions: allow: this step only cancels the scalar -->
-> && \text{(cancel } \sigma\text{)}
+> &= \mathbf{U} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} % <!-- check-macro-expansions: allow: this step only simplifies the scalar -->
+> && \text{(} \sigma\cdot 1 / \sigma= 1 \text{)}
 > \\
 > &= \mathbf{I}_{n\times n}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 > && \text{(} \mathbf{U} \text{ is orthogonal)}
@@ -2405,7 +2405,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > \\ &\quad \text{(move } \sigma\text{ out of the squared length)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
-> \\ &\quad \text{(cancel } \sigma^2\text{)}
+> \\ &\quad \text{(} \sigma^2/\sigma^2= 1 \text{)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
 > \\ &\quad \text{(orthogonal matrices preserve length)}
@@ -2414,7 +2414,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > \\ &\quad \text{(split the power)}
 > \\
 > &= (2\pi)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}}
-> \\ &\quad \text{(cancel } \sigma^{n} \text{)}
+> \\ &\quad \text{(} \sigma^{-n} \cdot \sigma^{n} = 1 \text{)}
 > \\
 > &= \prod_{j=1}^{n} (2\pi)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{z_j^2}{2}\right\}\mathclose{}}
 > \\ &\quad \text{(split the sum of squares into factors)}
@@ -2502,14 +2502,14 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-> && \text{(project onto the column space)}
+> \\ &\quad \text{(project onto the column space)}
 > \\
 > &= \sum_{j=1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
 > - \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-> && \text{(coordinates of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{ in the basis)}
+> \\ &\quad \text{(coordinates of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{ in the basis)}
 > \\
 > &= \sum_{j=r+1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-> && \text{(cancel the first } r \text{ terms)}
+> \\ &\quad \text{(subtract the first } r \text{ terms)}
 > \end{aligned}
 > \tag{2.21}$$
 >
@@ -2539,25 +2539,25 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > $$\begin{aligned}
 > \operatorname{RSS}
 > &= {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}\right\rVert\mathclose{}}^2
-> && \text{(definition of } \operatorname{RSS}\text{)}
+> \\ &\quad \text{(definition of } \operatorname{RSS}\text{)}
 > \\
 > &= {\mathopen{}\left\lVert\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right\rVert\mathclose{}}^2
-> && \text{(substitute the previous two results)}
+> \\ &\quad \text{(substitute the previous two results)}
 > \\
 > &= \mathopen{}\left(\sum_{i=r+1}^{n} \sigma Z_i \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i\right)\mathclose{} \cdot \mathopen{}\left(\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{} % <!-- check-macro-expansions: allow: a dot product of two sums, not a power -->
-> && \text{(squared length as a dot product)}
+> \\ &\quad \text{(squared length as a dot product)}
 > \\
 > &= \sum_{i=r+1}^{n} \sum_{j=r+1}^{n} \sigma^2Z_i Z_j \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
-> && \text{(distribute)}
+> \\ &\quad \text{(distribute)}
 > \\
 > &= \sum_{j=r+1}^{n} \sigma^2Z_j^2 \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
-> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 0 \text{ when } i \ne j \text{)}
+> \\ &\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 0 \text{ when } i \ne j \text{)}
 > \\
 > &= \sum_{j=r+1}^{n} \sigma^2Z_j^2
-> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 1 \text{)}
+> \\ &\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 1 \text{)}
 > \\
 > &= \sigma^2\sum_{j=r+1}^{n} Z_j^2
-> && \text{(factor out } \sigma^2\text{)}
+> \\ &\quad \text{(factor out } \sigma^2\text{)}
 > \end{aligned}
 > \tag{2.23}$$
 
@@ -2645,16 +2645,16 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > $$\begin{aligned}
 > V_1
 > &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\sigma^2}
-> && \text{(definition of } V_1 \text{)}
+> \\ &\quad \text{(definition of } V_1 \text{)}
 > \\
 > &= \frac{1}{\sigma^2}\mathopen{}\left(\sigma^2\sum_{j=p_1+1}^{n} Z_j^2 - \sigma^2\sum_{j=p_2+1}^{n} Z_j^2\right)\mathclose{}
-> && \text{(substitute both sums of squares)}
+> \\ &\quad \text{(substitute both sums of squares)}
 > \\
 > &= \sum_{j=p_1+1}^{n} Z_j^2 - \sum_{j=p_2+1}^{n} Z_j^2
-> && \text{(cancel } \sigma^2\text{)}
+> \\ &\quad \text{(distribute } 1 / \sigma^2\text{ over the difference)}
 > \\
 > &= \sum_{j=p_1+1}^{p_2} Z_j^2
-> && \text{(cancel the terms with } j > p_2 \text{)}
+> \\ &\quad \text{(subtract the terms with } j > p_2 \text{)}
 > \end{aligned}
 > \tag{2.25}$$
 >
@@ -2667,7 +2667,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > && \text{(substitute the sum of squares)}
 > \\
 > &= \sum_{j=p_2+1}^{n} Z_j^2
-> && \text{(cancel } \sigma^2\text{)}
+> && \text{(} 1 / \sigma^2\cdot \sigma^2= 1 \text{)}
 > \end{aligned}
 > \tag{2.26}$$
 >
@@ -2684,7 +2684,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 > && \text{(definitions of } V_1 \text{ and } V_2 \text{)}
 > \\
 > &= \frac{V_1/q}{V_2/(n- p_2)}
-> && \text{(cancel } \sigma^2\text{)}
+> && \text{(divide top and bottom by } \sigma^2\text{)}
 > \end{aligned}
 > \tag{2.27}$$
 >
@@ -2900,16 +2900,16 @@ $$\Lambda= n{\operatorname{log}\mathopen{}\left\{\frac{\operatorname{RSS}_0}{\op
 > $$\begin{aligned}
 > 1 + \frac{q}{n- p_2} F
 > &= 1 + \frac{q}{n- p_2} \cdot\frac{(\operatorname{RSS}_0 - \operatorname{RSS}_1)/q}{\operatorname{RSS}_1/(n- p_2)}
-> && \text{(definition of } F \text{)}
+> \\ &\quad \text{(definition of } F \text{)}
 > \\
 > &= 1 + \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
-> && \text{(cancel } q \text{ and } n- p_2 \text{)}
+> \\ &\quad \text{(divide out } q \text{ and } n- p_2 \text{)}
 > \\
 > &= \frac{\operatorname{RSS}_1 + \operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
-> && \text{(add the fractions)}
+> \\ &\quad \text{(add the fractions)}
 > \\
 > &= \frac{\operatorname{RSS}_0}{\operatorname{RSS}_1}
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{2.39}$$
 >
@@ -3264,7 +3264,7 @@ A [t-test](https://morrison-lab.github.io/sds/linear-regression-inference.html#d
 > \\
 > &= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j}^{\top} {\mathbf{A}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
 > \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}
-> && \text{(cancel)}
+> && \text{(} \mathbf{A}{\mathbf{A}^{-1}} \text{ is the identity matrix)}
 > \\
 > &= v_j \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 > && \text{(definition of } v_j\text{)}

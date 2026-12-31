@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -684,29 +684,29 @@ With centered doses, [Figure 1.3](#fig-beetles-lik-centered) covers the 95% [co
 > $$\begin{aligned}
 > {{\color{magenta}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}}
 > &= {{\color{red}{\frac{\partial \eta_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}y_i - {{\color{purple}{\frac{\partial \omega_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}\frac{1}{1+\omega_i}
-> && \text{(chain rule applied to the score component)}
+> \\ &\quad \text{(chain rule applied to the score component)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}}}y_i - {{\color{purple}{\frac{\partial \omega_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}}\frac{1}{1+\omega_i}
-> && \text{(the gradient of the log-odds is } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
+> \\ &\quad \text{(the gradient of the log-odds is } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}}}y_i - {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}}} {{\color{teal}{\omega_i}}}\frac{1}{1+\omega_i}
-> && \text{(the gradient of the odds is } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \omega_i \text{)}
+> \\ &\quad \text{(the gradient of the odds is } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \omega_i \text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}}}y_i - {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}}} \frac{{{\color{teal}{\omega_i}}}}{1+\omega_i}
-> && \text{(combine the scalar factors into one fraction)}
+> \\ &\quad \text{(combine the scalar factors into one fraction)}
 > \\
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i y_i - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \pi_i
-> && \text{(inverse-odds identity: } \frac{\omega_i}{1+\omega_i} = \pi_i \text{)}
+> \\ &\quad \text{(inverse-odds identity: } \frac{\omega_i}{1+\omega_i} = \pi_i \text{)}
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathopen{}\left(y_i - \pi_i\right)\mathclose{}}
-> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
+> \\ &\quad \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \text{)}
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}
-> && \text{(Bernoulli conditional mean: } \pi_i = \mu_i \text{)}
+> \\ &\quad \text{(Bernoulli conditional mean: } \pi_i = \mu_i \text{)}
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i {\mathopen{}\left(y_i - {{\mathbb{E}\mathopen{}\left[Y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right]\mathclose{}}}\right)\mathclose{}}
-> && \text{(definition of the conditional mean } \mu_i \text{)}
+> \\ &\quad \text{(definition of the conditional mean } \mu_i \text{)}
 > \\ &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot\varepsilon\mathopen{}\left(y_i \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}_i = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}
-> && \text{(definition of the error)}
+> \\ &\quad \text{(definition of the error)}
 > \\ &= {{\color{magenta}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \varepsilon_i}}}
-> && \text{(abbreviation } \varepsilon_i \text{)}
+> \\ &\quad \text{(abbreviation } \varepsilon_i \text{)}
 > \end{aligned}
 > \tag{1.18}$$
 
@@ -768,16 +768,16 @@ This last expression is essentially the same as we found in [linear regression](
 >
 > $$\begin{aligned}
 > {{\color{brown}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}} &= \sum_{i=1}^n{{\color{magenta}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell_i'}}\vphantom{\ell_i'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})}}}
-> && \text{(the score decomposes over observations)}
+> \\ &\quad \text{(the score decomposes over observations)}
 > \\
 > &= \sum_{i=1}^n\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}_{(p+1) \times 1} \underbrace{\varepsilon_i}_{1 \times 1}
-> && \text{(score component for one observation)}
+> \\ &\quad \text{(score component for one observation)}
 > \\
 > &= \underbrace{\begin{pmatrix}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1 & \cdots & \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{n}\end{pmatrix}}_{(p+1) \times n} \underbrace{\begin{pmatrix}\varepsilon_1 \\ \vdots \\ \varepsilon_{n}\end{pmatrix}}_{n\times 1}
-> && \text{(definition of matrix-vector multiplication)}
+> \\ &\quad \text{(definition of matrix-vector multiplication)}
 > \\
 > &= {{\color{brown}{\underbrace{{\mathbf{X}}^{\top}}_{(p+1) \times n} \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}_{n\times 1}}}}
-> && \text{(the columns of } {\mathbf{X}}^{\top} \text{ are the rows of } \mathbf{X}\text{)}
+> \\ &\quad \text{(the columns of } {\mathbf{X}}^{\top} \text{ are the rows of } \mathbf{X}\text{)}
 > \end{aligned}
 > \tag{1.22}$$
 
@@ -790,16 +790,16 @@ This last expression is essentially the same as we found in [linear regression](
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\ell'}}\vphantom{\ell'}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
 > &= {\mathbf{X}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
-> && \text{(logistic-model score function)}
+> \\ &\quad \text{(logistic-model score function)}
 > \\
 > &= \underbrace{\begin{pmatrix}1 & 1 \\ 2 & 3\end{pmatrix}}_{2 \times 2} \underbrace{\begin{pmatrix}1/2 \\ -1/2\end{pmatrix}}_{2 \times 1}
-> && \text{(substitute the covariate vectors and the errors)}
+> \\ &\quad \text{(substitute the covariate vectors and the errors)}
 > \\
 > &= \underbrace{\begin{pmatrix}1/2 - 1/2 \\ 1 - 3/2\end{pmatrix}}_{2 \times 1}
-> && \text{(matrix-vector multiplication)}
+> \\ &\quad \text{(matrix-vector multiplication)}
 > \\
 > &= \underbrace{\begin{pmatrix}0 \\ -1/2\end{pmatrix}}_{2 \times 1}
-> && \text{(subtraction)}
+> \\ &\quad \text{(subtraction)}
 > \end{aligned}
 > \tag{1.23}$$
 >
@@ -1079,13 +1079,13 @@ This last expression is essentially the same as we found in [linear regression](
 > $$\begin{aligned}
 > \frac{\partial \pi}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
 > &= {{\color{red}{\frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}}}} {{\color{teal}{\frac{d \pi}{d \eta}}}}
-> && \text{(vector chain rule, through } \eta\text{)}
+> \\ &\quad \text{(vector chain rule, through } \eta\text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\frac{d \pi}{d \eta}}}}
-> && \text{(gradient of log-odds w.r.t. coefficients: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
+> \\ &\quad \text{(gradient of log-odds w.r.t. coefficients: } \frac{\partial \eta}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\text{)}
 > \\
 > &= {{\color{red}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}}} {{\color{teal}{\pi(1-\pi)}}}
-> && \text{(derivative of probability w.r.t. log-odds: } \frac{d \pi}{d \eta} = \pi(1-\pi) \text{)}
+> \\ &\quad \text{(derivative of probability w.r.t. log-odds: } \frac{d \pi}{d \eta} = \pi(1-\pi) \text{)}
 > \end{aligned}
 > \tag{1.31}$$
 

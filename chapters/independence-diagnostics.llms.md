@@ -16,7 +16,7 @@ Autocorrelated residuals in ordered data
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ The usual [standard error](https://morrison-lab.github.io/sds/estimation.html#de
 > && \text{(definition of correlation)}
 > \\
 > &= \rho_1^k
-> && \text{(cancel } \sigma^2\text{)}
+> && \text{(divide top and bottom by } \sigma\cdot \sigma= \sigma^2\text{)}
 > \end{aligned}
 > \tag{3.5}$$
 

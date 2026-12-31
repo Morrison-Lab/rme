@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -139,19 +139,19 @@ The models in earlier chapters assumed that the outcomes $Y_1, \ldots, Y_n$ were
 > &{\operatorname{Var}\mathopen{}\left(\frac{Y_1 + Y_2}{2}\right)\mathclose{}}
 > \\
 > &= {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}} + {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(Y_2\right)\mathclose{}} + 2 \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot {\operatorname{Cov}\mathopen{}\left(Y_1, Y_2\right)\mathclose{}}
-> && \text{(variance rule)}
+> \\ &\quad \text{(variance rule)}
 > \\
 > &= \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}} + \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_2\right)\mathclose{}} + \frac{1}{2} {\operatorname{Cov}\mathopen{}\left(Y_1, Y_2\right)\mathclose{}}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= \frac{1}{4} \sigma^2+ \frac{1}{4} \sigma^2+ \frac{1}{2} \cdot \rho \cdot \sigma^2
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \frac{\sigma^2}{2} + \frac{\sigma^2}{2} \cdot \rho
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \\
 > &= \frac{\sigma^2}{2} \cdot \mathopen{}\left(1 + \rho\right)\mathclose{}
-> && \text{(factor)}
+> \\ &\quad \text{(factor)}
 > \end{aligned}
 > \tag{1.3}$$
 >
@@ -651,15 +651,15 @@ Two [random effects](#def-random-effect) in one model can be related in differen
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y_{3j} \mid x_{3j} = 1, \alpha_3 = 7\right]\mathclose{}}}
 > &= \beta_0 + \beta_1 \cdot 1 + 7 + {\mathbb{E}\mathopen{}\left[\epsilon_{3j}\right]\mathclose{}}
-> && \text{(substitute } x_{3j} \text{ and } \alpha_3 \text{)}
+> \\ &\quad \text{(substitute } x_{3j} \text{ and } \alpha_3 \text{)}
 > \\ &= \beta_0 + \beta_1 \cdot 1 + 7
-> && \text{(the errors have mean zero)}
+> \\ &\quad \text{(the errors have mean zero)}
 > \\ &= 120 + (-8) \cdot 1 + 7
-> && \text{(substitute numbers)}
+> \\ &\quad \text{(substitute numbers)}
 > \\ &= 120 - 8 + 7
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\ &= 119
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{1.23}$$
 
@@ -1634,13 +1634,13 @@ A model can have more than one level of [random effects](#def-random-effect). Wh
 > $$\begin{aligned}
 > {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}}
 > &= {\operatorname{Cov}\mathopen{}\left(\mu+ P_i + S_j + \epsilon_{ij},\ \mu+ P_{i'} + S_{j'} + \epsilon_{i'j'}\right)\mathclose{}}
-> && \text{(model)}
+> \\ &\quad \text{(model)}
 > \\
 > &= {\operatorname{Cov}\mathopen{}\left(P_i + S_j + \epsilon_{ij},\ P_{i'} + S_{j'} + \epsilon_{i'j'}\right)\mathclose{}}
-> && \text{(drop } \mu\text{)}
+> \\ &\quad \text{(drop } \mu\text{)}
 > \\
 > &= {\operatorname{Cov}\mathopen{}\left(P_i, P_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}
-> && \text{(cross terms are 0)}
+> \\ &\quad \text{(cross terms are 0)}
 > \end{aligned}
 > \tag{2.42}$$
 >

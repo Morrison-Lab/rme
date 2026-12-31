@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -159,10 +159,10 @@ $$\begin{aligned}
 &{{\Pr\mathopen{}\left(\text{subject } (i) \text{ fails} \mid\text{1 failure at } t_i,\ {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 \\
 &\quad \approx \frac{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}}{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(share of the total)}
+\\ &\qquad \text{(share of the total)}
 \\
 &\quad = \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-&& \text{(divide by the shared factor)}
+\\ &\qquad \text{(divide by the shared factor)}
 \end{aligned}
 \tag{1.2}$$
 
@@ -401,10 +401,10 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > $$\begin{aligned}
 > {{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
 > &= \lim_{\Delta t \to 0} \frac{{{\Pr\mathopen{}\left(T_j \in [\tau,\, \tau + \Delta t) \mid T_j \ge \tau\right)\mathclose{}}}}{\Delta t}
-> && \text{(hazard as a limit)}
+> \\ &\quad \text{(hazard as a limit)}
 > \\
 > &= \lim_{\Delta t \to 0} \frac{q_j(\tau)}{\Delta t}
-> && \text{(non-informative censoring)}
+> \\ &\quad \text{(non-informative censoring)}
 > \end{aligned}
 > \tag{1.13}$$
 >
@@ -544,16 +544,16 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > $$\begin{aligned}
 > {\mathbb{S}\mathopen{}\left(1.5 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
 > &= {\mathopen{}\left(1 - q_j(0)\right)\mathclose{}} \cdot{\mathopen{}\left(1 - q_j(0.5)\right)\mathclose{}} \cdot{\mathopen{}\left(1 - q_j(1.0)\right)\mathclose{}}
-> && \text{(product over the intervals)}
+> \\ &\quad \text{(product over the intervals)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}}
-> && \text{(substitute each factor)}
+> \\ &\quad \text{(substitute each factor)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-0.15\right\}\mathclose{}}
-> && \text{(add the exponents)}
+> \\ &\quad \text{(add the exponents)}
 > \\
 > &\approx 0.8607
-> && \text{(arithmetic)}
+> \\ &\quad \text{(arithmetic)}
 > \end{aligned}
 > \tag{1.20}$$
 >
@@ -604,16 +604,16 @@ To prove that this partial likelihood is free of the baseline hazard, we first a
 > $$\begin{aligned}
 > \mathcal{L}_j
 > &= {\mathbb{f}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-> && \text{(likelihood with censoring)}
+> \\ &\quad \text{(likelihood with censoring)}
 > \\
 > &= \mathopen{}\left[{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right]\mathclose{}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-> && \text{(density as hazard times survival)}
+> \\ &\quad \text{(density as hazard times survival)}
 > \\
 > &= {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-> && \text{(power of a product)}
+> \\ &\quad \text{(power of a product)}
 > \\
 > &= {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
-> && \text{(add the exponents)}
+> \\ &\quad \text{(add the exponents)}
 > \end{aligned}
 > \tag{1.22}$$
 >
@@ -1272,16 +1272,16 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > *Proof*. $$\begin{aligned}
 > {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\mathbb{h}}_0}\right)\mathclose{}}
 > &= \prod_{j=1}^{n} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-> && \text{(censored-data likelihood)}
+> \\ &\quad \text{(censored-data likelihood)}
 > \\
 > &= \prod_{j=1}^{n} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(survival formula)}
+> \\ &\quad \text{(survival formula)}
 > \\
 > &= \prod_{j=1}^{n} \mathopen{}\left[{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right]\mathclose{}^{D_j} {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}
-> && \text{(split the hazard)}
+> \\ &\quad \text{(split the hazard)}
 > \\
 > &= \prod_{j=1}^{n} \mathopen{}\left[{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right]\mathclose{}^{D_j} {\operatorname{exp}\mathopen{}\left\{-{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}}
-> && \text{(split } {\mathbb{H}}\text{)}
+> \\ &\quad \text{(split } {\mathbb{H}}\text{)}
 > \end{aligned}
 > \tag{1.62}$$
 >
@@ -1642,19 +1642,19 @@ Several other [estimators](https://morrison-lab.github.io/sds/estimation.html#de
 > *Proof*. $$\begin{aligned}
 > {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \hat{{\mathbb{h}}}_{01}, \dots, \hat{{\mathbb{h}}}_{0K}\right)\mathclose{}}
 > &= \prod_{i=1}^{K} {{\color{teal}{\hat{{\mathbb{h}}}_{0i}}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}\;{\operatorname{exp}\mathopen{}\left\{-{{\color{teal}{\hat{{\mathbb{h}}}_{0i}}}}\,{{\color{red}{S_i}}}\right\}\mathclose{}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(product over times)}
+> \\ &\quad \text{(product over times)}
 > \\
 > &= \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\;{\operatorname{exp}\mathopen{}\left\{-\frac{{{\color{red}{S_i}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(substitute } 1/S_i \text{)}
+> \\ &\quad \text{(substitute } 1/S_i \text{)}
 > \\
 > &= \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\;\text{e}^{-1}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(simplify)}
+> \\ &\quad \text{(simplify)}
 > \\
 > &= \text{e}^{-K} \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}  % <!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution -->
-> && \text{(collect the constants)}
+> \\ &\quad \text{(collect the constants)}
 > \\
 > &= \text{e}^{-K}\,\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-> && \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+> \\ &\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 > \end{aligned}
 > \tag{1.86}$$
 

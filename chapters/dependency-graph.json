@@ -3642,6 +3642,16 @@
    "position": 25
   },
   {
+   "id": "rme/generalized-additive-models#cor-penalized-fitted-values",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "cor-penalized-fitted-values",
+   "kind": "cor",
+   "title": "The fitted values of penalized least squares are the smoother matrix times the outcomes",
+   "external": false,
+   "position": 17
+  },
+  {
    "id": "rme/generalized-additive-models#def-b-spline-basis",
    "site": "rme",
    "page": "generalized-additive-models",
@@ -3699,7 +3709,7 @@
    "kind": "def",
    "title": "Deviance explained",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "rme/generalized-additive-models#def-distributional-regression",
@@ -3709,7 +3719,7 @@
    "kind": "def",
    "title": "Distributional regression model, GAMLSS",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "rme/generalized-additive-models#def-effective-degrees-of-freedom",
@@ -3719,7 +3729,7 @@
    "kind": "def",
    "title": "Effective degrees of freedom",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "rme/generalized-additive-models#def-gam",
@@ -3729,7 +3739,7 @@
    "kind": "def",
    "title": "Generalized additive model",
    "external": false,
-   "position": 20
+   "position": 23
   },
   {
    "id": "rme/generalized-additive-models#def-knot",
@@ -3749,7 +3759,7 @@
    "kind": "def",
    "title": "Local regression estimate at $\\predvar_0$",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "rme/generalized-additive-models#def-natural-cubic-spline",
@@ -3760,6 +3770,16 @@
    "title": "Natural cubic spline",
    "external": false,
    "position": 12
+  },
+  {
+   "id": "rme/generalized-additive-models#def-penalized-rss",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-penalized-rss",
+   "kind": "def",
+   "title": "Penalized residual sum of squares",
+   "external": false,
+   "position": 14
   },
   {
    "id": "rme/generalized-additive-models#def-piecewise-polynomial",
@@ -3780,6 +3800,16 @@
    "title": "Polynomial regression",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "rme/generalized-additive-models#def-smoother-matrix",
+   "site": "rme",
+   "page": "generalized-additive-models",
+   "div": "def-smoother-matrix",
+   "kind": "def",
+   "title": "Smoother matrix",
+   "external": false,
+   "position": 16
   },
   {
    "id": "rme/generalized-additive-models#def-smoothing-spline",
@@ -3819,7 +3849,7 @@
    "kind": "def",
    "title": "Tricube kernel",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "rme/generalized-additive-models#thm-bin-indicator-sum",
@@ -3839,7 +3869,7 @@
    "kind": "thm",
    "title": "The effective degrees of freedom add up the partial derivatives of the fitted values",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "rme/generalized-additive-models#thm-local-constant",
@@ -3849,7 +3879,7 @@
    "kind": "thm",
    "title": "A local constant fit is a kernel-weighted average",
    "external": false,
-   "position": 19
+   "position": 22
   },
   {
    "id": "rme/generalized-additive-models#thm-penalized-least-squares",
@@ -3859,7 +3889,7 @@
    "kind": "thm",
    "title": "Penalized least squares has a closed-form solution",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",
@@ -3869,7 +3899,7 @@
    "kind": "thm",
    "title": "Smoothing spline with an infinite penalty is the least-squares line",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "rme/generalized-additive-models#thm-smoothing-spline-zero-penalty",
@@ -3879,7 +3909,7 @@
    "kind": "thm",
    "title": "Smoothing spline with no penalty interpolates the training data",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "rme/generalized-additive-models#thm-truncated-power-spline",
@@ -12732,6 +12762,18 @@
    "sds/correlation-regression#def-slr-covariate-vector"
   ],
   [
+   "rme/generalized-additive-models#cor-penalized-fitted-values",
+   "rme/Linear-models-overview#def-fitted-value"
+  ],
+  [
+   "rme/generalized-additive-models#cor-penalized-fitted-values",
+   "rme/generalized-additive-models#def-smoother-matrix"
+  ],
+  [
+   "rme/generalized-additive-models#cor-penalized-fitted-values",
+   "rme/generalized-additive-models#thm-penalized-least-squares"
+  ],
+  [
    "rme/generalized-additive-models#def-b-spline-basis",
    "rme/generalized-additive-models#def-knot"
   ],
@@ -12785,11 +12827,11 @@
   ],
   [
    "rme/generalized-additive-models#def-effective-degrees-of-freedom",
-   "rme/generalized-additive-models#def-smoothing-spline"
+   "rme/generalized-additive-models#def-smoother-matrix"
   ],
   [
    "rme/generalized-additive-models#def-effective-degrees-of-freedom",
-   "rme/generalized-additive-models#thm-penalized-least-squares"
+   "rme/generalized-additive-models#def-smoothing-spline"
   ],
   [
    "rme/generalized-additive-models#def-gam",
@@ -12836,8 +12878,20 @@
    "rme/generalized-additive-models#def-spline"
   ],
   [
+   "rme/generalized-additive-models#def-penalized-rss",
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/generalized-additive-models#def-penalized-rss",
+   "rme/generalized-additive-models#def-basis-expansion"
+  ],
+  [
    "rme/generalized-additive-models#def-piecewise-polynomial",
    "rme/generalized-additive-models#def-knot"
+  ],
+  [
+   "rme/generalized-additive-models#def-smoother-matrix",
+   "rme/generalized-additive-models#thm-penalized-least-squares"
   ],
   [
    "rme/generalized-additive-models#def-spline",
@@ -12869,11 +12923,11 @@
   ],
   [
    "rme/generalized-additive-models#thm-edf-sensitivity",
-   "rme/generalized-additive-models#def-effective-degrees-of-freedom"
+   "rme/generalized-additive-models#cor-penalized-fitted-values"
   ],
   [
    "rme/generalized-additive-models#thm-edf-sensitivity",
-   "rme/generalized-additive-models#thm-penalized-least-squares"
+   "rme/generalized-additive-models#def-effective-degrees-of-freedom"
   ],
   [
    "rme/generalized-additive-models#thm-local-constant",
@@ -12889,7 +12943,11 @@
   ],
   [
    "rme/generalized-additive-models#thm-penalized-least-squares",
-   "rme/generalized-additive-models#def-basis-expansion"
+   "rme/Intro-to-GLMs#def-linear-predictor"
+  ],
+  [
+   "rme/generalized-additive-models#thm-penalized-least-squares",
+   "rme/generalized-additive-models#def-penalized-rss"
   ],
   [
    "rme/generalized-additive-models#thm-smoothing-spline-large-penalty",

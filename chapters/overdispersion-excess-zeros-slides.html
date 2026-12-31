@@ -1657,7 +1657,8 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <p><span class="proof-title"><em>Solution 6</em> (Probability of any positive count in a zero-inflated Poisson model). </span>The reasoning of <a href="#/sol-zinf-pmf-one" class="quarto-xref">Solution&nbsp;5</a> applies to every positive <a href="https://morrison-lab.github.io/sds/data.html#def-count" class="cross-site-xref">count</a> <span class="math inline">\(y\)</span>:</p>
 <p><span id="eq-zinf-pmf-positive"><span class="math display">\[
 \begin{aligned}
-{{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+&amp;{{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\
 &amp;= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 &amp;\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 &amp;\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
@@ -1745,7 +1746,8 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <p>For the variance of conditional expectation term, <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}}\)</span> takes value 0 (with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span>) or <span class="math inline">\(\mu_0\)</span> (with probability <span class="math inline">\(1-\pi\)</span>), so:</p>
 <p><span id="eq-zinf-variance-of-expectation"><span class="math display">\[
 \begin{aligned}
-{{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+&amp;{{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\
 &amp;= \pi\mathopen{}\left(0 - (1-\pi)\mu_0\right)\mathclose{}^2 + (1-\pi) \mathopen{}\left(\mu_0 - (1-\pi)\mu_0\right)\mathclose{}^2 \\
 &amp;\quad \text{(variance over } Z\text{; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
 &amp;= \pi(1-\pi)^2 \mu_0^2 + (1-\pi)\pi^2 \mu_0^2 \\
@@ -1759,7 +1761,8 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 <p>Combining both terms gives:</p>
 <p><span id="eq-zinf-variance"><span class="math display">\[
 \begin{aligned}
-{{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+&amp;{{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+\\
 &amp;= (1-\pi)\mu_0 + \pi(1-\pi)\mu_0^2 \\
 &amp;\quad \text{(summing expected variance and variance of expectation)} \\
 &amp;= (1-\pi)\mu_0 \mathopen{}\left(1 + \pi\mu_0\right)\mathclose{} \\
@@ -1792,13 +1795,13 @@ Figure&nbsp;4: <a href="https://morrison-lab.github.io/sds/mle-data-examples.htm
 \begin{aligned}
 {{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
 &amp;= \pi+ (1 - \pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
-&amp;&amp; \text{(zero-inflated PMF at 0)} \\
+\\ &amp;\quad \text{(zero-inflated PMF at 0)} \\
 &amp;= 0.3 + 0.7 {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}
-&amp;&amp; \text{(substitute)} \\
+\\ &amp;\quad \text{(substitute)} \\
 &amp;\approx 0.3 + 0.7 \cdot 0.135
-&amp;&amp; \text{(} {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 0.135 \text{)} \\
+\\ &amp;\quad \text{(} {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 0.135 \text{)} \\
 &amp;\approx 0.395
-&amp;&amp; \text{(multiply and add)}
+\\ &amp;\quad \text{(multiply and add)}
 \end{aligned}
 \tag{42}\]</span></span></p>
 <p>and by <a href="#/thm-zip-moments" class="quarto-xref">Theorem&nbsp;6</a>,</p>
@@ -2321,11 +2324,11 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/pds/distributions.html#de
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[W\right]\mathclose{}}
 &amp;= {{\mathbb{E}\mathopen{}\left[W \mid W &gt; 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W &gt; 0\right)\mathclose{}} + {{\mathbb{E}\mathopen{}\left[W \mid W = 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
-&amp;&amp; \text{(total expectation)} \\
+\\ &amp;\quad \text{(total expectation)} \\
 &amp;= {{\mathbb{E}\mathopen{}\left[W \mid W &gt; 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W &gt; 0\right)\mathclose{}} + 0 \cdot {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
-&amp;&amp; \text{(} W = 0 \text{)} \\
+\\ &amp;\quad \text{(} W = 0 \text{)} \\
 &amp;= {{\mathbb{E}\mathopen{}\left[W \mid W &gt; 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W &gt; 0\right)\mathclose{}}
-&amp;&amp; \text{(drop the zero)}
+\\ &amp;\quad \text{(drop the zero)}
 \end{aligned}
 \tag{49}\]</span></span></p>
 <p>The <a href="#/def-zero-truncated-poisson">zero-truncated Poisson distribution</a> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <span class="math inline">\(W\)</span> given <span class="math inline">\(W &gt; 0\)</span>, so we divide <a href="#/eq-ztp-mean-proof-total" class="quarto-xref">Equation&nbsp;49</a> by <span class="math inline">\({\Pr\mathopen{}\left(W &gt; 0\right)\mathclose{}}\)</span>:</p>
@@ -2552,19 +2555,19 @@ Figure&nbsp;6: The <a href="#/def-hurdle-reg">hurdle Poisson regression model</a
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(Y&gt; 0\right)\mathclose{}} \, \mu_{2+} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y^2 \mid Y= 0\right]\mathclose{}}}
-&amp;&amp; \text{(total expectation)} \\
+\\ &amp;\quad \text{(total expectation)} \\
 &amp;= {\Pr\mathopen{}\left(Y&gt; 0\right)\mathclose{}} \, \mu_{2+} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \cdot 0
-&amp;&amp; \text{(} Y= 0 \text{)} \\
+\\ &amp;\quad \text{(} Y= 0 \text{)} \\
 &amp;= {\Pr\mathopen{}\left(Y&gt; 0\right)\mathclose{}} \, \mu_{2+}
-&amp;&amp; \text{(drop the zero)} \\
+\\ &amp;\quad \text{(drop the zero)} \\
 &amp;= \pi_+ \, \mu_{2+}
-&amp;&amp; \text{(first part)} \\
+\\ &amp;\quad \text{(first part)} \\
 &amp;= \pi_+ \frac{\mu_0 + \mu_0^2}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-&amp;&amp; \text{(second part)} \\
+\\ &amp;\quad \text{(second part)} \\
 &amp;= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} \mathopen{}\left(1 + \mu_0\right)\mathclose{}
-&amp;&amp; \text{(factor out } \mu_0 \text{)} \\
+\\ &amp;\quad \text{(factor out } \mu_0 \text{)} \\
 &amp;= \mu\mathopen{}\left(1 + \mu_0\right)\mathclose{}
-&amp;&amp; \text{(hurdle mean)}
+\\ &amp;\quad \text{(hurdle mean)}
 \end{aligned}
 \tag{60}\]</span></span></p>
 <p>The variance is then:</p>

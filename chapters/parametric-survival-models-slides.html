@@ -1596,16 +1596,16 @@ Figure&nbsp;13: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn
 \begin{aligned}
 {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
 &amp;= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
-&amp;&amp; \text{(definition of the baseline hazard)}
+\\ &amp;\quad \text{(definition of the baseline hazard)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\right\}\mathclose{}}
-&amp;&amp; \text{(exponential regression model)}
+\\ &amp;\quad \text{(exponential regression model)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 \cdot 0 + \dots + \beta_p \cdot 0\right\}\mathclose{}}
-&amp;&amp; \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+\\ &amp;\quad \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
-&amp;&amp; \text{(terms with a factor of 0 vanish)}
+\\ &amp;\quad \text{(terms with a factor of 0 vanish)}
 \end{aligned}
 \tag{39}\]</span></span></p>
 </div>
@@ -2606,37 +2606,37 @@ Figure&nbsp;24: <a href="https://morrison-lab.github.io/pds/probability-basics.h
 \begin{aligned}
 {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} &gt; y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 &amp;= {{\Pr\mathopen{}\left(T &gt; \text{e}^{y} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-&amp;&amp; \text{(exponentiate)}
+\\ &amp;\quad \text{(exponentiate)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-&amp;&amp; \text{(Weibull PH survival)}
+\\ &amp;\quad \text{(Weibull PH survival)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-&amp;&amp; \text{(risk score)}
+\\ &amp;\quad \text{(risk score)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\lambda^p \cdot\text{e}^{p y}\right\}\mathclose{}}
-&amp;&amp; \text{(power of a product)}
+\\ &amp;\quad \text{(power of a product)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \cdot\text{e}^{p y}\right\}\mathclose{}}
-&amp;&amp; \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
+\\ &amp;\quad \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p y}\right\}\mathclose{}}
-&amp;&amp; \text{(add exponents)}
+\\ &amp;\quad \text{(add exponents)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \alpha/\sigma + y/\sigma}\right\}\mathclose{}}
-&amp;&amp; \text{(substitute } \alpha \text{ and } \sigma \text{)}
+\\ &amp;\quad \text{(substitute } \alpha \text{ and } \sigma \text{)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{(y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))/\sigma}\right\}\mathclose{}}
-&amp;&amp; \text{(common denominator)}
+\\ &amp;\quad \text{(common denominator)}
 \\
 &amp;= {\Pr\mathopen{}\left(W &gt; \frac{y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sigma}\right)\mathclose{}}
-&amp;&amp; \text{(extreme value tail)}
+\\ &amp;\quad \text{(extreme value tail)}
 \\
 &amp;= {\Pr\mathopen{}\left(\sigma W &gt; y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-&amp;&amp; \text{(multiply by } \sigma &gt; 0 \text{)}
+\\ &amp;\quad \text{(multiply by } \sigma &gt; 0 \text{)}
 \\
 &amp;= {\Pr\mathopen{}\left(\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W &gt; y\right)\mathclose{}}
-&amp;&amp; \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
+\\ &amp;\quad \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
 \end{aligned}
 \tag{80}\]</span></span></p>
 <p>The two variables exceed every number <span class="math inline">\(y\)</span> with the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>. They therefore have the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</p>

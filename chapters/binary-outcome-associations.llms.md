@@ -16,7 +16,7 @@ Risks, odds, odds ratios, and the logit and expit functions
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -450,7 +450,7 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > && \text{(split the fraction)}
 > \\
 > &= \frac{\pi_1}{\pi_2} - 1
-> && \text{(cancel } \pi_2\text{)}
+> && \text{(} \pi_2/\pi_2 = 1 \text{)}
 > \\
 > &\stackrel{\text{def}}{=}\rho(\pi_1,\pi_2) - 1
 > && \text{(definition of risk ratio)}
@@ -631,7 +631,7 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > &= \mathopen{}\left(\rho(\pi_1,\pi_2) - 1\right)\mathclose{} + 1
 > && \text{(risk ratio minus 1)}
 > \\ &= \rho(\pi_1,\pi_2)
-> && \text{(cancel the ones)}
+> && \text{(} {-1} + 1 = 0 \text{)}
 > \end{aligned}
 > \tag{1.19}$$
 >
@@ -640,11 +640,11 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > $$\begin{aligned}
 > \xi(\pi_2,\pi_1)
 > &= \rho(\pi_2,\pi_1) - 1
-> && \text{(risk ratio minus 1)}
+> \\ &\quad \text{(risk ratio minus 1)}
 > \\ &= {\mathopen{}\left(\rho(\pi_1,\pi_2)\right)\mathclose{}}^{-1} - 1
-> && \text{(risk ratio with the reference switched)}
+> \\ &\quad \text{(risk ratio with the reference switched)}
 > \\ &= {\mathopen{}\left(\xi(\pi_1,\pi_2) + 1\right)\mathclose{}}^{-1} - 1
-> && \text{(substitute for the risk ratio)}
+> \\ &\quad \text{(substitute for the risk ratio)}
 > \end{aligned}
 > \tag{1.20}$$
 
@@ -680,15 +680,15 @@ The second sentence in [Solution 1.7](#sol-interpret-rr) subtracts 1 from the [
 > $$\begin{aligned}
 > \xi(\hat{\pi}(\neg OC), \hat{\pi}(OC))
 > &= {\mathopen{}\left(\xi(\hat{\pi}(OC), \hat{\pi}(\neg OC)) + 1\right)\mathclose{}}^{-1} - 1
-> && \text{(switched reference)}
+> \\ &\quad \text{(switched reference)}
 > \\ &\approx {\mathopen{}\left(2.714 + 1\right)\mathclose{}}^{-1} - 1
-> && \text{(first estimate)}
+> \\ &\quad \text{(first estimate)}
 > \\ &= {\mathopen{}\left(3.714\right)\mathclose{}}^{-1} - 1
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \\ &\approx 0.269 - 1
-> && \text{(reciprocal)}
+> \\ &\quad \text{(reciprocal)}
 > \\ &= -0.731
-> && \text{(subtract)}
+> \\ &\quad \text{(subtract)}
 > \end{aligned}
 > \tag{1.23}$$
 
@@ -938,7 +938,7 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > \\ &= \frac{\frac{s}{n}}{\frac{n- s}{n}}
 > && \text{(common denominator)}
 > \\ &= \frac{s}{n- s}
-> && \text{(cancel the common factor } 1/n\text{)}
+> && \text{(multiply top and bottom by } n\text{)}
 > \end{aligned}
 > \tag{1.37}$$
 
@@ -987,25 +987,25 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 >
 > $$\begin{aligned}
 > {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} &\stackrel{\text{def}}{=}\frac{\pi}{1-\pi}
-> && \text{(definition of the odds function)}
+> \\ &\quad \text{(definition of the odds function)}
 > \\
 > &= \frac{\pi}{1-\pi}\cdot\frac{{\pi^{-1}}}{{\pi^{-1}}}
-> && \text{(multiply numerator and denominator by } {\pi^{-1}} \text{)}
+> \\ &\quad \text{(multiply numerator and denominator by } {\pi^{-1}} \text{)}
 > \\
 > &= \frac{\pi{\pi^{-1}}}{(1-\pi){\pi^{-1}}}
-> && \text{(multiply the fractions)}
+> \\ &\quad \text{(multiply the fractions)}
 > \\
 > &= \frac{1}{(1-\pi){\pi^{-1}}}
-> && \text{(simplify numerator: } \pi{\pi^{-1}}=1 \text{)}
+> \\ &\quad \text{(simplify numerator: } \pi{\pi^{-1}}=1 \text{)}
 > \\
 > &= \frac{1}{{\pi^{-1}}-\pi{\pi^{-1}}}
-> && \text{(distribute } {\pi^{-1}} \text{ in denominator)}
+> \\ &\quad \text{(distribute } {\pi^{-1}} \text{ in denominator)}
 > \\
 > &= \frac{1}{{\pi^{-1}}-1}
-> && \text{(simplify } \pi{\pi^{-1}}=1 \text{ in denominator)}
+> \\ &\quad \text{(simplify } \pi{\pi^{-1}}=1 \text{ in denominator)}
 > \\
 > &= {\mathopen{}\left({\pi^{-1}}-1\right)\mathclose{}}^{-1}
-> && \text{(express the reciprocal as a power)}
+> \\ &\quad \text{(express the reciprocal as a power)}
 > \end{aligned}
 > \tag{1.40}$$
 
@@ -1069,7 +1069,7 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > \\ &= \frac{1}{\pi} - \frac{\pi}{\pi}
 > && \text{(split the fraction)}
 > \\ &= \frac{1}{\pi} - 1
-> && \text{(cancel: } \pi/\pi= 1\text{)}
+> && \text{(} \pi/\pi= 1 \text{)}
 > \\ &= {\pi^{-1}} - 1
 > && \text{(express the reciprocal as a power)}
 > \end{aligned}
@@ -1320,15 +1320,15 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{{\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}}\right\}\mathclose{}}
 > &= {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}
-> && \text{(substitute } \omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \text{)}
+> \\ &\quad \text{(substitute } \omega= {\operatorname{odds}\mathopen{}\left\{\pi\right\}\mathclose{}} \text{)}
 > \\
 > &= \frac
 > {\omega}
 > {1 + \omega}
-> && \text{(definition of the inverse-odds function)}
+> \\ &\quad \text{(definition of the inverse-odds function)}
 > \\
 > &= \pi
-> && \text{(probability as a function of odds)}
+> \\ &\quad \text{(probability as a function of odds)}
 > \end{aligned}
 > \tag{1.58}$$
 >
@@ -1337,25 +1337,28 @@ The relationship between a [probability](https://morrison-lab.github.io/pds/prob
 > $$\begin{aligned}
 > {\operatorname{odds}\mathopen{}\left\{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}\right\}\mathclose{}}
 > &= \frac{{\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}{1 - {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}}}
-> && \text{(definition of the odds function)}
+> \\ &\quad \text{(definition of the odds function)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{1 - \frac{\omega}{1 + \omega}}
-> && \text{(definition of the inverse-odds function)}
+> \\ &\quad \text{(definition of the inverse-odds function)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{1 + \omega}{1 + \omega} - \frac{\omega}{1 + \omega}}
-> && \text{(write 1 over the common denominator)}
+> \\ &\quad \text{(write 1 over the common denominator)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{(1 + \omega) - \omega}{1 + \omega}}
-> && \text{(subtract the fractions)}
+> \\ &\quad \text{(subtract the fractions)}
 > \\
 > &= \frac{\frac{\omega}{1 + \omega}}{\frac{1}{1 + \omega}}
-> && \text{(cancel } \omega\text{)}
+> \\ &\quad \text{(} \omega- \omega= 0 \text{)}
 > \\
 > &= \frac{\omega}{1 + \omega} \cdot (1 + \omega)
-> && \text{(divide by a fraction)}
+> \\ &\quad \text{(divide by a fraction)}
+> \\
+> &= \frac{\omega\cdot (1 + \omega)}{1 + \omega}
+> \\ &\quad \text{(multiply the numerators)}
 > \\
 > &= \omega
-> && \text{(cancel } 1 + \omega\text{)}
+> \\ &\quad \text{(divide top and bottom by } 1 + \omega\text{)}
 > \end{aligned}
 > \tag{1.59}$$
 
@@ -1453,28 +1456,28 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 >
 > $$\begin{aligned}
 > {\operatorname{invodds}\mathopen{}\left\{\omega\right\}\mathclose{}} &\stackrel{\text{def}}{=}\frac{\omega}{1 + \omega}
-> && \text{(definition of the inverse-odds function)}
+> \\ &\quad \text{(definition of the inverse-odds function)}
 > \\
 > &= \frac{\omega}{1 + \omega} \cdot \frac{{\omega^{-1}}}{{\omega^{-1}}}
-> && \text{(multiply numerator and denominator by } {\omega^{-1}} \text{)}
+> \\ &\quad \text{(multiply numerator and denominator by } {\omega^{-1}} \text{)}
 > \\
 > &= \frac{\omega{\omega^{-1}}}{(1 + \omega) {\omega^{-1}}}
-> && \text{(multiply the fractions)}
+> \\ &\quad \text{(multiply the fractions)}
 > \\
 > &= \frac{1}{(1 + \omega) {\omega^{-1}}}
-> && \text{(simplify the numerator: } \omega{\omega^{-1}} = 1 \text{)}
+> \\ &\quad \text{(simplify the numerator: } \omega{\omega^{-1}} = 1 \text{)}
 > \\
 > &= \frac{1}{{\omega^{-1}} + \omega{\omega^{-1}}}
-> && \text{(distribute } {\omega^{-1}} \text{ in the denominator)}
+> \\ &\quad \text{(distribute } {\omega^{-1}} \text{ in the denominator)}
 > \\
 > &= \frac{1}{{\omega^{-1}} + 1}
-> && \text{(simplify the denominator: } \omega{\omega^{-1}} = 1 \text{)}
+> \\ &\quad \text{(simplify the denominator: } \omega{\omega^{-1}} = 1 \text{)}
 > \\
 > &= \frac{1}{1 + {\omega^{-1}}}
-> && \text{(reorder the sum)}
+> \\ &\quad \text{(reorder the sum)}
 > \\
 > &= {\mathopen{}\left(1 + {\omega^{-1}}\right)\mathclose{}}^{-1}
-> && \text{(express the reciprocal as a power)}
+> \\ &\quad \text{(express the reciprocal as a power)}
 > \end{aligned}
 > \tag{1.63}$$
 
@@ -1520,7 +1523,7 @@ I haven’t seen anyone give the inverse-odds function a concise name; maybe $\o
 > && \text{(subtract the fractions)}
 > \\
 > &= \frac{1}{1 + \omega}
-> && \text{(cancel } \omega\text{)}
+> && \text{(} \omega- \omega= 0 \text{)}
 > \end{aligned}
 > \tag{1.66}$$
 >
@@ -1815,7 +1818,7 @@ For the exposed group, this table gives three values:
 > && \text{(definition of conditional probability)}
 > \\
 > &= \frac{{\Pr\mathopen{}\left(A, B\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A, B\right)\mathclose{}}}
-> && \text{(cancel } {\Pr\mathopen{}\left(B\right)\mathclose{}} \text{)}
+> && \text{(multiply top and bottom by } {\Pr\mathopen{}\left(B\right)\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{1.82}$$
 >
@@ -1830,7 +1833,7 @@ For the exposed group, this table gives three values:
 > \\ &\quad \text{(definition of conditional probability)}
 > \\
 > &= \frac{{\Pr\mathopen{}\left(A, \neg B\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A, \neg B\right)\mathclose{}}}
-> \\ &\quad \text{(cancel } {\Pr\mathopen{}\left(\neg B\right)\mathclose{}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {\Pr\mathopen{}\left(\neg B\right)\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{1.83}$$
 >
@@ -1943,7 +1946,7 @@ Conditional odds ratios have the same reversibility property:
 > \\ &\quad \text{(definition of conditional probability)}
 > \\
 > &= \frac{{{\Pr\mathopen{}\left(A, B \mid C\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A, B \mid C\right)\mathclose{}}}}
-> \\ &\quad \text{(cancel } {{\Pr\mathopen{}\left(B \mid C\right)\mathclose{}}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {{\Pr\mathopen{}\left(B \mid C\right)\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{1.89}$$
 >
@@ -1958,7 +1961,7 @@ Conditional odds ratios have the same reversibility property:
 > \\ &\quad \text{(definition of conditional probability)}
 > \\
 > &= \frac{{{\Pr\mathopen{}\left(A, \neg B \mid C\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg A, \neg B \mid C\right)\mathclose{}}}}
-> \\ &\quad \text{(cancel } {{\Pr\mathopen{}\left(\neg B \mid C\right)\mathclose{}}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {{\Pr\mathopen{}\left(\neg B \mid C\right)\mathclose{}}} \text{)}
 > \end{aligned}
 > \tag{1.90}$$
 >
@@ -2397,7 +2400,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= \frac{13 / 20}{7 / 20}
 > \\ &\quad \text{(proportion of users over proportion of non-users)}
 > \\ &= \frac{13}{7}
-> \\ &\quad \text{(cancel the group size)}
+> \\ &\quad \text{(multiply top and bottom by the group size)}
 > \\ &\approx 1.857
 > \\ &\quad \text{(divide)}
 > \end{aligned}
@@ -2410,7 +2413,7 @@ We can still validly compute and use the [exposure odds ratio](#def-exposure-OR)
 > &= \frac{4987 / 14980}{9993 / 14980}
 > \\ &\quad \text{(proportion of users over proportion of non-users)}
 > \\ &= \frac{4987}{9993}
-> \\ &\quad \text{(cancel the group size)}
+> \\ &\quad \text{(multiply top and bottom by the group size)}
 > \\ &\approx 0.499
 > \\ &\quad \text{(divide)}
 > \end{aligned}

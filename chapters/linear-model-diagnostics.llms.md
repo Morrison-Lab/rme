@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -811,7 +811,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &= \mathbb{I}_{n} - \mathbf{H}- \mathbf{H}+ \mathbf{H}
 > && \text{(} \mathbf{H}\text{ is idempotent)}
 > \\ &= \mathbb{I}_{n} - \mathbf{H}
-> && \text{(cancel)}
+> && \text{(} {-\mathbf{H}} + \mathbf{H}= \mathbf{0}_{n\times n} \text{)}
 > \\ &= \mathbf{M}
 > && \text{(definition of } \mathbf{M} \text{)}
 > \end{aligned}
@@ -922,7 +922,7 @@ $$\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vph
 > \\ &\quad \text{(take $\sigma^2$ out of the square root)}
 > \\
 > &= \frac{-h_{ij}}{\sqrt{\mathopen{}\left(1 - h_{ii}\right)\mathclose{} \mathopen{}\left(1 - h_{jj}\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-> \\ &\quad \text{(cancel $\sigma^2$)}
+> \\ &\quad \text{(divide top and bottom by } \sigma^2\text{)}
 > \end{aligned}
 > \tag{2.29}$$
 
@@ -2942,21 +2942,21 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > $$\begin{aligned}
 > \underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}}_{n\times 1}
 > &= \underbrace{(\mathbb{I}_{n} - \mathbf{H})}_{n\times n}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}_{n\times 1}
-> && \text{(residuals in terms of the hat matrix)}
+> \\ &\quad \text{(residuals in terms of the hat matrix)}
 > \\ &= (\mathbb{I}_{n} - \mathbf{H})(\underbrace{\mathbf{X}}_{n\times p}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_{p \times 1} + \sigma\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}_{n\times 1})
-> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{)}
+> \\ &\quad \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{)}
 > \\ &= (\mathbb{I}_{n} - \mathbf{H})\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ (\mathbb{I}_{n} - \mathbf{H})\sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-> && \text{(distribute over the sum)}
+> \\ &\quad \text{(distribute over the sum)}
 > \\ &= \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{H}\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ (\mathbb{I}_{n} - \mathbf{H})\sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-> && \text{(distribute over the difference)}
+> \\ &\quad \text{(distribute over the difference)}
 > \\ &= \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ (\mathbb{I}_{n} - \mathbf{H})\sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-> && \text{(} \mathbf{H}\mathbf{X}= \mathbf{X}\text{)}
+> \\ &\quad \text{(} \mathbf{H}\mathbf{X}= \mathbf{X}\text{)}
 > \\ &= (\mathbb{I}_{n} - \mathbf{H})\sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-> && \text{(cancel)}
+> \\ &\quad \text{(} \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= \mathbf{0}_{n\times 1} \text{)}
 > \\ &= \sigma(\mathbb{I}_{n} - \mathbf{H})\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}
-> && \text{(move the scalar } \sigma\text{ to the front)}
+> \\ &\quad \text{(move the scalar } \sigma\text{ to the front)}
 > \\ &= \sigma\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
-> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
+> \\ &\quad \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}} \text{)}
 > \end{aligned}
 > \tag{3.15}$$
 >
@@ -2994,7 +2994,7 @@ The simulated panels come from the [fitted model](https://morrison-lab.github.io
 > \\ &= \frac{\sigma w_i}{\sigma\sqrt{\frac{1}{n- p}\sum_{j=1}^n w_j^2}\sqrt{1 - h_{ii}}}
 > && \text{(substitute } \hat{\sigma}\text{)}
 > \\ &= \frac{w_i}{\sqrt{\frac{1}{n- p}\sum_{j=1}^n w_j^2}\sqrt{1 - h_{ii}}}
-> && \text{(cancel } \sigma\text{)}
+> && \text{(divide top and bottom by } \sigma\text{)}
 > \end{aligned}
 > \tag{3.18}$$
 >
@@ -3249,9 +3249,9 @@ Refitting the model once for each [observation](https://morrison-lab.github.io/s
 > \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2 {\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}}{{\mathopen{}\left(1 - h_{ii}\right)\mathclose{}}^{2}} \cdot \frac{h_{ii}}{p\,\hat{\sigma}^2}
 > \\ &\quad \text{(substitute the squared residual)}
 > \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2 \hat{\sigma}^2}{1 - h_{ii}} \cdot \frac{h_{ii}}{p\,\hat{\sigma}^2}
-> \\ &\quad \text{(cancel one factor } 1 - h_{ii} \text{)}
+> \\ &\quad \text{(divide top and bottom by } 1 - h_{ii} \text{)}
 > \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2}{1 - h_{ii}} \cdot \frac{h_{ii}}{p}
-> \\ &\quad \text{(cancel } \hat{\sigma}^2 \text{)}
+> \\ &\quad \text{(} \hat{\sigma}^2/\hat{\sigma}^2 = 1 \text{)}
 > \\ &= \frac{({\hat{\varepsilon}'{}}_i)^2}{p} \cdot \frac{h_{ii}}{1 - h_{ii}}
 > \\ &\quad \text{(swap the denominators)}
 > \end{aligned}

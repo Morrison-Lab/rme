@@ -490,10 +490,10 @@ text-align: center;
 &amp;{{\Pr\mathopen{}\left(\text{subject } (i) \text{ fails} \mid\text{1 failure at } t_i,\ {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}\right)\mathclose{}}}
 \\
 &amp;\quad \approx \frac{{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}}{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(t_i\right)\mathclose{}}\,\Delta t}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(share of the total)}
+\\ &amp;\qquad \text{(share of the total)}
 \\
 &amp;\quad = \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{\sum_{k \in {\mathcal{R}\mathopen{}\left(t_i\right)\mathclose{}}} {{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right)\mathclose{}}}}}} % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(divide by the shared factor)}
+\\ &amp;\qquad \text{(divide by the shared factor)}
 \end{aligned}
 \tag{2}\]</span></span></p>
 <aside class="notes"><p>Because the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> cancels, this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> depends only on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>. <a href="#/lem-ph-which-subject" class="quarto-xref">Lemma&nbsp;8</a> proves the approximation. The last <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction" class="cross-site-xref">fraction</a> is the <a href="#/def-ph-partial-lik-contribution">contribution</a> of the time <span class="math inline">\(t_i\)</span> to the <a href="#/def-ph-partial-lik">partial likelihood</a>, which multiplies these <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> across the <span class="math inline">\(K\)</span> <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> times.</p>
@@ -789,10 +789,10 @@ q_j(\tau) \approx q^*_j(\tau)
 \begin{aligned}
 {{\mathbb{h}}\mathopen{}\left(\tau \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
 &amp;= \lim_{\Delta t \to 0} \frac{{{\Pr\mathopen{}\left(T_j \in [\tau,\, \tau + \Delta t) \mid T_j \ge \tau\right)\mathclose{}}}}{\Delta t}
-&amp;&amp; \text{(hazard as a limit)}
+\\ &amp;\quad \text{(hazard as a limit)}
 \\
 &amp;= \lim_{\Delta t \to 0} \frac{q_j(\tau)}{\Delta t}
-&amp;&amp; \text{(non-informative censoring)}
+\\ &amp;\quad \text{(non-informative censoring)}
 \end{aligned}
 \tag{13}\]</span></span></p>
 <p>So for a small width <span class="math inline">\(\Delta t\)</span>:</p>
@@ -925,16 +925,16 @@ Figure&nbsp;2: <a href="../chapters/nonparametric-survival-analysis.html#def-int
 \begin{aligned}
 {\mathbb{S}\mathopen{}\left(1.5 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
 &amp;= {\mathopen{}\left(1 - q_j(0)\right)\mathclose{}} \cdot{\mathopen{}\left(1 - q_j(0.5)\right)\mathclose{}} \cdot{\mathopen{}\left(1 - q_j(1.0)\right)\mathclose{}}
-&amp;&amp; \text{(product over the intervals)}
+\\ &amp;\quad \text{(product over the intervals)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}} \cdot{\operatorname{exp}\mathopen{}\left\{-0.05\right\}\mathclose{}}
-&amp;&amp; \text{(substitute each factor)}
+\\ &amp;\quad \text{(substitute each factor)}
 \\
 &amp;= {\operatorname{exp}\mathopen{}\left\{-0.15\right\}\mathclose{}}
-&amp;&amp; \text{(add the exponents)}
+\\ &amp;\quad \text{(add the exponents)}
 \\
 &amp;\approx 0.8607
-&amp;&amp; \text{(arithmetic)}
+\\ &amp;\quad \text{(arithmetic)}
 \end{aligned}
 \tag{20}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of a constant hazard, <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-0.1\, t\right\}\mathclose{}}\)</span>, has the same value at <span class="math inline">\(t = 1.5\)</span>. In <a href="#/fig-surv-discretized" class="quarto-xref">Figure&nbsp;3</a>, the grid product stays on the curve.</p>
@@ -985,16 +985,16 @@ Figure&nbsp;3: <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn"
 \begin{aligned}
 \mathcal{L}_j
 &amp;= {\mathbb{f}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-&amp;&amp; \text{(likelihood with censoring)}
+\\ &amp;\quad \text{(likelihood with censoring)}
 \\
 &amp;= \mathopen{}\left[{{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right]\mathclose{}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-&amp;&amp; \text{(density as hazard times survival)}
+\\ &amp;\quad \text{(density as hazard times survival)}
 \\
 &amp;= {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{1 - D_j}
-&amp;&amp; \text{(power of a product)}
+\\ &amp;\quad \text{(power of a product)}
 \\
 &amp;= {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}
-&amp;&amp; \text{(add the exponents)}
+\\ &amp;\quad \text{(add the exponents)}
 \end{aligned}
 \tag{22}\]</span></span></p>
 <p>The second step uses the <a href="../chapters/intro-to-survival-analysis.html#thm-hazard-dens-surv">relationship between hazard, density, and survival</a>. The subjects are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-lik" class="cross-site-xref">likelihood</a> is the product of these factors:</p>
@@ -1688,16 +1688,16 @@ Figure&nbsp;5: <a href="#/def-breslow-baseline-cuhaz-est">Breslow estimate</a> o
 \begin{aligned}
 {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, {{\mathbb{h}}_0}\right)\mathclose{}}
 &amp;= \prod_{j=1}^{n} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {{\mathbb{S}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}
-&amp;&amp; \text{(censored-data likelihood)}
+\\ &amp;\quad \text{(censored-data likelihood)}
 \\
 &amp;= \prod_{j=1}^{n} {{\mathbb{h}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}^{D_j}\, {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(survival formula)}
+\\ &amp;\quad \text{(survival formula)}
 \\
 &amp;= \prod_{j=1}^{n} \mathopen{}\left[{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right]\mathclose{}^{D_j} {\operatorname{exp}\mathopen{}\left\{-{{\mathbb{H}}\mathopen{}\left(Y_j \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(split the hazard)}
+\\ &amp;\quad \text{(split the hazard)}
 \\
 &amp;= \prod_{j=1}^{n} \mathopen{}\left[{{\color{teal}{{{{\mathbb{h}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right]\mathclose{}^{D_j} {\operatorname{exp}\mathopen{}\left\{-{{\color{teal}{{{{\mathbb{H}}_0}\mathopen{}\left(Y_j\right)\mathclose{}}}}}\,{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_j\right)\mathclose{}}}}}\right\}\mathclose{}}
-&amp;&amp; \text{(split } {\mathbb{H}}\text{)}
+\\ &amp;\quad \text{(split } {\mathbb{H}}\text{)}
 \end{aligned}
 \tag{62}\]</span></span></p>
 <p>The second step uses the <a href="../chapters/intro-to-survival-analysis.html#cor-surv-int-haz">survival function in terms of the cumulative hazard</a>. The third step uses the <a href="../chapters/proportional-hazards-models.html#thm-ph-haz-decomp">proportional hazards decomposition</a>, and the last uses the <a href="../chapters/proportional-hazards-models.html#thm-ph-cuhaz">cumulative hazard factorization</a>.</p>
@@ -2034,19 +2034,19 @@ Figure&nbsp;7: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 \begin{aligned}
 {\mathcal{L}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}, \hat{{\mathbb{h}}}_{01}, \dots, \hat{{\mathbb{h}}}_{0K}\right)\mathclose{}}
 &amp;= \prod_{i=1}^{K} {{\color{teal}{\hat{{\mathbb{h}}}_{0i}}}}\;{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}\;{\operatorname{exp}\mathopen{}\left\{-{{\color{teal}{\hat{{\mathbb{h}}}_{0i}}}}\,{{\color{red}{S_i}}}\right\}\mathclose{}}  % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(product over times)}
+\\ &amp;\quad \text{(product over times)}
 \\
 &amp;= \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\;{\operatorname{exp}\mathopen{}\left\{-\frac{{{\color{red}{S_i}}}}{{{\color{red}{S_i}}}}\right\}\mathclose{}}  % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(substitute } 1/S_i \text{)}
+\\ &amp;\quad \text{(substitute } 1/S_i \text{)}
 \\
 &amp;= \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}\;\text{e}^{-1}  % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(simplify)}
+\\ &amp;\quad \text{(simplify)}
 \\
 &amp;= \text{e}^{-K} \prod_{i=1}^{K} \frac{{{\color{red}{{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{(i)}\right)\mathclose{}}}}}}{{{\color{red}{S_i}}}}  % &lt;!-- check-index-parens: allow: (i) marks the subject who fails at t_i, as in def-ph-partial-lik-contribution --&gt;
-&amp;&amp; \text{(collect the constants)}
+\\ &amp;\quad \text{(collect the constants)}
 \\
 &amp;= \text{e}^{-K}\,\mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}})
-&amp;&amp; \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
+\\ &amp;\quad \text{(definition of } \mathcal{L}^*(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) \text{)}
 \end{aligned}
 \tag{86}\]</span></span></p>
 </div>

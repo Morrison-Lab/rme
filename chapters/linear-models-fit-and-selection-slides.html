@@ -1136,10 +1136,10 @@ D
 \\ &amp;\quad \text{(substitute)}
 \\
 &amp;= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\sigma^2} - \frac{\operatorname{RSS}_{\mathrm{sat}}}{2\sigma^2}\right)\mathclose{}
-\\ &amp;\quad \text{(cancel the logs)}
+\\ &amp;\quad \text{(subtract the equal logarithms)}
 \\
 &amp;= \frac{\operatorname{RSS}- \operatorname{RSS}_{\mathrm{sat}}}{\sigma^2}
-\\ &amp;\quad \text{(cancel the 2s)}
+\\ &amp;\quad \text{(} 2 / 2 = 1 \text{)}
 \end{aligned}
 \tag{14}\]</span></span></p>
 <p><strong>Saturated model:</strong> the <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> are the pattern <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">means</a> <span class="math inline">\(2\)</span>, <span class="math inline">\(6\)</span>, and <span class="math inline">\(7\)</span>:</p>
@@ -1463,7 +1463,7 @@ D
 \\ &amp;\quad \text{(distribute the minus sign)}
 \\
 &amp;= 2\mathopen{}\left(\frac{\operatorname{RSS}}{2\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{2\hat{\sigma}^2}\right)\mathclose{}
-\\ &amp;\quad \text{(cancel the logarithms)}
+\\ &amp;\quad \text{(subtract the equal logarithms)}
 \\
 &amp;= \frac{\operatorname{RSS}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
 \\ &amp;\quad \text{(distribute the 2)}
@@ -1585,13 +1585,13 @@ D_1 - D_2 = \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
 \begin{aligned}
 D_1 - D_2
 &amp;= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2} - \frac{\operatorname{RSS}_2 - \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-&amp;&amp; \text{(deviance of each model)}
+\\ &amp;\quad \text{(deviance of each model)}
 \\
 &amp;= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_{\text{sat}} - \operatorname{RSS}_2 + \operatorname{RSS}_{\text{sat}}}{\hat{\sigma}^2}
-&amp;&amp; \text{(combine the fractions)}
+\\ &amp;\quad \text{(combine the fractions)}
 \\
 &amp;= \frac{\operatorname{RSS}_1 - \operatorname{RSS}_2}{\hat{\sigma}^2}
-&amp;&amp; \text{(cancel } \operatorname{RSS}_{\text{sat}} \text{)}
+\\ &amp;\quad \text{(} {-\operatorname{RSS}_{\text{sat}}} + \operatorname{RSS}_{\text{sat}} = 0 \text{)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 </div>
@@ -1941,7 +1941,7 @@ D - 2\ell_{\mathrm{sat}}
 \\ &amp;= 2\ell_{\mathrm{sat}}- 2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} - 2\ell_{\mathrm{sat}}
 &amp;&amp; \text{(distribute the 2)}
 \\ &amp;= -2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-&amp;&amp; \text{(cancel } 2\ell_{\mathrm{sat}}\text{)}
+&amp;&amp; \text{(} 2\ell_{\mathrm{sat}}- 2\ell_{\mathrm{sat}}= 0 \text{)}
 \end{aligned}
 \tag{43}\]</span></span></p>
 <p><a href="#/thm-ungrouped-binary-deviance" class="quarto-xref">Theorem&nbsp;3</a> says that <span class="math inline">\(-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\)</span> is the <a href="#/def-deviance">deviance</a> against the <a href="#/def-subject-specific-saturated-model">subject-specific saturated model</a>.</p>
@@ -2221,13 +2221,13 @@ Figure&nbsp;11: DAG for the salmonellosis and weather example. Each cause is dra
 \begin{aligned}
 \operatorname{RSS}_2
 &amp;\le \operatorname{RSS}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}
-&amp;&amp; \text{(a minimum is no greater than any other value)}
+\\ &amp;\quad \text{(a minimum is no greater than any other value)}
 \\
 &amp;= \sum_{i=1}^n{\mathopen{}\left(y_{i}- {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}_1\right)\mathclose{}}^{2}
-&amp;&amp; \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \text{)}
+\\ &amp;\quad \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \text{)}
 \\
 &amp;= \operatorname{RSS}_1
-&amp;&amp; \text{(definition of the RSS)}
+\\ &amp;\quad \text{(definition of the RSS)}
 \end{aligned}
 \tag{46}\]</span></span></p>
 </div>
@@ -2940,8 +2940,8 @@ Z_1, \ldots, Z_{n} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\lef
 &amp;= \sigma\mathbf{U} \cdot \frac{1}{\sigma} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Z}}\vphantom{Z}}\text{)}
 \\
-&amp;= \mathbf{U} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} % &lt;!-- check-macro-expansions: allow: this step only cancels the scalar --&gt;
-&amp;&amp; \text{(cancel } \sigma\text{)}
+&amp;= \mathbf{U} {\mathbf{U}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} % &lt;!-- check-macro-expansions: allow: this step only simplifies the scalar --&gt;
+&amp;&amp; \text{(} \sigma\cdot 1 / \sigma= 1 \text{)}
 \\
 &amp;= \mathbf{I}_{n\times n}\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 &amp;&amp; \text{(} \mathbf{U} \text{ is orthogonal)}
@@ -2995,7 +2995,7 @@ Z_1, \ldots, Z_{n} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\lef
 \\ &amp;\quad \text{(move } \sigma\text{ out of the squared length)}
 \\
 &amp;= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathbf{U}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
-\\ &amp;\quad \text{(cancel } \sigma^2\text{)}
+\\ &amp;\quad \text{(} \sigma^2/\sigma^2= 1 \text{)}
 \\
 &amp;= (2\pi\sigma^2)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}} \cdot \sigma^{n}
 \\ &amp;\quad \text{(orthogonal matrices preserve length)}
@@ -3004,7 +3004,7 @@ Z_1, \ldots, Z_{n} \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\lef
 \\ &amp;\quad \text{(split the power)}
 \\
 &amp;= (2\pi)^{-n/2} {\operatorname{exp}\mathopen{}\left\{-\frac{{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right\rVert\mathclose{}}^2}{2}\right\}\mathclose{}}
-\\ &amp;\quad \text{(cancel } \sigma^{n} \text{)}
+\\ &amp;\quad \text{(} \sigma^{-n} \cdot \sigma^{n} = 1 \text{)}
 \\
 &amp;= \prod_{j=1}^{n} (2\pi)^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\frac{z_j^2}{2}\right\}\mathclose{}}
 \\ &amp;\quad \text{(split the sum of squares into factors)}
@@ -3088,14 +3088,14 @@ Figure&nbsp;17: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chap
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}
 &amp;= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-&amp;&amp; \text{(project onto the column space)}
+\\ &amp;\quad \text{(project onto the column space)}
 \\
 &amp;= \sum_{j=1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
 - \sum_{j=1}^{r} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-&amp;&amp; \text{(coordinates of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{ in the basis)}
+\\ &amp;\quad \text{(coordinates of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}\text{ in the basis)}
 \\
 &amp;= \sum_{j=r+1}^{n} (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j
-&amp;&amp; \text{(cancel the first } r \text{ terms)}
+\\ &amp;\quad \text{(subtract the first } r \text{ terms)}
 \end{aligned}
 \tag{64}\]</span></span></p>
 <p><em>The coordinates.</em> Take any <span class="math inline">\(j\)</span> greater than <span class="math inline">\(r\)</span>. Since <span class="math inline">\(r\)</span> is at least <span class="math inline">\(p_1\)</span>, the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors" class="cross-site-xref">orthogonal</a> to each of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{p_1}\)</span>, and so to every vector in the <a href="https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space" class="cross-site-xref">column space</a> of <span class="math inline">\(\mathbf{X}_0\)</span>, including <span class="math inline">\(\mathbf{X}_0\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
@@ -3123,25 +3123,25 @@ Figure&nbsp;17: 1,000 simulated <a href="https://morrison-lab.github.io/mcs/chap
 \begin{aligned}
 \operatorname{RSS}
 &amp;= {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}- \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}}\right\rVert\mathclose{}}^2
-&amp;&amp; \text{(definition of } \operatorname{RSS}\text{)}
+\\ &amp;\quad \text{(definition of } \operatorname{RSS}\text{)}
 \\
 &amp;= {\mathopen{}\left\lVert\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right\rVert\mathclose{}}^2
-&amp;&amp; \text{(substitute the previous two results)}
+\\ &amp;\quad \text{(substitute the previous two results)}
 \\
 &amp;= \mathopen{}\left(\sum_{i=r+1}^{n} \sigma Z_i \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i\right)\mathclose{} \cdot \mathopen{}\left(\sum_{j=r+1}^{n} \sigma Z_j \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a dot product of two sums, not a power --&gt;
-&amp;&amp; \text{(squared length as a dot product)}
+\\ &amp;\quad \text{(squared length as a dot product)}
 \\
 &amp;= \sum_{i=r+1}^{n} \sum_{j=r+1}^{n} \sigma^2Z_i Z_j \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
-&amp;&amp; \text{(distribute)}
+\\ &amp;\quad \text{(distribute)}
 \\
 &amp;= \sum_{j=r+1}^{n} \sigma^2Z_j^2 \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
-&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 0 \text{ when } i \ne j \text{)}
+\\ &amp;\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 0 \text{ when } i \ne j \text{)}
 \\
 &amp;= \sum_{j=r+1}^{n} \sigma^2Z_j^2
-&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 1 \text{)}
+\\ &amp;\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j = 1 \text{)}
 \\
 &amp;= \sigma^2\sum_{j=r+1}^{n} Z_j^2
-&amp;&amp; \text{(factor out } \sigma^2\text{)}
+\\ &amp;\quad \text{(factor out } \sigma^2\text{)}
 \end{aligned}
 \tag{66}\]</span></span></p>
 </div>
@@ -3233,16 +3233,16 @@ F \ \sim \ F_{q,\; n- p_2}
 \begin{aligned}
 V_1
 &amp;= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\sigma^2}
-&amp;&amp; \text{(definition of } V_1 \text{)}
+\\ &amp;\quad \text{(definition of } V_1 \text{)}
 \\
 &amp;= \frac{1}{\sigma^2}\mathopen{}\left(\sigma^2\sum_{j=p_1+1}^{n} Z_j^2 - \sigma^2\sum_{j=p_2+1}^{n} Z_j^2\right)\mathclose{}
-&amp;&amp; \text{(substitute both sums of squares)}
+\\ &amp;\quad \text{(substitute both sums of squares)}
 \\
 &amp;= \sum_{j=p_1+1}^{n} Z_j^2 - \sum_{j=p_2+1}^{n} Z_j^2
-&amp;&amp; \text{(cancel } \sigma^2\text{)}
+\\ &amp;\quad \text{(distribute } 1 / \sigma^2\text{ over the difference)}
 \\
 &amp;= \sum_{j=p_1+1}^{p_2} Z_j^2
-&amp;&amp; \text{(cancel the terms with } j &gt; p_2 \text{)}
+\\ &amp;\quad \text{(subtract the terms with } j &gt; p_2 \text{)}
 \end{aligned}
 \tag{68}\]</span></span></p>
 <p><span id="eq-F-denominator-chisq"><span class="math display">\[
@@ -3255,7 +3255,7 @@ V_2
 &amp;&amp; \text{(substitute the sum of squares)}
 \\
 &amp;= \sum_{j=p_2+1}^{n} Z_j^2
-&amp;&amp; \text{(cancel } \sigma^2\text{)}
+&amp;&amp; \text{(} 1 / \sigma^2\cdot \sigma^2= 1 \text{)}
 \end{aligned}
 \tag{69}\]</span></span></p>
 <p>By <a href="#/lem-rotated-errors" class="quarto-xref">Lemma&nbsp;1</a>, the <span class="math inline">\(Z_j\)</span> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal" class="cross-site-xref">standard Gaussian</a> variables. So each of these <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> has a <a href="https://morrison-lab.github.io/sds/inference.html#thm-chi-square-sum-squares" class="cross-site-xref">chi-square distribution</a>, with as many <a href="https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist" class="cross-site-xref">degrees of freedom</a> as it has terms: <span class="math inline">\(p_2 - p_1 = q\)</span> for <span class="math inline">\(V_1\)</span>, and <span class="math inline">\(n- p_2\)</span> for <span class="math inline">\(V_2\)</span>. No <span class="math inline">\(Z_j\)</span> appears in both sums, so <span class="math inline">\(V_1\)</span> and <span class="math inline">\(V_2\)</span> are <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> of separate groups of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent variables</a>, and such functions are <a href="https://morrison-lab.github.io/pds/independence.html#thm-indpt-groups" class="cross-site-xref">independent</a>, also <a href="https://morrison-lab.github.io/pds/independence.html#rem-indpt-groups" class="cross-site-xref">for continuous variables</a>.</p>
@@ -3270,7 +3270,7 @@ F
 &amp;&amp; \text{(definitions of } V_1 \text{ and } V_2 \text{)}
 \\
 &amp;= \frac{V_1/q}{V_2/(n- p_2)}
-&amp;&amp; \text{(cancel } \sigma^2\text{)}
+&amp;&amp; \text{(divide top and bottom by } \sigma^2\text{)}
 \end{aligned}
 \tag{70}\]</span></span></p>
 <p>This <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> is a <a href="https://morrison-lab.github.io/sds/inference.html#thm-f-ratio" class="cross-site-xref">ratio of independent chi-square variables, each divided by its degrees of freedom</a>, so it has the <a href="https://morrison-lab.github.io/sds/inference.html#def-f-dist" class="cross-site-xref">F-distribution</a> with <span class="math inline">\(q\)</span> and <span class="math inline">\(n- p_2\)</span> degrees of freedom.</p>
@@ -3469,16 +3469,16 @@ F
 \begin{aligned}
 1 + \frac{q}{n- p_2} F
 &amp;= 1 + \frac{q}{n- p_2} \cdot\frac{(\operatorname{RSS}_0 - \operatorname{RSS}_1)/q}{\operatorname{RSS}_1/(n- p_2)}
-&amp;&amp; \text{(definition of } F \text{)}
+\\ &amp;\quad \text{(definition of } F \text{)}
 \\
 &amp;= 1 + \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
-&amp;&amp; \text{(cancel } q \text{ and } n- p_2 \text{)}
+\\ &amp;\quad \text{(divide out } q \text{ and } n- p_2 \text{)}
 \\
 &amp;= \frac{\operatorname{RSS}_1 + \operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
-&amp;&amp; \text{(add the fractions)}
+\\ &amp;\quad \text{(add the fractions)}
 \\
 &amp;= \frac{\operatorname{RSS}_0}{\operatorname{RSS}_1}
-&amp;&amp; \text{(subtract)}
+\\ &amp;\quad \text{(subtract)}
 \end{aligned}
 \tag{82}\]</span></span></p>
 <p>Substitute this <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> into <a href="#/eq-gaussian-LRT" class="quarto-xref">Equation&nbsp;80</a>:</p>
@@ -3933,7 +3933,7 @@ Table&nbsp;11: <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-l
 \\
 &amp;= \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j}^{\top} {\mathbf{A}^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\right)\mathclose{}
 \mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(} \mathbf{A}{\mathbf{A}^{-1}} \text{ is the identity matrix)}
 \\
 &amp;= v_j \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
 &amp;&amp; \text{(definition of } v_j\text{)}

@@ -16,7 +16,7 @@ Estimating causal effects from regression models
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -600,12 +600,12 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > *Proof*. $$\begin{aligned}
 > \operatorname{ATE}
 > &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}}
-> && \text{(definition of ATE)} \\
+> \\ &\quad \text{(definition of ATE)} \\
 > &= {\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \cdot {{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 1\right]\mathclose{}}}
 > \\&\quad + {\mathbb{P}\mathopen{}\left(A= 0\right)\mathclose{}} \cdot {{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 0\right]\mathclose{}}}
-> && \text{(law of total expectation over } A\text{)} \\
+> \\ &\quad \text{(law of total expectation over } A\text{)} \\
 > &= {\mathbb{P}\mathopen{}\left(A= 1\right)\mathclose{}} \cdot \operatorname{ATT}+ {\mathbb{P}\mathopen{}\left(A= 0\right)\mathclose{}} \cdot \operatorname{ATU}
-> && \text{(definitions of ATT and ATU)}
+> \\ &\quad \text{(definitions of ATT and ATU)}
 > \end{aligned}
 > \tag{1.15}$$
 
@@ -698,22 +698,22 @@ Since [individual causal effects](#def-individual-causal-effect) are not [identi
 > *Proof*. For the [ATT](#def-att): $$\begin{aligned}
 > \operatorname{ATT}
 > &\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 1\right]\mathclose{}}}
-> && \text{(definition of ATT)} \\
+> \\ &\quad \text{(definition of ATT)} \\
 > &= {\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}}
-> && \text{(} A\perp\!\!\!\perp(Y(0), Y(1)) \text{, so } A\perp\!\!\!\perp Y(1) - Y(0) \text{)} \\
+> \\ &\quad \text{(} A\perp\!\!\!\perp(Y(0), Y(1)) \text{, so } A\perp\!\!\!\perp Y(1) - Y(0) \text{)} \\
 > &= \operatorname{ATE}
-> && \text{(definition of ATE)}
+> \\ &\quad \text{(definition of ATE)}
 > \end{aligned}
 > \tag{1.17}$$
 >
 > For the [ATU](#def-atu): $$\begin{aligned}
 > \operatorname{ATU}
 > &\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[Y(1) - Y(0) \mid A= 0\right]\mathclose{}}}
-> && \text{(definition of ATU)} \\
+> \\ &\quad \text{(definition of ATU)} \\
 > &= {\mathbb{E}\mathopen{}\left[Y(1) - Y(0)\right]\mathclose{}}
-> && \text{(} A\perp\!\!\!\perp(Y(0), Y(1)) \text{, so } A\perp\!\!\!\perp Y(1) - Y(0) \text{)} \\
+> \\ &\quad \text{(} A\perp\!\!\!\perp(Y(0), Y(1)) \text{, so } A\perp\!\!\!\perp Y(1) - Y(0) \text{)} \\
 > &= \operatorname{ATE}
-> && \text{(definition of ATE)}
+> \\ &\quad \text{(definition of ATE)}
 > \end{aligned}
 > \tag{1.18}$$
 
@@ -987,14 +987,20 @@ Counterparts in the lab’s other notes: [confounding in win](https://morrison-l
 > &= \frac{15}{600}
 > && \text{(add)} \\
 > &= 0.025
-> && \text{(divide)} \\
+> && \text{(divide)}
+> \end{aligned}
+> \tag{1.23}$$
+>
+> So the crude risk difference is:
+>
+> $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y= 1 \mid A= 1\right)\mathclose{}}} - {{\Pr\mathopen{}\left(Y= 1 \mid A= 0\right)\mathclose{}}}
 > &= 0.055 - 0.025
 > && \text{(substitute)} \\
 > &= 0.03
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{1.23}$$
+> \tag{1.24}$$
 >
 > The crude risk difference of $0.03$ suggests that coffee is harmful, even though coffee has no effect in this cohort. Coffee changes nobody’s [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) here, so the crude [risks](../chapters/binary-outcome-associations.llms.md#def-risk-epi) are also the [mean potential outcomes](../chapters/odds-ratio-alternatives.llms.md#def-potential-mean) under no coffee in each group: ${{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 1\right]\mathclose{}}} = 0.055$ and ${{\mathbb{E}\mathopen{}\left[Y(0) \mid A= 0\right]\mathclose{}}} = 0.025$. So $A\not\perp\!\!\!\perp Y(0)$, which is the dependence described in [Remark 1.6](#rem-confounding-potential-outcomes). Smoking $L$ is a [confounder](#def-confounder): it is a common cause of $A$ and $Y$.
 >
@@ -1054,34 +1060,34 @@ Three key assumptions are required to identify causal effects from observed data
 > *Proof*. If $A_i = 1$, then: $$\begin{aligned}
 > A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)
 > &= 1 \cdot Y_i(1) + (1 - 1) \cdot Y_i(0)
-> && \text{(substitute } A_i = 1 \text{)} \\
+> \\ &\quad \text{(substitute } A_i = 1 \text{)} \\
 > &= 1 \cdot Y_i(1) + 0 \cdot Y_i(0)
-> && \text{(subtract)} \\
+> \\ &\quad \text{(subtract)} \\
 > &= Y_i(1) + 0
-> && \text{(multiply)} \\
+> \\ &\quad \text{(multiply)} \\
 > &= Y_i(1)
-> && \text{(add zero)} \\
+> \\ &\quad \text{(add zero)} \\
 > &= Y_i(A_i)
-> && \text{(} A_i = 1 \text{)} \\
+> \\ &\quad \text{(} A_i = 1 \text{)} \\
 > &= Y_i
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \end{aligned}
 > \tag{2.3}$$
 >
 > If $A_i = 0$, then: $$\begin{aligned}
 > A_i \cdot Y_i(1) + (1 - A_i) \cdot Y_i(0)
 > &= 0 \cdot Y_i(1) + (1 - 0) \cdot Y_i(0)
-> && \text{(substitute } A_i = 0 \text{)} \\
+> \\ &\quad \text{(substitute } A_i = 0 \text{)} \\
 > &= 0 \cdot Y_i(1) + 1 \cdot Y_i(0)
-> && \text{(subtract)} \\
+> \\ &\quad \text{(subtract)} \\
 > &= 0 + Y_i(0)
-> && \text{(multiply)} \\
+> \\ &\quad \text{(multiply)} \\
 > &= Y_i(0)
-> && \text{(add zero)} \\
+> \\ &\quad \text{(add zero)} \\
 > &= Y_i(A_i)
-> && \text{(} A_i = 0 \text{)} \\
+> \\ &\quad \text{(} A_i = 0 \text{)} \\
 > &= Y_i
-> && \text{(consistency)}
+> \\ &\quad \text{(consistency)}
 > \end{aligned}
 > \tag{2.4}$$
 
@@ -1442,9 +1448,9 @@ As a result, in a perfectly randomized trial, the observed group means identify 
 > $$\begin{aligned}
 > \operatorname{ATE}
 > &= {\mathbb{E}\mathopen{}\left[Y(1)\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[Y(0)\right]\mathclose{}}
-> && \text{(definition of ATE)} \\
+> \\ &\quad \text{(definition of ATE)} \\
 > &= {{\mathbb{E}\mathopen{}\left[Y \mid A= 1\right]\mathclose{}}} - {{\mathbb{E}\mathopen{}\left[Y \mid A= 0\right]\mathclose{}}}
-> && \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
+> \\ &\quad \text{(apply the first result with } a = 1 \text{ and } a = 0 \text{)}
 > \end{aligned}
 > \tag{3.5}$$
 
@@ -3396,11 +3402,11 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(A= 1 \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
 > &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}, e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}} \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
-> && \text{(law of iterated expectations)} \\
+> \\ &\quad \text{(law of iterated expectations)} \\
 > &= {{\mathbb{E}\mathopen{}\left[e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}) \mid e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
-> && \text{(substitute the first result)} \\
+> \\ &\quad \text{(substitute the first result)} \\
 > &= e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})
-> && \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
+> \\ &\quad \text{($e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is known, given itself)}
 > \end{aligned}
 > \tag{6.6}$$
 >
@@ -3417,7 +3423,8 @@ Regression adjustment treats the recorded values of the exposure, the [outcome](
 > *Proof*. As in the proof of [Theorem 6.1](#thm-ps-balances), it is enough to compare two [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of treatment. Given the [potential outcomes](#def-potential-outcomes) and the score:
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
+> &{{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right)\mathclose{}}}
+> \\
 > &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid Y(0), Y(1), \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}
 > \\ &\quad \text{(law of iterated expectations; $e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})$ is a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}$)} \\
 > &= {{\mathbb{E}\mathopen{}\left[{{\Pr\mathopen{}\left(A= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}}\right)\mathclose{}}} \mid Y(0), Y(1), e(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{L}}\vphantom{L}})\right]\mathclose{}}}

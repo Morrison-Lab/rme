@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -4863,16 +4863,16 @@ An alternative approach directly models the [cumulative incidence function](#def
 > $$\begin{aligned}
 > \int_0^t {{{{\mathbb{h}}_{k}^{*}}}\mathopen{}\left(u\right)\mathclose{}} \, du
 > &= -\int_0^t \frac{d }{d u} {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(u\right)\mathclose{}}\right\}\mathclose{}} \, du
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(0\right)\mathclose{}}\right\}\mathclose{}}\right]\mathclose{}
-> && \text{(fundamental theorem)}
+> \\ &\quad \text{(fundamental theorem)}
 > \\
 > &= -\mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}}\right]\mathclose{}
-> && ({{\mathbb{F}_{k}}\mathopen{}\left(0\right)\mathclose{}} = 0)
+> \\ &\quad \text{(} {{\mathbb{F}_{k}}\mathopen{}\left(0\right)\mathclose{}} = 0 \text{)}
 > \\
 > &= -{\operatorname{log}\mathopen{}\left\{1 - {{\mathbb{F}_{k}}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
-> && ({\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0)
+> \\ &\quad \text{(} {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.23}$$
 >

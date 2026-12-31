@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -546,16 +546,19 @@ coef(bw_lm1)
 > & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 > \\
 > &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
+> \\
+> &= \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= \hat{\beta}_M
-> && \text{(cancel)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= 163.039303
-> && \text{(estimate)}
+> \\ &\quad \text{(estimate)}
 > \end{aligned}
 > \tag{2.7}$$
 
@@ -621,7 +624,7 @@ $${{\mathbb{E}\mathopen{}\left[Y \mid M=m, A=a\right]\mathclose{}}} = \mu(m,a) =
 > \\ &\quad \text{(substitute into the model)}
 > \\
 > &= {{\color{red}{\beta_A}}} \cdot (a+1) - {{\color{red}{\beta_A}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \cdot m \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= {{\color{red}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out } \beta_A \text{)}
@@ -699,7 +702,7 @@ Exchangeability and consistency have not been assessed; so we are not discussing
 > \\ &\quad \text{(substitute both means)}
 > \\
 > &= {{\color{red}{\beta_M}}}
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_A \cdot a \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{2.17}$$
 >
@@ -891,16 +894,16 @@ To learn what this model is assuming, let’s plug in a few values.
 > & {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 > \\
 > &= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36 + \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-> && \text{(regroup)}
+> \\ &\quad \text{(regroup)}
 > \\
 > &= \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= 209.973563
-> && \text{(estimates)}
+> \\ &\quad \text{(estimates)}
 > \end{aligned}
 > \tag{2.24}$$
 
@@ -960,7 +963,7 @@ That’s how the lines in the graph ended up non-parallel.
 > && \text{(substitute both means)}
 > \\
 > &= {{\color{red}{\beta_M}}}
-> && \text{(cancel } \beta_0 \text{)}
+> && \text{(} \beta_0 - \beta_0 = 0 \text{)}
 > \end{aligned}
 > \tag{2.27}$$
 
@@ -1021,7 +1024,7 @@ That’s how the lines in the graph ended up non-parallel.
 > && \text{(substitute both slopes)}
 > \\
 > &= {{\color{red}{\beta_{AM}}}}
-> && \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+> && \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.30}$$
 >
@@ -1035,7 +1038,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(substitute into the model)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot (a+1) - {{\color{red}{\beta_{AM}}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{ and } \beta_M \text{)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{} + {{\color{red}{\beta_{AM}}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out each coefficient)}
@@ -1058,7 +1061,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(drop the zeros)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a
-> \\ &\quad \text{(cancel } \beta_0 \text{)}
+> \\ &\quad \text{(} \beta_0 - \beta_0 = 0 \text{)}
 > \\
 > &= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 > \\ &\quad \text{(factor out } {{\color{teal}{\beta_A}}} \text{)}
@@ -1078,7 +1081,7 @@ That’s how the lines in the graph ended up non-parallel.
 > \\ &\quad \text{(substitute both differences)}
 > \\
 > &= {{\color{red}{\beta_{AM}}}}
-> \\ &\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+> \\ &\quad \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 > \end{aligned}
 > \tag{2.33}$$
 >
@@ -1161,11 +1164,11 @@ That’s how the lines in the graph ended up non-parallel.
 > $$\begin{aligned}
 > \eta(1,a) - \eta(0,a)
 > &= \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + \beta_A a\right)\mathclose{}
-> && \text{(the model)}
+> \\ &\quad \text{(the model)}
 > \\ &= \mathopen{}\left(\beta_0 + \beta_M + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\ &= \beta_M
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{2.37}$$
 >
@@ -2026,11 +2029,11 @@ In [Figure 2.9](#fig-hers-dm-numeric), the line passes above the [sample means]
 > \\ &\quad = \beta_{0} + \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{0} - \beta_{x} k
 > && \text{(distribute the minus sign)}
 > \\ &\quad = \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{x} k
-> && \text{(cancel the intercept term)}
+> && \text{(} \beta_{0} - \beta_{0} = 0 \text{)}
 > \\ &\quad = \beta_{x} k + \beta_{x} - \beta_{x} k
 > && \text{(distribute the slope)}
 > \\ &\quad = \beta_{x}
-> && \text{(cancel)}
+> && \text{(} \beta_{x} k - \beta_{x} k = 0 \text{)}
 > \end{aligned}
 > \tag{2.54}$$
 >
@@ -2558,14 +2561,14 @@ The solution to [Exercise 2.11](#exr-interaction-coef) reads the [interaction c
 > &= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 1 + \beta_{AM} (a \cdot 1)\right)\mathclose{}
 > \\
 > &\quad - \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 0 + \beta_{AM} (a \cdot 0)\right)\mathclose{}
-> && \text{(the model)}
+> \\ &\quad \text{(the model)}
 > \\
 > &= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M + \beta_{AM} a\right)\mathclose{}
 > - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= \beta_M + \beta_{AM} a
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{3.3}$$
 >
@@ -2958,7 +2961,7 @@ Now, we apply the same procedure to [linear regression models](#def-lm-general-f
 > \\ &\quad \text{(chain rule)}
 > \\
 > &= -\frac{1}{\sigma^2} \frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \varepsilon_i
-> \\ &\quad \text{(cancel the 2s)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \\
 > &= -\frac{1}{\sigma^2} \mathopen{}\left(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{} \varepsilon_i % <!-- check-macro-expansions: allow: a negated term, not a deviation -->
 > \\ &\quad \text{(gradient of the error)}
@@ -3704,13 +3707,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_0}
 > &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> && \text{(first term is free of } \beta_0 \text{)}
+> \\ &\quad \text{(first term is free of } \beta_0 \text{)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
-> && \text{(chain rule)}
+> \\ &\quad \text{(chain rule)}
+> \\
+> &= \frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)
+> \\ &\quad \text{(multiply the two minus signs)}
 > \\
 > &= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(cancel the 2 and the signs)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \end{aligned}
 > \tag{4.45}$$
 >
@@ -3736,13 +3742,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 > $$\begin{aligned}
 > \frac{\partial \ell}{\partial \beta_1}
 > &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-> && \text{(first term is free of } \beta_1 \text{)}
+> \\ &\quad \text{(first term is free of } \beta_1 \text{)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
-> && \text{(chain rule)}
+> \\ &\quad \text{(chain rule)}
+> \\
+> &= \frac{1}{2\sigma^2}\sum_{i=1}^n2x_i(y_i - \beta_0 - \beta_1 x_i)
+> \\ &\quad \text{(multiply the two minus signs)}
 > \\
 > &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(cancel the 2 and the signs)}
+> \\ &\quad \text{(} 2 / 2 = 1 \text{)}
 > \end{aligned}
 > \tag{4.47}$$
 >
@@ -3750,16 +3759,16 @@ However, this label is a misnomer: see note in [`?stats::sigma`](https://rdrr.io
 >
 > $$\begin{aligned}
 > 0 &= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(score equation)}
+> \\ &\quad \text{(score equation)}
 > \\
 > 0 &= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-> && \text{(multiply by } \sigma^2\text{)}
+> \\ &\quad \text{(multiply by } \sigma^2\text{)}
 > \\
 > 0 &= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
-> && \text{(distribute and split the sum)}
+> \\ &\quad \text{(distribute and split the sum)}
 > \\
 > \sum_{i=1}^nx_i y_i &= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
-> && \text{(rearrange)}
+> \\ &\quad \text{(rearrange)}
 > \end{aligned}
 > \tag{4.48}$$
 >

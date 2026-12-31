@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -651,16 +651,16 @@ For a [binary outcome](https://morrison-lab.github.io/sds/data.html#def-binary-v
 > $$\begin{aligned}
 > \mu_{a}
 > &= {\mathbb{E}\mathopen{}\left[Y^{a}\right]\mathclose{}}
-> && \text{(definition of the potential mean)}
+> \\ &\quad \text{(definition of the potential mean)}
 > \\
 > &= 1 \cdot \Pr(Y^{a} = 1) + 0 \cdot \Pr(Y^{a} = 0)
-> && \text{(expectation of a binary variable)}
+> \\ &\quad \text{(expectation of a binary variable)}
 > \\
 > &= \Pr(Y^{a} = 1)
-> && \text{(simplify)}
+> \\ &\quad \text{(simplify)}
 > \\
 > &= \pi_{a}
-> && \text{(definition of the causal marginal risk)}
+> \\ &\quad \text{(definition of the causal marginal risk)}
 > \end{aligned}
 > \tag{1.23}$$
 >
@@ -788,23 +788,23 @@ We can now place the observed and causal marginal risks side by side:
 > $$\begin{aligned}
 > \text{observed: } \quad {\pi\mathopen{}\left(a\right)\mathclose{}}
 > &= {{\Pr\mathopen{}\left(Y= 1 \mid{{\color{red}{A= a}}}\right)\mathclose{}}}
-> && \text{(definition)}
+> \\ &\quad \text{(definition)}
 > \\
 > &= {{\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}} \mid{{\color{red}{A= a}}}\right]\mathclose{}}}
-> && \text{(observed marginal risk theorem)}
+> \\ &\quad \text{(observed marginal risk theorem)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{{\pi\mathopen{}\left(a, z\right)\mathclose{}}}}}\, {{\color{red}{{{\mathbb{p}\mathopen{}\left(z \mid a\right)\mathclose{}}}}}}\, dz
-> && \text{(expectation of a function of } Z \text{)}
+> \\ &\quad \text{(expectation of a function of } Z \text{)}
 > \\
 > \text{causal: } \quad \pi_{a}
 > &= {\Pr\mathopen{}\left({{\color{red}{Y^{a}}}} = 1\right)\mathclose{}}
-> && \text{(definition)}
+> \\ &\quad \text{(definition)}
 > \\
 > &= {\mathbb{E}\mathopen{}\left[{{\color{teal}{{\pi\mathopen{}\left(a, Z\right)\mathclose{}}}}}\right]\mathclose{}}
-> && \text{(causal marginal risk theorem)}
+> \\ &\quad \text{(causal marginal risk theorem)}
 > \\
 > &= \int_{z \in \mathcal{R}(Z)} {{\color{teal}{{\pi\mathopen{}\left(a, z\right)\mathclose{}}}}}\, {{\color{red}{{\mathbb{p}\mathopen{}\left(z\right)\mathclose{}}}}}\, dz
-> && \text{(expectation of a function of } Z \text{)}
+> \\ &\quad \text{(expectation of a function of } Z \text{)}
 > \end{aligned}
 > \tag{1.28}$$
 >
@@ -1020,19 +1020,19 @@ Two related procedures estimate these marginal risks from a fitted [regression m
 > $$\begin{aligned}
 > \mathopen{}\left|{\hat{\pi}\mathopen{}\left(a, z_i\right)\mathclose{}} - {{\color{teal}{{\pi\mathopen{}\left(a, z_i\right)\mathclose{}}}}}\right|\mathclose{}
 > &= \mathopen{}\left|{\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right\}\mathclose{}} - {\operatorname{expit}\mathopen{}\left\{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\}\mathclose{}}\right|\mathclose{}
-> && \text{(both as expits)}
+> \\ &\quad \text{(both as expits)}
 > \\
 > &\le \tfrac{1}{4} \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right|\mathclose{}
-> && \text{(mean value theorem)}
+> \\ &\quad \text{(mean value theorem)}
 > \\
 > &= \tfrac{1}{4} \mathopen{}\left|{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}}^{\top} {\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right)\mathclose{}}\right|\mathclose{}
-> && \text{(factor out)}
+> \\ &\quad \text{(factor out)}
 > \\
 > &\le \tfrac{1}{4} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{a, i}\right\rVert\mathclose{} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
-> && \text{(Cauchy-Schwarz)}
+> \\ &\quad \text{(Cauchy-Schwarz)}
 > \\
 > &\le \tfrac{B}{4} \mathopen{}\left\lVert\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*\right\rVert\mathclose{}
-> && \text{(bounded predictors)}
+> \\ &\quad \text{(bounded predictors)}
 > \end{aligned}
 > \tag{1.41}$$
 >
@@ -1344,13 +1344,13 @@ The WCGS [predictive margin](#def-predictive-margins) computed in [Example 1.14
 > \sum_{i : A_i = a_0} (Y_i - \hat{\mu}_i)
 > &= \sum_{i=1}^{n} (Y_i - \hat{\mu}_i)
 > - \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} \sum_{i : A_i = a} (Y_i - \hat{\mu}_i)
-> && \text{(split by level)}
+> \\ &\quad \text{(split by level)}
 > \\
 > &= 0 - \sum_{a\in {\mathcal{R}(A) \setminus {\mathopen{}\left\{a_0\right\}\mathclose{}}}} 0
-> && \text{(every sum is 0)}
+> \\ &\quad \text{(every sum is 0)}
 > \\
 > &= 0
-> && \text{(arithmetic)}
+> \\ &\quad \text{(arithmetic)}
 > \end{aligned}
 > \tag{1.60}$$
 >
@@ -2335,16 +2335,16 @@ cat("95% Percentile CI: (",
 > *Proof*. $$\begin{aligned}
 > \operatorname{CMRR}
 > &= \frac{{\mathbb{E}\mathopen{}\left[\operatorname{RR}\mathopen{}\left(Z\right)\mathclose{} \cdot{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}{{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}
-> && \text{(weighted average of the conditional risk ratios)}
+> \\ &\quad \text{(weighted average of the conditional risk ratios)}
 > \\
 > &= \frac{{\mathbb{E}\mathopen{}\left[r \cdot{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}{{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}
-> && \text{(constant conditional risk ratio)}
+> \\ &\quad \text{(constant conditional risk ratio)}
 > \\
 > &= \frac{r \cdot{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}{{\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}}}
-> && \text{(linearity of expectation)}
+> \\ &\quad \text{(linearity of expectation)}
 > \\
 > &= r
-> && \text{(cancel the common factor)}
+> \\ &\quad \text{(divide top and bottom by } {\mathbb{E}\mathopen{}\left[{\pi\mathopen{}\left(0, Z\right)\mathclose{}}\right]\mathclose{}} \text{)}
 > \end{aligned}
 > \tag{1.85}$$
 
@@ -2652,13 +2652,13 @@ Counterparts in the lab’s other notes:
 > $$\begin{aligned}
 > \text{ϙ}_{\pi}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= \frac{\pi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> && \text{(definition)}
+> \\ &\quad \text{(definition)}
 > \\
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{\mathopen{}\left\{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right\}\mathclose{} \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> && \text{(substitute)}
+> \\ &\quad \text{(substitute)}
 > \\
 > &= \frac{\text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}{1 - \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) + \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \cdot \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}
-> && \text{(cancel } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
+> \\ &\quad \text{(divide top and bottom by } \pi(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \text{)}
 > \end{aligned}
 > \tag{1.96}$$
 

@@ -706,10 +706,9 @@ Figure&nbsp;1: Simulated <a href="https://morrison-lab.github.io/sds/estimation.
 <p>The <a href="../chapters/Linear-models-overview.html#eq-BW-lm-interact">interaction model</a> of birthweight has four <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficients</a>, so the <a href="https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x" class="cross-site-xref">covariance matrix</a> of its <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {(\hat{\beta}_0, \hat{\beta}_M, \hat{\beta}_A, \hat{\beta}_{AM})}^{\top}\)</span> has this layout:</p>
 <p><span id="eq-vcov-bw"><span class="math display">\[
 \begin{aligned}
-&amp;\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}})
+&amp;\operatorname{Cov}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}) =
 \\
-&amp;=
-\begin{array}{c|cccc}
+&amp;\begin{array}{c|cccc}
 &amp; \hat{\beta}_0 &amp; \hat{\beta}_M &amp; \hat{\beta}_A &amp; \hat{\beta}_{AM}
 \\
 \hline
@@ -992,10 +991,10 @@ t_{AM}
 \begin{aligned}
 {\Pr\mathopen{}\left(\mathopen{}\left|T_{20}\right|\mathclose{} \ge \mathopen{}\left|t_{AM}\right|\mathclose{}\right)\mathclose{}}
 &amp;= 2 \, {\Pr\mathopen{}\left(T_{20} \ge 0.441\right)\mathclose{}}
-&amp;&amp; \text{(the density is symmetric around 0)}
+\\ &amp;\quad \text{(the density is symmetric around 0)}
 \\
 &amp;\approx 0.664
-&amp;&amp; \text{(compute with } \texttt{pt()} \text{)}
+\\ &amp;\quad \text{(compute with } \texttt{pt()} \text{)}
 \end{aligned}
 \tag{19}\]</span></span></p>
 <p><a href="#/fig-bw-wald-p-value" class="quarto-xref">Figure&nbsp;2</a> shows this <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> as a shaded area.</p>
@@ -1169,7 +1168,7 @@ z
 &amp;&amp; \text{(rearrange)}
 \\
 &amp;= \frac{1}{\sqrt{2}} \cdot \frac{\hat{\beta}_{(1)} + \hat{\beta}_{(2)}}{s}
-&amp;&amp; \text{(cancel } \sqrt{2} \text{)}
+&amp;&amp; \text{(} \sqrt{2} / 2 = 1 / \sqrt{2} \text{)}
 \\
 &amp;= \frac{1}{\sqrt{2}} \cdot \mathopen{}\left(\frac{\hat{\beta}_{(1)}}{s} + \frac{\hat{\beta}_{(2)}}{s}\right)\mathclose{}
 &amp;&amp; \text{(split the fraction)}
@@ -1538,16 +1537,16 @@ Figure&nbsp;4: <a href="../chapters/Linear-models-overview.html#def-predicted-va
 \begin{aligned}
 {{\operatorname{Var}\mathopen{}\left(\hat{\mu}(a) \mid\mathbf{X}\right)\mathclose{}}}
 &amp;= {{\operatorname{Var}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right)\mathclose{}}}
-&amp;&amp; \text{(definition of } \hat{\mu}(a) \text{)}
+\\ &amp;\quad \text{(definition of } \hat{\mu}(a) \text{)}
 \\
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mid\mathbf{X}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(variance of a linear combination)}
+\\ &amp;\quad \text{(variance of a linear combination)}
 \\
 &amp;= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathopen{}\left(\sigma^2{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}
-&amp;&amp; \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
+\\ &amp;\quad \text{(covariance matrix of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)}
 \\
 &amp;= \sigma^2\,\underbrace{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top}}_{1 \times 2}\underbrace{{\mathopen{}\left({\mathbf{X}}^{\top} \mathbf{X}\right)\mathclose{}}^{-1}}_{2 \times 2}\underbrace{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}_{2 \times 1}
-&amp;&amp; \text{(move the scalar } \sigma^2\text{ to the front)}
+\\ &amp;\quad \text{(move the scalar } \sigma^2\text{ to the front)}
 \end{aligned}
 \tag{33}\]</span></span></p>
 <p><em>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>.</em> The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows</a> of <span class="math inline">\(\mathbf{X}\)</span> are <span class="math inline">\((1, a_i)\)</span>, so:</p>
@@ -1763,7 +1762,7 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html
 &amp;&amp; \text{(substitute } \hat{\beta}_0 \text{)}
 \\
 &amp;= {\bar{y}}
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(} {-\hat{\beta}_A {\bar{a}}} + \hat{\beta}_A {\bar{a}} = 0 \text{)}
 \end{aligned}
 \tag{43}\]</span></span></p>
 </div>
@@ -1915,13 +1914,13 @@ Figure&nbsp;5: <a href="https://morrison-lab.github.io/sds/model-validation.html
 \begin{aligned}
 {{\color{red}{{\operatorname{Var}\mathopen{}\left(\widehat{\Delta\mu}\right)\mathclose{}}}}}
 &amp;= {\operatorname{Var}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
-&amp;&amp; \text{(difference in means as a linear combination)}
+\\ &amp;\quad \text{(difference in means as a linear combination)}
 \\
 &amp;= {\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}
-&amp;&amp; \text{(variance of a linear combination)}
+\\ &amp;\quad \text{(variance of a linear combination)}
 \\
 &amp;= {{\color{red}{{\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\top} \Sigma \mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
-&amp;&amp; \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\text{)}
+\\ &amp;\quad \text{(notation } \Sigma= {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\text{)}
 \end{aligned}
 \tag{51}\]</span></span></p>
 <hr>
@@ -2193,22 +2192,22 @@ Y^* - \hat{Y}^*
 \begin{aligned}
 {{\mathbb{E}\mathopen{}\left[Y^* - \hat{Y}^* \mid\mathbf{X}\right]\mathclose{}}}
 &amp;= {{\mathbb{E}\mathopen{}\left[\varepsilon^* - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}} \mid\mathbf{X}\right]\mathclose{}}}
-&amp;&amp; \text{(split the prediction error)}
+\\ &amp;\quad \text{(split the prediction error)}
 \\
 &amp;= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \mid\mathbf{X}\right]\mathclose{}}}
-&amp;&amp; \text{(linearity of expectation)}
+\\ &amp;\quad \text{(linearity of expectation)}
 \\
 &amp;= {{\mathbb{E}\mathopen{}\left[\varepsilon^* \mid\mathbf{X}\right]\mathclose{}}} - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ is a constant)}
+\\ &amp;\quad \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\text{ is a constant)}
 \\
 &amp;= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \mid\mathbf{X}\right]\mathclose{}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-&amp;&amp; \text{(} \varepsilon^* \text{ has mean 0)}
+\\ &amp;\quad \text{(} \varepsilon^* \text{ has mean 0)}
 \\
 &amp;= 0 - {(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}^{\top}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}
-&amp;&amp; \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ is unbiased)}
+\\ &amp;\quad \text{(} \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{ is unbiased)}
 \\
 &amp;= 0
-&amp;&amp; \text{(subtract)}
+\\ &amp;\quad \text{(subtract)}
 \end{aligned}
 \tag{60}\]</span></span></p>
 </div>
@@ -2379,7 +2378,7 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 &amp;&amp; \text{(substitute } V \text{)}
 \\
 &amp;= \frac{Z}{\sqrt{\hat{\sigma}^2/\sigma^2}}
-&amp;&amp; \text{(cancel } n- p \text{)}
+&amp;&amp; \text{(} (n-p) \cdot 1/(n-p) = 1 \text{)}
 \\
 &amp;= \frac{Z}{\hat{\sigma}/\sigma}
 &amp;&amp; \text{(take the square root)}
@@ -2391,7 +2390,7 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 &amp;&amp; \text{(substitute } Z \text{)}
 \\
 &amp;= \frac{Y^* - \hat{Y}^*}{\hat{\sigma}\sqrt{1 + h^*}}
-&amp;&amp; \text{(cancel } \sigma\text{)}
+&amp;&amp; \text{(} \sigma/\sigma= 1 \text{)}
 \\
 &amp;= \frac{Y^* - \hat{Y}^*}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(Y^* - \hat{Y}^*\right)\mathclose{}}}
 &amp;&amp; \text{(estimated standard error)}
@@ -2406,22 +2405,22 @@ V \stackrel{\text{def}}{=}\frac{(n-p)\,\hat{\sigma}^2}{\sigma^2} \sim \chi^{2}_{
 \begin{aligned}
 {\Pr\mathopen{}\left(T \in \mathopen{}\left[-q, q\right]\mathclose{}\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \le -q\right)\mathclose{}}
-&amp;&amp; \text{(} T \text{ is continuous)}
+\\ &amp;\quad \text{(} T \text{ is continuous)}
 \\
 &amp;= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - {\Pr\mathopen{}\left(T \ge q\right)\mathclose{}}
-&amp;&amp; \text{(equal tails)}
+\\ &amp;\quad \text{(equal tails)}
 \\
 &amp;= {\Pr\mathopen{}\left(T \le q\right)\mathclose{}} - \mathopen{}\left(1 - {\Pr\mathopen{}\left(T \le q\right)\mathclose{}}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: a complement, not a deviation --&gt;
-&amp;&amp; \text{(complement)}
+\\ &amp;\quad \text{(complement)}
 \\
 &amp;= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \mathopen{}\left(1 - \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{}\right)\mathclose{} % &lt;!-- check-macro-expansions: allow: probabilities, not deviations --&gt;
-&amp;&amp; \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
+\\ &amp;\quad \text{(} q \text{ is the } 1 - \frac{\alpha}{2} \text{ quantile)}
 \\
 &amp;= \mathopen{}\left(1 - \frac{\alpha}{2}\right)\mathclose{} - \frac{\alpha}{2} % &lt;!-- check-macro-expansions: allow: probabilities, not deviations --&gt;
-&amp;&amp; \text{(subtract inside the parentheses)}
+\\ &amp;\quad \text{(subtract inside the parentheses)}
 \\
 &amp;= 1 - \alpha
-&amp;&amp; \text{(subtract)}
+\\ &amp;\quad \text{(subtract)}
 \end{aligned}
 \tag{70}\]</span></span></p>
 <p>Then we solve for <span class="math inline">\(Y^*\)</span> inside the probability:</p>
@@ -2638,7 +2637,7 @@ Figure&nbsp;10: Each <a href="https://morrison-lab.github.io/sds/model-validatio
 &amp;&amp; \text{(add } n\text{ equal values)}
 \\
 &amp;= \hat{\beta}_0 + \frac{1}{n}\sum_{i=1}^n\sum_{j=1}^p\hat{\beta}_j x_{ij}
-&amp;&amp; \text{(cancel } n\text{)}
+&amp;&amp; \text{(} n/n= 1 \text{)}
 \\
 &amp;= \hat{\beta}_0 + \frac{1}{n} \sum_{j=1}^p\sum_{i=1}^n\hat{\beta}_j x_{ij}
 &amp;&amp; \text{(swap the sums)}
@@ -2660,7 +2659,7 @@ Figure&nbsp;10: Each <a href="https://morrison-lab.github.io/sds/model-validatio
 &amp;= \mathopen{}\left(\hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j x_j\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}\right)\mathclose{}
 \\
 &amp;= \sum_{j=1}^p\hat{\beta}_j x_j - \sum_{j=1}^p\hat{\beta}_j {{\bar{x}}_{j}}
-&amp;&amp; \text{(cancel } \hat{\beta}_0 \text{)}
+&amp;&amp; \text{(} \hat{\beta}_0 - \hat{\beta}_0 = 0 \text{)}
 \\
 &amp;= \sum_{j=1}^p\mathopen{}\left(\hat{\beta}_j x_j - \hat{\beta}_j {{\bar{x}}_{j}}\right)\mathclose{}
 &amp;&amp; \text{(combine the sums)}
@@ -2806,11 +2805,11 @@ Figure&nbsp;11: Tooth length against dose for each supplement in the <code>Tooth
 \\ &amp;= \mathopen{}\left(\beta_0 + \beta_D (d + 1) + \beta_V v\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V v\right)\mathclose{}
 \\ &amp;\quad \text{(the model)}
 \\ &amp;= \beta_D (d + 1) - \beta_D d
-\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_V v \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\ &amp;= \beta_D d + \beta_D - \beta_D d
 \\ &amp;\quad \text{(distribute)}
 \\ &amp;= \beta_D
-\\ &amp;\quad \text{(cancel } \beta_D d \text{)}
+\\ &amp;\quad \text{(} \beta_D d - \beta_D d = 0 \text{)}
 \end{aligned}
 \tag{80}\]</span></span></p>
 <p>This change doesn’t involve <span class="math inline">\(v\)</span>: it is the same for <code>OJ</code> and <code>VC</code>. This equality makes the two <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted lines</a> in <a href="#/fig-eoc-lm-main-effects" class="quarto-xref">Figure&nbsp;11</a> parallel.</p>
@@ -2823,7 +2822,7 @@ Figure&nbsp;11: Tooth length against dose for each supplement in the <code>Tooth
 \\ &amp;= \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 1\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_D d + \beta_V \cdot 0\right)\mathclose{}
 \\ &amp;\quad \text{(the model)}
 \\ &amp;= \beta_V \cdot 1 - \beta_V \cdot 0
-\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_D d \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\ &amp;= \beta_V
 \\ &amp;\quad \text{(simplify)}
 \end{aligned}
@@ -2917,7 +2916,7 @@ Figure&nbsp;12: Tooth length against dose for each supplement in the <code>Tooth
 \begin{aligned}
 \mathopen{}\left(\beta_D + \beta_{DV}\right)\mathclose{} - \beta_D
 &amp;= \beta_{DV}
-&amp;&amp; \text{(cancel } \beta_D \text{)}
+&amp;&amp; \text{(} \beta_D - \beta_D = 0 \text{)}
 \end{aligned}
 \tag{85}\]</span></span></p>
 <p>So <span class="math inline">\(\beta_{DV}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference in</a> dose slopes between <code>VC</code> and <code>OJ</code>. In <a href="#/fig-eoc-lm-interaction" class="quarto-xref">Figure&nbsp;12</a>, the <code>VC</code> line is steeper than the <code>OJ</code> line, so the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of <span class="math inline">\(\beta_{DV}\)</span> is positive.</p>

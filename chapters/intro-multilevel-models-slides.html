@@ -422,19 +422,19 @@ text-align: center;
 &amp;{\operatorname{Var}\mathopen{}\left(\frac{Y_1 + Y_2}{2}\right)\mathclose{}}
 \\
 &amp;= {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}} + {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(Y_2\right)\mathclose{}} + 2 \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot {\operatorname{Cov}\mathopen{}\left(Y_1, Y_2\right)\mathclose{}}
-&amp;&amp; \text{(variance rule)}
+\\ &amp;\quad \text{(variance rule)}
 \\
 &amp;= \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_1\right)\mathclose{}} + \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_2\right)\mathclose{}} + \frac{1}{2} {\operatorname{Cov}\mathopen{}\left(Y_1, Y_2\right)\mathclose{}}
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \\
 &amp;= \frac{1}{4} \sigma^2+ \frac{1}{4} \sigma^2+ \frac{1}{2} \cdot \rho \cdot \sigma^2
-&amp;&amp; \text{(substitute)}
+\\ &amp;\quad \text{(substitute)}
 \\
 &amp;= \frac{\sigma^2}{2} + \frac{\sigma^2}{2} \cdot \rho
-&amp;&amp; \text{(add)}
+\\ &amp;\quad \text{(add)}
 \\
 &amp;= \frac{\sigma^2}{2} \cdot \mathopen{}\left(1 + \rho\right)\mathclose{}
-&amp;&amp; \text{(factor)}
+\\ &amp;\quad \text{(factor)}
 \end{aligned}
 \tag{3}\]</span></span></p>
 <p>For the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference" class="cross-site-xref">difference</a>:</p>
@@ -941,15 +941,15 @@ Y_{ij} = \beta_0 + \beta_1 x_{ij} + \alpha_i + \epsilon_{ij}
 \begin{aligned}
 {{\mathbb{E}\mathopen{}\left[Y_{3j} \mid x_{3j} = 1, \alpha_3 = 7\right]\mathclose{}}}
 &amp;= \beta_0 + \beta_1 \cdot 1 + 7 + {\mathbb{E}\mathopen{}\left[\epsilon_{3j}\right]\mathclose{}}
-&amp;&amp; \text{(substitute } x_{3j} \text{ and } \alpha_3 \text{)}
+\\ &amp;\quad \text{(substitute } x_{3j} \text{ and } \alpha_3 \text{)}
 \\ &amp;= \beta_0 + \beta_1 \cdot 1 + 7
-&amp;&amp; \text{(the errors have mean zero)}
+\\ &amp;\quad \text{(the errors have mean zero)}
 \\ &amp;= 120 + (-8) \cdot 1 + 7
-&amp;&amp; \text{(substitute numbers)}
+\\ &amp;\quad \text{(substitute numbers)}
 \\ &amp;= 120 - 8 + 7
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \\ &amp;= 119
-&amp;&amp; \text{(add)}
+\\ &amp;\quad \text{(add)}
 \end{aligned}
 \tag{23}\]</span></span></p>
 </div>
@@ -1884,13 +1884,13 @@ Figure&nbsp;6: The diameters differ between solutions more than between plates. 
 \begin{aligned}
 {\operatorname{Cov}\mathopen{}\left(Y_{ij}, Y_{i'j'}\right)\mathclose{}}
 &amp;= {\operatorname{Cov}\mathopen{}\left(\mu+ P_i + S_j + \epsilon_{ij},\ \mu+ P_{i'} + S_{j'} + \epsilon_{i'j'}\right)\mathclose{}}
-&amp;&amp; \text{(model)}
+\\ &amp;\quad \text{(model)}
 \\
 &amp;= {\operatorname{Cov}\mathopen{}\left(P_i + S_j + \epsilon_{ij},\ P_{i'} + S_{j'} + \epsilon_{i'j'}\right)\mathclose{}}
-&amp;&amp; \text{(drop } \mu\text{)}
+\\ &amp;\quad \text{(drop } \mu\text{)}
 \\
 &amp;= {\operatorname{Cov}\mathopen{}\left(P_i, P_{i'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(S_j, S_{j'}\right)\mathclose{}} + {\operatorname{Cov}\mathopen{}\left(\epsilon_{ij}, \epsilon_{i'j'}\right)\mathclose{}}
-&amp;&amp; \text{(cross terms are 0)}
+\\ &amp;\quad \text{(cross terms are 0)}
 \end{aligned}
 \tag{65}\]</span></span></p>
 <p>Each of these three covariances is a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> if its two terms are the same <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a>, and 0 otherwise:</p>

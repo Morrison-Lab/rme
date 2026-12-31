@@ -16,7 +16,7 @@ Poisson regression and variations
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 # Acknowledgements
 
@@ -2429,16 +2429,16 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 >
 > $$\begin{aligned}
 > d_i
-> &= \operatorname{sign}(5 - 2.5) \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{\frac{5}{2.5}\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}}
-> && \text{(deviance residual formula)} \\
+> &= \operatorname{sign}(5 - 2.5) \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{\frac{5}{2.5}\right\}\mathclose{}} - (5 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+> \\ &\quad \text{(deviance residual formula)} \\
 > &= \sqrt{2\mathopen{}\left[5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} - 2.5\right]\mathclose{}}
-> && \text{(} \operatorname{sign}(2.5) = 1 \text{; simplify)} \\
+> \\ &\quad \text{(the sign of a positive number is 1; simplify)} \\
 > &\approx \sqrt{2\mathopen{}\left[3.466 - 2.5\right]\mathclose{}}
-> && \text{(} 5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 3.466 \text{)} \\
+> \\ &\quad \text{(} 5 {\operatorname{log}\mathopen{}\left\{2\right\}\mathclose{}} \approx 3.466 \text{)} \\
 > &= \sqrt{1.931}
-> && \text{(subtract and double)} \\
+> \\ &\quad \text{(subtract and double)} \\
 > &\approx 1.390
-> && \text{(square root)}
+> \\ &\quad \text{(square root)}
 > \end{aligned}
 > \tag{6.12}$$
 >
@@ -2446,12 +2446,12 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 >
 > $$\begin{aligned}
 > d_i
-> &= \operatorname{sign}(0 - 2.5) \sqrt{2\mathopen{}\left[0 - (0 - 2.5)\right]\mathclose{}}
-> && \text{(deviance residual formula with } y_i= 0 \text{)} \\
+> &= \operatorname{sign}(0 - 2.5) \sqrt{2\mathopen{}\left[0 - (0 - 2.5)\right]\mathclose{}} % <!-- check-hardcoded-values: allow: the worked example's own input -->
+> \\ &\quad \text{(deviance residual formula with } y_i= 0 \text{)} \\
 > &= -\sqrt{5}
-> && \text{(} \operatorname{sign}(-2.5) = -1 \text{; simplify)} \\
+> \\ &\quad \text{(the sign of a negative number is } {-1} \text{; simplify)} \\
 > &\approx -2.236
-> && \text{(square root)}
+> \\ &\quad \text{(square root)}
 > \end{aligned}
 > \tag{6.13}$$
 >
@@ -2860,13 +2860,13 @@ $$\hat{\varepsilon}_i= y_i- \hat{\mu}_i
 > $$\begin{aligned}
 > \frac{\partial}{\partial \beta_j}\ell
 > &= \sum_{i=1}^{n} \mathopen{}\left[\frac{y_i}{\mu_i} - 1\right]\mathclose{} \frac{\partial}{\partial \beta_j}\mu_i
-> && \text{(differentiate } y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i \text{ with respect to } \mu_i \text{)}
+> \\ &\quad \text{(differentiate } y_i {\operatorname{log}\mathopen{}\left\{\mu_i\right\}\mathclose{}} - \mu_i \text{ with respect to } \mu_i \text{)}
 > \\
 > &= \sum_{i=1}^{n} \mathopen{}\left[\frac{y_i}{\mu_i} - 1\right]\mathclose{} \mu_i x_{ij}
-> && \text{(substitute the derivative of the mean)}
+> \\ &\quad \text{(substitute the derivative of the mean)}
 > \\
 > &= \sum_{i=1}^{n} (y_i - \mu_i) x_{ij}
-> && \text{(distribute } \mu_i \text{ over the parenthesis)}
+> \\ &\quad \text{(distribute } \mu_i \text{ over the parenthesis)}
 > \end{aligned}
 > \tag{7.8}$$
 >

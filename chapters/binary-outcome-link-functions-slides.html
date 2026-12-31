@@ -766,7 +766,7 @@ I_{\text{P}, g}
 \\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} + {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}} {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(distribute)}
 \\ &amp;= \frac{{\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}}{\mathopen{}\left(1 - {\operatorname{exp}\mathopen{}\left\{\eta_g\right\}\mathclose{}}\right)\mathclose{}^2} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
-\\ &amp;\quad \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal products)}
 \end{aligned}
 \tag{12}\]</span></span></p>
 <p>The observed information uses <a href="#/eq-prf-logbin-rr-quotient" class="quarto-xref">Equation&nbsp;12</a> at the estimate:</p>
@@ -778,7 +778,7 @@ I_{\text{B}, g}
 \\ &amp;= {n_{g}} \mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{} \frac{\hat{\pi}_g}{\mathopen{}\left(1 - \hat{\pi}_g\right)\mathclose{}^2} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(definition of } \hat{\pi}_g \text{)}
 \\ &amp;= \frac{{n_{g}} \hat{\pi}_g}{1 - \hat{\pi}_g}
-\\ &amp;\quad \text{(cancel } 1 - \hat{\pi}_g \text{)}
+\\ &amp;\quad \text{(divide top and bottom by } 1 - \hat{\pi}_g \text{)}
 \\ &amp;= \frac{s_g}{1 - \hat{\pi}_g}
 \\ &amp;\quad \text{(definition of } \hat{\pi}_g \text{)}
 \end{aligned}
@@ -931,7 +931,7 @@ V_{\text{R}}
 \\ &amp;= \frac{s_1 \mathopen{}\left(1 - \hat{\pi}_1\right)\mathclose{}}{s_1^2} + \frac{s_0 \mathopen{}\left(1 - \hat{\pi}_0\right)\mathclose{}}{s_0^2} % &lt;!-- check-macro-expansions: allow: one minus a value, not a deviation --&gt;
 \\ &amp;\quad \text{(substitute } S_1 \text{ and } S_0 \text{)}
 \\ &amp;= \frac{1 - \hat{\pi}_1}{s_1} + \frac{1 - \hat{\pi}_0}{s_0}
-\\ &amp;\quad \text{(cancel } s_1 \text{ and } s_0 \text{)}
+\\ &amp;\quad \text{(} s_g / s_g^2 = 1 / s_g \text{ in each group)}
 \\ &amp;= V_{\text{B}, 1} + V_{\text{B}, 0}
 \\ &amp;\quad \text{(log-binomial variance of each group)}
 \\ &amp;= V_{\text{B}}

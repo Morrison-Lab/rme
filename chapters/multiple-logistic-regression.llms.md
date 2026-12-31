@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -591,13 +591,13 @@ chd_fit_layers <- list(
 >
 > $$\begin{aligned}
 > \eta(0, 0) &= \beta_0 + \beta_P \cdot 0 + \beta_A \cdot 0 + \beta_{PA} \cdot 0 \cdot 0
-> && \text{(model equation at } p = 0, a = 0 \text{)}
+> \\ &\quad \text{(model equation at } p = 0, a = 0 \text{)}
 > \\
 > &= \beta_0 + 0 + 0 + 0
-> && \text{(multiply by zero)}
+> \\ &\quad \text{(multiply by zero)}
 > \\
 > &= \beta_0
-> && \text{(add zeros)}
+> \\ &\quad \text{(add zeros)}
 > \end{aligned}
 > \tag{1.3}$$
 >
@@ -632,22 +632,22 @@ chd_fit_layers <- list(
 > $$\begin{aligned}
 > \frac{\partial \eta(0, a)}{\partial a}
 > &= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P \cdot 0 + \beta_A a + \beta_{PA} \cdot 0 \cdot a\right)\mathclose{}
-> && \text{(model equation at } p = 0 \text{)}
+> \\ &\quad \text{(model equation at } p = 0 \text{)}
 > \\
 > &= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + 0 + \beta_A a + 0\right)\mathclose{}
-> && \text{(multiply by zero)}
+> \\ &\quad \text{(multiply by zero)}
 > \\
 > &= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-> && \text{(add zeros)}
+> \\ &\quad \text{(add zeros)}
 > \\
 > &= \frac{\partial}{\partial a} \beta_0 + \frac{\partial}{\partial a} \mathopen{}\left(\beta_A a\right)\mathclose{}
-> && \text{(derivative of a sum)}
+> \\ &\quad \text{(derivative of a sum)}
 > \\
 > &= 0 + \beta_A
-> && \text{(differentiate)}
+> \\ &\quad \text{(differentiate)}
 > \\
 > &= \beta_A
-> && \text{(add zero)}
+> \\ &\quad \text{(add zero)}
 > \end{aligned}
 > \tag{1.5}$$
 >
@@ -668,7 +668,7 @@ chd_fit_layers <- list(
 > && \text{(distribute the minus sign)}
 > \\
 > &= \beta_A
-> && \text{(cancel } \beta_0 \text{ and } \beta_A a \text{)}
+> && \text{(subtract the equal terms)}
 > \end{aligned}
 > \tag{1.6}$$
 >
@@ -683,16 +683,16 @@ chd_fit_layers <- list(
 > $$\begin{aligned}
 > {\operatorname{exp}\mathopen{}\left\{\beta_A\right\}\mathclose{}}
 > &= {\operatorname{exp}\mathopen{}\left\{\eta(0, a + 1) - \eta(0, a)\right\}\mathclose{}}
-> && \text{(} \beta_A \text{ as a difference in log-odds)}
+> \\ &\quad \text{(} \beta_A \text{ as a difference in log-odds)}
 > \\
 > &= \frac{{\operatorname{exp}\mathopen{}\left\{\eta(0, a + 1)\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\eta(0, a)\right\}\mathclose{}}}
-> && \text{(exponential of a difference)}
+> \\ &\quad \text{(exponential of a difference)}
 > \\
 > &= \frac{\omega(0, a + 1)}{\omega(0, a)}
-> && \text{(exponential of log-odds)}
+> \\ &\quad \text{(exponential of log-odds)}
 > \\
 > &= \text{ϙ}_{\omega}(\Delta a = 1 \mid P = 0)
-> && \text{(definition of this odds ratio)}
+> \\ &\quad \text{(definition of this odds ratio)}
 > \end{aligned}
 > \tag{1.8}$$
 >
@@ -710,7 +710,7 @@ chd_fit_layers <- list(
 > && \text{(simplify the products)}
 > \\
 > &= \beta_P
-> && \text{(cancel } \beta_0 \text{)}
+> && \text{(} \beta_0 - \beta_0 = 0 \text{)}
 > \end{aligned}
 > \tag{1.9}$$
 >
@@ -738,19 +738,19 @@ chd_fit_layers <- list(
 > $$\begin{aligned}
 > \frac{\partial \eta(1, a)}{\partial a}
 > &= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P \cdot 1 + \beta_A a + \beta_{PA} \cdot 1 \cdot a\right)\mathclose{}
-> && \text{(model at } p = 1 \text{)}
+> \\ &\quad \text{(model at } p = 1 \text{)}
 > \\
 > &= \frac{\partial}{\partial a} \mathopen{}\left(\beta_0 + \beta_P + \beta_A a + \beta_{PA} a\right)\mathclose{}
-> && \text{(multiply by one)}
+> \\ &\quad \text{(multiply by one)}
 > \\
 > &= \frac{\partial}{\partial a} \beta_0 + \frac{\partial}{\partial a} \beta_P + \frac{\partial}{\partial a} \mathopen{}\left(\beta_A a\right)\mathclose{} + \frac{\partial}{\partial a} \mathopen{}\left(\beta_{PA} a\right)\mathclose{}
-> && \text{(derivative of a sum)}
+> \\ &\quad \text{(derivative of a sum)}
 > \\
 > &= 0 + 0 + \beta_A + \beta_{PA}
-> && \text{(differentiate)}
+> \\ &\quad \text{(differentiate)}
 > \\
 > &= {{\color{red}{\beta_A + \beta_{PA}}}}
-> && \text{(add zeros)}
+> \\ &\quad \text{(add zeros)}
 > \end{aligned}
 > \tag{1.11}$$
 >
@@ -762,7 +762,7 @@ chd_fit_layers <- list(
 > && \text{(substitute the two slopes)}
 > \\
 > &= \beta_{PA}
-> && \text{(cancel } \beta_A \text{)}
+> && \text{(} \beta_A - \beta_A = 0 \text{)}
 > \end{aligned}
 > \tag{1.12}$$
 >
@@ -774,13 +774,16 @@ chd_fit_layers <- list(
 > &\eta(1, a + 1) - \eta(1, a)
 > \\
 > &= \mathopen{}\left(\beta_0 + \beta_P + (\beta_A + \beta_{PA}) (a + 1)\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_P + (\beta_A + \beta_{PA}) a\right)\mathclose{}
-> && \text{(model)}
+> \\ &\quad \text{(model)}
+> \\
+> &= \beta_0 + \beta_P + (\beta_A + \beta_{PA}) (a + 1) - \beta_0 - \beta_P - (\beta_A + \beta_{PA}) a
+> \\ &\quad \text{(distribute the minus sign)}
 > \\
 > &= (\beta_A + \beta_{PA}) (a + 1) - (\beta_A + \beta_{PA}) a
-> && \text{(cancel)}
+> \\ &\quad \text{(subtract the equal terms)}
 > \\
 > &= \beta_A + \beta_{PA}
-> && \text{(factor)}
+> \\ &\quad \text{(factor)}
 > \end{aligned}
 > \tag{1.13}$$
 >
@@ -1723,7 +1726,7 @@ If our covariate patterns produce groups that are too small, a reasonable soluti
 > &= n_c - s_c - n_c + \hat{s}_c
 > && \text{(distribute)}
 > \\ &= -s_c + \hat{s}_c
-> && \text{(cancel } n_c \text{)}
+> && \text{(} n_c - n_c = 0 \text{)}
 > \\ &= -(s_c - \hat{s}_c)
 > && \text{(factor out } -1 \text{)}
 > \end{aligned}
@@ -2082,13 +2085,13 @@ See also [the likelihood ratio test for linear models](../chapters/linear-models
 > $$\begin{aligned}
 > \Lambda
 > &\stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\text{full}}(\hat{\theta}_{\text{full}}) - \ell_{\text{red}}(\hat{\theta}_{\text{red}})\right)\mathclose{}}
-> && \text{(definition of the LRT statistic)}
+> \\ &\quad \text{(definition of the LRT statistic)}
 > \\ &= 2 \times (-851.99 - (-852.08))
-> && \text{(substituting the two maximized log-likelihoods)}
+> \\ &\quad \text{(substituting the two maximized log-likelihoods)}
 > \\ &= 2 \times 0.09
-> && \text{(subtraction)}
+> \\ &\quad \text{(subtraction)}
 > \\ &= 0.18
-> && \text{(multiplication)}
+> \\ &\quad \text{(multiplication)}
 > \end{aligned}
 > \tag{2.15}$$
 >
@@ -2465,7 +2468,7 @@ The plot in [Figure 3.7](#fig-pearson-resid-wcgs-ungrouped) is meaningless: wit
 >   && \text{(substitute } y_i = 1 \text{)}
 >   \\
 >   &= \sqrt{\frac{1 - \hat{\pi}_i}{\hat{\pi}_i}}
->   && \text{(cancel } \sqrt{1 - \hat{\pi}_i} \text{)}
+>   && \text{(divide top and bottom by } \sqrt{1 - \hat{\pi}_i} \text{)}
 >   \\
 >   &= \frac{1}{\sqrt{\hat{\omega}_i}}
 >   && \text{(definition of the estimated odds)}
@@ -2480,7 +2483,7 @@ The plot in [Figure 3.7](#fig-pearson-resid-wcgs-ungrouped) is meaningless: wit
 >   && \text{(substitute } y_i = 0 \text{)}
 >   \\
 >   &= -\sqrt{\frac{\hat{\pi}_i}{1 - \hat{\pi}_i}}
->   && \text{(cancel } \sqrt{\hat{\pi}_i} \text{)}
+>   && \text{(divide top and bottom by } \sqrt{\hat{\pi}_i} \text{)}
 >   \\
 >   &= -\sqrt{\hat{\omega}_i}
 >   && \text{(definition of the estimated odds)}
@@ -2657,19 +2660,19 @@ where $p$ is the number of [coefficients](../chapters/Intro-to-GLMs.llms.md#def-
 > $$\begin{aligned}
 > X^2
 > &= \sum_{i=1}^n{\mathopen{}\left(X_i\right)\mathclose{}}^{2}
-> && \text{(definition of the Pearson statistic)}
+> \\ &\quad \text{(definition of the Pearson statistic)}
 > \\
 > &= s\cdot\frac{1}{\hat{\omega}} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\hat{\omega}% <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(square and add)}
+> \\ &\quad \text{(square and add)}
 > \\
 > &= s\cdot\frac{n- s}{s} + \mathopen{}\left(n- s\right)\mathclose{} \cdot\frac{s}{n- s} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(substitute for } \hat{\omega}\text{)}
+> \\ &\quad \text{(substitute for } \hat{\omega}\text{)}
 > \\
 > &= \mathopen{}\left(n- s\right)\mathclose{} + s% <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
-> && \text{(cancel the common factors)}
+> \\ &\quad \text{(} s/ s= 1 \text{ and } \mathopen{}\left(n- s\right)\mathclose{} / \mathopen{}\left(n- s\right)\mathclose{} = 1 \text{)} % <!-- check-macro-expansions: allow: a number of non-events, not a deviation -->
 > \\
 > &= n
-> && \text{(add)}
+> \\ &\quad \text{(add)}
 > \end{aligned}
 > \tag{3.11}$$
 
@@ -2824,8 +2827,11 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 > &= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} + 1 - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} - 1
 > \\ &\quad \text{(product rule and chain rule)}
 > \\
+> &= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{} - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{}
+> \\ &\quad \text{(} 1 - 1 = 0 \text{)}
+> \\
 > &= \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - t\right\}\mathclose{}}\right]\mathclose{} - \mathopen{}\left[{\operatorname{log}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1 - \hat{\pi}_k\right\}\mathclose{}}\right]\mathclose{}
-> \\ &\quad \text{(cancel the 1s and reorder)}
+> \\ &\quad \text{(reorder)}
 > \\
 > &= {\operatorname{logit}\mathopen{}\left\{t\right\}\mathclose{}} - {\operatorname{logit}\mathopen{}\left\{\hat{\pi}_k\right\}\mathclose{}}
 > \\ &\quad \text{(definition of the logit function)}
@@ -2885,10 +2891,13 @@ Especially for small [data sets](https://morrison-lab.github.io/sds/model-valida
 > \\ &\quad \text{(divide by the Pearson residual)}
 > \\
 > &= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{} / n_k}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{} / n_k}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-> \\ &\quad \text{(cancel } {\bar{y}}_k - \hat{\pi}_k \text{)}
+> \\ &\quad \text{(divide top and bottom by } {\bar{y}}_k - \hat{\pi}_k \text{)}
+> \\
+> &= \frac{\sqrt{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}}{\sqrt{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+> \\ &\quad \text{(multiply top and bottom by } \sqrt{n_k} \text{)}
 > \\
 > &= \sqrt{\frac{\hat{\pi}_k \mathopen{}\left(1 - \hat{\pi}_k\right)\mathclose{}}{c_k \mathopen{}\left(1 - c_k\right)\mathclose{}}} % <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
-> \\ &\quad \text{(cancel } n_k \text{)}
+> \\ &\quad \text{(a ratio of square roots is the square root of the ratio)}
 > \end{aligned}
 > \tag{3.25}$$
 >
@@ -3124,7 +3133,8 @@ stopifnot(chd_individual$converged)
 > *Solution 4.1* (Two people in a bin). The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
 >
 > $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
+> &{\operatorname{Var}\mathopen{}\left(\frac{{\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}}{2}\right)\mathclose{}}
+> \\
 > &= \frac{1}{4} {\operatorname{Var}\mathopen{}\left({\mathopen{}\left(Y_1 - 0.1\right)\mathclose{}} + {\mathopen{}\left(Y_2 - 0.3\right)\mathclose{}}\right)\mathclose{}}
 > \\ &\quad \text{(factor out the square of 1/2)}
 > \\ &= \frac{1}{4} {\operatorname{Var}\mathopen{}\left(Y_1 + Y_2\right)\mathclose{}}

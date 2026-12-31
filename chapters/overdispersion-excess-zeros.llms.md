@@ -16,7 +16,7 @@ Count models beyond Poisson regression
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1179,7 +1179,8 @@ where $$\begin{aligned}
 > *Solution 2.3* (Probability of any positive count in a zero-inflated Poisson model). The reasoning of [Solution 2.2](#sol-zinf-pmf-one) applies to every positive [count](https://morrison-lab.github.io/sds/data.html#def-count) $y$:
 >
 > $$\begin{aligned}
-> {{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> &{{\Pr\mathopen{}\left(Y=y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\
 > &= \pi\, {{\Pr\mathopen{}\left(Y=y \mid Z=1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 > &\phantom{={}} + (1-\pi) \, {{\Pr\mathopen{}\left(Y=y \mid Z=0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}} \\
 > &\quad \text{(by Law of Total Probability; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
@@ -1282,7 +1283,8 @@ where $$\begin{aligned}
 > For the variance of conditional expectation term, ${{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}}$ takes value 0 (with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$) or $\mu_0$ (with probability $1-\pi$), so:
 >
 > $$\begin{aligned}
-> {{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> &{{\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid Z\right]\mathclose{}}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\
 > &= \pi\mathopen{}\left(0 - (1-\pi)\mu_0\right)\mathclose{}^2 + (1-\pi) \mathopen{}\left(\mu_0 - (1-\pi)\mu_0\right)\mathclose{}^2 \\
 > &\quad \text{(variance over } Z\text{; } Z \perp\!\!\!\perp T \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\text{)} \\
 > &= \pi(1-\pi)^2 \mu_0^2 + (1-\pi)\pi^2 \mu_0^2 \\
@@ -1297,7 +1299,8 @@ where $$\begin{aligned}
 > Combining both terms gives:
 >
 > $$\begin{aligned}
-> {{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> &{{\operatorname{Var}\mathopen{}\left(Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}=\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T=t\right)\mathclose{}}}
+> \\
 > &= (1-\pi)\mu_0 + \pi(1-\pi)\mu_0^2 \\
 > &\quad \text{(summing expected variance and variance of expectation)} \\
 > &= (1-\pi)\mu_0 \mathopen{}\left(1 + \pi\mu_0\right)\mathclose{} \\
@@ -1335,13 +1338,13 @@ where $$\begin{aligned}
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, T = t\right)\mathclose{}}}
 > &= \pi+ (1 - \pi) {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}
-> && \text{(zero-inflated PMF at 0)} \\
+> \\ &\quad \text{(zero-inflated PMF at 0)} \\
 > &= 0.3 + 0.7 {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}}
-> && \text{(substitute)} \\
+> \\ &\quad \text{(substitute)} \\
 > &\approx 0.3 + 0.7 \cdot 0.135
-> && \text{(} {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 0.135 \text{)} \\
+> \\ &\quad \text{(} {\operatorname{exp}\mathopen{}\left\{-2\right\}\mathclose{}} \approx 0.135 \text{)} \\
 > &\approx 0.395
-> && \text{(multiply and add)}
+> \\ &\quad \text{(multiply and add)}
 > \end{aligned}
 > \tag{2.17}$$
 >
@@ -1600,11 +1603,11 @@ The second part needs a [distribution](https://morrison-lab.github.io/pds/random
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[W\right]\mathclose{}}
 > &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}} + {{\mathbb{E}\mathopen{}\left[W \mid W = 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
-> && \text{(total expectation)} \\
+> \\ &\quad \text{(total expectation)} \\
 > &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}} + 0 \cdot {\Pr\mathopen{}\left(W = 0\right)\mathclose{}}
-> && \text{(} W = 0 \text{)} \\
+> \\ &\quad \text{(} W = 0 \text{)} \\
 > &= {{\mathbb{E}\mathopen{}\left[W \mid W > 0\right]\mathclose{}}} \, {\Pr\mathopen{}\left(W > 0\right)\mathclose{}}
-> && \text{(drop the zero)}
+> \\ &\quad \text{(drop the zero)}
 > \end{aligned}
 > \tag{3.6}$$
 >
@@ -1852,19 +1855,19 @@ The second part of a [hurdle Poisson regression model](#def-hurdle-reg) describe
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}}
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_{2+} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \, {{\mathbb{E}\mathopen{}\left[Y^2 \mid Y= 0\right]\mathclose{}}}
-> && \text{(total expectation)} \\
+> \\ &\quad \text{(total expectation)} \\
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_{2+} + {\Pr\mathopen{}\left(Y= 0\right)\mathclose{}} \cdot 0
-> && \text{(} Y= 0 \text{)} \\
+> \\ &\quad \text{(} Y= 0 \text{)} \\
 > &= {\Pr\mathopen{}\left(Y> 0\right)\mathclose{}} \, \mu_{2+}
-> && \text{(drop the zero)} \\
+> \\ &\quad \text{(drop the zero)} \\
 > &= \pi_+ \, \mu_{2+}
-> && \text{(first part)} \\
+> \\ &\quad \text{(first part)} \\
 > &= \pi_+ \frac{\mu_0 + \mu_0^2}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}}
-> && \text{(second part)} \\
+> \\ &\quad \text{(second part)} \\
 > &= \pi_+ \frac{\mu_0}{1 - {\operatorname{exp}\mathopen{}\left\{-\mu_0\right\}\mathclose{}}} \mathopen{}\left(1 + \mu_0\right)\mathclose{}
-> && \text{(factor out } \mu_0 \text{)} \\
+> \\ &\quad \text{(factor out } \mu_0 \text{)} \\
 > &= \mu\mathopen{}\left(1 + \mu_0\right)\mathclose{}
-> && \text{(hurdle mean)}
+> \\ &\quad \text{(hurdle mean)}
 > \end{aligned}
 > \tag{3.17}$$
 >

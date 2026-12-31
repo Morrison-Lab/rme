@@ -16,7 +16,7 @@ Logistic regression and variations
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -839,7 +839,7 @@ In order to interpret [logistic regression models](#def-logistic-regression) and
 > \\ &= \frac{1-\pi+ \pi}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > \\ &\quad \text{(add the fractions)}
 > \\ &= \frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
-> \\ &\quad \text{(cancel)}
+> \\ &\quad \text{(} {-\pi} + \pi= 0 \text{)}
 > \end{aligned}
 > \tag{3.2}$$
 
@@ -913,7 +913,7 @@ $$\begin{aligned}
 \\ &= \frac{1+\omega- \omega}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
 \\ &\quad \text{(subtract the fractions)}
 \\ &= \frac{1}{{\mathopen{}\left(1+\omega\right)\mathclose{}}^{2}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} \omega- \omega= 0 \text{)}
 \\ &= {\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}
 \\ &\quad \text{(one minus the probability)}
 \end{aligned}
@@ -969,7 +969,7 @@ $$\begin{aligned}
 > \\ &= \frac{1-\pi}{\pi} \cdot\frac{1}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}
 > && \text{(substitute both derivatives)}
 > \\ &= \frac{1}{\pi(1-\pi)}
-> && \text{(cancel)}
+> && \text{(divide top and bottom by } 1-\pi\text{)}
 > \end{aligned}
 > \tag{3.13}$$
 
@@ -1049,7 +1049,7 @@ $$\begin{aligned}
 > \\ &= {{\color{green}{\frac{\pi}{1-\pi}}}} \cdot{{\color{teal}{{\mathopen{}\left(1-\pi\right)\mathclose{}}^{2}}}}
 > && \text{(substitute both derivatives)}
 > \\ &= \pi(1-\pi)
-> && \text{(cancel)}
+> && \text{(divide top and bottom by } 1-\pi\text{)}
 > \end{aligned}
 > \tag{3.21}$$
 >
@@ -1457,10 +1457,10 @@ Each entry gives the [derivative](https://morrison-lab.github.io/mds/calculus-de
 > *Proof*. $$\begin{aligned}
 > \text{ϙ}_{\omega}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})
 > &= {\operatorname{exp}\mathopen{}\left\{{{\color{red}{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \eta(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}}}\right\}\mathclose{}}
-> && \text{(odds ratio from log-odds)}
+> \\ &\quad \text{(odds ratio from log-odds)}
 > \\
 > &\stackrel{\text{def}}{=}{\operatorname{exp}\mathopen{}\left\{{{\color{red}{\Delta\eta}}}\right\}\mathclose{}}
-> && \text{(definition of the difference in log-odds)}
+> \\ &\quad \text{(definition of the difference in log-odds)}
 > \end{aligned}
 > \tag{4.12}$$
 
@@ -1759,7 +1759,7 @@ A [case-control study](https://morrison-lab.github.io/sds/categorical-tests.html
 > }{
 >   {{\Pr\mathopen{}\left(S \mid Y= 0, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > }
-> \\ &\quad \text{(cancel } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
+> \\ &\quad \text{(multiply top and bottom by } {{\Pr\mathopen{}\left(S \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}} \text{)}
 > \\ &= \frac{s_1 \cdot{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{s_0 \cdot{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}
 > \\ &\quad \text{(sampling probabilities)}
 > \\ &= \frac{s_1}{s_0} \cdot\frac{{{\Pr\mathopen{}\left(Y= 1 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(Y= 0 \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}}

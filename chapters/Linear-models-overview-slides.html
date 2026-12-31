@@ -967,16 +967,19 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 &amp; {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 \\
 &amp;= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 1 + \hat{\beta}_A \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-&amp;&amp; \text{(substitute)}
+\\ &amp;\quad \text{(substitute)}
 \\
 &amp;= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36
-&amp;&amp; \text{(regroup)}
+\\ &amp;\quad \text{(regroup)}
+\\
+&amp;= \hat{\beta}_M \cdot 1 - \hat{\beta}_M \cdot 0
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= \hat{\beta}_M
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(multiply)}
 \\
 &amp;= 163.039303
-&amp;&amp; \text{(estimate)}
+\\ &amp;\quad \text{(estimate)}
 \end{aligned}
 \tag{7}\]</span></span></p>
 </div>
@@ -1048,7 +1051,7 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 \\ &amp;\quad \text{(substitute into the model)}
 \\
 &amp;= {{\color{red}{\beta_A}}} \cdot (a+1) - {{\color{red}{\beta_A}}} \cdot a
-\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_M \cdot m \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= {{\color{red}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 \\ &amp;\quad \text{(factor out } \beta_A \text{)}
@@ -1126,7 +1129,7 @@ Figure&nbsp;3: Graph of <a href="#/eq-lm-parallel" class="quarto-xref">Model&nbs
 \\ &amp;\quad \text{(substitute both means)}
 \\
 &amp;= {{\color{red}{\beta_M}}}
-\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_A \cdot a \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{17}\]</span></span></p>
 <p>In terms of the birthweights themselves:</p>
@@ -1360,16 +1363,16 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 &amp; {\hat{\mu}\mathopen{}\left(1, 36\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(0, 36\right)\mathclose{}}
 \\
 &amp;= \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_M + \hat{\beta}_A \cdot 36 + \hat{\beta}_{AM} \cdot 36\right)\mathclose{} - \mathopen{}\left(\hat{\beta}_0 + \hat{\beta}_A \cdot 36\right)\mathclose{}
-&amp;&amp; \text{(substitute)}
+\\ &amp;\quad \text{(substitute)}
 \\
 &amp;= \hat{\beta}_0 - \hat{\beta}_0 + \hat{\beta}_A \cdot 36 - \hat{\beta}_A \cdot 36 + \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-&amp;&amp; \text{(regroup)}
+\\ &amp;\quad \text{(regroup)}
 \\
 &amp;= \hat{\beta}_M + \hat{\beta}_{AM} \cdot 36
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= 209.973563
-&amp;&amp; \text{(estimates)}
+\\ &amp;\quad \text{(estimates)}
 \end{aligned}
 \tag{24}\]</span></span></p>
 </div>
@@ -1428,7 +1431,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 &amp;&amp; \text{(substitute both means)}
 \\
 &amp;= {{\color{red}{\beta_M}}}
-&amp;&amp; \text{(cancel } \beta_0 \text{)}
+&amp;&amp; \text{(} \beta_0 - \beta_0 = 0 \text{)}
 \end{aligned}
 \tag{27}\]</span></span></p>
 </div>
@@ -1483,7 +1486,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 &amp;&amp; \text{(substitute both slopes)}
 \\
 &amp;= {{\color{red}{\beta_{AM}}}}
-&amp;&amp; \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+&amp;&amp; \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 \end{aligned}
 \tag{30}\]</span></span></p>
 <hr>
@@ -1497,7 +1500,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 \\ &amp;\quad \text{(substitute into the model)}
 \\
 &amp;= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a + {{\color{red}{\beta_{AM}}}} \cdot (a+1) - {{\color{red}{\beta_{AM}}}} \cdot a
-\\ &amp;\quad \text{(cancel } \beta_0 \text{ and } \beta_M \text{)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \\
 &amp;= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{} + {{\color{red}{\beta_{AM}}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 \\ &amp;\quad \text{(factor out each coefficient)}
@@ -1519,7 +1522,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 \\ &amp;\quad \text{(drop the zeros)}
 \\
 &amp;= {{\color{teal}{\beta_A}}} \cdot (a+1) - {{\color{teal}{\beta_A}}} \cdot a
-\\ &amp;\quad \text{(cancel } \beta_0 \text{)}
+\\ &amp;\quad \text{(} \beta_0 - \beta_0 = 0 \text{)}
 \\
 &amp;= {{\color{teal}{\beta_A}}} \cdot \mathopen{}\left((a+1) - a\right)\mathclose{}
 \\ &amp;\quad \text{(factor out } {{\color{teal}{\beta_A}}} \text{)}
@@ -1538,7 +1541,7 @@ Figure&nbsp;4: Birthweight model with an <a href="../chapters/Intro-to-GLMs.html
 \\ &amp;\quad \text{(substitute both differences)}
 \\
 &amp;= {{\color{red}{\beta_{AM}}}}
-\\ &amp;\quad \text{(cancel } {{\color{teal}{\beta_A}}} \text{)}
+\\ &amp;\quad \text{(} {{\color{teal}{\beta_A}}} - {{\color{teal}{\beta_A}}} = 0 \text{)}
 \end{aligned}
 \tag{33}\]</span></span></p>
 <p>Both versions give <span class="math inline">\(\beta_{AM}\)</span>:</p>
@@ -1651,11 +1654,11 @@ Table&nbsp;5: Interpretation of each <a href="../chapters/Intro-to-GLMs.html#def
 \begin{aligned}
 \eta(1,a) - \eta(0,a)
 &amp;= \mathopen{}\left(\beta_0 + \beta_M \cdot 1 + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_M \cdot 0 + \beta_A a\right)\mathclose{}
-&amp;&amp; \text{(the model)}
+\\ &amp;\quad \text{(the model)}
 \\ &amp;= \mathopen{}\left(\beta_0 + \beta_M + \beta_A a\right)\mathclose{} - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \\ &amp;= \beta_M
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{37}\]</span></span></p>
 <p>The covariate <span class="math inline">\(a\)</span> cancels, so step 3 changes nothing here either. The coefficient <span class="math inline">\(\beta_M\)</span> is the difference in mean birthweight between males and females with the same gestational age. <a href="#/fig-coef-interp-procedure" class="quarto-xref">Figure&nbsp;5</a> marks both quantities on the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted model</a>.</p>
@@ -2845,11 +2848,11 @@ Figure&nbsp;9: Fasting glucose by numeric coding of diabetes treatment: women (g
 \\ &amp;\quad = \beta_{0} + \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{0} - \beta_{x} k
 &amp;&amp; \text{(distribute the minus sign)}
 \\ &amp;\quad = \beta_{x} \mathopen{}\left(k + 1\right)\mathclose{} - \beta_{x} k
-&amp;&amp; \text{(cancel the intercept term)}
+&amp;&amp; \text{(} \beta_{0} - \beta_{0} = 0 \text{)}
 \\ &amp;\quad = \beta_{x} k + \beta_{x} - \beta_{x} k
 &amp;&amp; \text{(distribute the slope)}
 \\ &amp;\quad = \beta_{x}
-&amp;&amp; \text{(cancel)}
+&amp;&amp; \text{(} \beta_{x} k - \beta_{x} k = 0 \text{)}
 \end{aligned}
 \tag{54}\]</span></span></p>
 <p>So the step from code 1 to code 2 and the step from code 2 to code 3 are both equal to the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\beta_{x}\)</span>. Therefore the two steps are equal to each other.</p>
@@ -3588,14 +3591,14 @@ Table&nbsp;22: Mean LDL by physical-activity level, using polynomial contrasts
 &amp;= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 1 + \beta_{AM} (a \cdot 1)\right)\mathclose{}
 \\
 &amp;\quad - \mathopen{}\left(\beta_0 + \beta_A a + \beta_M \cdot 0 + \beta_{AM} (a \cdot 0)\right)\mathclose{}
-&amp;&amp; \text{(the model)}
+\\ &amp;\quad \text{(the model)}
 \\
 &amp;= \mathopen{}\left(\beta_0 + \beta_A a + \beta_M + \beta_{AM} a\right)\mathclose{}
 - \mathopen{}\left(\beta_0 + \beta_A a\right)\mathclose{}
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \\
 &amp;= \beta_M + \beta_{AM} a
-&amp;&amp; \text{(cancel)}
+\\ &amp;\quad \text{(subtract the equal terms)}
 \end{aligned}
 \tag{66}\]</span></span></p>
 <p>Then we <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">differentiate</a>:</p>
@@ -3977,7 +3980,7 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \\ &amp;\quad \text{(chain rule)}
 \\
 &amp;= -\frac{1}{\sigma^2} \frac{\partial \varepsilon_i}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \varepsilon_i
-\\ &amp;\quad \text{(cancel the 2s)}
+\\ &amp;\quad \text{(} 2 / 2 = 1 \text{)}
 \\
 &amp;= -\frac{1}{\sigma^2} \mathopen{}\left(-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{} \varepsilon_i % &lt;!-- check-macro-expansions: allow: a negated term, not a deviation --&gt;
 \\ &amp;\quad \text{(gradient of the error)}
@@ -4669,13 +4672,16 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \begin{aligned}
 \frac{\partial \ell}{\partial \beta_0}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_0}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-&amp;&amp; \text{(first term is free of } \beta_0 \text{)}
+\\ &amp;\quad \text{(first term is free of } \beta_0 \text{)}
 \\
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-1)
-&amp;&amp; \text{(chain rule)}
+\\ &amp;\quad \text{(chain rule)}
+\\
+&amp;= \frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)
+\\ &amp;\quad \text{(multiply the two minus signs)}
 \\
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(cancel the 2 and the signs)}
+\\ &amp;\quad \text{(} 2 / 2 = 1 \text{)}
 \end{aligned}
 \tag{115}\]</span></span></p>
 <p>Setting this score to zero gives the first <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-normal-equations" class="cross-site-xref">normal equation</a>:</p>
@@ -4699,29 +4705,32 @@ a &amp;= -\frac{\hat{\beta}_M}{\hat{\beta}_{AM}}
 \begin{aligned}
 \frac{\partial \ell}{\partial \beta_1}
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \beta_1}\sum_{i=1}^n(y_i - \beta_0 - \beta_1 x_i)^2
-&amp;&amp; \text{(first term is free of } \beta_1 \text{)}
+\\ &amp;\quad \text{(first term is free of } \beta_1 \text{)}
 \\
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(y_i - \beta_0 - \beta_1 x_i)(-x_i)
-&amp;&amp; \text{(chain rule)}
+\\ &amp;\quad \text{(chain rule)}
+\\
+&amp;= \frac{1}{2\sigma^2}\sum_{i=1}^n2x_i(y_i - \beta_0 - \beta_1 x_i)
+\\ &amp;\quad \text{(multiply the two minus signs)}
 \\
 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(cancel the 2 and the signs)}
+\\ &amp;\quad \text{(} 2 / 2 = 1 \text{)}
 \end{aligned}
 \tag{117}\]</span></span></p>
 <p>Setting this score to zero gives the second normal equation:</p>
 <p><span id="eq-prac-linreg-second-normal"><span class="math display">\[
 \begin{aligned}
 0 &amp;= \frac{1}{\sigma^2}\sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(score equation)}
+\\ &amp;\quad \text{(score equation)}
 \\
 0 &amp;= \sum_{i=1}^nx_i(y_i - \beta_0 - \beta_1 x_i)
-&amp;&amp; \text{(multiply by } \sigma^2\text{)}
+\\ &amp;\quad \text{(multiply by } \sigma^2\text{)}
 \\
 0 &amp;= \sum_{i=1}^nx_i y_i - \beta_0\sum_{i=1}^nx_i - \beta_1\sum_{i=1}^nx_i^2
-&amp;&amp; \text{(distribute and split the sum)}
+\\ &amp;\quad \text{(distribute and split the sum)}
 \\
 \sum_{i=1}^nx_i y_i &amp;= \beta_0\sum_{i=1}^nx_i + \beta_1\sum_{i=1}^nx_i^2
-&amp;&amp; \text{(rearrange)}
+\\ &amp;\quad \text{(rearrange)}
 \end{aligned}
 \tag{118}\]</span></span></p>
 <p>Each step can be reversed, so the <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-score-equation" class="cross-site-xref">score equations</a> and the normal equations have the same solution. That solution gives the <a href="https://morrison-lab.github.io/sds/correlation-regression.html#def-ols" class="cross-site-xref">OLS</a> and <a href="https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle" class="cross-site-xref">maximum likelihood estimators</a> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>

@@ -803,21 +803,21 @@ Table&nbsp;1: CHD <a href="https://morrison-lab.github.io/pds/probability-basics
 \begin{aligned}
 \frac{\omega(E \mid D)}{\omega(E)}
 &amp;= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}} / {{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}} / {\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}
-&amp;&amp; \text{(definition of odds)}
+\\ &amp;\quad \text{(definition of odds)}
 \\ &amp;= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}}
-&amp;&amp; \text{(invert and multiply)}
+\\ &amp;\quad \text{(invert and multiply)}
 \\ &amp;= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}}
-&amp;&amp; \text{(regroup)}
+\\ &amp;\quad \text{(regroup)}
 \\ &amp;= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}}} \cdot\frac{{\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left(D\right)\mathclose{}}}
-&amp;&amp; \text{(multiply by 1)}
+\\ &amp;\quad \text{(multiply by 1)}
 \\ &amp;= \frac{{{\Pr\mathopen{}\left(E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left(E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}
-&amp;&amp; \text{(regroup)}
+\\ &amp;\quad \text{(regroup)}
 \\ &amp;= {{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}} \cdot\frac{{\Pr\mathopen{}\left(\neg E\right)\mathclose{}}}{{{\Pr\mathopen{}\left(\neg E \mid D\right)\mathclose{}}} {\Pr\mathopen{}\left(D\right)\mathclose{}}}
-&amp;&amp; \text{(Bayes' theorem)}
+\\ &amp;\quad \text{(Bayes' theorem)}
 \\ &amp;= {{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}} \cdot\frac{1}{{{\Pr\mathopen{}\left(D \mid\neg E\right)\mathclose{}}}}
-&amp;&amp; \text{(Bayes' theorem)}
+\\ &amp;\quad \text{(Bayes' theorem)}
 \\ &amp;= \frac{{{\Pr\mathopen{}\left(D \mid E\right)\mathclose{}}}}{{{\Pr\mathopen{}\left(D \mid\neg E\right)\mathclose{}}}}
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \end{aligned}
 \tag{12}\]</span></span></p>
 <p>The proof uses <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes" class="cross-site-xref">Bayes’ theorem</a> twice, once for the exposed people and once for the unexposed people.</p>
@@ -1332,11 +1332,14 @@ Figure&nbsp;4: <a href="../chapters/logistic-regression.html#def-logistic-regres
 <p><span id="eq-matched-pairs-llik"><span class="math display">\[
 \begin{aligned}
 {\ell\mathopen{}\left(\beta\right)\mathclose{}}
-&amp;= a {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + b {\operatorname{log}\mathopen{}\left\{\frac{1}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + c &amp;&amp; \text{(sum over pairs)}
+&amp;= a {\operatorname{log}\mathopen{}\left\{\frac{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}}}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + b {\operatorname{log}\mathopen{}\left\{\frac{1}{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1}\right\}\mathclose{}} + c
+\\ &amp;\quad \text{(sum over pairs)}
 \\
-&amp;= a \beta- a {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} - b {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c &amp;&amp; \text{(log of a quotient)}
+&amp;= a \beta- a {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} - b {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c
+\\ &amp;\quad \text{(log of a quotient)}
 \\
-&amp;= a \beta- (a + b) {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c &amp;&amp; \text{(collect terms)}
+&amp;= a \beta- (a + b) {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\beta\right\}\mathclose{}} + 1\right\}\mathclose{}} + c
+\\ &amp;\quad \text{(collect terms)}
 \end{aligned}
 \tag{33}\]</span></span></p>
 <p>Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> is:</p>

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31: 11:01:34 (UTC)
+Last modified: 2026-12-31: 12:03:54 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -1228,16 +1228,16 @@ Exponential regression models the hazard rate using a log [link function](../cha
 > *Proof*. $$\begin{aligned}
 > {{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}}
 > &= {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}}
-> && \text{(definition of the baseline hazard)}
+> \\ &\quad \text{(definition of the baseline hazard)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}})\right\}\mathclose{}}
-> && \text{(exponential regression model)}
+> \\ &\quad \text{(exponential regression model)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0 + \beta_1 \cdot 0 + \dots + \beta_p \cdot 0\right\}\mathclose{}}
-> && \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+> \\ &\quad \text{(linear predictor at } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{\beta_0\right\}\mathclose{}}
-> && \text{(terms with a factor of 0 vanish)}
+> \\ &\quad \text{(terms with a factor of 0 vanish)}
 > \end{aligned}
 > \tag{1.39}$$
 
@@ -2245,37 +2245,37 @@ The second kind has a [Weibull](https://morrison-lab.github.io/pds/distributions
 > $$\begin{aligned}
 > {{\Pr\mathopen{}\left({\operatorname{log}\mathopen{}\left\{T\right\}\mathclose{}} > y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
 > &= {{\Pr\mathopen{}\left(T > \text{e}^{y} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}
-> && \text{(exponentiate)}
+> \\ &\quad \text{(exponentiate)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-{\theta_{{\mathbb{h}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(Weibull PH survival)}
+> \\ &\quad \text{(Weibull PH survival)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot(\lambda \text{e}^{y})^p\right\}\mathclose{}}
-> && \text{(risk score)}
+> \\ &\quad \text{(risk score)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\lambda^p \cdot\text{e}^{p y}\right\}\mathclose{}}
-> && \text{(power of a product)}
+> \\ &\quad \text{(power of a product)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})} \cdot\text{e}^{p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \cdot\text{e}^{p y}\right\}\mathclose{}}
-> && \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
+> \\ &\quad \text{(} \lambda = \text{e}^{{\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}}} \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + p {\operatorname{log}\mathopen{}\left\{\lambda\right\}\mathclose{}} + p y}\right\}\mathclose{}}
-> && \text{(add exponents)}
+> \\ &\quad \text{(add exponents)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{\eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - \alpha/\sigma + y/\sigma}\right\}\mathclose{}}
-> && \text{(substitute } \alpha \text{ and } \sigma \text{)}
+> \\ &\quad \text{(substitute } \alpha \text{ and } \sigma \text{)}
 > \\
 > &= {\operatorname{exp}\mathopen{}\left\{-\text{e}^{(y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}))/\sigma}\right\}\mathclose{}}
-> && \text{(common denominator)}
+> \\ &\quad \text{(common denominator)}
 > \\
 > &= {\Pr\mathopen{}\left(W > \frac{y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sigma}\right)\mathclose{}}
-> && \text{(extreme value tail)}
+> \\ &\quad \text{(extreme value tail)}
 > \\
 > &= {\Pr\mathopen{}\left(\sigma W > y- \alpha + \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}
-> && \text{(multiply by } \sigma > 0 \text{)}
+> \\ &\quad \text{(multiply by } \sigma > 0 \text{)}
 > \\
 > &= {\Pr\mathopen{}\left(\alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sigma W > y\right)\mathclose{}}
-> && \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
+> \\ &\quad \text{(add } \alpha - \sigma \eta(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \text{)}
 > \end{aligned}
 > \tag{1.80}$$
 >
