@@ -1,0 +1,31 @@
+:::{#cor-pois-two-group-rr}
+#### The estimated rate ratio of two groups is the ratio of their crude rates
+
+Under the conditions of @thm-pois-two-group-mle,
+the [estimated](@sds:def-estimate) [rate ratio](#def-rate-ratio-patterns) $\erateratio(1 : 0)$ is the [ratio](@mds:def-ratio) of the crude [event rates](@pds:def-event-rate):
+
+$$
+\erateratio(1 : 0) = \expf{\eb_1} = \frac{D_1 / T_1}{D_0 / T_0}
+$$ {#eq-pois-two-group-rr}
+
+:::
+
+::: proof
+
+$$
+\ba
+\erateratio(1 : 0)
+&= \frac{\erate(1)}{\erate(0)}
+&& \text{(definition of rate ratio)} \\
+&= \frac{\expf{\eb_0 + \eb_1}}{\expf{\eb_0}}
+&& \text{(fitted rate function)} \\
+&= \expf{\eb_1}
+&& \text{(quotient rule for exponentials)}
+\ea
+$$ {#eq-prf-two-group-rr}
+
+According to @thm-pois-two-group-mle,
+the [numerator](@mds:def-numerator) $\erate(1)$ is $D_1 / T_1$,
+and the [denominator](@mds:def-denominator) $\erate(0)$ is $D_0 / T_0$.
+
+:::

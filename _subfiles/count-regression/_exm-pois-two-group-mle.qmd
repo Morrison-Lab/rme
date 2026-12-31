@@ -7,7 +7,7 @@ An unexposed cohort contributes $D_0 = 12$ events
 over $T_0 = 4000$ person-years,
 and an exposed cohort contributes $D_1 = 15$ events
 over $T_1 = 2500$ person-years.
-By @thm-pois-two-group-mle,
+According to @thm-pois-two-group-mle and @cor-pois-two-group-rr,
 the Poisson regression estimates are:
 
 $$

@@ -80,6 +80,10 @@ rather than the [maximum likelihood estimation](@sds:def-mle) used in this chapt
 
 {{< slidebreak >}}
 
+{{< include _subfiles/count-regression/_cor-pois-two-group-rr.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/count-regression/_exm-pois-two-group-mle.qmd >}}
 
 ## Fitted totals
