@@ -69,7 +69,7 @@ $$
 && \text{(split the fraction over the sum)}
 \\
 &= \frac{1}{21} + \frac{1}{37}
-&& \text{(cancel the common factors)}
+&& \text{(divide out the shared factors)}
 \\
 &\approx 0.0746
 && \text{(arithmetic)}

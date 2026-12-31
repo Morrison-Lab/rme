@@ -21,7 +21,7 @@ $$
 && \text{(odds in group } j\text{)}
 \\
 &= \frac{\expf{\dprod{\vx_{ij}}{\vb}}}{\expf{\dprod{\vx_{kj}}{\vb}}}
-&& \text{(cancel } \expf{\alpha_j}\text{)}
+&& \text{(divide top and bottom by } \expf{\alpha_j} \text{)}
 \\
 &= \expf{\dprod{\vx_{ij}}{\vb} - \dprod{\vx_{kj}}{\vb}}
 && \text{(ratio of exponentials)}

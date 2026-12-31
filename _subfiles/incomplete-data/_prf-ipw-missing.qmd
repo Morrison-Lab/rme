@@ -12,7 +12,7 @@ $$
 \\ &= \E{\frac{\pi(\Predvar) \, \condE{\Outvar}{\Predvar}}{\pi(\Predvar)}}
 \\ &\quad \text{(mean of an indicator)}
 \\ &= \E{\condE{\Outvar}{\Predvar}}
-\\ &\quad \text{(cancel)}
+\\ &\quad \text{(} \pi(\Predvar)/\pi(\Predvar) = 1 \text{)}
 \\ &= \E{\Outvar}
 \\ &\quad \text{(law of iterated expectations)}
 \ea

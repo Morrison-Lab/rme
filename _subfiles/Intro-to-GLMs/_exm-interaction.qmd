@@ -22,7 +22,7 @@ $$
 && \text{(distribute)}
 \\
 &= 2 + 4z
-&& \text{(cancel shared terms)}
+&& \text{(subtract the equal terms)}
 \ea
 $$ {#eq-exm-interaction-difference}
 

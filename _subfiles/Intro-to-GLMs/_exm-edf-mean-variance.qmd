@@ -64,7 +64,7 @@ b''(\param)
 \\ &= \frac{\expf{\param} + \expf{2\param} - \expf{2\param}}{\sqf{1 + \expf{\param}}}
 && \text{(distribute)}
 \\ &= \frac{\expf{\param}}{\sqf{1 + \expf{\param}}}
-&& \text{(cancel)}
+&& \text{(} \expf{2\param} - \expf{2\param} = 0 \text{)}
 \\ &= \frac{\expf{\param}}{1 + \expf{\param}} \cdot \frac{1}{1 + \expf{\param}}
 && \text{(split into two fractions)}
 \\ &= \expitf{\param} \cdot \frac{1}{1 + \expf{\param}}

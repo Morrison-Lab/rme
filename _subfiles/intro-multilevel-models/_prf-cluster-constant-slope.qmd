@@ -39,7 +39,7 @@ $$
 && \text{(substitute)}
 \\
 &= \frac{\varpar}{\sspred} \cdot \paren{1 - \rho + \rho \cdot \nreps} % <!-- check-macro-expansions: allow: one minus a value, not a deviation -->
-&& \text{(cancel } \sspred \text{)}
+&& \text{(} \sspred / \sspred^2 = 1 / \sspred \text{)}
 \\
 &= \frac{\varpar}{\sspred} \cdot \paren{1 + \paren{\nreps - 1} \rho} % <!-- check-macro-expansions: allow: a count minus one, not a deviation -->
 && \text{(collect terms)}

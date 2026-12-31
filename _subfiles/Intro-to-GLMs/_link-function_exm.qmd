@@ -49,7 +49,7 @@ $$
 &= \frac{1/(1 + \ef{-1.2})}{\ef{-1.2}/(1 + \ef{-1.2})}
 && \text{(since } 1 - \mean = \ef{-1.2}/(1 + \ef{-1.2})\text{)}
 \\ &= \frac{1}{\ef{-1.2}}
-&& \text{(cancel } 1 + \ef{-1.2}\text{)}
+&& \text{(multiply top and bottom by } 1 + \ef{-1.2} \text{)}
 \\ &= \ef{1.2}
 && \text{(reciprocal of an exponential)}
 \ea

@@ -65,7 +65,7 @@ $$
 \\ &\quad - \E{R \condVar{\Outvar}{\Predvar}} - \Var{\condE{\Outvar}{\Predvar}}
 \\ &\quad \text{(distribute the minus sign)}
 \\ &= \E{\condVar{\Outvar}{\Predvar}} - \E{R \condVar{\Outvar}{\Predvar}}
-\\ &\quad \text{(cancel the equal terms)}
+\\ &\quad \text{(subtract the equal terms)}
 \\ &= \E{\condVar{\Outvar}{\Predvar} - R \condVar{\Outvar}{\Predvar}}
 \\ &\quad \text{(linearity of expectation)}
 \\ &= \E{\paren{1 - R} \condVar{\Outvar}{\Predvar}} % <!-- check-macro-expansions: allow: one minus an indicator, not a deviation -->

@@ -22,7 +22,7 @@ $$
 \\ &\quad \text{(expected mean squares)}
 \\
 &= br\sigma_L^2
-\\ &\quad \text{(cancel } r\sigma_B^2 + \sigma^2 \text{)}
+\\ &\quad \text{(subtract the equal terms)}
 \ea
 $$ {#eq-prf-nested-f-denominator}
 

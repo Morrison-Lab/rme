@@ -38,7 +38,7 @@ $$
 \\ &= \devof{\mean + c \paren{\alpha_j + \samplemean{\epsilon}{j}}}{\paren{\mean + \alpha_j}}
 \\ &\quad \text{(substitute the sample mean and the group mean)}
 \\ &= c \paren{\alpha_j + \samplemean{\epsilon}{j}} - \alpha_j
-\\ &\quad \text{(cancel } \mean \text{)}
+\\ &\quad \text{(} \mean - \mean = 0 \text{)}
 \\ &= c \alpha_j + c \samplemean{\epsilon}{j} - \alpha_j
 \\ &\quad \text{(distribute } c \text{)}
 \\ &= \paren{c - 1} \alpha_j + c \samplemean{\epsilon}{j} % <!-- check-macro-expansions: allow: a weight minus one, not a deviation -->

@@ -55,7 +55,7 @@ $$
 && \text{(exponential of a sum)}
 \\
 &= \expf{\b_1}
-&& \text{(cancel } \expf{\b_0}\text{)}
+&& \text{(divide top and bottom by } \expf{\b_0} \text{)}
 \ea
 $$ {#eq-chronic-mean-ratio}
 :::

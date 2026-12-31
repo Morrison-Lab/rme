@@ -25,13 +25,13 @@ $$
 && \text{(definition)}
 \\
 &= 2 \paren{-\frac{1}{2 \tau^2} \sqf{u - u} + \frac{1}{2 \tau^2} \sqf{u - 0}}
-&& \text{(cancel the logarithms)}
+&& \text{(subtract the equal logarithms)}
 \\
 &= 2 \cdot \frac{u^2}{2 \tau^2}
 && \text{(subtract)}
 \\
 &= \frac{u^2}{\tau^2}
-&& \text{(cancel 2)}
+&& \text{(} 2/2 = 1 \text{)}
 \ea
 $$ {#eq-boundary-lrt-positive}
 

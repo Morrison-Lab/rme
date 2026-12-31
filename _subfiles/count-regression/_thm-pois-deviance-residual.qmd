@@ -38,7 +38,7 @@ $$
 &\phantom{={}} - \sb{\outvar_\iobs \logf{\emean_\iobs} - \emean_\iobs - \logf{\outvar_\iobs!}}
 \\ &\quad \text{(substitute } \mean = \outvar_\iobs \text{ and } \mean = \emean_\iobs \text{)} \\
 &= \outvar_\iobs \logf{\outvar_\iobs} - \outvar_\iobs - \outvar_\iobs \logf{\emean_\iobs} + \emean_\iobs
-\\ &\quad \text{(cancel } \logf{\outvar_\iobs!} \text{)} \\
+\\ &\quad \text{(subtract the equal terms } \logf{\outvar_\iobs!} \text{)} \\
 &= \outvar_\iobs \paren{\logf{\outvar_\iobs} - \logf{\emean_\iobs}} - (\outvar_\iobs - \emean_\iobs)
 \\ &\quad \text{(group terms)} \\
 &= \outvar_\iobs \logf{\frac{\outvar_\iobs}{\emean_\iobs}} - (\outvar_\iobs - \emean_\iobs)
