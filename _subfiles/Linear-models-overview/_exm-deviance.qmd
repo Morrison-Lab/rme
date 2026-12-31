@@ -100,11 +100,14 @@ $$ {#eq-exm-deviance-rss}
 $$
 \ba
 \RSS_{\mathrm{sat}}
-&= (1-2)^2 + (3-2)^2 + (5-6)^2 + (7-6)^2 + (6-7)^2 + (8-7)^2
+&= \sqf{1 - 2} + \sqf{3 - 2} + \sqf{5 - 6} + \sqf{7 - 6} + \sqf{6 - 7} + \sqf{8 - 7}
 \\ &\quad \text{(add the squared residuals)}
 \\
+&= 1 + 1 + 1 + 1 + 1 + 1
+\\ &\quad \text{(square each residual)}
+\\
 &= 6
-\\ &\quad \text{(arithmetic)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-exm-deviance-rss-sat}
 
@@ -115,7 +118,7 @@ which is 5:
 $$
 \ba
 \eb_1
-&= \frac{\sumin (\predvar_i - \xbar)(\outvar_i - \outbar)}{\sumin (\predvar_i - \xbar)^2}
+&= \frac{\sumin \devof{\predvari}{\xbar} \devof{\outvari}{\outbar}}{\sumin \devof{\predvari}{\xbar}^2}
 \\ &\quad \text{(least-squares slope)}
 \\
 &= \frac{(-1)(-4) + (-1)(-2) + 0 + 0 + (1)(1) + (1)(3)}{1 + 1 + 0 + 0 + 1 + 1}
@@ -148,15 +151,18 @@ The [fitted values](#def-fitted-value) are $2.5$, $5$, and $7.5$ at $\predvar = 
 $$
 \ba
 \RSS
-&= (1-2.5)^2 + (3-2.5)^2 + (5-5)^2 + (7-5)^2 + (6-7.5)^2 + (8-7.5)^2
+&= \sqf{1 - 2.5} + \sqf{3 - 2.5} + \sqf{5 - 5} + \sqf{7 - 5} + \sqf{6 - 7.5} + \sqf{8 - 7.5}
 \\ &\quad \text{(add the squared residuals)}
 \\
+&= 2.25 + 0.25 + 0 + 4 + 2.25 + 0.25
+\\ &\quad \text{(square each residual)}
+\\
 &= 9
-\\ &\quad \text{(arithmetic)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-exm-deviance-rss-line}
 
-By @eq-exm-deviance-rss, the [residual deviance](#def-deviance) is $(9 - 6)/1$,
+According to @eq-exm-deviance-rss, the [residual deviance](#def-deviance) is $(9 - 6)/1$,
 which is 3.
 
 **Null model:** the [fitted value](#def-fitted-value) is $\outbar = 5$ for every [observation](@sds:def-observation):
@@ -164,15 +170,18 @@ which is 3.
 $$
 \ba
 \RSS_0
-&= (1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (6-5)^2 + (8-5)^2
+&= \sqf{1 - 5} + \sqf{3 - 5} + \sqf{5 - 5} + \sqf{7 - 5} + \sqf{6 - 5} + \sqf{8 - 5}
 \\ &\quad \text{(add the squared residuals)}
 \\
+&= 16 + 4 + 0 + 4 + 1 + 9
+\\ &\quad \text{(square each residual)}
+\\
 &= 34
-\\ &\quad \text{(arithmetic)}
+\\ &\quad \text{(add)}
 \ea
 $$ {#eq-exm-deviance-rss-null}
 
-By @eq-exm-deviance-rss, the [null deviance](#def-null-deviance) is $(34 - 6)/1$,
+According to @eq-exm-deviance-rss, the [null deviance](#def-null-deviance) is $(34 - 6)/1$,
 which is 28.
 
 The straight line's [residual deviance](#def-deviance) (3) is much smaller than the [null deviance](#def-null-deviance) (28):
