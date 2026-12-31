@@ -5,7 +5,7 @@
 
 Take two animals of one herd in the cattle [data](@sds:def-data-set),
 one seen in period 1 and one seen in period 4.
-@exm-marginal-model gives their population-averaged [probabilities](@pds:def-probability) of a new case.
+@exm-marginal-model gives their population-averaged [probabilities](@pds:def-probability) of a new [case](@sds:def-case).
 We use the [exchangeable working correlation](#def-exchangeable-correlation) of 0.03 from @exm-exchangeable-correlation.
 
 ```{r}
