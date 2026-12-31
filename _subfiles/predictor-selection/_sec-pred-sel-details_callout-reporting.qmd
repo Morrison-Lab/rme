@@ -11,5 +11,5 @@ When selection procedures are used:
 3. Interpret novel, weak, and borderline [significant](@sds:def-statistically-significant) findings
    with explicit caution [@vittinghoff2e, p. 426].
 4. Fit other models with different [predictors](#def-predictors),
-   and report whether the main conclusions stay the same [@heinze2018variable, Section 3.1.3].
+   and report whether the main findings stay the same [@heinze2018variable, Section 3.1.3].
 :::
