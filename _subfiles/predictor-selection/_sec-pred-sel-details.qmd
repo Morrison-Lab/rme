@@ -39,7 +39,7 @@ The main alternatives to [backward selection](@lds:def-backward-selection) are [
 
 - **[Forward selection](@lds:def-forward-selection)**:
   starts with the model that has only the [intercept term](@mds:def-intercept-term),
-  and at each step adds the predictor providing the greatest improvement.
+  and adds predictors one at a time, each time the one that improves the model most.
   More prone to missing [negatively confounded](#def-negative-confounding) sets of variables
   (sets where no member appears important unless all are included),
   as in @exm-negative-confounding-forward.
