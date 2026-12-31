@@ -1,14 +1,16 @@
 :::{#exr-prac-exp-mle}
 #### Exponential MLE (adapted from @dobson4e, Chapter 3)
 
-Let $X_1, \ldots, X_n \siid \text{Exponential}(\pmean)$,
-so that
+<!-- local-definition-ok: the practice exam poses this exercise on its own page -->
+
+Let $\Rvar_1, \ldots, \Rvar_{\nobs}$ be [independent and identically distributed](@pds:def-iid) [exponential](@pds:def-exponential) [random variables](@pds:def-random-variable) with [mean](@pds:def-expectation) $\pmean > 0$.
+Each one has this [density](@pds:def-pdf) at every $\rvar > 0$:
+
 $$
-\p(X = x \mid \pmean) = \frac{1}{\pmean} e^{-x/\pmean},
-\quad x > 0, \quad \pmean > 0.
-$$
+\condp{\Rvar = \rvar}{\pmean} = \frac{1}{\pmean} \expf{-\frac{\rvar}{\pmean}}
+$$ {#eq-prac-exp-mle-density}
 
 Write the [log-likelihood](@sds:def-loglik) $\llik(\pmean; \vx)$
-for the observed data $\vx = (x_1, \ldots, x_n)$.
+for the [observed](@pds:def-realization) [data](@sds:def-data-set) $\vx = \paren{\rvar_1, \ldots, \rvar_{\nobs}}$.
 
 :::

@@ -1,5 +1,5 @@
-The models in earlier chapters assumed that the outcomes
-$Y_1, \ldots, Y_n$ were mutually independent given the covariates.
+The models in earlier chapters assumed that the [outcomes](#def-outcome)
+$\Outvar_1, \ldots, \Outvar_{\nobs}$ were [mutually independent](@pds:def-indpt) given the [covariates](@sds:def-covariate).
 Many epidemiologic studies collect data in **clusters**:
 repeated measurements on the same person,
 patients treated at the same hospital,

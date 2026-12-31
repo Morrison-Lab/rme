@@ -41,12 +41,15 @@ The fitted counts do not match the individual rows, though:
 ```{r}
 #| label: insurance-fitted-rows
 #| code-fold: show
-head(cbind(ins[c("District", "Age")], observed = ins$Claims,
-           fitted = round(fitted(ins_glm), 1)), 4)
+ins_rows <- ins |>
+  dplyr::mutate(fitted = fitted(ins_glm)) |>
+  dplyr::select(District, Age, observed = Claims, fitted) |>
+  head(4)
+ins_rows
 ```
 
-The first four rows have 38, 35, 20, and 156 observed claims,
-but fitted counts of about 38.4, 44.0, 35.6, and 196.9:
-the model has no indicator for each row,
+The first four rows have `r knitr::combine_words(ins_rows$observed)` observed claims,
+but [fitted](#def-fitted-value) counts of about `r sprintf("%.1f", ins_rows$fitted) |> knitr::combine_words()`.
+The model has no [indicator](@sds:def-indicator-variable) for each row,
 so @cor-pois-fitted-group-totals says nothing about individual rows.
 :::
