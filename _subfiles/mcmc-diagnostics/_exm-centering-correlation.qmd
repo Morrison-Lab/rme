@@ -87,5 +87,5 @@ stopifnot(
 With the raw dose, the correlation is almost $-1$,
 because the doses are far from 0 compared with their spread.
 Centering at the mean dose leaves a correlation of about `r sprintf("%.2f", theorem_correlation[["Mean dose"]])`,
-and centering at the weighted mean leaves none, by @thm-centering-correlation.
+and centering at the [weighted mean](@lads:def-weighted-average) leaves none, by @thm-centering-correlation.
 :::

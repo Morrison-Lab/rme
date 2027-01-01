@@ -15,7 +15,7 @@ $$
 $$ {#eq-centering-information}
 
 with positive weights $w_i$.
-Let $\predbar_w$ be the weighted mean of the covariate,
+Let $\predbar_w$ be the [weighted mean](@lads:def-weighted-average) of the covariate,
 and let $v$ be its weighted [variance](@pds:def-variance):
 
 $$
@@ -41,7 +41,7 @@ Let $A \eqdef \sumto{i}{\nobs} w_i$ be the [sum](@mds:def-summation) of the weig
 By @eq-centering-weighted-moments, $\sumto{i}{\nobs} w_i \predvar_i = A \predbar_w$,
 and $\sumto{i}{\nobs} w_i \sqf{\predvar_i - \predbar_w} = A v$.
 
-**The off-diagonal entry of $\matr{J}$:**
+**The [off-diagonal entry](@lads:def-off-diagonal-entry) of $\matr{J}$:**
 
 $$
 \ba
