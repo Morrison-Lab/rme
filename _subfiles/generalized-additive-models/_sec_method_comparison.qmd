@@ -148,7 +148,7 @@ stopifnot(
   For the [smoothing spline](#def-smoothing-spline), that [ratio](@mds:def-ratio) is `r sprintf("%.1f", reml_ratio)`.
   This polynomial does well here
   because `r n` [observations](@sds:def-observation) cover the whole [interval](@mcs:def-interval).
-  Polynomials beyond [degree](@mds:def-polynomial-degree) 3 or 4 can take strange shapes near the ends [@james2021islr2e, §7.1],
+  Polynomials beyond [degree](@mds:def-polynomial-degree) 3 or 4 can take strange shapes near the ends [@james2021islr2e, p. 290],
   and sparser [data](@sds:def-data-set) would make those shapes worse.
 - **A REML-selected [smoothing spline](#def-smoothing-spline) doesn't require a degrees-of-freedom choice.**
   The `df = 6` for the natural cubic spline was a modeler choice.

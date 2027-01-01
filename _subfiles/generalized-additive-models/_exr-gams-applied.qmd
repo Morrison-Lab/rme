@@ -1,5 +1,5 @@
 ::: notes
-Applied exercises adapted from @james2021islr2e [§7.9] and
+Applied exercises adapted from @james2021islr2e [pp. 323--326] and
 @hastie2009esl2e [§9.1].
 :::
 

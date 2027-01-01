@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.2].
+Adapted from @james2021islr2e [pp. 292--294].
 :::
 
 **Step functions** are the opposite extreme from polynomials: instead of letting the response depend smoothly on $X$, they cut the range of $X$ into bins and fit a separate constant within each bin.

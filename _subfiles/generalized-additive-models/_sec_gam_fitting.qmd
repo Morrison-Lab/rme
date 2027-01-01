@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @wood2017generalized [§6].
+Adapted from @wood2017generalized [Ch. 6].
 :::
 
 The standard tool for fitting GAMs in R is the `mgcv` package [@wood2017generalized].

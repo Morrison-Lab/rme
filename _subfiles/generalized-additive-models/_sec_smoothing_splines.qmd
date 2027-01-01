@@ -1,5 +1,5 @@
 ::: notes
-Adapted from @james2021islr2e [§7.5] and @wood2017generalized [§5--6].
+Adapted from @james2021islr2e [pp. 301--304] and @wood2017generalized [Ch. 5--6].
 :::
 
 Regression splines force the modeler to make several choices --- basis type, number of knots, knot locations --- that affect the result.

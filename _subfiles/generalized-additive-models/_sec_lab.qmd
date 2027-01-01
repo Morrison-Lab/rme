@@ -4,41 +4,41 @@
 
 ## Polynomial regression {.unnumbered}
 
-Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree [@james2021islr2e, §7.1].
+Fit degree-1 through degree-5 polynomials, then use ANOVA to select degree [@james2021islr2e, p. 314]. <!-- check-term-links: allow: "ANOVA" here is a table of F tests for nested models, not the one-way ANOVA -->
 
 {{< include _subfiles/generalized-additive-models/_lab-polynomial.qmd >}}
 
 ## Step functions {.unnumbered}
 
-Cut `age` into four intervals and fit a piecewise-constant model [@james2021islr2e, §7.2].
+Cut `age` into four [intervals](@mcs:def-interval) and fit a piecewise-constant model [@james2021islr2e, p. 316].
 
 {{< include _subfiles/generalized-additive-models/_lab-step-functions.qmd >}}
 
 ## Regression splines {.unnumbered}
 
-Fit a cubic B-spline with knots at ages 25, 40, and 60, and a natural cubic spline with the same knots [@james2021islr2e, §7.4].
+Fit a [cubic B-spline](#def-spline) with [knots](#def-knot) at ages 25, 40, and 60, and a [natural cubic spline](#def-natural-cubic-spline) with the same knots [@james2021islr2e, p. 317].
 
 {{< include _subfiles/generalized-additive-models/_lab-regression-splines.qmd >}}
 
 ## Smoothing splines and local regression {.unnumbered}
 
-A smoothing spline selects the penalty parameter $\l$ by generalized cross-validation (GCV);
-LOESS uses a local polynomial fit [@james2021islr2e, §7.5--7.6].
+A [smoothing spline](#def-smoothing-spline) selects the [penalty parameter](@sds:def-tuning-parameter) $\l$ by [generalized cross-validation (GCV)](@lds:def-gcv).
+LOESS uses a local [polynomial](@mds:def-polynomial) fit [@james2021islr2e, pp. 302--306].
 
 {{< include _subfiles/generalized-additive-models/_lab-smoothing-splines.qmd >}}
 
 ## GAMs: continuous outcome {.unnumbered}
 
 Fit three GAMs for `wage` on the `Wage` data and compare them with [AIC](@sds:def-aic).
-The book's lab [@james2021islr2e, §7.8.3] uses the `gam` package,
+The book's lab [@james2021islr2e, p. 319] uses the `gam` package,
 with [smoothing splines](#def-smoothing-spline) `s(year, 4)` and `s(age, 5)` of 4 and 5 degrees of freedom.
 It compares, using `anova()`, a model without `year`, a model with `year` entering as a straight line,
 and a model with `year` smooth.
 This lab uses `mgcv` instead, so the smooths `s(year, k = 4)` and `s(age, k = 5)` have basis dimension 4 and 5,
 which is not the same as 4 and 5 degrees of freedom,
 and `mgcv` chooses the amount of smoothing itself.
-It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection;
-for new analyses prefer `method = "REML"` (see @sec-smoothing-splines and @sec-gam-fitting).
+It uses the `mgcv` default `method = "GCV.Cp"` for smoothness selection.
+For new analyses, we recommend `method = "REML"` (see @sec-smoothing-splines and @sec-gam-fitting).
 In the Python tab, `pygam`'s `n_splines = 4` and `n_splines = 5` are likewise basis sizes,
 not degrees of freedom,
 and `gridsearch()` chooses the smoothing penalties.
