@@ -21,7 +21,7 @@ Next to it, the table gives the hazard ratio itself,
 and then a [Wald test](@sds:def-wald-test).
 
 The (not shown) group 3 vs. group 2 log hazard ratio is
-`r round(coef(bmt_cox)["groupHigh Risk AML"], 4)` − (`r round(coef(bmt_cox)["groupLow Risk AML"], 4)`) =
+`r round(coef(bmt_cox)["groupHigh Risk AML"], 4)` - (`r round(coef(bmt_cox)["groupLow Risk AML"], 4)`) =
 `r round(coef(bmt_cox)["groupHigh Risk AML"] - coef(bmt_cox)["groupLow Risk AML"], 4)`.
 The hazard ratio is `r round(exp(coef(bmt_cox)["groupHigh Risk AML"] - coef(bmt_cox)["groupLow Risk AML"]), 3)`.
 
@@ -30,24 +30,48 @@ Inference on all coefficients and combinations can be constructed using
 as with [logistic regression](#def-logistic-regression)
 and [Poisson regression](#def-poisson-reg).
 
-**Concordance** is agreement of first failure between pairs of subjects
-and higher predicted risk between those subjects, omitting
-non-informative pairs.
+```{r}
+#| label: bmt-cox-tests
+#| include: false
+bmt_summary <- summary(bmt_cox)
+bmt_pairs <- bmt_cox$concordance
+bmt_comparable <- bmt_pairs[c("concordant", "discordant", "tied.x")] |> sum()
+bmt_sum_z2 <- sum(bmt_summary$coefficients[, "z"]^2)
+bmt_logrank <- survdiff(Surv(t2, d3) ~ group, data = bmt)
+```
 
-The Rsquare value is Cox and Snell's pseudo R-squared and is not very
-useful.
+The `Concordance` line gives the [C-index](#def-c-index) of the model,
+`r round(bmt_summary$concordance[["C"]], 3)`.
+Everyone in a group has the same [predicted](@pds:def-prediction) [risk score](#def-risk-score),
+so `r bmt_pairs[["tied.x"]]` of the `r bmt_comparable` [comparable pairs](#def-comparable-pair) are ties,
+and each tie adds one half.
 
 ## Tests for nested models
 
-`summary()` prints three tests for whether the model with the group
-covariate is better than the one without
+`summary()` prints three [tests](@sds:sec-hypothesis-tests) of the [null hypothesis](@sds:def-null-hypothesis) that both [coefficients](#def-linear-predictor) are 0.
+They compare the model with the group [covariate](@sds:def-covariate) to the model without it.
+Under the null hypothesis, each [statistic](@sds:def-test-statistic) has approximately a [chi-squared distribution with 2 degrees of freedom](@sds:def-chi-square-dist):
 
--   `Likelihood ratio test` ([chi-squared](@sds:def-chi-square-dist))
--   `Wald test` (also chi-squared), obtained by adding the squares of the z-scores
--   `Score` = [log-rank test](#thm-logrank-two-group), as with comparison of [survival functions](#def-surv-fn).
+- **`Likelihood ratio test`:** the [likelihood ratio test](#def-lrt),
+  computed from the [partial likelihoods](#def-ph-partial-lik) of the two models.
+- **`Wald test`:** the [Wald statistic for several constraints](@sds:def-wald-statistic-q).
+  It is `r round(bmt_summary$waldtest[["test"]], 2)` here.
+  It is not the [sum](@mds:def-summation) of the [squared](@mds:def-square) z-scores, `r round(bmt_sum_z2, 2)`.
+  Both coefficients compare a group with the ALL group,
+  so their [estimates](@sds:def-estimate) are [correlated](@pds:def-correlation),
+  and the [Wald statistic](@sds:def-wald-statistic-q) uses their [covariance](@pds:def-cov).
+- **`Score (logrank) test`:** the score test.
+  If no two [events](#def-outcome-event) happen at the same time,
+  its statistic equals the [log-rank statistic](#def-logrank-test) [@klein2003survival, p. 257].
+  The `bmt` [data](@sds:def-data-set) have some tied [event times](#def-time-to-event),
+  so the score statistic, `r round(bmt_summary$sctest[["test"]], 3)`,
+  is close to the log-rank statistic from `survdiff()`, `r round(bmt_logrank$chisq, 3)`,
+  but not equal to it.
 
-The [likelihood ratio test](#def-lrt) is probably best in smaller samples, followed
-by the [Wald test](@sds:def-wald-test).
+In small [samples](@sds:def-sample), we recommend the likelihood ratio test.
+In a [simulation study](@sds:def-simulation-study) of a [Cox model](#def-ph-model) with one [binary covariate](@sds:def-binary-var),
+the likelihood ratio test did slightly better than the [Wald test](@sds:def-wald-test) in the smaller samples,
+and the score test rejected a true null hypothesis too often [@klein2003survival, pp. 271--272].
 
 ## Survival Curves from the Cox Model
 
