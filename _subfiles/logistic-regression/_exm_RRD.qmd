@@ -16,11 +16,11 @@ for OC users compared to non-users is:
 
 $$
 \ba
-\est\xi(\probf{OC}, \probf{\neg OC})
-&= \xi(\eprobf{OC}, \eprobf{\neg OC})
+\eRRD\paren{\probf{OC}, \probf{\neg OC}}
+&= \RRDf{\eprobf{OC}, \eprobf{\neg OC}}
 && \text{(invariance of MLEs)}
 \\
-&= \frac{\delta(\eprobf{OC}, \eprobf{\neg OC})}{\eprobf{\neg OC}}
+&= \frac{\RDf{\eprobf{OC}, \eprobf{\neg OC}}}{\eprobf{\neg OC}}
 && \text{(relative risk difference)}
 \\
 &= \frac{`r rd_OC`}{`r risk_no_oc_text`}
@@ -38,8 +38,8 @@ and the [denominator](@mds:def-denominator) `r risk_no_oc_text` is the estimate 
 
 $$
 \ba
-\est\xi(\probf{OC}, \probf{\neg OC})
-&= \est\rho(\probf{OC}, \probf{\neg OC}) - 1
+\eRRD\paren{\probf{OC}, \probf{\neg OC}}
+&= \eriskratiof{\probf{OC}, \probf{\neg OC}} - 1
 && \text{(risk ratio minus 1)}
 \\
 &\approx `r round(rr, 3)` - 1

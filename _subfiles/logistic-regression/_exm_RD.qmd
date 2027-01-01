@@ -18,8 +18,8 @@ between OC users and OC non-users is:
 
 $$
 \ba
-\est\delta(\probf{OC}, \probf{\neg OC})
-&= \delta(\eprobf{OC}, \eprobf{\neg OC})
+\eRD\paren{\probf{OC}, \probf{\neg OC}}
+&= \RDf{\eprobf{OC}, \eprobf{\neg OC}}
 && \text{(invariance of MLEs)}
 \\
 &= \eprobf{OC} - \eprobf{\neg OC}

@@ -17,8 +17,8 @@ With the OC users as the reference instead, the estimate is:
 
 $$
 \ba
-\xi(\eprob(\neg OC), \eprob(OC))
-&\eqdef \frac{\delta(\eprob(\neg OC), \eprob(OC))}{\eprob(OC)}
+\RRDf{\eprobf{\neg OC}, \eprobf{OC}}
+&\eqdef \frac{\RDf{\eprobf{\neg OC}, \eprobf{OC}}}{\eprobf{OC}}
 && \text{(definition)}
 \\ &= \frac{`r ref_rd_switched`}{`r ref_risk_OC`}
 && \text{(substitute the estimates)}
@@ -32,8 +32,8 @@ So the estimate of the [risk](#def-risk-epi) for OC non-users is about `r round(
 
 $$
 \ba
-\xi(\eprob(\neg OC), \eprob(OC))
-&= \invp{\xi(\eprob(OC), \eprob(\neg OC)) + 1} - 1
+\RRDf{\eprobf{\neg OC}, \eprobf{OC}}
+&= \invp{\RRDf{\eprobf{OC}, \eprobf{\neg OC}} + 1} - 1
 \\ &\quad \text{(switched reference)}
 \\ &\approx \invp{`r round(rrd_OC, 3)` + 1} - 1
 \\ &\quad \text{(first estimate)}

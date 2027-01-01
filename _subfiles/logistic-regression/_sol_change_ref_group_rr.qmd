@@ -4,12 +4,12 @@ For the [risk ratio](#def-RR):
 
 $$
 \ba
-\rho(\prob_2,\prob_1)
+\riskratiof{\prob_2,\prob_1}
 &\eqdef \frac{\prob_2}{\prob_1}
 && \text{(definition of risk ratio)}
 \\ &= \invp{\frac{\prob_1}{\prob_2}}
 && \text{(reciprocal of the inverted fraction)}
-\\ &= \inv{\rho(\prob_1,\prob_2)}
+\\ &= \inv{\riskratiof{\prob_1,\prob_2}}
 && \text{(definition of risk ratio)}
 \ea
 $$ {#eq-rr-switch-ref-steps}

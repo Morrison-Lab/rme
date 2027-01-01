@@ -18,8 +18,8 @@ With the OC users as the reference instead, the estimate is:
 
 $$
 \ba
-\rho(\eprob(\neg OC), \eprob(OC))
-&\eqdef \frac{\eprob(\neg OC)}{\eprob(OC)}
+\riskratiof{\eprobf{\neg OC}, \eprobf{OC}}
+&\eqdef \frac{\eprobf{\neg OC}}{\eprobf{OC}}
 && \text{(definition of risk ratio)}
 \\ &= \frac{`r ref_risk_nOC`}{`r ref_risk_OC`}
 && \text{(substitute the estimated risks)}

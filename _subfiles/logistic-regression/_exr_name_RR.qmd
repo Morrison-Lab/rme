@@ -7,7 +7,7 @@ Let $\prob_1$ and $\prob_2 > 0$ be two [probabilities](@pds:def-probability).
 Name this function of them:
 
 $$
-\rho(\prob_1, \prob_2) = \frac{\prob_1}{\prob_2}
+\riskratiof{\prob_1, \prob_2} = \frac{\prob_1}{\prob_2}
 $$ {#eq-exr-name-RR}
 
 :::

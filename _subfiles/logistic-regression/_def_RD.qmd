@@ -1,12 +1,12 @@
 :::{#def-RD}
 #### Risk difference
-<!-- local-definition-ok: the difference of any two probabilities, with the delta notation that later sections use; sds defines the risk difference of a group compared with a reference group -->
+<!-- local-definition-ok: the difference of any two probabilities, in the function form that later sections use; sds defines the risk difference of a group compared with a reference group -->
 
 The **[risk difference](@sds:def-risk-difference)** of two [probabilities](@pds:def-probability) $\prob_1$ and $\prob_2$
 is the [difference of](@mds:def-signed-difference) their values [@wikipedia_risk_difference]:
 
 $$
-\delta(\prob_1, \prob_2) \eqdef \prob_1 - \prob_2
+\RDf{\prob_1, \prob_2} \eqdef \prob_1 - \prob_2
 $$ {#eq-def-RD}
 
 <!-- no-graph: a difference of two numbers; the worked examples later in this chapter compute it for specific groups -->
