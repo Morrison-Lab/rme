@@ -1,0 +1,15 @@
+# Configuration for crate-ci/typos, read by the check-typos workflow
+# (.github/workflows/check-typos.yml). https://github.com/crate-ci/typos
+# Each entry is a word typos reads as a misspelling that rme uses on purpose.
+
+[default.extend-words]
+# Quarto theorem cross-reference prefix (#thm-, @thm-).
+thm = "thm"
+# The license name CC BY-NC-ND, in its address.
+nd = "nd"
+# The "Lik" in R's logLik(), and labels such as @sds:def-lik.
+Lik = "Lik"
+# The generalized additive model, and mgcv::gam().
+gam = "gam"
+# A predicted value, in code.
+yhat = "yhat"

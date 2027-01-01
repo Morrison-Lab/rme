@@ -1,0 +1,32 @@
+# Checks the lines a pull request adds to the site's pages for typos (gha#3412).
+# The Spellcheck workflow (check-spelling.yaml) reads only DESCRIPTION, man/,
+# vignettes/, and the README, NEWS and index files at the root, so it never sees
+# the chapters.
+# This check runs crate-ci/typos, which flags known misspellings rather than
+# unknown words, so package names and jargon need no word list.
+# A word that typos misreads goes in _typos.toml.
+# It is diff-scoped, so it never reflags older text. A manual run scans the whole tree.
+# No push trigger: a push run has no base to diff against and would check nothing.
+name: Check typos
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-typos.yml@v3
+    with:
+      # Git pathspecs, not shell globs: `*.qmd` also matches every page in a folder.
+      globs: '*.qmd *.md'
+      # Vendored and submodule files are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      base-ref: ${{ github.event_name == 'workflow_dispatch' && 'all' || '' }}
