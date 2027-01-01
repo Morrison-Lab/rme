@@ -7,8 +7,8 @@ greater than $t$ have not relapsed, and those with relapse time less
 than $t$ have relapsed, but we don't know if patients with censored
 time less than $t$ have relapsed or not.
 
--   The procedure we usually use is the [Kaplan-Meier product-limit](#def-KM-estimator)
-estimator of the [survival function](#def-surv-fn).
+-   The standard [estimator](@sds:def-estimator) of the [survival function](#def-surv-fn)
+is the [Kaplan-Meier product-limit estimator](#def-KM-estimator) [@klein2003survival, p. 92].
 
 -   The [Kaplan-Meier estimator](#def-KM-estimator) is a step function (like the [empirical cdf](@sds:def-empirical-cdf)), <!-- check-forward-crossrefs: allow: this list introduces the estimator that the section goes on to define -->
 which changes value only at the [event](@pds:def-event) times, not at the
