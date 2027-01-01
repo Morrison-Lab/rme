@@ -49,6 +49,9 @@ $$
 &= \frac{8t}{25 + 4t^2} \cd \frac{25 + t^2}{2t}
 && \text{(divide by a fraction)}
 \\
+&= \frac{8t (25 + t^2)}{2t (25 + 4t^2)}
+&& \text{(multiply the fractions)}
+\\
 &= \frac{4 (25 + t^2)}{25 + 4t^2}
 && \text{(divide the top and bottom by } 2t \text{)}
 \ea

@@ -404,17 +404,20 @@ that is both a [proportional hazards model](#def-ph-model) and an [accelerated f
 [@klein2003survival, p. 49].
 The [exponential distribution](@pds:def-exponential) is the Weibull distribution with $p = 1$.
 
-Three other families of [distributions](@pds:def-distribution) are used in AFT models for [survival data](#def-time-to-event):
+Three other families of [distributions](@pds:def-distribution) are used in AFT models for [survival data](#def-time-to-event).
+An AFT model from a family with no Weibull member is not a proportional hazards model.
+This fact covers the first two families in the list, but not the third:
 
 - **The [log-logistic](#def-loglogistic) family**:
-  an AFT model from this family is not a proportional hazards model.
-  @thm-loglogistic-aft-odds shows that its [odds ratio](#def-OR) is constant over time instead.
+  no member is a Weibull distribution.
+  @thm-loglogistic-aft-odds shows that an AFT model from this family
+  has an [odds ratio](#def-OR) that is constant over time.
 - **The [log-normal](#def-lognormal) family**:
-  an AFT model from this family is not a proportional hazards model either.
+  no member is a Weibull distribution.
 - **The generalized gamma family**: <!-- check-term-links: allow: the generalized gamma family is a larger family than the gamma distribution -->
   this family includes the Weibull, exponential, and log-normal families
   [@klein2003survival, p. 406].
-  Some of its AFT models are therefore also proportional hazards models.
+  Its Weibull and exponential AFT models are also proportional hazards models.
 
 {{< slidebreak >}}
 

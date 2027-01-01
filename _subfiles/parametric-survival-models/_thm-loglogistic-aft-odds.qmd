@@ -5,8 +5,7 @@ Suppose that an [event time](#def-time-to-event) $T$ follows an [accelerated fai
 whose [baseline survival function](#def-baseline-surv) is [log-logistic](#def-loglogistic)
 with shape $\shape > 0$ and [median](#def-median-survival) $m > 0$.
 Then at every time $t > 0$,
-the [odds](#def-odds) that the event has occurred <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
-for [covariate pattern](@sds:def-covariate-pattern) $\vx$,
+the [odds](#def-odds) for [covariate pattern](@sds:def-covariate-pattern) $\vx$ that the event has occurred, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event -->
 divided by the odds for the [baseline](#def-baseline-surv) pattern,
 equal the [acceleration factor](#def-acceleration-factor) raised to the [power](@mds:def-power) $\shape$
 [@klein2003survival, p. 404]:
@@ -46,8 +45,9 @@ $$
 \ea
 $$ {#eq-prf-loglogistic-base-odds}
 
-In an [AFT model](#def-aft), $\condsurvf{t}{\vx} = \basesurvf{t \cd \accelfactorf{\vx}}$,
-so the odds for $\vx$ at time $t$ are the [baseline](#def-baseline-surv) odds at time $t \cd \accelfactorf{\vx}$:
+In an [AFT model](#def-aft),
+the [survival function](#def-surv-fn) for $\vx$ at time $t$ is the baseline survival function at time $t \cd \accelfactorf{\vx}$.
+Therefore, the odds for $\vx$ at time $t$ are the [baseline](#def-baseline-surv) odds at time $t \cd \accelfactorf{\vx}$:
 
 $$
 \ba
@@ -66,7 +66,8 @@ $$
 \ea
 $$ {#eq-prf-loglogistic-aft-odds}
 
-The baseline odds are positive because $t > 0$.
+The baseline odds are positive,
+because $t > 0$.
 Dividing both sides by them gives @eq-loglogistic-aft-odds.
 
 :::
