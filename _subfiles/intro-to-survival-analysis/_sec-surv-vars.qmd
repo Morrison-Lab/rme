@@ -6,7 +6,7 @@ and typically have skewed [distributions](@pds:def-distribution) with long tails
 not from the [Gaussian distribution](@pds:def-normal),
 which gives a positive [probability](@pds:def-probability) to negative times.
 -   Some [observations](@sds:def-observation) can be **[censored](#def-right-censor)**:
-we do not know when the event happened.
+we do not know when the [event](#def-outcome-event) happened.
 -   Often, these event times are **[right-censored](#def-right-censor)**,
 meaning that we know that the event occurred after some known time $t$,
 but we don't know the actual event time,
