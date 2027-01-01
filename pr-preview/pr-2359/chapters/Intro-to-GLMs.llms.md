@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:03:30 (UTC)
+Last modified: 2027-01-01: 3:33:32 (UTC)
 
 # 1 Introduction
 
@@ -2481,7 +2481,7 @@ For a positive mean, the `inverse`, `1/mu^2`, and `sqrt` links produce only posi
 
 - When predicting an inherently positive outcome, a [log link](#def-link-function) is often appropriate, since its [inverse link function](#def-inverse-link) gives only positive means. The log link is ${g\mathopen{}\left(\mu\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$. Its inverse link function is ${{g^{-1}}\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$.
 
-- An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. While log-transforming the outcome works well for positive continuous measurements, it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
+- An alternative to fitting a generalized linear model with a log link is to apply a log transformation directly to the outcome. The two models describe different quantities: a log link models the log of the mean outcome, and the transformation models the mean of the log outcome. So transforming the [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) of the second model back with an [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) does not [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean outcome. If the log outcome has a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal), the back-transformed predictions estimate the [median](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) outcome [\[3, p. 314\]](#ref-vittinghoff2e). [Example: Gamma regression compared with a model for log copper](../chapters/parametric-survival-models.llms.md#exm-gamma-vs-log-outcome) compares the two models on the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Also, log-transforming the outcome works for positive continuous measurements, but it cannot be applied directly to binary outcomes or to count outcomes that can equal zero.
 
 [Table 10.1](#tbl-glm-families) lists the outcome families available in R’s [`glm()`](https://rdrr.io/r/stats/glm.html) function. For each family, it gives the default link and the other links that the family lists by name. Each family also accepts the quoted name of any other link in [Table 10.2](#tbl-glm-links), as in `poisson(link = "inverse")`. That second table defines each link function.
 

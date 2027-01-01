@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 3:03:30 (UTC)
+Last modified: 2027-01-01: 3:33:32 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2918,12 +2918,14 @@ Later, the [Parametric Survival Models](../chapters/parametric-survival-models.l
 
 > **NOTE:**
 >
-> **Example 5.5 (Ages at death in the US in 2004 are skewed to the left)** As in [Example 4.16](#exm-hazard-ratio-us-sex), we use the 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) as the [hazards](#def-hazard) of a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), here of females. The `survexp.us` table in the `survival` package gives one rate for each year of age [\[26\]](#ref-therneau2026survival). Let ${\mathbb{h}}_a$ be the rate for age $a$, and use it as the hazard at every time between ages $a$ and $a + 1$. Then the [survival function](#def-surv-fn) at a birthday $a \ge 1$ is:
+> **Example 5.5 (Ages at death in the US in 2004 are skewed to the left)** As in [Example 4.16](#exm-hazard-ratio-us-sex), we use the 2004 US death [rates](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) as the [hazards](#def-hazard) of a hypothetical [population](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population), here of females. The `survexp.us` table in the `survival` package gives one rate for each year of age [\[26\]](#ref-therneau2026survival). Let ${\mathbb{h}}_a$ be the rate for age $a$, and use it as the hazard at every time between ages $a$ and $a + 1$. Then the [survival function](#def-surv-fn) at each whole age $a \ge 0$ is:
 >
 > $$\mathbb{S}(a) = {\operatorname{exp}\mathopen{}\left\{-\sum_{k=0}^{a - 1} {\mathbb{h}}_k\right\}\mathclose{}}
 > \tag{5.15}$$
 >
-> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one [survival probability](#def-surv-fn) from another:
+> At age 0 the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) has no terms, and everyone is alive.
+>
+> The [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death between ages $a$ and $a + 1$ comes from subtracting one value of the survival function from another:
 >
 > $${\Pr\mathopen{}\left(T \in [a, a + 1)\right)\mathclose{}} = \mathbb{S}(a) - \mathbb{S}(a + 1)
 > \tag{5.16}$$
