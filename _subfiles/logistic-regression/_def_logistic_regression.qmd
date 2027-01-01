@@ -13,6 +13,7 @@ $$
 \probf{\vx_\iobs} = \expitf{\vx_\iobs \cdot \vb}
 $$ {#eq-logistic-model}
 
+@def-expit defines the expit later on this page.
 Using such a model is called *logistic regression*.
 
 :::
