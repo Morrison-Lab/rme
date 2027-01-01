@@ -28,12 +28,12 @@ over the exposed subgroup plus an estimation-error term:
 $$
 \ba
 \eprob_a(a)
-&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \eprobf{a, z_i}
+&= \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \eprobf{a, z_i}
 && \text{[definition]}
 \\
-&= \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
+&= \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
 \\
-&\quad + \frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
+&\quad + \frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \devof{\eprobf{a, z_i}}{\teal{\probf{a, z_i}}}
 && \text{[split each fitted risk]}
 \ea
 $$ {#eq-subgroup-pm-split}
@@ -43,7 +43,7 @@ by the same bounded-predictor Lipschitz bound as in @thm-g-computation-consisten
 
 $$
 \ba
-\frac{1}{\groupsize{a}}\sum_{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\probf{a, z_i}}}
+\frac{1}{\groupsize{a}}\sumover{i : \Trtvar_i = a}\abs{\eprobf{a, z_i} - \teal{\probf{a, z_i}}}
 &\le \tfrac{B}{4}\,\norm{\eb - \b^*}
 && \text{[Lipschitz bound]}
 \\
@@ -57,7 +57,7 @@ from the [conditional distribution](@pds:def-cond-distribution) of $Z$ in the ex
 So the weak law of large numbers gives:
 
 $$
-\frac{1}{\groupsize{a}} \sum_{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
+\frac{1}{\groupsize{a}} \sumover{i : \Trtvar_i = a} \teal{\probf{a, z_i}}
 \inprob \condE{\teal{\probf{a, Z}}}{\Trtvar = a}
 $$ {#eq-subgroup-pm-wlln}
 
