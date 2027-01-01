@@ -452,7 +452,9 @@ We avoid an offset here for two reasons:
   we [estimate](@sds:def-estimate) only the part of the effect that does not go through injecting.
   We want the *total* effect of homelessness on needle sharing. <!-- check-term-links: allow: a total effect includes every causal path; it is not a sum -->
 - **An offset assumes proportionality.**
-  We use an offset when we know "by construction" that the [coefficient](#def-linear-predictor) of its [logarithm](@mds:def-natural-log) is exactly 1
+  We use an offset
+  when we know "by construction"
+  that the [coefficient](#def-linear-predictor) of its [logarithm](@mds:def-natural-log) is exactly 1
   [@vittinghoff2e, p. 311].
   Following a participant for half a year instead of a year halves the [expected count](@sds:def-expected-count),
   so follow-up time qualifies.

@@ -2,7 +2,8 @@
 #### Ask whether the exposure of interest can change the denominator
 
 Before we use a variable as an [offset](@pds:def-offset),
-we recommend asking whether the [exposure](@pds:def-exposure) of interest can change it:
+we recommend asking
+whether the [exposure](@pds:def-exposure) of interest can change it:
 
 - **No**: the study design sets the variable, as with planned [follow-up](@mds:def-follow-up) time or the area surveyed.
   An offset compares [rates](@pds:def-event-rate).
