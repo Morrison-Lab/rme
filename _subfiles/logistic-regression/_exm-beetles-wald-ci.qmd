@@ -9,7 +9,7 @@ this code computes the 95% [Wald confidence interval](@sds:def-wald-ci) for the 
 and then [exponentiates](@mds:def-exponential-function) its [endpoints](@mcs:def-interval) as in @thm-ci-exp-coef:
 
 ```{r}
-#| label: exm-beetles-wald-ci
+#| label: beetles-wald-ci-by-hand
 #| code-fold: show
 dose_coef <- coef(beetles_glm_ungrouped)[["dose"]]
 dose_se <- vcov(beetles_glm_ungrouped)["dose", "dose"] |> sqrt()
