@@ -12,7 +12,11 @@ The option `all.knots = TRUE` puts a [knot](#def-knot) at every distinct time:
 #| label: smoothing-parameter-fits
 #| code-fold: show
 impact <- MASS::mcycle
-gcv_fit <- smooth.spline(impact$times, impact$accel, all.knots = TRUE)
+gcv_fit <- smooth.spline(
+  impact$times,
+  impact$accel,
+  all.knots = TRUE
+)
 fit_impact <- function(lambda) {
   smooth.spline(
     impact$times,
@@ -60,6 +64,7 @@ stopifnot(
 ```
 
 `edf` is the [effective degrees of freedom](#def-effective-degrees-of-freedom). <!-- check-forward-crossrefs: allow: the example previews a measure of flexibility that this page defines after the penalized fit -->
+`lambda` is the internal version of $\l$ that `smooth.spline()` uses, which depends on the measured times.
 @fig-smoothing-spline-parameter shows the three curves:
 
 - **Very small $\l$:** the curve follows the [noise](@sds:def-noise).
