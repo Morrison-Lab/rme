@@ -1,24 +1,17 @@
 :::{#exm-beetles-wald-ci}
 
-#### Wald interval for the beetle dose coefficient, by hand
+#### Exponentiated Wald interval for the beetle dose coefficient
 
-<!-- no-figure: the example computes the ends of two intervals -->
+<!-- no-figure: the example computes the two ends of one interval -->
 
-For the `beetles` [logistic regression model](#def-logistic-regression) (`beetles_glm_ungrouped`),
-this code computes the 95% [Wald confidence interval](@sds:def-wald-ci) for the [coefficient](#def-linear-predictor) of dose,
-and then [exponentiates](@mds:def-exponential-function) its [endpoints](@mcs:def-interval) as in @thm-ci-exp-coef:
+@exm-logistic-wald-beetles computed the 95% [Wald confidence interval](@sds:def-wald-ci) for the [coefficient](#def-linear-predictor) of dose.
+This code [exponentiates](@mds:def-exponential-function) its [endpoints](@mcs:def-interval) as in @thm-ci-exp-coef:
 
 ```{r}
 #| label: beetles-wald-ci-by-hand
 #| code-fold: show
-dose_coef <- coef(beetles_glm_ungrouped)[["dose"]]
-dose_se <- vcov(beetles_glm_ungrouped)["dose", "dose"] |> sqrt()
-dose_lower <- dose_coef - 1.96 * dose_se
-dose_upper <- dose_coef + 1.96 * dose_se
-or_lower <- exp(dose_lower)
-or_upper <- exp(dose_upper)
-c(lower = dose_lower, upper = dose_upper)
-c(lower = or_lower, upper = or_upper)
+beetles_odds_ratio_ci <- exp(beetles_slope_ci)
+c(lower = beetles_odds_ratio_ci[1], upper = beetles_odds_ratio_ci[2])
 ```
 
 The exponentiated endpoints are very large.

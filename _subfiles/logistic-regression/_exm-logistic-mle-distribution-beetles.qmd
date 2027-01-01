@@ -1,0 +1,124 @@
+:::{#exm-logistic-mle-distribution-beetles}
+
+#### The slope for the beetles is close to Gaussian in simulated data
+
+This code builds the [covariance matrix](@pds:def-cov-vec-x) in @thm-logistic-mle-distribution for the `beetles` model,
+with the [fitted](#def-fitted-value) [probabilities](@pds:def-probability) in place of the unknown ones:
+
+```{r}
+#| label: logistic-mle-distribution-beetles
+#| code-fold: show
+beetles_x <- model.matrix(beetles_glm_ungrouped)
+beetles_prob <- fitted(beetles_glm_ungrouped)
+beetles_variance <- beetles_prob * (1 - beetles_prob)
+beetles_information <- t(beetles_x) %*% (beetles_variance * beetles_x)
+beetles_covariance <- solve(beetles_information)
+beetles_covariance
+```
+
+`vcov(beetles_glm_ungrouped)` gives the same [matrix](@lads:def-matrix).
+
+```{r}
+#| include: false
+covariance_ratio <- beetles_covariance / vcov(beetles_glm_ungrouped)
+ratio_gaps <- abs(covariance_ratio - 1)
+largest_ratio_gap <- max(ratio_gaps)
+stopifnot(length(ratio_gaps) == 4)
+stopifnot(largest_ratio_gap < 1e-3)
+```
+
+To check the approximation, this code [simulates](@sds:def-simulation-study) 2000 [data sets](@sds:def-data-set) from the [fitted model](@sds:def-fitted-model),
+with the same doses and the same numbers of beetles,
+and finds the [slope](@mds:def-slope) in each one:
+
+```{r}
+#| label: simulate-beetle-slopes
+#| code-fold: show
+set.seed(711)
+beetles_grouped_glm <- glm(
+  formula = cbind(died, n - died) ~ dose,
+  data = beetles,
+  family = binomial
+)
+simulated_outcomes <- simulate(beetles_grouped_glm, nsim = 2000)
+simulated_slopes <- simulated_outcomes |>
+  purrr::map_dbl(
+    \(outcome) {
+      refit <- glm(
+        formula = outcome ~ dose,
+        data = beetles,
+        family = binomial
+      )
+      coef(refit)[["dose"]]
+    }
+  )
+summary(simulated_slopes)
+```
+
+```{r}
+#| include: false
+slope_data <- tibble::tibble(slope = simulated_slopes)
+fitted_slope <- coef(beetles_glm_ungrouped)[["dose"]]
+theory_se <- sqrt(beetles_covariance["dose", "dose"])
+gaussian_args <- list(
+  mean = fitted_slope,
+  sd = theory_se
+)
+simulated_sd <- sd(simulated_slopes)
+slope_sd <- simulated_sd |> formatC(format = "f", digits = 2)
+slope_se <- theory_se |> formatC(format = "f", digits = 2)
+mean_slope <- mean(simulated_slopes)
+stopifnot(length(simulated_slopes) == 2000)
+stopifnot(mean_slope > fitted_slope)
+slope_center <- round(fitted_slope)
+slope_alt <- paste0(
+  "A histogram of simulated slopes with one peak near ", slope_center,
+  ", and a bell-shaped curve centered there. ",
+  "The bars follow the curve closely, ",
+  "with slightly more bars past it on the right than on the left."
+)
+```
+
+:::{#fig-logistic-mle-distribution-beetles}
+
+```{r}
+#| label: logistic-mle-distribution-beetles-plot
+#| code-fold: true
+#| fig-height: 4
+#| fig-alt: !expr slope_alt
+slope_label <- "Estimated slope for dose"
+density_axis_label <- "Density"
+ggplot2::ggplot(slope_data) +
+  ggplot2::aes(x = slope) +
+  ggplot2::geom_histogram(
+    ggplot2::aes(y = ggplot2::after_stat(density)),
+    binwidth = 1,
+    fill = "grey75",
+    color = "white"
+  ) +
+  ggplot2::stat_function(
+    fun = dnorm,
+    args = gaussian_args,
+    color = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::labs(
+    x = slope_label,
+    y = density_axis_label
+  )
+```
+
+[Slopes](@mds:def-slope) [estimated](@sds:def-estimate) from 2000 simulated [data sets](@sds:def-data-set) (bars),
+and the [Gaussian](@pds:def-normal) curve from @thm-logistic-mle-distribution (line).
+
+:::
+
+@fig-logistic-mle-distribution-beetles compares the simulated slopes with @thm-logistic-mle-distribution.
+The bars are 1 unit wide,
+a compromise between a smooth shape and enough detail to see the tails.
+The [standard deviation](@pds:def-sd) of the simulated slopes is `r slope_sd`,
+and the approximation gives `r slope_se`.
+The bars lean a little to the right of the curve,
+because `r sum(beetles$n)` beetles are a large [sample](@sds:def-sample) but not an infinite one.
+
+:::

@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: the weight, the working response and the row index are the standard letters for this algorithm -->
+::: {#sol-irls-step}
+
+<!-- local-definition-ok: this unit moves here from sds, whose logistic inference page then redirects here (Morrison-Lab/sds#711) -->
+
+**Weights.** The [linear predictor](#def-linear-predictor) is 0 for every patient,
+so every [probability](@pds:def-probability) is $\expitf{0} = 1/2$,
+and every weight is $(1/2)(1/2) = 1/4$.
+The [working response](#def-irls) of patient $i$ is
+
+$$
+\ba
+z_i
+&= 0 + \frac{\outvar_i - 1/2}{1/4}
+\\ &= 4 \outvar_i - 2
+\ea
+$$ {#eq-irls-step-working}
+
+It is 2 for a patient who recovered and $-2$ for a patient who did not.
+
+**New guess.** All weights are equal,
+so the new guess is the [least squares line](@sds:def-ols) through the working responses.
+The model has two [coefficients](#def-linear-predictor) and two groups of patients,
+so the least squares line passes through the [mean](@sds:def-sample-mean) of each group.
+The mean is $(2 - 2 - 2)/3 = -2/3$ for the [controls](@sds:def-control)
+and $(2 + 2 - 2)/3 = 2/3$ for the [treated](@pds:def-exposure) patients:
+
+$$
+\ba
+\esttmp{\regcoef}_0 - \esttmp{\regcoef}_1 &= -2/3
+\\
+\esttmp{\regcoef}_0 + \esttmp{\regcoef}_1 &= 2/3
+\ea
+$$ {#eq-irls-step-means}
+
+The [solution of](@mds:def-equation-solution) these equations is $\esttmp{\regcoef}_0 = 0$ and $\esttmp{\regcoef}_1 = 2/3$.
+
+:::
