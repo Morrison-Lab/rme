@@ -28,6 +28,14 @@ with each page given relative to the site root.  `ids` leaves out
   and random widget ids: the same id on another page is unrelated content;
 - ids inside HTML comments and scripts.
 
+An old page can keep the ids that moved off it as empty spans inside an element
+with the class `moved-anchors`, beside a script that sends an old link on.
+Such a page does not hold those ids:
+both `ids` and `xrefs` name the page with the content.
+The old page is named only when no page of this site has the content,
+as after a move to another site,
+so that the script there still sends links on.
+
 `xrefs`, `pages` and `title` are for cross-site-xrefs.lua, which turns a
 reference such as `@mcs:def-function` on another site into a link labeled
 "Definition 1 in Functions (Math for Computer Science)".  `xrefs` holds every
@@ -98,9 +106,12 @@ class Ids(HTMLParser):
     `tag` of an equation; the page's title; and the sidebar's links, in order.
     """
 
-    def __init__(self):
+    def __init__(self, split_moved=True):
+        """Start a page; split_moved=False reads moved ids as content."""
         super().__init__(convert_charrefs=True)
+        self._split_moved = split_moved
         self.ids = set()
+        self.moved = set()  # ids that the page keeps only to send old links on
         self.deck = False
         self.labels = {}  # id -> the text that labels it
         self.numbers = {}  # sec- id -> its data-number
@@ -111,11 +122,24 @@ class Ids(HTMLParser):
         self._pending = {}  # "theorem", "float" or "sec" -> the id awaiting its label
         self._capture = None  # [tag, depth, id, text parts]
         self._reading = None  # "title" or "doc_title"
+        self._moved_in = None  # [tag, depth] inside a moved-anchors element
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         classes = (a.get("class") or "").split()
         name = a.get("id")
+        if self._moved_in and tag == self._moved_in[0]:
+            self._moved_in[1] += 1
+        elif (
+            self._split_moved
+            and not self._moved_in
+            and "moved-anchors" in classes
+        ):
+            self._moved_in = [tag, 0]
+        if self._moved_in:
+            if name:
+                self.moved.add(name)
+            return
         if name:
             self.ids.add(name)
         # qwx's cross-page-refs.lua marks an old id a div still answers to
@@ -163,7 +187,11 @@ class Ids(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         name = dict(attrs).get("id")
         if name:
-            self.ids.add(name)
+            (self.moved if self._moved_in else self.ids).add(name)
+
+    def moved_is_unclosed(self):
+        """Whether the page ended inside a moved-anchors element."""
+        return self._moved_in is not None
 
     def _start(self, group, tag):
         name = self._pending.pop(group, None)
@@ -171,6 +199,13 @@ class Ids(HTMLParser):
             self._capture = [tag, 0, name, []]
 
     def handle_endtag(self, tag):
+        if self._moved_in:
+            if tag == self._moved_in[0]:
+                if self._moved_in[1]:
+                    self._moved_in[1] -= 1
+                else:
+                    self._moved_in = None
+            return
         if (tag, self._reading) in (("title", "doc_title"), ("h1", "title")):
             self._reading = None
         cap = self._capture
@@ -191,6 +226,19 @@ class Ids(HTMLParser):
             self.title += data
 
 
+def read_page(text):
+    """The parser of one page's HTML."""
+    for split_moved in (True, False):
+        parser = Ids(split_moved)
+        parser.feed(text)
+        parser.close()
+        # An element that never closes would hide the rest of the page's ids,
+        # so read such a page again with the element treated as content.
+        if not parser.moved_is_unclosed():
+            break
+    return parser
+
+
 def site_pages(site):
     """The website pages in `site`, as (path relative to the site root, its parser)."""
     for path in sorted(site.rglob("*.html")):
@@ -198,9 +246,7 @@ def site_pages(site):
         # site_libs holds Quarto's assets; a notebook preview repeats its page's ids.
         if rel.startswith("site_libs/") or "/site_libs/" in rel or rel.endswith(".ipynb.html"):
             continue
-        parser = Ids()
-        parser.feed(path.read_text(encoding="utf-8", errors="replace"))
-        parser.close()
+        parser = read_page(path.read_text(encoding="utf-8", errors="replace"))
         if not parser.deck:
             yield rel, parser
 
@@ -254,12 +300,16 @@ def xref_entry(name, page, parser):
 
 def build(site):
     holders = {}
+    moved = {}
     parsers = {}
     for rel, parser in site_pages(site):
         parsers[rel] = parser
-        for name in parser.ids:
-            if not POSITIONAL.match(name):
-                holders.setdefault(name, set()).add(rel)
+        for found, where in ((parser.ids, holders), (parser.moved, moved)):
+            for name in found:
+                if not POSITIONAL.match(name):
+                    where.setdefault(name, set()).add(rel)
+    # An old page answers for a moved id only when no page holds its content.
+    holders = {**moved, **holders}
     ids = {i: next(iter(p)) for i, p in sorted(holders.items()) if len(p) == 1}
 
     rank = {page: i for i, page in enumerate(reading_order(parsers))}

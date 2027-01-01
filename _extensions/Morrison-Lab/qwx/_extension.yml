@@ -1,6 +1,6 @@
 title: qwx
 author: Morrison Lab
-version: 0.19.2
+version: 0.19.5
 quarto-required: ">=1.4.0"
 contributes:
   filters:

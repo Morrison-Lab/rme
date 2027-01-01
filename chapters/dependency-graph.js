@@ -10,7 +10,9 @@
      pages that its page builds on, through any chain (pagePrereqs());
    - an element with id "dependency-graph-site" gets one tree of every div on the site, and an
      element with id "dependency-graph-all" and a data-json attribute (comma-separated URLs of
-     several sites' dependency-graph.json) gets one tree of all those sites together.
+     several sites' dependency-graph.json) gets one tree of all those sites together.  With a
+     data-focus attribute naming one of those sites, that tree has a Show menu, and by default it
+     holds only that site's divs and what they use, directly or through a chain.
      These have hundreds of nodes, so their boxes carry no text: the kind and title show as hovertext.
      The two large trees have a Layout menu (radial, the default, or layered) and a Group-by menu:
      module and page (when the site's graph lists its modules, its sidebar sections), page or none
@@ -836,6 +838,21 @@
       keys.length + ")", layers(keys, nodes, uses), edges, g, true);
   }
 
+  /* The divs of `site` in `keys`, and everything they use, directly or through a chain.
+     Null when `keys` has none of the site's own divs (its graph did not load): then there is
+     nothing to start from, and the tree shows all notes with no Show menu. */
+  function focusKeys(site, keys, nodes, uses) {
+    var used = {};
+    var stack = keys.filter(function (k) { return nodes[k].site === site && !nodes[k].external; });  // another graph's links to it don't count
+    stack.forEach(function (k) { used[k] = 1; });
+    while (stack.length) {
+      (uses[stack.pop()] || []).forEach(function (w) { if (nodes[w] && !used[w]) { used[w] = 1; stack.push(w); } });
+    }
+    var focus = keys.filter(function (k) { return used[k]; });
+    return focus.length ? focus : null;
+  }
+
+  var SHOW_NAME = { focus: "These notes and what they use", all: "All notes" };
   var GROUP_NAME = { module: "Module and page", page: "Page", repo: "Site", none: "None" };
   var LAYOUT_NAME = { radial: "Radial", rings: "Rings", layered: "Layered" };
   var HOW = {
@@ -900,21 +917,29 @@
   }
 
   /* Draw the whole of `g` (a merged graph) into `host`, unlabeled and unfolded, under a Layout menu
-     (radial, the default, or layered) and a Group-by menu offering `groups`, the first the default. */
-  function tree(host, g, nodes, uses, keys, groups) {
-    var ids = {};
-    keys.forEach(function (k) { ids[k] = 1; });
-    var edges = g.edges.filter(function (e) { return ids[e[0]] && ids[e[1]]; }).map(function (e) { return [e[1], e[0]]; });
-    var kinds = {}, levels = layers(keys, nodes, uses), state = { layout: "radial", group: groups[0], bend: BEND_DEFAULT };
+     (radial, the default, or layered) and a Group-by menu offering `groups`, the first the default.
+     With `focus`, a subset of `keys`, a Show menu chooses between that subset, the default, and
+     all of `keys`. */
+  function tree(host, g, nodes, uses, keys, groups, focus) {
+    var kinds = {}, state = { layout: "radial", group: groups[0], bend: BEND_DEFAULT };
     keys.forEach(function (k) { kinds[nodes[k].kind] = 1; });
-    /* A tree joining several sites (g.site is "") says how many boxes each site defines. */
-    var perSite = {}, parts = [];
-    keys.forEach(function (k) { perSite[nodes[k].site] = (perSite[nodes[k].site] || 0) + 1; });
-    if (!g.site) Object.keys(perSite).sort().forEach(function (s) { parts.push(perSite[s] + " from " + s); });
     var p = document.createElement("p");
-    p.textContent = keys.length + " definitions and results" + (parts.length ? " (" + parts.join(", ") + ")" : "") +
-      ", " + edges.length + " dependencies, " + levels.length + " levels.";
     host.appendChild(p);
+    var shown, edges, levels;  // the keys drawn, the arrows among them, and their rows
+    function select(set) {
+      shown = set;
+      var ids = {};
+      shown.forEach(function (k) { ids[k] = 1; });
+      edges = g.edges.filter(function (e) { return ids[e[0]] && ids[e[1]]; }).map(function (e) { return [e[1], e[0]]; });
+      levels = layers(shown, nodes, uses);
+      /* A tree joining several sites (g.site is "") says how many boxes each site defines. */
+      var perSite = {}, parts = [];
+      shown.forEach(function (k) { perSite[nodes[k].site] = (perSite[nodes[k].site] || 0) + 1; });
+      if (!g.site) Object.keys(perSite).sort().forEach(function (s) { parts.push(perSite[s] + " from " + s); });
+      p.textContent = shown.length + " definitions and results" + (parts.length ? " (" + parts.join(", ") + ")" : "") +
+        ", " + edges.length + " dependencies, " + levels.length + " levels.";
+    }
+    select(focus || keys);
     var frame = document.createElement("div");  // what goes full screen: the menus, the key and the diagram
     frame.className = "dg-frame dg-fit";  // fitted by default, so a radial tree opens whole and centered in the column
     host.appendChild(frame);
@@ -929,7 +954,7 @@
     s.className = "dg-scroll";  // FULL_CSS gives it overflow-x:auto, so fit mode can turn that off
     frame.appendChild(s);
     function redraw() {
-      var bands = hierarchy(state.group, keys, nodes, g), svg;
+      var bands = hierarchy(state.group, shown, nodes, g), svg;
       bend = state.bend;
       try {
         if (state.layout !== "layered") svg = drawRadial(bands, nodes, edges, g, state.layout === "rings");
@@ -949,6 +974,8 @@
       s.textContent = "";
       s.appendChild(svg);
     }
+    if (focus) controls.appendChild(menu("Show", ["focus", "all"], SHOW_NAME, "focus",
+      function (v) { select(v === "all" ? keys : focus); redraw(); }));
     controls.appendChild(menu("Layout", ["radial", "rings", "layered"], LAYOUT_NAME, state.layout,
       function (v) { state.layout = v; redraw(); }));
     var groupNames = {};
@@ -1098,7 +1125,8 @@
       Object.keys(nodes).forEach(function (k) {  // a site linked to but not loaded goes last
         if (siteOrder.indexOf(nodes[k].site) < 0) siteOrder.push(nodes[k].site);
       });
-      tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"]);
+      tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"],
+        focusKeys(host.getAttribute("data-focus"), keys, nodes, uses));
     });
   }
 
