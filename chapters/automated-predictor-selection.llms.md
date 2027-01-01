@@ -16,7 +16,7 @@ Stepwise, criterion-based, and penalized methods
 
 Published
 
-Last modified: 2027-01-01: 0:13:49 (UTC)
+Last modified: 2027-01-01: 1:20:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -448,9 +448,72 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 
 > **NOTE:**
 >
+> **Corollary 3.1 (Adding a parameter raises AIC by at most 2)** The [bound](https://morrison-lab.github.io/mds/algebra-basics.html#def-non-strict-inequality) follows from the proof of [Theorem 3.1](#thm-aic-lrt). Suppose that model $M_0$ is [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) in model $M_1$, which has $k$ more [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and that both are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Then the [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) of $M_1$ exceeds the AIC of $M_0$ by at most $2k$:
+>
+> $$\operatorname{AIC}_1 - \operatorname{AIC}_0 \le 2k \tag{3.11}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\hat{\ell}_0$ and $\hat{\ell}_1$ be the two [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik), and let $\Lambda\stackrel{\text{def}}{=}2 {\mathopen{}\left(\hat{\ell}_1 - \hat{\ell}_0\right)\mathclose{}}$ be the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic). Every [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) in $M_0$ is also in $M_1$, so $\hat{\ell}_1 \ge \hat{\ell}_0$, and $\Lambda\ge 0$.
+>
+> $$\begin{aligned}
+> \operatorname{AIC}_1 - \operatorname{AIC}_0
+> &= -\mathopen{}\left(\operatorname{AIC}_0 - \operatorname{AIC}_1\right)\mathclose{}
+> && \text{(factor out } -1 \text{)}
+> \\
+> &= -\mathopen{}\left(\Lambda- 2k\right)\mathclose{}
+> && \text{(} \operatorname{AIC}_0 - \operatorname{AIC}_1 = \Lambda- 2k \text{)}
+> \\
+> &= 2k - \Lambda
+> && \text{(distribute the minus sign)}
+> \\
+> &\le 2k
+> && \text{(} \Lambda\ge 0 \text{)}
+> \end{aligned}
+> \tag{3.12}$$
+>
+> The substitution in the second line of the proof comes from [Equation 3.8](#eq-prf-aic-lrt).
+
+> **NOTE:**
+>
+> **Example 3.3 (A predictor unrelated to LDL never raises AIC by more than 2)**
+>
+> We start from a model of LDL cholesterol with age and BMI in the [HERS data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Then we add a [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) that we [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) from the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) without using LDL, and compute the change in [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic). We repeat this [step](https://morrison-lab.github.io/pds/probability-basics.html#def-step) 1,000 times:
+>
+> Show R code
+>
+> ``` downlit
+> n_noise_predictors <- 1000
+> hers_complete <- tidyr::drop_na(hers_ldl, LDL, age, BMI)
+> n_women <- nrow(hers_complete)
+> aic_without_noise <- lm(LDL ~ age + BMI, data = hers_complete) |>
+>   AIC()
+>
+> set.seed(204)
+> aic_change <- function(repetition) {
+>   with_noise <- dplyr::mutate(hers_complete, noise = rnorm(n_women))
+>   aic_with_noise <- lm(LDL ~ age + BMI + noise, data = with_noise) |>
+>     AIC()
+>   aic_with_noise - aic_without_noise
+> }
+> aic_changes <- purrr::map_dbl(1:n_noise_predictors, aic_change)
+> share_raised <- mean(aic_changes > 0)
+> largest_change <- max(aic_changes)
+> c(share_raised = share_raised, largest_change = largest_change) |>
+>   round(3)
+> #>   share_raised largest_change 
+> #>          0.847          2.000
+> ```
+>
+> AIC rose in 85% of the repetitions, and never by more than 2, as [Corollary 3.1](#cor-aic-increase) says. In the other 15%, AIC preferred the model with the simulated predictor.
+>
+> Therefore, an AIC that is less than 2 units higher does not show that the added predictor of a [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) matters: adding a predictor that is unrelated to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) raised AIC in 85% of the repetitions, and it never raised AIC by more than 2 units.
+
+> **NOTE:**
+>
 > **Theorem 3.2 (BIC compares nested models as a likelihood ratio test does)** Suppose that model $M_0$ is [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) in model $M_1$, which has $k$ more [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), and that both are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). Let $\Lambda$ be their [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic). Then $M_1$ has the smaller [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) exactly when $\Lambda$ is greater than $k$ times the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of $n$:
 >
-> $$\mathopen{}\left(\text{BIC}_1 < \text{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{3.11}$$
+> $$\mathopen{}\left(\text{BIC}_1 < \text{BIC}_0\right)\mathclose{} \iff \mathopen{}\left(\Lambda> k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}\right)\mathclose{} \tag{3.13}$$
 
 > **NOTE:**
 >
@@ -471,13 +534,13 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &\stackrel{\text{def}}{=}\Lambda- k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
 > \\ &\quad \text{(definition of the likelihood ratio test statistic)}
 > \end{aligned}
-> \tag{3.12}$$
+> \tag{3.14}$$
 >
 > $M_1$ has the smaller [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic) exactly when this [difference](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) is positive. The difference is positive exactly when $\Lambda$ is greater than $k {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 3.3 (The significance level implied by BIC)** Compare models A and B from [Example 3.1](#exm-aic-bic-compare) again, now by [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). They were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $n= 100$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and model B adds $k = 2$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). According to [Theorem 3.2](#thm-bic-lrt), BIC prefers model B only if the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic) $\Lambda$ is greater than $2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}$, about 9.21. It is 3, so BIC prefers model A too.
+> **Example 3.4 (The significance level implied by BIC)** Compare models A and B from [Example 3.1](#exm-aic-bic-compare) again, now by [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). They were [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to $n= 100$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and model B adds $k = 2$ [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter). According to [Theorem 3.2](#thm-bic-lrt), BIC prefers model B only if the [likelihood ratio test statistic](../chapters/multiple-logistic-regression.llms.md#def-lrt-statistic) $\Lambda$ is greater than $2 {\operatorname{log}\mathopen{}\left\{100\right\}\mathclose{}}$, about 9.21. It is 3, so BIC prefers model A too.
 >
 > As in [Example 3.2](#exm-aic-lrt), $\Lambda$ approximately follows the [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 2 if the two extra parameters are 0. Choosing model B whenever BIC prefers it therefore acts like a [likelihood ratio test](../chapters/multiple-logistic-regression.llms.md#def-lrt) at this [significance level](https://morrison-lab.github.io/sds/inference.html#def-significance-level):
 >
@@ -492,7 +555,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &= \frac{1}{100}
 > \\ &\quad \text{(exponential undoes logarithm)}
 > \end{aligned}
-> \tag{3.13}$$
+> \tag{3.15}$$
 >
 > For two extra parameters, the same steps with any number of observations give the level $1/n$, so the level that BIC implies shrinks as $n$ grows. [Figure 3.1](#fig-aic-bic-lrt-thresholds) shows both thresholds.
 >
@@ -541,7 +604,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 
 > **NOTE:**
 >
-> **Example 3.4 (The beetle data in two formats)**
+> **Example 3.5 (The beetle data in two formats)**
 >
 > Bliss exposed 481 beetles to one of eight doses of a poison and recorded which beetles died. The grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) have eight [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row), one for each dose ([Table 3.1](#tbl-grouped-binomial-data)). The same data in ungrouped form have 481 rows, one for each beetle.
 >
@@ -581,7 +644,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > **Theorem 3.3 (Grouping binary data adds a constant to the log-likelihood)** Suppose that the [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and binary, and that the $n_i$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) with [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $i$ share the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of outcome 1, $\pi_i$, for patterns $i = 1, \ldots, G$. Let $y_i$ be the number of those observations with outcome 1. Let $\ell_{\text{grouped}}$ be the [log-likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the [counts](https://morrison-lab.github.io/sds/data.html#def-count) $y_1, \ldots, y_G$, and let $\ell_{\text{ungrouped}}$ be the log-likelihood of the single outcomes. The two log-likelihoods differ by a constant that does not depend on the probabilities $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$:
 >
-> $$\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{3.14}$$
+> $$\ell_{\text{grouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) = \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}) + \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} \tag{3.16}$$
 
 > **NOTE:**
 >
@@ -599,13 +662,13 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\
 > &= \sum_{i=1}^{G} {\operatorname{log}\mathopen{}\left\{{\binom{n_i}{y_i}}\right\}\mathclose{}} + \ell_{\text{ungrouped}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}})
 > \end{aligned}
-> \tag{3.15}$$
+> \tag{3.17}$$
 >
 > The counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), so the first line multiplies their binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). The second line uses the rule that the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of factors multiplied together is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their logs. The third line uses the same rule within each pattern, and it brings each [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) down as a factor. The fourth line writes the counts as sums over the single outcomes. The last line recognizes the sum of [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik).
 
 > **NOTE:**
 >
-> **Example 3.5 (Two beetle models in two formats)** We fit two [logistic models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, one linear in the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) dose and one that adds its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), to the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and to the ungrouped data ([Table 3.2](#tbl-grouped-binomial-criteria)).
+> **Example 3.6 (Two beetle models in two formats)** We fit two [logistic models](../chapters/logistic-regression.llms.md#def-logistic-regression) for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of death, one linear in the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) dose and one that adds its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square), to the grouped [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) and to the ungrouped data ([Table 3.2](#tbl-grouped-binomial-criteria)).
 >
 > > **NOTE:**
 > >
@@ -710,7 +773,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > **Definition 3.2 (Prediction sum of squares (predicted residual sum of squares, PRESS))** Let ${\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}$ be the [predicted value](../chapters/Linear-models-overview.llms.md#def-predicted-value) of the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ from the model [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) without [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) $i$. The **prediction sum of squares** (**PRESS**), also called the **predicted residual sum of squares**, is
 >
-> $$\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3.16}$$
+> $$\text{PRESS} \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(y_i - {\hat{y}^{(-i)}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i\right)\mathclose{}}\right)\mathclose{}}^{2}. \tag{3.18}$$
 >
 > A smaller PRESS is better [\[6\]](#ref-allen1974relationship).
 
@@ -722,9 +785,9 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > **Theorem 3.4 (PRESS shortcut: each left-out error is the residual divided by one minus the leverage)** For a linear model whose [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) has [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [ordinary least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), with [residuals](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) $\hat{\varepsilon}_i$ and [leverages](https://morrison-lab.github.io/sds/model-validation.html#def-leverage) $h_{ii} < 1$, each left-out error is the residual divided by one minus the leverage, and [PRESS](#def-press) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square):
 >
-> $$\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{3.17}$$
+> $$\text{PRESS} = \sum_{i=1}^n{\mathopen{}\left(\frac{\hat{\varepsilon}_i}{1 - h_{ii}}\right)\mathclose{}}^{2}. \tag{3.19}$$
 >
-> The right side of [Equation 3.17](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[5, Sec. 5.1.2\]](#ref-james2021islr2e).
+> The right side of [Equation 3.19](#eq-press-shortcut) needs only the fit to all $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) [\[5, Sec. 5.1.2\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -735,7 +798,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > Next, a least squares fitted value is a sum of the outcomes, each multiplied by $h_{ij}$ from [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) $i$ of the [hat matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-hat-matrix). These multipliers depend only on the [covariates](https://morrison-lab.github.io/sds/model-validation.html#def-covariate), so they are the same for both [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). In the modified data, outcome $i$ is $u$ and so is its fitted value:
 >
 > $$u = \sum_{j \ne i} h_{ij} y_j + h_{ii} u
-> \tag{3.18}$$
+> \tag{3.20}$$
 >
 > In the original data, the fitted value is:
 >
@@ -750,9 +813,9 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > \\ &= u + h_{ii} {\mathopen{}\left(y_i - u\right)\mathclose{}}
 > \\ &\quad \text{(factor out } h_{ii} \text{)}
 > \end{aligned}
-> \tag{3.19}$$
+> \tag{3.21}$$
 >
-> Subtract both sides of [Equation 3.19](#eq-press-shortcut-fitted) from $y_i$:
+> Subtract both sides of [Equation 3.21](#eq-press-shortcut-fitted) from $y_i$:
 >
 > $$\begin{aligned}
 > y_i - \hat{y}_i
@@ -767,13 +830,13 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > &= y_i - u
 > \\ &\quad \text{(divide by } 1 - h_{ii} > 0 \text{)}
 > \end{aligned}
-> \tag{3.20}$$
+> \tag{3.22}$$
 >
-> Squaring both sides of [Equation 3.20](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 3.17](#eq-press-shortcut).
+> Squaring both sides of [Equation 3.22](#eq-press-shortcut-deleted) and summing over $i$ gives [Equation 3.19](#eq-press-shortcut).
 
 > **NOTE:**
 >
-> **Example 3.6 (PRESS for a line through four points)**
+> **Example 3.7 (PRESS for a line through four points)**
 >
 > Show R code
 >
@@ -810,7 +873,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > > |   2 |   2 |    3.7 |     -1.7 |      0.3 |          -2.43 |
 > > |   3 |   6 |    5.1 |      0.9 |      0.7 |           3.00 |
 > >
-> > Table 3.3: Fit of a line to the four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of [Example 3.6](#exm-press), with the error for each point when it is left out of the fit.
+> > Table 3.3: Fit of a line to the four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of [Example 3.7](#exm-press), with the error for each point when it is left out of the fit.
 >
 > The last [column of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) [Table 3.3](#tbl-press-points) is the [residual](../chapters/linear-model-diagnostics.llms.md#def-resid-fitted) divided by one minus the [leverage](https://morrison-lab.github.io/sds/model-validation.html#def-leverage). Its [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to a [PRESS](#def-press) of 16.01, larger than the [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss), 4.2, because every leverage is between 0 and 1.
 >
@@ -845,9 +908,9 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Four points with two fitted lines. The solid line, fitted to all four points, passes close to the fourth point at x = 3, y = 6. The dashed line, fitted without the fourth point, is flatter and passes 3 units below it.](automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png)](automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png "Figure 3.3: Least squares lines for the data in Example 3.6: one fitted to all four points, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.")
+> > [![Four points with two fitted lines. The solid line, fitted to all four points, passes close to the fourth point at x = 3, y = 6. The dashed line, fitted without the fourth point, is flatter and passes 3 units below it.](automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png)](automated-predictor-selection_files/figure-revealjs/press-four-points-plot-1.png "Figure 3.3: Least squares lines for the data in Example 3.7: one fitted to all four points, the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.")
 > >
-> > Figure 3.3: [Least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in [Example 3.6](#exm-press): one [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to all four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
+> > Figure 3.3: [Least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols) lines for the [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) in [Example 3.7](#exm-press): one [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) to all four [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), the other to the first three. The dotted segment is the error made when the fourth point is predicted by the line fitted without it.
 
 ## 3.4 Mallows’s $C_p$
 
@@ -857,7 +920,7 @@ Lower values of AIC or BIC indicate a better model. With at least 8 [observation
 >
 > *Remark 3.2* (Two scales for Mallows’s $C_p$). Many books and programs report
 >
-> $$C_p^* \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{\hat{\sigma}^2} - n+ 2 \mathopen{}\left(p + 1\right)\mathclose{} \tag{3.21}$$
+> $$C_p^* \stackrel{\text{def}}{=}\frac{\operatorname{RSS}}{\hat{\sigma}^2} - n+ 2 \mathopen{}\left(p + 1\right)\mathclose{} \tag{3.23}$$
 >
 > for a model with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) and $p$ [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), where $\operatorname{RSS}$ is its [residual sum of squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-rss) and $\hat{\sigma}^2$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the largest model under consideration [\[7\]](#ref-mallows1973some). The two versions are related by $C_p^* = nC_p / \hat{\sigma}^2 - n+ 2$. The candidate models share the same $n$ and $\hat{\sigma}^2$, so both versions put the models in the same order.
 
@@ -937,19 +1000,19 @@ model_comparison <- tibble::tibble(
 >
 > **Theorem 3.5 (BIC never chooses a larger model than AIC)** Suppose that several candidate models are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#def-mle) to the same $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation), and that $n$ is at least 8. The models do not need to be [nested](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models). Let $p_a$ be the number of [parameters](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) in a model with the smallest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), and let $p_b$ be the number of parameters in a model with the smallest [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic). If several models tie for the smallest value, either choice can be any one of them. Then $p_b$ is no greater than $p_a$:
 >
-> $$p_b \le p_a \tag{3.22}$$
+> $$p_b \le p_a \tag{3.24}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $\hat{\ell}_a$ and $\hat{\ell}_b$ be the [maximized](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) [log-likelihoods](https://morrison-lab.github.io/sds/intro-MLEs.html#def-loglik) of the two chosen models. The first model has the smallest [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic), so its AIC is no greater than the AIC of the second model:
 >
-> $$-2 \hat{\ell}_a + 2 p_a \le -2 \hat{\ell}_b + 2 p_b \tag{3.23}$$
+> $$-2 \hat{\ell}_a + 2 p_a \le -2 \hat{\ell}_b + 2 p_b \tag{3.25}$$
 >
 > The second model has the smallest [BIC](https://morrison-lab.github.io/sds/model-validation.html#def-bic), so its BIC is no greater than the BIC of the first model:
 >
-> $$-2 \hat{\ell}_b + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \le -2 \hat{\ell}_a + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{3.24}$$
+> $$-2 \hat{\ell}_b + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \le -2 \hat{\ell}_a + p_a {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} \tag{3.26}$$
 >
-> Add the left sides of [Equation 3.23](#eq-prf-bic-aic-size-aic) and [Equation 3.24](#eq-prf-bic-aic-size-bic), and add their right sides:
+> Add the left sides of [Equation 3.25](#eq-prf-bic-aic-size-aic) and [Equation 3.26](#eq-prf-bic-aic-size-bic), and add their right sides:
 >
 > $$\begin{aligned}
 > -2 \hat{\ell}_a + 2 p_a - 2 \hat{\ell}_b + p_b {\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}
@@ -968,13 +1031,13 @@ model_comparison <- tibble::tibble(
 > &\le p_a \mathopen{}\left({\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2\right)\mathclose{} % <!-- check-macro-expansions: allow: a difference of two penalties, not a deviation -->
 > \\ &\quad \text{(factor each side)}
 > \end{aligned}
-> \tag{3.25}$$
+> \tag{3.27}$$
 >
-> The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is an increasing [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and $n$ is at least 8, so ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is at least ${\operatorname{log}\mathopen{}\left\{8\right\}\mathclose{}}$, about 2.08. The common factor in [Equation 3.25](#eq-prf-bic-aic-size-sum) is therefore positive. Dividing both sides by it gives [Equation 3.22](#eq-bic-aic-size).
+> The [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) is an increasing [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), and $n$ is at least 8, so ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ is at least ${\operatorname{log}\mathopen{}\left\{8\right\}\mathclose{}}$, about 2.08. The common factor in [Equation 3.27](#eq-prf-bic-aic-size-sum) is therefore positive. Dividing both sides by it gives [Equation 3.24](#eq-bic-aic-size).
 
 > **NOTE:**
 >
-> **Example 3.7 (The size of each criterion’s choice for LDL)**
+> **Example 3.8 (The size of each criterion’s choice for LDL)**
 >
 > > **NOTE:**
 > >
@@ -1009,7 +1072,7 @@ model_comparison <- tibble::tibble(
 
 > **NOTE:**
 >
-> **Example 3.8 (Seven observations reverse the order)**
+> **Example 3.9 (Seven observations reverse the order)**
 >
 > > **NOTE:**
 > >
@@ -1169,7 +1232,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 >   theme_bw()
 > ```
 >
-> [![Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-1-1.png "Figure 4.1: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.")
+> [![Line plot of seven LASSO coefficients against the log of the penalty, from -4 to 2. At the smallest penalty, the statins coefficient is about -16.5, the diabetes coefficient about -5, and the smoking coefficient about 2. The BMI, SBP, age, and hormone therapy coefficients all lie between -0.5 and 0.5. Every line moves toward zero as the penalty grows. The hormone therapy line reaches zero first, near -3, then smoking near 0, and diabetes, age, SBP, and BMI between 0.3 and 0.8. The statins line is the last to reach zero, near 2.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 4.1: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as \lambda increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.")
 >
 > Figure 4.1: LASSO coefficient paths for LDL predictors in HERS. Each line traces one predictor’s coefficient as $\lambda$ increases. Coefficients shrink toward zero as the penalty grows. Some reach exactly zero (variables excluded from the model). The numbers along the top say how many predictors are still in the model.
 
@@ -1186,7 +1249,7 @@ The optimal $\lambda$ is usually chosen by [cross-validation](../chapters/predic
 > plot(cv_lasso, sign.lambda = 1)
 > ```
 >
-> [![Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-2-1.png "Figure 4.2: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
+> [![Plot of cross-validated mean squared error against the log of the penalty, from -4 to 2, with an error bar on each dot. The error stays level near 1355 for log penalties below 0, then climbs to about 1430 at the largest penalty. The error bars reach about 60 above and below each dot. One dashed line stands on the level stretch, below -1, and the other on the climb, a little below 2. Counts along the top fall from 7 predictors at the left to 1 near the right.](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-3-1.png)](automated-predictor-selection_files/figure-revealjs/unnamed-chunk-3-1.png "Figure 4.2: Cross-validated LASSO for LDL: mean squared error vs. \log(\lambda). The left dashed line marks lambda.min (minimum CV error); the right dashed line marks lambda.1se (largest \lambda within 1 SE of the minimum).")
 >
 > Figure 4.2: Cross-validated LASSO for LDL: mean squared error vs. $\log(\lambda)$. The left dashed line marks `lambda.min` (minimum CV error); the right dashed line marks `lambda.1se` (largest $\lambda$ within 1 SE of the minimum).
 

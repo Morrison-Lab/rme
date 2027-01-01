@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 0:13:49 (UTC)
+Last modified: 2027-01-01: 1:20:08 (UTC)
 
 # 1 Introduction
 
@@ -2307,7 +2307,7 @@ Every statistical analysis combines several separate choices. [Table 9.3](#tbl-
 > | causal model | Which variables affect which? | [causal diagram](../chapters/causal-inference.llms.md#sec-pred-sel-dag) |
 > | [probability model](https://morrison-lab.github.io/sds/model-validation.html#def-distribution-model) | How does the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [outcome](#def-outcome) depend on the [covariates](#def-predictors)? | [generalized linear model](#def-glm) |
 > | [estimation](https://morrison-lab.github.io/sds/estimation.html#def-estimator) framework | How do we turn the data into an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate)? | [maximum likelihood](https://morrison-lab.github.io/sds/intro-MLEs.html#sec-intro-MLEs), [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), [GEE](../chapters/marginal-models.llms.md#def-gee), [Bayesian](https://morrison-lab.github.io/sds/bayesian-inference.html#def-bayesian-paradigm) |
-> | computation | Which steps produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](https://morrison-lab.github.io/sds/mcmc.html#def-gibbs-sampler) |
+> | computation | Which calculations produce the estimate? | [Newton-Raphson](https://morrison-lab.github.io/sds/mle-data-examples.html#def-newton-raphson), [Gibbs sampler](../chapters/mcmc.llms.md#def-gibbs-sampler) |
 > | numerical implementation | How does the computer do each step? | [QR](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#thm-qr) or [Cholesky](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-cholesky) factorization |
 >
 > Table 9.3: The parts of a statistical analysis

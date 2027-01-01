@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 0:13:49 (UTC)
+Last modified: 2027-01-01: 1:20:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -207,7 +207,9 @@ BIC(bw_lm2)
 
 - To compare models, calculate the criterion for each model and choose the model with the **smallest value**.
 
-- Differences of less than 2 units are generally considered negligible; differences greater than 10 are considered strong evidence in favor of the lower-criterion model.
+- Burnham and Anderson’s guidelines for [nested models](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) compare each model’s [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) with the smallest AIC. A model has “substantial support” when its AIC is 1 to 2 units higher than the smallest AIC, “less support” when its AIC is 4 to 7 units higher, and “no support” when its AIC is more than 10 units higher. The guidelines might not fit non-nested models or a very large number of models [\[5\]](#ref-portet2020primer).
+
+- Adding one [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) raises AIC by at most 2 units, even when the added [predictor](../chapters/Intro-to-GLMs.llms.md#def-predictors) is unrelated to the [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) ([Corollary: Adding a parameter raises AIC by at most 2](../chapters/automated-predictor-selection.llms.md#cor-aic-increase) and [Example: A predictor unrelated to LDL never raises AIC by more than 2](../chapters/automated-predictor-selection.llms.md#exm-aic-noise-predictor)). An AIC that is less than 2 units higher therefore does not show that the added predictor matters.
 
 - BIC tends to favor simpler models than AIC, especially when the [sample size](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) is large: for each added [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter), the BIC penalty is larger than the AIC penalty by ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}} - 2$.
 
@@ -241,7 +243,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 >
 > **Definition 1.1 (Replicates)**
 >
-> If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset, those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [\[5\]](#ref-wiktionary_replicates).
+> If a given [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) has more than one [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) in a dataset, those observations are called **[replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates)** [\[6\]](#ref-wiktionary_replicates).
 
 > **NOTE:**
 >
@@ -253,7 +255,7 @@ For example, in the `birthweight` data, there are $q = 12$ unique patterns ([Tab
 
 > **NOTE:**
 >
-> *Solution 1.1* (Replicates in the `birthweight` data). Two covariate patterns are tied for most replicates: males at age 40 weeks and females at age 40 weeks. 40 weeks is the usual length for human pregnancy (Polin et al. [\[6\]](#ref-polin2011fetal)), so this result makes sense.
+> *Solution 1.1* (Replicates in the `birthweight` data). Two covariate patterns are tied for most replicates: males at age 40 weeks and females at age 40 weeks. 40 weeks is the usual length for human pregnancy (Polin et al. [\[7\]](#ref-polin2011fetal)), so this result makes sense.
 >
 > Show R code
 >
@@ -325,7 +327,7 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 >
 > **Definition 1.2 (Saturated model (full model, maximal model))**
 >
-> Consider a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family, also called the **full model** or **maximal model**, gives each distinct covariate pattern its own free [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [\[7, p. 86\]](#ref-dobson4e):
+> Consider a [dataset](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) with $q$ distinct [covariate patterns](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_q$, and an [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) family (for example, Gaussian, Bernoulli, or Poisson). The **[saturated model](https://morrison-lab.github.io/sds/exponential-families.html#def-glm-saturated-model)** for that dataset and family, also called the **full model** or **maximal model**, gives each distinct covariate pattern its own free [mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) [parameter](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-population-parameter) [\[8, p. 86\]](#ref-dobson4e):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_k\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k,
 > \quad k = 1, \ldots, q
@@ -333,7 +335,7 @@ We call this model the **full**, **maximal**, or **saturated** model for this da
 >
 > Any [dispersion parameter](../chapters/canonical-links.llms.md#def-dispersion-parameter) of the family, such as $\sigma^2$ for the Gaussian family, is shared by all patterns.
 
-The term “full model” has a second use: in model selection, it often means the model that includes all candidate predictors [\[7, Ch. 6\]](#ref-dobson4e). That model is generally smaller than the saturated model, which has one free mean parameter per covariate pattern.
+The term “full model” has a second use: in model selection, it often means the model that includes all candidate predictors [\[8, Ch. 6\]](#ref-dobson4e). That model is generally smaller than the saturated model, which has one free mean parameter per covariate pattern.
 
 [Definition 1.2](#def-saturated-model) describes a model structure. It does not say how to [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) the mean parameters.
 
@@ -591,7 +593,7 @@ The term “full model” has a second use: in model selection, it often means t
 >
 > **Definition 1.4 (Null model)**
 >
-> The **null model** is the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_0$, the model’s [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) [\[7, p. 126\]](#ref-dobson4e):
+> The **null model** is the [regression model](../chapters/Intro-to-GLMs.llms.md#def-regression-model) in which every [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) has the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\beta_0$, the model’s [intercept term](https://morrison-lab.github.io/sds/correlation-regression.html#def-slr-intercept) [\[8, p. 126\]](#ref-dobson4e):
 >
 > $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}} = \beta_0 \tag{1.11}$$
 
@@ -604,7 +606,7 @@ The term “full model” has a second use: in model selection, it often means t
 > $$D_0 \stackrel{\text{def}}{=}2{\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}
 > \tag{1.12}$$
 >
-> where $\ell_0$ is the maximized log-likelihood of the null model [\[7, Ch. 5\]](#ref-dobson4e), [\[8\]](#ref-wiktionary_null), [\[9\]](#ref-wiktionary_deviance).
+> where $\ell_0$ is the maximized log-likelihood of the null model [\[8, Ch. 5\]](#ref-dobson4e), [\[9\]](#ref-wiktionary_null), [\[10\]](#ref-wiktionary_deviance).
 
 > **NOTE:**
 >
@@ -1248,7 +1250,7 @@ When some covariate patterns appear more than once (i.e., when there are **repli
 >
 > **Definition 1.6 (Subject-specific saturated model)**
 >
-> Consider a dataset with $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and an [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) family. The **subject-specific saturated model** for that dataset and family gives each observation its own free mean parameter [\[10, Ch. 9, p. 311\]](#ref-kleinbaum2010logistic), [\[11\]](#ref-wikipedia_saturated_model):
+> Consider a dataset with $n$ [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) and an [outcome distribution](../chapters/Intro-to-GLMs.llms.md#def-outcome-distribution) family. The **subject-specific saturated model** for that dataset and family gives each observation its own free mean parameter [\[11, Ch. 9, p. 311\]](#ref-kleinbaum2010logistic), [\[12\]](#ref-wikipedia_saturated_model):
 >
 > $${\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} \stackrel{\text{def}}{=}\mu_i,
 > \quad i = 1, \ldots, n
@@ -1302,7 +1304,7 @@ Our [deviance](#def-deviance) uses the [saturated model](#def-saturated-model), 
 
 > **NOTE:**
 >
-> *Remark 1.3* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[7, Sec. 5.5, p. 86\]](#ref-dobson4e). Kleinbaum and Klein [\[10, Ch. 9, pp. 306–311\]](#ref-kleinbaum2010logistic) use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
+> *Remark 1.3* (Other names for the two models). Books disagree about which model to call “saturated”. Our [saturated model](#def-saturated-model) follows Dobson and Barnett [\[8, Sec. 5.5, p. 86\]](#ref-dobson4e). Kleinbaum and Klein [\[11, Ch. 9, pp. 306–311\]](#ref-kleinbaum2010logistic) use different names, which [Table 1.5](#tbl-saturated-model-names) compares with ours.
 >
 > > **NOTE:**
 > >
@@ -1479,7 +1481,7 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 >
 > [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data **cannot** be used as a goodness-of-fit test against the $\chi^{2}$ [distribution](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) when $q < n$. The correct [goodness-of-fit statistic](#def-deviance) is $2{\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}$, but R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) for ungrouped data returns $-2{\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ (using $\ell_{\mathrm{ss}}= 0$). [Corollary 1.3](#cor-ungrouped-deviance-excess) says that R’s ungrouped [deviance](#def-deviance) is the goodness-of-fit statistic plus $-2\ell_{\mathrm{sat}}$. Even if each covariate pattern has many [replicates](https://morrison-lab.github.io/sds/logistic-inference.html#def-replicates) (large ${n_{k}}$), R’s ungrouped deviance is the wrong [statistic](https://morrison-lab.github.io/sds/sufficiency.html#def-statistic) to compare against $\chi^{2}_{q - p}$. To obtain a valid GOF test when patterns repeat, fit the model using [**grouped data**](../chapters/automated-predictor-selection.llms.md#def-grouped-binomial-data) (one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per pattern with $y_k$ and ${n_{k}}$), so that R uses the saturated model as its reference.
 >
-> For further discussion, see Dunn and Smyth [\[12, Ch. 9\]](#ref-dunn2018generalized) and [this Stats Stack Exchange thread](https://stats.stackexchange.com/questions/626597/is-there-a-justification-for-the-bernoulli-deviance-in-the-r-stats-package).
+> For further discussion, see Dunn and Smyth [\[13, Ch. 9\]](#ref-dunn2018generalized) and [this Stats Stack Exchange thread](https://stats.stackexchange.com/questions/626597/is-there-a-justification-for-the-bernoulli-deviance-in-the-r-stats-package).
 
 #### Summary
 
@@ -1499,7 +1501,7 @@ When the binomial [data](https://morrison-lab.github.io/sds/model-validation.htm
 
 # 2 Model selection
 
-(adapted from Dobson and Barnett [\[7\]](#ref-dobson4e) §6.3.3; for more information on prediction, see James et al. [\[13\]](#ref-james2013introduction) and Harrell [\[14\]](#ref-rms2e)).
+(adapted from Dobson and Barnett [\[8\]](#ref-dobson4e) §6.3.3; for more information on prediction, see James et al. [\[14\]](#ref-james2013introduction) and Harrell [\[15\]](#ref-rms2e)).
 
 If we have a lot of [covariates](../chapters/Intro-to-GLMs.llms.md#def-predictors) in our dataset, we might want to choose a small subset to use in our model.
 
@@ -1511,13 +1513,13 @@ For explanatory models, variable inclusion should not rely on automated algorith
 
 In a Dobson-style workflow, we use the DAG first to decide a defensible adjustment set, then compare candidate [regression models](../chapters/Intro-to-GLMs.llms.md#def-regression-model) within that set using predictive or likelihood-based criteria. This approach keeps model selection aligned with study design, rather than only with numerical fit.
 
-In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+In this workflow, the DAG encodes hypothesized time ordering and causal pathways. This structure helps us decide which variables belong in the candidate model set before we run [stepwise](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise), subset, or penalized selection methods. The key point is that a variable can improve apparent fit while still distorting the effect we care about if it sits on a causal pathway or induces collider bias [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
 > **Example 2.1 (high temperatures and mortality)** Suppose the research question is: “What is the effect of high temperatures on deaths?”
 >
-> A plausible DAG ([Figure 2.1](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> A plausible DAG ([Figure 2.1](#fig-dag-heat-deaths)) includes: high temperatures $\rightarrow$ deaths, high temperatures $\rightarrow$ blackouts, high temperatures $\rightarrow$ forest fires, blackouts $\rightarrow$ deaths, forest fires $\rightarrow$ air pollution, and both forest fires and air pollution $\rightarrow$ deaths [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1568,7 +1570,7 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 
 > **NOTE:**
 >
-> **Example 2.2 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 2.2](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> **Example 2.2 (salmonellosis and weather)** For daily salmonellosis counts, a plausible DAG ([Figure 2.2](#fig-dag-salmonellosis-weather)) has temperature and rainfall as direct causes of risk, with both variables also affecting humidity. If humidity has no direct arrow to salmonellosis, then humidity is not a causal driver; it mainly reflects shared variation from temperature and rainfall. Including humidity in the regression is therefore usually unnecessary for estimating the weather effects, and it may reduce interpretability because humidity is a collider of temperature and rainfall. Conditioning on humidity can induce misleading associations and bias weather-effect estimates when that conditioning opens a path between temperature and rainfall that is not otherwise blocked [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 >
 > > **NOTE:**
 > >
@@ -1612,11 +1614,11 @@ In this workflow, the DAG encodes hypothesized time ordering and causal pathways
 > >
 > > Figure 2.2: DAG for the salmonellosis and weather example. Each cause is drawn higher than its effects.
 >
-> The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> The same DAG can include a “change in test” indicator when surveillance switched to a more sensitive diagnostic test. That variable can improve predictive accuracy and face validity, but omitting it does not invalidate causal interpretation for temperature and rainfall effects if it is not on their causal paths [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> Likewise, season may cause both temperature and rainfall, but if season has no direct path to salmonellosis beyond those weather variables, including season can obscure interpretation of the proximal weather effects [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 >
-> Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[7, Sec. 6.3.3\]](#ref-dobson4e).
+> Finally, DAG-informed variable definitions matter. In one intensive-care example, a “nutrition score” looked highly predictive of mortality until investigators clarified that people near death were often coded as zero because no assessment was completed. So the recorded variable combined nutrition with prognosis, and naive selection would overstate its scientific meaning [\[8, Sec. 6.3.3\]](#ref-dobson4e).
 
 ## 2.2 Mean squared error
 
@@ -1686,7 +1688,7 @@ This optimism in sample fit is one reason that $R^2$ is not enough for model sel
 > $$R^2_2 \ge R^2_1
 > \tag{2.6}$$
 >
-> [\[15, p. 235\]](#ref-james2021islr2e)
+> [\[16, p. 235\]](#ref-james2021islr2e)
 
 > **NOTE:**
 >
@@ -1785,7 +1787,7 @@ $$\operatorname{sRMSE}= \sqrt{
 
 ## 2.3 Train/validation/test splits
 
-In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[15, pp. 198–201\]](#ref-james2021islr2e).
+In many applications, we split the data into training, validation, and [test sets](https://morrison-lab.github.io/sds/model-validation.html#def-test-set). This validation approach extends the basic train/test split by separating model tuning from final model assessment. This framework follows [\[16, pp. 198–201\]](#ref-james2021islr2e).
 
 - Use the **[training set](https://morrison-lab.github.io/sds/model-validation.html#def-training-set)** to estimate model parameters.
 - Use the **[validation set](https://morrison-lab.github.io/sds/model-validation.html#def-validation-set)** to compare candidate models, choose transformations, or tune hyperparameters.
@@ -1865,7 +1867,7 @@ cv_results |>
 >
 > [![Two horizontal boxplots of cross-validated root mean squared error, one for the model with weight and protein and one for the model that also has age. The two boxes overlap.](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png)](linear-models-fit-and-selection_files/figure-revealjs/cv-carbohydrate-boxplots-1.png "Figure 2.4: Cross-validated root mean squared error of two linear models for the carbohydrate data [@dobson4e], from 10 repeats with five folds each.")
 >
-> Figure 2.4: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), from 10 repeats with five [folds](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) each.
+> Figure 2.4: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [root mean squared error](https://morrison-lab.github.io/sds/model-validation.html#def-prediction-rmse) of two [linear models](../chapters/Linear-models-overview.llms.md#def-lm-general-form) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[8\]](#ref-dobson4e), from 10 repeats with five [folds](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) each.
 
 ## 2.5 Comparing metrics
 
@@ -1909,7 +1911,7 @@ When the number of candidate [predictors](../chapters/Intro-to-GLMs.llms.md#def-
 
 Best subset selection yields at most $p+1$ candidate models to compare across model sizes, using criteria such as cross-validated [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), $C_p$, [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic)/BIC, or adjusted $R^2$. In that sense, best subset selection is more exhaustive than one-path methods like forward or backward [stepwise selection](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-stepwise).
 
-For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[13\]](#ref-james2013introduction).
+For a full algorithmic treatment, including validation and criterion-based comparison across model size, see the ISLR treatment of best subset selection [\[14\]](#ref-james2013introduction).
 
 Show R code
 
@@ -1944,7 +1946,7 @@ hers_best_subset$metrics |>
 > - **Wrong predictors:** small [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) often lead to a model that omits important predictors, and large ones to a model that includes unimportant predictors.
 > - **Instability:** adding or deleting a few [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) can change which predictors are selected.
 >
-> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) instead. See Harrell [\[14\]](#ref-rms2e) and Heinze et al. [\[16\]](#ref-heinze2018variable) for more discussion.
+> Consider using [subject-matter knowledge](../chapters/causal-inference.llms.md#sec-pred-sel-dag), [cross-validation](../chapters/predictor-selection.llms.md#sec-pred-sel-cv), or penalized methods (such as the [LASSO](../chapters/automated-predictor-selection.llms.md#sec-pred-sel-lasso)) instead. See Harrell [\[15\]](#ref-rms2e) and Heinze et al. [\[17\]](#ref-heinze2018variable) for more discussion.
 
 Show R code
 
@@ -2074,7 +2076,7 @@ fit <- glmnet(x, y)
 >
 > [![Three lines, one for each coefficient, plotted against the log of lambda. All three move toward zero from left to right. The age line reaches zero first, then weight, then protein.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-path-1.png "Figure 2.5: Lasso coefficients of the three predictors in the carbohydrate data [@dobson4e], at different values of \lambda. The numbers along the top say how many coefficients are not zero.")
 >
-> Figure 2.5: [Lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the three [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e), at different values of $\lambda$. The numbers along the top say how many coefficients are not zero.
+> Figure 2.5: [Lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) of the three [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) in the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[8\]](#ref-dobson4e), at different values of $\lambda$. The numbers along the top say how many coefficients are not zero.
 
 Show R code
 
@@ -2104,7 +2106,7 @@ cvfit
 >
 > [![Dots with error bars for the cross-validated mean squared error of the lasso, plotted against minus the log of lambda. The dots fall steeply at the left and are nearly flat after that. Dotted vertical lines mark two choices of lambda.](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png)](linear-models-fit-and-selection_files/figure-revealjs/carbs-lasso-cv-1.png "Figure 2.6: Cross-validated mean squared error of the lasso for the carbohydrate data [@dobson4e]. Each bar is two standard errors long, with its dot in the middle. The right dotted line marks the \lambda with the smallest mean squared error. The left dotted line marks the \lambda that the one-standard-error rule chooses. The numbers along the top say how many coefficients are not zero.")
 >
-> Figure 2.6: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[7\]](#ref-dobson4e). Each bar is two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) long, with its dot in the middle. The right dotted line marks the $\lambda$ with the smallest mean squared error. The left dotted line marks the $\lambda$ that the [one-standard-error rule](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) chooses. The numbers along the top say how many [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are not zero.
+> Figure 2.6: [Cross-validated](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) [mean squared error](https://morrison-lab.github.io/sds/estimation.html#def-mse) of the [lasso](https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso) for the `carbohydrate` [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) [\[8\]](#ref-dobson4e). Each bar is two [standard errors](https://morrison-lab.github.io/sds/estimation.html#def-SE) long, with its dot in the middle. The right dotted line marks the $\lambda$ with the smallest mean squared error. The left dotted line marks the $\lambda$ that the [one-standard-error rule](https://morrison-lab.github.io/sds/model-validation.html#def-one-se-rule) chooses. The numbers along the top say how many [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) are not zero.
 
 Show R code
 
@@ -2212,7 +2214,7 @@ lmtest::lrtest(bw_lm2, bw_lm1)
 
 ### 2.7.2 Partial F-test for nested linear models
 
-See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[7, Sec. 6.3\]](#ref-dobson4e) for further discussion.
+See Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[8, Sec. 6.3\]](#ref-dobson4e) for further discussion.
 
 #### Setup
 
@@ -2222,7 +2224,7 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 >
 > **Definition 2.1 (Reduced model)**
 >
-> In a comparison of two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the **reduced model** is the one with fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[17\]](#ref-wiktionary_reduced), [\[18\]](#ref-wiktionary_model). The reduced model ([Equation 2.16](#eq-lm-reduced)) has $p_1$ parameters:
+> In a comparison of two [linear regression models](../chapters/Linear-models-overview.llms.md#def-lm-general-form), the **reduced model** is the one with fewer [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors) [\[18\]](#ref-wiktionary_reduced), [\[19\]](#ref-wiktionary_model). The reduced model ([Equation 2.16](#eq-lm-reduced)) has $p_1$ parameters:
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}
@@ -2236,7 +2238,7 @@ Suppose we have a [reduced](#def-reduced-model) and a [full](#def-full-model) [l
 >
 > **Definition 2.2 (Full model)**
 >
-> The **full model** ([Equation 2.17](#eq-lm-full)) adds a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, to the [reduced model](#def-reduced-model), so it has $p_2 = p_1 + q$ parameters [\[18\]](#ref-wiktionary_model), [\[19\]](#ref-wiktionary_full):
+> The **full model** ([Equation 2.17](#eq-lm-full)) adds a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ of $q$ extra [predictors](../chapters/Intro-to-GLMs.llms.md#def-predictors), with [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\gamma}}\vphantom{\gamma}}$, to the [reduced model](#def-reduced-model), so it has $p_2 = p_1 + q$ parameters [\[19\]](#ref-wiktionary_model), [\[20\]](#ref-wiktionary_full):
 >
 > $$\begin{aligned}
 > {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right]\mathclose{}}}
@@ -2641,7 +2643,7 @@ To find the [distribution](https://morrison-lab.github.io/pds/random-variables.h
 
 > **NOTE:**
 >
-> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[20, Sec. 3.2, p. 49\]](#ref-hastie2009esl2e):
+> **Theorem 2.2 (If the reduced model holds, the partial F-statistic has an F-distribution)** Suppose that the [errors](https://morrison-lab.github.io/sds/model-validation.html#def-noise) $\varepsilon_i$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 0 and the same positive [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose that the [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) of the [design matrix](https://morrison-lab.github.io/sds/correlation-regression.html#def-design-matrix) of the [full model](#def-nested-lm) is $p_2$, which is less than the number $n$ of [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation). If $H_0$ is true, so that the [reduced model](#def-nested-lm) holds, then the [partial F-statistic](#def-partial-F-statistic) has an [F-distribution](https://morrison-lab.github.io/sds/inference.html#def-f-dist). Its [degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-f-dist) are the number $q$ of extra [coefficients](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and the [residual degrees of freedom](https://morrison-lab.github.io/sds/inference.html#def-chi-square-dist) $n- p_2$ of the [full model](#def-nested-lm) [\[21, Sec. 3.2, p. 49\]](#ref-hastie2009esl2e):
 >
 > $$F \ \sim \ F_{q,\; n- p_2}
 > \tag{2.34}$$
@@ -3588,65 +3590,69 @@ G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics
 
 \[5\]
 
-Wiktionary contributors, “Replicates — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/replicates>
+S. Portet, “A primer on model selection using the Akaike information criterion,” *Infectious Disease Modelling*, vol. 5, pp. 111–128, 2020, doi: [10.1016/j.idm.2019.12.010](https://doi.org/10.1016/j.idm.2019.12.010).
 
 \[6\]
 
-R. A. Polin, W. W. Fox, and S. H. Abman, *Fetal and neonatal physiology*, 4th ed. Elsevier health sciences, 2011.
+Wiktionary contributors, “Replicates — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/replicates>
 
 \[7\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
+R. A. Polin, W. W. Fox, and S. H. Abman, *Fetal and neonatal physiology*, 4th ed. Elsevier health sciences, 2011.
 
 \[8\]
 
-Wiktionary contributors, “Null — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/null>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. Available: <https://doi.org/10.1201/9781315182780>
 
 \[9\]
 
-Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
+Wiktionary contributors, “Null — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/null>
 
 \[10\]
 
-D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[11\]
 
-Wikipedia contributors, “Saturated model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Saturated_model>
+D. G. Kleinbaum and M. Klein, *Logistic regression: A self-learning text*, 3rd ed. Springer, 2010. Available: <https://link.springer.com/book/10.1007/978-1-4419-1742-3>
 
 \[12\]
 
-P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
+Wikipedia contributors, “Saturated model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Saturated_model>
 
 \[13\]
 
-G. James, D. Witten, T. Hastie, R. Tibshirani, *et al.*, *An introduction to statistical learning*, vol. 112. Springer, 2013. Available: <https://www.statlearning.com/>
+P. K. Dunn and G. K. Smyth, *Generalized linear models with examples in R*, vol. 53. Springer, 2018. Available: <https://link.springer.com/book/10.1007/978-1-4419-0118-7>
 
 \[14\]
 
-F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
+G. James, D. Witten, T. Hastie, R. Tibshirani, *et al.*, *An introduction to statistical learning*, vol. 112. Springer, 2013. Available: <https://www.statlearning.com/>
 
 \[15\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+F. E. Harrell, *Regression modeling strategies: With applications to linear models, logistic regression, and survival analysis*, 2nd ed. Springer, 2015. doi: [10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7).
 
 \[16\]
 
-G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[17\]
 
-Wiktionary contributors, “Reduced — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reduced>
+G. Heinze, C. Wallisch, and D. Dunkler, “Variable selection – A review and recommendations for the practicing statistician,” *Biometrical Journal*, vol. 60, no. 3, pp. 431–449, 2018, doi: [10.1002/bimj.201700067](https://doi.org/10.1002/bimj.201700067).
 
 \[18\]
 
-Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+Wiktionary contributors, “Reduced — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/reduced>
 
 \[19\]
 
-Wiktionary contributors, “Full — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/full>
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
 
 \[20\]
+
+Wiktionary contributors, “Full — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/full>
+
+\[21\]
 
 T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning: Data mining, inference, and prediction*, 2nd ed. Springer, 2009. doi: [10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7).
 

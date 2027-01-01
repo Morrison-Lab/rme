@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 0:13:49 (UTC)
+Last modified: 2027-01-01: 1:20:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2360,9 +2360,164 @@ Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\v
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
 \tag{1.83}$$
 
-R’s [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}$ and $\sigma$. Both sides of [Equation 1.83](#eq-weibull-aft-ph-coef) belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function fits a different model, which does not assume a Weibull [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), so its estimates do not satisfy [Equation 1.83](#eq-weibull-aft-ph-coef) exactly. [Example 1.27](#exm-aft-ph-hr) compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
+R’s [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) function [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}$ and $\sigma$. Both sides of [Equation 1.83](#eq-weibull-aft-ph-coef) belong to the same [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model. The [`coxph()`](https://rdrr.io/pkg/survival/man/coxph.html) function fits a different model, which does not assume a Weibull [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard), so its estimates do not satisfy [Equation 1.83](#eq-weibull-aft-ph-coef) exactly. [Example 1.28](#exm-aft-ph-hr) compares the estimates in the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set).
 
-The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) is the only [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) that is both a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) and an [accelerated failure time model](#def-aft) [\[3, p. 49\]](#ref-klein2003survival). The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the Weibull distribution with $p = 1$. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are [AFT](#def-aft) families rather than PH families. The [log-logistic distribution](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) is additionally a proportional-odds model.
+The [Weibull distribution](https://morrison-lab.github.io/pds/distributions.html#def-weibull) is the only [continuous distribution](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) that is both a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model) and an [accelerated failure time model](#def-aft) [\[3, p. 49\]](#ref-klein2003survival). The [exponential distribution](https://morrison-lab.github.io/pds/random-variables.html#def-exponential) is the Weibull distribution with $p = 1$.
+
+Three other [families](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-indexed-family) of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) are used in AFT models for [survival data](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event). An AFT model from a family with no Weibull member is not a proportional hazards model. This fact covers the first two families in the list, but not the third:
+
+- **The [log-logistic](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) family**: no member is a Weibull distribution. [Theorem 1.19](#thm-loglogistic-aft-odds) shows that an AFT model from this family has an [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) that is constant over time.
+- **The [log-normal](../chapters/intro-to-survival-analysis.llms.md#def-lognormal) family**: no member is a Weibull distribution.
+- **The generalized gamma family**: this family includes the Weibull, exponential, and log-normal families [\[3, p. 406\]](#ref-klein2003survival). Its Weibull and exponential AFT models are also proportional hazards models.
+
+> **NOTE:**
+>
+> **Theorem 1.19 (In a log-logistic AFT model, the odds ratio for the event does not depend on time)** Suppose that an [event time](../chapters/intro-to-survival-analysis.llms.md#def-time-to-event) $T$ follows an [accelerated failure time model](#def-aft) whose [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) is [log-logistic](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) with shape $\alpha> 0$ and [median](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) $m > 0$. Then at every time $t > 0$, the [odds](../chapters/binary-outcome-associations.llms.md#def-odds) for [covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that the event has occurred, divided by the odds for the [baseline](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) pattern, equal the [acceleration factor](#def-acceleration-factor) raised to the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) $\alpha$ [\[3, p. 404\]](#ref-klein2003survival):
+>
+> $$\frac{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha}
+> \tag{1.84}$$
+
+> **NOTE:**
+>
+> *Proof*. The [odds](../chapters/binary-outcome-associations.llms.md#def-odds) under the [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) are:
+>
+> $$\begin{aligned}
+> {\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+> &= \frac{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{1 - \mathopen{}\left(1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(definition of the odds function)}
+> \\
+> &= \frac{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}
+> && \text{(subtract)}
+> \\
+> &= \frac{1}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}} - \frac{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}
+> && \text{(split the fraction)}
+> \\
+> &= \frac{1}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}} - 1
+> && \text{(divide } {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} \text{ by itself)}
+> \\
+> &= \mathopen{}\left[1 + (t/m)^{\alpha}\right]\mathclose{} - 1
+> && \text{(log-logistic survival function)}
+> \\
+> &= (t/m)^{\alpha}
+> && \text{(subtract the equal terms)}
+> \end{aligned}
+> \tag{1.85}$$
+>
+> In an [AFT model](#def-aft), the [survival function](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ at time $t$ is the baseline survival function at time $t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. Therefore, the odds for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ at time $t$ are the [baseline](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) odds at time $t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$:
+>
+> $$\begin{aligned}
+> {\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}
+> &= {\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(AFT model)}
+> \\
+> &= \mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} / m\right)\mathclose{}^{\alpha}
+> \\ &\quad \text{(baseline odds at the rescaled time)}
+> \\
+> &= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha} \cdot(t/m)^{\alpha}
+> \\ &\quad \text{(power of a product)}
+> \\
+> &= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha} \cdot{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+> \\ &\quad \text{(baseline odds)}
+> \end{aligned}
+> \tag{1.86}$$
+>
+> The baseline odds are positive, because $t > 0$. Dividing both sides by them gives [Equation 1.84](#eq-loglogistic-aft-odds).
+
+> **NOTE:**
+>
+> **Example 1.26 (A constant odds ratio of 4, and a hazard ratio that falls from 4 toward 1)** Suppose that time is in years, and the [baseline survival function](../chapters/proportional-hazards-models.llms.md#def-baseline-surv) is [log-logistic](../chapters/intro-to-survival-analysis.llms.md#def-loglogistic) with shape 2 and [median](../chapters/intro-to-survival-analysis.llms.md#def-median-survival) 5, as in [Example: A log-logistic distribution can have its highest hazard at the median](../chapters/intro-to-survival-analysis.llms.md#exm-surv-dist-loglogistic). [Covariate pattern](https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ has [acceleration factor](#def-acceleration-factor) ${\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2$. [Theorem 1.19](#thm-loglogistic-aft-odds) gives the [odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) at every time:
+>
+> $$\begin{aligned}
+> \frac{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}}
+> &= 2^2
+> && \text{(acceleration factor to the power of the shape)}
+> \\
+> &= 4
+> && \text{(square)}
+> \end{aligned}
+> \tag{1.87}$$
+>
+> The [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard) is ${{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} = 2t / (25 + t^2)$. [Theorem 1.15](#thm-aft-hazard) gives the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+>
+> $$\begin{aligned}
+> {{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= 2 \cdot{{{\mathbb{h}}_0}\mathopen{}\left(2t\right)\mathclose{}}
+> && \text{(AFT hazard)}
+> \\
+> &= 2 \cdot\frac{2 \cdot 2t}{25 + (2t)^2}
+> && \text{(baseline hazard at the rescaled time)}
+> \\
+> &= \frac{8t}{25 + (2t)^2}
+> && \text{(multiply)}
+> \\
+> &= \frac{8t}{25 + 4t^2}
+> && \text{(square)}
+> \end{aligned}
+> \tag{1.88}$$
+>
+> The [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline) is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards:
+>
+> $$\begin{aligned}
+> {\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+> &= \frac{8t}{25 + 4t^2} \div \frac{2t}{25 + t^2}
+> && \text{(ratio of the hazards)}
+> \\
+> &= \frac{8t}{25 + 4t^2} \cdot\frac{25 + t^2}{2t}
+> && \text{(divide by a fraction)}
+> \\
+> &= \frac{8t (25 + t^2)}{2t (25 + 4t^2)}
+> && \text{(multiply the fractions)}
+> \\
+> &= \frac{4 (25 + t^2)}{25 + 4t^2}
+> && \text{(divide the top and bottom by } 2t \text{)}
+> \end{aligned}
+> \tag{1.89}$$
+>
+> The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is close to 4 at the start, equals $4 \cdot 50 / 125 = 1.6$ at 5 years, and keeps falling toward 1, as [Figure 1.26](#fig-loglogistic-aft-odds) shows. So the model is not a [proportional hazards model](../chapters/proportional-hazards-models.llms.md#def-ph-model).
+>
+> > **NOTE:**
+> >
+> > Show R code
+> >
+> > ``` downlit
+> > library(ggplot2)
+> > loglogistic_surv <- function(t) 25 / (25 + t^2)
+> > loglogistic_haz <- function(t) 2 * t / (25 + t^2)
+> > event_odds <- function(surv) (1 - surv) / surv
+> > years <- seq(0.1, 20, by = 0.1)
+> >
+> > tibble::tibble(year = years) |>
+> >   dplyr::mutate(
+> >     rescaled = 2 * year,
+> >     surv_base = loglogistic_surv(year),
+> >     surv_x = loglogistic_surv(rescaled),
+> >     odds_base = event_odds(surv_base),
+> >     odds_x = event_odds(surv_x),
+> >     haz_base = loglogistic_haz(year),
+> >     haz_x = 2 * loglogistic_haz(rescaled),
+> >     `Odds ratio` = odds_x / odds_base,
+> >     `Hazard ratio` = haz_x / haz_base
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = tidyselect::ends_with(" ratio"),
+> >     names_to = "measure",
+> >     values_to = "ratio"
+> >   ) |>
+> >   ggplot() +
+> >   aes(x = year, y = ratio, col = measure, linetype = measure) +
+> >   geom_line() +
+> >   ylim(0, 5) +
+> >   labs(
+> >     x = "Time (years)",
+> >     y = "Ratio versus baseline",
+> >     col = NULL,
+> >     linetype = NULL
+> >   )
+> > ```
+> >
+> > [![Two lines against years from 0 to 20. The odds ratio is a flat line at 4. The hazard ratio starts at 4, is 1.6 at year 5, and is about 1.05 at year 20.](parametric-survival-models_files/figure-revealjs/loglogistic-aft-ratios-1.png)](parametric-survival-models_files/figure-revealjs/loglogistic-aft-ratios-1.png "Figure 1.26: Odds ratio and hazard ratio versus baseline for acceleration factor 2 in Example 1.26.")
+> >
+> > Figure 1.26: [Odds ratio](../chapters/binary-outcome-associations.llms.md#def-OR) and [hazard ratio versus baseline](../chapters/proportional-hazards-models.llms.md#def-hr-vs-baseline) for [acceleration factor](#def-acceleration-factor) 2 in [Example 1.26](#exm-loglogistic-aft-odds).
 
 ## 1.5 Dataset: Leukemia treatments
 
@@ -2523,13 +2678,13 @@ summary(anderson_exp)
 In the [exponential model](#def-exp-reg), $\sigma = 1$, so [Equation 1.83](#eq-weibull-aft-ph-coef) becomes:
 
 $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{1.84}$$
+\tag{1.90}$$
 
 The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) is the negative of the same exponential model’s [log hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio).
 
 > **NOTE:**
 >
-> **Example 1.26 (Exponential rate estimates for the leukemia trial)** By the [MLE of the exponential rate parameter](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp), each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:
+> **Example 1.27 (Exponential rate estimates for the leukemia trial)** By the [MLE of the exponential rate parameter](../chapters/intro-to-survival-analysis.llms.md#thm-mle-exp), each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:
 >
 > Show R code
 >
@@ -2561,7 +2716,7 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 
 > **NOTE:**
 >
-> **Example 1.27 (Three estimates of the treatment hazard ratio)** We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), standard treatment divided by new treatment. For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg), we compute it from the [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [Equation 1.83](#eq-weibull-aft-ph-coef).
+> **Example 1.28 (Three estimates of the treatment hazard ratio)** We have [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) three models to the leukemia [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). Each one gives an [estimate](https://morrison-lab.github.io/sds/estimation.html#def-estimate) of the [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio), standard treatment divided by new treatment. For the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg), we compute it from the [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-predictor) and [Equation 1.83](#eq-weibull-aft-ph-coef).
 >
 > Show R code
 >
@@ -2599,7 +2754,7 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 >
 > In [Table 1.3](#tbl-aft-ph-hr), the Weibull estimate is not equal to the [Cox](../chapters/proportional-hazards-models.llms.md#def-ph-model) estimate. If we put the Cox estimate into [Equation 1.83](#eq-weibull-aft-ph-coef), we get $-0.732 \times 1.572 \approx -1.151$. The [`survreg()`](https://rdrr.io/pkg/survival/man/survreg.html) coefficient is $-1.267$.
 >
-> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 1.26](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> The models differ in what they assume about the [baseline hazard](../chapters/proportional-hazards-models.llms.md#def-base-hazard). The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) makes no assumption about its shape. [Figure 1.27](#fig-aft-ph-hr) compares the two parametric models with the [Kaplan-Meier curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 >
 > > **NOTE:**
 > >
@@ -2654,13 +2809,13 @@ The [AFT](#def-aft) [coefficient](../chapters/Intro-to-GLMs.llms.md#def-linear-p
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png "Figure 1.26: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
+> > [![Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps.](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png)](parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png "Figure 1.27: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates.")
 > >
-> > Figure 1.26: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
+> > Figure 1.27: The [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) and [exponential models](#def-exp-reg) give different [survival curves](https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn) for the same [data](https://morrison-lab.github.io/sds/model-validation.html#def-data-set). The gray steps are the [Kaplan-Meier estimates](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator).
 
 ### 1.5.4 Diagnostic: complementary log-log survival plot
 
-To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 1.27](#fig-weibull-cloglog-check):
+To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) [proportional hazards assumption](../chapters/proportional-hazards-models.llms.md#def-pha) is reasonable, we inspect the complementary log-log transformation of the [Kaplan-Meier survival curves](../chapters/nonparametric-survival-analysis.llms.md#def-KM-estimator), $\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t$, in [Figure 1.28](#fig-weibull-cloglog-check):
 
 > **NOTE:**
 >
@@ -2696,9 +2851,9 @@ To check whether a [Weibull](https://morrison-lab.github.io/pds/distributions.ht
 >   theme(legend.position = "bottom", legend.title = element_blank())
 > ```
 >
-> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 1.27: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves).")
+> [![Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel.](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png)](parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png "Figure 1.28: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves).")
 >
-> Figure 1.27: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)).
+> Figure 1.28: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz) curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log [survival curves](../chapters/intro-to-survival-analysis.llms.md#def-surv-fn)).
 
 If the complementary log-log curves are approximately linear and parallel across treatment groups, then a Weibull proportional hazards model is appropriate.
 
@@ -2720,7 +2875,7 @@ haz_week <- anderson |>
 
 > **NOTE:**
 >
-> **Exercise 1.5 (A hazard per week and per year)** In the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the standard treatment is 0.1154 relapses per week ([Example 1.26](#exm-anderson-exp-mle)). A year has about 52.18 weeks.
+> **Exercise 1.5 (A hazard per week and per year)** In the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) for the standard treatment is 0.1154 relapses per week ([Example 1.27](#exm-anderson-exp-mle)). A year has about 52.18 weeks.
 >
 > Find this estimated hazard in relapses per year.
 
@@ -2734,14 +2889,14 @@ haz_week <- anderson |>
 > &\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
 > && \text{(weeks} / \text{weeks} = 1 \text{)}
 > \end{aligned}
-> \tag{1.85}$$
+> \tag{1.91}$$
 
 > **NOTE:**
 >
-> **Theorem 1.19 (Changing the unit of time multiplies the hazard by the size of the new unit)** Let $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_T$. Let one new unit of time equal $c > 0$ old units, so that the same time in new units is $U \stackrel{\text{def}}{=}T / c$. Then the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $U$ is $c$ times the hazard of $T$ at the same moment:
+> **Theorem 1.20 (Changing the unit of time multiplies the hazard by the size of the new unit)** Let $T$ be a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [hazard function](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_T$. Let one new unit of time equal $c > 0$ old units, so that the same time in new units is $U \stackrel{\text{def}}{=}T / c$. Then the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) of $U$ is $c$ times the hazard of $T$ at the same moment:
 >
 > $${\mathbb{h}}_U(u) = c \, {\mathbb{h}}_T(cu)
-> \tag{1.86}$$
+> \tag{1.92}$$
 
 > **NOTE:**
 >
@@ -2758,7 +2913,7 @@ haz_week <- anderson |>
 > &= \mathbb{S}_T(cu)
 > && \text{(survival function)}
 > \end{aligned}
-> \tag{1.87}$$
+> \tag{1.93}$$
 >
 > Next find the [cumulative hazard](../chapters/intro-to-survival-analysis.llms.md#def-cuhaz):
 >
@@ -2771,7 +2926,7 @@ haz_week <- anderson |>
 > &= {\mathbb{H}}_T(cu)
 > && \text{(cumulative hazard)}
 > \end{aligned}
-> \tag{1.88}$$
+> \tag{1.94}$$
 >
 > Then [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) to find the [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard):
 >
@@ -2788,11 +2943,11 @@ haz_week <- anderson |>
 > &= c \, {\mathbb{h}}_T(cu)
 > && \text{(reorder)}
 > \end{aligned}
-> \tag{1.89}$$
+> \tag{1.95}$$
 
 > **NOTE:**
 >
-> **Example 1.28 (The leukemia relapse hazard in weeks and in years)** [Figure 1.28](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
+> **Example 1.29 (The leukemia relapse hazard in weeks and in years)** [Figure 1.29](#fig-time-unit-hazard) shows the [Weibull](https://morrison-lab.github.io/pds/distributions.html#def-weibull) model’s [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) relapse [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) for the standard treatment, with time in weeks and with time in years.
 >
 > > **NOTE:**
 > >
@@ -2823,11 +2978,11 @@ haz_week <- anderson |>
 > >   )
 > > ```
 > >
-> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png "Figure 1.28: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
+> > [![Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year.](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png)](parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png "Figure 1.29: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week.")
 > >
-> > Figure 1.28: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
+> > Figure 1.29: The [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) has the same shape in both units of time. Each value per year is 52.18 times the value per week.
 >
-> At 10 weeks, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.147 relapses per week. By [Theorem 1.19](#thm-time-unit-hazard), with $c = 52.18$ weeks per year, the same hazard is 7.67 relapses per year.
+> At 10 weeks, the [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.147 relapses per week. By [Theorem 1.20](#thm-time-unit-hazard), with $c = 52.18$ weeks per year, the same hazard is 7.67 relapses per year.
 
 > **NOTE:**
 >
@@ -2837,7 +2992,7 @@ haz_week <- anderson |>
 
 > **NOTE:**
 >
-> *Solution 1.4* (A hazard ratio with time in years). Changing from weeks to years multiplies both [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) by $c = 52.18$, as [Theorem 1.19](#thm-time-unit-hazard) shows. That factor cancels:
+> *Solution 1.4* (A hazard ratio with time in years). Changing from weeks to years multiplies both [hazards](../chapters/intro-to-survival-analysis.llms.md#def-hazard) by $c = 52.18$, as [Theorem 1.20](#thm-time-unit-hazard) shows. That factor cancels:
 >
 > $$\begin{aligned}
 > \frac{c \cdot 0.1154}{c \cdot 0.0251}
@@ -2846,20 +3001,20 @@ haz_week <- anderson |>
 > &\approx 4.6
 > && \text{(divide)}
 > \end{aligned}
-> \tag{1.90}$$
+> \tag{1.96}$$
 >
 > The [hazard ratio](../chapters/intro-to-survival-analysis.llms.md#def-hazard-ratio) is the same as it was with time in weeks.
 
 > **NOTE:**
 >
-> **Corollary 1.3 (The hazard ratio does not depend on the unit of time)** Let $T_1$ and $T_0$ be [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) for two groups, with [hazard functions](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_{T_1}$ and ${\mathbb{h}}_{T_0}$. Let $U_1 \stackrel{\text{def}}{=}T_1 / c$ and $U_0 \stackrel{\text{def}}{=}T_0 / c$ be the same times in a new unit equal to $c > 0$ old units. By [Theorem 1.19](#thm-time-unit-hazard), at every moment when group 0’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is positive, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
+> **Corollary 1.3 (The hazard ratio does not depend on the unit of time)** Let $T_1$ and $T_0$ be [continuous random variables](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) for two groups, with [hazard functions](../chapters/intro-to-survival-analysis.llms.md#def-hazard) ${\mathbb{h}}_{T_1}$ and ${\mathbb{h}}_{T_0}$. Let $U_1 \stackrel{\text{def}}{=}T_1 / c$ and $U_0 \stackrel{\text{def}}{=}T_0 / c$ be the same times in a new unit equal to $c > 0$ old units. By [Theorem 1.20](#thm-time-unit-hazard), at every moment when group 0’s [hazard](../chapters/intro-to-survival-analysis.llms.md#def-hazard) is positive, the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of the two hazards is the same in both units:
 >
 > $$\frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)} = \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-> \tag{1.91}$$
+> \tag{1.97}$$
 
 > **NOTE:**
 >
-> *Proof*. Apply [Theorem 1.19](#thm-time-unit-hazard) to each group:
+> *Proof*. Apply [Theorem 1.20](#thm-time-unit-hazard) to each group:
 >
 > $$\begin{aligned}
 > \frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)}
@@ -2868,11 +3023,11 @@ haz_week <- anderson |>
 > &= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
 > && \text{(divide top and bottom by } c \text{)}
 > \end{aligned}
-> \tag{1.92}$$
+> \tag{1.98}$$
 
 > **NOTE:**
 >
-> **Example 1.29 (The leukemia hazard ratio with time in weeks and in years)**
+> **Example 1.30 (The leukemia hazard ratio with time in weeks and in years)**
 >
 > We fit the [Cox model](../chapters/proportional-hazards-models.llms.md#def-ph-model) for treatment twice, first with time in weeks and then with time in years:
 >
@@ -2901,7 +3056,7 @@ haz_week <- anderson |>
 >
 > *Remark 1.2* (A hazard can be any number from 0 upward).
 >
-> [A hazard is never negative](https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.19](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
+> [A hazard is never negative](https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative), but it can be arbitrarily large. By [Theorem 1.20](#thm-time-unit-hazard), any positive hazard is larger than 1 when the unit of time is long enough.
 >
 > For the standard treatment in the leukemia trial, the [exponential model](https://morrison-lab.github.io/pds/random-variables.html#def-exponential)’s [estimated hazard](https://morrison-lab.github.io/sds/estimation.html#def-estimate) is 0.1154 relapses per week. This hazard is larger than 1 in every unit of time longer than $1 / 0.1154 \approx 8.7$ weeks.
 >

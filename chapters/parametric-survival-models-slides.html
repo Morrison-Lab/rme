@@ -2720,8 +2720,161 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 <p><span id="eq-weibull-aft-ph-coef"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\sigma \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
 \tag{83}\]</span></span></p>
-<p>R’s <code>survreg()</code> function <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}\)</span> and <span class="math inline">\(\sigma\)</span>. Both sides of <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> belong to the same <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model. The <code>coxph()</code> function fits a different model, which does not assume a Weibull <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>, so its estimates do not satisfy <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> exactly. <a href="#/exm-aft-ph-hr" class="quarto-xref">Example&nbsp;27</a> compares the estimates in the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
-<p>The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> is the only <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous distribution</a> that is both a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> and an <a href="#/def-aft">accelerated failure time model</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;49</span>]</a></span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is the Weibull distribution with <span class="math inline">\(p = 1\)</span>. Other parametric families commonly used for survival data (log-logistic, log-normal, and generalized gamma) are <a href="#/def-aft">AFT</a> families rather than PH families. The <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic distribution</a> is additionally a proportional-odds model.</p>
+<p>R’s <code>survreg()</code> function <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}}\)</span> and <span class="math inline">\(\sigma\)</span>. Both sides of <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> belong to the same <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model. The <code>coxph()</code> function fits a different model, which does not assume a Weibull <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>, so its estimates do not satisfy <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> exactly. <a href="#/exm-aft-ph-hr" class="quarto-xref">Example&nbsp;28</a> compares the estimates in the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>.</p>
+<p>The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull distribution</a> is the only <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous distribution</a> that is both a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a> and an <a href="#/def-aft">accelerated failure time model</a> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;49</span>]</a></span>. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential distribution</a> is the Weibull distribution with <span class="math inline">\(p = 1\)</span>.</p>
+<p>Three other <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-indexed-family" class="cross-site-xref">families</a> of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distributions</a> are used in AFT models for <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">survival data</a>. An AFT model from a family with no Weibull member is not a proportional hazards model. This fact covers the first two families in the list, but not the third:</p>
+<ul>
+<li>
+<strong>The <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic</a> family</strong>: no member is a Weibull distribution. <a href="#/thm-loglogistic-aft-odds" class="quarto-xref">Theorem&nbsp;19</a> shows that an AFT model from this family has an <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> that is constant over time.</li>
+<li>
+<strong>The <a href="../chapters/intro-to-survival-analysis.html#def-lognormal">log-normal</a> family</strong>: no member is a Weibull distribution.</li>
+<li>
+<strong>The generalized gamma family</strong>: <!-- check-term-links: allow: the generalized gamma family is a larger family than the gamma distribution --> this family includes the Weibull, exponential, and log-normal families <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;406</span>]</a></span>. Its Weibull and exponential AFT models are also proportional hazards models.</li>
+</ul></section><section class="slide level2"><div id="thm-loglogistic-aft-odds" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 19 (In a log-logistic AFT model, the odds ratio for the event does not depend on time)</strong></span> Suppose that an <a href="../chapters/intro-to-survival-analysis.html#def-time-to-event">event time</a> <span class="math inline">\(T\)</span> follows an <a href="#/def-aft">accelerated failure time model</a> whose <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic</a> with shape <span class="math inline">\(\alpha&gt; 0\)</span> and <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> <span class="math inline">\(m &gt; 0\)</span>. Then at every time <span class="math inline">\(t &gt; 0\)</span>, the <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> for <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> that the event has occurred, <!-- check-term-links: allow: "event" is the outcome being studied, not a probability event --> divided by the odds for the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline</a> pattern, equal the <a href="#/def-acceleration-factor">acceleration factor</a> raised to the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-power" class="cross-site-xref">power</a> <span class="math inline">\(\alpha\)</span> <span class="citation" data-cites="klein2003survival"><a href="#/references" role="doc-biblioref" onclick="">[3, <span class="nocase">p.&nbsp;404</span>]</a></span>:</p>
+<p><span id="eq-loglogistic-aft-odds"><span class="math display">\[
+\frac{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}} = {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha}
+\tag{84}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="../chapters/binary-outcome-associations.html#def-odds">odds</a> under the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> are:</p>
+<p><span id="eq-prf-loglogistic-base-odds"><span class="math display">\[
+\begin{aligned}
+{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+&amp;= \frac{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{1 - \mathopen{}\left(1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(definition of the odds function)}
+\\
+&amp;= \frac{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}
+&amp;&amp; \text{(subtract)}
+\\
+&amp;= \frac{1}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}} - \frac{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}}
+&amp;&amp; \text{(split the fraction)}
+\\
+&amp;= \frac{1}{{{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}} - 1
+&amp;&amp; \text{(divide } {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}} \text{ by itself)}
+\\
+&amp;= \mathopen{}\left[1 + (t/m)^{\alpha}\right]\mathclose{} - 1
+&amp;&amp; \text{(log-logistic survival function)}
+\\
+&amp;= (t/m)^{\alpha}
+&amp;&amp; \text{(subtract the equal terms)}
+\end{aligned}
+\tag{85}\]</span></span></p>
+<p>In an <a href="#/def-aft">AFT model</a>, the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> at time <span class="math inline">\(t\)</span> is the baseline survival function at time <span class="math inline">\(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. Therefore, the odds for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> at time <span class="math inline">\(t\)</span> are the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline</a> odds at time <span class="math inline">\(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>:</p>
+<p><span id="eq-prf-loglogistic-aft-odds"><span class="math display">\[
+\begin{aligned}
+{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}
+&amp;= {\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(AFT model)}
+\\
+&amp;= \mathopen{}\left(t \cdot{\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} / m\right)\mathclose{}^{\alpha}
+\\ &amp;\quad \text{(baseline odds at the rescaled time)}
+\\
+&amp;= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha} \cdot(t/m)^{\alpha}
+\\ &amp;\quad \text{(power of a product)}
+\\
+&amp;= {\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}^{\alpha} \cdot{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}
+\\ &amp;\quad \text{(baseline odds)}
+\end{aligned}
+\tag{86}\]</span></span></p>
+<p>The baseline odds are positive, because <span class="math inline">\(t &gt; 0\)</span>. Dividing both sides by them gives <a href="#/eq-loglogistic-aft-odds" class="quarto-xref">Equation&nbsp;84</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-loglogistic-aft-odds" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26 (A constant odds ratio of 4, and a hazard ratio that falls from 4 toward 1)</strong></span> Suppose that time is in years, and the <a href="../chapters/proportional-hazards-models.html#def-baseline-surv">baseline survival function</a> is <a href="../chapters/intro-to-survival-analysis.html#def-loglogistic">log-logistic</a> with shape 2 and <a href="../chapters/intro-to-survival-analysis.html#def-median-survival">median</a> 5, as in <a href="../chapters/intro-to-survival-analysis.html#exm-surv-dist-loglogistic">Example: A log-logistic distribution can have its highest hazard at the median</a>. <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">Covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> has <a href="#/def-acceleration-factor">acceleration factor</a> <span class="math inline">\({\theta_{T}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2\)</span>. <a href="#/thm-loglogistic-aft-odds" class="quarto-xref">Theorem&nbsp;19</a> gives the <a href="../chapters/binary-outcome-associations.html#def-OR">odds ratio</a> at every time:</p>
+<p><span id="eq-exm-loglogistic-aft-odds"><span class="math display">\[
+\begin{aligned}
+\frac{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right\}\mathclose{}}}{{\operatorname{odds}\mathopen{}\left\{1 - {{\mathbb{S}_0}\mathopen{}\left(t\right)\mathclose{}}\right\}\mathclose{}}}
+&amp;= 2^2
+&amp;&amp; \text{(acceleration factor to the power of the shape)}
+\\
+&amp;= 4
+&amp;&amp; \text{(square)}
+\end{aligned}
+\tag{87}\]</span></span></p>
+<p>The <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a> is <span class="math inline">\({{{\mathbb{h}}_0}\mathopen{}\left(t\right)\mathclose{}} = 2t / (25 + t^2)\)</span>. <a href="#/thm-aft-hazard" class="quarto-xref">Theorem&nbsp;15</a> gives the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p><span id="eq-exm-loglogistic-aft-hazard"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{h}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= 2 \cdot{{{\mathbb{h}}_0}\mathopen{}\left(2t\right)\mathclose{}}
+&amp;&amp; \text{(AFT hazard)}
+\\
+&amp;= 2 \cdot\frac{2 \cdot 2t}{25 + (2t)^2}
+&amp;&amp; \text{(baseline hazard at the rescaled time)}
+\\
+&amp;= \frac{8t}{25 + (2t)^2}
+&amp;&amp; \text{(multiply)}
+\\
+&amp;= \frac{8t}{25 + 4t^2}
+&amp;&amp; \text{(square)}
+\end{aligned}
+\tag{88}\]</span></span></p>
+<p>The <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two hazards:</p>
+<p><span id="eq-exm-loglogistic-aft-hr"><span class="math display">\[
+\begin{aligned}
+{\theta_{{\mathbb{h}}}\mathopen{}\left(t \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
+&amp;= \frac{8t}{25 + 4t^2} \div \frac{2t}{25 + t^2}
+&amp;&amp; \text{(ratio of the hazards)}
+\\
+&amp;= \frac{8t}{25 + 4t^2} \cdot\frac{25 + t^2}{2t}
+&amp;&amp; \text{(divide by a fraction)}
+\\
+&amp;= \frac{8t (25 + t^2)}{2t (25 + 4t^2)}
+&amp;&amp; \text{(multiply the fractions)}
+\\
+&amp;= \frac{4 (25 + t^2)}{25 + 4t^2}
+&amp;&amp; \text{(divide the top and bottom by } 2t \text{)}
+\end{aligned}
+\tag{89}\]</span></span></p>
+<p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is close to 4 at the start, equals <span class="math inline">\(4 \cdot 50 / 125 = 1.6\)</span> at 5 years, and keeps falling toward 1, as <a href="#/fig-loglogistic-aft-odds" class="quarto-xref">Figure&nbsp;26</a> shows. So the model is not a <a href="../chapters/proportional-hazards-models.html#def-ph-model">proportional hazards model</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb30-2"><a aria-label="2"></a>loglogistic_surv <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">25</span> <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb30-3"><a aria-label="3"></a>loglogistic_haz <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">2</span> <span class="sc">*</span> t <span class="sc">/</span> (<span class="dv">25</span> <span class="sc">+</span> t<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb30-4"><a aria-label="4"></a>event_odds <span class="ot">&lt;-</span> <span class="cf">function</span>(surv) (<span class="dv">1</span> <span class="sc">-</span> surv) <span class="sc">/</span> surv</span>
+<span id="cb30-5"><a aria-label="5"></a>years <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.1</span>, <span class="dv">20</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb30-6"><a aria-label="6"></a></span>
+<span id="cb30-7"><a aria-label="7"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">year =</span> years) <span class="sc">|&gt;</span></span>
+<span id="cb30-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb30-9"><a aria-label="9"></a>    <span class="at">rescaled =</span> <span class="dv">2</span> <span class="sc">*</span> year,</span>
+<span id="cb30-10"><a aria-label="10"></a>    <span class="at">surv_base =</span> <span class="fu">loglogistic_surv</span>(year),</span>
+<span id="cb30-11"><a aria-label="11"></a>    <span class="at">surv_x =</span> <span class="fu">loglogistic_surv</span>(rescaled),</span>
+<span id="cb30-12"><a aria-label="12"></a>    <span class="at">odds_base =</span> <span class="fu">event_odds</span>(surv_base),</span>
+<span id="cb30-13"><a aria-label="13"></a>    <span class="at">odds_x =</span> <span class="fu">event_odds</span>(surv_x),</span>
+<span id="cb30-14"><a aria-label="14"></a>    <span class="at">haz_base =</span> <span class="fu">loglogistic_haz</span>(year),</span>
+<span id="cb30-15"><a aria-label="15"></a>    <span class="at">haz_x =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">loglogistic_haz</span>(rescaled),</span>
+<span id="cb30-16"><a aria-label="16"></a>    <span class="st">`</span><span class="at">Odds ratio</span><span class="st">`</span> <span class="ot">=</span> odds_x <span class="sc">/</span> odds_base,</span>
+<span id="cb30-17"><a aria-label="17"></a>    <span class="st">`</span><span class="at">Hazard ratio</span><span class="st">`</span> <span class="ot">=</span> haz_x <span class="sc">/</span> haz_base</span>
+<span id="cb30-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb30-19"><a aria-label="19"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb30-20"><a aria-label="20"></a>    <span class="at">cols =</span> tidyselect<span class="sc">::</span><span class="fu">ends_with</span>(<span class="st">" ratio"</span>),</span>
+<span id="cb30-21"><a aria-label="21"></a>    <span class="at">names_to =</span> <span class="st">"measure"</span>,</span>
+<span id="cb30-22"><a aria-label="22"></a>    <span class="at">values_to =</span> <span class="st">"ratio"</span></span>
+<span id="cb30-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb30-24"><a aria-label="24"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb30-25"><a aria-label="25"></a>  <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> ratio, <span class="at">col =</span> measure, <span class="at">linetype =</span> measure) <span class="sc">+</span></span>
+<span id="cb30-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb30-27"><a aria-label="27"></a>  <span class="fu">ylim</span>(<span class="dv">0</span>, <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb30-28"><a aria-label="28"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-29"><a aria-label="29"></a>    <span class="at">x =</span> <span class="st">"Time (years)"</span>,</span>
+<span id="cb30-30"><a aria-label="30"></a>    <span class="at">y =</span> <span class="st">"Ratio versus baseline"</span>,</span>
+<span id="cb30-31"><a aria-label="31"></a>    <span class="at">col =</span> <span class="cn">NULL</span>,</span>
+<span id="cb30-32"><a aria-label="32"></a>    <span class="at">linetype =</span> <span class="cn">NULL</span></span>
+<span id="cb30-33"><a aria-label="33"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-loglogistic-aft-odds" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-loglogistic-aft-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;26: <a href="../chapters/binary-outcome-associations.html#def-OR">Odds ratio</a> and <a href="../chapters/proportional-hazards-models.html#def-hr-vs-baseline">hazard ratio versus baseline</a> for <a href="#/def-acceleration-factor">acceleration factor</a> 2 in <a href="#/exm-loglogistic-aft-odds" class="quarto-xref">Example&nbsp;26</a>.
+</figcaption><div aria-describedby="fig-loglogistic-aft-odds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/loglogistic-aft-ratios-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="Figure&nbsp;26: Odds ratio and hazard ratio versus baseline for acceleration factor 2 in Example&nbsp;26."><img data-src="parametric-survival-models_files/figure-revealjs/loglogistic-aft-ratios-1.png" alt="Two lines against years from 0 to 20. The odds ratio is a flat line at 4. The hazard ratio starts at 4, is 1.6 at year 5, and is about 1.05 at year 20." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section id="dataset-leukemia-treatments" class="slide level2" data-number="1.5"><h2>
 <span class="header-section-number">1.5</span> Dataset: Leukemia treatments</h2>
 <p>To illustrate semi-parametric and parametric survival models, we analyze remission survival times from a clinical trial of 42 pediatric leukemia patients <span class="citation" data-cites="kalbfleisch2011statistical"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. Half of the patients received a new therapy (6-mercaptopurine, 6-MP) and half received a standard control treatment.</p>
@@ -2740,146 +2893,146 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 </ul>
 <p>The code reads the copy of the <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> that comes with the <a href="https://github.com/Morrison-Lab/rme"><code>rme</code> package</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(haven)</span>
-<span id="cb30-2"><a aria-label="2"></a><span class="fu">library</span>(survival)</span>
-<span id="cb30-3"><a aria-label="3"></a>anderson <span class="ot">&lt;-</span></span>
-<span id="cb30-4"><a aria-label="4"></a>  fs<span class="sc">::</span><span class="fu">path_package</span>(</span>
-<span id="cb30-5"><a aria-label="5"></a>    <span class="st">"rme"</span>, <span class="st">"extdata/anderson.dta"</span></span>
-<span id="cb30-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb30-7"><a aria-label="7"></a>  <span class="fu">read_dta</span>() <span class="sc">|&gt;</span></span>
-<span id="cb30-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb30-9"><a aria-label="9"></a>    <span class="at">status =</span> status <span class="sc">|&gt;</span></span>
-<span id="cb30-10"><a aria-label="10"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb30-11"><a aria-label="11"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"relapse"</span>,</span>
-<span id="cb30-12"><a aria-label="12"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"censored"</span></span>
-<span id="cb30-13"><a aria-label="13"></a>      ),</span>
-<span id="cb30-14"><a aria-label="14"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
-<span id="cb30-15"><a aria-label="15"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb30-16"><a aria-label="16"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"female"</span>,</span>
-<span id="cb30-17"><a aria-label="17"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"male"</span></span>
-<span id="cb30-18"><a aria-label="18"></a>      ),</span>
-<span id="cb30-19"><a aria-label="19"></a></span>
-<span id="cb30-20"><a aria-label="20"></a>    <span class="at">rx =</span> rx <span class="sc">|&gt;</span></span>
-<span id="cb30-21"><a aria-label="21"></a>      <span class="fu">case_match</span>(</span>
-<span id="cb30-22"><a aria-label="22"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"new"</span>,</span>
-<span id="cb30-23"><a aria-label="23"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"standard"</span></span>
-<span id="cb30-24"><a aria-label="24"></a>      ),</span>
-<span id="cb30-25"><a aria-label="25"></a></span>
-<span id="cb30-26"><a aria-label="26"></a>    <span class="at">surv =</span> <span class="fu">Surv</span>(<span class="at">time =</span> survt, <span class="at">event =</span> (status <span class="sc">==</span> <span class="st">"relapse"</span>))</span>
-<span id="cb30-27"><a aria-label="27"></a>  )</span>
-<span id="cb30-28"><a aria-label="28"></a></span>
-<span id="cb30-29"><a aria-label="29"></a><span class="fu">print</span>(anderson)</span>
-<span id="cb30-30"><a aria-label="30"></a><span class="co">#&gt; # A tibble: 42 × 7</span></span>
-<span id="cb30-31"><a aria-label="31"></a><span class="co">#&gt;    survt status   sex    logwbc rx    lwbc3   surv</span></span>
-<span id="cb30-32"><a aria-label="32"></a><span class="co">#&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt; &lt;Surv&gt;</span></span>
-<span id="cb30-33"><a aria-label="33"></a><span class="co">#&gt;  1    35 censored male     1.45 new       1    35+</span></span>
-<span id="cb30-34"><a aria-label="34"></a><span class="co">#&gt;  2    34 censored male     1.47 new       1    34+</span></span>
-<span id="cb30-35"><a aria-label="35"></a><span class="co">#&gt;  3    32 censored male     2.2  new       1    32+</span></span>
-<span id="cb30-36"><a aria-label="36"></a><span class="co">#&gt;  4    32 censored male     2.53 new       2    32+</span></span>
-<span id="cb30-37"><a aria-label="37"></a><span class="co">#&gt;  5    25 censored male     1.78 new       1    25+</span></span>
-<span id="cb30-38"><a aria-label="38"></a><span class="co">#&gt;  6    23 relapse  male     2.57 new       2    23 </span></span>
-<span id="cb30-39"><a aria-label="39"></a><span class="co">#&gt;  7    22 relapse  male     2.32 new       2    22 </span></span>
-<span id="cb30-40"><a aria-label="40"></a><span class="co">#&gt;  8    20 censored male     2.01 new       1    20+</span></span>
-<span id="cb30-41"><a aria-label="41"></a><span class="co">#&gt;  9    19 censored female   2.05 new       1    19+</span></span>
-<span id="cb30-42"><a aria-label="42"></a><span class="co">#&gt; 10    17 censored female   2.16 new       1    17+</span></span>
-<span id="cb30-43"><a aria-label="43"></a><span class="co">#&gt; # ℹ 32 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">library</span>(haven)</span>
+<span id="cb31-2"><a aria-label="2"></a><span class="fu">library</span>(survival)</span>
+<span id="cb31-3"><a aria-label="3"></a>anderson <span class="ot">&lt;-</span></span>
+<span id="cb31-4"><a aria-label="4"></a>  fs<span class="sc">::</span><span class="fu">path_package</span>(</span>
+<span id="cb31-5"><a aria-label="5"></a>    <span class="st">"rme"</span>, <span class="st">"extdata/anderson.dta"</span></span>
+<span id="cb31-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb31-7"><a aria-label="7"></a>  <span class="fu">read_dta</span>() <span class="sc">|&gt;</span></span>
+<span id="cb31-8"><a aria-label="8"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb31-9"><a aria-label="9"></a>    <span class="at">status =</span> status <span class="sc">|&gt;</span></span>
+<span id="cb31-10"><a aria-label="10"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb31-11"><a aria-label="11"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"relapse"</span>,</span>
+<span id="cb31-12"><a aria-label="12"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"censored"</span></span>
+<span id="cb31-13"><a aria-label="13"></a>      ),</span>
+<span id="cb31-14"><a aria-label="14"></a>    <span class="at">sex =</span> sex <span class="sc">|&gt;</span></span>
+<span id="cb31-15"><a aria-label="15"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb31-16"><a aria-label="16"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"female"</span>,</span>
+<span id="cb31-17"><a aria-label="17"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"male"</span></span>
+<span id="cb31-18"><a aria-label="18"></a>      ),</span>
+<span id="cb31-19"><a aria-label="19"></a></span>
+<span id="cb31-20"><a aria-label="20"></a>    <span class="at">rx =</span> rx <span class="sc">|&gt;</span></span>
+<span id="cb31-21"><a aria-label="21"></a>      <span class="fu">case_match</span>(</span>
+<span id="cb31-22"><a aria-label="22"></a>        <span class="dv">0</span> <span class="sc">~</span> <span class="st">"new"</span>,</span>
+<span id="cb31-23"><a aria-label="23"></a>        <span class="dv">1</span> <span class="sc">~</span> <span class="st">"standard"</span></span>
+<span id="cb31-24"><a aria-label="24"></a>      ),</span>
+<span id="cb31-25"><a aria-label="25"></a></span>
+<span id="cb31-26"><a aria-label="26"></a>    <span class="at">surv =</span> <span class="fu">Surv</span>(<span class="at">time =</span> survt, <span class="at">event =</span> (status <span class="sc">==</span> <span class="st">"relapse"</span>))</span>
+<span id="cb31-27"><a aria-label="27"></a>  )</span>
+<span id="cb31-28"><a aria-label="28"></a></span>
+<span id="cb31-29"><a aria-label="29"></a><span class="fu">print</span>(anderson)</span>
+<span id="cb31-30"><a aria-label="30"></a><span class="co">#&gt; # A tibble: 42 × 7</span></span>
+<span id="cb31-31"><a aria-label="31"></a><span class="co">#&gt;    survt status   sex    logwbc rx    lwbc3   surv</span></span>
+<span id="cb31-32"><a aria-label="32"></a><span class="co">#&gt;    &lt;dbl&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt; &lt;Surv&gt;</span></span>
+<span id="cb31-33"><a aria-label="33"></a><span class="co">#&gt;  1    35 censored male     1.45 new       1    35+</span></span>
+<span id="cb31-34"><a aria-label="34"></a><span class="co">#&gt;  2    34 censored male     1.47 new       1    34+</span></span>
+<span id="cb31-35"><a aria-label="35"></a><span class="co">#&gt;  3    32 censored male     2.2  new       1    32+</span></span>
+<span id="cb31-36"><a aria-label="36"></a><span class="co">#&gt;  4    32 censored male     2.53 new       2    32+</span></span>
+<span id="cb31-37"><a aria-label="37"></a><span class="co">#&gt;  5    25 censored male     1.78 new       1    25+</span></span>
+<span id="cb31-38"><a aria-label="38"></a><span class="co">#&gt;  6    23 relapse  male     2.57 new       2    23 </span></span>
+<span id="cb31-39"><a aria-label="39"></a><span class="co">#&gt;  7    22 relapse  male     2.32 new       2    22 </span></span>
+<span id="cb31-40"><a aria-label="40"></a><span class="co">#&gt;  8    20 censored male     2.01 new       1    20+</span></span>
+<span id="cb31-41"><a aria-label="41"></a><span class="co">#&gt;  9    19 censored female   2.05 new       1    19+</span></span>
+<span id="cb31-42"><a aria-label="42"></a><span class="co">#&gt; 10    17 censored female   2.16 new       1    17+</span></span>
+<span id="cb31-43"><a aria-label="43"></a><span class="co">#&gt; # ℹ 32 more rows</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <h3 id="cox-semi-parametric-model">Cox semi-parametric model</h3>
 <p>We fit a <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox proportional hazards model</a> comparing standard therapy to new therapy:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a>anderson_cox0 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb31-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb31-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb31-4"><a aria-label="4"></a>)</span>
-<span id="cb31-5"><a aria-label="5"></a><span class="fu">summary</span>(anderson_cox0)</span>
-<span id="cb31-6"><a aria-label="6"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb31-7"><a aria-label="7"></a><span class="co">#&gt; coxph(formula = surv ~ rx, data = anderson)</span></span>
-<span id="cb31-8"><a aria-label="8"></a><span class="co">#&gt; </span></span>
-<span id="cb31-9"><a aria-label="9"></a><span class="co">#&gt;   n= 42, number of events= 30 </span></span>
-<span id="cb31-10"><a aria-label="10"></a><span class="co">#&gt; </span></span>
-<span id="cb31-11"><a aria-label="11"></a><span class="co">#&gt;             coef exp(coef) se(coef)    z Pr(&gt;|z|)    </span></span>
-<span id="cb31-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard 1.572     4.817    0.412 3.81  0.00014 ***</span></span>
-<span id="cb31-13"><a aria-label="13"></a><span class="co">#&gt; ---</span></span>
-<span id="cb31-14"><a aria-label="14"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
-<span id="cb31-15"><a aria-label="15"></a><span class="co">#&gt; </span></span>
-<span id="cb31-16"><a aria-label="16"></a><span class="co">#&gt;            exp(coef) exp(-coef) lower .95 upper .95</span></span>
-<span id="cb31-17"><a aria-label="17"></a><span class="co">#&gt; rxstandard      4.82      0.208      2.15      10.8</span></span>
-<span id="cb31-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
-<span id="cb31-19"><a aria-label="19"></a><span class="co">#&gt; Concordance= 0.69  (se = 0.041 )</span></span>
-<span id="cb31-20"><a aria-label="20"></a><span class="co">#&gt; Likelihood ratio test= 16.4  on 1 df,   p=5e-05</span></span>
-<span id="cb31-21"><a aria-label="21"></a><span class="co">#&gt; Wald test            = 14.5  on 1 df,   p=1e-04</span></span>
-<span id="cb31-22"><a aria-label="22"></a><span class="co">#&gt; Score (logrank) test = 17.2  on 1 df,   p=3e-05</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>anderson_cox0 <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
+<span id="cb32-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb32-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb32-4"><a aria-label="4"></a>)</span>
+<span id="cb32-5"><a aria-label="5"></a><span class="fu">summary</span>(anderson_cox0)</span>
+<span id="cb32-6"><a aria-label="6"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb32-7"><a aria-label="7"></a><span class="co">#&gt; coxph(formula = surv ~ rx, data = anderson)</span></span>
+<span id="cb32-8"><a aria-label="8"></a><span class="co">#&gt; </span></span>
+<span id="cb32-9"><a aria-label="9"></a><span class="co">#&gt;   n= 42, number of events= 30 </span></span>
+<span id="cb32-10"><a aria-label="10"></a><span class="co">#&gt; </span></span>
+<span id="cb32-11"><a aria-label="11"></a><span class="co">#&gt;             coef exp(coef) se(coef)    z Pr(&gt;|z|)    </span></span>
+<span id="cb32-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard 1.572     4.817    0.412 3.81  0.00014 ***</span></span>
+<span id="cb32-13"><a aria-label="13"></a><span class="co">#&gt; ---</span></span>
+<span id="cb32-14"><a aria-label="14"></a><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span id="cb32-15"><a aria-label="15"></a><span class="co">#&gt; </span></span>
+<span id="cb32-16"><a aria-label="16"></a><span class="co">#&gt;            exp(coef) exp(-coef) lower .95 upper .95</span></span>
+<span id="cb32-17"><a aria-label="17"></a><span class="co">#&gt; rxstandard      4.82      0.208      2.15      10.8</span></span>
+<span id="cb32-18"><a aria-label="18"></a><span class="co">#&gt; </span></span>
+<span id="cb32-19"><a aria-label="19"></a><span class="co">#&gt; Concordance= 0.69  (se = 0.041 )</span></span>
+<span id="cb32-20"><a aria-label="20"></a><span class="co">#&gt; Likelihood ratio test= 16.4  on 1 df,   p=5e-05</span></span>
+<span id="cb32-21"><a aria-label="21"></a><span class="co">#&gt; Wald test            = 14.5  on 1 df,   p=1e-04</span></span>
+<span id="cb32-22"><a aria-label="22"></a><span class="co">#&gt; Score (logrank) test = 17.2  on 1 df,   p=3e-05</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The estimated log <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> <span class="math inline">\(\hat{\beta}_{\text{PH}}\)</span> for standard treatment relative to new treatment is positive, indicating that standard therapy is associated with a higher hazard of relapse (shorter remission duration).</p>
 <h3 id="weibull-parametric-model">Weibull parametric model</h3>
 <p>We next fit a parametric Weibull accelerated failure time model using <code>survreg()</code>:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>anderson_weib <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb32-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson,</span>
-<span id="cb32-4"><a aria-label="4"></a>  <span class="at">dist =</span> <span class="st">"weibull"</span></span>
-<span id="cb32-5"><a aria-label="5"></a>)</span>
-<span id="cb32-6"><a aria-label="6"></a><span class="fu">summary</span>(anderson_weib)</span>
-<span id="cb32-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
-<span id="cb32-8"><a aria-label="8"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb32-9"><a aria-label="9"></a><span class="co">#&gt; survreg(formula = surv ~ rx, data = anderson, dist = "weibull")</span></span>
-<span id="cb32-10"><a aria-label="10"></a><span class="co">#&gt;              Value Std. Error     z       p</span></span>
-<span id="cb32-11"><a aria-label="11"></a><span class="co">#&gt; (Intercept)  3.516      0.252 13.96 &lt; 2e-16</span></span>
-<span id="cb32-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard  -1.267      0.311 -4.08 4.5e-05</span></span>
-<span id="cb32-13"><a aria-label="13"></a><span class="co">#&gt; Log(scale)  -0.312      0.147 -2.12   0.034</span></span>
-<span id="cb32-14"><a aria-label="14"></a><span class="co">#&gt; </span></span>
-<span id="cb32-15"><a aria-label="15"></a><span class="co">#&gt; Scale= 0.732 </span></span>
-<span id="cb32-16"><a aria-label="16"></a><span class="co">#&gt; </span></span>
-<span id="cb32-17"><a aria-label="17"></a><span class="co">#&gt; Weibull distribution</span></span>
-<span id="cb32-18"><a aria-label="18"></a><span class="co">#&gt; Loglik(model)= -106.6   Loglik(intercept only)= -116.4</span></span>
-<span id="cb32-19"><a aria-label="19"></a><span class="co">#&gt;  Chisq= 19.65 on 1 degrees of freedom, p= 9.3e-06 </span></span>
-<span id="cb32-20"><a aria-label="20"></a><span class="co">#&gt; Number of Newton-Raphson Iterations: 5 </span></span>
-<span id="cb32-21"><a aria-label="21"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>anderson_weib <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
+<span id="cb33-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb33-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson,</span>
+<span id="cb33-4"><a aria-label="4"></a>  <span class="at">dist =</span> <span class="st">"weibull"</span></span>
+<span id="cb33-5"><a aria-label="5"></a>)</span>
+<span id="cb33-6"><a aria-label="6"></a><span class="fu">summary</span>(anderson_weib)</span>
+<span id="cb33-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
+<span id="cb33-8"><a aria-label="8"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb33-9"><a aria-label="9"></a><span class="co">#&gt; survreg(formula = surv ~ rx, data = anderson, dist = "weibull")</span></span>
+<span id="cb33-10"><a aria-label="10"></a><span class="co">#&gt;              Value Std. Error     z       p</span></span>
+<span id="cb33-11"><a aria-label="11"></a><span class="co">#&gt; (Intercept)  3.516      0.252 13.96 &lt; 2e-16</span></span>
+<span id="cb33-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard  -1.267      0.311 -4.08 4.5e-05</span></span>
+<span id="cb33-13"><a aria-label="13"></a><span class="co">#&gt; Log(scale)  -0.312      0.147 -2.12   0.034</span></span>
+<span id="cb33-14"><a aria-label="14"></a><span class="co">#&gt; </span></span>
+<span id="cb33-15"><a aria-label="15"></a><span class="co">#&gt; Scale= 0.732 </span></span>
+<span id="cb33-16"><a aria-label="16"></a><span class="co">#&gt; </span></span>
+<span id="cb33-17"><a aria-label="17"></a><span class="co">#&gt; Weibull distribution</span></span>
+<span id="cb33-18"><a aria-label="18"></a><span class="co">#&gt; Loglik(model)= -106.6   Loglik(intercept only)= -116.4</span></span>
+<span id="cb33-19"><a aria-label="19"></a><span class="co">#&gt;  Chisq= 19.65 on 1 degrees of freedom, p= 9.3e-06 </span></span>
+<span id="cb33-20"><a aria-label="20"></a><span class="co">#&gt; Number of Newton-Raphson Iterations: 5 </span></span>
+<span id="cb33-21"><a aria-label="21"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In <code>survreg()</code>, regression parameters are reported on the log-time scale (<span class="math inline">\(Y = \log T = \alpha + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \sigma W\)</span>). The estimated coefficient <span class="math inline">\(\hat{\beta}_{\text{AFT}}\)</span> for standard treatment is negative, indicating a reduction in log survival time (faster progression to relapse). The scale <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> <span class="math inline">\(\hat{\sigma}\)</span> corresponds to <span class="math inline">\(1 / p\)</span>. By <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>, this Weibull model’s estimated <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratio</a> is <span class="math inline">\(\hat{\beta}_{\text{PH}} = -\hat{\beta}_{\text{AFT}} / \hat{\sigma}\)</span>.</p>
 <h3 id="exponential-parametric-model">Exponential parametric model</h3>
 <p>Setting the scale parameter to <span class="math inline">\(\sigma = 1\)</span> (<span class="math inline">\(p = 1\)</span>) yields the exponential parametric model:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>anderson_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
-<span id="cb33-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb33-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson,</span>
-<span id="cb33-4"><a aria-label="4"></a>  <span class="at">dist =</span> <span class="st">"exp"</span></span>
-<span id="cb33-5"><a aria-label="5"></a>)</span>
-<span id="cb33-6"><a aria-label="6"></a><span class="fu">summary</span>(anderson_exp)</span>
-<span id="cb33-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
-<span id="cb33-8"><a aria-label="8"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb33-9"><a aria-label="9"></a><span class="co">#&gt; survreg(formula = surv ~ rx, data = anderson, dist = "exp")</span></span>
-<span id="cb33-10"><a aria-label="10"></a><span class="co">#&gt;              Value Std. Error     z       p</span></span>
-<span id="cb33-11"><a aria-label="11"></a><span class="co">#&gt; (Intercept)  3.686      0.333 11.06 &lt; 2e-16</span></span>
-<span id="cb33-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard  -1.527      0.398 -3.83 0.00013</span></span>
-<span id="cb33-13"><a aria-label="13"></a><span class="co">#&gt; </span></span>
-<span id="cb33-14"><a aria-label="14"></a><span class="co">#&gt; Scale fixed at 1 </span></span>
-<span id="cb33-15"><a aria-label="15"></a><span class="co">#&gt; </span></span>
-<span id="cb33-16"><a aria-label="16"></a><span class="co">#&gt; Exponential distribution</span></span>
-<span id="cb33-17"><a aria-label="17"></a><span class="co">#&gt; Loglik(model)= -108.5   Loglik(intercept only)= -116.8</span></span>
-<span id="cb33-18"><a aria-label="18"></a><span class="co">#&gt;  Chisq= 16.49 on 1 degrees of freedom, p= 4.9e-05 </span></span>
-<span id="cb33-19"><a aria-label="19"></a><span class="co">#&gt; Number of Newton-Raphson Iterations: 4 </span></span>
-<span id="cb33-20"><a aria-label="20"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>anderson_exp <span class="ot">&lt;-</span> <span class="fu">survreg</span>(</span>
+<span id="cb34-2"><a aria-label="2"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb34-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson,</span>
+<span id="cb34-4"><a aria-label="4"></a>  <span class="at">dist =</span> <span class="st">"exp"</span></span>
+<span id="cb34-5"><a aria-label="5"></a>)</span>
+<span id="cb34-6"><a aria-label="6"></a><span class="fu">summary</span>(anderson_exp)</span>
+<span id="cb34-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
+<span id="cb34-8"><a aria-label="8"></a><span class="co">#&gt; Call:</span></span>
+<span id="cb34-9"><a aria-label="9"></a><span class="co">#&gt; survreg(formula = surv ~ rx, data = anderson, dist = "exp")</span></span>
+<span id="cb34-10"><a aria-label="10"></a><span class="co">#&gt;              Value Std. Error     z       p</span></span>
+<span id="cb34-11"><a aria-label="11"></a><span class="co">#&gt; (Intercept)  3.686      0.333 11.06 &lt; 2e-16</span></span>
+<span id="cb34-12"><a aria-label="12"></a><span class="co">#&gt; rxstandard  -1.527      0.398 -3.83 0.00013</span></span>
+<span id="cb34-13"><a aria-label="13"></a><span class="co">#&gt; </span></span>
+<span id="cb34-14"><a aria-label="14"></a><span class="co">#&gt; Scale fixed at 1 </span></span>
+<span id="cb34-15"><a aria-label="15"></a><span class="co">#&gt; </span></span>
+<span id="cb34-16"><a aria-label="16"></a><span class="co">#&gt; Exponential distribution</span></span>
+<span id="cb34-17"><a aria-label="17"></a><span class="co">#&gt; Loglik(model)= -108.5   Loglik(intercept only)= -116.8</span></span>
+<span id="cb34-18"><a aria-label="18"></a><span class="co">#&gt;  Chisq= 16.49 on 1 degrees of freedom, p= 4.9e-05 </span></span>
+<span id="cb34-19"><a aria-label="19"></a><span class="co">#&gt; Number of Newton-Raphson Iterations: 4 </span></span>
+<span id="cb34-20"><a aria-label="20"></a><span class="co">#&gt; n= 42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>In the <a href="#/def-exp-reg">exponential model</a>, <span class="math inline">\(\sigma = 1\)</span>, so <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a> becomes:</p>
 <p><span id="eq-exp-aft-ph-coef"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{AFT}} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}_{\text{PH}}
-\tag{84}\]</span></span></p>
+\tag{90}\]</span></span></p>
 <p>The <a href="#/def-aft">AFT</a> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> is the negative of the same exponential model’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">log hazard ratio</a>.</p>
 </section><section class="slide level2"><div id="exm-anderson-exp-mle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Exponential rate estimates for the leukemia trial)</strong></span> By the <a href="../chapters/intro-to-survival-analysis.html#thm-mle-exp">MLE of the exponential rate parameter</a>, each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:</p>
+<p><span class="theorem-title"><strong>Example 27 (Exponential rate estimates for the leukemia trial)</strong></span> By the <a href="../chapters/intro-to-survival-analysis.html#thm-mle-exp">MLE of the exponential rate parameter</a>, each group’s estimated hazard rate is its number of relapses divided by its total follow-up time:</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>anderson <span class="sc">|&gt;</span></span>
-<span id="cb34-2"><a aria-label="2"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb34-3"><a aria-label="3"></a>    <span class="at">.by =</span> rx,</span>
-<span id="cb34-4"><a aria-label="4"></a>    <span class="at">relapses =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>),</span>
-<span id="cb34-5"><a aria-label="5"></a>    <span class="at">follow_up =</span> <span class="fu">sum</span>(survt),</span>
-<span id="cb34-6"><a aria-label="6"></a>    <span class="at">rate =</span> relapses <span class="sc">/</span> follow_up</span>
-<span id="cb34-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>anderson <span class="sc">|&gt;</span></span>
+<span id="cb35-2"><a aria-label="2"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb35-3"><a aria-label="3"></a>    <span class="at">.by =</span> rx,</span>
+<span id="cb35-4"><a aria-label="4"></a>    <span class="at">relapses =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>),</span>
+<span id="cb35-5"><a aria-label="5"></a>    <span class="at">follow_up =</span> <span class="fu">sum</span>(survt),</span>
+<span id="cb35-6"><a aria-label="6"></a>    <span class="at">rate =</span> relapses <span class="sc">/</span> follow_up</span>
+<span id="cb35-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2905,24 +3058,24 @@ Figure&nbsp;25: <a href="https://morrison-lab.github.io/pds/distributions.html#d
 <p>The <code>survreg()</code> fit’s <code>rxstandard</code> coefficient, <span class="math inline">\(-1.527\)</span>, is the negative of this log hazard ratio, as the exponential AFT model predicts, and its intercept, <span class="math inline">\(3.686\)</span>, is <span class="math inline">\({\operatorname{log}\mathopen{}\left\{359/9\right\}\mathclose{}}\)</span>, the log of the estimated mean remission time on the new treatment.</p>
 </div>
 </section><section class="slide level2"><div id="exm-aft-ph-hr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Three estimates of the treatment hazard ratio)</strong></span> We have <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> three models to the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Each one gives an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, standard treatment divided by new treatment. For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a>, we compute it from the <code>survreg()</code> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> and <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>.</p>
+<p><span class="theorem-title"><strong>Example 28 (Three estimates of the treatment hazard ratio)</strong></span> We have <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> three models to the leukemia <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. Each one gives an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>, standard treatment divided by new treatment. For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a>, we compute it from the <code>survreg()</code> <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> and <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>aft_to_ph <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
-<span id="cb35-2"><a aria-label="2"></a>  <span class="sc">-</span><span class="fu">coef</span>(fit)[[<span class="st">"rxstandard"</span>]] <span class="sc">/</span> fit<span class="sc">$</span>scale</span>
-<span id="cb35-3"><a aria-label="3"></a>}</span>
-<span id="cb35-4"><a aria-label="4"></a>log_hr <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb35-5"><a aria-label="5"></a>  <span class="at">Cox =</span> <span class="fu">coef</span>(anderson_cox0)[[<span class="st">"rxstandard"</span>]],</span>
-<span id="cb35-6"><a aria-label="6"></a>  <span class="at">Weibull =</span> <span class="fu">aft_to_ph</span>(anderson_weib),</span>
-<span id="cb35-7"><a aria-label="7"></a>  <span class="at">Exponential =</span> <span class="fu">aft_to_ph</span>(anderson_exp)</span>
-<span id="cb35-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>aft_to_ph <span class="ot">&lt;-</span> <span class="cf">function</span>(fit) {</span>
+<span id="cb36-2"><a aria-label="2"></a>  <span class="sc">-</span><span class="fu">coef</span>(fit)[[<span class="st">"rxstandard"</span>]] <span class="sc">/</span> fit<span class="sc">$</span>scale</span>
+<span id="cb36-3"><a aria-label="3"></a>}</span>
+<span id="cb36-4"><a aria-label="4"></a>log_hr <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb36-5"><a aria-label="5"></a>  <span class="at">Cox =</span> <span class="fu">coef</span>(anderson_cox0)[[<span class="st">"rxstandard"</span>]],</span>
+<span id="cb36-6"><a aria-label="6"></a>  <span class="at">Weibull =</span> <span class="fu">aft_to_ph</span>(anderson_weib),</span>
+<span id="cb36-7"><a aria-label="7"></a>  <span class="at">Exponential =</span> <span class="fu">aft_to_ph</span>(anderson_exp)</span>
+<span id="cb36-8"><a aria-label="8"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb36-2"><a aria-label="2"></a>  <span class="at">Model =</span> <span class="fu">names</span>(log_hr),</span>
-<span id="cb36-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">Log hazard ratio</span><span class="st">`</span> <span class="ot">=</span> log_hr,</span>
-<span id="cb36-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">Hazard ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">exp</span>(log_hr)</span>
-<span id="cb36-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb36-6"><a aria-label="6"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb37-2"><a aria-label="2"></a>  <span class="at">Model =</span> <span class="fu">names</span>(log_hr),</span>
+<span id="cb37-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">Log hazard ratio</span><span class="st">`</span> <span class="ot">=</span> log_hr,</span>
+<span id="cb37-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">Hazard ratio</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">exp</span>(log_hr)</span>
+<span id="cb37-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb37-6"><a aria-label="6"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-aft-ph-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-aft-ph-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: The three models give different <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimates</a> of the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a>.
@@ -2959,61 +3112,61 @@ Table&nbsp;3: The three models give different <a href="https://morrison-lab.gith
 </figure>
 </div>
 <p>In <a href="#/tbl-aft-ph-hr" class="quarto-xref">Table&nbsp;3</a>, the Weibull estimate is not equal to the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox</a> estimate. If we put the Cox estimate into <a href="#/eq-weibull-aft-ph-coef" class="quarto-xref">Equation&nbsp;83</a>, we get <span class="math inline">\(-0.732 \times 1.572 \approx -1.151\)</span>. The <code>survreg()</code> coefficient is <span class="math inline">\(-1.267\)</span>.</p>
-<p>The models differ in what they assume about the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>. The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> makes no assumption about its shape. <a href="#/fig-aft-ph-hr" class="quarto-xref">Figure&nbsp;26</a> compares the two parametric models with the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curves</a>.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a>fitted_curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb37-2"><a aria-label="2"></a>  <span class="at">time =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">35</span>, <span class="at">by =</span> <span class="fl">0.25</span>),</span>
-<span id="cb37-3"><a aria-label="3"></a>  <span class="at">rx =</span> <span class="fu">c</span>(<span class="st">"new"</span>, <span class="st">"standard"</span>)</span>
-<span id="cb37-4"><a aria-label="4"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb37-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb37-6"><a aria-label="6"></a>    <span class="at">Weibull =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">psurvreg</span>(</span>
-<span id="cb37-7"><a aria-label="7"></a>      time,</span>
-<span id="cb37-8"><a aria-label="8"></a>      <span class="at">mean =</span> <span class="fu">predict</span>(anderson_weib, <span class="fu">data.frame</span>(<span class="at">rx =</span> rx), <span class="at">type =</span> <span class="st">"lp"</span>),</span>
-<span id="cb37-9"><a aria-label="9"></a>      <span class="at">scale =</span> anderson_weib<span class="sc">$</span>scale</span>
-<span id="cb37-10"><a aria-label="10"></a>    ),</span>
-<span id="cb37-11"><a aria-label="11"></a>    <span class="at">Exponential =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">psurvreg</span>(</span>
-<span id="cb37-12"><a aria-label="12"></a>      time,</span>
-<span id="cb37-13"><a aria-label="13"></a>      <span class="at">mean =</span> <span class="fu">predict</span>(anderson_exp, <span class="fu">data.frame</span>(<span class="at">rx =</span> rx), <span class="at">type =</span> <span class="st">"lp"</span>),</span>
-<span id="cb37-14"><a aria-label="14"></a>      <span class="at">distribution =</span> <span class="st">"exponential"</span></span>
-<span id="cb37-15"><a aria-label="15"></a>    )</span>
-<span id="cb37-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb37-17"><a aria-label="17"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb37-18"><a aria-label="18"></a>    <span class="fu">c</span>(Weibull, Exponential),</span>
-<span id="cb37-19"><a aria-label="19"></a>    <span class="at">names_to =</span> <span class="st">"Model"</span>,</span>
-<span id="cb37-20"><a aria-label="20"></a>    <span class="at">values_to =</span> <span class="st">"survival"</span></span>
-<span id="cb37-21"><a aria-label="21"></a>  )</span>
-<span id="cb37-22"><a aria-label="22"></a>km_curves <span class="ot">&lt;-</span> <span class="fu">survfit</span>(surv <span class="sc">~</span> rx, <span class="at">data =</span> anderson) <span class="sc">|&gt;</span></span>
-<span id="cb37-23"><a aria-label="23"></a>  <span class="fu">survfit0</span>() <span class="sc">|&gt;</span></span>
-<span id="cb37-24"><a aria-label="24"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb37-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">rx =</span> <span class="fu">sub</span>(<span class="st">"rx="</span>, <span class="st">""</span>, strata))</span>
-<span id="cb37-26"><a aria-label="26"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb37-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(</span>
-<span id="cb37-28"><a aria-label="28"></a>    <span class="at">data =</span> km_curves,</span>
-<span id="cb37-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> estimate, <span class="at">group =</span> rx),</span>
-<span id="cb37-30"><a aria-label="30"></a>    <span class="at">color =</span> <span class="st">"gray50"</span></span>
-<span id="cb37-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
-<span id="cb37-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb37-33"><a aria-label="33"></a>    <span class="at">data =</span> fitted_curves,</span>
-<span id="cb37-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> survival, <span class="at">color =</span> Model, <span class="at">linetype =</span> Model)</span>
-<span id="cb37-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
-<span id="cb37-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
-<span id="cb37-37"><a aria-label="37"></a>    ggplot2<span class="sc">::</span><span class="fu">vars</span>(rx),</span>
-<span id="cb37-38"><a aria-label="38"></a>    <span class="at">labeller =</span> ggplot2<span class="sc">::</span><span class="fu">as_labeller</span>(</span>
-<span id="cb37-39"><a aria-label="39"></a>      <span class="fu">c</span>(<span class="at">new =</span> <span class="st">"New treatment"</span>, <span class="at">standard =</span> <span class="st">"Standard treatment"</span>)</span>
-<span id="cb37-40"><a aria-label="40"></a>    )</span>
-<span id="cb37-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
-<span id="cb37-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
-<span id="cb37-43"><a aria-label="43"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">Weibull =</span> <span class="st">"#0072B2"</span>, <span class="at">Exponential =</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb37-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
-<span id="cb37-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (weeks)"</span>, <span class="at">y =</span> <span class="st">"Probability of remission"</span>) <span class="sc">+</span></span>
-<span id="cb37-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The models differ in what they assume about the <a href="../chapters/proportional-hazards-models.html#def-base-hazard">baseline hazard</a>. The exponential model assumes that it is constant. The Weibull model lets it increase or decrease. The <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> makes no assumption about its shape. <a href="#/fig-aft-ph-hr" class="quarto-xref">Figure&nbsp;27</a> compares the two parametric models with the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier curves</a>.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>fitted_curves <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb38-2"><a aria-label="2"></a>  <span class="at">time =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">35</span>, <span class="at">by =</span> <span class="fl">0.25</span>),</span>
+<span id="cb38-3"><a aria-label="3"></a>  <span class="at">rx =</span> <span class="fu">c</span>(<span class="st">"new"</span>, <span class="st">"standard"</span>)</span>
+<span id="cb38-4"><a aria-label="4"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb38-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb38-6"><a aria-label="6"></a>    <span class="at">Weibull =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">psurvreg</span>(</span>
+<span id="cb38-7"><a aria-label="7"></a>      time,</span>
+<span id="cb38-8"><a aria-label="8"></a>      <span class="at">mean =</span> <span class="fu">predict</span>(anderson_weib, <span class="fu">data.frame</span>(<span class="at">rx =</span> rx), <span class="at">type =</span> <span class="st">"lp"</span>),</span>
+<span id="cb38-9"><a aria-label="9"></a>      <span class="at">scale =</span> anderson_weib<span class="sc">$</span>scale</span>
+<span id="cb38-10"><a aria-label="10"></a>    ),</span>
+<span id="cb38-11"><a aria-label="11"></a>    <span class="at">Exponential =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">psurvreg</span>(</span>
+<span id="cb38-12"><a aria-label="12"></a>      time,</span>
+<span id="cb38-13"><a aria-label="13"></a>      <span class="at">mean =</span> <span class="fu">predict</span>(anderson_exp, <span class="fu">data.frame</span>(<span class="at">rx =</span> rx), <span class="at">type =</span> <span class="st">"lp"</span>),</span>
+<span id="cb38-14"><a aria-label="14"></a>      <span class="at">distribution =</span> <span class="st">"exponential"</span></span>
+<span id="cb38-15"><a aria-label="15"></a>    )</span>
+<span id="cb38-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb38-17"><a aria-label="17"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb38-18"><a aria-label="18"></a>    <span class="fu">c</span>(Weibull, Exponential),</span>
+<span id="cb38-19"><a aria-label="19"></a>    <span class="at">names_to =</span> <span class="st">"Model"</span>,</span>
+<span id="cb38-20"><a aria-label="20"></a>    <span class="at">values_to =</span> <span class="st">"survival"</span></span>
+<span id="cb38-21"><a aria-label="21"></a>  )</span>
+<span id="cb38-22"><a aria-label="22"></a>km_curves <span class="ot">&lt;-</span> <span class="fu">survfit</span>(surv <span class="sc">~</span> rx, <span class="at">data =</span> anderson) <span class="sc">|&gt;</span></span>
+<span id="cb38-23"><a aria-label="23"></a>  <span class="fu">survfit0</span>() <span class="sc">|&gt;</span></span>
+<span id="cb38-24"><a aria-label="24"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb38-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">rx =</span> <span class="fu">sub</span>(<span class="st">"rx="</span>, <span class="st">""</span>, strata))</span>
+<span id="cb38-26"><a aria-label="26"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb38-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_step</span>(</span>
+<span id="cb38-28"><a aria-label="28"></a>    <span class="at">data =</span> km_curves,</span>
+<span id="cb38-29"><a aria-label="29"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> estimate, <span class="at">group =</span> rx),</span>
+<span id="cb38-30"><a aria-label="30"></a>    <span class="at">color =</span> <span class="st">"gray50"</span></span>
+<span id="cb38-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb38-33"><a aria-label="33"></a>    <span class="at">data =</span> fitted_curves,</span>
+<span id="cb38-34"><a aria-label="34"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> survival, <span class="at">color =</span> Model, <span class="at">linetype =</span> Model)</span>
+<span id="cb38-35"><a aria-label="35"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb38-37"><a aria-label="37"></a>    ggplot2<span class="sc">::</span><span class="fu">vars</span>(rx),</span>
+<span id="cb38-38"><a aria-label="38"></a>    <span class="at">labeller =</span> ggplot2<span class="sc">::</span><span class="fu">as_labeller</span>(</span>
+<span id="cb38-39"><a aria-label="39"></a>      <span class="fu">c</span>(<span class="at">new =</span> <span class="st">"New treatment"</span>, <span class="at">standard =</span> <span class="st">"Standard treatment"</span>)</span>
+<span id="cb38-40"><a aria-label="40"></a>    )</span>
+<span id="cb38-41"><a aria-label="41"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb38-43"><a aria-label="43"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">Weibull =</span> <span class="st">"#0072B2"</span>, <span class="at">Exponential =</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb38-44"><a aria-label="44"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-45"><a aria-label="45"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Time (weeks)"</span>, <span class="at">y =</span> <span class="st">"Probability of remission"</span>) <span class="sc">+</span></span>
+<span id="cb38-46"><a aria-label="46"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-aft-ph-hr" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-aft-ph-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26: The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a> give different <a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn" class="cross-site-xref">survival curves</a> for the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The gray steps are the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a>.
+Figure&nbsp;27: The <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> and <a href="#/def-exp-reg">exponential models</a> give different <a href="https://morrison-lab.github.io/pds/survival-hazard.html#def-surv-fn" class="cross-site-xref">survival curves</a> for the same <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a>. The gray steps are the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier estimates</a>.
 </figcaption><div aria-describedby="fig-aft-ph-hr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="Figure&nbsp;26: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates."><img data-src="parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png" alt="Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27" title="Figure&nbsp;27: The Weibull and exponential models give different survival curves for the same data. The gray steps are the Kaplan-Meier estimates."><img data-src="parametric-survival-models_files/figure-revealjs/aft-ph-hr-curves-1.png" alt="Kaplan-Meier curves for remission in the two treatment groups, with smooth curves from the Weibull and exponential models. In the new treatment group, the exponential curve starts below the Weibull curve and crosses it near week 20, at about 0.6. In the standard treatment group, the curves cross near week 12, at about 0.25. Both curves stay close to the Kaplan-Meier steps." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3023,42 +3176,42 @@ Figure&nbsp;26: The <a href="https://morrison-lab.github.io/pds/distributions.ht
 </div>
 </div>
 <h3 id="diagnostic-complementary-log-log-survival-plot">Diagnostic: complementary log-log survival plot</h3>
-<p>To check whether a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards assumption</a> is reasonable, we inspect the complementary log-log transformation of the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier survival curves</a>, <span class="math inline">\(\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t\)</span>, in <a href="#/fig-weibull-cloglog-check" class="quarto-xref">Figure&nbsp;27</a>:</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
-<span id="cb38-2"><a aria-label="2"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
-<span id="cb38-3"><a aria-label="3"></a><span class="co"># rather than in the logs of those quantities;</span></span>
-<span id="cb38-4"><a aria-label="4"></a><span class="co"># log10 is not finite at 0, so leave out the points where H(t) = 0</span></span>
-<span id="cb38-5"><a aria-label="5"></a><span class="co"># (before the first event) and where S(t) = 0 (so that H(t) is infinite):</span></span>
-<span id="cb38-6"><a aria-label="6"></a><span class="fu">survfit</span>(</span>
-<span id="cb38-7"><a aria-label="7"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
-<span id="cb38-8"><a aria-label="8"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb38-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb38-10"><a aria-label="10"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb38-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cumhaz =</span> <span class="sc">-</span><span class="fu">log</span>(estimate)) <span class="sc">|&gt;</span></span>
-<span id="cb38-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(time <span class="sc">&gt;</span> <span class="dv">0</span>, cumhaz <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">is.finite</span>(cumhaz)) <span class="sc">|&gt;</span></span>
-<span id="cb38-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb38-14"><a aria-label="14"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz, <span class="at">col =</span> strata) <span class="sc">+</span></span>
-<span id="cb38-15"><a aria-label="15"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
-<span id="cb38-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb38-17"><a aria-label="17"></a>  <span class="fu">scale_x_continuous</span>(</span>
-<span id="cb38-18"><a aria-label="18"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb38-19"><a aria-label="19"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb38-20"><a aria-label="20"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
-<span id="cb38-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb38-22"><a aria-label="22"></a>  <span class="fu">scale_y_continuous</span>(</span>
-<span id="cb38-23"><a aria-label="23"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
-<span id="cb38-24"><a aria-label="24"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb38-25"><a aria-label="25"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
-<span id="cb38-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
-<span id="cb38-27"><a aria-label="27"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To check whether a <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> <a href="../chapters/proportional-hazards-models.html#def-pha">proportional hazards assumption</a> is reasonable, we inspect the complementary log-log transformation of the <a href="../chapters/nonparametric-survival-analysis.html#def-KM-estimator">Kaplan-Meier survival curves</a>, <span class="math inline">\(\log(-\log \mathop{\hat{\mathbb{S}}}\nolimits(t)) = p \log \lambda + p \log t\)</span>, in <a href="#/fig-weibull-cloglog-check" class="quarto-xref">Figure&nbsp;28</a>:</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="co"># plot the cumulative hazard H(t) = -log(S(t)) against time on log-spaced axes,</span></span>
+<span id="cb39-2"><a aria-label="2"></a><span class="co"># so that the ticks are in weeks and in units of cumulative hazard,</span></span>
+<span id="cb39-3"><a aria-label="3"></a><span class="co"># rather than in the logs of those quantities;</span></span>
+<span id="cb39-4"><a aria-label="4"></a><span class="co"># log10 is not finite at 0, so leave out the points where H(t) = 0</span></span>
+<span id="cb39-5"><a aria-label="5"></a><span class="co"># (before the first event) and where S(t) = 0 (so that H(t) is infinite):</span></span>
+<span id="cb39-6"><a aria-label="6"></a><span class="fu">survfit</span>(</span>
+<span id="cb39-7"><a aria-label="7"></a>  <span class="at">formula =</span> surv <span class="sc">~</span> rx,</span>
+<span id="cb39-8"><a aria-label="8"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb39-9"><a aria-label="9"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb39-10"><a aria-label="10"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb39-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">cumhaz =</span> <span class="sc">-</span><span class="fu">log</span>(estimate)) <span class="sc">|&gt;</span></span>
+<span id="cb39-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(time <span class="sc">&gt;</span> <span class="dv">0</span>, cumhaz <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="fu">is.finite</span>(cumhaz)) <span class="sc">|&gt;</span></span>
+<span id="cb39-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb39-14"><a aria-label="14"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> cumhaz, <span class="at">col =</span> strata) <span class="sc">+</span></span>
+<span id="cb39-15"><a aria-label="15"></a>  <span class="fu">geom_step</span>() <span class="sc">+</span></span>
+<span id="cb39-16"><a aria-label="16"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb39-17"><a aria-label="17"></a>  <span class="fu">scale_x_continuous</span>(</span>
+<span id="cb39-18"><a aria-label="18"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb39-19"><a aria-label="19"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb39-20"><a aria-label="20"></a>    <span class="at">name =</span> <span class="st">"Time (weeks, log scale)"</span></span>
+<span id="cb39-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-22"><a aria-label="22"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb39-23"><a aria-label="23"></a>    <span class="at">trans =</span> <span class="st">"log10"</span>,</span>
+<span id="cb39-24"><a aria-label="24"></a>    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb39-25"><a aria-label="25"></a>    <span class="at">name =</span> <span class="st">"Cumulative hazard H(t) (log scale)"</span></span>
+<span id="cb39-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-27"><a aria-label="27"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-weibull-cloglog-check" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-weibull-cloglog-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>).
+Figure&nbsp;28: <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">Estimated</a> <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a> curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival curves</a>).
 </figcaption><div aria-describedby="fig-weibull-cloglog-check-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-27" title="Figure&nbsp;27: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves)."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28" title="Figure&nbsp;28: Estimated cumulative hazard curves in the two arms of the leukemia trial, on log-spaced axes (complementary log-log survival curves)."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Two step curves of cumulative hazard against weeks, both on log scales. The standard treatment curve rises from 0.1 at week 1 to about 3 at week 22. The new treatment curve stays lower, from about 0.15 at week 6 to 0.8 after week 23. The two curves are roughly parallel." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3071,17 +3224,17 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 <span class="header-section-number">1.6</span> Changing the Unit of Time</h2>
 <p>The leukemia trial recorded time in weeks, but another study might report the same <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> per year.</p>
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>weeks_per_year <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">/</span> <span class="dv">7</span></span>
-<span id="cb39-2"><a aria-label="2"></a>haz_week <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
-<span id="cb39-3"><a aria-label="3"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb39-4"><a aria-label="4"></a>    <span class="at">.by =</span> rx,</span>
-<span id="cb39-5"><a aria-label="5"></a>    <span class="at">rate =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">/</span> <span class="fu">sum</span>(survt)</span>
-<span id="cb39-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb39-7"><a aria-label="7"></a>  <span class="fu">pull</span>(rate, <span class="at">name =</span> rx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>weeks_per_year <span class="ot">&lt;-</span> <span class="fl">365.25</span> <span class="sc">/</span> <span class="dv">7</span></span>
+<span id="cb40-2"><a aria-label="2"></a>haz_week <span class="ot">&lt;-</span> anderson <span class="sc">|&gt;</span></span>
+<span id="cb40-3"><a aria-label="3"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb40-4"><a aria-label="4"></a>    <span class="at">.by =</span> rx,</span>
+<span id="cb40-5"><a aria-label="5"></a>    <span class="at">rate =</span> <span class="fu">sum</span>(status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">/</span> <span class="fu">sum</span>(survt)</span>
+<span id="cb40-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb40-7"><a aria-label="7"></a>  <span class="fu">pull</span>(rate, <span class="at">name =</span> rx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section class="slide level2"><div id="exr-time-unit-hazard" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (A hazard per week and per year)</strong></span> In the leukemia trial, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a>’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> for the standard treatment is 0.1154 relapses per week (<a href="#/exm-anderson-exp-mle" class="quarto-xref">Example&nbsp;26</a>). A year has about 52.18 weeks.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (A hazard per week and per year)</strong></span> In the leukemia trial, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a>’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> for the standard treatment is 0.1154 relapses per week (<a href="#/exm-anderson-exp-mle" class="quarto-xref">Example&nbsp;27</a>). A year has about 52.18 weeks.</p>
 <p>Find this estimated hazard in relapses per year.</p>
 </div>
 </section><section class="slide level2"><div id="sol-time-unit-hazard" class="proof solution">
@@ -3093,13 +3246,13 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;\approx 6.02 \ \frac{\text{relapses}}{\text{year}}
 &amp;&amp; \text{(weeks} / \text{weeks} = 1 \text{)}
 \end{aligned}
-\tag{85}\]</span></span></p>
+\tag{91}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-time-unit-hazard" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 19 (Changing the unit of time multiplies the hazard by the size of the new unit)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> <span class="math inline">\({\mathbb{h}}_T\)</span>. Let one new unit of time equal <span class="math inline">\(c &gt; 0\)</span> old units, so that the same time in new units is <span class="math inline">\(U \stackrel{\text{def}}{=}T / c\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(U\)</span> is <span class="math inline">\(c\)</span> times the hazard of <span class="math inline">\(T\)</span> at the same moment:</p>
+<p><span class="theorem-title"><strong>Theorem 20 (Changing the unit of time multiplies the hazard by the size of the new unit)</strong></span> Let <span class="math inline">\(T\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variable</a> with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard function</a> <span class="math inline">\({\mathbb{h}}_T\)</span>. Let one new unit of time equal <span class="math inline">\(c &gt; 0\)</span> old units, so that the same time in new units is <span class="math inline">\(U \stackrel{\text{def}}{=}T / c\)</span>. Then the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> of <span class="math inline">\(U\)</span> is <span class="math inline">\(c\)</span> times the hazard of <span class="math inline">\(T\)</span> at the same moment:</p>
 <p><span id="eq-time-unit-hazard"><span class="math display">\[
 {\mathbb{h}}_U(u) = c \, {\mathbb{h}}_T(cu)
-\tag{86}\]</span></span></p>
+\tag{92}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>First find the <a href="../chapters/intro-to-survival-analysis.html#def-surv-fn">survival function</a> of <span class="math inline">\(U\)</span>:</p>
@@ -3115,7 +3268,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= \mathbb{S}_T(cu)
 &amp;&amp; \text{(survival function)}
 \end{aligned}
-\tag{87}\]</span></span></p>
+\tag{93}\]</span></span></p>
 <p>Next find the <a href="../chapters/intro-to-survival-analysis.html#def-cuhaz">cumulative hazard</a>:</p>
 <p><span id="eq-time-unit-cuhaz"><span class="math display">\[
 \begin{aligned}
@@ -3127,7 +3280,7 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= {\mathbb{H}}_T(cu)
 &amp;&amp; \text{(cumulative hazard)}
 \end{aligned}
-\tag{88}\]</span></span></p>
+\tag{94}\]</span></span></p>
 <p>Then <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> to find the <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a>:</p>
 <p><span id="eq-time-unit-hazard-proof"><span class="math display">\[
 \begin{aligned}
@@ -3143,40 +3296,40 @@ Figure&nbsp;27: <a href="https://morrison-lab.github.io/sds/estimation.html#def-
 &amp;= c \, {\mathbb{h}}_T(cu)
 &amp;&amp; \text{(reorder)}
 \end{aligned}
-\tag{89}\]</span></span></p>
+\tag{95}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-time-unit-hazard" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (The leukemia relapse hazard in weeks and in years)</strong></span> <a href="#/fig-time-unit-hazard" class="quarto-xref">Figure&nbsp;28</a> shows the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> relapse <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for the standard treatment, with time in weeks and with time in years.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a><span class="fu">stopifnot</span>(anderson_weib<span class="sc">$</span>iter[<span class="dv">1</span>] <span class="sc">&lt;</span> <span class="fu">survreg.control</span>()<span class="sc">$</span>iter.max)</span>
-<span id="cb40-2"><a aria-label="2"></a>weib_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> anderson_weib<span class="sc">$</span>scale</span>
-<span id="cb40-3"><a aria-label="3"></a>weib_rate <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">sum</span>(<span class="fu">coef</span>(anderson_weib)))</span>
-<span id="cb40-4"><a aria-label="4"></a>weeks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">26</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
-<span id="cb40-5"><a aria-label="5"></a>haz_weib_week <span class="ot">&lt;-</span></span>
-<span id="cb40-6"><a aria-label="6"></a>  weib_shape <span class="sc">*</span> weib_rate <span class="sc">*</span> (weib_rate <span class="sc">*</span> weeks)<span class="sc">^</span>(weib_shape <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb40-7"><a aria-label="7"></a></span>
-<span id="cb40-8"><a aria-label="8"></a>units <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Weeks"</span>, <span class="st">"Years"</span>)</span>
-<span id="cb40-9"><a aria-label="9"></a>time_unit_curves <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb40-10"><a aria-label="10"></a>  <span class="at">unit =</span> <span class="fu">rep</span>(units, <span class="at">each =</span> <span class="fu">length</span>(weeks)),</span>
-<span id="cb40-11"><a aria-label="11"></a>  <span class="at">time =</span> <span class="fu">c</span>(weeks, weeks <span class="sc">/</span> weeks_per_year),</span>
-<span id="cb40-12"><a aria-label="12"></a>  <span class="at">hazard =</span> <span class="fu">c</span>(haz_weib_week, haz_weib_week <span class="sc">*</span> weeks_per_year)</span>
-<span id="cb40-13"><a aria-label="13"></a>)</span>
-<span id="cb40-14"><a aria-label="14"></a><span class="fu">ggplot</span>(time_unit_curves) <span class="sc">+</span></span>
-<span id="cb40-15"><a aria-label="15"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard) <span class="sc">+</span></span>
-<span id="cb40-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb40-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(unit), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb40-18"><a aria-label="18"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb40-19"><a aria-label="19"></a>  <span class="fu">labs</span>(</span>
-<span id="cb40-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Time since the start of follow-up (weeks or years)"</span>,</span>
-<span id="cb40-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Estimated hazard</span><span class="sc">\n</span><span class="st">(relapses per week or per year)"</span></span>
-<span id="cb40-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 29 (The leukemia relapse hazard in weeks and in years)</strong></span> <a href="#/fig-time-unit-hazard" class="quarto-xref">Figure&nbsp;29</a> shows the <a href="https://morrison-lab.github.io/pds/distributions.html#def-weibull" class="cross-site-xref">Weibull</a> model’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> relapse <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> for the standard treatment, with time in weeks and with time in years.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">stopifnot</span>(anderson_weib<span class="sc">$</span>iter[<span class="dv">1</span>] <span class="sc">&lt;</span> <span class="fu">survreg.control</span>()<span class="sc">$</span>iter.max)</span>
+<span id="cb41-2"><a aria-label="2"></a>weib_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> anderson_weib<span class="sc">$</span>scale</span>
+<span id="cb41-3"><a aria-label="3"></a>weib_rate <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">sum</span>(<span class="fu">coef</span>(anderson_weib)))</span>
+<span id="cb41-4"><a aria-label="4"></a>weeks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">26</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb41-5"><a aria-label="5"></a>haz_weib_week <span class="ot">&lt;-</span></span>
+<span id="cb41-6"><a aria-label="6"></a>  weib_shape <span class="sc">*</span> weib_rate <span class="sc">*</span> (weib_rate <span class="sc">*</span> weeks)<span class="sc">^</span>(weib_shape <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb41-7"><a aria-label="7"></a></span>
+<span id="cb41-8"><a aria-label="8"></a>units <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Weeks"</span>, <span class="st">"Years"</span>)</span>
+<span id="cb41-9"><a aria-label="9"></a>time_unit_curves <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb41-10"><a aria-label="10"></a>  <span class="at">unit =</span> <span class="fu">rep</span>(units, <span class="at">each =</span> <span class="fu">length</span>(weeks)),</span>
+<span id="cb41-11"><a aria-label="11"></a>  <span class="at">time =</span> <span class="fu">c</span>(weeks, weeks <span class="sc">/</span> weeks_per_year),</span>
+<span id="cb41-12"><a aria-label="12"></a>  <span class="at">hazard =</span> <span class="fu">c</span>(haz_weib_week, haz_weib_week <span class="sc">*</span> weeks_per_year)</span>
+<span id="cb41-13"><a aria-label="13"></a>)</span>
+<span id="cb41-14"><a aria-label="14"></a><span class="fu">ggplot</span>(time_unit_curves) <span class="sc">+</span></span>
+<span id="cb41-15"><a aria-label="15"></a>  <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> hazard) <span class="sc">+</span></span>
+<span id="cb41-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.9</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb41-17"><a aria-label="17"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(unit), <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb41-18"><a aria-label="18"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb41-19"><a aria-label="19"></a>  <span class="fu">labs</span>(</span>
+<span id="cb41-20"><a aria-label="20"></a>    <span class="at">x =</span> <span class="st">"Time since the start of follow-up (weeks or years)"</span>,</span>
+<span id="cb41-21"><a aria-label="21"></a>    <span class="at">y =</span> <span class="st">"Estimated hazard</span><span class="sc">\n</span><span class="st">(relapses per week or per year)"</span></span>
+<span id="cb41-22"><a aria-label="22"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-time-unit-hazard" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-time-unit-hazard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> has the same shape in both units of time. Each value per year is 52.18 times the value per week.
+Figure&nbsp;29: The <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> has the same shape in both units of time. Each value per year is 52.18 times the value per week.
 </figcaption><div aria-describedby="fig-time-unit-hazard-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-28" title="Figure&nbsp;28: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week."><img data-src="parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png" alt="Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Figure&nbsp;29: The estimated hazard has the same shape in both units of time. Each value per year is 52.18 times the value per week."><img data-src="parametric-survival-models_files/figure-revealjs/time-unit-hazard-plot-1.png" alt="Two panels, each with one rising curve of the same shape. In the panel for weeks, the hazard rises from 0 to about 0.21 over 26 weeks. In the panel for years, it rises from 0 to about 11 over half a year." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3184,14 +3337,14 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 </div>
 </figure>
 </div>
-<p>At 10 weeks, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> is 0.147 relapses per week. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;19</a>, with <span class="math inline">\(c = 52.18\)</span> weeks per year, the same hazard is 7.67 relapses per year.</p>
+<p>At 10 weeks, the <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> is 0.147 relapses per week. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a>, with <span class="math inline">\(c = 52.18\)</span> weeks per year, the same hazard is 7.67 relapses per year.</p>
 </div>
 </section><section class="slide level2"><div id="exr-time-unit-hr" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (A hazard ratio with time in years)</strong></span> In the leukemia trial, an <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a> gives <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazards</a> of 0.1154 relapses per week for the standard treatment and 0.0251 for the new treatment. Their <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> is 4.6.</p>
 <p>Find the <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> when time is in years.</p>
 </div>
 </section><section class="slide level2"><div id="sol-time-unit-hr" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em> (A hazard ratio with time in years). </span>Changing from weeks to years multiplies both <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> by <span class="math inline">\(c = 52.18\)</span>, as <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;19</a> shows. That factor cancels:</p>
+<p><span class="proof-title"><em>Solution 4</em> (A hazard ratio with time in years). </span>Changing from weeks to years multiplies both <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazards</a> by <span class="math inline">\(c = 52.18\)</span>, as <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a> shows. That factor cancels:</p>
 <p><span id="eq-sol-time-unit-hr"><span class="math display">\[
 \begin{aligned}
 \frac{c \cdot 0.1154}{c \cdot 0.0251}
@@ -3200,17 +3353,17 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 &amp;\approx 4.6
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{90}\]</span></span></p>
+\tag{96}\]</span></span></p>
 <p>The <a href="../chapters/intro-to-survival-analysis.html#def-hazard-ratio">hazard ratio</a> is the same as it was with time in weeks.</p>
 </div>
 </section><section class="slide level2"><div id="cor-time-unit-hr" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 3 (The hazard ratio does not depend on the unit of time)</strong></span> Let <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_0\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variables</a> for two groups, with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard functions</a> <span class="math inline">\({\mathbb{h}}_{T_1}\)</span> and <span class="math inline">\({\mathbb{h}}_{T_0}\)</span>. Let <span class="math inline">\(U_1 \stackrel{\text{def}}{=}T_1 / c\)</span> and <span class="math inline">\(U_0 \stackrel{\text{def}}{=}T_0 / c\)</span> be the same times in a new unit equal to <span class="math inline">\(c &gt; 0\)</span> old units. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;19</a>, at every moment when group 0’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is positive, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two hazards is the same in both units:</p>
+<p><span class="theorem-title"><strong>Corollary 3 (The hazard ratio does not depend on the unit of time)</strong></span> Let <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_0\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous random variables</a> for two groups, with <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard functions</a> <span class="math inline">\({\mathbb{h}}_{T_1}\)</span> and <span class="math inline">\({\mathbb{h}}_{T_0}\)</span>. Let <span class="math inline">\(U_1 \stackrel{\text{def}}{=}T_1 / c\)</span> and <span class="math inline">\(U_0 \stackrel{\text{def}}{=}T_0 / c\)</span> be the same times in a new unit equal to <span class="math inline">\(c &gt; 0\)</span> old units. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a>, at every moment when group 0’s <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> is positive, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the two hazards is the same in both units:</p>
 <p><span id="eq-time-unit-hr"><span class="math display">\[
 \frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)} = \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
-\tag{91}\]</span></span></p>
+\tag{97}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;19</a> to each group:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Apply <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a> to each group:</p>
 <p><span id="eq-time-unit-hr-proof"><span class="math display">\[
 \begin{aligned}
 \frac{{\mathbb{h}}_{U_1}(u)}{{\mathbb{h}}_{U_0}(u)}
@@ -3219,27 +3372,27 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 &amp;= \frac{{\mathbb{h}}_{T_1}(cu)}{{\mathbb{h}}_{T_0}(cu)}
 &amp;&amp; \text{(divide top and bottom by } c \text{)}
 \end{aligned}
-\tag{92}\]</span></span></p>
+\tag{98}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-time-unit-hr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (The leukemia hazard ratio with time in weeks and in years)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 30 (The leukemia hazard ratio with time in weeks and in years)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares two estimated numbers that are equal, which the printed output shows directly -->
 <p>We fit the <a href="../chapters/proportional-hazards-models.html#def-ph-model">Cox model</a> for treatment twice, first with time in weeks and then with time in years:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>anderson_cox_years <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
-<span id="cb41-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt <span class="sc">/</span> weeks_per_year, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> rx,</span>
-<span id="cb41-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
-<span id="cb41-4"><a aria-label="4"></a>)</span>
-<span id="cb41-5"><a aria-label="5"></a><span class="fu">stopifnot</span>(</span>
-<span id="cb41-6"><a aria-label="6"></a>  anderson_cox0<span class="sc">$</span>iter <span class="sc">&lt;</span> <span class="fu">coxph.control</span>()<span class="sc">$</span>iter.max,</span>
-<span id="cb41-7"><a aria-label="7"></a>  anderson_cox_years<span class="sc">$</span>iter <span class="sc">&lt;</span> <span class="fu">coxph.control</span>()<span class="sc">$</span>iter.max</span>
-<span id="cb41-8"><a aria-label="8"></a>)</span>
-<span id="cb41-9"><a aria-label="9"></a><span class="fu">c</span>(</span>
-<span id="cb41-10"><a aria-label="10"></a>  <span class="at">weeks =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(anderson_cox0)[[<span class="st">"rxstandard"</span>]]),</span>
-<span id="cb41-11"><a aria-label="11"></a>  <span class="at">years =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(anderson_cox_years)[[<span class="st">"rxstandard"</span>]])</span>
-<span id="cb41-12"><a aria-label="12"></a>)</span>
-<span id="cb41-13"><a aria-label="13"></a><span class="co">#&gt;   weeks   years </span></span>
-<span id="cb41-14"><a aria-label="14"></a><span class="co">#&gt; 4.81687 4.81687</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>anderson_cox_years <span class="ot">&lt;-</span> <span class="fu">coxph</span>(</span>
+<span id="cb42-2"><a aria-label="2"></a>  <span class="fu">Surv</span>(survt <span class="sc">/</span> weeks_per_year, status <span class="sc">==</span> <span class="st">"relapse"</span>) <span class="sc">~</span> rx,</span>
+<span id="cb42-3"><a aria-label="3"></a>  <span class="at">data =</span> anderson</span>
+<span id="cb42-4"><a aria-label="4"></a>)</span>
+<span id="cb42-5"><a aria-label="5"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb42-6"><a aria-label="6"></a>  anderson_cox0<span class="sc">$</span>iter <span class="sc">&lt;</span> <span class="fu">coxph.control</span>()<span class="sc">$</span>iter.max,</span>
+<span id="cb42-7"><a aria-label="7"></a>  anderson_cox_years<span class="sc">$</span>iter <span class="sc">&lt;</span> <span class="fu">coxph.control</span>()<span class="sc">$</span>iter.max</span>
+<span id="cb42-8"><a aria-label="8"></a>)</span>
+<span id="cb42-9"><a aria-label="9"></a><span class="fu">c</span>(</span>
+<span id="cb42-10"><a aria-label="10"></a>  <span class="at">weeks =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(anderson_cox0)[[<span class="st">"rxstandard"</span>]]),</span>
+<span id="cb42-11"><a aria-label="11"></a>  <span class="at">years =</span> <span class="fu">exp</span>(<span class="fu">coef</span>(anderson_cox_years)[[<span class="st">"rxstandard"</span>]])</span>
+<span id="cb42-12"><a aria-label="12"></a>)</span>
+<span id="cb42-13"><a aria-label="13"></a><span class="co">#&gt;   weeks   years </span></span>
+<span id="cb42-14"><a aria-label="14"></a><span class="co">#&gt; 4.81687 4.81687</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Both fits <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> that the relapse <a href="../chapters/intro-to-survival-analysis.html#def-hazard">hazard</a> on the standard treatment is 4.82 times the hazard on the new treatment.</p>
@@ -3247,7 +3400,7 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 </section><section class="slide level2"><div id="rem-hazard-range" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (A hazard can be any number from 0 upward). </span></p>
 <!-- one-point-remark-ok: the example, the conclusion and the comparison with densities all support the title -->
-<p><a href="https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative" class="cross-site-xref">A hazard is never negative</a>, but it can be arbitrarily large. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;19</a>, any positive hazard is larger than 1 when the unit of time is long enough.</p>
+<p><a href="https://morrison-lab.github.io/pds/survival-hazard.html#thm-hazard-nonnegative" class="cross-site-xref">A hazard is never negative</a>, but it can be arbitrarily large. By <a href="#/thm-time-unit-hazard" class="quarto-xref">Theorem&nbsp;20</a>, any positive hazard is larger than 1 when the unit of time is long enough.</p>
 <p>For the standard treatment in the leukemia trial, the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-exponential" class="cross-site-xref">exponential model</a>’s <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated hazard</a> is 0.1154 relapses per week. This hazard is larger than 1 in every unit of time longer than <span class="math inline">\(1 / 0.1154 \approx 8.7\)</span> weeks.</p>
 <p>So a hazard has no meaning without its unit of time.</p>
 <p><a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">Densities</a> can also be arbitrarily large: <a href="https://morrison-lab.github.io/pds/random-variables.html#thm-normal-density-max" class="cross-site-xref">the maximum of a Gaussian density</a> increases toward infinity as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> decreases toward 0.</p>
@@ -3279,44 +3432,44 @@ Figure&nbsp;28: The <a href="https://morrison-lab.github.io/sds/estimation.html#
 <p><span class="theorem-title"><strong>Definition 5 (Gamma regression model)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: allow: neither dictionary has an entry for this model, so the definition cites the book -->
 <p>Let <span class="math inline">\(Y\)</span> be a positive <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a <a href="https://morrison-lab.github.io/sds/logistic-inference.html#def-covariate-pattern" class="cross-site-xref">covariate pattern</a>. The <strong>gamma regression model</strong> is the <a href="../chapters/Intro-to-GLMs.html#def-glm">generalized linear model</a> in which <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> with shape <span class="math inline">\(\alpha\)</span> and mean <span class="math inline">\(\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.2, pp.&nbsp;314–316</span>]</a></span>:</p>
-<p><span id="eq-gamma-regression"><span class="math display">\[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{93}\]</span></span></p>
+<p><span id="eq-gamma-regression"><span class="math display">\[Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\sim {\operatorname{Gam}\mathopen{}\left(\alpha, \frac{\alpha}{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}\right)\mathclose{}} \tag{99}\]</span></span></p>
 <p>The shape <span class="math inline">\(\alpha\)</span> is the same for every covariate pattern. The model can use any <a href="../chapters/Intro-to-GLMs.html#def-link-function">link function</a> for the mean. <!-- check-prose-symbols: allow: the sentence that defines the model gives the symbol --> A common choice is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>: the model then sets <span class="math inline">\({\operatorname{log}\mathopen{}\left\{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma-regression-fit" class="theorem example">
-<p><span class="theorem-title"><strong>Example 30 (Urinary copper by stage of liver disease)</strong></span> A clinical trial in primary biliary cholangitis, a liver disease, measured each patient’s urinary copper in micrograms per day. The <code>survival</code> package has these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in <code>pbc</code>. We fit a <a href="#/def-gamma-regression">gamma regression model</a> with a <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is urinary copper, and the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is the stage of the disease, from 1 to 4:</p>
+<p><span class="theorem-title"><strong>Example 31 (Urinary copper by stage of liver disease)</strong></span> A clinical trial in primary biliary cholangitis, a liver disease, measured each patient’s urinary copper in micrograms per day. The <code>survival</code> package has these <a href="https://morrison-lab.github.io/sds/model-validation.html#def-data-set" class="cross-site-xref">data</a> in <code>pbc</code>. We fit a <a href="#/def-gamma-regression">gamma regression model</a> with a <a href="../chapters/Intro-to-GLMs.html#def-link-function">log link</a>. The <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is urinary copper, and the <a href="../chapters/Intro-to-GLMs.html#def-predictors">covariate</a> is the stage of the disease, from 1 to 4:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>copper_data <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">|&gt;</span></span>
-<span id="cb42-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(copper), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">|&gt;</span></span>
-<span id="cb42-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">stage =</span> <span class="fu">factor</span>(stage))</span>
-<span id="cb42-4"><a aria-label="4"></a>copper_gamma <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb42-5"><a aria-label="5"></a>  copper <span class="sc">~</span> stage,</span>
-<span id="cb42-6"><a aria-label="6"></a>  <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
-<span id="cb42-7"><a aria-label="7"></a>  <span class="at">data =</span> copper_data</span>
-<span id="cb42-8"><a aria-label="8"></a>)</span>
-<span id="cb42-9"><a aria-label="9"></a><span class="fu">stopifnot</span>(copper_gamma<span class="sc">$</span>converged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>copper_data <span class="ot">&lt;-</span> survival<span class="sc">::</span>pbc <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(copper), <span class="sc">!</span><span class="fu">is.na</span>(stage)) <span class="sc">|&gt;</span></span>
+<span id="cb43-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">stage =</span> <span class="fu">factor</span>(stage))</span>
+<span id="cb43-4"><a aria-label="4"></a>copper_gamma <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb43-5"><a aria-label="5"></a>  copper <span class="sc">~</span> stage,</span>
+<span id="cb43-6"><a aria-label="6"></a>  <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb43-7"><a aria-label="7"></a>  <span class="at">data =</span> copper_data</span>
+<span id="cb43-8"><a aria-label="8"></a>)</span>
+<span id="cb43-9"><a aria-label="9"></a><span class="fu">stopifnot</span>(copper_gamma<span class="sc">$</span>converged)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The model describes the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a> of the mean, and stage 1 is the <a href="https://morrison-lab.github.io/sds/data.html#def-reference-level" class="cross-site-xref">reference level</a>. So if <span class="math inline">\(\hat{\beta}_j\)</span> is the <a href="../chapters/Intro-to-GLMs.html#def-linear-predictor">coefficient</a> of the <a href="https://morrison-lab.github.io/sds/data.html#def-indicator-variable" class="cross-site-xref">indicator</a> for stage <span class="math inline">\(j\)</span>, then <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\beta}_j\right\}\mathclose{}}\)</span> is an <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimated</a> <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a>, stage <span class="math inline">\(j\)</span> divided by stage 1 <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.2.3, p.&nbsp;316</span>]</a></span>.</p>
-<p>In <a href="#/fig-gamma-copper-fit" class="quarto-xref">Figure&nbsp;29</a>, the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>: 1.32, 3.10).</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>copper_means <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">stage =</span> <span class="fu">levels</span>(copper_data<span class="sc">$</span>stage))</span>
-<span id="cb43-2"><a aria-label="2"></a>copper_means<span class="sc">$</span>copper <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb43-3"><a aria-label="3"></a>  copper_gamma,</span>
-<span id="cb43-4"><a aria-label="4"></a>  <span class="at">newdata =</span> copper_means,</span>
-<span id="cb43-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
-<span id="cb43-6"><a aria-label="6"></a>)</span>
-<span id="cb43-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_data) <span class="sc">+</span></span>
-<span id="cb43-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> stage, <span class="at">y =</span> copper) <span class="sc">+</span></span>
-<span id="cb43-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb43-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> copper_means, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb43-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Disease stage"</span>, <span class="at">y =</span> <span class="st">"Urinary copper (micrograms/day)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-gamma-copper-fit" class="quarto-xref">Figure&nbsp;30</a>, the estimated mean increases with stage. The estimated mean in stage 4 is 2.02 times the mean in stage 1 (95% <a href="https://morrison-lab.github.io/sds/inference.html#def-confidence-interval" class="cross-site-xref">confidence interval</a>: 1.32, 3.10).</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>copper_means <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">stage =</span> <span class="fu">levels</span>(copper_data<span class="sc">$</span>stage))</span>
+<span id="cb44-2"><a aria-label="2"></a>copper_means<span class="sc">$</span>copper <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb44-3"><a aria-label="3"></a>  copper_gamma,</span>
+<span id="cb44-4"><a aria-label="4"></a>  <span class="at">newdata =</span> copper_means,</span>
+<span id="cb44-5"><a aria-label="5"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb44-6"><a aria-label="6"></a>)</span>
+<span id="cb44-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_data) <span class="sc">+</span></span>
+<span id="cb44-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> stage, <span class="at">y =</span> copper) <span class="sc">+</span></span>
+<span id="cb44-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb44-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> copper_means, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb44-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Disease stage"</span>, <span class="at">y =</span> <span class="st">"Urinary copper (micrograms/day)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-copper-fit" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-copper-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;29: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by the <a href="#/def-gamma-regression">gamma regression model</a>.
+Figure&nbsp;30: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> <a href="https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model" class="cross-site-xref">fitted</a> by the <a href="#/def-gamma-regression">gamma regression model</a>.
 </figcaption><div aria-describedby="fig-gamma-copper-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-29" title="Figure&nbsp;29: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Figure&nbsp;30: Urinary copper is positive and skewed to the right in every disease stage. Orange dots are the means fitted by the gamma regression model."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-14-1.png" alt="Urinary copper of each patient, plotted by disease stage from 1 to 4. Most patients in every stage are below 200 micrograms per day, with a long upper tail that reaches about 590. Orange points mark the fitted means, which rise from about 63 in stage 1 to about 127 in stage 4." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3330,7 +3483,7 @@ Figure&nbsp;29: Urinary copper is positive and skewed to the right in every dise
 <p>Find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-gamma-regression-sd" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em> (Standard deviation of a gamma outcome). </span>By <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;93</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> is <span class="math inline">\(4/10 = 0.4\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
+<p><span class="proof-title"><em>Solution 5</em> (Standard deviation of a gamma outcome). </span>By <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;99</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> is <span class="math inline">\(4/10 = 0.4\)</span>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
 <p><span id="eq-sol-gamma-regression-sd"><span class="math display">\[
 \begin{aligned}
 {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -3340,16 +3493,16 @@ Figure&nbsp;29: Urinary copper is positive and skewed to the right in every dise
 &amp;= \frac{2}{0.4} &amp;&amp; \text{(square root)} \\
 &amp;= 5 &amp;&amp; \text{(division)}
 \end{aligned}
-\tag{94}\]</span></span></p>
+\tag{100}\]</span></span></p>
 <p>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> is half of the mean.</p>
 </div>
 </section><section class="slide level2"><div id="thm-gamma-regression-sd" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 20 (The standard deviation is proportional to the mean in gamma regression)</strong></span> If <span class="math inline">\(Y\)</span> follows the <a href="#/def-gamma-regression">gamma regression model</a> with shape <span class="math inline">\(\alpha\)</span>, then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of <span class="math inline">\(Y\)</span> is the mean divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the shape:</p>
-<p><span id="eq-gamma-regression-sd"><span class="math display">\[{\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{95}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 21 (The standard deviation is proportional to the mean in gamma regression)</strong></span> If <span class="math inline">\(Y\)</span> follows the <a href="#/def-gamma-regression">gamma regression model</a> with shape <span class="math inline">\(\alpha\)</span>, then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of <span class="math inline">\(Y\)</span> is the mean divided by the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root" class="cross-site-xref">square root</a> of the shape:</p>
+<p><span id="eq-gamma-regression-sd"><span class="math display">\[{\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} \tag{101}\]</span></span></p>
 <p>It is <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to the mean: <span class="math inline">\({\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \propto \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. <!-- check-prose-symbols: allow: the same line gives the symbol --></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> in <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;93</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\lambda \stackrel{\text{def}}{=}\alpha / \mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> be the <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">rate parameter</a> in <a href="#/eq-gamma-regression" class="quarto-xref">Equation&nbsp;99</a>. The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/pds/distributions.html#def-gamma" class="cross-site-xref">gamma distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#cor-gamma-variance" class="cross-site-xref">its shape divided by the square of its rate</a>:</p>
 <p><span id="eq-prf-gamma-regression-sd"><span class="math display">\[
 \begin{aligned}
 {\operatorname{SD}\mathopen{}\left(Y\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}
@@ -3359,50 +3512,50 @@ Figure&nbsp;29: Urinary copper is positive and skewed to the right in every dise
 &amp;= \sqrt{\alpha} \cdot \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\alpha} &amp;&amp; \text{(substitute } \lambda \text{)} \\
 &amp;= \frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\sqrt{\alpha}} &amp;&amp; \text{(} \sqrt{\alpha} / \alpha = 1 / \sqrt{\alpha} \text{)}
 \end{aligned}
-\tag{96}\]</span></span></p>
+\tag{102}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-gamma-regression-sd" class="theorem example">
-<p><span class="theorem-title"><strong>Example 31 (Spread of urinary copper by stage)</strong></span> By <a href="#/thm-gamma-regression-sd" class="quarto-xref">Theorem&nbsp;20</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> to the mean should be about the same in every disease stage. <a href="#/fig-gamma-copper-sd" class="quarto-xref">Figure&nbsp;30</a> compares the two quantities by stage.</p>
+<p><span class="theorem-title"><strong>Example 32 (Spread of urinary copper by stage)</strong></span> By <a href="#/thm-gamma-regression-sd" class="quarto-xref">Theorem&nbsp;21</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> to the mean should be about the same in every disease stage. <a href="#/fig-gamma-copper-sd" class="quarto-xref">Figure&nbsp;31</a> compares the two quantities by stage.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>copper_spread <span class="ot">&lt;-</span> copper_data <span class="sc">|&gt;</span></span>
-<span id="cb44-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb44-3"><a aria-label="3"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(copper),</span>
-<span id="cb44-4"><a aria-label="4"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(copper),</span>
-<span id="cb44-5"><a aria-label="5"></a>    <span class="at">.by =</span> stage</span>
-<span id="cb44-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb44-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(stage) <span class="sc">|&gt;</span></span>
-<span id="cb44-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">ratio =</span> sd <span class="sc">/</span> mean)</span>
-<span id="cb44-9"><a aria-label="9"></a><span class="co"># the dispersion that glm() reports estimates 1 / shape</span></span>
-<span id="cb44-10"><a aria-label="10"></a>copper_slope <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">summary</span>(copper_gamma)<span class="sc">$</span>dispersion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>copper_spread <span class="ot">&lt;-</span> copper_data <span class="sc">|&gt;</span></span>
+<span id="cb45-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb45-3"><a aria-label="3"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(copper),</span>
+<span id="cb45-4"><a aria-label="4"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(copper),</span>
+<span id="cb45-5"><a aria-label="5"></a>    <span class="at">.by =</span> stage</span>
+<span id="cb45-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb45-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(stage) <span class="sc">|&gt;</span></span>
+<span id="cb45-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">ratio =</span> sd <span class="sc">/</span> mean)</span>
+<span id="cb45-9"><a aria-label="9"></a><span class="co"># the dispersion that glm() reports estimates 1 / shape</span></span>
+<span id="cb45-10"><a aria-label="10"></a>copper_slope <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">summary</span>(copper_gamma)<span class="sc">$</span>dispersion)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The four ratios are 0.75, 0.79, 0.81, 0.83. The model’s single <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> of the ratio, <span class="math inline">\(1/\sqrt{\hat{\alpha}}\)</span>, is 0.81.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_spread) <span class="sc">+</span></span>
-<span id="cb45-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean, <span class="at">y =</span> sd) <span class="sc">+</span></span>
-<span id="cb45-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(</span>
-<span id="cb45-4"><a aria-label="4"></a>    <span class="at">intercept =</span> <span class="dv">0</span>,</span>
-<span id="cb45-5"><a aria-label="5"></a>    <span class="at">slope =</span> copper_slope,</span>
-<span id="cb45-6"><a aria-label="6"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span></span>
-<span id="cb45-7"><a aria-label="7"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb45-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
-<span id="cb45-10"><a aria-label="10"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, stage)),</span>
-<span id="cb45-11"><a aria-label="11"></a>    <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
-<span id="cb45-12"><a aria-label="12"></a>    <span class="at">vjust =</span> <span class="fl">1.6</span></span>
-<span id="cb45-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
-<span id="cb45-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">150</span>), <span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb45-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb45-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Mean urinary copper (micrograms/day)"</span>,</span>
-<span id="cb45-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Standard deviation (micrograms/day)"</span></span>
-<span id="cb45-18"><a aria-label="18"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_spread) <span class="sc">+</span></span>
+<span id="cb46-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> mean, <span class="at">y =</span> sd) <span class="sc">+</span></span>
+<span id="cb46-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_abline</span>(</span>
+<span id="cb46-4"><a aria-label="4"></a>    <span class="at">intercept =</span> <span class="dv">0</span>,</span>
+<span id="cb46-5"><a aria-label="5"></a>    <span class="at">slope =</span> copper_slope,</span>
+<span id="cb46-6"><a aria-label="6"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb46-7"><a aria-label="7"></a>  ) <span class="sc">+</span></span>
+<span id="cb46-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb46-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(</span>
+<span id="cb46-10"><a aria-label="10"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"Stage"</span>, stage)),</span>
+<span id="cb46-11"><a aria-label="11"></a>    <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
+<span id="cb46-12"><a aria-label="12"></a>    <span class="at">vjust =</span> <span class="fl">1.6</span></span>
+<span id="cb46-13"><a aria-label="13"></a>  ) <span class="sc">+</span></span>
+<span id="cb46-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">150</span>), <span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb46-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb46-16"><a aria-label="16"></a>    <span class="at">x =</span> <span class="st">"Mean urinary copper (micrograms/day)"</span>,</span>
+<span id="cb46-17"><a aria-label="17"></a>    <span class="at">y =</span> <span class="st">"Standard deviation (micrograms/day)"</span></span>
+<span id="cb46-18"><a aria-label="18"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-copper-sd" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-copper-sd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;30: The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of urinary copper is nearly <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to its mean. The line shows the standard deviation that the <a href="#/def-gamma-regression">gamma regression model</a> implies.
+Figure&nbsp;31: The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of urinary copper is nearly <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional" class="cross-site-xref">proportional</a> to its mean. The line shows the standard deviation that the <a href="#/def-gamma-regression">gamma regression model</a> implies.
 </figcaption><div aria-describedby="fig-gamma-copper-sd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-30" title="Figure&nbsp;30: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Figure&nbsp;31: The standard deviation of urinary copper is nearly proportional to its mean. The line shows the standard deviation that the gamma regression model implies."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-15-1.png" alt="Standard deviation of urinary copper plotted against its mean, with one labeled point for each of the four disease stages. The points rise from a mean of 63 and standard deviation of 47 to a mean of 127 and standard deviation of 106. They lie close to a straight line through the origin." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3412,66 +3565,66 @@ Figure&nbsp;30: The <a href="https://morrison-lab.github.io/pds/variance-covaria
 </div>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-gamma-vs-log-outcome" class="theorem example">
-<p><span class="theorem-title"><strong>Example 32 (Gamma regression compared with a model for log copper)</strong></span> Another way to analyze a skewed positive <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is to fit a linear model to its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>. Exponentiating that model’s <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> does not <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the mean outcome. If the logarithm of the outcome has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, then the result estimates the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">median</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.2, p.&nbsp;314</span>]</a></span>.</p>
+<p><span class="theorem-title"><strong>Example 33 (Gamma regression compared with a model for log copper)</strong></span> Another way to analyze a skewed positive <a href="../chapters/Intro-to-GLMs.html#def-outcome">outcome</a> is to fit a linear model to its <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">logarithm</a>. Exponentiating that model’s <a href="../chapters/Linear-models-overview.html#def-fitted-value">fitted values</a> does not <a href="https://morrison-lab.github.io/sds/estimation.html#def-estimate" class="cross-site-xref">estimate</a> the mean outcome. If the logarithm of the outcome has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian distribution</a>, then the result estimates the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">median</a> <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.2, p.&nbsp;314</span>]</a></span>.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>copper_log <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(copper) <span class="sc">~</span> stage, <span class="at">data =</span> copper_data)</span>
-<span id="cb46-2"><a aria-label="2"></a>copper_compare <span class="ot">&lt;-</span> copper_data <span class="sc">|&gt;</span></span>
-<span id="cb46-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb46-4"><a aria-label="4"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(copper),</span>
-<span id="cb46-5"><a aria-label="5"></a>    <span class="at">median =</span> <span class="fu">median</span>(copper),</span>
-<span id="cb46-6"><a aria-label="6"></a>    <span class="at">.by =</span> stage</span>
-<span id="cb46-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb46-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(stage)</span>
-<span id="cb46-9"><a aria-label="9"></a>copper_compare<span class="sc">$</span>gamma <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
-<span id="cb46-10"><a aria-label="10"></a>  copper_gamma,</span>
-<span id="cb46-11"><a aria-label="11"></a>  <span class="at">newdata =</span> copper_compare,</span>
-<span id="cb46-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
-<span id="cb46-13"><a aria-label="13"></a>)</span>
-<span id="cb46-14"><a aria-label="14"></a>copper_compare<span class="sc">$</span>log <span class="ot">&lt;-</span> <span class="fu">exp</span>(</span>
-<span id="cb46-15"><a aria-label="15"></a>  <span class="fu">predict</span>(copper_log, <span class="at">newdata =</span> copper_compare)</span>
-<span id="cb46-16"><a aria-label="16"></a>)</span>
-<span id="cb46-17"><a aria-label="17"></a>copper_4 <span class="ot">&lt;-</span> <span class="fu">round</span>(copper_compare[<span class="dv">4</span>, <span class="sc">-</span><span class="dv">1</span>], <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>copper_log <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(copper) <span class="sc">~</span> stage, <span class="at">data =</span> copper_data)</span>
+<span id="cb47-2"><a aria-label="2"></a>copper_compare <span class="ot">&lt;-</span> copper_data <span class="sc">|&gt;</span></span>
+<span id="cb47-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb47-4"><a aria-label="4"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(copper),</span>
+<span id="cb47-5"><a aria-label="5"></a>    <span class="at">median =</span> <span class="fu">median</span>(copper),</span>
+<span id="cb47-6"><a aria-label="6"></a>    <span class="at">.by =</span> stage</span>
+<span id="cb47-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb47-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(stage)</span>
+<span id="cb47-9"><a aria-label="9"></a>copper_compare<span class="sc">$</span>gamma <span class="ot">&lt;-</span> <span class="fu">predict</span>(</span>
+<span id="cb47-10"><a aria-label="10"></a>  copper_gamma,</span>
+<span id="cb47-11"><a aria-label="11"></a>  <span class="at">newdata =</span> copper_compare,</span>
+<span id="cb47-12"><a aria-label="12"></a>  <span class="at">type =</span> <span class="st">"response"</span></span>
+<span id="cb47-13"><a aria-label="13"></a>)</span>
+<span id="cb47-14"><a aria-label="14"></a>copper_compare<span class="sc">$</span>log <span class="ot">&lt;-</span> <span class="fu">exp</span>(</span>
+<span id="cb47-15"><a aria-label="15"></a>  <span class="fu">predict</span>(copper_log, <span class="at">newdata =</span> copper_compare)</span>
+<span id="cb47-16"><a aria-label="16"></a>)</span>
+<span id="cb47-17"><a aria-label="17"></a>copper_4 <span class="ot">&lt;-</span> <span class="fu">round</span>(copper_compare[<span class="dv">4</span>, <span class="sc">-</span><span class="dv">1</span>], <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In stage 4, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> is 127.1 and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">sample median</a> is 98.5. <a href="#/def-gamma-regression">Gamma regression</a> fits 127.1, and the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> copper gives 94.6. <a href="#/fig-gamma-vs-log-outcome" class="quarto-xref">Figure&nbsp;31</a> shows all four stages.</p>
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>copper_long <span class="ot">&lt;-</span> copper_compare <span class="sc">|&gt;</span></span>
-<span id="cb47-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>stage, <span class="at">names_to =</span> <span class="st">"quantity"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb47-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb47-4"><a aria-label="4"></a>    <span class="at">quantity =</span> <span class="fu">factor</span>(</span>
-<span id="cb47-5"><a aria-label="5"></a>      quantity,</span>
-<span id="cb47-6"><a aria-label="6"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"gamma"</span>, <span class="st">"median"</span>, <span class="st">"log"</span>),</span>
-<span id="cb47-7"><a aria-label="7"></a>      <span class="at">labels =</span> <span class="fu">c</span>(</span>
-<span id="cb47-8"><a aria-label="8"></a>        <span class="st">"Sample mean"</span>, <span class="st">"Gamma regression"</span>,</span>
-<span id="cb47-9"><a aria-label="9"></a>        <span class="st">"Sample median"</span>, <span class="st">"Model for log copper"</span></span>
-<span id="cb47-10"><a aria-label="10"></a>      )</span>
-<span id="cb47-11"><a aria-label="11"></a>    )</span>
-<span id="cb47-12"><a aria-label="12"></a>  )</span>
-<span id="cb47-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_long) <span class="sc">+</span></span>
-<span id="cb47-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> stage, <span class="at">y =</span> value, <span class="at">color =</span> quantity, <span class="at">shape =</span> quantity) <span class="sc">+</span></span>
-<span id="cb47-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb47-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="sc">+</span></span>
-<span id="cb47-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
-<span id="cb47-18"><a aria-label="18"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"#D55E00"</span>, <span class="st">"black"</span>, <span class="st">"#0072B2"</span>)</span>
-<span id="cb47-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb47-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb47-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb47-22"><a aria-label="22"></a>    <span class="at">x =</span> <span class="st">"Disease stage"</span>,</span>
-<span id="cb47-23"><a aria-label="23"></a>    <span class="at">y =</span> <span class="st">"Urinary copper (micrograms/day)"</span>,</span>
-<span id="cb47-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
-<span id="cb47-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb47-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
-<span id="cb47-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
-<span id="cb47-28"><a aria-label="28"></a>    <span class="at">color =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
-<span id="cb47-29"><a aria-label="29"></a>    <span class="at">shape =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
-<span id="cb47-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In stage 4, the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean" class="cross-site-xref">sample mean</a> is 127.1 and the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median" class="cross-site-xref">sample median</a> is 98.5. <a href="#/def-gamma-regression">Gamma regression</a> fits 127.1, and the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> copper gives 94.6. <a href="#/fig-gamma-vs-log-outcome" class="quarto-xref">Figure&nbsp;32</a> shows all four stages.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>copper_long <span class="ot">&lt;-</span> copper_compare <span class="sc">|&gt;</span></span>
+<span id="cb48-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="sc">-</span>stage, <span class="at">names_to =</span> <span class="st">"quantity"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb48-4"><a aria-label="4"></a>    <span class="at">quantity =</span> <span class="fu">factor</span>(</span>
+<span id="cb48-5"><a aria-label="5"></a>      quantity,</span>
+<span id="cb48-6"><a aria-label="6"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"gamma"</span>, <span class="st">"median"</span>, <span class="st">"log"</span>),</span>
+<span id="cb48-7"><a aria-label="7"></a>      <span class="at">labels =</span> <span class="fu">c</span>(</span>
+<span id="cb48-8"><a aria-label="8"></a>        <span class="st">"Sample mean"</span>, <span class="st">"Gamma regression"</span>,</span>
+<span id="cb48-9"><a aria-label="9"></a>        <span class="st">"Sample median"</span>, <span class="st">"Model for log copper"</span></span>
+<span id="cb48-10"><a aria-label="10"></a>      )</span>
+<span id="cb48-11"><a aria-label="11"></a>    )</span>
+<span id="cb48-12"><a aria-label="12"></a>  )</span>
+<span id="cb48-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(copper_long) <span class="sc">+</span></span>
+<span id="cb48-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> stage, <span class="at">y =</span> value, <span class="at">color =</span> quantity, <span class="at">shape =</span> quantity) <span class="sc">+</span></span>
+<span id="cb48-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb48-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">3</span>)) <span class="sc">+</span></span>
+<span id="cb48-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(</span>
+<span id="cb48-18"><a aria-label="18"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"#D55E00"</span>, <span class="st">"black"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb48-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb48-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb48-22"><a aria-label="22"></a>    <span class="at">x =</span> <span class="st">"Disease stage"</span>,</span>
+<span id="cb48-23"><a aria-label="23"></a>    <span class="at">y =</span> <span class="st">"Urinary copper (micrograms/day)"</span>,</span>
+<span id="cb48-24"><a aria-label="24"></a>    <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">shape =</span> <span class="cn">NULL</span></span>
+<span id="cb48-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb48-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">guides</span>(</span>
+<span id="cb48-28"><a aria-label="28"></a>    <span class="at">color =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb48-29"><a aria-label="29"></a>    <span class="at">shape =</span> ggplot2<span class="sc">::</span><span class="fu">guide_legend</span>(<span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb48-30"><a aria-label="30"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-gamma-vs-log-outcome" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gamma-vs-log-outcome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;31: <a href="#/def-gamma-regression">Gamma regression</a> describes the mean of urinary copper, and the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> copper does not.
+Figure&nbsp;32: <a href="#/def-gamma-regression">Gamma regression</a> describes the mean of urinary copper, and the model for <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log" class="cross-site-xref">log</a> copper does not.
 </figcaption><div aria-describedby="fig-gamma-vs-log-outcome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-31" title="Figure&nbsp;31: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
+<figure><p><a href="parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-32" title="Figure&nbsp;32: Gamma regression describes the mean of urinary copper, and the model for log copper does not."><img data-src="parametric-survival-models_files/figure-revealjs/unnamed-chunk-16-1.png" alt="Urinary copper by disease stage, with four symbols for each stage. The gamma regression fit lies exactly on the sample mean in every stage. The exponentiated fit from the model for log copper lies well under the mean in every stage. It is close to the sample median in stages 2, 3 and 4, and under the median in stage 1." width="672"></a></p>
 </figure>
 </div>
 </div>

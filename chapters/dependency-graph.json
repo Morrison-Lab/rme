@@ -189,6 +189,10 @@
     {
      "page": "mcmc",
      "title": "Markov Chain Monte Carlo"
+    },
+    {
+     "page": "mcmc-diagnostics",
+     "title": "Checking MCMC Output"
     }
    ]
   },
@@ -746,6 +750,16 @@
    "position": 1
   },
   {
+   "id": "rme/automated-predictor-selection#cor-aic-increase",
+   "site": "rme",
+   "page": "automated-predictor-selection",
+   "div": "cor-aic-increase",
+   "kind": "cor",
+   "title": "Adding a parameter raises AIC by at most 2",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "rme/automated-predictor-selection#def-grouped-binomial-data",
    "site": "rme",
    "page": "automated-predictor-selection",
@@ -753,7 +767,7 @@
    "kind": "def",
    "title": "Grouped binomial data",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "rme/automated-predictor-selection#def-lasso",
@@ -763,7 +777,7 @@
    "kind": "def",
    "title": "LASSO estimate",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "rme/automated-predictor-selection#def-press",
@@ -773,7 +787,7 @@
    "kind": "def",
    "title": "Prediction sum of squares (predicted residual sum of squares, PRESS)",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "rme/automated-predictor-selection#thm-aic-lrt",
@@ -793,7 +807,7 @@
    "kind": "thm",
    "title": "BIC never chooses a larger model than AIC",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "rme/automated-predictor-selection#thm-bic-lrt",
@@ -803,7 +817,7 @@
    "kind": "thm",
    "title": "BIC compares nested models as a likelihood ratio test does",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "rme/automated-predictor-selection#thm-grouped-binomial-loglik",
@@ -813,7 +827,7 @@
    "kind": "thm",
    "title": "Grouping binary data adds a constant to the log-likelihood",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "rme/automated-predictor-selection#thm-lasso-all-zero",
@@ -823,7 +837,7 @@
    "kind": "thm",
    "title": "The LASSO estimate is the zero vector when the penalty is large",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "rme/automated-predictor-selection#thm-lasso-soft-threshold",
@@ -833,7 +847,7 @@
    "kind": "thm",
    "title": "The LASSO with one predictor soft-thresholds",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "rme/automated-predictor-selection#thm-penalized-leave-one-out",
@@ -843,7 +857,7 @@
    "kind": "thm",
    "title": "The left-out error of a penalized fit is its residual divided by one minus a diagonal entry of the smoother matrix",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "rme/automated-predictor-selection#thm-press-shortcut",
@@ -853,7 +867,7 @@
    "kind": "thm",
    "title": "PRESS shortcut: each left-out error is the residual divided by one minus the leverage",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "rme/binary-outcome-associations#cor-equal-odds",
@@ -6426,6 +6440,66 @@
    "position": 5
   },
   {
+   "id": "rme/mcmc-diagnostics#def-bayes-deviance",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "def-bayes-deviance",
+   "kind": "def",
+   "title": "Bayesian deviance",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "rme/mcmc-diagnostics#def-dic",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "def-dic",
+   "kind": "def",
+   "title": "Deviance information criterion",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "rme/mcmc-diagnostics#def-effective-parameters",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "def-effective-parameters",
+   "kind": "def",
+   "title": "Effective number of parameters",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "rme/mcmc-diagnostics#def-mean-bayes-deviance",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "def-mean-bayes-deviance",
+   "kind": "def",
+   "title": "Posterior mean deviance",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "rme/mcmc-diagnostics#def-psrf",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "def-psrf",
+   "kind": "def",
+   "title": "Potential scale reduction factor",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "rme/mcmc-diagnostics#prp-dic-mean-deviance",
+   "site": "rme",
+   "page": "mcmc-diagnostics",
+   "div": "prp-dic-mean-deviance",
+   "kind": "prp",
+   "title": "The deviance information criterion is the posterior mean deviance plus the effective number of parameters",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
    "site": "rme",
    "page": "multiple-logistic-regression",
@@ -7793,7 +7867,7 @@
    "kind": "cor",
    "title": "The hazard ratio does not depend on the unit of time",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "rme/parametric-survival-models#cor-weibull-accel-factor",
@@ -7843,7 +7917,7 @@
    "kind": "def",
    "title": "Gamma regression model",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "rme/parametric-survival-models#def-std-extreme-value",
@@ -7963,7 +8037,17 @@
    "kind": "thm",
    "title": "The standard deviation is proportional to the mean in gamma regression",
    "external": false,
-   "position": 27
+   "position": 28
+  },
+  {
+   "id": "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "site": "rme",
+   "page": "parametric-survival-models",
+   "div": "thm-loglogistic-aft-odds",
+   "kind": "thm",
+   "title": "In a log-logistic AFT model, the odds ratio for the event does not depend on time",
+   "external": false,
+   "position": 24
   },
   {
    "id": "rme/parametric-survival-models#thm-se-mle-exp",
@@ -7983,7 +8067,7 @@
    "kind": "thm",
    "title": "Changing the unit of time multiplies the hazard by the size of the new unit",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "rme/parametric-survival-models#thm-weibull-cuhaz",
@@ -9486,6 +9570,14 @@
   [
    "rme/additive-hazards-models#thm-additive-haz-diff",
    "rme/intro-to-survival-analysis#def-hazard"
+  ],
+  [
+   "rme/automated-predictor-selection#cor-aic-increase",
+   "rme/automated-predictor-selection#thm-aic-lrt"
+  ],
+  [
+   "rme/automated-predictor-selection#cor-aic-increase",
+   "rme/multiple-logistic-regression#def-lrt-statistic"
   ],
   [
    "rme/automated-predictor-selection#def-grouped-binomial-data",
@@ -14972,6 +15064,46 @@
    "rme/mcmc#def-stationary-distribution"
   ],
   [
+   "rme/mcmc-diagnostics#def-dic",
+   "rme/mcmc-diagnostics#def-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#def-dic",
+   "rme/mcmc-diagnostics#def-effective-parameters"
+  ],
+  [
+   "rme/mcmc-diagnostics#def-effective-parameters",
+   "rme/mcmc-diagnostics#def-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#def-effective-parameters",
+   "rme/mcmc-diagnostics#def-mean-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#def-mean-bayes-deviance",
+   "rme/mcmc-diagnostics#def-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#def-psrf",
+   "rme/mcmc#def-burnin"
+  ],
+  [
+   "rme/mcmc-diagnostics#prp-dic-mean-deviance",
+   "rme/mcmc-diagnostics#def-bayes-deviance"
+  ],
+  [
+   "rme/mcmc-diagnostics#prp-dic-mean-deviance",
+   "rme/mcmc-diagnostics#def-dic"
+  ],
+  [
+   "rme/mcmc-diagnostics#prp-dic-mean-deviance",
+   "rme/mcmc-diagnostics#def-effective-parameters"
+  ],
+  [
+   "rme/mcmc-diagnostics#prp-dic-mean-deviance",
+   "rme/mcmc-diagnostics#def-mean-bayes-deviance"
+  ],
+  [
    "rme/multiple-logistic-regression#cor-deviance-pearson-ratio",
    "rme/multiple-logistic-regression#def-deviance-residual-logistic"
   ],
@@ -16710,6 +16842,34 @@
   [
    "rme/parametric-survival-models#thm-gamma-regression-sd",
    "rme/parametric-survival-models#def-gamma-regression"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/binary-outcome-associations#def-odds"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/intro-to-survival-analysis#def-loglogistic"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/intro-to-survival-analysis#def-median-survival"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/intro-to-survival-analysis#def-time-to-event"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/parametric-survival-models#def-acceleration-factor"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/parametric-survival-models#def-aft"
+  ],
+  [
+   "rme/parametric-survival-models#thm-loglogistic-aft-odds",
+   "rme/proportional-hazards-models#def-baseline-surv"
   ],
   [
    "rme/parametric-survival-models#thm-se-mle-exp",

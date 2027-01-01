@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01: 0:13:49 (UTC)
+Last modified: 2027-01-01: 1:20:08 (UTC)
 
 ------------------------------------------------------------------------
 
@@ -2776,23 +2776,67 @@ The pointwise CIs that [`plot.gam()`](https://rdrr.io/pkg/mgcv/man/plot.gam.html
 >
 > Averaged over $x$, the [coverage probability](https://morrison-lab.github.io/sds/inference.html#def-coverage-probability) is 0.96, close to 0.95. At a single $x$, it goes from 0.89 to 0.99. It is least near the top of the hill, at $x= 0.49$.
 
-For routine plotting and reporting in epidemiology, these bands are the right thing to display. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns simulated [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), with the coefficients held at their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
+We recommend these bands for routine plots, with a caption saying that the 95% coverage is an average over $x$. If you need something stricter (e.g. simultaneous bands valid across the entire $x$-range), posterior simulation from the spline coefficients gives the right answer: [`gratia::smooth_samples()`](https://gavinsimpson.github.io/gratia/reference/smooth_samples.html) (gratia \>= 0.9) returns draws of the smooth from the posterior on the spline coefficients (equivalently, you can roll your own via [`mgcv::rmvn()`](https://rdrr.io/pkg/mgcv/man/rmvn.html) with the fitted `Vp`). See [\[2, Sec. 6.10\]](#ref-wood2017generalized) for the underlying theory. Note that `simulate(m_gam)` is a *different* tool — it returns simulated [outcomes](../chapters/Intro-to-GLMs.llms.md#def-outcome), with the coefficients held at their [estimates](https://morrison-lab.github.io/sds/estimation.html#def-estimate), not smooth-coefficient draws, so it’s appropriate for predictive checks but not for constructing simultaneous bands on the smooth.
 
 ## 11.3 Comparing models
 
 Two GAMs can be compared in the usual ways:
 
-- **AIC**: `AIC(m1, m2)`. Lower is better. `mgcv` reports the AIC with an effective-degrees-of-freedom correction that’s appropriate for the penalized fit.
-- **Likelihood-ratio test**: `anova(m1, m2, test = "Chisq")`. Same caveat as the smooth-term p-values — the smoothing parameter was data-chosen, so the LRT is approximate. Use with the same care.
-- **[`gratia::compare_smooths()`](https://gavinsimpson.github.io/gratia/reference/compare_smooths.html)** (from the companion `gratia` package) — a more comprehensive comparison framework, including visual overlays of smooths and difference plots.
+- **AIC**: `AIC(m1, m2)`. Lower is better. The [AIC](https://morrison-lab.github.io/sds/model-validation.html#def-aic) penalty uses the [effective degrees of freedom](#def-effective-degrees-of-freedom) of each model. This penalty ignores that the [smoothing parameters](https://morrison-lab.github.io/sds/model-validation.html#def-tuning-parameter) were [estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate), so the AIC selects the [larger model](https://morrison-lab.github.io/sds/r-squared-nested-models.html#def-nested-regression-models) too often. `mgcv` corrects the penalty when the models are [fitted](https://morrison-lab.github.io/sds/model-validation.html#def-fitted-model) by [REML](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml) or ML, but not when they are fitted by [GCV](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-gcv) [\[20\]](#ref-wood2026mgcv),`logLik.gam`.
+- **Likelihood-ratio test**: `anova(m1, m2, test = "Chisq")`. The [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) is only approximate, and in [simulations](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) it is usually slightly too low [\[20\]](#ref-wood2026mgcv),`anova.gam`.
+- **Plots of the smooths**: `gratia::compare_smooths(m1, m2)` evaluates the same smooth in both models, and [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html) plots the two curves together. These plots show where the two models disagree, which neither the AIC nor the p-value does.
 
 ## 11.4 When to prefer a GLM over a GAM
 
 GAMs are strictly more flexible than GLMs, but that flexibility has drawbacks:
 
 - **Communication.** A linear effect is easier to describe in a table of coefficients than a curve.
-- **Power.** With small $n$ and a smooth that’s truly linear, the GAM wastes degrees of freedom on penalty selection. The EDF will drop toward 1, but the inference loses a little efficiency.
-- **Reporting standards.** Some epidemiology journals still require linear or quadratic exposure terms.
+- **Accuracy.** When the true curve is a straight line, the EDF is often close to 1, but in some [samples](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample) the smooth bends to follow the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise). Its [fitted values](../chapters/Linear-models-overview.llms.md#def-fitted-value) are then farther from the true [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) than those of a GLM, as [Example 11.3](#exm-cost-of-smooth) shows.
+
+> **NOTE:**
+>
+> **Example 11.3 (A smooth estimates a straight line less accurately than a linear model does)**
+>
+> We [simulate](https://morrison-lab.github.io/sds/simulation-studies.html#def-simulation-study) 300 [data sets](https://morrison-lab.github.io/sds/model-validation.html#def-data-set) of 30 [observations](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) each, where the mean [outcome](../chapters/Intro-to-GLMs.llms.md#def-outcome) is exactly $2 x$ and the [noise](https://morrison-lab.github.io/sds/model-validation.html#def-noise) has [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) 1. To each one we fit a [linear model](../chapters/Linear-models-overview.llms.md#def-lm-general-form) by [least squares](https://morrison-lab.github.io/sds/correlation-regression.html#def-ols), and a smooth by [REML](https://morrison-lab.github.io/lds/chapters/natural-smoothing-splines.html#def-reml):
+>
+> Show R code
+>
+> ``` downlit
+> n_line_sets <- 300
+> x_line <- seq(0, 1, length.out = 30)
+> mean_line <- 2 * x_line
+> set.seed(2)
+> compare_on_new_data <- function(set_number) {
+>   noise_line <- rnorm(30)
+>   line_set <- tibble::tibble(x = x_line, y = mean_line + noise_line)
+>   fit_lm <- lm(y ~ x, data = line_set)
+>   fit_gam <- mgcv::gam(y ~ s(x), data = line_set, method = "REML")
+>   stopifnot("a smooth did not converge" = fit_gam$converged)
+>   lm_table <- summary(fit_lm)$coefficients
+>   gam_table <- summary(fit_gam)$s.table
+>   error_lm <- mean((fitted(fit_lm) - mean_line)^2)
+>   error_gam <- mean((fitted(fit_gam) - mean_line)^2)
+>   p_lm <- lm_table["x", "Pr(>|t|)"]
+>   p_gam <- gam_table["s(x)", "p-value"]
+>   tibble::tribble(
+>     ~model, ~error, ~p_value,
+>     "line", error_lm, p_lm,
+>     "smooth", error_gam, p_gam
+>   )
+> }
+> cost_of_smooth <- purrr::map(1:n_line_sets, compare_on_new_data) |>
+>   dplyr::bind_rows() |>
+>   dplyr::summarize(
+>     .by = model,
+>     mean_squared_error = mean(error),
+>     share_significant = mean(p_value < 0.05)
+>   )
+> cost_of_smooth
+> ```
+>
+> In the output, `mean_squared_error` is the [average](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-mean) of the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the [fitted value](../chapters/Linear-models-overview.llms.md#def-fitted-value) minus the true mean. It is 34% larger for the smooth, because in some data sets the smooth bends to follow the noise.
+>
+> `share_significant` is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of the data sets where the [p-value](https://morrison-lab.github.io/sds/inference.html#def-p-value) for $x$ is less than 0.05. Here the two models are nearly equal: 89% for the line and 88% for the smooth.
 
 A reasonable workflow:
 
@@ -3020,7 +3064,7 @@ round(chol_edfs, 2)
 > plot(m_gam, pages = 1, scheme = 1, seWithMean = TRUE)
 > ```
 >
-> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-25-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-25-1.png "Figure 12.2: Estimated smooths in the GAM for heart disease, drawn with plot().")
+> [![Four plots of partial effects with shaded bands. The smooths of age, BMI, and systolic blood pressure are straight, rising lines, and the band for BMI includes zero throughout. The smooth of cholesterol rises from about -1.6 at 103 mg/dL to about 1.9 at 414 mg/dL, and is slightly less steep at high values.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-26-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 12.2: Estimated smooths in the GAM for heart disease, drawn with plot().")
 >
 > Figure 12.2: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`plot()`](https://rdrr.io/r/graphics/plot.default.html).
 
@@ -3036,7 +3080,7 @@ For a cleaner ggplot rendering, use [`gratia::draw()`](https://gavinsimpson.gith
 > gratia::draw(m_gam)
 > ```
 >
-> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-26-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-26-1.png "Figure 12.3: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
+> [![Four plots of partial effects with shaded bands, each on its own vertical scale. The smooths of age, BMI, and systolic blood pressure are straight, rising lines. The smooth of cholesterol also rises, and is slightly less steep at high values.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-27-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 12.3: Estimated smooths in the GAM for heart disease, drawn with gratia::draw().")
 >
 > Figure 12.3: [Estimated](https://morrison-lab.github.io/sds/estimation.html#def-estimate) smooths in the GAM for heart disease, drawn with [`gratia::draw()`](https://gavinsimpson.github.io/gratia/reference/draw.html).
 
@@ -3073,7 +3117,7 @@ Partial-effect plots are on the **link scale** (log-odds for binary). To plot pr
 >   theme_minimal()
 > ```
 >
-> [![Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-27-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-27-1.png "Figure 12.4: Predicted probability of coronary heart disease against cholesterol, with a 95% confidence band. Age, BMI, and blood pressure are held at their sample medians.")
+> [![Predicted probability of heart disease against cholesterol, with a shaded band. The curve rises from about 0.01 at 103 mg/dL to 0.04 at 200, 0.12 at 300, and 0.27 at 400. The band is narrow up to 300 mg/dL and much wider at higher values: at 400, it extends from about 0.15 to 0.44.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-28-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-28-1.png "Figure 12.4: Predicted probability of coronary heart disease against cholesterol, with a 95% confidence band. Age, BMI, and blood pressure are held at their sample medians.")
 >
 > Figure 12.4: [Predicted probability](https://morrison-lab.github.io/sds/classification.html#def-predicted-probability) of coronary heart disease against cholesterol, with a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval). Age, BMI, and blood pressure are held at their [sample medians](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median).
 
@@ -4007,7 +4051,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 > > points(best_d, cv_poly[best_d], col = "red", pch = 19)
 > > ```
 > >
-> > [![Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-38-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-38-1.png "Figure 14.1: Cross-validation error of polynomial regression of wage on age, by degree. The red dot marks the smallest one.")
+> > [![Cross-validation error against polynomial degree, from 1 to 10. The error falls from about 1677 at degree 1 to about 1601 at degree 2, and then stays between about 1594 and 1598. A red dot marks the smallest error, at degree 9.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-39-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-39-1.png "Figure 14.1: Cross-validation error of polynomial regression of wage on age, by degree. The red dot marks the smallest one.")
 > >
 > > Figure 14.1: [Cross-validation error](https://morrison-lab.github.io/sds/model-validation.html#def-cv-estimate) of [polynomial regression](#def-polynomial-regression) of wage on age, by [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree). The red dot marks the smallest one.
 >
@@ -4076,7 +4120,7 @@ Applied exercises adapted from James et al. [\[1, Sec. 7.9\]](#ref-james2021isl
 > >   labs(x = "Age (years)", y = "Wage (thousands of dollars)")
 > > ```
 > >
-> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-40-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-40-1.png "Figure 14.2: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
+> > [![Scatter plot of wage against age, from 18 to 80 years, with the fitted polynomial curve and its band. The curve rises from about 63 thousand dollars at age 18 to about 120 thousand near age 40, stays near that level until about age 62, and then falls, with a bump near age 78. The band is narrow up to age 60 and much wider after age 70.](generalized-additive-models_files/figure-revealjs/unnamed-chunk-41-1.png)](generalized-additive-models_files/figure-revealjs/unnamed-chunk-41-1.png "Figure 14.2: Polynomial regression of wage on age, with the degree chosen by cross-validation and a 95% confidence band.")
 > >
 > > Figure 14.2: [Polynomial regression](#def-polynomial-regression) of wage on age, with the [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) chosen by [cross-validation](https://morrison-lab.github.io/sds/model-validation.html#def-kfold) and a 95% [confidence band](https://morrison-lab.github.io/sds/inference.html#def-confidence-interval).
 >
