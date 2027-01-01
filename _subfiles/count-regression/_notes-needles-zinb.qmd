@@ -1,7 +1,7 @@
 ::: notes
 Both zero-inflated models keep the zero-inflation (structural-zero) submodel
 parsimonious --- just the exposure, `ziformula = ~ homeless` ---
-matching @vittinghoff2e's `inflate(i.homeless)` [§8.3.1].
+matching @vittinghoff2e's `inflate(i.homeless)` [p. 321].
 
 A richer zero-inflation submodel is poorly identified here.
 With the [negative binomial](@pds:def-nb) in particular,

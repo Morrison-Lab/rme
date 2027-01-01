@@ -59,4 +59,5 @@ of $M_1$ and $M_0$ respectively.
 Under $H_0$ that the additional $p_1 - p_0$ parameters are all zero,
 $G^2 \dsim \chi^2_{p_1 - p_0}$.
 
-See @dobson4e [Chapter 9] and @vittinghoff2e [§8.1] for details.
+@dobson4e [p. 201] use this statistic to test all the [covariates](@sds:def-covariate) of a [Poisson model](#def-poisson-reg) at once.
+There, $M_0$ has only the [intercept term](#def-linear-predictor).

@@ -1,7 +1,7 @@
 :::{#rem-count-sample-size-book}
 #### A shorter formula uses the overall mean count
 
-@vittinghoff2e [§8.4] put the overall [mean](@pds:def-expectation) [count](@sds:def-count), $(\mean_0 + \mean_1) / 2$,
+@vittinghoff2e [p. 327] put the overall [mean](@pds:def-expectation) [count](@sds:def-count), $(\mean_0 + \mean_1) / 2$,
 in place of both $\mean_0$ and $\mean_1$ in @eq-thm-count-sample-size.
 
 ```{r}

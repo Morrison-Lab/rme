@@ -1,7 +1,7 @@
 :::{#exm-count-sample-size}
 #### A trial to reduce syringe sharing
 
-@vittinghoff2e [§8.4] plan a trial of a program that aims to halve syringe sharing.
+@vittinghoff2e [p. 327] plan a trial of a program that aims to halve syringe sharing.
 They expect a [mean](@pds:def-expectation) of 10 shared syringes in the group without the program and 5 in the group with it,
 with a [variance](@pds:def-variance) that is 30 times the mean.
 The [test](@sds:sec-hypothesis-tests) has [significance level](@sds:def-significance-level) 5% and should have 90% [power](@sds:def-power).
