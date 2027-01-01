@@ -2,25 +2,11 @@
 
 #### salmonellosis and weather
 
-For daily salmonellosis counts,
-a plausible DAG (@fig-dag-salmonellosis-weather) has temperature and rainfall
-as direct causes of risk,
-with both variables also affecting humidity.
-If humidity has no direct arrow to salmonellosis,
-then humidity is not a causal driver;
-it mainly reflects shared variation
-from temperature and rainfall.
-Including humidity in the regression
-is therefore usually unnecessary
-for estimating the weather effects,
-and it may reduce interpretability
-because humidity is a collider of temperature and rainfall.
-Conditioning on humidity can induce misleading associations
-and bias weather-effect estimates
-when that conditioning opens a path
-between temperature and rainfall
-that is not otherwise blocked
-[@dobson4e, §6.3.3].
+@fig-dag-salmonellosis-weather shows plausible causes of the daily number of salmonellosis [cases](@sds:def-case) in a city [@dobson4e, pp. 116--118].
+High temperatures and heavy rainfall each make food poisoning more common,
+and both increase humidity.
+There is no reason why humidity itself would cause food poisoning,
+so no arrow joins humidity to salmonellosis.
 
 ::: {#fig-dag-salmonellosis-weather}
 
@@ -71,25 +57,22 @@ Each cause is drawn higher than its effects.
 
 :::
 
-The same DAG can include
-a "change in test" indicator
-when surveillance switched
-to a more sensitive diagnostic test.
-That variable can improve predictive accuracy
-and face validity,
-but omitting it does not invalidate
-causal interpretation
-for temperature and rainfall effects
-if it is not on their causal paths
-[@dobson4e, §6.3.3].
+Suppose that we want the effects of temperature and rainfall.
+The diagram helps us decide about the other variables:
 
-Likewise,
-season may cause both temperature and rainfall,
-but if season has no direct path to salmonellosis
-beyond those weather variables,
-including season can obscure interpretation
-of the proximal weather effects
-[@dobson4e, §6.3.3].
+- **Humidity:** leave it out.
+  Humidity is a [collider](#def-collider) of temperature and rainfall, <!-- check-forward-crossrefs: allow: the page on causal inference comes later because it builds on regression models -->
+  and it is associated with salmonellosis only through them.
+  If rainfall is in the model, adding humidity only makes the [estimates](@sds:def-estimate) less [precise](@pds:def-precision).
+  If rainfall is not in the model, adding humidity can [bias](@sds:def-bias) the temperature effect,
+  as @exm-humidity-adjustment shows. <!-- check-forward-crossrefs: allow: the simulation is the next item and uses this diagram -->
+- **Change in [test](@sds:def-diagnostic-test):** including it is optional.
+  During the study, the laboratories switched to a more sensitive test,
+  so this variable [predicts](@pds:def-prediction) the number of cases.
+  It is separate from the weather,
+  so leaving it out does not invalidate the estimates of the weather effects [@dobson4e, p. 117].
+- **Season:** leave it out if temperature and rainfall are both in the model.
+  Season causes both of them but has no arrow of its own to salmonellosis [@dobson4e, pp. 117--118].
 
 Finally,
 DAG-informed variable definitions matter.
@@ -102,6 +85,6 @@ So the recorded variable
 combined nutrition with prognosis,
 and naive selection would overstate
 its scientific meaning
-[@dobson4e, §6.3.3].
+[@dobson4e, p. 118].
 
 :::
